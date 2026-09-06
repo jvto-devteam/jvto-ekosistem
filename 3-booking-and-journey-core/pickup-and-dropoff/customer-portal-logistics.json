@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-09-05T04:59:51.697Z",
+  "generated_at": "2026-09-06T05:11:21.081Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 91,
+  "record_count": 93,
   "records": [
     {
       "booking_id": 1622,
@@ -1317,10 +1317,10 @@
       "travel_date_end": "2026-09-10",
       "total_pax": 2,
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": null,
-        "drop": "Bali Hotel  Uluwatu",
-        "drop_time": "12:00:00",
+        "pickup": "Surabaya Airport (JT805)",
+        "pickup_time": "11:15:00",
+        "drop": "Surabaya Hotel (ROCHANA BALI GUESTHOUSE)",
+        "drop_time": "20:00:00",
         "special_requirements_present": false
       }
     },
@@ -1364,6 +1364,36 @@
       "logistics": {
         "pickup": "  ",
         "pickup_time": null,
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3831,
+      "booking_ref": "JVTO-3831",
+      "status": "booked",
+      "travel_date_start": "2026-09-08",
+      "travel_date_end": "2026-09-10",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "Surabaya Hotel  Ibis Surabaya City centre",
+        "pickup_time": "11:00:00",
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3832,
+      "booking_ref": "JVTO-3832",
+      "status": "booked",
+      "travel_date_start": "2026-09-10",
+      "travel_date_end": "2026-09-13",
+      "total_pax": 3,
+      "logistics": {
+        "pickup": "Surabaya Airport Terminal 2 TR296",
+        "pickup_time": "09:50:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false

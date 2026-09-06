@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-operations/customer-portal-crew-records-v1",
-  "generated_at": "2026-09-05T04:59:51.703Z",
+  "generated_at": "2026-09-06T05:11:21.089Z",
   "privacy": "Crew names and public-facing roles/photos-present flags are retained; crew phone numbers are not present in the source portal payload and are not stored.",
-  "record_count": 91,
+  "record_count": 93,
   "records": [
     {
       "booking_id": 1622,
@@ -1741,7 +1741,14 @@
       "travel_date_start": "2026-09-21",
       "crews": {
         "guides": [],
-        "drivers": []
+        "drivers": [
+          {
+            "id": 83,
+            "name": "Toriq",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
       }
     },
     {
@@ -1752,6 +1759,40 @@
       "crews": {
         "guides": [],
         "drivers": []
+      }
+    },
+    {
+      "booking_id": 3831,
+      "booking_ref": "JVTO-3831",
+      "package_name": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
+      "travel_date_start": "2026-09-08",
+      "crews": {
+        "guides": [],
+        "drivers": [
+          {
+            "id": 79,
+            "name": "Edi",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3832,
+      "booking_ref": "JVTO-3832",
+      "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+      "travel_date_start": "2026-09-10",
+      "crews": {
+        "guides": [],
+        "drivers": [
+          {
+            "id": 81,
+            "name": "Romi",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
       }
     }
   ]

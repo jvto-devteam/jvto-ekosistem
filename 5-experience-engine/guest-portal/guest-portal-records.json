@@ -2924,15 +2924,15 @@
         }
       ],
       "tshirt": {
-        "text": "S x 2, XL x 1",
+        "text": "S x 1, XL x 2",
         "sizes": {
           "xss": 0,
           "xxs": 0,
           "xs": 0,
-          "s": 2,
+          "s": 1,
           "m": 0,
           "l": 0,
-          "xl": 1,
+          "xl": 2,
           "xxl": 0,
           "xxxl": 0
         }
@@ -9473,14 +9473,14 @@
       ],
       "payment": {
         "invoiceTotal": 10050000,
-        "paid": 2350000,
-        "balance": 7700000
+        "paid": 10050000,
+        "balance": 0
       },
       "readiness": {
         "hasPickup": true,
         "hasDropoff": true,
         "hasHotels": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -11373,19 +11373,19 @@
         "days": "Mon - Thu"
       },
       "pickup": {
-        "meetingPoint": "",
+        "meetingPoint": "Surabaya Airport",
         "arrival": null,
-        "value": null,
-        "time": "07:00",
-        "text": "  ",
-        "complete": false
+        "value": "JT805",
+        "time": "11:15",
+        "text": "Surabaya Airport (JT805)",
+        "complete": true
       },
       "dropoff": {
-        "dropPoint": "Bali Hotel",
+        "dropPoint": "Surabaya Hotel",
         "arrival": null,
-        "value": "Uluwatu",
-        "time": "12:00",
-        "text": "Bali Hotel  Uluwatu",
+        "value": "ROCHANA BALI GUESTHOUSE",
+        "time": "20:00",
+        "text": "Surabaya Hotel (ROCHANA BALI GUESTHOUSE)",
         "complete": true
       },
       "itinerary": [
@@ -11496,7 +11496,7 @@
         "balance": 0
       },
       "readiness": {
-        "hasPickup": false,
+        "hasPickup": true,
         "hasDropoff": true,
         "hasHotels": true,
         "balanceStatus": "settled"
@@ -11695,7 +11695,9 @@
           "xxxl": 0
         }
       },
-      "vehicles": [],
+      "vehicles": [
+        "Avanza Sub"
+      ],
       "payment": {
         "invoiceTotal": 7500000,
         "paid": 0,
@@ -11818,6 +11820,274 @@
       },
       "readiness": {
         "hasPickup": false,
+        "hasDropoff": false,
+        "hasHotels": true,
+        "balanceStatus": "settled"
+      }
+    },
+    {
+      "bookingId": 3831,
+      "bookingCode": "JVTO-3831",
+      "packageName": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
+      "tripDate": {
+        "start_ymd": "2026-09-08",
+        "end_ymd": "2026-09-10",
+        "start": "08 Sep 26",
+        "end": "10 Sep 26",
+        "days": "Tue - Thu"
+      },
+      "pickup": {
+        "meetingPoint": "Surabaya Hotel",
+        "arrival": null,
+        "value": "Ibis Surabaya City centre",
+        "time": "11:00",
+        "text": "Surabaya Hotel  Ibis Surabaya City centre",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "",
+        "arrival": null,
+        "value": null,
+        "time": "07:00",
+        "text": "  ",
+        "complete": false
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "08 Sep 2026",
+          "itinerary": "Surabaya Hotel - Lumajang",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "09 Sep 2026",
+          "itinerary": "Tumpak Sewu - Bromo Area",
+          "activity": "Tumpak Sewu Waterfall Tour",
+          "destination_id": 7,
+          "destination": "Tumpak Sewu Waterfall"
+        },
+        {
+          "day": 3,
+          "date": "10 Sep 2026",
+          "itinerary": "Bromo Sunrise - Surabaya Hotel",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "08 Sep 2026",
+          "hotelId": 38,
+          "hotel": "Artha Cottage",
+          "rooms": [
+            {
+              "roomId": 76,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "09 Sep 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 24,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "S x 1, L x 1",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 1,
+          "m": 0,
+          "l": 1,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [
+        "Avanza Sub"
+      ],
+      "payment": {
+        "invoiceTotal": 7140000,
+        "paid": 7140000,
+        "balance": 0
+      },
+      "readiness": {
+        "hasPickup": true,
+        "hasDropoff": false,
+        "hasHotels": true,
+        "balanceStatus": "settled"
+      }
+    },
+    {
+      "bookingId": 3832,
+      "bookingCode": "JVTO-3832",
+      "packageName": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+      "tripDate": {
+        "start_ymd": "2026-09-10",
+        "end_ymd": "2026-09-13",
+        "start": "10 Sep 26",
+        "end": "13 Sep 26",
+        "days": "Thu - Sun"
+      },
+      "pickup": {
+        "meetingPoint": "Surabaya Airport",
+        "arrival": "Terminal 2",
+        "value": "TR296",
+        "time": "09:50",
+        "text": "Surabaya Airport Terminal 2 TR296",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "",
+        "arrival": null,
+        "value": null,
+        "time": "07:00",
+        "text": "  ",
+        "complete": false
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "10 Sep 2026",
+          "itinerary": "Surabaya Airport - Bromo Area",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "11 Sep 2026",
+          "itinerary": "Bromo Sunrise - Bondowoso",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        },
+        {
+          "day": 3,
+          "date": "12 Sep 2026",
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
+        },
+        {
+          "day": 4,
+          "date": "13 Sep 2026",
+          "itinerary": "Tumpak Sewu - Surabaya Hotel",
+          "activity": "Tumpak Sewu Waterfall Tour",
+          "destination_id": 7,
+          "destination": "Tumpak Sewu Waterfall"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "10 Sep 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 109,
+              "roomName": "Family",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "11 Sep 2026",
+          "hotelId": 34,
+          "hotel": "Riverside Homestay",
+          "rooms": [
+            {
+              "roomId": 94,
+              "roomName": "Emerald Double",
+              "quantity": 1
+            },
+            {
+              "roomId": 95,
+              "roomName": "Extra Bed",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast",
+            "Lunch",
+            "Dinner"
+          ]
+        },
+        {
+          "day": 3,
+          "checkIn": "12 Sep 2026",
+          "hotelId": 33,
+          "hotel": "Doho Homestay",
+          "rooms": [
+            {
+              "roomId": 103,
+              "roomName": "Platinum Double",
+              "quantity": 1
+            },
+            {
+              "roomId": 168,
+              "roomName": "Extra bed",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 0,
+          "m": 0,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [
+        "Avanza Sub"
+      ],
+      "payment": {
+        "invoiceTotal": 13050000,
+        "paid": 13050000,
+        "balance": 0
+      },
+      "readiness": {
+        "hasPickup": true,
         "hasDropoff": false,
         "hasHotels": true,
         "balanceStatus": "settled"
