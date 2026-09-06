@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 335,
-  "lastSynced": "2026-09-04",
+  "nextId": 336,
+  "lastSynced": "2026-09-06",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -6384,6 +6384,60 @@
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
+    },
+    {
+      "id": 335,
+      "platform": "Google",
+      "customerName": "Maksymilian Masztalerz",
+      "date": "2026-09-05",
+      "star": 5,
+      "review": "I got to see one of the most incredible views of my life. Thank you JVTO for making this happen, for the best guide Ahboy and amizing driver holi. I can not see any downsides to this trip, pure 10/10.",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-09-06T05:43:21.086Z",
+        "count": 4,
+        "items": [
+          {
+            "id": "AbFvOqmjvBaoADH_HSJgX5VLVEZjjnrpeRAKjmxTqtxv3_oA23vcfwRuw_ovAz5xW9yFIkfLFqLPOA-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOCL1bC21-WMpGtWnFudzfGz6G30XVFTMqAVglLrzOc_r9w-iHr7rw1lZk4qWZX2CzPhFyY1ZkGg1fN0JKAqk0woAXxJlle6-P8ldQ-6wrNxfKt_kp-Vl4TrHJ9p6uKS891KpgjPBb-gQwE=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqmjvBaoADH_HSJgX5VLVEZjjnrpeRAKjmxTqtxv3_oA23vcfwRuw_ovAz5xW9yFIkfLFqLPOA-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPQWUyOcsNujrLGBDrwYNeZydyfNJ8gUwq4xjWoyh4bS_JVBjbqpagnk2Ngczs85T2wjeYsc2IQbFZVwugt3_liMxgwcBR-1zZtywXmDUxYBcCgasDgqLIXBzCbFJ_wyr7wZ-ASBM8tTjRB=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqmjvBaoADH_HSJgX5VLVEZjjnrpeRAKjmxTqtxv3_oA23vcfwRuw_ovAz5xW9yFIkfLFqLPOA-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNTYjvTtlHQZ3MigiePKEfQwOWZyI_del8VSO-uBhxAX--Ykwr0Hu8Iw4KPuqfiM-kXwxBNBUfjXR0p5nh5VTVIQL7hsxO7HmFsYjDczhbIWGU3qAHpmC_gdDzjUqZPo9TyRYJ7sTizGJ7n=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqmjvBaoADH_HSJgX5VLVEZjjnrpeRAKjmxTqtxv3_oA23vcfwRuw_ovAz5xW9yFIkfLFqLPOA-4",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPc1PTcpioa1jxE_am8AtAiyMvnOHJEOK9gf5Z5hk_Jfnw-wyqGXtTsSig_IUhMAJBh6meGNp2l4tQAJ6qEyB5bzwNPduQjUe64qdHb2fj_ggA-oToGv78E1BnQ6I24vQzGKS5VrkUUJr3D=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2w5c2VHSjRlbXBmV21GU2JYTjFYMkp2UkdOelUzYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqmjvBaoADH_HSJgX5VLVEZjjnrpeRAKjmxTqtxv3_oA23vcfwRuw_ovAz5xW9yFIkfLFqLPOA",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "boy"
+      ]
     }
   ]
 }
