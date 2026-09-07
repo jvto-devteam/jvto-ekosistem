@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-09-06T05:11:21.093Z",
+  "generated_at": "2026-09-07T05:19:20.125Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
-  "record_count": 93,
+  "record_count": 94,
   "records": [
     {
       "booking_id": 1622,
@@ -195,49 +195,64 @@
         {
           "day": 1,
           "title": "Day 1",
-          "itinerary": "Surabaya Airport - Bondowoso",
-          "activity_text": "Pick up from airport - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
+          "itinerary": "Surabaya Airport - Lumajang",
+          "activity_text": "Pick up from airport - Transfer to hotel at Tumpak Sewu Area - Check In - Take a rest"
         },
         {
           "day": 2,
           "title": "Day 2",
-          "itinerary": "Ijen Crater - Papuma Beach Sunset",
-          "activity_text": "Depart from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Continue to Papuma Beach - check in hotel."
-        },
-        {
-          "day": 3,
-          "title": "Day 3",
           "itinerary": "Tumpak Sewu - Bromo Area",
           "activity_text": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - Transfer to hotel in Bromo area - Check in - Take a rest."
         },
         {
+          "day": 3,
+          "title": "Day 3",
+          "itinerary": "Bromo Sunrise - Bondowoso",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
+        },
+        {
           "day": 4,
           "title": "Day 4",
-          "itinerary": "Bromo Sunrise - Surabaya Hotel",
-          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - drop to hotel. End of program"
+          "itinerary": "Ijen Crater - Ketapang - Bali",
+          "activity_text": "Check out from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Depart to Ketapang - take ferry to Gilimanuk Harbour - End Program."
         }
       ],
       "accommodations": [
         {
           "day": 1,
+          "name": "Artha Cottage",
+          "rooms": "Twin (1)",
+          "banner_present": true
+        },
+        {
+          "day": 3,
           "name": "Baratha Hotel and Resto",
           "rooms": "Deluxe Double (1)",
           "banner_present": true
         },
         {
           "day": 2,
-          "name": "Doho Homestay",
-          "rooms": "Deluxe Double (1)",
-          "banner_present": true
-        },
-        {
-          "day": 3,
-          "name": "Joglo Kecombrang Bromo",
-          "rooms": "Double (1)",
+          "name": "Lava Hill Resort",
+          "rooms": "Deluxe Double - Weekday (1)",
           "banner_present": true
         }
       ],
-      "addons": [],
+      "addons": [
+        {
+          "id": 811,
+          "name": "Upgrade Accommodation",
+          "qty": 1,
+          "price": 300000,
+          "subtotal": 300000
+        },
+        {
+          "id": 812,
+          "name": "Transfer to Ubud",
+          "qty": 1,
+          "price": 800000,
+          "subtotal": 800000
+        }
+      ],
       "crews": {
         "guides": [
           {
@@ -265,10 +280,10 @@
         }
       ],
       "finance": {
-        "grand_total": 6750000,
-        "total_addons": 0,
+        "grand_total": 8600000,
+        "total_addons": 1100000,
         "dp_amount": 0,
-        "balance": 6750000,
+        "balance": 8600000,
         "paid_amount": 0,
         "due_date": "1970-01-01 00:00:00",
         "initial_payment_method": "pay later",
@@ -469,13 +484,13 @@
       "logistics": {
         "pickup": "Surabaya Airport Terminal 2 QZ321",
         "pickup_time": "10:45:00",
-        "drop": "Bali Hotel  Ubud",
+        "drop": "Surabaya Hotel (Ubud Hotel (Jalan Subak Uma Petulu Lebah Ubud, Bali 80571))",
         "drop_time": "18:00:00",
         "special_requirements_present": false
       },
       "tshirt_sizes": {
-        "xs": 0,
-        "s": 0,
+        "xs": 1,
+        "s": 3,
         "m": 0,
         "l": 0,
         "xl": 0,
@@ -552,7 +567,7 @@
         "due_date": "2026-04-27 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": "cash",
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -2224,8 +2239,8 @@
         {
           "day": 4,
           "title": "Day 4",
-          "itinerary": "Bromo Sunrise - Surabaya Airport",
-          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - Transfer to Surabaya Airport - End program"
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Surabaya Airport",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim- Whispering Sands) - Breakfast and Shower - check out - continue to Madakaripura waterfall - Transfer to Surabaya Airport - End program"
         }
       ],
       "accommodations": [
@@ -2250,14 +2265,7 @@
       ],
       "addons": [],
       "crews": {
-        "guides": [
-          {
-            "id": 17,
-            "name": "Kiki",
-            "role": "Ijen Guide",
-            "photo_present": true
-          }
-        ],
+        "guides": [],
         "drivers": [
           {
             "id": 82,
@@ -2809,7 +2817,7 @@
         "total_pax": 3
       },
       "logistics": {
-        "pickup": "Surabaya Hotel  Grand Whiz Hotel Praxis Surabaya",
+        "pickup": "Surabaya Hotel  Hotel Aria Centra",
         "pickup_time": "11:00:00",
         "drop": "Surabaya Airport Terminal 1 JT 910",
         "drop_time": "17:05:00",
@@ -4251,8 +4259,8 @@
       "logistics": {
         "pickup": "Surabaya Airport Terminal 2 SQ8596",
         "pickup_time": "09:50:00",
-        "drop": "Ketapang port",
-        "drop_time": "10:00:00",
+        "drop": "Bali Hotel  Padangbai",
+        "drop_time": "12:00:00",
         "special_requirements_present": false
       },
       "tshirt_sizes": {
@@ -4353,7 +4361,7 @@
         "due_date": "2026-07-19 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -5954,14 +5962,14 @@
         {
           "day": 4,
           "title": "Day 4",
-          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bondowoso",
-          "activity_text": "2.30am to Mt. Bromo by private jeep (Stargazing, sunrise, crater rim, whispering sands) - back to hotel for breakfast & shower - 12pm check out - *Madakaripura falls - to the next hotel\n*May skipped if too tired/ bad weather (Refund IDR90k/pax + IDR100k guide fares)"
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bromo Area",
+          "activity_text": "2.30am to Mt. Bromo by private jeep (Stargazing, sunrise, crater rim, whispering sands) - return to hotel - Free and easy"
         },
         {
           "day": 5,
           "title": "Day 5",
-          "itinerary": "Ijen Crater - Surabaya City",
-          "activity_text": "12am to Ijen - 2am start hiking - 7am descend - 8am coffee break & Indomee - return to hotel for shower - 12pm check out - lunch - Dinner at Loop Graha Famili - check in hotel\nSuggestion for night time: Shopping mall / Massage"
+          "itinerary": "Madakaripura Waterfall - Surabaya Airport",
+          "activity_text": "Check out (Time to be confirmed on 11 Sep 26) - *Madakaripura falls - Surabaya - Dinner at Loop Graha Famili - check in hotel\n*May skipped if too tired/ bad weather (Refund IDR90k/pax + IDR100k guide fares)\nSuggestion for night time: Shopping mall / Massage"
         },
         {
           "day": 6,
@@ -5990,15 +5998,15 @@
           "banner_present": true
         },
         {
-          "day": 4,
-          "name": "Riverside Homestay",
-          "rooms": "Emerald Twin (1)",
-          "banner_present": true
-        },
-        {
           "day": 5,
           "name": "Hotel Platinum Tunjungan Surabaya",
           "rooms": "",
+          "banner_present": true
+        },
+        {
+          "day": 4,
+          "name": "Manis Ae Cabin & Resto Bromo",
+          "rooms": "Single Cabin Twin - Weekday (1)",
           "banner_present": true
         }
       ],
@@ -6030,10 +6038,10 @@
         }
       ],
       "finance": {
-        "grand_total": 12390000,
+        "grand_total": 12110000,
         "total_addons": 0,
         "dp_amount": 2478000,
-        "balance": 12390000,
+        "balance": 12110000,
         "paid_amount": 0,
         "due_date": "1970-01-01 00:00:00",
         "initial_payment_method": "pay later",
@@ -12517,7 +12525,7 @@
         "due_date": "2026-08-30 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -13365,8 +13373,8 @@
         "total_pax": 2
       },
       "logistics": {
-        "pickup": "Surabaya Airport (JT805)",
-        "pickup_time": "11:15:00",
+        "pickup": "Surabaya Airport Terminal 1 JT805",
+        "pickup_time": "10:35:00",
         "drop": "Surabaya Hotel (ROCHANA BALI GUESTHOUSE)",
         "drop_time": "20:00:00",
         "special_requirements_present": false
@@ -14091,10 +14099,10 @@
       },
       "tshirt_sizes": {
         "xs": 0,
-        "s": 0,
-        "m": 0,
+        "s": 1,
+        "m": 1,
         "l": 0,
-        "xl": 0,
+        "xl": 1,
         "xxl": 0
       },
       "itinerary_days": [
@@ -14182,6 +14190,162 @@
             "description": "Down Payment (Full Payment)",
             "method": "Debit/Credit Card",
             "created_at": "2026-09-05 18:32:44",
+            "reference_present": true
+          }
+        ]
+      },
+      "portal_content": {
+        "faq_categories": [
+          "Pre-Tour Information",
+          "During Tour Information",
+          "Activity-Based Information"
+        ],
+        "packing_categories": [
+          "Travel Documents",
+          "Clothing for Varied Climates",
+          "Footwear Essentials",
+          "Health & Safety Priorities",
+          "Must-Have Gear",
+          "Photography Gear",
+          "New Medical Check-Up Requirement",
+          "Personal Expenses"
+        ],
+        "essential_checklist": [
+          {
+            "item": "Valid passport with 6+ months validity",
+            "checked": false
+          },
+          {
+            "item": "Travel insurance purchased",
+            "checked": false
+          },
+          {
+            "item": "Warm clothing for mountain weather (2-5°C)",
+            "checked": false
+          }
+        ],
+        "media_link_present": true
+      }
+    },
+    {
+      "booking_id": 3833,
+      "booking_ref": "JVTO-3833",
+      "booking_code": "JVR/083/09/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "portal_record_id": "portal_2d3da6d6c30dec5c",
+      "privacy": "Customer name, customer id, portal slug, payment links, uploaded proofs, media URLs, and payment references are excluded from this active file. Exception: the free-text itinerary activity field (itinerary_days[].activity_text) is operational text entered by ops staff and may contain coordination details such as passenger names or flight numbers/times; unlike the structured fields, it is not guaranteed to be PII-free.",
+      "product": {
+        "package_name": "3 Day Bromo, Madakaripura Waterfall & Ijen Overland from Surabaya to Bali",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-09-27",
+        "travel_date_end": "2026-09-29",
+        "total_pax": 1
+      },
+      "logistics": {
+        "pickup": "  ",
+        "pickup_time": null,
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 1,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "itinerary_days": [
+        {
+          "day": 1,
+          "title": "Day 1",
+          "itinerary": "Surabaya Airport - Madakaripura - Bromo Area",
+          "activity_text": "Pick up from airport - Explore Madakaripura Waterfall - Transfer to hotel in Bromo area - Check in - Take a rest."
+        },
+        {
+          "day": 2,
+          "title": "Day 2",
+          "itinerary": "Bromo Sunrise - Bondowoso",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
+        },
+        {
+          "day": 3,
+          "title": "Day 3",
+          "itinerary": "Ijen Crater - Ketapang - Bali",
+          "activity_text": "Check out from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Depart to Ketapang - take ferry to Gilimanuk Harbour - End Program."
+        }
+      ],
+      "accommodations": [
+        {
+          "day": 2,
+          "name": "Riverside Homestay",
+          "rooms": "Executive Double (1)",
+          "banner_present": true
+        },
+        {
+          "day": 1,
+          "name": "Manis Ae Cabin & Resto Bromo",
+          "rooms": "Deluxe Double - Weekday (1)",
+          "banner_present": true
+        }
+      ],
+      "addons": [
+        {
+          "id": 813,
+          "name": "Upgrade accommodation to Manis Ae Bromo",
+          "qty": 1,
+          "price": 400000,
+          "subtotal": 400000
+        }
+      ],
+      "crews": {
+        "guides": [
+          {
+            "id": 4,
+            "name": "Taufik",
+            "role": "Escort Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": [
+          {
+            "id": 75,
+            "name": "Didin",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
+      },
+      "vehicles": [
+        {
+          "name": "MPV",
+          "capacity": "1 - 3 pax",
+          "banner_present": true,
+          "interior_image_count": 7
+        }
+      ],
+      "finance": {
+        "grand_total": 6700000,
+        "total_addons": 400000,
+        "dp_amount": 1260000,
+        "balance": 5440000,
+        "paid_amount": 1260000,
+        "due_date": "2026-09-07 00:00:00",
+        "initial_payment_method": "cc",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 926,
+            "nominal": 1260000,
+            "description": "Down Payment",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-06 18:47:23",
             "reference_present": true
           }
         ]

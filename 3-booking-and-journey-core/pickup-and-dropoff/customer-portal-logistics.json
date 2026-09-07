@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-09-06T05:11:21.081Z",
+  "generated_at": "2026-09-07T05:19:20.119Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 93,
+  "record_count": 94,
   "records": [
     {
       "booking_id": 1622,
@@ -59,7 +59,7 @@
       "logistics": {
         "pickup": "Surabaya Airport Terminal 2 QZ321",
         "pickup_time": "10:45:00",
-        "drop": "Bali Hotel  Ubud",
+        "drop": "Surabaya Hotel (Ubud Hotel (Jalan Subak Uma Petulu Lebah Ubud, Bali 80571))",
         "drop_time": "18:00:00",
         "special_requirements_present": false
       }
@@ -282,7 +282,7 @@
       "travel_date_end": "2026-09-28",
       "total_pax": 3,
       "logistics": {
-        "pickup": "Surabaya Hotel  Grand Whiz Hotel Praxis Surabaya",
+        "pickup": "Surabaya Hotel  Hotel Aria Centra",
         "pickup_time": "11:00:00",
         "drop": "Surabaya Airport Terminal 1 JT 910",
         "drop_time": "17:05:00",
@@ -419,8 +419,8 @@
       "logistics": {
         "pickup": "Surabaya Airport Terminal 2 SQ8596",
         "pickup_time": "09:50:00",
-        "drop": "Ketapang port",
-        "drop_time": "10:00:00",
+        "drop": "Bali Hotel  Padangbai",
+        "drop_time": "12:00:00",
         "special_requirements_present": false
       }
     },
@@ -1317,8 +1317,8 @@
       "travel_date_end": "2026-09-10",
       "total_pax": 2,
       "logistics": {
-        "pickup": "Surabaya Airport (JT805)",
-        "pickup_time": "11:15:00",
+        "pickup": "Surabaya Airport Terminal 1 JT805",
+        "pickup_time": "10:35:00",
         "drop": "Surabaya Hotel (ROCHANA BALI GUESTHOUSE)",
         "drop_time": "20:00:00",
         "special_requirements_present": false
@@ -1394,6 +1394,21 @@
       "logistics": {
         "pickup": "Surabaya Airport Terminal 2 TR296",
         "pickup_time": "09:50:00",
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3833,
+      "booking_ref": "JVTO-3833",
+      "status": "booked",
+      "travel_date_start": "2026-09-27",
+      "travel_date_end": "2026-09-29",
+      "total_pax": 1,
+      "logistics": {
+        "pickup": "  ",
+        "pickup_time": null,
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
