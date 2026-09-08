@@ -176,6 +176,34 @@ const reviewDetailSpec = {
   assert.deepEqual(matchingGroups("/z", rules), []);
 }
 
+// An unusable pattern matches nothing instead of throwing, so the integrity
+// check downstream can name it.
+{
+  assert.deepEqual(matchingGroups("/x", [{ group: "a", pattern: "^/x(" }]), []);
+  assert.deepEqual(matchingGroups("/x", [{ group: "a", pattern: "^/x$" }, { group: "b", pattern: "*" }]), ["a"]);
+}
+
+// THE PROBE-J REGRESSION, on the real path rather than in isolation.
+// checkContractIntegrity's invalid-pattern guard was already covered below and
+// already passed — while probe J on 2026-09-08 still produced exit 1 with zero
+// lines containing "invalid pattern". The guard was correct and unreachable:
+// validateArtifacts calls matchingGroups first, which threw. A unit test of a
+// guard proves nothing about whether anything can reach it.
+{
+  const contract = {
+    classification: { rules: [{ group: "a", pattern: "^/why-jvto/reviews/(" }] },
+    groups: { a: { routeCount: 1, requiredTypes: [], singletonTypes: [], forbiddenTypes: [] } },
+  };
+  const result = validateArtifacts({
+    artifacts: [{ route: "/why-jvto/reviews/100", nodes: [] }],
+    contract,
+  });
+  assert.ok(
+    result.violations.some((v) => v.includes("invalid pattern")),
+    "an unusable pattern must be named through validateArtifacts, not thrown",
+  );
+}
+
 // Contract integrity: a group nobody can select is dead weight and must fail.
 {
   const violations = checkContractIntegrity({

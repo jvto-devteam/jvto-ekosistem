@@ -53,7 +53,23 @@ export function fragmentOf(node) {
  * rather than silently resolved by ordering.
  */
 export function matchingGroups(route, rules) {
-  return rules.filter((rule) => new RegExp(rule.pattern).test(route)).map((rule) => rule.group);
+  return rules
+    .filter((rule) => {
+      // An unparseable pattern matches nothing here so that
+      // checkContractIntegrity can NAME it. Without the catch, new RegExp threw
+      // from inside this filter before the integrity check ran, and the guard at
+      // line 77 could never fire: probe J on 2026-09-08 set a pattern to
+      // '^/why-jvto/reviews/(' and got exit 1 with zero lines containing
+      // "invalid pattern" — a stack trace wearing the exit code that means the
+      // contract was violated. Same defect class the T02 review named: a
+      // measurement that did not happen, disguised as a measurement that failed.
+      try {
+        return new RegExp(rule.pattern).test(route);
+      } catch {
+        return false;
+      }
+    })
+    .map((rule) => rule.group);
 }
 
 /**
