@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 336,
-  "lastSynced": "2026-09-06",
+  "nextId": 338,
+  "lastSynced": "2026-09-08",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -6438,6 +6438,177 @@
       "crewCodes": [
         "boy"
       ]
+    },
+    {
+      "id": 336,
+      "platform": "Google",
+      "customerName": "Suvin Binusha",
+      "date": "2026-09-07",
+      "star": 5,
+      "review": "We had our best time in Indonesia with the JVTO team. We booked the package covering Mount Bromo, Mount Ijen , Tumpak Sewu Waterfall and Madakaripura Waterfall. Our guide Fauzi was the drive Joyo made sure we had the perfect tour. They were really helpful from the start to the end of the tour. Tour was well organized and hotel choices are also very good. We highly recommend them for the East Java expeditions.",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-09-08T05:46:21.402Z",
+        "count": 10,
+        "items": [
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmN83l8np7C2oUxC7mV7h5dFUxKGWjXDkGZhA4QAs28JGvGnPIfC7--ThzVPj_m_ow0cToORaFp76IA08nHed4TYbgx8K_LwCDU4k10rZL_g9veOw2Oi4h9nH3o0E1hplsDUyEPh0ualltHy=k-no",
+            "thumbnailLabel": "Hiking trip with safety respirators",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPmqL1gv-We7cqoCg2lk2EqkketGe6nCnYXt54kU_TogP4ALfodAnoPIqO5O84AEuz0AW2lhBHh2JQAEkN11ErMKdVxGMoLDEa6asmokE_8vAcx9p8Q3BH1760q7HfgGwjj8HuhYFD4D68a=k-no",
+            "thumbnailLabel": "Sunrise view of Ijen volcano",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMTZ3h6yodvF7HclviW1epcOCZ79An0wQUbqoLR1NLFnhVvLadLp84XAcVx0KXamXjSCh5EU7vZ5jGoYmjB0BmaDt54LJV6ncr6Kx_r5CL0qY3tEMJ38Tn_aNjZSpl9CCwjU1eH4UNFiB4=k-no",
+            "thumbnailLabel": "Ijen Crater lake at dawn",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-4",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmO5BBsZnTL3zY7IKmC4sgtQ6rGqmhGJVkx0O8ct6SbMiZzxlNOKeJebgrdNL2u9nn_etUoXXwvWT6DbZDu1Bo-MIz61kEf7XDtdBi6rTY0iwmkVUwwM9Z33D7gR1u3RVyHbBup8lZLs5O0=k-no",
+            "thumbnailLabel": "Ijen crater lake with sign",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-5",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOQ1eEws4SODwmzmsYX64xNJV8CbIdlEW0Yi03bri1AmUkJtknOk9Jq5OiDpZY_1ElLC4NL9jgQGAxodySp1kge69Gj_xKPYErnmApBEZyLvFN0WWnruzsFqHhuXIHcCxODlMVCtSvvesWi=k-no",
+            "thumbnailLabel": "Tumpak Sewu waterfall trekking tour",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-6",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMVIl5ExdOv44IyHw6NZdbgv-xuA90SIjl9DhPJGcyq-1l2okyliWNyaO8KHifOtDqYUG9Q-XLPv4PJf5p61e34MdGerFeYRC0V3nSdyJ-R9Qu44GeyN8ntCSozAKu570wixgd3_lHsyF2A=k-no",
+            "thumbnailLabel": "Tumpak Sewu waterfall tour trek",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-7",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPfs0o9WB2qQF1BGXIAaq6WtgbgEX5KWW39yz7Y7zssVb8APy7lqxAAqdqEiU7bevw52B2LAe9rXJt6HfSrR3PsXwy9ZCDvXj1Y8HjYd6rcuCapXrWDK3MA1R_-KnFKBh6ujsROENIVNM8=k-no",
+            "thumbnailLabel": "Mount Bromo sunrise trekking tour",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-8",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmM-ubEAAn7y9RCj0X2tuuQLxK6viLLjPCZ0614UJuCXzgbkxqlngQcFsvlzHHpy5HXcpfNJC6FZCLQfF4ZyG-7v854R18yYTqIfni8RPyapYc2bUkYMDlbJQCzF7liNZ4w-3cGvOK2lRmk=k-no",
+            "thumbnailLabel": "Sunrise view of Mount Bromo",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-9",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOJyUXkrjnVHG1O7iQy_XqLA_VVH23QdXSC73-ZeTv5pgfL0-vsikzYJgs4N_eEjcEP5p6mB4UobNcUcjPVeXsdA7_6FamugV_f3PGodceG7QXGE7uqJAk1v1o_pMUD5NUGEERYqbCaygk=k-no",
+            "thumbnailLabel": "Waterfall in mossy canyon",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv-10",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMRFjs_l-rRsol7GBlAoKA3cNPHGsX_YXGQSSNLJeutJRXEjGzZ5KKjCYBq0VX3bdx4T9EH10EynDqxfgQksbMs8u_l_Ye5olN0EFeLsUyU4hFHJguRxzqONrBTEp-OwfX2UxRduyZKgd_q=k-no",
+            "thumbnailLabel": "Ijen crater blue fire flames",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2kxcmNISllaRGRyUzBaa1IwSTFTbTVqTkZwNmJHYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnPIOvyJrZDslZZ5_Ex2-zDytMSVBUDCgv1Uq1kKfmpepS9ky7WBQ5RDlSVWkiHLXMyzlbv",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "fauzi",
+        "joyo"
+      ]
+    },
+    {
+      "id": 337,
+      "platform": "Google",
+      "customerName": "Gimhani Uthpala",
+      "date": "2026-09-07",
+      "star": 5,
+      "review": "We were fortunate to join JVTO for a 3D2N trip to East Java. We had a busy schedule and wanted to cover Mount Bromo, Tumpak Sewu, and Madakaripura Waterfall within the weekend.\n\nFrom the very first day we contacted them, they were incredibly supportive. Their website dashboard kept our itinerary updated, and they were very flexible in making changes according to our requests.\n\nThe tour itself was amazing, and the support we received throughout the trip was exceptional. Our assigned tour guide, Juan, was the best guide we could have asked for. Along with our driver, Indra, both of them were always punctual, professional, and incredibly helpful throughout the three days.\n\nJuan speaks excellent English, which made everything so much easier for us. Plus, he is amazing photographer. He guided us everywhere we went, explained everything clearly, and even helped us avoid potential scams and tourist traps.\n\nWe were able to cover everything we had planned, and surprisingly, we even finished ahead of schedule.\n\nUnfortunately, due to volcanic eruptions, our return flight was suddenly cancelled. We had to get back to Jakarta by the next day, and we had no idea what to do. Juan and Indra went above and beyond to help us. They safely helped us get to the Surabaya bus station and board a bus, which would have been extremely difficult for us without knowing the local language.\n\nWe are truly grateful for their support, especially during an unexpected and stressful situation.\n\nI highly recommend JVTO’s travel packages. They are absolutely worth the money, and the service is genuinely professional from start to finish. If you are planning to explore East Java, I would definitely recommend travelling with them!",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-09-08T05:46:21.402Z",
+        "count": 6,
+        "items": [
+          {
+            "id": "AbFvOqn07vtZr_h_BsKzGRbkF3SKXLKOIEIiZw4sP8ItJVQ04s8jK49DHyO1bUwYoVwLf2wdvBBWeQ-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmO4d7qiCEIEv5IvDB3iD0OnJe4Ev4pD843O_70EylUQmXioKFkBwZfq-2GWYG1cEkBs3arJbwmEjiIeOetC9bbdkp9KV6xXMg0BP4LSNRuD0kZvrDLdFVdMypNbhoBfjUmNWfOWyqbMITY=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqn07vtZr_h_BsKzGRbkF3SKXLKOIEIiZw4sP8ItJVQ04s8jK49DHyO1bUwYoVwLf2wdvBBWeQ-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmO54QEFA4Z_W4HDvMzJelbSYbebPxeMtMDcG2kCJMctrm3dsLGmnQ6eH7i5_eIEI_FSfJ3j5TCZCCI984mnobv5Q56Juh1Vfa9CkxKM_ozAmMTG7eYRb_sDsDgIL1aW0Qb9_Gzu6i_vOY-I=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqn07vtZr_h_BsKzGRbkF3SKXLKOIEIiZw4sP8ItJVQ04s8jK49DHyO1bUwYoVwLf2wdvBBWeQ-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMrshgkhYCRmlXxJlSpwOOnlX1xn0_uh5cVFvoeMLInZTzVRFEGoQN_wL_PH00R-vgxdahUgMy1pvR7rG-vju2iFOs51pbdgRBLSbGv-TyXjrKqbuJa9qpaMxkXuoxxq6KknHBXSqmXgys=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqn07vtZr_h_BsKzGRbkF3SKXLKOIEIiZw4sP8ItJVQ04s8jK49DHyO1bUwYoVwLf2wdvBBWeQ-4",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmO9B9HDzBrvFrsqFerI7r5XfAXov0FWJY3LoUvL3oCVY1tyuFS68QvLpXaTcKVIR9v7v3LS90NS3WN9uSSMj6dSHtdRXWL3gdhrSIJ8K05Stsubmo8O_YSdepATvHELPm6s33vByUfV0Nc9=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqn07vtZr_h_BsKzGRbkF3SKXLKOIEIiZw4sP8ItJVQ04s8jK49DHyO1bUwYoVwLf2wdvBBWeQ-5",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOg8rRWUXFnbO2m5uqYSq90TGZ8Xh604mufI4E4KlyBKM6k8ThnH1_WJyk0aYR4aTdjHTmjbTPpAu3pHWiJedL1bYn7lxGXq8twKHQpjIhNqqonc-5TITAIs5R4T4Oshhmn2P8ZKCMX20ZR=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqn07vtZr_h_BsKzGRbkF3SKXLKOIEIiZw4sP8ItJVQ04s8jK49DHyO1bUwYoVwLf2wdvBBWeQ-6",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMVdA6kAK4-H9vNg_lHLLNy8pNurmls_hLYcGZJGIdf1vU8bAM7arnHDP7YxKWaBHEj46vTYVG1sDuIjy80EAR_R5n01_MnQfrx3oKfZWHy9wOyJkzWzCz68pIR4yNXjx_if93iJOb_xOEr=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2pseVNIVkRObTlJUlZoSFQwSnBMVTgyYUdsNFMxRRAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqn07vtZr_h_BsKzGRbkF3SKXLKOIEIiZw4sP8ItJVQ04s8jK49DHyO1bUwYoVwLf2wdvBBWeQ",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": []
     }
   ]
 }
