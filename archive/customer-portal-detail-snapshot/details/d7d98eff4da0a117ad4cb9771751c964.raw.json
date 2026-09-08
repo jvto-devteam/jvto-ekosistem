@@ -13,12 +13,12 @@
       "status": "booked",
       "customer_id": 3983,
       "customer_name": "Camilla Verdi",
-      "package_name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+      "package_name": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
       "channel": "JVTO",
-      "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
-      "duration": "4D 3N",
+      "package_link": "https://javavolcano-touroperator.com/",
+      "duration": "3D 2N",
       "travel_date_start": "2026-09-13",
-      "travel_date_end": "2026-09-16",
+      "travel_date_end": "2026-09-15",
       "total_pax": 2,
       "pickup": "Surabaya Airport Terminal 2 SQ8596",
       "pickup_time": "09:50:00",
@@ -84,23 +84,11 @@
         {
           "day": 3,
           "title": "Day 3",
-          "itinerary": "Tumpak Sewu - Bondowoso",
-          "activity": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
-        },
-        {
-          "day": 4,
-          "title": "Day 4",
-          "itinerary": "Ijen Crater - Ketapang - Bali",
-          "activity": "Check out from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Depart to Ketapang - take ferry to Gilimanuk Harbour - End Program."
+          "itinerary": "Tumpak Sewu - Bali",
+          "activity": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - Depart to Ketapang - take ferry to Gilimanuk Harbour - End Program."
         }
       ],
       "accommodations": [
-        {
-          "day": 3,
-          "name": "Riverside Homestay",
-          "banner": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/riverside.png",
-          "rooms": "Deluxe Double (1)"
-        },
         {
           "day": 1,
           "name": "Joglo Kecombrang Bromo",
@@ -116,7 +104,7 @@
       ],
       "addons": [
         {
-          "id": 759,
+          "id": 815,
           "name": "PADANGBAY",
           "qty": 1,
           "price": 1050000,
@@ -124,15 +112,15 @@
         }
       ],
       "finance": {
-        "grand_total": 10150000,
+        "grand_total": 8190000,
         "total_addons": 1050000,
         "dp_amount": 2030000,
-        "balance": 8120000,
-        "paid_amount": 2030000,
+        "balance": 0,
+        "paid_amount": 8190000,
         "due_date": "2026-07-19 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link": "https://checkout.xendit.co/web/6a9d2111ca1be0955a140f16",
+        "balance_payment_method": "cc",
+        "payment_link": "https://checkout.xendit.co/web/6a9e84f106764cb19dabfa9f",
         "pending_upload_proof": false,
         "uploaded_payment_proof": null,
         "payment_history": [
@@ -143,6 +131,22 @@
             "reference": "https://checkout.xendit.co/web/6a5b1d215caff8383b487740",
             "method": "Debit/Credit Card",
             "created_at": "2026-07-18 13:32:35"
+          },
+          {
+            "id": 928,
+            "nominal": 5110000,
+            "description": "Payment (Paid in Full)",
+            "reference": "https://checkout.xendit.co/web/6a9e84f106764cb19dabfa9f",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-07 16:36:32"
+          },
+          {
+            "id": 929,
+            "nominal": 1050000,
+            "description": "Payment Add On",
+            "reference": "https://checkout.xendit.co/web/6a9e84f106764cb19dabfa9f",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-07 16:36:37"
           }
         ]
       },
