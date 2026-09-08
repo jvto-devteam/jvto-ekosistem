@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "jvto/schema-route-groups/v1",
+  "scope": "ekosistem-artifact",
+  "measuredAt": "2026-09-08",
+  "notes": [
+    "SCOPE IS THE ARTIFACT, NOT THE RENDERED PAGE. Every rule here is asserted against 5-experience-engine/json-ld/pages/*.schema-output.json. The rendered page carries MORE nodes: jvto-web injects them via PageJsonLdCombined. Those are recorded per group under webAssembledTypes as data only, never enforced here. Enforcing them against the live page belongs to T04.",
+    "Measured 2026-09-08 over all 299 artifacts, not sampled: 299/299 classified, 0 unclassified, 0 ambiguous. Group route counts below are that measurement.",
+    "The backlog's example contract for why-jvto/reviews-detail required WebPage, WebSite, BreadcrumbList, Product and Review. Measured, the artifact carries exactly two nodes (#organization, #product), and even the LIVE page adds only WebPage and WebSite - no BreadcrumbList, no Review. The example was a structure illustration; these values are the measurement.",
+    "requiredTypes counts NODES, not type tokens. One node typed [Organization, TravelAgency, LocalBusiness] satisfies all three names and counts as ONE node for each - which is why all three can be singletons at the same time.",
+    "forbiddenTypes carries WebSite and BreadcrumbList on every enforced group. Neither appears in any artifact today, but absence is not the reason: jvto-web owns /#website and the page-level BreadcrumbList, so an artifact that started emitting either would produce the duplicate @id that composeGraph() and checkNoDuplicateSingletons() both exist to prevent. T07 owns BreadcrumbList; T06 owns the /#website node."
+  ],
+  "classification": {
+    "note": "Ordered, first match wins. Rule 7 of the backlog's coding rules: every exception lives in this data, never as an `if (route === ...)` in the validator. Verified 2026-09-08 to classify all 299 artifact routes with zero unclassified and zero ambiguous matches.",
+    "rules": [
+      { "group": "why-jvto/reviews-detail", "pattern": "^/why-jvto/reviews/[^/]+$" },
+      { "group": "why-jvto/crew-detail", "pattern": "^/why-jvto/our-team/[^/]+$" },
+      { "group": "tours/from-bali-detail", "pattern": "^/tours/from-bali/[^/]+$" },
+      { "group": "tours/from-surabaya-detail", "pattern": "^/tours/from-surabaya/[^/]+$" },
+      { "group": "tours", "pattern": "^/tours(/from-bali|/from-surabaya)?$" },
+      { "group": "destinations/detail", "pattern": "^/destinations/[^/]+$" },
+      { "group": "destinations", "pattern": "^/destinations$" },
+      { "group": "travel-guide/detail", "pattern": "^/travel-guide/[^/]+$" },
+      { "group": "travel-guide", "pattern": "^/travel-guide$" },
+      { "group": "verify-jvto/detail", "pattern": "^/verify-jvto/[^/]+$" },
+      { "group": "verify-jvto", "pattern": "^/verify-jvto$" },
+      { "group": "policy/detail", "pattern": "^/policy/[^/]+$" },
+      { "group": "policy", "pattern": "^/policy$" },
+      { "group": "blog/detail", "pattern": "^/blog/[^/]+$" },
+      { "group": "blog", "pattern": "^/blog$" },
+      { "group": "markets/detail", "pattern": "^/markets/[^/]+$" },
+      { "group": "isic", "pattern": "^/isic/[^/]+$" },
+      { "group": "contact", "pattern": "^/contact$" },
+      { "group": "entity", "pattern": "^/entity$" },
+      { "group": "home", "pattern": "^/$" },
+      { "group": "why-jvto", "pattern": "^/why-jvto(/[^/]+)?$" }
+    ]
+  },
+  "groups": {
+    "home": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 1,
+      "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#faq", "#organization"],
+      "webAssembledTypes": {
+        "sampledRoute": "/",
+        "types": ["BreadcrumbList", "DefinedTerm", "GovernmentService", "Person", "Physician", "Service", "WebApplication", "WebSite"]
+      }
+    },
+    "contact": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 1,
+      "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#organization"],
+      "webAssembledTypes": { "sampledRoute": "/contact", "types": ["BreadcrumbList", "WebSite"] }
+    },
+    "isic": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 1,
+      "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#organization"],
+      "webAssembledTypes": { "sampledRoute": "/isic/student-package", "types": ["BreadcrumbList", "ItemList", "WebSite"] }
+    },
+    "markets/detail": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 2,
+      "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#faq", "#organization"],
+      "webAssembledTypes": { "sampledRoute": "/markets/singapore", "types": ["BreadcrumbList", "ItemList", "Place", "WebSite"] }
+    },
+    "entity": {
+      "enforcement": "not-enforced-here",
+      "routeCount": 0,
+      "reason": "Web-owned. Ekosistem generates no artifact for /entity and holds no source file for it either. Verified from production markup by T02, not inferred from the manifest's silence: https://javavolcano-touroperator.com/entity serves 2 application/ld+json blocks, 17 nodes, types CollectionPage + GovernmentOrganization + Organization (re-measured 2026-09-08). It carries neither WebSite nor BreadcrumbList, which is the audit's C006 finding. Enforcing this group needs the live page, so it belongs to T04 and T06.",
+      "requiredTypes": [],
+      "optionalTypes": [],
+      "singletonTypes": [],
+      "forbiddenTypes": [],
+      "requiredIdFragments": [],
+      "webAssembledTypes": { "sampledRoute": "/entity", "types": ["CollectionPage", "GovernmentOrganization", "Organization"] }
+    },
+    "blog": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 1,
+      "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#organization"],
+      "webAssembledTypes": { "sampledRoute": "/blog", "types": ["BreadcrumbList", "WebSite"] }
+    },
+    "blog/detail": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 3,
+      "requiredTypes": ["Article", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["Article", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#organization"],
+      "note": "The Article node carries the #webpage fragment, not an #article one. Recorded as measured rather than normalised: renaming a published @id is a live-output change and is out of T03's scope.",
+      "webAssembledTypes": {
+        "sampledRoute": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+        "types": ["BlogPosting", "BreadcrumbList", "WebSite"]
+      }
+    },
+    "destinations": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 1,
+      "requiredTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#faq", "#organization"],
+      "note": "The artifact's FAQPage node does NOT reach the rendered page (measured live 2026-09-08). Recorded here as required because it IS in the artifact and this contract governs the artifact; the gap between artifact and page is a T04 finding, not a reason to under-declare what the generator produces.",
+      "webAssembledTypes": { "sampledRoute": "/destinations", "types": ["BreadcrumbList", "WebSite"] }
+    },
+    "destinations/detail": {
+      "enforcement": "not-enforced-here",
+      "routeCount": 0,
+      "reason": "Web-owned. The manifest shows 0/5, and absence alone would not distinguish 'web assembles it' from 'the generator is unfinished' - ekosistem DOES hold destination-knowledge/*.content.json source for all five. T02 settled it from production markup: /destinations/mount-bromo serves a full graph jvto-web assembles (re-measured 2026-09-08: 8 nodes, ItemList, Report, SpecialAnnouncement, TouristAttraction, WebPage, WebSite, BreadcrumbList, Organization). Belongs to T04.",
+      "requiredTypes": [],
+      "optionalTypes": [],
+      "singletonTypes": [],
+      "forbiddenTypes": [],
+      "requiredIdFragments": [],
+      "webAssembledTypes": {
+        "sampledRoute": "/destinations/mount-bromo",
+        "types": ["BreadcrumbList", "ItemList", "LocalBusiness", "Organization", "Report", "SpecialAnnouncement", "TouristAttraction", "TravelAgency", "WebPage", "WebSite"]
+      }
+    },
+    "tours": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 3,
+      "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#organization"],
+      "note": "The artifact emits WebPage; the live page emits CollectionPage at the same #webpage id instead. Artifact-side value recorded here; the divergence is a T04 finding.",
+      "webAssembledTypes": { "sampledRoute": "/tours", "types": ["BreadcrumbList", "CollectionPage", "FAQPage", "ItemList", "WebSite"] }
+    },
+    "tours/from-bali-detail": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 4,
+      "requiredTypes": ["TouristTrip", "AggregateOffer", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["AggregateOffer", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#tour", "#aggregateOffer", "#organization"],
+      "note": "TouristTrip is deliberately NOT a singleton: measured 4..6 nodes across the four routes (one #tour plus one #day-N per itinerary day). Pinning an exact count would fail the moment a package gains a day.",
+      "webAssembledTypes": {
+        "sampledRoute": "/tours/from-bali/bromo-ijen-3d2n",
+        "types": ["BreadcrumbList", "FAQPage", "Product", "Review", "WebPage", "WebSite"]
+      }
+    },
+    "tours/from-surabaya-detail": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 13,
+      "requiredTypes": ["TouristTrip", "AggregateOffer", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["AggregateOffer", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#tour", "#aggregateOffer", "#organization"],
+      "note": "TouristTrip measured 2..7 nodes across the thirteen routes. Same reasoning as from-bali.",
+      "webAssembledTypes": {
+        "sampledRoute": "/tours/from-surabaya/bromo-2d1n",
+        "types": ["BreadcrumbList", "FAQPage", "Product", "WebPage", "WebSite"]
+      }
+    },
+    "travel-guide": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 1,
+      "requiredTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#faq", "#organization"],
+      "webAssembledTypes": { "sampledRoute": "/travel-guide", "types": ["BreadcrumbList", "ItemList", "WebSite"] }
+    },
+    "travel-guide/detail": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 11,
+      "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": ["Article", "FAQPage"],
+      "singletonTypes": ["WebPage", "Article", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#organization"],
+      "note": "Article present on 2 of 11 routes and FAQPage on 8 of 11, so both are optional, not required. Declaring either required would fail the majority of the group; declaring FAQPage forbidden would fail the other eight.",
+      "webAssembledTypes": { "sampledRoute": "/travel-guide/mount-bromo-logistics", "types": ["BreadcrumbList", "WebSite"] }
+    },
+    "policy": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 1,
+      "requiredTypes": ["CollectionPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["CollectionPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#organization"],
+      "webAssembledTypes": { "sampledRoute": "/policy", "types": ["BreadcrumbList", "ItemList", "WebSite"] }
+    },
+    "policy/detail": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 3,
+      "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#organization"],
+      "webAssembledTypes": {
+        "sampledRoute": "/policy/booking-payment-cancellation",
+        "types": ["BreadcrumbList", "SpecialAnnouncement", "WebSite"]
+      }
+    },
+    "verify-jvto": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 1,
+      "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#faq", "#organization"],
+      "webAssembledTypes": {
+        "sampledRoute": "/verify-jvto",
+        "types": ["Book", "BreadcrumbList", "CollectionPage", "EducationalOccupationalCredential", "HowTo", "MedicalBusiness", "Person", "Physician", "WebSite"]
+      }
+    },
+    "verify-jvto/detail": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 4,
+      "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": ["GovernmentService"],
+      "singletonTypes": ["WebPage", "FAQPage", "GovernmentService", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#faq", "#organization"],
+      "note": "GovernmentService appears on 1 of 4 routes (/verify-jvto/police-safety, id #police-authority). Optional, singleton where present.",
+      "webAssembledTypes": {
+        "sampledRoute": "/verify-jvto/police-safety",
+        "types": ["BreadcrumbList", "DigitalDocument", "ItemList", "WebSite"]
+      }
+    },
+    "why-jvto": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 6,
+      "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": ["Review"],
+      "singletonTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#faq", "#organization"],
+      "note": "Review is optional and explicitly NOT a singleton: it appears on 1 of the 6 routes (/why-jvto/reviews) as 217 nodes with #review-<id> fragments. 217 and not 231 because 14 records in reviews.json carry an empty review text and the generator omits them - consistent with G3 (empty data is not rendered). Those 14 still have their own permalink, which is why why-jvto/reviews-detail is 231.",
+      "webAssembledTypes": { "sampledRoute": "/why-jvto", "types": ["BreadcrumbList", "WebSite"] }
+    },
+    "why-jvto/crew-detail": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 11,
+      "requiredTypes": ["ProfilePage", "Person", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["ProfilePage", "Person", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#person", "#organization"],
+      "note": "11 routes, matching the 11 published crew records. G2 keeps the 3 unpublished crew out of render, feed and JSON-LD alike; a 12th route appearing here would be a G2 violation, not growth.",
+      "webAssembledTypes": { "sampledRoute": "/why-jvto/our-team/anjas", "types": ["BreadcrumbList", "WebSite"] }
+    },
+    "why-jvto/reviews-detail": {
+      "enforcement": "ekosistem-artifact",
+      "routeCount": 231,
+      "requiredTypes": ["Product", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": [],
+      "singletonTypes": ["Product", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList", "FAQPage"],
+      "requiredIdFragments": ["#product", "#organization"],
+      "note": "Exactly two nodes on all 231 routes. FAQPage is forbidden here on top of the two global forbids: a review permalink answers no question, and the backlog named this forbid explicitly. Production is three routes behind at 228 - a deployment lag tracked as SITEMAP_PRODUCTION_LAG_REVIEWS, not an artifact defect.",
+      "webAssembledTypes": { "sampledRoute": "/why-jvto/reviews/100", "types": ["WebPage", "WebSite"] }
+    }
+  }
+}

@@ -3,9 +3,15 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { validateArtifacts } from "./lib/validate-route-schema-contract.mjs";
+
 const ROOT = process.cwd();
 const PAGES_DIR = "5-experience-engine/json-ld/pages";
 const ROUTE_INDEX_PATH = "5-experience-engine/manifests/route-output-index.json";
+// T03. Per-group schema contract. Judged against the artifacts read below, never
+// against rendered HTML — the contract's own `scope` field says so, and the
+// per-group `webAssembledTypes` it records are deliberately not read here.
+const SCHEMA_GROUPS_PATH = "5-experience-engine/contracts/schema-route-groups.json";
 const INTERNAL_ID_PREFIX = "https://javavolcano-touroperator.com/";
 const EXTERNAL_ENTITIES_PATH = "1-knowledge-and-evidence-core/organization-identity/external-entities.json";
 const PEOPLE_PATH = "1-knowledge-and-evidence-core/people-and-crew/people.json";
@@ -258,6 +264,9 @@ async function main() {
   ]);
   const files = (await readdir(path.join(ROOT, PAGES_DIR))).filter((file) => file.endsWith(".json"));
   let allViolations = [];
+  // Collected once and reused by the T03 group contract below, so the 299 files
+  // are read and parsed exactly once rather than twice.
+  const artifacts = [];
 
   for (const file of files) {
     const raw = await readFile(path.join(ROOT, PAGES_DIR, file), "utf8");
@@ -273,9 +282,23 @@ async function main() {
       ...checkOrganizationIdentity(graph, route),
       ...checkTouristTripConfidence(source, route)
     );
+
+    artifacts.push({ route, nodes: Array.isArray(graph?.["@graph"]) ? graph["@graph"] : [] });
   }
 
   allViolations.push(...(await checkRouteIndexSync(PAGES_DIR, ROUTE_INDEX_PATH)));
+
+  const contract = JSON.parse(await readFile(path.join(ROOT, SCHEMA_GROUPS_PATH), "utf8"));
+  const groupResult = validateArtifacts({ artifacts, contract });
+  allViolations.push(...groupResult.violations);
+
+  // REVIEW lines never touch the exit code: an undeclared type means the contract
+  // has not caught up with the generator, which is something to look at, not a
+  // failure. Printed before the pass/fail branch so a green run still shows them.
+  if (groupResult.reviews.length > 0) {
+    console.log(`REVIEW: ${groupResult.reviews.length} undeclared type occurrence(s)`);
+    groupResult.reviews.forEach((line) => console.log(`  ? ${line}`));
+  }
 
   if (allViolations.length > 0) {
     console.log(`FAILED: ${allViolations.length} violation(s)`);
@@ -283,7 +306,16 @@ async function main() {
     process.exit(1);
   }
 
+  const groupNames = Object.keys(contract.groups);
+  const enforced = groupNames.filter((name) => contract.groups[name].enforcement !== "not-enforced-here");
+  const classified = groupResult.classified.reduce((sum, [, count]) => sum + count, 0);
+
   console.log(`OK: ${files.length} routes validated, 0 violations`);
+  console.log(
+    `OK: ${groupNames.length} groups in contract ` +
+      `(${enforced.length} enforced here, ${groupNames.length - enforced.length} web-owned), ` +
+      `${classified}/${files.length} routes classified`
+  );
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
