@@ -268,18 +268,19 @@
       "singletonTypes": ["ProfilePage", "Person", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
       "requiredIdFragments": ["#webpage", "#person", "#organization"],
-      "note": "11 routes, matching the 11 published crew records. G2 keeps the 3 unpublished crew out of render, feed and JSON-LD alike; a 12th route appearing here would be a G2 violation, not growth.",
+      "note": "11 routes, matching the 11 published crew records. G2 keeps the 3 unpublished crew out of render, feed and JSON-LD alike. Kept as an exact count rather than a floor on purpose: crew records change only when a person publishes one, so a 12th route should stop and be acknowledged - it is either a deliberate publication or an unpublished record leaking past G2, and only a human can say which.",
       "webAssembledTypes": { "sampledRoute": "/why-jvto/our-team/anjas", "types": ["BreadcrumbList", "WebSite"] }
     },
     "why-jvto/reviews-detail": {
       "enforcement": "ekosistem-artifact",
       "routeCount": 231,
+      "countRule": "floor",
       "requiredTypes": ["Product", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
       "singletonTypes": ["Product", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList", "FAQPage"],
       "requiredIdFragments": ["#product", "#organization"],
-      "note": "Exactly two nodes on all 231 routes. FAQPage is forbidden here on top of the two global forbids: a review permalink answers no question, and the backlog named this forbid explicitly. Production is three routes behind at 228 - a deployment lag tracked as SITEMAP_PRODUCTION_LAG_REVIEWS, not an artifact defect.",
+      "note": "Exactly two nodes per route. FAQPage is forbidden here on top of the two global forbids: a review permalink answers no question, and the backlog named this forbid explicitly. routeCount is a FLOOR, not an equality - this is the one group whose artifacts an automated sync writes. sync-google-reviews.yml runs `npm run validate:schema` and then commits why-jvto__reviews__*.schema-output.json in the same job, so an exact count would make every genuinely new Google review fail the workflow that produced it. Measured 2026-09-08: authored at 231, and a sync twenty minutes later brought 233. 231 stays as the floor deliberately - raising it on every sync would be maintenance with no signal. Production trails at 228, a deployment lag tracked as SITEMAP_PRODUCTION_LAG_REVIEWS.",
       "webAssembledTypes": { "sampledRoute": "/why-jvto/reviews/100", "types": ["WebPage", "WebSite"] }
     }
   }

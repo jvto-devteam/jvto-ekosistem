@@ -90,6 +90,12 @@ export function checkContractIntegrity(contract) {
       violations.push(`contract: group "${name}" is defined but no classification rule can ever select it (DEAD_GROUP)`);
     }
     const spec = groups[name];
+    const countRule = spec?.countRule ?? "exact";
+    if (countRule !== "exact" && countRule !== "floor") {
+      violations.push(
+        `contract: group "${name}" has countRule "${countRule}"; expected "exact" or "floor". A typo must fail here rather than fall back to a stricter rule and go red on the next sync.`,
+      );
+    }
     const required = new Set(spec?.requiredTypes ?? []);
     for (const type of spec?.forbiddenTypes ?? []) {
       if (required.has(type)) {
@@ -180,10 +186,28 @@ export function checkGroupContract({ route, group, spec, nodes }) {
  *
  * Route coverage is checked in both directions on purpose. A route matching no
  * rule is UNCLASSIFIED; a route matching several is AMBIGUOUS; and a group whose
- * measured route count moved is EMPTY_GROUP or ROUTE_COUNT_DRIFT. The last one
+ * measured route count moved is reported per its own countRule. That last check
  * is the guard that matters most: a generator that silently stops writing 200
  * review artifacts would otherwise leave every remaining route passing and the
  * run exiting 0.
+ *
+ * TWO COUNT RULES, because two kinds of group exist:
+ *
+ *   "exact" — the default. The route set changes only when a person edits this
+ *     repo, so a change should stop and be acknowledged in the same commit.
+ *
+ *   "floor" — growth passes, shrinkage fails. For groups whose artifacts are
+ *     written by an automated sync, where exact equality is not strictness but
+ *     a self-inflicted outage: sync-google-reviews.yml runs `npm run
+ *     validate:schema` (line 64) and then commits
+ *     why-jvto__reviews__*.schema-output.json (lines 73-79), so an exact rule
+ *     makes every genuinely new review fail the very workflow that produced it.
+ *     Measured 2026-09-08: the contract was authored at 231 and a sync 20
+ *     minutes later brought 233.
+ *
+ * Same reasoning as SOURCE_FLOORS in jvto-web's validate-public-route-contract:
+ * a floor still catches the failure that actually matters, data disappearing.
+ * Lowering a floor to make a run pass is disabling the guard, not maintaining it.
  */
 export function validateArtifacts({ artifacts, contract }) {
   const violations = [...checkContractIntegrity(contract)];
@@ -217,6 +241,14 @@ export function validateArtifacts({ artifacts, contract }) {
     const declared = spec?.routeCount;
     if (typeof declared !== "number") {
       violations.push(`contract: group "${name}" declares no numeric routeCount`);
+      continue;
+    }
+    if ((spec?.countRule ?? "exact") === "floor") {
+      if (actual < declared) {
+        violations.push(
+          `- [${name}] ROUTE_COUNT_BELOW_FLOOR: expected at least ${declared} artifact routes, actual ${actual}. Growth is allowed for this group; shrinkage is not. Find out what stopped writing before lowering the floor.`,
+        );
+      }
       continue;
     }
     if (actual !== declared) {

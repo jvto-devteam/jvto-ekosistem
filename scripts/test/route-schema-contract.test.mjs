@@ -272,6 +272,71 @@ const miniContract = {
   assert.ok(drift[0].includes("expected 1 artifact routes, actual 0"));
 }
 
+// countRule "floor": growth passes. This is the case an exact count got wrong —
+// sync-google-reviews.yml runs validate:schema and then commits new
+// why-jvto__reviews__*.schema-output.json files in the same job, so equality
+// would make every new Google review fail the workflow that produced it.
+{
+  const floorContract = {
+    classification: { rules: [{ group: "why-jvto/reviews-detail", pattern: "^/why-jvto/reviews/[^/]+$" }] },
+    groups: { "why-jvto/reviews-detail": { ...reviewDetailSpec, routeCount: 1, countRule: "floor" } },
+  };
+  const { violations } = validateArtifacts({
+    artifacts: [
+      { route: "/why-jvto/reviews/100", nodes: [ORG, PRODUCT] },
+      { route: "/why-jvto/reviews/101", nodes: [ORG, { ...PRODUCT, "@id": "https://x/why-jvto/reviews/101#product" }] },
+      { route: "/why-jvto/reviews/102", nodes: [ORG, { ...PRODUCT, "@id": "https://x/why-jvto/reviews/102#product" }] },
+    ],
+    contract: floorContract,
+  });
+  assert.deepEqual(violations, [], "3 routes against a floor of 1 must pass");
+}
+
+// countRule "floor": shrinkage still fails. A floor is not a disabled check —
+// data disappearing is the failure it exists to catch.
+{
+  const floorContract = {
+    classification: { rules: [{ group: "why-jvto/reviews-detail", pattern: "^/why-jvto/reviews/[^/]+$" }] },
+    groups: { "why-jvto/reviews-detail": { ...reviewDetailSpec, routeCount: 5, countRule: "floor" } },
+  };
+  const { violations } = validateArtifacts({
+    artifacts: [{ route: "/why-jvto/reviews/100", nodes: [ORG, PRODUCT] }],
+    contract: floorContract,
+  });
+  const below = violations.filter((v) => v.includes("ROUTE_COUNT_BELOW_FLOOR"));
+  assert.equal(below.length, 1);
+  assert.ok(below[0].includes("expected at least 5 artifact routes, actual 1"));
+  assert.equal(violations.filter((v) => v.includes("ROUTE_COUNT_DRIFT")).length, 0, "a floor group must not also report exact drift");
+}
+
+// countRule defaults to "exact" when the field is absent, so adding the feature
+// changed nothing for the eighteen groups that did not opt in.
+{
+  const { violations } = validateArtifacts({
+    artifacts: [
+      { route: "/why-jvto/reviews/100", nodes: [ORG, PRODUCT] },
+      { route: "/why-jvto/reviews/101", nodes: [ORG, { ...PRODUCT, "@id": "https://x/why-jvto/reviews/101#product" }] },
+    ],
+    contract: miniContract,
+  });
+  assert.ok(
+    violations.some((v) => v.includes("ROUTE_COUNT_DRIFT") && v.includes("expected 1 artifact routes, actual 2")),
+    "no countRule means exact, and 2 against 1 must still fail",
+  );
+}
+
+// A misspelled countRule must fail loudly. Falling back to "exact" on a typo
+// would silently restore the very outage this change removes.
+{
+  const violations = checkContractIntegrity({
+    classification: { rules: [{ group: "a", pattern: "^/a$" }] },
+    groups: { a: { routeCount: 1, countRule: "Floor" } },
+  });
+  assert.equal(violations.length, 1);
+  assert.ok(violations[0].includes('countRule "Floor"'));
+  assert.ok(violations[0].includes('expected "exact" or "floor"'));
+}
+
 // End to end: a group declaring no numeric routeCount is itself a violation, so
 // the drift guard cannot be disabled by simply deleting the field.
 {
