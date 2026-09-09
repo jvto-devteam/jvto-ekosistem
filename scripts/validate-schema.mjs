@@ -50,11 +50,27 @@ async function loadPeopleIds() {
         ids.add(`${site}/why-jvto/our-team/${member.code}#person`);
       }
     }
-    // The founder's node is built by jvto-web (entityGraph.ts) and merged into
-    // the same combined @graph at render time, so the Organization's `founder`
-    // edge resolves there. It only looks dangling here because this check reads
-    // one ekosistem file in isolation — the same reason the PDP `#webpage`
-    // reference is exempted above.
+    // The founder's node is built by jvto-web (entityGraph.ts). This exemption
+    // stays, but its original justification was wrong and is corrected here
+    // rather than deleted, because it is the reason a real defect went unseen
+    // for three weeks.
+    //
+    // It used to read: "merged into the same combined @graph at render time, so
+    // the Organization's `founder` edge resolves there. It only looks dangling
+    // here because this check reads one ekosistem file in isolation."
+    //
+    // Measured 2026-09-09 against the live sitemap, before the fix: of the 23
+    // routes where this @id appeared, it resolved on 2 — `/` and `/verify-jvto`
+    // — and dangled on the other 21. There was no global injection. jvto-web's
+    // own docs named `(website)/layout.tsx` as the injection point; that file
+    // emits no JSON-LD at all.
+    //
+    // Since jvto-web `T04_FIX_DANGLING_FOUNDER_REFS`, resolveGlobalEntityNodes()
+    // appends the definition to any page that references it, so the edge now
+    // does resolve on the rendered page. The exemption is therefore correct
+    // NOW — but it is correct because of a fix, not because reading one file in
+    // isolation was ever the whole story. Verify with
+    // `npm run audit:website-live`, not from this comment.
     ids.add(`${site}/#agung-sambuko`);
     return ids;
   } catch {
