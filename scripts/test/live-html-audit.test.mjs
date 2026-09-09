@@ -9,6 +9,7 @@
 import assert from "node:assert/strict";
 import {
   collectDanglingIds,
+  collectDefinedIds,
   collectNodes,
   collectReferences,
   decodeHtmlEntities,
@@ -208,6 +209,75 @@ const ldScript = (json) =>
     ).blocks,
   );
   assert.deepEqual(collectDanglingIds(nodes, { origin: ORIGIN }), []);
+}
+
+// A NESTED node still defines its @id. Verbatim shape of the live
+// /why-jvto/reviews/62 graph, fetched 2026-09-10: four top-level nodes, the
+// Review carried inside Product.review, and WebPage.mainEntity pointing at it.
+//
+// Before collectDefinedIds() existed, `defined` was built from top-level nodes
+// only, so this returned [".../#review-62"] — on all 233 review detail routes,
+// growing by one with every Google Maps review that syncs. A phantom finding
+// that no code change could clear is worse than no check at all.
+{
+  const nodes = collectNodes(
+    extractJsonLdBlocks(
+      ldScript({
+        "@graph": [
+          { "@id": `${ORIGIN}/#organization`, "@type": ["Organization", "TravelAgency"] },
+          { "@id": `${ORIGIN}/#website`, "@type": "WebSite" },
+          {
+            "@id": `${ORIGIN}/why-jvto/reviews/62#webpage`,
+            "@type": "WebPage",
+            mainEntity: { "@id": `${ORIGIN}/#review-62` },
+          },
+          {
+            "@id": `${ORIGIN}/why-jvto/reviews/62#product`,
+            "@type": "Product",
+            review: {
+              "@id": `${ORIGIN}/#review-62`,
+              "@type": "Review",
+              reviewBody: "Great trip.",
+              itemReviewed: { "@id": `${ORIGIN}/#organization` },
+            },
+          },
+        ],
+      }),
+    ).blocks,
+  );
+  const opts = { origin: ORIGIN, pageUrl: `${ORIGIN}/why-jvto/reviews/62` };
+  assert.deepEqual(collectDanglingIds(nodes, opts), []);
+  assert.ok(collectDefinedIds(nodes).has(`${ORIGIN}/#review-62`));
+
+  // CONTROL 1 — the old rule, reconstructed. If this ever stops reporting the
+  // reference, the fixture has drifted and the test above proves nothing.
+  const topLevelOnly = new Set(nodes.map((n) => n["@id"]));
+  assert.equal(topLevelOnly.has(`${ORIGIN}/#review-62`), false);
+
+  // CONTROL 2 — collectNodes() must NOT have widened. typeCounts feeds the T03
+  // contract; a nested Review counted as a page-level node would move every
+  // singleton and forbidden-type check on every route.
+  assert.equal(nodes.length, 4);
+  assert.equal(countNodesByType(nodes).get("Review") ?? 0, 0);
+}
+
+// A nested node that is only a REFERENCE defines nothing. Without this, every
+// reference would resolve itself and the check would never fire again.
+{
+  const nodes = collectNodes(
+    extractJsonLdBlocks(
+      ldScript({
+        "@graph": [
+          {
+            "@id": `${ORIGIN}/x#webpage`,
+            "@type": "WebPage",
+            mainEntity: { "@id": `${ORIGIN}/#review-99`, "@type": "Review" },
+          },
+        ],
+      }),
+    ).blocks,
+  );
+  assert.deepEqual(collectDanglingIds(nodes, { origin: ORIGIN }), [`${ORIGIN}/#review-99`]);
 }
 
 // ---------------------------------------------------------------------------

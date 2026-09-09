@@ -113,6 +113,10 @@ export function decodeHtmlEntities(value) {
  * jvto-web's flattenNodes has the same gap plus one more: a top-level ARRAY
  * block hits its `typeof block === "object"` branch and is pushed whole as a
  * single bogus node. Both are handled here.
+ *
+ * Do NOT widen this to fix a missing definition: nested nodes still DEFINE
+ * their @id, and collectDefinedIds() is the function that sees them. This one
+ * answers "what nodes does the page present", not "what ids exist".
  */
 export function collectNodes(blocks) {
   const out = [];
@@ -239,13 +243,65 @@ export function collectReferences(nodes) {
  * A bare `https://example.org/thing` is an external entity and out of scope in
  * either reading.
  */
+/**
+ * Every `@id` this page DEFINES, at any depth — the mirror image of
+ * collectReferences(), and deliberately built from the same reference rule.
+ *
+ * WHY THIS CANNOT REUSE collectNodes(). collectNodes() stops at the top level
+ * on purpose: it feeds typeCounts, which the T03 contract judges, and counting
+ * a nested AggregateRating or Review as a page-level node would move every
+ * singleton and forbidden-type check. Definition lookup needs the opposite
+ * reach. Keeping them separate is what lets the dangling check see the whole
+ * document without disturbing the contract.
+ *
+ * THE DEFECT THIS FIXES (measured 2026-09-10). /why-jvto/reviews/62 defines
+ * `#review-62` at Product.review — a full node, 8 keys — and references it from
+ * WebPage.mainEntity. With `defined` built from top-level nodes only, that
+ * definition was invisible and the page's own reference was reported dangling.
+ * The same shape repeats on every review detail route, so the reported count
+ * grew with each Google Maps sync: 233 phantom findings that no code change
+ * could ever clear.
+ *
+ * TOP LEVEL AND NESTED ARE JUDGED DIFFERENTLY, on purpose. Every top-level node
+ * registers its @id, exactly as before — including a bare `{"@type","@id"}`
+ * stub, which collectNodes() hands over as a node and which the 2026-09-09
+ * production numbers were measured against. Nested objects apply the reference
+ * rule instead: an object whose only keys are @id/@type is a pointer, not a
+ * definition, so it is skipped. Registering those would let every reference
+ * resolve itself and the check would never fire again.
+ *
+ * The change is therefore purely additive — it can only remove dangling
+ * findings, never invent one.
+ */
+export function collectDefinedIds(nodes) {
+  const defined = new Set();
+  const seen = new Set();
+  const visit = (value, depth, isRoot) => {
+    if (depth > 64 || value === null || typeof value !== "object") return;
+    if (Array.isArray(value)) {
+      for (const item of value) visit(item, depth + 1, false);
+      return;
+    }
+    if (seen.has(value)) return;
+    seen.add(value);
+    const keys = Object.keys(value);
+    const id = value["@id"];
+    const isPointer =
+      !isRoot &&
+      typeof id === "string" &&
+      id !== "" &&
+      keys.every((k) => k === "@id" || k === "@type");
+    if (isPointer) return;
+    if (typeof id === "string" && id !== "") defined.add(id);
+    for (const key of keys) visit(value[key], depth + 1, false);
+  };
+  for (const node of nodes ?? []) visit(node, 0, true);
+  return defined;
+}
+
 export function collectDanglingIds(nodes, { origin, pageUrl } = {}) {
   if (!origin) return [];
-  const defined = new Set();
-  for (const node of nodes ?? []) {
-    const id = node?.["@id"];
-    if (typeof id === "string" && id !== "") defined.add(id);
-  }
+  const defined = collectDefinedIds(nodes);
   const trimSlash = (value) => value.replace(/\/+$/, "");
   const selfDocs = new Set([origin, `${origin}/`, trimSlash(pageUrl ?? origin), pageUrl ?? origin]);
   const dangling = new Set();
