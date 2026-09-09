@@ -20,7 +20,7 @@
       "travel_date_start": "2026-09-14",
       "travel_date_end": "2026-09-17",
       "total_pax": 2,
-      "pickup": "Bali Hotel  Casa Da Maria, Uluwatu",
+      "pickup": "Bali Hotel  Villa Casa Da Maria, Uluwatu",
       "pickup_time": "08:00:00",
       "drop": "Surabaya Airport  ",
       "drop_time": "17:00:00",
@@ -127,8 +127,8 @@
         "grand_total": 8270000,
         "total_addons": -1530000,
         "dp_amount": 1960000,
-        "balance": 6310000,
-        "paid_amount": 1960000,
+        "balance": 0,
+        "paid_amount": 8270000,
         "due_date": "2026-08-27 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
@@ -143,6 +143,22 @@
             "reference": "https://checkout.xendit.co/web/6a8de5e7b23cefaa802707fc",
             "method": "Debit/Credit Card",
             "created_at": "2026-08-26 02:00:54"
+          },
+          {
+            "id": 935,
+            "nominal": 7840000,
+            "description": "Payment (Paid in Full)",
+            "reference": "https://checkout.xendit.co/web/6a9e728d98bdc51352c904bb",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-09 11:03:06"
+          },
+          {
+            "id": 936,
+            "nominal": -1530000,
+            "description": "Payment Add On",
+            "reference": "https://checkout.xendit.co/web/6a9e728d98bdc51352c904bb",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-09 11:03:11"
           }
         ]
       },

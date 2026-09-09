@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-09-08T05:23:12.328Z",
+  "generated_at": "2026-09-09T05:25:06.355Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 94,
+  "record_count": 95,
   "records": [
     {
       "booking_id": 1622,
@@ -1152,7 +1152,7 @@
       "travel_date_end": "2026-09-17",
       "total_pax": 2,
       "logistics": {
-        "pickup": "Bali Hotel  Casa Da Maria, Uluwatu",
+        "pickup": "Bali Hotel  Villa Casa Da Maria, Uluwatu",
         "pickup_time": "08:00:00",
         "drop": "Surabaya Airport  ",
         "drop_time": "17:00:00",
@@ -1182,8 +1182,8 @@
       "travel_date_end": "2026-09-13",
       "total_pax": 2,
       "logistics": {
-        "pickup": "Bali Hotel  Moonea Guesthouse by Bukit Vista",
-        "pickup_time": "07:00:00",
+        "pickup": "Bali Hotel  Kubu Kembar Guesthouse by Bukit Vista",
+        "pickup_time": "08:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -1411,6 +1411,21 @@
         "pickup_time": "10:00:00",
         "drop": "Surabaya Hotel  Bumi Surabaya City Resort",
         "drop_time": "16:00:00",
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3837,
+      "booking_ref": "JVTO-3837",
+      "status": "booked",
+      "travel_date_start": "2026-10-20",
+      "travel_date_end": "2026-10-23",
+      "total_pax": 4,
+      "logistics": {
+        "pickup": "  ",
+        "pickup_time": null,
+        "drop": "  ",
+        "drop_time": null,
         "special_requirements_present": false
       }
     }

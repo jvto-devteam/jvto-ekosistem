@@ -5280,7 +5280,7 @@
         {
           "day": 1,
           "date": "10 Sep 2026",
-          "itinerary": "Surabaya Airport - Bondowoso",
+          "itinerary": "Surabaya Airport - Jember",
           "activity": "Surabaya",
           "destination_id": 4,
           "destination": "Surabaya"
@@ -5288,10 +5288,10 @@
         {
           "day": 2,
           "date": "11 Sep 2026",
-          "itinerary": "Ijen Crater - Papuma Beach Sunset",
-          "activity": "Ijen Crater Hike",
-          "destination_id": 2,
-          "destination": "Mount Ijen"
+          "itinerary": "Coffee and Cocoa Science Technopark - Lumajang",
+          "activity": "Coffee & Cocoa Science Technopark",
+          "destination_id": 18,
+          "destination": "Coffee & Cocoa Science Technopark"
         },
         {
           "day": 3,
@@ -5314,30 +5314,28 @@
         {
           "day": 1,
           "checkIn": "10 Sep 2026",
-          "hotelId": 34,
-          "hotel": "Riverside Homestay",
-          "rooms": [
-            {
-              "roomId": 97,
-              "roomName": "Executive Double",
-              "quantity": 1
-            }
-          ],
-          "meals": [
-            "Breakfast",
-            "Lunch",
-            "Dinner"
-          ]
-        },
-        {
-          "day": 2,
-          "checkIn": "11 Sep 2026",
           "hotelId": 33,
           "hotel": "Doho Homestay",
           "rooms": [
             {
               "roomId": 163,
               "roomName": "Deluxe Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "11 Sep 2026",
+          "hotelId": 38,
+          "hotel": "Artha Cottage",
+          "rooms": [
+            {
+              "roomId": 76,
+              "roomName": "Double",
               "quantity": 1
             }
           ],
@@ -5630,9 +5628,9 @@
       "pickup": {
         "meetingPoint": "Bali Hotel",
         "arrival": null,
-        "value": "Moonea Guesthouse by Bukit Vista",
-        "time": "07:00",
-        "text": "Bali Hotel  Moonea Guesthouse by Bukit Vista",
+        "value": "Kubu Kembar Guesthouse by Bukit Vista",
+        "time": "08:00",
+        "text": "Bali Hotel  Kubu Kembar Guesthouse by Bukit Vista",
         "complete": true
       },
       "dropoff": {
@@ -6054,18 +6052,18 @@
         {
           "day": 3,
           "date": "14 Sep 2026",
-          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bondowoso",
-          "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
+          "itinerary": "Bromo Sunrise - Bromo Area",
+          "activity": "Bromo Sunrise Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
         },
         {
           "day": 4,
           "date": "15 Sep 2026",
-          "itinerary": "Ijen Crater - Bondowoso",
-          "activity": "Ijen Crater Hike",
-          "destination_id": 2,
-          "destination": "Mount Ijen"
+          "itinerary": "Madakaripura Waterfall - Surabaya City",
+          "activity": "Madakaripura Waterfall Tour",
+          "destination_id": 6,
+          "destination": "Madakaripura Waterfall"
         },
         {
           "day": 5,
@@ -6100,8 +6098,8 @@
           "hotel": "Manis Ae Cabin & Resto Bromo",
           "rooms": [
             {
-              "roomId": 241,
-              "roomName": "Standart Without Balcony Twin - Weekend",
+              "roomId": 180,
+              "roomName": "Single Cabin Twin - Weekday",
               "quantity": 3
             }
           ],
@@ -6112,24 +6110,17 @@
         {
           "day": 3,
           "checkIn": "14 Sep 2026",
-          "hotelId": 34,
-          "hotel": "Riverside Homestay",
+          "hotelId": 60,
+          "hotel": "Manis Ae Cabin & Resto Bromo",
           "rooms": [
             {
-              "roomId": 94,
-              "roomName": "Emerald Double",
-              "quantity": 2
-            },
-            {
-              "roomId": 88,
-              "roomName": "Platinum Double",
-              "quantity": 1
+              "roomId": 180,
+              "roomName": "Single Cabin Twin - Weekday",
+              "quantity": 3
             }
           ],
           "meals": [
-            "Breakfast",
-            "Lunch",
-            "Dinner"
+            "Breakfast"
           ]
         },
         {
@@ -6194,8 +6185,8 @@
       },
       "payment": {
         "paid": 0,
-        "invoiceTotal": 26581000,
-        "balance": 26581000,
+        "invoiceTotal": 26011000,
+        "balance": 26011000,
         "paymentMethod": null,
         "history": []
       },
@@ -7205,9 +7196,9 @@
         "country": "Germany (Deutschland)"
       },
       "payment": {
-        "paid": 2000000,
+        "paid": 10000000,
         "invoiceTotal": 10000000,
-        "balance": 8000000,
+        "balance": 0,
         "paymentMethod": "cash",
         "history": [
           {
@@ -7217,6 +7208,22 @@
             "method": "Debit/Credit Card",
             "description": "Down Payment",
             "date": "20 May 26 02:36"
+          },
+          {
+            "id": 932,
+            "amount": 7100000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment (Paid in Full)",
+            "date": "08 Sep 26 16:46"
+          },
+          {
+            "id": 933,
+            "amount": 900000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment Add On",
+            "date": "08 Sep 26 16:46"
           }
         ]
       },
@@ -7229,7 +7236,7 @@
         "hasHotels": true,
         "hasPaymentHistory": true,
         "hasNotes": false,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -7769,9 +7776,9 @@
       "pickup": {
         "meetingPoint": "Bali Hotel",
         "arrival": null,
-        "value": "Casa Da Maria, Uluwatu",
+        "value": "Villa Casa Da Maria, Uluwatu",
         "time": "08:00",
-        "text": "Bali Hotel  Casa Da Maria, Uluwatu",
+        "text": "Bali Hotel  Villa Casa Da Maria, Uluwatu",
         "complete": true
       },
       "dropoff": {
@@ -7903,9 +7910,9 @@
         "country": "Spain (España)"
       },
       "payment": {
-        "paid": 1960000,
+        "paid": 8270000,
         "invoiceTotal": 8270000,
-        "balance": 6310000,
+        "balance": 0,
         "paymentMethod": null,
         "history": [
           {
@@ -7915,6 +7922,22 @@
             "method": "Debit/Credit Card",
             "description": "Down Payment",
             "date": "26 Aug 26 02:00"
+          },
+          {
+            "id": 935,
+            "amount": 7840000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment (Paid in Full)",
+            "date": "09 Sep 26 11:03"
+          },
+          {
+            "id": 936,
+            "amount": -1530000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment Add On",
+            "date": "09 Sep 26 11:03"
           }
         ]
       },
@@ -7927,7 +7950,7 @@
         "hasHotels": true,
         "hasPaymentHistory": true,
         "hasNotes": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -8298,7 +8321,7 @@
         {
           "day": 1,
           "date": "16 Sep 2026",
-          "itinerary": "Surabaya Airport - Bondowoso",
+          "itinerary": "Surabaya Airport - Bromo Area",
           "activity": "Surabaya",
           "destination_id": 4,
           "destination": "Surabaya"
@@ -8306,32 +8329,48 @@
         {
           "day": 2,
           "date": "17 Sep 2026",
+          "itinerary": "Bromo Sunrise - Bondowoso",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        },
+        {
+          "day": 3,
+          "date": "18 Sep 2026",
           "itinerary": "Ijen Crater - Papuma Beach Sunset",
           "activity": "Ijen Crater Hike",
           "destination_id": 2,
           "destination": "Mount Ijen"
         },
         {
-          "day": 3,
-          "date": "18 Sep 2026",
-          "itinerary": "Tumpak Sewu - Bromo Area",
+          "day": 4,
+          "date": "19 Sep 2026",
+          "itinerary": "Tumpak Sewu - Surabaya Hotel",
           "activity": "Tumpak Sewu Waterfall Tour",
           "destination_id": 7,
           "destination": "Tumpak Sewu Waterfall"
-        },
-        {
-          "day": 4,
-          "date": "19 Sep 2026",
-          "itinerary": "Bromo Sunrise - Surabaya Hotel",
-          "activity": "Bromo Sunrise Tour",
-          "destination_id": 1,
-          "destination": "Mount Bromo"
         }
       ],
       "hotels": [
         {
           "day": 1,
           "checkIn": "16 Sep 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 24,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "17 Sep 2026",
           "hotelId": 1,
           "hotel": "Baratha Hotel and Resto",
           "rooms": [
@@ -8347,30 +8386,14 @@
           ]
         },
         {
-          "day": 2,
-          "checkIn": "17 Sep 2026",
+          "day": 3,
+          "checkIn": "18 Sep 2026",
           "hotelId": 33,
           "hotel": "Doho Homestay",
           "rooms": [
             {
               "roomId": 163,
               "roomName": "Deluxe Double",
-              "quantity": 1
-            }
-          ],
-          "meals": [
-            "Breakfast"
-          ]
-        },
-        {
-          "day": 3,
-          "checkIn": "18 Sep 2026",
-          "hotelId": 11,
-          "hotel": "Joglo Kecombrang Bromo",
-          "rooms": [
-            {
-              "roomId": 24,
-              "roomName": "Double",
               "quantity": 1
             }
           ],
@@ -8415,7 +8438,7 @@
         }
       ],
       "isShuttle": "NO",
-      "ijenDate": "17 Sep 26",
+      "ijenDate": "18 Sep 26",
       "customer": {
         "guestId": 4016,
         "countryId": 213,
@@ -15761,6 +15784,175 @@
         "hasGuide": false,
         "hasHotels": true,
         "hasPaymentHistory": false,
+        "hasNotes": false,
+        "balanceStatus": "balance_due"
+      }
+    },
+    {
+      "bookingId": 3837,
+      "bookingCode": "JVTO-3837",
+      "orderChannel": "JVTO",
+      "packageId": 34,
+      "packageName": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+      "duration": "4D 3N",
+      "totalPax": 4,
+      "bookingDate": "08 Sep 2026",
+      "tripDate": {
+        "start_ymd": "2026-10-20",
+        "end_ymd": "2026-10-23",
+        "start": "20 Oct 26",
+        "end": "23 Oct 26",
+        "days": "Tue - Fri"
+      },
+      "pickup": {
+        "meetingPoint": "",
+        "arrival": null,
+        "value": null,
+        "time": "07:00",
+        "text": "  ",
+        "complete": false
+      },
+      "dropoff": {
+        "dropPoint": "",
+        "arrival": null,
+        "value": null,
+        "time": "07:00",
+        "text": "  ",
+        "complete": false
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "20 Oct 2026",
+          "itinerary": "Surabaya Airport - Lumajang",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "21 Oct 2026",
+          "itinerary": "Tumpak Sewu - Bromo Area",
+          "activity": "Tumpak Sewu Waterfall Tour",
+          "destination_id": 7,
+          "destination": "Tumpak Sewu Waterfall"
+        },
+        {
+          "day": 3,
+          "date": "22 Oct 2026",
+          "itinerary": "Bromo Sunrise - Bondowoso",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        },
+        {
+          "day": 4,
+          "date": "23 Oct 2026",
+          "itinerary": "Ijen Crater - Bali",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "20 Oct 2026",
+          "hotelId": 38,
+          "hotel": "Artha Cottage",
+          "rooms": [
+            {
+              "roomId": 76,
+              "roomName": "Double",
+              "quantity": 2
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "21 Oct 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 24,
+              "roomName": "Double",
+              "quantity": 2
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 3,
+          "checkIn": "22 Oct 2026",
+          "hotelId": 34,
+          "hotel": "Riverside Homestay",
+          "rooms": [
+            {
+              "roomId": 84,
+              "roomName": "Deluxe Double",
+              "quantity": 2
+            }
+          ],
+          "meals": [
+            "Breakfast",
+            "Dinner"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 0,
+          "m": 0,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [],
+      "drivers": [],
+      "guides": [],
+      "isShuttle": "NO",
+      "ijenDate": "23 Oct 26",
+      "customer": {
+        "guestId": 4159,
+        "countryId": 125,
+        "country": "Lithuania (Lietuva)"
+      },
+      "payment": {
+        "paid": 3440000,
+        "invoiceTotal": 17200000,
+        "balance": 13760000,
+        "paymentMethod": null,
+        "history": [
+          {
+            "id": 934,
+            "amount": 3440000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Down Payment",
+            "date": "08 Sep 26 18:38"
+          }
+        ]
+      },
+      "readiness": {
+        "hasPickup": false,
+        "hasDropoff": false,
+        "hasVehicle": false,
+        "hasDriver": false,
+        "hasGuide": false,
+        "hasHotels": true,
+        "hasPaymentHistory": true,
         "hasNotes": false,
         "balanceStatus": "balance_due"
       }

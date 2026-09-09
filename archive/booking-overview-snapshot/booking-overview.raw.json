@@ -63,18 +63,18 @@
       {
         "day": 3,
         "date": "14 Sep 2026",
-        "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bondowoso",
-        "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
+        "itinerary": "Bromo Sunrise - Bromo Area",
+        "activity": "Bromo Sunrise Tour",
         "destination_id": 1,
         "destination": "Mount Bromo"
       },
       {
         "day": 4,
         "date": "15 Sep 2026",
-        "itinerary": "Ijen Crater - Bondowoso",
-        "activity": "Ijen Crater Hike",
-        "destination_id": 2,
-        "destination": "Mount Ijen"
+        "itinerary": "Madakaripura Waterfall - Surabaya City",
+        "activity": "Madakaripura Waterfall Tour",
+        "destination_id": 6,
+        "destination": "Madakaripura Waterfall"
       },
       {
         "day": 5,
@@ -109,8 +109,8 @@
         "hotel": "Manis Ae Cabin & Resto Bromo",
         "rooms": [
           {
-            "roomId": 241,
-            "roomName": "Standart Without Balcony Twin - Weekend",
+            "roomId": 180,
+            "roomName": "Single Cabin Twin - Weekday",
             "quantity": 3
           }
         ],
@@ -121,24 +121,17 @@
       {
         "day": 3,
         "checkIn": "14 Sep 2026",
-        "hotelId": 34,
-        "hotel": "Riverside Homestay",
+        "hotelId": 60,
+        "hotel": "Manis Ae Cabin & Resto Bromo",
         "rooms": [
           {
-            "roomId": 94,
-            "roomName": "Emerald Double",
-            "quantity": 2
-          },
-          {
-            "roomId": 88,
-            "roomName": "Platinum Double",
-            "quantity": 1
+            "roomId": 180,
+            "roomName": "Single Cabin Twin - Weekday",
+            "quantity": 3
           }
         ],
         "meals": [
-          "Breakfast",
-          "Lunch",
-          "Dinner"
+          "Breakfast"
         ]
       },
       {
@@ -198,13 +191,13 @@
     "at_ijen": "15 Sep 26",
     "financial": {
       "payment": 0,
-      "balance": 26581000,
+      "balance": 26011000,
       "paymentMethod": null,
       "paymentMethodLink": null,
       "invoice": {
-        "total": 26581000,
+        "total": 26011000,
         "invoiceLink": [
-          "https://new-backoffice.javavolcano-touroperator.com/preview-file?title=Invoice Gan Miki&url=https://new-backoffice.javavolcano-touroperator.com/assets/customer-document/1770725470.pdf"
+          "https://new-backoffice.javavolcano-touroperator.com/preview-file?title=Invoice Gan Miki&url=https://new-backoffice.javavolcano-touroperator.com/assets/customer-document/1788926626.pdf"
         ]
       },
       "expense": {
@@ -214,7 +207,7 @@
         "expenseLink": "/finance/expense-manager/1622/edit",
         "target": "_blank"
       },
-      "profit": 3453500
+      "profit": 2883500
     },
     "readiness": {
       "hasPickup": true,
@@ -1096,7 +1089,7 @@
       "payment": 1608000,
       "balance": 6432000,
       "paymentMethod": null,
-      "paymentMethodLink": null,
+      "paymentMethodLink": "https://checkout.xendit.co/web/6a9fc410b2637bf7c58edb28",
       "invoice": {
         "total": 8040000,
         "invoiceLink": [
@@ -1343,13 +1336,13 @@
         ]
       },
       "expense": {
-        "total": 7046500,
-        "crew_expense": "6911500.00",
-        "debt_expense": "135000.00",
+        "total": 7246500,
+        "crew_expense": "7186500.00",
+        "debt_expense": "60000.00",
         "expenseLink": "/finance/expense-manager/3402/edit",
         "target": "_blank"
       },
-      "profit": 2203500
+      "profit": 2003500
     },
     "readiness": {
       "hasPickup": true,
@@ -1566,8 +1559,8 @@
     "is_shuttle": "NO",
     "at_ijen": "17 Sep 26",
     "financial": {
-      "payment": 2000000,
-      "balance": 8000000,
+      "payment": 10000000,
+      "balance": 0,
       "paymentMethod": "cash",
       "paymentMethodLink": "https://checkout.xendit.co/web/6a9e728b6e1bf50018ea173a",
       "invoice": {
@@ -1595,7 +1588,7 @@
       "hasHotels": true,
       "hasPaymentHistory": true,
       "hasNotes": false,
-      "balanceStatus": "outstanding"
+      "balanceStatus": "settled"
     },
     "paymentHistory": [
       {
@@ -1608,6 +1601,28 @@
         "receipt": "RCP/007/09/26/1",
         "reference": "https://checkout.xendit.co/web/6a0cba9103f57ad9851cb7e2",
         "date": "20 May 26 02:36"
+      },
+      {
+        "id": 932,
+        "booking_id": 3410,
+        "nominal": 7100000,
+        "paymentMethodId": 3,
+        "paymentMethod": "Debit/Credit Card",
+        "description": "Payment (Paid in Full)",
+        "receipt": "RCP/007/09/26/2",
+        "reference": "https://checkout.xendit.co/web/6a9e728b6e1bf50018ea173a",
+        "date": "08 Sep 26 16:46"
+      },
+      {
+        "id": 933,
+        "booking_id": 3410,
+        "nominal": 900000,
+        "paymentMethodId": 3,
+        "paymentMethod": "Debit/Credit Card",
+        "description": "Payment Add On",
+        "receipt": "RCP/007/09/26/3",
+        "reference": "https://checkout.xendit.co/web/6a9e728b6e1bf50018ea173a",
+        "date": "08 Sep 26 16:46"
       }
     ],
     "notes": ""
@@ -2146,13 +2161,13 @@
         ]
       },
       "expense": {
-        "total": 7195500,
-        "crew_expense": "6925500.00",
-        "debt_expense": "270000.00",
+        "total": 6945500,
+        "crew_expense": "6825500.00",
+        "debt_expense": "120000.00",
         "expenseLink": "/finance/expense-manager/3439/edit",
         "target": "_blank"
       },
-      "profit": 2304500
+      "profit": 2554500
     },
     "readiness": {
       "hasPickup": true,
@@ -2356,13 +2371,13 @@
         ]
       },
       "expense": {
-        "total": 5349500,
-        "crew_expense": "5229500.00",
+        "total": 5479500,
+        "crew_expense": "5359500.00",
         "debt_expense": "120000.00",
         "expenseLink": "/finance/expense-manager/3466/edit",
         "target": "_blank"
       },
-      "profit": 1790500
+      "profit": 1660500
     },
     "readiness": {
       "hasPickup": true,
@@ -3438,7 +3453,7 @@
       {
         "day": 1,
         "date": "10 Sep 2026",
-        "itinerary": "Surabaya Airport - Bondowoso",
+        "itinerary": "Surabaya Airport - Jember",
         "activity": "Surabaya",
         "destination_id": 4,
         "destination": "Surabaya"
@@ -3446,10 +3461,10 @@
       {
         "day": 2,
         "date": "11 Sep 2026",
-        "itinerary": "Ijen Crater - Papuma Beach Sunset",
-        "activity": "Ijen Crater Hike",
-        "destination_id": 2,
-        "destination": "Mount Ijen"
+        "itinerary": "Coffee and Cocoa Science Technopark - Lumajang",
+        "activity": "Coffee & Cocoa Science Technopark",
+        "destination_id": 18,
+        "destination": "Coffee & Cocoa Science Technopark"
       },
       {
         "day": 3,
@@ -3472,30 +3487,28 @@
       {
         "day": 1,
         "checkIn": "10 Sep 2026",
-        "hotelId": 34,
-        "hotel": "Riverside Homestay",
-        "rooms": [
-          {
-            "roomId": 97,
-            "roomName": "Executive Double",
-            "quantity": 1
-          }
-        ],
-        "meals": [
-          "Breakfast",
-          "Lunch",
-          "Dinner"
-        ]
-      },
-      {
-        "day": 2,
-        "checkIn": "11 Sep 2026",
         "hotelId": 33,
         "hotel": "Doho Homestay",
         "rooms": [
           {
             "roomId": 163,
             "roomName": "Deluxe Double",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      },
+      {
+        "day": 2,
+        "checkIn": "11 Sep 2026",
+        "hotelId": 38,
+        "hotel": "Artha Cottage",
+        "rooms": [
+          {
+            "roomId": 76,
+            "roomName": "Double",
             "quantity": 1
           }
         ],
@@ -3569,13 +3582,13 @@
         ]
       },
       "expense": {
-        "total": 6868000,
-        "crew_expense": "6598000.00",
-        "debt_expense": "270000.00",
+        "total": 6815500,
+        "crew_expense": "6695500.00",
+        "debt_expense": "120000.00",
         "expenseLink": "/finance/expense-manager/3511/edit",
         "target": "_blank"
       },
-      "profit": 2232000
+      "profit": 2284500
     },
     "readiness": {
       "hasPickup": true,
@@ -7253,7 +7266,7 @@
       {
         "day": 1,
         "date": "16 Sep 2026",
-        "itinerary": "Surabaya Airport - Bondowoso",
+        "itinerary": "Surabaya Airport - Bromo Area",
         "activity": "Surabaya",
         "destination_id": 4,
         "destination": "Surabaya"
@@ -7261,32 +7274,48 @@
       {
         "day": 2,
         "date": "17 Sep 2026",
+        "itinerary": "Bromo Sunrise - Bondowoso",
+        "activity": "Bromo Sunrise Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      },
+      {
+        "day": 3,
+        "date": "18 Sep 2026",
         "itinerary": "Ijen Crater - Papuma Beach Sunset",
         "activity": "Ijen Crater Hike",
         "destination_id": 2,
         "destination": "Mount Ijen"
       },
       {
-        "day": 3,
-        "date": "18 Sep 2026",
-        "itinerary": "Tumpak Sewu - Bromo Area",
+        "day": 4,
+        "date": "19 Sep 2026",
+        "itinerary": "Tumpak Sewu - Surabaya Hotel",
         "activity": "Tumpak Sewu Waterfall Tour",
         "destination_id": 7,
         "destination": "Tumpak Sewu Waterfall"
-      },
-      {
-        "day": 4,
-        "date": "19 Sep 2026",
-        "itinerary": "Bromo Sunrise - Surabaya Hotel",
-        "activity": "Bromo Sunrise Tour",
-        "destination_id": 1,
-        "destination": "Mount Bromo"
       }
     ],
     "hotels": [
       {
         "day": 1,
         "checkIn": "16 Sep 2026",
+        "hotelId": 11,
+        "hotel": "Joglo Kecombrang Bromo",
+        "rooms": [
+          {
+            "roomId": 24,
+            "roomName": "Double",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      },
+      {
+        "day": 2,
+        "checkIn": "17 Sep 2026",
         "hotelId": 1,
         "hotel": "Baratha Hotel and Resto",
         "rooms": [
@@ -7302,30 +7331,14 @@
         ]
       },
       {
-        "day": 2,
-        "checkIn": "17 Sep 2026",
+        "day": 3,
+        "checkIn": "18 Sep 2026",
         "hotelId": 33,
         "hotel": "Doho Homestay",
         "rooms": [
           {
             "roomId": 163,
             "roomName": "Deluxe Double",
-            "quantity": 1
-          }
-        ],
-        "meals": [
-          "Breakfast"
-        ]
-      },
-      {
-        "day": 3,
-        "checkIn": "18 Sep 2026",
-        "hotelId": 11,
-        "hotel": "Joglo Kecombrang Bromo",
-        "rooms": [
-          {
-            "roomId": 24,
-            "roomName": "Double",
             "quantity": 1
           }
         ],
@@ -7370,7 +7383,7 @@
       }
     ],
     "is_shuttle": "NO",
-    "at_ijen": "17 Sep 26",
+    "at_ijen": "18 Sep 26",
     "financial": {
       "payment": 0,
       "balance": 7500000,
@@ -7384,8 +7397,8 @@
       },
       "expense": {
         "total": 6373000,
-        "crew_expense": "1258000.00",
-        "debt_expense": "5115000.00",
+        "crew_expense": "2403000.00",
+        "debt_expense": "3970000.00",
         "expenseLink": "/finance/expense-manager/3670/edit",
         "target": "_blank"
       },
@@ -8870,13 +8883,13 @@
         ]
       },
       "expense": {
-        "total": 6380500,
-        "crew_expense": "5975500.00",
-        "debt_expense": "405000.00",
+        "total": 6180500,
+        "crew_expense": "6000500.00",
+        "debt_expense": "180000.00",
         "expenseLink": "/finance/expense-manager/3706/edit",
         "target": "_blank"
       },
-      "profit": 3444500
+      "profit": 3644500
     },
     "readiness": {
       "hasPickup": true,
@@ -11031,13 +11044,13 @@
         ]
       },
       "expense": {
-        "total": 5377500,
-        "crew_expense": "5257500.00",
+        "total": 5527500,
+        "crew_expense": "5407500.00",
         "debt_expense": "120000.00",
         "expenseLink": "/finance/expense-manager/3746/edit",
         "target": "_blank"
       },
-      "profit": 1762500
+      "profit": 1612500
     },
     "readiness": {
       "hasPickup": true,
@@ -14941,9 +14954,9 @@
     "pickup": {
       "meeting_point": "Bali Hotel",
       "meeting_point_arrival": null,
-      "meeting_point_value": "Casa Da Maria, Uluwatu",
+      "meeting_point_value": "Villa Casa Da Maria, Uluwatu",
       "pickup_time": "08:00",
-      "text": "Bali Hotel  Casa Da Maria, Uluwatu"
+      "text": "Bali Hotel  Villa Casa Da Maria, Uluwatu"
     },
     "dropoff": {
       "drop_point": "Surabaya Airport",
@@ -15068,8 +15081,8 @@
     "is_shuttle": "NO",
     "at_ijen": "15 Sep 26",
     "financial": {
-      "payment": 1960000,
-      "balance": 6310000,
+      "payment": 8270000,
+      "balance": 0,
       "paymentMethod": null,
       "paymentMethodLink": "https://checkout.xendit.co/web/6a9e728d98bdc51352c904bb",
       "invoice": {
@@ -15097,7 +15110,7 @@
       "hasHotels": true,
       "hasPaymentHistory": true,
       "hasNotes": true,
-      "balanceStatus": "outstanding"
+      "balanceStatus": "settled"
     },
     "paymentHistory": [
       {
@@ -15110,6 +15123,28 @@
         "receipt": "RCP/068/09/26/1",
         "reference": "https://checkout.xendit.co/web/6a8de5e7b23cefaa802707fc",
         "date": "26 Aug 26 02:00"
+      },
+      {
+        "id": 935,
+        "booking_id": 3802,
+        "nominal": 7840000,
+        "paymentMethodId": 3,
+        "paymentMethod": "Debit/Credit Card",
+        "description": "Payment (Paid in Full)",
+        "receipt": "RCP/068/09/26/2",
+        "reference": "https://checkout.xendit.co/web/6a9e728d98bdc51352c904bb",
+        "date": "09 Sep 26 11:03"
+      },
+      {
+        "id": 936,
+        "booking_id": 3802,
+        "nominal": -1530000,
+        "paymentMethodId": 3,
+        "paymentMethod": "Debit/Credit Card",
+        "description": "Payment Add On",
+        "receipt": "RCP/068/09/26/3",
+        "reference": "https://checkout.xendit.co/web/6a9e728d98bdc51352c904bb",
+        "date": "09 Sep 26 11:03"
       }
     ],
     "notes": "- Hotel by customer\n- Skip papuma, langsung ke Artha Lumajang;\n- Goa tetes;"
@@ -15337,9 +15372,9 @@
     "pickup": {
       "meeting_point": "Bali Hotel",
       "meeting_point_arrival": null,
-      "meeting_point_value": "Moonea Guesthouse by Bukit Vista",
-      "pickup_time": "07:00",
-      "text": "Bali Hotel  Moonea Guesthouse by Bukit Vista"
+      "meeting_point_value": "Kubu Kembar Guesthouse by Bukit Vista",
+      "pickup_time": "08:00",
+      "text": "Bali Hotel  Kubu Kembar Guesthouse by Bukit Vista"
     },
     "dropoff": {
       "drop_point": "",
@@ -15482,13 +15517,13 @@
         ]
       },
       "expense": {
-        "total": 8054000,
-        "crew_expense": "7784000.00",
-        "debt_expense": "270000.00",
+        "total": 7454000,
+        "crew_expense": "7334000.00",
+        "debt_expense": "120000.00",
         "expenseLink": "/finance/expense-manager/3806/edit",
         "target": "_blank"
       },
-      "profit": 2146000
+      "profit": 2746000
     },
     "readiness": {
       "hasPickup": true,
@@ -16125,13 +16160,13 @@
         ]
       },
       "expense": {
-        "total": 22025000,
-        "crew_expense": "21785000.00",
+        "total": 22285000,
+        "crew_expense": "22045000.00",
         "debt_expense": "240000.00",
         "expenseLink": "/finance/expense-manager/3813/edit",
         "target": "_blank"
       },
-      "profit": 6575000
+      "profit": 6315000
     },
     "readiness": {
       "hasPickup": true,
@@ -17975,13 +18010,13 @@
         ]
       },
       "expense": {
-        "total": 7879500,
-        "crew_expense": "7699500.00",
+        "total": 8139500,
+        "crew_expense": "7959500.00",
         "debt_expense": "180000.00",
         "expenseLink": "/finance/expense-manager/3832/edit",
         "target": "_blank"
       },
-      "profit": 5170500
+      "profit": 4910500
     },
     "readiness": {
       "hasPickup": true,
@@ -18385,6 +18420,199 @@
         "receipt": "RCP/020/10/26/1",
         "reference": "https://checkout.xendit.co/web/6a9dc45da0f091900dd43289",
         "date": "07 Sep 26 15:53"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "booking_id": 3837,
+    "id": "JVTO-3837",
+    "orderChannel": "JVTO",
+    "booking_number": "JVR/021/10/26",
+    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/e4067e7175083278299b8f37bc98370c",
+    "guest_id": 4159,
+    "guest": "Gediminas Ranonis",
+    "customer_portal": "https://javavolcano-touroperator.com/my-booking/e4067e7175083278299b8f37bc98370c",
+    "guestDetails": {
+      "id": 4159,
+      "name": "Gediminas Ranonis",
+      "phone": "+37065049966",
+      "email": "gpsgedas@gmail.com",
+      "country_id": 125,
+      "country": "Lithuania (Lietuva)",
+      "trip_media": null
+    },
+    "total_pax": 4,
+    "duration": "4D 3N",
+    "package_id": 34,
+    "package": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+    "booking_date": "08 Sep 2026",
+    "date": {
+      "start_ymd": "2026-10-20",
+      "end_ymd": "2026-10-23",
+      "start": "20 Oct 26",
+      "end": "23 Oct 26",
+      "days": "Tue - Fri"
+    },
+    "pickup": {
+      "meeting_point": "",
+      "meeting_point_arrival": null,
+      "meeting_point_value": null,
+      "pickup_time": "07:00",
+      "text": "  "
+    },
+    "dropoff": {
+      "drop_point": "",
+      "drop_point_arrival": null,
+      "drop_point_value": null,
+      "drop_time": "07:00",
+      "text": "  "
+    },
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "20 Oct 2026",
+        "itinerary": "Surabaya Airport - Lumajang",
+        "activity": "Surabaya",
+        "destination_id": 4,
+        "destination": "Surabaya"
+      },
+      {
+        "day": 2,
+        "date": "21 Oct 2026",
+        "itinerary": "Tumpak Sewu - Bromo Area",
+        "activity": "Tumpak Sewu Waterfall Tour",
+        "destination_id": 7,
+        "destination": "Tumpak Sewu Waterfall"
+      },
+      {
+        "day": 3,
+        "date": "22 Oct 2026",
+        "itinerary": "Bromo Sunrise - Bondowoso",
+        "activity": "Bromo Sunrise Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      },
+      {
+        "day": 4,
+        "date": "23 Oct 2026",
+        "itinerary": "Ijen Crater - Bali",
+        "activity": "Ijen Crater Hike",
+        "destination_id": 2,
+        "destination": "Mount Ijen"
+      }
+    ],
+    "hotels": [
+      {
+        "day": 1,
+        "checkIn": "20 Oct 2026",
+        "hotelId": 38,
+        "hotel": "Artha Cottage",
+        "rooms": [
+          {
+            "roomId": 76,
+            "roomName": "Double",
+            "quantity": 2
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      },
+      {
+        "day": 2,
+        "checkIn": "21 Oct 2026",
+        "hotelId": 11,
+        "hotel": "Joglo Kecombrang Bromo",
+        "rooms": [
+          {
+            "roomId": 24,
+            "roomName": "Double",
+            "quantity": 2
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      },
+      {
+        "day": 3,
+        "checkIn": "22 Oct 2026",
+        "hotelId": 34,
+        "hotel": "Riverside Homestay",
+        "rooms": [
+          {
+            "roomId": 84,
+            "roomName": "Deluxe Double",
+            "quantity": 2
+          }
+        ],
+        "meals": [
+          "Breakfast",
+          "Dinner"
+        ]
+      }
+    ],
+    "tshirtSize": "",
+    "tshirtRaw": {
+      "xss": 0,
+      "xxs": 0,
+      "xs": 0,
+      "s": 0,
+      "m": 0,
+      "l": 0,
+      "xl": 0,
+      "xxl": 0,
+      "xxxl": 0
+    },
+    "vehicles": [],
+    "drivers": [],
+    "guides": [],
+    "is_shuttle": "NO",
+    "at_ijen": "23 Oct 26",
+    "financial": {
+      "payment": 3440000,
+      "balance": 13760000,
+      "paymentMethod": null,
+      "paymentMethodLink": null,
+      "invoice": {
+        "total": 17200000,
+        "invoiceLink": [
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3837",
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3837?addon=true"
+        ]
+      },
+      "expense": {
+        "total": 12015000,
+        "crew_expense": "11395000.00",
+        "debt_expense": "620000.00",
+        "expenseLink": "/finance/expense-manager/3837/edit",
+        "target": "_blank"
+      },
+      "profit": 5185000
+    },
+    "readiness": {
+      "hasPickup": true,
+      "hasDropoff": true,
+      "hasVehicle": false,
+      "hasDriver": false,
+      "hasGuide": false,
+      "hasHotels": true,
+      "hasPaymentHistory": true,
+      "hasNotes": false,
+      "balanceStatus": "outstanding"
+    },
+    "paymentHistory": [
+      {
+        "id": 934,
+        "booking_id": 3837,
+        "nominal": 3440000,
+        "paymentMethodId": 3,
+        "paymentMethod": "Debit/Credit Card",
+        "description": "Down Payment",
+        "receipt": "RCP/021/10/26/1",
+        "reference": "https://checkout.xendit.co/web/6a9ff2d591971ee1aca98bf9",
+        "date": "08 Sep 26 18:38"
       }
     ],
     "notes": null

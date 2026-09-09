@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto-operations/customer-portal-accommodations-v1",
-  "generated_at": "2026-09-08T05:23:12.330Z",
-  "record_count": 94,
+  "generated_at": "2026-09-09T05:25:06.357Z",
+  "record_count": 95,
   "records": [
     {
       "booking_id": 1622,
@@ -12,13 +12,7 @@
         {
           "day": 2,
           "name": "Manis Ae Cabin & Resto Bromo",
-          "rooms": "Standart Without Balcony Twin - Weekend (3)",
-          "banner_present": true
-        },
-        {
-          "day": 3,
-          "name": "Riverside Homestay",
-          "rooms": "Emerald Double (2), Platinum Double (1)",
+          "rooms": "Single Cabin Twin - Weekday (3)",
           "banner_present": true
         },
         {
@@ -31,6 +25,12 @@
           "day": 1,
           "name": "HARRIS Hotel & Conventions Malang",
           "rooms": "Harris Room - Twin (3)",
+          "banner_present": true
+        },
+        {
+          "day": 3,
+          "name": "Manis Ae Cabin & Resto Bromo",
+          "rooms": "Single Cabin Twin - Weekday (3)",
           "banner_present": true
         }
       ]
@@ -422,20 +422,20 @@
       "travel_date_start": "2026-09-10",
       "accommodations": [
         {
-          "day": 1,
-          "name": "Riverside Homestay",
-          "rooms": "Executive Double (1)",
+          "day": 3,
+          "name": "Joglo Kecombrang Bromo",
+          "rooms": "Double (1)",
           "banner_present": true
         },
         {
-          "day": 2,
+          "day": 1,
           "name": "Doho Homestay",
           "rooms": "Deluxe Double (1)",
           "banner_present": true
         },
         {
-          "day": 3,
-          "name": "Joglo Kecombrang Bromo",
+          "day": 2,
+          "name": "Artha Cottage",
           "rooms": "Double (1)",
           "banner_present": true
         }
@@ -863,20 +863,20 @@
       "accommodations": [
         {
           "day": 1,
+          "name": "Joglo Kecombrang Bromo",
+          "rooms": "Double (1)",
+          "banner_present": true
+        },
+        {
+          "day": 2,
           "name": "Baratha Hotel and Resto",
           "rooms": "Deluxe Double (1)",
           "banner_present": true
         },
         {
-          "day": 2,
+          "day": 3,
           "name": "Doho Homestay",
           "rooms": "Deluxe Double (1)",
-          "banner_present": true
-        },
-        {
-          "day": 3,
-          "name": "Joglo Kecombrang Bromo",
-          "rooms": "Double (1)",
           "banner_present": true
         }
       ]
@@ -2178,6 +2178,32 @@
           "day": 3,
           "name": "Joglo Kecombrang Bromo",
           "rooms": "Double (1)",
+          "banner_present": true
+        }
+      ]
+    },
+    {
+      "booking_id": 3837,
+      "booking_ref": "JVTO-3837",
+      "package_name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+      "travel_date_start": "2026-10-20",
+      "accommodations": [
+        {
+          "day": 1,
+          "name": "Artha Cottage",
+          "rooms": "Double (2)",
+          "banner_present": true
+        },
+        {
+          "day": 2,
+          "name": "Joglo Kecombrang Bromo",
+          "rooms": "Double (2)",
+          "banner_present": true
+        },
+        {
+          "day": 3,
+          "name": "Riverside Homestay",
+          "rooms": "Deluxe Double (2)",
           "banner_present": true
         }
       ]
