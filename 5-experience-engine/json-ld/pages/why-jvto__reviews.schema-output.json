@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-09T05:50:39.907Z",
+  "generated_at": "2026-09-10T05:45:13.163Z",
   "route": "/why-jvto/reviews",
   "domain": "why-jvto",
   "slug": "reviews",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 169,
+          "reviewCount": 170,
           "bestRating": 5
         },
         "sameAs": [
@@ -5654,6 +5654,30 @@
         },
         "reviewBody": "We had an amazing tour experience! Huge thanks to Kiki and Joy for taking such great care of us!",
         "datePublished": "2026-09-09",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews#platform-google",
+          "@type": "Organization",
+          "name": "Google"
+        }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/#review-339",
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Martin"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "reviewBody": "I would definitely recommend taking the Java Volcano Tour for your East Java trip! Everything was taken care of perfectly, and our only job was to sit back, relax, and enjoy the experience.\n\nA big kudos to our guide, Aboy, and our driver, Iyon. They were both incredibly sweet, funny, and made the whole trip even more enjoyable. The only small room for improvement would be the accommodation near Mount Bromo. It was a bit disappointing, and I would be happy to pay slightly more for a better place to stay.\n\nHighly recommended! ⭐️",
+        "datePublished": "2026-09-10",
         "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
