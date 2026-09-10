@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/tour-spine-faq/v1",
   "output_type": "tour_spine_faq_feed",
-  "generated_at": "2026-09-10T11:03:01.690Z",
+  "generated_at": "2026-09-10T11:28:25.877Z",
   "route_family": "tour-detail",
   "item_count": 9,
   "items": [
@@ -18,7 +18,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-10T11:03:01.690Z",
+        "generated_at": "2026-09-10T11:28:25.877Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
@@ -53,7 +53,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-10T11:03:01.690Z",
+        "generated_at": "2026-09-10T11:28:25.877Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/organization-identity/organization.json"
@@ -80,7 +80,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-10T11:03:01.690Z",
+        "generated_at": "2026-09-10T11:28:25.877Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json"
@@ -99,7 +99,7 @@
       "applies_when": "always",
       "facts": [],
       "source_trace": {
-        "generated_at": "2026-09-10T11:03:01.690Z",
+        "generated_at": "2026-09-10T11:28:25.877Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
         ],
@@ -115,7 +115,7 @@
       "applies_when": "always",
       "facts": [],
       "source_trace": {
-        "generated_at": "2026-09-10T11:03:01.690Z",
+        "generated_at": "2026-09-10T11:28:25.877Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
         ],
@@ -136,7 +136,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-10T11:03:01.690Z",
+        "generated_at": "2026-09-10T11:28:25.877Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
@@ -157,13 +157,14 @@
         {
           "key": "policy.credit_product",
           "value": "Lifetime Package Credit",
-          "source_pointer": "constant (ekosistem CLAUDE.md terminology rule)"
+          "source_pointer": "booking-payment-cancellation.source.json#content.payload.schemaFacts.travelCreditAnnouncement.name"
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-10T11:03:01.690Z",
+        "generated_at": "2026-09-10T11:28:25.877Z",
         "source_files": [
-          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
+          "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json"
         ],
         "fact_keys": [
           "policy.credit_product"
@@ -175,15 +176,24 @@
     {
       "id": "tour-volcano-closure",
       "question": "What if the volcano closes on my trip date?",
-      "answer": "Volcanic alert level changes and BBKSDA closures are outside any operator's control. When a closure affects your confirmed dates, JVTO will first arrange an alternative route or activity of equal standard. If no suitable alternative is available, a partial refund for the affected portion applies. We monitor PVMBG alerts and notify guests proactively; our weather-and-closures policy documents the full SOP.",
+      "answer": "Volcanic alert level changes and BBKSDA closures are outside any operator's control, so the remedy depends on when the closure lands. If a verified official event makes the whole tour impossible before Day 1, you choose between Lifetime Package Credit and a cash refund less any non-recoverable vendor cost. If it affects only part of the tour after Day 1 has begun, JVTO first offers an alternative route or activity of equal standard, and where none is suitable a refund of the affected component applies. We monitor PVMBG alerts and notify guests proactively; our weather-and-closures policy documents the full SOP.",
       "applies_when": "always",
-      "facts": [],
+      "facts": [
+        {
+          "key": "policy.credit_product",
+          "value": "Lifetime Package Credit",
+          "source_pointer": "booking-payment-cancellation.source.json#content.payload.schemaFacts.travelCreditAnnouncement.name"
+        }
+      ],
       "source_trace": {
-        "generated_at": "2026-09-10T11:03:01.690Z",
+        "generated_at": "2026-09-10T11:28:25.877Z",
         "source_files": [
-          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
+          "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json"
         ],
-        "fact_keys": []
+        "fact_keys": [
+          "policy.credit_product"
+        ]
       },
       "ui_meta": "See weather & closures policy",
       "ui_link": "/travel-guide/weather-and-closures"
@@ -211,7 +221,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-10T11:03:01.690Z",
+        "generated_at": "2026-09-10T11:28:25.877Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json"
@@ -227,13 +237,14 @@
     }
   ],
   "source_trace": {
-    "generated_at": "2026-09-10T11:03:01.690Z",
+    "generated_at": "2026-09-10T11:28:25.877Z",
     "generator": "scripts/generate-tour-spine-faq.mjs",
     "source_files": [
       "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json",
       "1-knowledge-and-evidence-core/organization-identity/organization.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json",
+      "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json"
     ]
   }

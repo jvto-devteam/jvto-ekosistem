@@ -25,6 +25,8 @@ const CANONICAL_INPUTS = {
     "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json",
   reviewPlatforms:
     "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+  cancellationPolicy:
+    "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json",
 };
 
 function canonicalFixture(overrides = {}) {
@@ -50,6 +52,15 @@ function canonicalFixture(overrides = {}) {
         { platform: "TripAdvisor", rating: 4.95, reviewCount: 21, verifiedAt: "2026-04-22" },
         { platform: "GetYourGuide", rating: null, reviewCount: null, verifiedAt: null },
       ],
+    },
+    cancellationPolicy: {
+      content: {
+        payload: {
+          schemaFacts: {
+            travelCreditAnnouncement: { name: "Lifetime Package Credit Policy" },
+          },
+        },
+      },
     },
     ...overrides,
   };
@@ -123,9 +134,23 @@ const compile = (items, canonical = canonicalFixture()) =>
     out.items.filter((i) => i.applies_when === "ijen_only").map((i) => i.id),
     ["tour-ijen-health-screening"],
   );
+  const canonicalPaths = Object.values(CANONICAL_INPUTS);
   for (const i of out.items) {
     assert.doesNotMatch(i.answer, /\{\{/, `${i.id} has an unresolved placeholder`);
-    assert.ok(i.source_trace.source_files.length > 0, `${i.id} has no source files`);
+    // NOT `source_files.length > 0`: that is seeded with the source path
+    // unconditionally and can never fail, so it asserts nothing about
+    // provenance. An item that declares facts must name the canonical file
+    // each of those facts actually came from.
+    if (i.facts.length > 0) {
+      assert.ok(
+        i.source_trace.source_files.some((f) => canonicalPaths.includes(f)),
+        `${i.id} declares facts but its source_trace names no canonical file`,
+      );
+      for (const fact of i.facts) {
+        assert.ok(fact.source_pointer, `${i.id} fact ${fact.key} has no source_pointer`);
+        assert.notEqual(fact.value, undefined, `${i.id} fact ${fact.key} has no value`);
+      }
+    }
   }
 }
 
@@ -154,11 +179,79 @@ const compile = (items, canonical = canonicalFixture()) =>
   assert.doesNotMatch(answer, /4\.8|4\.95|4\.88|241/);
 
   // Structural guarantee: no token can address another platform or a blend.
+  // Matches on the platform names and on blend vocabulary, not just the
+  // "reviews." prefix - a token called aggregate.rating would slip a
+  // prefix-only filter.
   assert.deepEqual(
     FACT_RESOLVER_KEYS.filter(
       (k) => k.startsWith("reviews.") && !k.startsWith("reviews.google."),
     ),
     [],
+  );
+  assert.deepEqual(
+    FACT_RESOLVER_KEYS.filter((k) =>
+      /trustpilot|tripadvisor|getyourguide|blend|aggregate|combined|average/i.test(k),
+    ),
+    [],
+  );
+}
+
+// --- Block 2b: the rating guards are two-sided -------------------------------
+{
+  const reviewItem = item({
+    id: "tour-review-summary",
+    answer_template:
+      "{{reviews.google.rating}} / {{reviews.google.review_count}} / {{reviews.google.verified_at}}",
+    facts: [
+      "reviews.google.rating",
+      "reviews.google.review_count",
+      "reviews.google.verified_at",
+    ],
+  });
+  const withGoogle = (profile) =>
+    canonicalFixture({ reviewPlatforms: { profiles: [{ platform: "Google Maps", ...profile }] } });
+
+  // A decimal-point slip in a review sync must not publish "49 stars".
+  assert.throws(
+    () =>
+      compile([reviewItem], withGoogle({ rating: 49, reviewCount: 169, verifiedAt: "2026-09-09" })),
+    /reviews\.google\.rating must be a number in \(0, 5\]/,
+  );
+
+  // An unparseable date next to a rating is the same failure as no date.
+  assert.throws(
+    () =>
+      compile([
+        reviewItem,
+      ], withGoogle({ rating: 4.9, reviewCount: 169, verifiedAt: "NOT-A-DATE" })),
+    /reviews\.google\.verified_at must be an ISO/,
+  );
+  assert.throws(
+    () => compile([reviewItem], withGoogle({ rating: 4.9, reviewCount: 169, verifiedAt: null })),
+    /reviews\.google\.verified_at must be an ISO/,
+  );
+
+  // Exactly 5.0 is legitimate and must still compile.
+  const perfect = compile(
+    [reviewItem],
+    withGoogle({ rating: 5, reviewCount: 12, verifiedAt: "2026-09-09" }),
+  );
+  assert.match(perfect.items[0].answer, /^5 \/ 12 \/ 2026-09-09$/);
+}
+
+// --- Block 2c: status is a real publication gate, not decoration -------------
+{
+  // Until this was enforced a draft item compiled and shipped - a control that
+  // looks like it exists and does not.
+  const out = compile([item(), item({ id: "tour-draft-thing", status: "draft" })]);
+  assert.equal(out.item_count, 1);
+  assert.deepEqual(out.items.map((i) => i.id), ["tour-licensed-operator"]);
+
+  assert.throws(() => compile([item({ status: "live" })]), /has status "live"/);
+  assert.throws(() => compile([item({ status: undefined })]), /has status undefined/);
+  assert.throws(
+    () => compile([item({ status: "draft" })]),
+    /no published items - refusing to emit an empty payload/,
   );
 }
 

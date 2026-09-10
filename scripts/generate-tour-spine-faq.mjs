@@ -51,9 +51,12 @@ const CANONICAL_INPUTS = {
     "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json",
   reviewPlatforms:
     "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+  cancellationPolicy:
+    "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json",
 };
 
 const APPLIES_WHEN = new Set(["always", "ijen_only"]);
+const ITEM_STATUSES = new Set(["published", "draft"]);
 const PLACEHOLDER_RE = /\{\{\s*([A-Za-z0-9_.]+)\s*\}\}/g;
 
 const MONTHS = [
@@ -130,18 +133,36 @@ const FACTS = {
     pointer: "credentials.json#credentials[key=bbksda-se-1658].value",
     resolve: (c) => credentialValue(c.credentials, "bbksda-se-1658"),
   },
+  // Bound to canon rather than hardcoded here. A constant in this file would be
+  // the same drift T05A exists to remove - the terminology would then live in
+  // two places and could diverge silently. Canon names the policy "Lifetime
+  // Package Credit Policy"; the product is that minus the trailing " Policy".
   "policy.credit_product": {
-    input: null,
-    pointer: "constant (ekosistem CLAUDE.md terminology rule)",
-    resolve: () => "Lifetime Package Credit",
+    input: "cancellationPolicy",
+    pointer:
+      "booking-payment-cancellation.source.json#content.payload.schemaFacts.travelCreditAnnouncement.name",
+    resolve: (c) => {
+      const name =
+        c.cancellationPolicy?.content?.payload?.schemaFacts?.travelCreditAnnouncement?.name;
+      if (typeof name !== "string") return undefined;
+      const product = name.replace(/\s+Policy$/, "").trim();
+      return product === "" ? undefined : product;
+    },
+    guard: (v, key) => {
+      if (typeof v === "string" && /\bTravel Credit\b/.test(v)) {
+        fail(`${key} resolved to a retired term (${v}) - canon should say "Lifetime Package Credit"`);
+      }
+    },
   },
   "reviews.google.rating": {
     input: "reviewPlatforms",
     pointer: `review-platforms.json#profiles[platform=${AGGREGATE_PLATFORM}].rating`,
     resolve: (c) => googleProfile(c)?.rating,
+    // Upper bound matters as much as the lower one: a decimal-point slip in a
+    // review sync (4.9 -> 49) would otherwise publish "49 stars" to a public FAQ.
     guard: (v, key) => {
-      if (typeof v !== "number" || !(v > 0)) {
-        fail(`${key} must be a number greater than 0, got ${JSON.stringify(v)}`);
+      if (typeof v !== "number" || !(v > 0) || v > 5) {
+        fail(`${key} must be a number in (0, 5], got ${JSON.stringify(v)}`);
       }
     },
   },
@@ -159,6 +180,14 @@ const FACTS = {
     input: "reviewPlatforms",
     pointer: `review-platforms.json#profiles[platform=${AGGREGATE_PLATFORM}].verifiedAt`,
     resolve: (c) => googleProfile(c)?.verifiedAt,
+    // review-platforms.json's own rule: a rating is never presented without its
+    // verifiedAt. An unparseable date published next to a rating is the same
+    // failure as no date at all, so shape-check it rather than pass it through.
+    guard: (v, key) => {
+      if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v))) {
+        fail(`${key} must be an ISO yyyy-mm-dd date, got ${JSON.stringify(v)}`);
+      }
+    },
   },
 };
 
@@ -242,6 +271,16 @@ export function compileTourSpineFaq({ source, canonical, generatedAt }) {
         `item "${id}" has applies_when ${JSON.stringify(item.applies_when)}; expected one of ${[...APPLIES_WHEN].join(", ")}`,
       );
     }
+    if (!ITEM_STATUSES.has(item.status)) {
+      fail(
+        `item "${id}" has status ${JSON.stringify(item.status)}; expected one of ${[...ITEM_STATUSES].join(", ")}`,
+      );
+    }
+    // Mirrors G2 and the crew convention: an unpublished record is excluded from
+    // render, feed and JSON-LD rather than emitted with a flag. Until this check
+    // existed the field was decorative - a draft item compiled and shipped, which
+    // is worse than having no field at all, because it reads as a control.
+    if (item.status !== "published") return null;
 
     const declared = Array.isArray(item.facts) ? item.facts : [];
     for (const key of declared) {
@@ -325,7 +364,9 @@ export function compileTourSpineFaq({ source, canonical, generatedAt }) {
     if (item.ui_meta) compiled.ui_meta = item.ui_meta;
     if (item.ui_link) compiled.ui_link = item.ui_link;
     return compiled;
-  });
+  }).filter((compiled) => compiled !== null);
+
+  if (items.length === 0) fail("no published items - refusing to emit an empty payload");
 
   const allSourceFiles = [SOURCE_PATH];
   for (const item of items) {

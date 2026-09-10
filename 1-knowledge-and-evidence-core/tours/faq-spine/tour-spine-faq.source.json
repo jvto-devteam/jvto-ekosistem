@@ -1,18 +1,19 @@
 {
-  "_comment": "Hand-authored canonical source for the tour-detail FAQ spine. Compiled by scripts/generate-tour-spine-faq.mjs into 5-experience-engine/knowledge-feed/tour-spine-faq.feed-output.json, which jvto-web reads via /api/file. THIS FILE LIVES ONE DIRECTORY BELOW tours/ ON PURPOSE - do not flatten it. listSourceFiles() in scripts/render-web-content-sources.mjs calls readdir() WITHOUT recursive:true and filters isFile(), so a file in this subdirectory is never picked up as a route and the 'Verify generated route count' assertion in deploy-vps.yml stays intact. Meanwhile deploy-vps.yml's case-allowlist pattern '1-knowledge-and-evidence-core/tours/*.source.json' still matches this path, because POSIX case globs cross '/', so content edits here stay on the fast-deploy path. Both behaviours verified 2026-09-10. Flattening this into tours/ would either crash the renderer (routeToOutputBase(undefined)) or mint a 52nd route and fail the deploy.",
+  "_comment": "Hand-authored canonical source for the tour-detail FAQ spine, compiled by scripts/generate-tour-spine-faq.mjs. This file must stay in tours/faq-spine/ and must NOT be moved up into tours/ - the directory nesting is load-bearing and a test asserts it. See that script's header for why.",
   "schema_version": "jvto/source/tour-spine-faq/v1",
   "source_type": "tour_spine_faq_source",
   "route_family": "tour-detail",
   "owner": "knowledge-faq",
   "lastReviewed": "2026-09-10",
   "reviewStatus": "domain-owner-assigned-by-audit",
-  "_migration_note": "Replaces the hardcoded spine in jvto-web/src/lib/tourFaqs.ts (getTourSpineQaPairs). That version carried four claims that contradicted canon and are corrected here: SE.1658 cited as the health-certificate basis (canon: SE.35 - trust-claims.json:190 states SE.1658 is 'supporting authority ... not its source'); 'verified ISIC partner' (forbidden verbatim by partners.json isic.claimBoundary); 'Travel Credit' with terms that did not match policy (canon: Lifetime Package Credit, transferable ONCE, preserves package/pax/price, not cash); and a blended cross-platform review average (locked decision 2026-08-15: Google Maps only). The SE.1658 citation on the gas mask is NOT one of the errors - it is correct and stays, because SE.1658's own conditions name the mask.",
   "items": [
     {
       "id": "tour-all-inclusive-price",
       "question": "What exactly is covered in the all-inclusive price?",
       "answer_template": "Every JVTO booking covers: private transport throughout, accommodation with breakfast, all park and crater entrance fees, a HPWKI-licensed guide, unlimited mineral water, and a JVTO travel T-shirt. Bromo packages additionally include the mandatory 4WD jeep for caldera access. Ijen packages include the professional gas mask required under BBKSDA {{credential.bbksda_se_1658}}, whose access conditions specify basic climbing safety equipment. There are no surprise \"local payments\" — every cost is itemised in your booking confirmation.",
-      "facts": ["credential.bbksda_se_1658"],
+      "facts": [
+        "credential.bbksda_se_1658"
+      ],
       "applies_when": "always",
       "ui_meta": "See inclusions & exclusions",
       "ui_link": "/policy/booking-payment-cancellation",
@@ -22,7 +23,11 @@
       "id": "tour-licensed-operator",
       "question": "Is JVTO a licensed Indonesian tour operator?",
       "answer_template": "Yes. JVTO operates as {{organization.legal_name}}, AHU-registered {{organization.ahu_month_year}}, with NIB {{organization.nib}} (KBLI 79121 / 79911 — Travel Agency / Tour Operator) and HPWKI Ijen guide-association membership. Every credential is verifiable on Indonesian government registries.",
-      "facts": ["organization.legal_name", "organization.ahu_month_year", "organization.nib"],
+      "facts": [
+        "organization.legal_name",
+        "organization.ahu_month_year",
+        "organization.nib"
+      ],
       "applies_when": "always",
       "ui_meta": "Verify on /verify-jvto/legal",
       "ui_link": "/verify-jvto/legal",
@@ -32,12 +37,14 @@
       "id": "tour-isic-student-rate",
       "question": "Do you offer student discounts through ISIC?",
       "answer_template": "JVTO is a registered ISIC discount provider (Provider ID {{isic.provider_id}}). Valid ISIC cardholders receive a student rate on Ijen and Bromo tour packages. Show your ISIC card when booking; the student rate is confirmed in your booking summary before deposit. Verification: isic.org/discounts/?providerId={{isic.provider_id}}.",
-      "facts": ["isic.provider_id"],
+      "facts": [
+        "isic.provider_id"
+      ],
       "applies_when": "always",
       "ui_meta": "See ISIC student packages",
       "ui_link": "/isic/student-package",
       "status": "published",
-      "_claim_boundary": "partners.json isic.claimBoundary permits 'registered ISIC provider (provider listing only)' and FORBIDS the phrase 'verified ISIC partner'. The generator enforces this in FORBIDDEN_PHRASES."
+      "_claim_boundary": "See partners.json isic.claimBoundary for the permitted wording. The generator blocks the forbidden phrasing."
     },
     {
       "id": "tour-who-runs-my-tour",
@@ -62,44 +69,55 @@
       "id": "tour-ijen-health-screening",
       "question": "What is the Ijen health screening you mention?",
       "answer_template": "Before Kawah Ijen crater entry, every guest needs a doctor-issued health certificate under BBKSDA {{credential.bbksda_se_35}}. JVTO coordinates a real hotel-based screening in Bondowoso with vitals checks and a BSrE-signed digital certificate, issued by Dr. Ahmad Irwandanu, whose licence is publicly verifiable on satusehat.kemkes.go.id. If a guest is not cleared, only that guest's climb is cancelled and safe-zone alternatives apply.",
-      "facts": ["credential.bbksda_se_35"],
+      "facts": [
+        "credential.bbksda_se_35"
+      ],
       "applies_when": "ijen_only",
       "ui_meta": "See health screening guide",
       "ui_link": "/travel-guide/ijen-health-screening",
       "status": "published",
-      "_authority_note": "SE.35 is the instrument that introduced the health-certificate requirement. SE.1658 must NOT be cited here: trust-claims.json:190 records that SE.1658 is 'supporting authority for the Ijen health screening, not its source'. Wording follows travel-guide/ijen-health-screening.source.json meta.answerFirst. Screening is mandatory for every guest - no 'when required' / 'where applicable' framing (ekosistem CLAUDE.md). Never state a validity window for the surat sehat."
+      "_authority_note": "Cite SE.35 here, never SE.1658: trust-claims.json records SE.1658 as supporting authority, not the source of the certificate requirement. Screening is mandatory for every guest - no conditional framing. Never state a validity window for the surat sehat."
     },
     {
       "id": "tour-cancellation",
       "question": "What happens if I need to cancel?",
       "answer_template": "Cancel the complete booking 48 hours or more before Day 1 and you receive {{policy.credit_product}}: it never expires, preserves the same package, original pax entitlement and original confirmed price, and can be transferred once. It is not cash and cannot be exchanged for cash. Cancel less than 48 hours before Day 1 and the booking is forfeited, with no credit created. If one traveller cancels while the tour continues, that traveller is refunded 100% at 48 hours or more, 50% within 48 hours, and 0% after Day 1, provided at least 2 paying travellers remain.",
-      "facts": ["policy.credit_product"],
+      "facts": [
+        "policy.credit_product"
+      ],
       "applies_when": "always",
       "ui_meta": "See cancellation policy",
       "ui_link": "/policy/booking-payment-cancellation",
       "status": "published",
-      "_authority_note": "Mirrors policies/booking-payment-cancellation.json sections[2].blocks[0].items[1..3]. The product is 'Lifetime Package Credit'; 'Travel Credit' and 'Lifetime Travel Credit' are retired terms and are blocked by FORBIDDEN_PHRASES."
+      "_authority_note": "Mirrors policies/booking-payment-cancellation.json. The product is 'Lifetime Package Credit'; earlier terms are retired and blocked by the generator."
     },
     {
       "id": "tour-volcano-closure",
       "question": "What if the volcano closes on my trip date?",
-      "answer_template": "Volcanic alert level changes and BBKSDA closures are outside any operator's control. When a closure affects your confirmed dates, JVTO will first arrange an alternative route or activity of equal standard. If no suitable alternative is available, a partial refund for the affected portion applies. We monitor PVMBG alerts and notify guests proactively; our weather-and-closures policy documents the full SOP.",
-      "facts": [],
+      "answer_template": "Volcanic alert level changes and BBKSDA closures are outside any operator's control, so the remedy depends on when the closure lands. If a verified official event makes the whole tour impossible before Day 1, you choose between {{policy.credit_product}} and a cash refund less any non-recoverable vendor cost. If it affects only part of the tour after Day 1 has begun, JVTO first offers an alternative route or activity of equal standard, and where none is suitable a refund of the affected component applies. We monitor PVMBG alerts and notify guests proactively; our weather-and-closures policy documents the full SOP.",
+      "facts": [
+        "policy.credit_product"
+      ],
       "applies_when": "always",
       "ui_meta": "See weather & closures policy",
       "ui_link": "/travel-guide/weather-and-closures",
-      "status": "published"
+      "status": "published",
+      "_authority_note": "Two distinct clauses in policies/booking-payment-cancellation.json - 'Destination force majeure before Day 1' and 'after Day 1 begins'. An earlier draft collapsed both into the after-Day-1 wording, which understated the guest's entitlement before Day 1 (a choice of credit or cash refund, not a partial refund). Keep them separate."
     },
     {
       "id": "tour-review-summary",
       "question": "What do past guests say about JVTO?",
       "answer_template": "JVTO holds {{reviews.google.rating}} ★ across {{reviews.google.review_count}} Google Maps reviews, verified {{reviews.google.verified_at}}. Reviews are also independently verifiable on Trustpilot and TripAdvisor. Reviews consistently cite Mr. Sam's police-safety background, guide professionalism, and the all-inclusive no-hidden-cost model. All review profiles link to the original platform so you can verify authenticity.",
-      "facts": ["reviews.google.rating", "reviews.google.review_count", "reviews.google.verified_at"],
+      "facts": [
+        "reviews.google.rating",
+        "reviews.google.review_count",
+        "reviews.google.verified_at"
+      ],
       "applies_when": "always",
       "ui_meta": "Read verified reviews",
       "ui_link": "/why-jvto/reviews",
       "status": "published",
-      "_authority_note": "Owner decision 2026-08-15: the public rating is Google Maps ONLY, never a blended or weighted cross-platform average. The generator's resolver registry deliberately exposes no token for Trustpilot, TripAdvisor, or any blend, so a blended figure cannot be authored here. A rating is never presented without its verifiedAt (review-platforms.json _comment)."
+      "_authority_note": "Google Maps only, never a blended average (owner decision 2026-08-15). A rating is never presented without its verifiedAt."
     }
   ]
 }
