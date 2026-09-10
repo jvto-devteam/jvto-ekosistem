@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-09-09T05:25:06.355Z",
+  "generated_at": "2026-09-10T05:23:08.834Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 95,
+  "record_count": 100,
   "records": [
     {
       "booking_id": 1622,
@@ -104,8 +104,8 @@
       "logistics": {
         "pickup": "Surabaya Hotel  The southern hotel surabaya",
         "pickup_time": "11:00:00",
-        "drop": "  ",
-        "drop_time": null,
+        "drop": "Surabaya Train Station (Arjuno Ekspres 65F)",
+        "drop_time": "09:00:00",
         "special_requirements_present": false
       }
     },
@@ -164,8 +164,8 @@
       "logistics": {
         "pickup": "Surabaya Hotel  Movenpick Surabaya City",
         "pickup_time": "11:00:00",
-        "drop": "  ",
-        "drop_time": null,
+        "drop": "Surabaya Hotel (Surabaya Hotel Movenpick Surabaya City)",
+        "drop_time": "13:00:00",
         "special_requirements_present": false
       }
     },
@@ -268,7 +268,7 @@
       "total_pax": 2,
       "logistics": {
         "pickup": "Surabaya Hotel  Swiss-Belinn Airport Surabaya",
-        "pickup_time": "11:00:00",
+        "pickup_time": "07:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -672,7 +672,7 @@
       "travel_date_end": "2026-09-12",
       "total_pax": 3,
       "logistics": {
-        "pickup": "Shanaya Resort Malang",
+        "pickup": "Malbourne Coffee Co",
         "pickup_time": "12:00:00",
         "drop": "Ketapang",
         "drop_time": "10:00:00",
@@ -1426,6 +1426,81 @@
         "pickup_time": null,
         "drop": "  ",
         "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3840,
+      "booking_ref": "JVTO-3840",
+      "status": "booked",
+      "travel_date_start": "2026-09-10",
+      "travel_date_end": "2026-09-12",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "Surabaya Hotel  Premier Place Hotel Surabaya Airport",
+        "pickup_time": "11:00:00",
+        "drop": "Bali Hotel  Ubud",
+        "drop_time": "16:00:00",
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3841,
+      "booking_ref": "JVTO-3841",
+      "status": "booked",
+      "travel_date_start": "2026-09-11",
+      "travel_date_end": "2026-09-11",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "Ascent hotel and cafe Malang",
+        "pickup_time": "00:01:00",
+        "drop": "Ascent Hotel and cafe Malang",
+        "drop_time": "13:00:00",
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3846,
+      "booking_ref": "JVTO-3846",
+      "status": "booked",
+      "travel_date_start": "2026-10-14",
+      "travel_date_end": "2026-10-16",
+      "total_pax": 5,
+      "logistics": {
+        "pickup": "Premier Place Surabaya Airport",
+        "pickup_time": null,
+        "drop": "EXCOTEL Design Hotel Surabaya",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3847,
+      "booking_ref": "JVTO-3847",
+      "status": "booked",
+      "travel_date_start": "2026-09-13",
+      "travel_date_end": "2026-09-13",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "Surabaya Hotel  Swiss-Belinn Airport Surabaya",
+        "pickup_time": "00:01:00",
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3848,
+      "booking_ref": "JVTO-3848",
+      "status": "booked",
+      "travel_date_start": "2026-09-11",
+      "travel_date_end": "2026-09-11",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "Surabaya Hotel  Surabaya River View Hotel",
+        "pickup_time": "00:00:00",
+        "drop": "Surabaya Hotel  Surabaya River View Hotel",
+        "drop_time": "14:00:00",
         "special_requirements_present": false
       }
     }

@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-09-09T05:25:06.353Z",
+  "generated_at": "2026-09-10T05:23:08.832Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 95,
+  "record_count": 100,
   "records": [
     {
       "booking_id": 1622,
@@ -261,8 +261,8 @@
         "grand_total": 8040000,
         "total_addons": 900000,
         "dp_amount": 1608000,
-        "balance": 6432000,
-        "paid_amount": 1608000,
+        "balance": 0,
+        "paid_amount": 8040000,
         "due_date": "2026-05-08 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
@@ -276,6 +276,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-05-07 05:08:50",
+            "reference_present": true
+          },
+          {
+            "id": 939,
+            "nominal": 5532000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-09 20:23:17",
+            "reference_present": true
+          },
+          {
+            "id": 940,
+            "nominal": 900000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-09 20:23:22",
             "reference_present": true
           }
         ]
@@ -1605,24 +1621,16 @@
       },
       "tshirt_sizes": {
         "xs": 0,
-        "s": 1,
+        "s": 0,
         "m": 0,
-        "l": 1,
+        "l": 0,
         "xl": 0,
         "xxl": 0
       },
-      "addons": [
-        {
-          "id": 692,
-          "name": "ULUWATU",
-          "qty": 1,
-          "price": 1000000,
-          "subtotal": 1000000
-        }
-      ],
+      "addons": [],
       "finance": {
         "grand_total": 8140000,
-        "total_addons": 1000000,
+        "total_addons": 0,
         "dp_amount": 1628000,
         "balance": 6512000,
         "paid_amount": 1628000,
@@ -3715,7 +3723,7 @@
         "due_date": "2026-08-24 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -4852,6 +4860,239 @@
             "reference_present": true
           }
         ]
+      }
+    },
+    {
+      "booking_id": 3840,
+      "booking_ref": "JVTO-3840",
+      "booking_code": "JVR/086/09/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-09-10",
+        "travel_date_end": "2026-09-12",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [
+        {
+          "id": 819,
+          "name": "TRANSFER TO UBUD",
+          "qty": 1,
+          "price": 900000,
+          "subtotal": 900000
+        }
+      ],
+      "finance": {
+        "grand_total": 8040000,
+        "total_addons": 900000,
+        "dp_amount": 7140000,
+        "balance": 900000,
+        "paid_amount": 7140000,
+        "due_date": "2026-09-10 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 937,
+            "nominal": 7140000,
+            "description": "Down Payment (Full Payment)",
+            "method": "Bank Transfer",
+            "created_at": "2026-09-09 15:44:59",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3841,
+      "booking_ref": "JVTO-3841",
+      "booking_code": "JVR/087/09/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "1 Day Bromo Midnight Experience from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n",
+        "duration": "1D 1N",
+        "travel_date_start": "2026-09-11",
+        "travel_date_end": "2026-09-11",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 1,
+        "m": 1,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 3100000,
+        "total_addons": 0,
+        "dp_amount": 3100000,
+        "balance": 0,
+        "paid_amount": 3100000,
+        "due_date": "2026-09-10 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": true,
+        "uploaded_payment_proof_present": true,
+        "payment_history": [
+          {
+            "id": 941,
+            "nominal": 3100000,
+            "description": "Down Payment (Full Payment)",
+            "method": "Bank Transfer",
+            "created_at": "2026-09-09 21:25:18",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3846,
+      "booking_ref": "JVTO-3846",
+      "booking_code": "JVR/022/10/26",
+      "channel": "KLOOK",
+      "status": "booked",
+      "product": {
+        "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+        "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-10-14",
+        "travel_date_end": "2026-10-16",
+        "total_pax": 5
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 12000000,
+        "total_addons": 0,
+        "dp_amount": 0,
+        "balance": 12000000,
+        "paid_amount": 0,
+        "due_date": null,
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": []
+      }
+    },
+    {
+      "booking_id": 3847,
+      "booking_ref": "JVTO-3847",
+      "booking_code": "JVR/088/09/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "1 Day Bromo Midnight Experience from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n",
+        "duration": "1D 1N",
+        "travel_date_start": "2026-09-13",
+        "travel_date_end": "2026-09-13",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [
+        {
+          "id": 821,
+          "name": "Madakaripura Waterfall",
+          "qty": 2,
+          "price": 200000,
+          "subtotal": 400000
+        }
+      ],
+      "finance": {
+        "grand_total": 3500000,
+        "total_addons": 400000,
+        "dp_amount": 3500000,
+        "balance": 0,
+        "paid_amount": 3500000,
+        "due_date": "2026-09-11 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": true,
+        "uploaded_payment_proof_present": true,
+        "payment_history": [
+          {
+            "id": 943,
+            "nominal": 3500000,
+            "description": "Down Payment (Full Payment)",
+            "method": "Bank Transfer",
+            "created_at": "2026-09-10 08:20:54",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3848,
+      "booking_ref": "JVTO-3848",
+      "booking_code": "JVR/089/09/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "1 Day Bromo Midnight Experience from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n",
+        "duration": "1D 1N",
+        "travel_date_start": "2026-09-11",
+        "travel_date_end": "2026-09-11",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 2850000,
+        "total_addons": 0,
+        "dp_amount": 570000,
+        "balance": 2850000,
+        "paid_amount": 0,
+        "due_date": "2026-09-10 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": []
       }
     }
   ]

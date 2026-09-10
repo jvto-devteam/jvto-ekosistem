@@ -173,7 +173,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -201,13 +201,13 @@
         ]
       },
       "expense": {
-        "total": 23127500,
-        "crew_expense": "22317500.00",
-        "debt_expense": "810000.00",
+        "total": 22795000,
+        "crew_expense": "22435000.00",
+        "debt_expense": "360000.00",
         "expenseLink": "/finance/expense-manager/1622/edit",
         "target": "_blank"
       },
-      "profit": 2883500
+      "profit": 3216000
     },
     "readiness": {
       "hasPickup": true,
@@ -559,7 +559,7 @@
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528760_BOY.JPG",
         "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 2
+        "recap_this_month_ijen": 1
       }
     ],
     "is_shuttle": "NO",
@@ -724,7 +724,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -1074,20 +1074,20 @@
     ],
     "guides": [
       {
-        "id": 68,
-        "name": "Boy",
+        "id": 2,
+        "name": "Juan",
         "type": "Ijen",
         "tags": "JVTO,KLOOK,TWT",
-        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528760_BOY.JPG",
-        "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 2
+        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1698673228_PHOTO JUAN.png",
+        "recap_this_month_escort": 4,
+        "recap_this_month_ijen": 4
       }
     ],
     "is_shuttle": "NO",
     "at_ijen": "17 Sep 26",
     "financial": {
-      "payment": 1608000,
-      "balance": 6432000,
+      "payment": 8040000,
+      "balance": 0,
       "paymentMethod": null,
       "paymentMethodLink": "https://checkout.xendit.co/web/6a9fc410b2637bf7c58edb28",
       "invoice": {
@@ -1115,7 +1115,7 @@
       "hasHotels": true,
       "hasPaymentHistory": true,
       "hasNotes": false,
-      "balanceStatus": "outstanding"
+      "balanceStatus": "settled"
     },
     "paymentHistory": [
       {
@@ -1128,6 +1128,28 @@
         "receipt": "RCP/005/09/26/1",
         "reference": "https://checkout.xendit.co/web/69fbb9d7950cb89213049555",
         "date": "07 May 26 05:08"
+      },
+      {
+        "id": 939,
+        "booking_id": 3374,
+        "nominal": 5532000,
+        "paymentMethodId": 3,
+        "paymentMethod": "Debit/Credit Card",
+        "description": "Payment (Paid in Full)",
+        "receipt": "RCP/005/09/26/2",
+        "reference": "https://checkout.xendit.co/web/6a9fc410b2637bf7c58edb28",
+        "date": "09 Sep 26 20:23"
+      },
+      {
+        "id": 940,
+        "booking_id": 3374,
+        "nominal": 900000,
+        "paymentMethodId": 3,
+        "paymentMethod": "Debit/Credit Card",
+        "description": "Payment Add On",
+        "receipt": "RCP/005/09/26/3",
+        "reference": "https://checkout.xendit.co/web/6a9fc410b2637bf7c58edb28",
+        "date": "09 Sep 26 20:23"
       }
     ],
     "notes": ""
@@ -1170,11 +1192,11 @@
       "text": "Surabaya Hotel  The southern hotel surabaya"
     },
     "dropoff": {
-      "drop_point": "",
+      "drop_point": "Surabaya Train Station",
       "drop_point_arrival": null,
-      "drop_point_value": null,
-      "drop_time": "07:00",
-      "text": "  "
+      "drop_point_value": "Arjuno Ekspres 65F",
+      "drop_time": "09:00",
+      "text": "Surabaya Train Station (Arjuno Ekspres 65F)"
     },
     "itinerary": [
       {
@@ -2019,11 +2041,11 @@
       "text": "Surabaya Hotel  Movenpick Surabaya City"
     },
     "dropoff": {
-      "drop_point": "",
+      "drop_point": "Surabaya Hotel",
       "drop_point_arrival": null,
-      "drop_point_value": null,
-      "drop_time": "07:00",
-      "text": "  "
+      "drop_point_value": "Surabaya Hotel Movenpick Surabaya City",
+      "drop_time": "13:00",
+      "text": "Surabaya Hotel (Surabaya Hotel Movenpick Surabaya City)"
     },
     "itinerary": [
       {
@@ -2343,7 +2365,7 @@
         "name": "Joyo",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 7
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [
@@ -3439,7 +3461,7 @@
       "meeting_point": "Surabaya Hotel",
       "meeting_point_arrival": null,
       "meeting_point_value": "Swiss-Belinn Airport Surabaya",
-      "pickup_time": "11:00",
+      "pickup_time": "07:00",
       "text": "Surabaya Hotel  Swiss-Belinn Airport Surabaya"
     },
     "dropoff": {
@@ -3946,8 +3968,8 @@
         "type": "Ijen",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1698673228_PHOTO JUAN.png",
-        "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 3
+        "recap_this_month_escort": 4,
+        "recap_this_month_ijen": 4
       }
     ],
     "is_shuttle": "NO",
@@ -3964,13 +3986,13 @@
         ]
       },
       "expense": {
-        "total": 5349500,
-        "crew_expense": "5229500.00",
+        "total": 5409500,
+        "crew_expense": "5289500.00",
         "debt_expense": "120000.00",
         "expenseLink": "/finance/expense-manager/3536/edit",
         "target": "_blank"
       },
-      "profit": 1790500
+      "profit": 1730500
     },
     "readiness": {
       "hasPickup": true,
@@ -5386,7 +5408,7 @@
         "name": "Joyo",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 7
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [
@@ -5396,8 +5418,8 @@
         "type": "Escort",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1698673228_PHOTO JUAN.png",
-        "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 3
+        "recap_this_month_escort": 4,
+        "recap_this_month_ijen": 4
       }
     ],
     "is_shuttle": "NO",
@@ -5574,7 +5596,7 @@
         "name": "Joyo",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 7
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [
@@ -5974,7 +5996,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -6129,41 +6151,21 @@
         ]
       }
     ],
-    "tshirtSize": "S x 1, L x 1",
+    "tshirtSize": "",
     "tshirtRaw": {
       "xss": 0,
       "xxs": 0,
       "xs": 0,
-      "s": 1,
+      "s": 0,
       "m": 0,
-      "l": 1,
+      "l": 0,
       "xl": 0,
       "xxl": 0,
       "xxxl": 0
     },
-    "vehicles": [
-      "Toyota Calya"
-    ],
-    "drivers": [
-      {
-        "id": 73,
-        "name": "Joyo",
-        "tags": "JVTO,KLOOK,TWT",
-        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 7
-      }
-    ],
-    "guides": [
-      {
-        "id": 2,
-        "name": "Juan",
-        "type": "Escort",
-        "tags": "JVTO,KLOOK,TWT",
-        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1698673228_PHOTO JUAN.png",
-        "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 3
-      }
-    ],
+    "vehicles": [],
+    "drivers": [],
+    "guides": [],
     "is_shuttle": "NO",
     "at_ijen": "19 Sep 26",
     "financial": {
@@ -6172,30 +6174,29 @@
       "paymentMethod": null,
       "paymentMethodLink": null,
       "invoice": {
-        "total": 8140000,
+        "total": 1628000,
         "invoiceLink": [
-          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3645",
-          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3645?addon=true"
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3645"
         ]
       },
       "expense": {
-        "total": 6279500,
-        "crew_expense": "6009500.00",
-        "debt_expense": "270000.00",
+        "total": 0,
+        "crew_expense": "0.00",
+        "debt_expense": "0.00",
         "expenseLink": "/finance/expense-manager/3645/edit",
         "target": "_blank"
       },
-      "profit": 1860500
+      "profit": 1628000
     },
     "readiness": {
       "hasPickup": true,
       "hasDropoff": true,
-      "hasVehicle": true,
-      "hasDriver": true,
-      "hasGuide": true,
+      "hasVehicle": false,
+      "hasDriver": false,
+      "hasGuide": false,
       "hasHotels": true,
       "hasPaymentHistory": true,
-      "hasNotes": false,
+      "hasNotes": true,
       "balanceStatus": "outstanding"
     },
     "paymentHistory": [
@@ -6211,7 +6212,7 @@
         "date": "23 Jul 26 03:14"
       }
     ],
-    "notes": ""
+    "notes": "CANCELLED"
   },
   {
     "booking_id": 3646,
@@ -6350,8 +6351,8 @@
         "type": "Ijen",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1698673228_PHOTO JUAN.png",
-        "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 3
+        "recap_this_month_escort": 4,
+        "recap_this_month_ijen": 4
       }
     ],
     "is_shuttle": "NO",
@@ -6764,7 +6765,7 @@
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528760_BOY.JPG",
         "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 2
+        "recap_this_month_ijen": 1
       }
     ],
     "is_shuttle": "NO",
@@ -6988,7 +6989,7 @@
         "name": "Yusuf",
         "tags": "JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1723647328_WhatsApp Image 2024-08-14 at 20.45.38.jpeg",
-        "recap_this_month_escort": 5
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [
@@ -8456,7 +8457,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -8527,7 +8528,7 @@
         "date": "01 Aug 26 16:04"
       }
     ],
-    "notes": "Driver: Yon"
+    "notes": "Driver: Rian"
   },
   {
     "booking_id": 3704,
@@ -8762,9 +8763,9 @@
     "pickup": {
       "meeting_point": "Others",
       "meeting_point_arrival": null,
-      "meeting_point_value": "Shanaya Resort Malang",
+      "meeting_point_value": "Malbourne Coffee Co",
       "pickup_time": "12:00",
-      "text": "Shanaya Resort Malang"
+      "text": "Malbourne Coffee Co"
     },
     "dropoff": {
       "drop_point": "Others",
@@ -9054,7 +9055,7 @@
         "name": "Yusuf",
         "tags": "JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1723647328_WhatsApp Image 2024-08-14 at 20.45.38.jpeg",
-        "recap_this_month_escort": 5
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [],
@@ -9408,7 +9409,7 @@
         "name": "Joyo",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 7
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [
@@ -9419,7 +9420,7 @@
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528760_BOY.JPG",
         "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 2
+        "recap_this_month_ijen": 1
       }
     ],
     "is_shuttle": "NO",
@@ -9644,7 +9645,7 @@
         "name": "Joyo",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 7
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [
@@ -10236,8 +10237,8 @@
         "type": "Escort",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1698673228_PHOTO JUAN.png",
-        "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 3
+        "recap_this_month_escort": 4,
+        "recap_this_month_ijen": 4
       }
     ],
     "is_shuttle": "NO",
@@ -10839,7 +10840,7 @@
         "name": "Yusuf",
         "tags": "JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1723647328_WhatsApp Image 2024-08-14 at 20.45.38.jpeg",
-        "recap_this_month_escort": 5
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [
@@ -11026,8 +11027,8 @@
         "type": "Ijen",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1698673228_PHOTO JUAN.png",
-        "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 3
+        "recap_this_month_escort": 4,
+        "recap_this_month_ijen": 4
       }
     ],
     "is_shuttle": "NO",
@@ -12053,7 +12054,7 @@
         "name": "Toriq",
         "tags": "JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1786428330_WhatsApp Image 2026-08-11 at 12.29.25.jpeg",
-        "recap_this_month_escort": 4
+        "recap_this_month_escort": 5
       }
     ],
     "guides": [
@@ -12425,7 +12426,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -13569,7 +13570,7 @@
         "name": "Toriq",
         "tags": "JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1786428330_WhatsApp Image 2026-08-11 at 12.29.25.jpeg",
-        "recap_this_month_escort": 4
+        "recap_this_month_escort": 5
       }
     ],
     "guides": [
@@ -13745,7 +13746,7 @@
         "name": "Toriq",
         "tags": "JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1786428330_WhatsApp Image 2026-08-11 at 12.29.25.jpeg",
-        "recap_this_month_escort": 4
+        "recap_this_month_escort": 5
       }
     ],
     "guides": [
@@ -13921,7 +13922,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -14064,7 +14065,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -14074,8 +14075,8 @@
         "type": "Escort",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1698673228_PHOTO JUAN.png",
-        "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 3
+        "recap_this_month_escort": 4,
+        "recap_this_month_ijen": 4
       }
     ],
     "is_shuttle": "NO",
@@ -14454,7 +14455,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -14474,7 +14475,7 @@
       "payment": 1428000,
       "balance": 5712000,
       "paymentMethod": null,
-      "paymentMethodLink": null,
+      "paymentMethodLink": "https://checkout.xendit.co/web/6aa11593d923579c68ba1fc1",
       "invoice": {
         "total": 7140000,
         "invoiceLink": [
@@ -14859,7 +14860,7 @@
         "name": "Joyo",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 7
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [
@@ -14870,7 +14871,7 @@
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528760_BOY.JPG",
         "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 2
+        "recap_this_month_ijen": 1
       }
     ],
     "is_shuttle": "NO",
@@ -15488,7 +15489,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -15499,7 +15500,7 @@
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528760_BOY.JPG",
         "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 2
+        "recap_this_month_ijen": 1
       }
     ],
     "is_shuttle": "NO",
@@ -15517,13 +15518,13 @@
         ]
       },
       "expense": {
-        "total": 7454000,
-        "crew_expense": "7334000.00",
+        "total": 7354000,
+        "crew_expense": "7234000.00",
         "debt_expense": "120000.00",
         "expenseLink": "/finance/expense-manager/3806/edit",
         "target": "_blank"
       },
-      "profit": 2746000
+      "profit": 2846000
     },
     "readiness": {
       "hasPickup": true,
@@ -16131,7 +16132,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -16536,7 +16537,7 @@
         "name": "Yusuf",
         "tags": "JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1723647328_WhatsApp Image 2024-08-14 at 20.45.38.jpeg",
-        "recap_this_month_escort": 5
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [],
@@ -16723,8 +16724,8 @@
         "type": "Escort",
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1698673228_PHOTO JUAN.png",
-        "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 3
+        "recap_this_month_escort": 4,
+        "recap_this_month_ijen": 4
       }
     ],
     "is_shuttle": "NO",
@@ -17094,7 +17095,7 @@
         "name": "GARAGE",
         "tags": "TWT,JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
-        "recap_this_month_escort": 11
+        "recap_this_month_escort": 12
       }
     ],
     "guides": [
@@ -17105,7 +17106,7 @@
         "tags": "JVTO,KLOOK,TWT",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528760_BOY.JPG",
         "recap_this_month_escort": 5,
-        "recap_this_month_ijen": 2
+        "recap_this_month_ijen": 1
       }
     ],
     "is_shuttle": "NO",
@@ -17233,7 +17234,7 @@
         "name": "Yusuf",
         "tags": "JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1723647328_WhatsApp Image 2024-08-14 at 20.45.38.jpeg",
-        "recap_this_month_escort": 5
+        "recap_this_month_escort": 6
       }
     ],
     "guides": [],
@@ -17423,7 +17424,7 @@
         "name": "Toriq",
         "tags": "JVTO,KLOOK",
         "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1786428330_WhatsApp Image 2026-08-11 at 12.29.25.jpeg",
-        "recap_this_month_escort": 4
+        "recap_this_month_escort": 5
       }
     ],
     "guides": [],
@@ -18616,5 +18617,720 @@
       }
     ],
     "notes": null
+  },
+  {
+    "booking_id": 3840,
+    "id": "JVTO-3840",
+    "orderChannel": "JVTO",
+    "booking_number": "JVR/086/09/26",
+    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/9ab0717865b5500b98277160bbf89d55",
+    "guest_id": 4158,
+    "guest": "David Christ",
+    "customer_portal": "https://javavolcano-touroperator.com/my-booking/9ab0717865b5500b98277160bbf89d55",
+    "guestDetails": {
+      "id": 4158,
+      "name": "David Christ",
+      "phone": "+491607525864",
+      "email": "david-christ96@web.de",
+      "country_id": 82,
+      "country": "Germany (Deutschland)",
+      "trip_media": null
+    },
+    "total_pax": 2,
+    "duration": "3D 2N",
+    "package_id": 86,
+    "package": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
+    "booking_date": "09 Sep 2026",
+    "date": {
+      "start_ymd": "2026-09-10",
+      "end_ymd": "2026-09-12",
+      "start": "10 Sep 26",
+      "end": "12 Sep 26",
+      "days": "Thu - Sat"
+    },
+    "pickup": {
+      "meeting_point": "Surabaya Hotel",
+      "meeting_point_arrival": null,
+      "meeting_point_value": "Premier Place Hotel Surabaya Airport",
+      "pickup_time": "11:00",
+      "text": "Surabaya Hotel  Premier Place Hotel Surabaya Airport"
+    },
+    "dropoff": {
+      "drop_point": "Bali Hotel",
+      "drop_point_arrival": null,
+      "drop_point_value": "Ubud",
+      "drop_time": "16:00",
+      "text": "Bali Hotel  Ubud"
+    },
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "10 Sep 2026",
+        "itinerary": "Surabaya Hotel - Lumajang",
+        "activity": "Surabaya",
+        "destination_id": 4,
+        "destination": "Surabaya"
+      },
+      {
+        "day": 2,
+        "date": "11 Sep 2026",
+        "itinerary": "Tumpak Sewu - Bromo Area",
+        "activity": "Tumpak Sewu Waterfall Tour",
+        "destination_id": 7,
+        "destination": "Tumpak Sewu Waterfall"
+      },
+      {
+        "day": 3,
+        "date": "12 Sep 2026",
+        "itinerary": "Bromo Sunrise - Bali",
+        "activity": "Bromo Sunrise Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      }
+    ],
+    "hotels": [
+      {
+        "day": 1,
+        "checkIn": "10 Sep 2026",
+        "hotelId": 57,
+        "hotel": "Yanto Homestay Anugerah Tumpak Sewu",
+        "rooms": [
+          {
+            "roomId": 156,
+            "roomName": "Cottage",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      },
+      {
+        "day": 2,
+        "checkIn": "11 Sep 2026",
+        "hotelId": 11,
+        "hotel": "Joglo Kecombrang Bromo",
+        "rooms": [
+          {
+            "roomId": 24,
+            "roomName": "Double",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      }
+    ],
+    "tshirtSize": "",
+    "tshirtRaw": {
+      "xss": 0,
+      "xxs": 0,
+      "xs": 0,
+      "s": 0,
+      "m": 0,
+      "l": 0,
+      "xl": 0,
+      "xxl": 0,
+      "xxxl": 0
+    },
+    "vehicles": [
+      "Avanza Sub"
+    ],
+    "drivers": [
+      {
+        "id": 83,
+        "name": "Toriq",
+        "tags": "JVTO,KLOOK",
+        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1786428330_WhatsApp Image 2026-08-11 at 12.29.25.jpeg",
+        "recap_this_month_escort": 5
+      }
+    ],
+    "guides": [],
+    "is_shuttle": "NO",
+    "at_ijen": null,
+    "financial": {
+      "payment": 7140000,
+      "balance": 900000,
+      "paymentMethod": null,
+      "paymentMethodLink": null,
+      "invoice": {
+        "total": 8040000,
+        "invoiceLink": [
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3840",
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3840?addon=true"
+        ]
+      },
+      "expense": {
+        "total": 5722000,
+        "crew_expense": "5722000.00",
+        "debt_expense": "0.00",
+        "expenseLink": "/finance/expense-manager/3840/edit",
+        "target": "_blank"
+      },
+      "profit": 2318000
+    },
+    "readiness": {
+      "hasPickup": true,
+      "hasDropoff": true,
+      "hasVehicle": true,
+      "hasDriver": true,
+      "hasGuide": false,
+      "hasHotels": true,
+      "hasPaymentHistory": true,
+      "hasNotes": false,
+      "balanceStatus": "outstanding"
+    },
+    "paymentHistory": [
+      {
+        "id": 937,
+        "booking_id": 3840,
+        "nominal": 7140000,
+        "paymentMethodId": 6,
+        "paymentMethod": "Bank Transfer",
+        "description": "Down Payment (Full Payment)",
+        "receipt": "RCP/086/09/26/1",
+        "reference": "https://javavolcano-touroperator.com/my-booking/9ab0717865b5500b98277160bbf89d55/bank-transfer",
+        "date": "09 Sep 26 15:44"
+      }
+    ],
+    "notes": ""
+  },
+  {
+    "booking_id": 3841,
+    "id": "JVTO-3841",
+    "orderChannel": "JVTO",
+    "booking_number": "JVR/087/09/26",
+    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/b26269392f6386443066e0f514da2f9e",
+    "guest_id": 4162,
+    "guest": "Nicholas Avery",
+    "customer_portal": "https://javavolcano-touroperator.com/my-booking/b26269392f6386443066e0f514da2f9e",
+    "guestDetails": {
+      "id": 4162,
+      "name": "Nicholas Avery",
+      "phone": "+61466901962",
+      "email": "celineandnick.tinyhome@gmail.com",
+      "country_id": 13,
+      "country": "Australia",
+      "trip_media": null
+    },
+    "total_pax": 2,
+    "duration": "1D 1N",
+    "package_id": 73,
+    "package": "1 Day Bromo Midnight Experience from Surabaya",
+    "booking_date": "09 Sep 2026",
+    "date": {
+      "start_ymd": "2026-09-11",
+      "end_ymd": "2026-09-11",
+      "start": "11 Sep 26",
+      "end": "11 Sep 26",
+      "days": "Fri - Fri"
+    },
+    "pickup": {
+      "meeting_point": "Others",
+      "meeting_point_arrival": null,
+      "meeting_point_value": "Ascent hotel and cafe Malang",
+      "pickup_time": "00:01",
+      "text": "Ascent hotel and cafe Malang"
+    },
+    "dropoff": {
+      "drop_point": "Others",
+      "drop_point_arrival": null,
+      "drop_point_value": "Ascent Hotel and cafe Malang",
+      "drop_time": "13:00",
+      "text": "Ascent Hotel and cafe Malang"
+    },
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "11 Sep 2026",
+        "itinerary": "Bromo Sunrise - Malang City",
+        "activity": "Bromo Sunrise Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      }
+    ],
+    "hotels": [],
+    "tshirtSize": "S x 1, M x 1",
+    "tshirtRaw": {
+      "xss": 0,
+      "xxs": 0,
+      "xs": 0,
+      "s": 1,
+      "m": 1,
+      "l": 0,
+      "xl": 0,
+      "xxl": 0,
+      "xxxl": 0
+    },
+    "vehicles": [
+      "Avanza Sub"
+    ],
+    "drivers": [
+      {
+        "id": 80,
+        "name": "Sahril",
+        "tags": "JVTO,KLOOK",
+        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1777815704_Screenshot 2026-05-03 at 20.41.15.png",
+        "recap_this_month_escort": 1
+      }
+    ],
+    "guides": [],
+    "is_shuttle": "NO",
+    "at_ijen": null,
+    "financial": {
+      "payment": 3100000,
+      "balance": 0,
+      "paymentMethod": null,
+      "paymentMethodLink": null,
+      "invoice": {
+        "total": 3100000,
+        "invoiceLink": [
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3841"
+        ]
+      },
+      "expense": {
+        "total": 2210000,
+        "crew_expense": "2090000.00",
+        "debt_expense": "120000.00",
+        "expenseLink": "/finance/expense-manager/3841/edit",
+        "target": "_blank"
+      },
+      "profit": 890000
+    },
+    "readiness": {
+      "hasPickup": true,
+      "hasDropoff": true,
+      "hasVehicle": true,
+      "hasDriver": true,
+      "hasGuide": false,
+      "hasHotels": false,
+      "hasPaymentHistory": true,
+      "hasNotes": false,
+      "balanceStatus": "settled"
+    },
+    "paymentHistory": [
+      {
+        "id": 941,
+        "booking_id": 3841,
+        "nominal": 3100000,
+        "paymentMethodId": 6,
+        "paymentMethod": "Bank Transfer",
+        "description": "Down Payment (Full Payment)",
+        "receipt": "RCP/087/09/26/1",
+        "reference": "https://javavolcano-touroperator.com/my-booking/b26269392f6386443066e0f514da2f9e/bank-transfer",
+        "date": "09 Sep 26 21:25"
+      }
+    ],
+    "notes": ""
+  },
+  {
+    "booking_id": 3846,
+    "id": "KLOOK-3846",
+    "orderChannel": "KLOOK",
+    "booking_number": "KTY332546",
+    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/48cccf8f51bbcb9455195893ab0dbc5b",
+    "guest_id": 4164,
+    "guest": "Mohammad Zhariff Fawwaz Syakir bin Sulaiman",
+    "customer_portal": "https://javavolcano-touroperator.com/my-booking/48cccf8f51bbcb9455195893ab0dbc5b",
+    "guestDetails": {
+      "id": 4164,
+      "name": "Mohammad Zhariff Fawwaz Syakir bin Sulaiman",
+      "phone": "+60183207427",
+      "email": "zhariff999@hotmail.com",
+      "country_id": null,
+      "country": null,
+      "trip_media": null
+    },
+    "total_pax": 5,
+    "duration": "3D 2N",
+    "package_id": 82,
+    "package": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+    "booking_date": "09 Sep 2026",
+    "date": {
+      "start_ymd": "2026-10-14",
+      "end_ymd": "2026-10-16",
+      "start": "14 Oct 26",
+      "end": "16 Oct 26",
+      "days": "Wed - Fri"
+    },
+    "pickup": {
+      "meeting_point": "Others",
+      "meeting_point_arrival": null,
+      "meeting_point_value": "Premier Place Surabaya Airport",
+      "pickup_time": "07:00",
+      "text": "Premier Place Surabaya Airport"
+    },
+    "dropoff": {
+      "drop_point": "Others",
+      "drop_point_arrival": null,
+      "drop_point_value": "EXCOTEL Design Hotel Surabaya",
+      "drop_time": "07:00",
+      "text": "EXCOTEL Design Hotel Surabaya"
+    },
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "14 Oct 2026",
+        "itinerary": "A warm welcome to Surabaya",
+        "activity": "Surabaya",
+        "destination_id": 4,
+        "destination": "Surabaya"
+      },
+      {
+        "day": 2,
+        "date": "15 Oct 2026",
+        "itinerary": "First stop: Ijen Crater",
+        "activity": "Ijen Crater Hike",
+        "destination_id": 2,
+        "destination": "Mount Ijen"
+      },
+      {
+        "day": 3,
+        "date": "16 Oct 2026",
+        "itinerary": "From the Majestic Bromo Sunrise to the Hidden Madakaripura Waterfall",
+        "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      }
+    ],
+    "hotels": [
+      {
+        "day": 1,
+        "checkIn": "14 Oct 2026",
+        "hotelId": 1,
+        "hotel": "Baratha Hotel and Resto",
+        "rooms": [
+          {
+            "roomId": 9,
+            "roomName": "Deluxe Double",
+            "quantity": 1
+          },
+          {
+            "roomId": 43,
+            "roomName": "Apartment",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast",
+          "Dinner"
+        ]
+      },
+      {
+        "day": 2,
+        "checkIn": "15 Oct 2026",
+        "hotelId": 11,
+        "hotel": "Joglo Kecombrang Bromo",
+        "rooms": [
+          {
+            "roomId": 24,
+            "roomName": "Double",
+            "quantity": 2
+          },
+          {
+            "roomId": 109,
+            "roomName": "Family",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      }
+    ],
+    "tshirtSize": "",
+    "tshirtRaw": {
+      "xss": 0,
+      "xxs": 0,
+      "xs": 0,
+      "s": 0,
+      "m": 0,
+      "l": 0,
+      "xl": 0,
+      "xxl": 0,
+      "xxxl": 0
+    },
+    "vehicles": [],
+    "drivers": [],
+    "guides": [],
+    "is_shuttle": "NO",
+    "at_ijen": "15 Oct 26",
+    "financial": {
+      "payment": 0,
+      "balance": 12000000,
+      "paymentMethod": null,
+      "paymentMethodLink": null,
+      "invoice": {
+        "total": 12000000,
+        "invoiceLink": []
+      },
+      "expense": {
+        "total": 10630000,
+        "crew_expense": "10630000.00",
+        "debt_expense": "0.00",
+        "expenseLink": "/finance/expense-manager/3846/edit",
+        "target": "_blank"
+      },
+      "profit": 1370000
+    },
+    "readiness": {
+      "hasPickup": true,
+      "hasDropoff": true,
+      "hasVehicle": false,
+      "hasDriver": false,
+      "hasGuide": false,
+      "hasHotels": true,
+      "hasPaymentHistory": false,
+      "hasNotes": false,
+      "balanceStatus": "outstanding"
+    },
+    "paymentHistory": [],
+    "notes": null
+  },
+  {
+    "booking_id": 3847,
+    "id": "JVTO-3847",
+    "orderChannel": "JVTO",
+    "booking_number": "JVR/088/09/26",
+    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/ce669ba099a54efbf8f86f102a7e0a89",
+    "guest_id": 4165,
+    "guest": "Maurizio Peralta",
+    "customer_portal": "https://javavolcano-touroperator.com/my-booking/ce669ba099a54efbf8f86f102a7e0a89",
+    "guestDetails": {
+      "id": 4165,
+      "name": "Maurizio Peralta",
+      "phone": "+34649119671",
+      "email": "maurizioperalta85@gmail.com",
+      "country_id": 205,
+      "country": "Spain (España)",
+      "trip_media": null
+    },
+    "total_pax": 2,
+    "duration": "1D 1N",
+    "package_id": 73,
+    "package": "1 Day Bromo Midnight Experience from Surabaya",
+    "booking_date": "10 Sep 2026",
+    "date": {
+      "start_ymd": "2026-09-13",
+      "end_ymd": "2026-09-13",
+      "start": "13 Sep 26",
+      "end": "13 Sep 26",
+      "days": "Sun - Sun"
+    },
+    "pickup": {
+      "meeting_point": "Surabaya Hotel",
+      "meeting_point_arrival": null,
+      "meeting_point_value": "Swiss-Belinn Airport Surabaya",
+      "pickup_time": "00:01",
+      "text": "Surabaya Hotel  Swiss-Belinn Airport Surabaya"
+    },
+    "dropoff": {
+      "drop_point": "",
+      "drop_point_arrival": null,
+      "drop_point_value": null,
+      "drop_time": "07:00",
+      "text": "  "
+    },
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "13 Sep 2026",
+        "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Surabaya Hotel",
+        "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      }
+    ],
+    "hotels": [],
+    "tshirtSize": "",
+    "tshirtRaw": {
+      "xss": 0,
+      "xxs": 0,
+      "xs": 0,
+      "s": 0,
+      "m": 0,
+      "l": 0,
+      "xl": 0,
+      "xxl": 0,
+      "xxxl": 0
+    },
+    "vehicles": [
+      "Avanza Sub"
+    ],
+    "drivers": [
+      {
+        "id": 62,
+        "name": "Yusuf",
+        "tags": "JVTO,KLOOK",
+        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1723647328_WhatsApp Image 2024-08-14 at 20.45.38.jpeg",
+        "recap_this_month_escort": 6
+      }
+    ],
+    "guides": [],
+    "is_shuttle": "NO",
+    "at_ijen": null,
+    "financial": {
+      "payment": 3500000,
+      "balance": 0,
+      "paymentMethod": null,
+      "paymentMethodLink": null,
+      "invoice": {
+        "total": 3500000,
+        "invoiceLink": [
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3847",
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3847?addon=true"
+        ]
+      },
+      "expense": {
+        "total": 2440000,
+        "crew_expense": "2320000.00",
+        "debt_expense": "120000.00",
+        "expenseLink": "/finance/expense-manager/3847/edit",
+        "target": "_blank"
+      },
+      "profit": 1060000
+    },
+    "readiness": {
+      "hasPickup": true,
+      "hasDropoff": true,
+      "hasVehicle": true,
+      "hasDriver": true,
+      "hasGuide": false,
+      "hasHotels": false,
+      "hasPaymentHistory": true,
+      "hasNotes": false,
+      "balanceStatus": "settled"
+    },
+    "paymentHistory": [
+      {
+        "id": 943,
+        "booking_id": 3847,
+        "nominal": 3500000,
+        "paymentMethodId": 6,
+        "paymentMethod": "Bank Transfer",
+        "description": "Down Payment (Full Payment)",
+        "receipt": "RCP/088/09/26/1",
+        "reference": "https://javavolcano-touroperator.com/my-booking/ce669ba099a54efbf8f86f102a7e0a89/bank-transfer",
+        "date": "10 Sep 26 08:20"
+      }
+    ],
+    "notes": ""
+  },
+  {
+    "booking_id": 3848,
+    "id": "JVTO-3848",
+    "orderChannel": "JVTO",
+    "booking_number": "JVR/089/09/26",
+    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/b7d0a076797b2ed62939c8cca68fd828",
+    "guest_id": 4166,
+    "guest": "KLIKAROVA KRISTÝNA",
+    "customer_portal": "https://javavolcano-touroperator.com/my-booking/b7d0a076797b2ed62939c8cca68fd828",
+    "guestDetails": {
+      "id": 4166,
+      "name": "KLIKAROVA KRISTÝNA",
+      "phone": "",
+      "email": "",
+      "country_id": 59,
+      "country": "Czech Republic (Česká republika)",
+      "trip_media": null
+    },
+    "total_pax": 2,
+    "duration": "1D 1N",
+    "package_id": 73,
+    "package": "1 Day Bromo Midnight Experience from Surabaya",
+    "booking_date": "10 Sep 2026",
+    "date": {
+      "start_ymd": "2026-09-11",
+      "end_ymd": "2026-09-11",
+      "start": "11 Sep 26",
+      "end": "11 Sep 26",
+      "days": "Fri - Fri"
+    },
+    "pickup": {
+      "meeting_point": "Surabaya Hotel",
+      "meeting_point_arrival": null,
+      "meeting_point_value": "Surabaya River View Hotel",
+      "pickup_time": "00:00",
+      "text": "Surabaya Hotel  Surabaya River View Hotel"
+    },
+    "dropoff": {
+      "drop_point": "Surabaya Hotel",
+      "drop_point_arrival": null,
+      "drop_point_value": "Surabaya River View Hotel",
+      "drop_time": "14:00",
+      "text": "Surabaya Hotel  Surabaya River View Hotel"
+    },
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "11 Sep 2026",
+        "itinerary": "Bromo Sunrise - Surabaya Hotel",
+        "activity": "Bromo Sunrise Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      }
+    ],
+    "hotels": [],
+    "tshirtSize": "",
+    "tshirtRaw": {
+      "xss": 0,
+      "xxs": 0,
+      "xs": 0,
+      "s": 0,
+      "m": 0,
+      "l": 0,
+      "xl": 0,
+      "xxl": 0,
+      "xxxl": 0
+    },
+    "vehicles": [
+      "Avanza Sub"
+    ],
+    "drivers": [
+      {
+        "id": 9,
+        "name": "GARAGE",
+        "tags": "TWT,JVTO,KLOOK",
+        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/default.jpg",
+        "recap_this_month_escort": 12
+      }
+    ],
+    "guides": [],
+    "is_shuttle": "NO",
+    "at_ijen": null,
+    "financial": {
+      "payment": 0,
+      "balance": 2850000,
+      "paymentMethod": null,
+      "paymentMethodLink": null,
+      "invoice": {
+        "total": 2850000,
+        "invoiceLink": [
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3848"
+        ]
+      },
+      "expense": {
+        "total": 1990000,
+        "crew_expense": "1990000.00",
+        "debt_expense": "0.00",
+        "expenseLink": "/finance/expense-manager/3848/edit",
+        "target": "_blank"
+      },
+      "profit": 860000
+    },
+    "readiness": {
+      "hasPickup": true,
+      "hasDropoff": true,
+      "hasVehicle": true,
+      "hasDriver": true,
+      "hasGuide": false,
+      "hasHotels": false,
+      "hasPaymentHistory": false,
+      "hasNotes": false,
+      "balanceStatus": "outstanding"
+    },
+    "paymentHistory": [],
+    "notes": ""
   }
 ]
