@@ -1,0 +1,240 @@
+{
+  "schema_version": "jvto/output/tour-spine-faq/v1",
+  "output_type": "tour_spine_faq_feed",
+  "generated_at": "2026-09-10T11:03:01.690Z",
+  "route_family": "tour-detail",
+  "item_count": 9,
+  "items": [
+    {
+      "id": "tour-all-inclusive-price",
+      "question": "What exactly is covered in the all-inclusive price?",
+      "answer": "Every JVTO booking covers: private transport throughout, accommodation with breakfast, all park and crater entrance fees, a HPWKI-licensed guide, unlimited mineral water, and a JVTO travel T-shirt. Bromo packages additionally include the mandatory 4WD jeep for caldera access. Ijen packages include the professional gas mask required under BBKSDA SE.1658/K2/BIDTEK.1/KSA/9/2024, whose access conditions specify basic climbing safety equipment. There are no surprise \"local payments\" — every cost is itemised in your booking confirmation.",
+      "applies_when": "always",
+      "facts": [
+        {
+          "key": "credential.bbksda_se_1658",
+          "value": "SE.1658/K2/BIDTEK.1/KSA/9/2024",
+          "source_pointer": "credentials.json#credentials[key=bbksda-se-1658].value"
+        }
+      ],
+      "source_trace": {
+        "generated_at": "2026-09-10T11:03:01.690Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
+          "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
+        ],
+        "fact_keys": [
+          "credential.bbksda_se_1658"
+        ]
+      },
+      "ui_meta": "See inclusions & exclusions",
+      "ui_link": "/policy/booking-payment-cancellation"
+    },
+    {
+      "id": "tour-licensed-operator",
+      "question": "Is JVTO a licensed Indonesian tour operator?",
+      "answer": "Yes. JVTO operates as PT Java Volcano Rendezvous, AHU-registered February 2023, with NIB 1102230032918 (KBLI 79121 / 79911 — Travel Agency / Tour Operator) and HPWKI Ijen guide-association membership. Every credential is verifiable on Indonesian government registries.",
+      "applies_when": "always",
+      "facts": [
+        {
+          "key": "organization.legal_name",
+          "value": "PT Java Volcano Rendezvous",
+          "source_pointer": "organization.json#legalName"
+        },
+        {
+          "key": "organization.ahu_month_year",
+          "value": "February 2023",
+          "source_pointer": "organization.json#identifiers[type=AHU].dateIssued"
+        },
+        {
+          "key": "organization.nib",
+          "value": "1102230032918",
+          "source_pointer": "organization.json#identifiers[type=NIB].value"
+        }
+      ],
+      "source_trace": {
+        "generated_at": "2026-09-10T11:03:01.690Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
+          "1-knowledge-and-evidence-core/organization-identity/organization.json"
+        ],
+        "fact_keys": [
+          "organization.legal_name",
+          "organization.ahu_month_year",
+          "organization.nib"
+        ]
+      },
+      "ui_meta": "Verify on /verify-jvto/legal",
+      "ui_link": "/verify-jvto/legal"
+    },
+    {
+      "id": "tour-isic-student-rate",
+      "question": "Do you offer student discounts through ISIC?",
+      "answer": "JVTO is a registered ISIC discount provider (Provider ID 259268). Valid ISIC cardholders receive a student rate on Ijen and Bromo tour packages. Show your ISIC card when booking; the student rate is confirmed in your booking summary before deposit. Verification: isic.org/discounts/?providerId=259268.",
+      "applies_when": "always",
+      "facts": [
+        {
+          "key": "isic.provider_id",
+          "value": "259268",
+          "source_pointer": "partners.json#partners[key=isic].providerId"
+        }
+      ],
+      "source_trace": {
+        "generated_at": "2026-09-10T11:03:01.690Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
+          "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json"
+        ],
+        "fact_keys": [
+          "isic.provider_id"
+        ]
+      },
+      "ui_meta": "See ISIC student packages",
+      "ui_link": "/isic/student-package"
+    },
+    {
+      "id": "tour-who-runs-my-tour",
+      "question": "Who runs my tour?",
+      "answer": "JVTO is founded by Bripka Agung Sambuko (Mr. Sam) — an active Tourist Police officer (POLPAR) appointed by Polres Bondowoso, also serving as HPWKI Pengawas. On-trip guides are HPWKI-licensed (KTA card) with annual BBKSDA-supervised volcanic-safety training. No anonymous freelancers.",
+      "applies_when": "always",
+      "facts": [],
+      "source_trace": {
+        "generated_at": "2026-09-10T11:03:01.690Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
+        ],
+        "fact_keys": []
+      },
+      "ui_meta": "See our team + KTA cards",
+      "ui_link": "/why-jvto/our-team"
+    },
+    {
+      "id": "tour-eco-responsible",
+      "question": "Is JVTO an eco-responsible operator?",
+      "answer": "JVTO holds Spotlight Network membership in INDECON (Indonesian Ecotourism Network), the national ecotourism advocacy body. All Ijen and Bromo operations follow BBKSDA Leave No Trace protocols; guides are HPWKI-certified in BBKSDA environmental compliance. No off-trail access, no wildlife interference, and responsible waste-management standards on every trip.",
+      "applies_when": "always",
+      "facts": [],
+      "source_trace": {
+        "generated_at": "2026-09-10T11:03:01.690Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
+        ],
+        "fact_keys": []
+      },
+      "ui_meta": "INDECON Spotlight: indecon.id/spotlight-networks/java-volcano-tour-operator"
+    },
+    {
+      "id": "tour-ijen-health-screening",
+      "question": "What is the Ijen health screening you mention?",
+      "answer": "Before Kawah Ijen crater entry, every guest needs a doctor-issued health certificate under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024. JVTO coordinates a real hotel-based screening in Bondowoso with vitals checks and a BSrE-signed digital certificate, issued by Dr. Ahmad Irwandanu, whose licence is publicly verifiable on satusehat.kemkes.go.id. If a guest is not cleared, only that guest's climb is cancelled and safe-zone alternatives apply.",
+      "applies_when": "ijen_only",
+      "facts": [
+        {
+          "key": "credential.bbksda_se_35",
+          "value": "SE.35/K2/BIDTEK.1/KSA/1/2024",
+          "source_pointer": "credentials.json#credentials[key=bbksda-se-35].value"
+        }
+      ],
+      "source_trace": {
+        "generated_at": "2026-09-10T11:03:01.690Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
+          "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
+        ],
+        "fact_keys": [
+          "credential.bbksda_se_35"
+        ]
+      },
+      "ui_meta": "See health screening guide",
+      "ui_link": "/travel-guide/ijen-health-screening"
+    },
+    {
+      "id": "tour-cancellation",
+      "question": "What happens if I need to cancel?",
+      "answer": "Cancel the complete booking 48 hours or more before Day 1 and you receive Lifetime Package Credit: it never expires, preserves the same package, original pax entitlement and original confirmed price, and can be transferred once. It is not cash and cannot be exchanged for cash. Cancel less than 48 hours before Day 1 and the booking is forfeited, with no credit created. If one traveller cancels while the tour continues, that traveller is refunded 100% at 48 hours or more, 50% within 48 hours, and 0% after Day 1, provided at least 2 paying travellers remain.",
+      "applies_when": "always",
+      "facts": [
+        {
+          "key": "policy.credit_product",
+          "value": "Lifetime Package Credit",
+          "source_pointer": "constant (ekosistem CLAUDE.md terminology rule)"
+        }
+      ],
+      "source_trace": {
+        "generated_at": "2026-09-10T11:03:01.690Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
+        ],
+        "fact_keys": [
+          "policy.credit_product"
+        ]
+      },
+      "ui_meta": "See cancellation policy",
+      "ui_link": "/policy/booking-payment-cancellation"
+    },
+    {
+      "id": "tour-volcano-closure",
+      "question": "What if the volcano closes on my trip date?",
+      "answer": "Volcanic alert level changes and BBKSDA closures are outside any operator's control. When a closure affects your confirmed dates, JVTO will first arrange an alternative route or activity of equal standard. If no suitable alternative is available, a partial refund for the affected portion applies. We monitor PVMBG alerts and notify guests proactively; our weather-and-closures policy documents the full SOP.",
+      "applies_when": "always",
+      "facts": [],
+      "source_trace": {
+        "generated_at": "2026-09-10T11:03:01.690Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
+        ],
+        "fact_keys": []
+      },
+      "ui_meta": "See weather & closures policy",
+      "ui_link": "/travel-guide/weather-and-closures"
+    },
+    {
+      "id": "tour-review-summary",
+      "question": "What do past guests say about JVTO?",
+      "answer": "JVTO holds 4.9 ★ across 169 Google Maps reviews, verified 2026-09-09. Reviews are also independently verifiable on Trustpilot and TripAdvisor. Reviews consistently cite Mr. Sam's police-safety background, guide professionalism, and the all-inclusive no-hidden-cost model. All review profiles link to the original platform so you can verify authenticity.",
+      "applies_when": "always",
+      "facts": [
+        {
+          "key": "reviews.google.rating",
+          "value": 4.9,
+          "source_pointer": "review-platforms.json#profiles[platform=Google Maps].rating"
+        },
+        {
+          "key": "reviews.google.review_count",
+          "value": 169,
+          "source_pointer": "review-platforms.json#profiles[platform=Google Maps].reviewCount"
+        },
+        {
+          "key": "reviews.google.verified_at",
+          "value": "2026-09-09",
+          "source_pointer": "review-platforms.json#profiles[platform=Google Maps].verifiedAt"
+        }
+      ],
+      "source_trace": {
+        "generated_at": "2026-09-10T11:03:01.690Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
+          "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json"
+        ],
+        "fact_keys": [
+          "reviews.google.rating",
+          "reviews.google.review_count",
+          "reviews.google.verified_at"
+        ]
+      },
+      "ui_meta": "Read verified reviews",
+      "ui_link": "/why-jvto/reviews"
+    }
+  ],
+  "source_trace": {
+    "generated_at": "2026-09-10T11:03:01.690Z",
+    "generator": "scripts/generate-tour-spine-faq.mjs",
+    "source_files": [
+      "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
+      "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json",
+      "1-knowledge-and-evidence-core/organization-identity/organization.json",
+      "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json",
+      "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json"
+    ]
+  }
+}
