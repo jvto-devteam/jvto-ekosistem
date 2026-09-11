@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 340,
-  "lastSynced": "2026-09-10",
+  "nextId": 341,
+  "lastSynced": "2026-09-11",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -6636,6 +6636,34 @@
       "photos": null,
       "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2s5a1JXRXhkWEp0VFVseFZWWmxUek41YURkVGNHYxAB",
       "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnevMGAV2QNGOd5hYlwKkfkAX0o-6yhayFxv6XsBv2P6gPPYShW5dH2tfFWNoHgcMkUSAsF_w",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": []
+    },
+    {
+      "id": 340,
+      "platform": "Google",
+      "customerName": "Shahirul Sukor",
+      "date": "2026-09-10",
+      "star": 5,
+      "review": "We had an amazing experience with our driver, Abang Roni.\n\nDuring our 4D3N Surabaya trip, He was very friendly, helpful, and professional throughout the entire journey.\n\nHe went above and beyond to make sure we were comfortable and well taken care of. He even helped us take lots of photos, carried our belongings, assisted us whenever we needed help, and always made sure we were comfortable throughout the trip.\n\nHe was patient, accommodating, and always willing to help. His service really made our trip much more enjoyable and stress-free. We truly appreciate all the effort he put in to make our holiday memorable.\n\nHighly recommended if you’re looking for a reliable and caring driver in Surabaya! Thank you so much for taking such good care of us during our trip. 🙏😊\n\n5 stars service! Memang Mantap!",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-09-11T05:44:52.038Z",
+        "count": 1,
+        "items": [
+          {
+            "id": "AbFvOqnHCD3_sXfLUQm9-kOs-e_vr1G9azq_5JwNx6MvYGR0RmnnOudeNLALTN5I5TflKLy1oPekDA-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPX9-RH0bsygkQRhXbpBqRHUaVjBJhnKBN7iCh4_irM3ANMM1zUJdtmagu0WFfr_Eqt37XSHTOYGPbPig7tqlk51uliWZLgHPyncfYv46Kbkm5m4SouKX2HV1oZG2xHp_N9Vge3ovx2IrwU=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT25kVlVtdDNMVU16YWxsZmVuSldlR3BIVUZrNFpsRRAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnHCD3_sXfLUQm9-kOs-e_vr1G9azq_5JwNx6MvYGR0RmnnOudeNLALTN5I5TflKLy1oPekDA",
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
