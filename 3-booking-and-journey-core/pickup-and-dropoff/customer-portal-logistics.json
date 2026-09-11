@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-09-10T05:23:08.834Z",
+  "generated_at": "2026-09-11T05:21:10.287Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 100,
+  "record_count": 102,
   "records": [
     {
       "booking_id": 1622,
@@ -1107,8 +1107,8 @@
       "travel_date_end": "2026-09-18",
       "total_pax": 2,
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": null,
+        "pickup": "INNI homestay, Puri Niaga Araya Malang Town House B-9, 65124 Malang",
+        "pickup_time": "10:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -1467,10 +1467,10 @@
       "travel_date_end": "2026-10-16",
       "total_pax": 5,
       "logistics": {
-        "pickup": "Premier Place Surabaya Airport",
-        "pickup_time": null,
-        "drop": "EXCOTEL Design Hotel Surabaya",
-        "drop_time": null,
+        "pickup": "Surabaya Hotel  Premier Place Surabaya Airport",
+        "pickup_time": "11:00:00",
+        "drop": "Surabaya Hotel  EXCOTEL Design Hotel Surabaya",
+        "drop_time": "18:00:00",
         "special_requirements_present": false
       }
     },
@@ -1484,8 +1484,8 @@
       "logistics": {
         "pickup": "Surabaya Hotel  Swiss-Belinn Airport Surabaya",
         "pickup_time": "00:01:00",
-        "drop": "  ",
-        "drop_time": null,
+        "drop": "Surabaya Hotel (Surabaya Hotel Swiss-Belinn Airport Surabaya)",
+        "drop_time": "19:00:00",
         "special_requirements_present": false
       }
     },
@@ -1501,6 +1501,36 @@
         "pickup_time": "00:00:00",
         "drop": "Surabaya Hotel  Surabaya River View Hotel",
         "drop_time": "14:00:00",
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3849,
+      "booking_ref": "JVTO-3849",
+      "status": "booked",
+      "travel_date_start": "2026-10-24",
+      "travel_date_end": "2026-10-26",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "Surabaya Airport (TR 296)",
+        "pickup_time": "10:30:00",
+        "drop": "Surabaya Hotel (DoubleTree by Hilton Surabaya)",
+        "drop_time": "16:00:00",
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3850,
+      "booking_ref": "JVTO-3850",
+      "status": "booked",
+      "travel_date_start": "2026-09-12",
+      "travel_date_end": "2026-09-11",
+      "total_pax": 3,
+      "logistics": {
+        "pickup": "Four Points by Sheraton Surabaya, Tunjungan Plaza",
+        "pickup_time": null,
+        "drop": "",
+        "drop_time": null,
         "special_requirements_present": false
       }
     }
