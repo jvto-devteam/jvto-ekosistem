@@ -107,12 +107,12 @@
         "grand_total": 7140000,
         "total_addons": 0,
         "dp_amount": 1428000,
-        "balance": 5712000,
-        "paid_amount": 1428000,
+        "balance": 0,
+        "paid_amount": 7140000,
         "due_date": "2026-06-09 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link": null,
+        "payment_link": "https://checkout.xendit.co/web/6aa3b88d29120d60bc013498",
         "pending_upload_proof": false,
         "uploaded_payment_proof": null,
         "payment_history": [
@@ -123,6 +123,14 @@
             "reference": "https://checkout.xendit.co/web/6a2633d85db54415649a32a7",
             "method": "Debit/Credit Card",
             "created_at": "2026-06-08 10:18:11"
+          },
+          {
+            "id": 947,
+            "nominal": 5712000,
+            "description": "Payment (Paid in Full)",
+            "reference": "https://checkout.xendit.co/web/6aa3b88d29120d60bc013498",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-11 17:37:12"
           }
         ]
       },

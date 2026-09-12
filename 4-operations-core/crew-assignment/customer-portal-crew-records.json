@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-operations/customer-portal-crew-records-v1",
-  "generated_at": "2026-09-11T05:21:10.301Z",
+  "generated_at": "2026-09-12T05:11:40.789Z",
   "privacy": "Crew names and public-facing roles/photos-present flags are retained; crew phone numbers are not present in the source portal payload and are not stored.",
-  "record_count": 102,
+  "record_count": 103,
   "records": [
     {
       "booking_id": 1622,
@@ -1105,22 +1105,8 @@
       "package_name": "4 Days 3 Nights Package",
       "travel_date_start": "2026-09-18",
       "crews": {
-        "guides": [
-          {
-            "id": 3,
-            "name": "Anjas",
-            "role": "Escort Guide",
-            "photo_present": true
-          }
-        ],
-        "drivers": [
-          {
-            "id": 28,
-            "name": "Holili",
-            "role": "Driver",
-            "photo_present": true
-          }
-        ]
+        "guides": [],
+        "drivers": []
       }
     },
     {
@@ -1859,6 +1845,23 @@
       "booking_ref": "JVTO-3850",
       "package_name": "Mount Bromo Sunrise Private Tour with Photographer from Surabaya",
       "travel_date_start": "2026-09-12",
+      "crews": {
+        "guides": [],
+        "drivers": [
+          {
+            "id": 84,
+            "name": "Zamroni",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3852,
+      "booking_ref": "JVTO-3852",
+      "package_name": "Mount Bromo Sunrise Private Tour with Photographer from Surabaya",
+      "travel_date_start": "2026-09-21",
       "crews": {
         "guides": [],
         "drivers": []

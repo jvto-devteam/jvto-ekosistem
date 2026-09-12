@@ -1704,14 +1704,14 @@
       ],
       "payment": {
         "invoiceTotal": 7140000,
-        "paid": 1428000,
-        "balance": 5712000
+        "paid": 7140000,
+        "balance": 0
       },
       "readiness": {
         "hasPickup": true,
         "hasDropoff": false,
         "hasHotels": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -7587,9 +7587,7 @@
           "xxxl": 0
         }
       },
-      "vehicles": [
-        "Avanza Yus"
-      ],
+      "vehicles": [],
       "payment": {
         "invoiceTotal": 7889000,
         "paid": 0,
@@ -12869,17 +12867,17 @@
       "packageName": "Mount Bromo Sunrise Private Tour with Photographer from Surabaya",
       "tripDate": {
         "start_ymd": "2026-09-12",
-        "end_ymd": "2026-09-11",
+        "end_ymd": "2026-09-12",
         "start": "12 Sep 26",
-        "end": "11 Sep 26",
-        "days": "Sat - Fri"
+        "end": "12 Sep 26",
+        "days": "Sat - Sat"
       },
       "pickup": {
-        "meetingPoint": "Others",
+        "meetingPoint": "Surabaya Hotel",
         "arrival": null,
         "value": "Four Points by Sheraton Surabaya, Tunjungan Plaza",
-        "time": "07:00",
-        "text": "Four Points by Sheraton Surabaya, Tunjungan Plaza",
+        "time": "11:00",
+        "text": "Surabaya Hotel  Four Points by Sheraton Surabaya, Tunjungan Plaza",
         "complete": true
       },
       "dropoff": {
@@ -12894,6 +12892,73 @@
         {
           "day": 1,
           "date": "12 Sep 2026",
+          "itinerary": "Bromo Sunrise - Surabaya Hotel",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        }
+      ],
+      "hotels": [],
+      "tshirt": {
+        "text": "",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 0,
+          "m": 0,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [
+        "Avanza Sub"
+      ],
+      "payment": {
+        "invoiceTotal": 3330000,
+        "paid": 0,
+        "balance": 3330000
+      },
+      "readiness": {
+        "hasPickup": true,
+        "hasDropoff": false,
+        "hasHotels": false,
+        "balanceStatus": "balance_due"
+      }
+    },
+    {
+      "bookingId": 3852,
+      "bookingCode": "KLOOK-3852",
+      "packageName": "Mount Bromo Sunrise Private Tour with Photographer from Surabaya",
+      "tripDate": {
+        "start_ymd": "2026-09-21",
+        "end_ymd": "2026-09-20",
+        "start": "21 Sep 26",
+        "end": "20 Sep 26",
+        "days": "Mon - Sun"
+      },
+      "pickup": {
+        "meetingPoint": "Others",
+        "arrival": null,
+        "value": "Jl. Tunjungan No.101",
+        "time": "07:00",
+        "text": "Jl. Tunjungan No.101",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "Others",
+        "arrival": null,
+        "value": "",
+        "time": "07:00",
+        "text": "",
+        "complete": false
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "21 Sep 2026",
           "itinerary": "Day 1: Exploration Day",
           "activity": null,
           "destination_id": null,
@@ -12917,9 +12982,9 @@
       },
       "vehicles": [],
       "payment": {
-        "invoiceTotal": 3600000,
+        "invoiceTotal": 4200000,
         "paid": 0,
-        "balance": 3600000
+        "balance": 4200000
       },
       "readiness": {
         "hasPickup": true,

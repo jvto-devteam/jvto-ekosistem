@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-09-11T05:21:10.302Z",
+  "generated_at": "2026-09-12T05:11:40.791Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
-  "record_count": 102,
+  "record_count": 103,
   "records": [
     {
       "booking_id": 1622,
@@ -2006,12 +2006,12 @@
         "grand_total": 7140000,
         "total_addons": 0,
         "dp_amount": 1428000,
-        "balance": 5712000,
-        "paid_amount": 1428000,
+        "balance": 0,
+        "paid_amount": 7140000,
         "due_date": "2026-06-09 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -2021,6 +2021,14 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-06-08 10:18:11",
+            "reference_present": true
+          },
+          {
+            "id": 947,
+            "nominal": 5712000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-11 17:37:12",
             "reference_present": true
           }
         ]
@@ -8860,22 +8868,8 @@
       ],
       "addons": [],
       "crews": {
-        "guides": [
-          {
-            "id": 3,
-            "name": "Anjas",
-            "role": "Escort Guide",
-            "photo_present": true
-          }
-        ],
-        "drivers": [
-          {
-            "id": 28,
-            "name": "Holili",
-            "role": "Driver",
-            "photo_present": true
-          }
-        ]
+        "guides": [],
+        "drivers": []
       },
       "vehicles": [
         {
@@ -14712,7 +14706,7 @@
             "checked": false
           }
         ],
-        "media_link_present": false
+        "media_link_present": true
       }
     },
     {
@@ -14828,7 +14822,7 @@
             "checked": false
           }
         ],
-        "media_link_present": false
+        "media_link_present": true
       }
     },
     {
@@ -15077,7 +15071,7 @@
             "checked": false
           }
         ],
-        "media_link_present": false
+        "media_link_present": true
       }
     },
     {
@@ -15184,7 +15178,7 @@
             "checked": false
           }
         ],
-        "media_link_present": false
+        "media_link_present": true
       }
     },
     {
@@ -15332,13 +15326,120 @@
       "product": {
         "package_name": "Mount Bromo Sunrise Private Tour with Photographer from Surabaya",
         "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
-        "duration": "0D -1N",
+        "duration": "1D 1N",
         "travel_date_start": "2026-09-12",
-        "travel_date_end": "2026-09-11",
+        "travel_date_end": "2026-09-12",
         "total_pax": 3
       },
       "logistics": {
-        "pickup": "Four Points by Sheraton Surabaya, Tunjungan Plaza",
+        "pickup": "Surabaya Hotel  Four Points by Sheraton Surabaya, Tunjungan Plaza",
+        "pickup_time": "11:00:00",
+        "drop": "",
+        "drop_time": null,
+        "special_requirements_present": false
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "itinerary_days": [
+        {
+          "day": 1,
+          "title": "Day 1",
+          "itinerary": "Bromo Sunrise - Surabaya Hotel",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - drop to hotel. End of program"
+        }
+      ],
+      "accommodations": [],
+      "addons": [],
+      "crews": {
+        "guides": [],
+        "drivers": [
+          {
+            "id": 84,
+            "name": "Zamroni",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
+      },
+      "vehicles": [
+        {
+          "name": "MPV",
+          "capacity": "1 - 3 pax",
+          "banner_present": true,
+          "interior_image_count": 7
+        }
+      ],
+      "finance": {
+        "grand_total": 3330000,
+        "total_addons": 0,
+        "dp_amount": 0,
+        "balance": 3330000,
+        "paid_amount": 0,
+        "due_date": "1970-01-01 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": []
+      },
+      "portal_content": {
+        "faq_categories": [
+          "Pre-Tour Information",
+          "During Tour Information",
+          "Activity-Based Information"
+        ],
+        "packing_categories": [
+          "Travel Documents",
+          "Clothing for Varied Climates",
+          "Footwear Essentials",
+          "Health & Safety Priorities",
+          "Must-Have Gear",
+          "Photography Gear",
+          "New Medical Check-Up Requirement",
+          "Personal Expenses"
+        ],
+        "essential_checklist": [
+          {
+            "item": "Valid passport with 6+ months validity",
+            "checked": false
+          },
+          {
+            "item": "Travel insurance purchased",
+            "checked": false
+          },
+          {
+            "item": "Warm clothing for mountain weather (2-5°C)",
+            "checked": false
+          }
+        ],
+        "media_link_present": true
+      }
+    },
+    {
+      "booking_id": 3852,
+      "booking_ref": "JVTO-3852",
+      "booking_code": "JVR/092/09/26",
+      "channel": "KLOOK",
+      "status": "booked",
+      "portal_record_id": "portal_2ef9f7e71e5b251d",
+      "privacy": "Customer name, customer id, portal slug, payment links, uploaded proofs, media URLs, and payment references are excluded from this active file. Exception: the free-text itinerary activity field (itinerary_days[].activity_text) is operational text entered by ops staff and may contain coordination details such as passenger names or flight numbers/times; unlike the structured fields, it is not guaranteed to be PII-free.",
+      "product": {
+        "package_name": "Mount Bromo Sunrise Private Tour with Photographer from Surabaya",
+        "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
+        "duration": "0D -1N",
+        "travel_date_start": "2026-09-21",
+        "travel_date_end": "2026-09-20",
+        "total_pax": 4
+      },
+      "logistics": {
+        "pickup": "Jl. Tunjungan No.101",
         "pickup_time": null,
         "drop": "",
         "drop_time": null,
@@ -15368,17 +15469,17 @@
       },
       "vehicles": [
         {
-          "name": "MPV",
-          "capacity": "1 - 3 pax",
+          "name": "Hiace Commuter",
+          "capacity": "4 - 0 pax",
           "banner_present": true,
-          "interior_image_count": 7
+          "interior_image_count": 1
         }
       ],
       "finance": {
-        "grand_total": 3600000,
+        "grand_total": 4200000,
         "total_addons": 0,
         "dp_amount": 0,
-        "balance": 3600000,
+        "balance": 4200000,
         "paid_amount": 0,
         "due_date": null,
         "initial_payment_method": "pay later",
