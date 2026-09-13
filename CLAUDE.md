@@ -1,4 +1,85 @@
-# jvto-ekosistem — working notes
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# jvto-ekosistem
+
+JVTO's source-of-truth data workspace. Not a user-facing app: it holds versioned
+JSON for knowledge, products, bookings and operations, renders website/schema
+outputs from it, and serves everything over a small HTTP API that `jvto-web`
+reads at request time.
+
+## Commands
+
+Node ≥18, ESM (`"type": "module"`). No lint, no build step for the data itself.
+
+```bash
+npm start                       # server.mjs on PORT (default 4178)
+npm run cms:dev                 # TinaCMS + server; cms:dev:auto also runs the source watcher
+npm run render:web-content      # sources → website/schema outputs, manifests, feeds
+npm run render:llms             # feed → public/llms.txt (always AFTER render:web-content)
+npm run validate:schema         # checks json-ld/pages against contracts/schema-route-groups.json
+
+npm run test:schema             # also test:review-schema, test:booking-sync,
+npm run test:llm-wiki-sync      #      test:live-audit
+node scripts/test/<path>.test.mjs   # single test file; exits non-zero on first failed assert
+
+npm run sync:booking:dry-run    # every sync:* has a :dry-run twin; use it locally
+```
+
+CI (`deploy-vps.yml`) runs `test:review-schema && test:schema`, then
+`render:web-content`, then asserts the route count (51 CMS routes + one per
+`reviews.json` record + one per `*.product-contract.json`). A render change that
+adds or drops a CMS route fails the deploy until that number is updated.
+
+## Architecture
+
+**Five domain folders** (numbered prefixes are the boundaries, per README):
+`1-knowledge-and-evidence-core` (public facts, credentials, CMS page sources),
+`2-product-and-commercial-core` (product contracts, pricing, itineraries),
+`3-booking-and-journey-core` and `4-operations-core` (booking/ops state, sync-written),
+`5-experience-engine` (generated outputs only — never a competing source of truth).
+`archive/` holds raw upstream snapshots that syncs diff against.
+`schemas/` holds JSON Schemas + templates for the domain record shapes.
+
+**Render pipeline.** `scripts/render-web-content-sources.mjs` reads
+`*.source.json` from the eleven `SOURCE_DIRS` under core 1, composes JSON-LD
+graphs via `scripts/lib/build-*.mjs` + `schema-contract.mjs` (Organization,
+Person, police authority, TouristTrip for PDPs), and writes
+`5-experience-engine/{public-website,json-ld/pages,manifests,knowledge-feed}`.
+Output filenames are the route with `/` → `__` (`/tours/from-bali/x` →
+`tours__from-bali__x.*`). `route-output-index.json` is the route registry that
+the deploy count check, `validate:schema`, and jvto-web revalidation all read.
+Tina (`tina/config.ts`) edits the same `*.source.json` files.
+
+**Serving.** `server.mjs` (zero deps) exposes `/api/tree`, `/api/file?path=`,
+`/api/website/page`, `/api/website/routes`, `/api/schema/page`, `/llms.txt`,
+`/health`, plus the Tina admin under `/admin`. Production is PM2 on a VPS at
+`ekosistem.javavolcano-touroperator.com`. After deploy, CI waits for
+`/api/file` to return 200, then POSTs every route in the index (plus
+`destination-knowledge/*.content.json` slugs) to jvto-web's revalidate endpoint.
+A content change here is not live on the website until that revalidation runs.
+
+**Deploy modes.** The *Classify deployment mode* step picks **fast** (rsync only
+the source dirs and core-5 outputs) when every changed file matches its
+allowlist, otherwise **full** (`npm ci`, `cms:audit`, Tina build, full rsync, PM2
+reload). See the Workflows section below for the two-edit rule.
+
+**Sync jobs** (daily/weekly cron; booking and llm-wiki also fire on `repository_dispatch`):
+
+| Script | Upstream | Writes |
+|---|---|---|
+| `sync-booking-data.mjs` | new-backoffice booking-overview API + legacy booking details | `archive/*-snapshot`, cores 2–5 via `run-generators.mjs` |
+| `sync-google-reviews.mjs` | Google Business Profile API | `reviews.json` + `review-platforms.json`, then workflow re-renders |
+| `sync-knowledge-from-llm-wiki.mjs` | `sambuko82/llm-wiki` checkout at `LLM_WIKI_PATH` | `archive/llm-wiki-snapshot`, `trust-claims.json` |
+| `verify-evidence-hashes.mjs` | jvto-web checkout at `JVTO_WEB_PATH` | with `--write`, stamps verified hashes into `verify-jvto-assets-inventory.json` and related evidence files |
+
+`graph-integrity-live.yml` runs a checker that lives in `jvto-devteam/jvto-ops`,
+not this repo.
+
+---
+
+# Working notes
 
 Conventions and traps in this repo. Every entry below was paid for by a real
 mistake or a real debugging session; read it before writing code here.
