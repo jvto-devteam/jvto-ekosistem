@@ -950,11 +950,11 @@
         "days": "Mon - Thu"
       },
       "pickup": {
-        "meetingPoint": "Surabaya Train Station",
+        "meetingPoint": "Others",
         "arrival": null,
-        "value": "Logawa 248C",
+        "value": "Wonokromo Station (Logawa)",
         "time": "14:00",
-        "text": "Surabaya Train Station (Logawa 248C)",
+        "text": "Wonokromo Station (Logawa)",
         "complete": true
       },
       "dropoff": {
@@ -2387,14 +2387,14 @@
       ],
       "payment": {
         "invoiceTotal": 14675000,
-        "paid": 2700000,
-        "balance": 11975000
+        "paid": 14675000,
+        "balance": 0
       },
       "readiness": {
         "hasPickup": true,
         "hasDropoff": true,
         "hasHotels": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -5786,13 +5786,13 @@
     {
       "bookingId": 3707,
       "bookingCode": "JVTO-3707",
-      "packageName": "3 Day Bromo, Madakaripura Waterfall & Ijen Overland from Surabaya to Bali",
+      "packageName": "2 Day Bromo Sunrise Adventure from Surabaya",
       "tripDate": {
         "start_ymd": "2026-09-14",
-        "end_ymd": "2026-09-16",
+        "end_ymd": "2026-09-15",
         "start": "14 Sep 26",
-        "end": "16 Sep 26",
-        "days": "Mon - Wed"
+        "end": "15 Sep 26",
+        "days": "Mon - Tue"
       },
       "pickup": {
         "meetingPoint": "Surabaya Airport",
@@ -5822,18 +5822,10 @@
         {
           "day": 2,
           "date": "15 Sep 2026",
-          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bondowoso",
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bali",
           "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
-        },
-        {
-          "day": 3,
-          "date": "16 Sep 2026",
-          "itinerary": "Ijen Crater - Ketapang - Bali",
-          "activity": "Ijen Crater Hike",
-          "destination_id": 2,
-          "destination": "Mount Ijen"
         }
       ],
       "hotels": [
@@ -5851,23 +5843,6 @@
           ],
           "meals": [
             "Breakfast"
-          ]
-        },
-        {
-          "day": 2,
-          "checkIn": "15 Sep 2026",
-          "hotelId": 34,
-          "hotel": "Riverside Homestay",
-          "rooms": [
-            {
-              "roomId": 84,
-              "roomName": "Deluxe Double",
-              "quantity": 1
-            }
-          ],
-          "meals": [
-            "Breakfast",
-            "Dinner"
           ]
         }
       ],
@@ -5889,9 +5864,9 @@
         "Avanza Sub"
       ],
       "payment": {
-        "invoiceTotal": 7140000,
+        "invoiceTotal": 5600000,
         "paid": 1428000,
-        "balance": 5712000
+        "balance": 4172000
       },
       "readiness": {
         "hasPickup": true,
@@ -8387,20 +8362,20 @@
         "days": "Mon - Wed"
       },
       "pickup": {
-        "meetingPoint": "",
+        "meetingPoint": "Surabaya Hotel",
         "arrival": null,
-        "value": null,
-        "time": "07:00",
-        "text": "  ",
-        "complete": false
+        "value": "Agogo Downtown Hotel Surabaya",
+        "time": "10:00",
+        "text": "Surabaya Hotel (Agogo Downtown Hotel Surabaya)",
+        "complete": true
       },
       "dropoff": {
-        "dropPoint": "",
+        "dropPoint": "Surabaya Hotel",
         "arrival": null,
-        "value": null,
-        "time": "07:00",
-        "text": "  ",
-        "complete": false
+        "value": "Majapahit Hôtel Surabaya",
+        "time": "17:00",
+        "text": "Surabaya Hotel (Majapahit Hôtel Surabaya)",
+        "complete": true
       },
       "itinerary": [
         {
@@ -8485,8 +8460,8 @@
         "balance": 5712000
       },
       "readiness": {
-        "hasPickup": false,
-        "hasDropoff": false,
+        "hasPickup": true,
+        "hasDropoff": true,
         "hasHotels": true,
         "balanceStatus": "balance_due"
       }

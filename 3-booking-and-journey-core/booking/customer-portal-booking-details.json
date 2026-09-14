@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-09-13T05:26:28.038Z",
+  "generated_at": "2026-09-14T05:31:26.863Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
   "record_count": 100,
   "records": [
@@ -933,12 +933,12 @@
         "grand_total": 14675000,
         "total_addons": 1175000,
         "dp_amount": 2700000,
-        "balance": 11975000,
-        "paid_amount": 2700000,
+        "balance": 0,
+        "paid_amount": 14675000,
         "due_date": "2026-06-23 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link_present": false,
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -948,6 +948,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-06-22 18:55:50",
+            "reference_present": true
+          },
+          {
+            "id": 949,
+            "nominal": 10800000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-14 01:59:23",
+            "reference_present": true
+          },
+          {
+            "id": 950,
+            "nominal": 1175000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-14 01:59:27",
             "reference_present": true
           }
         ]
@@ -2288,11 +2304,11 @@
       "channel": "JVTO",
       "status": "booked",
       "product": {
-        "package_name": "3 Day Bromo, Madakaripura Waterfall & Ijen Overland from Surabaya to Bali",
-        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
-        "duration": "3D 2N",
+        "package_name": "2 Day Bromo Sunrise Adventure from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n",
+        "duration": "2D 1N",
         "travel_date_start": "2026-09-14",
-        "travel_date_end": "2026-09-16",
+        "travel_date_end": "2026-09-15",
         "total_pax": 2
       },
       "tshirt_sizes": {
@@ -2305,10 +2321,10 @@
       },
       "addons": [],
       "finance": {
-        "grand_total": 7140000,
+        "grand_total": 5600000,
         "total_addons": 0,
         "dp_amount": 1428000,
-        "balance": 5712000,
+        "balance": 4172000,
         "paid_amount": 1428000,
         "due_date": "2026-08-02 00:00:00",
         "initial_payment_method": "cc",

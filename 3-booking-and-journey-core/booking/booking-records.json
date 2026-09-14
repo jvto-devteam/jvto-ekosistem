@@ -7595,11 +7595,11 @@
         "days": "Mon - Thu"
       },
       "pickup": {
-        "meetingPoint": "Surabaya Train Station",
+        "meetingPoint": "Others",
         "arrival": null,
-        "value": "Logawa 248C",
+        "value": "Wonokromo Station (Logawa)",
         "time": "14:00",
-        "text": "Surabaya Train Station (Logawa 248C)",
+        "text": "Wonokromo Station (Logawa)",
         "complete": true
       },
       "dropoff": {
@@ -7777,7 +7777,7 @@
         "hasGuide": true,
         "hasHotels": true,
         "hasPaymentHistory": true,
-        "hasNotes": false,
+        "hasNotes": true,
         "balanceStatus": "settled"
       }
     },
@@ -7946,17 +7946,17 @@
       "bookingId": 3707,
       "bookingCode": "JVTO-3707",
       "orderChannel": "JVTO",
-      "packageId": 28,
-      "packageName": "3 Day Bromo, Madakaripura Waterfall & Ijen Overland from Surabaya to Bali",
-      "duration": "3D 2N",
+      "packageId": 48,
+      "packageName": "2 Day Bromo Sunrise Adventure from Surabaya",
+      "duration": "2D 1N",
       "totalPax": 2,
       "bookingDate": "01 Aug 2026",
       "tripDate": {
         "start_ymd": "2026-09-14",
-        "end_ymd": "2026-09-16",
+        "end_ymd": "2026-09-15",
         "start": "14 Sep 26",
-        "end": "16 Sep 26",
-        "days": "Mon - Wed"
+        "end": "15 Sep 26",
+        "days": "Mon - Tue"
       },
       "pickup": {
         "meetingPoint": "Surabaya Airport",
@@ -7986,18 +7986,10 @@
         {
           "day": 2,
           "date": "15 Sep 2026",
-          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bondowoso",
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bali",
           "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
-        },
-        {
-          "day": 3,
-          "date": "16 Sep 2026",
-          "itinerary": "Ijen Crater - Ketapang - Bali",
-          "activity": "Ijen Crater Hike",
-          "destination_id": 2,
-          "destination": "Mount Ijen"
         }
       ],
       "hotels": [
@@ -8015,23 +8007,6 @@
           ],
           "meals": [
             "Breakfast"
-          ]
-        },
-        {
-          "day": 2,
-          "checkIn": "15 Sep 2026",
-          "hotelId": 34,
-          "hotel": "Riverside Homestay",
-          "rooms": [
-            {
-              "roomId": 84,
-              "roomName": "Deluxe Double",
-              "quantity": 1
-            }
-          ],
-          "meals": [
-            "Breakfast",
-            "Dinner"
           ]
         }
       ],
@@ -8070,8 +8045,8 @@
       },
       "payment": {
         "paid": 1428000,
-        "invoiceTotal": 7140000,
-        "balance": 5712000,
+        "invoiceTotal": 5600000,
+        "balance": 4172000,
         "paymentMethod": "cash",
         "history": [
           {
@@ -12242,10 +12217,10 @@
         "country": "Taiwan (台灣)"
       },
       "payment": {
-        "paid": 2700000,
+        "paid": 14675000,
         "invoiceTotal": 14675000,
-        "balance": 11975000,
-        "paymentMethod": null,
+        "balance": 0,
+        "paymentMethod": "cc",
         "history": [
           {
             "id": 699,
@@ -12254,6 +12229,22 @@
             "method": "Debit/Credit Card",
             "description": "Down Payment",
             "date": "22 Jun 26 18:55"
+          },
+          {
+            "id": 949,
+            "amount": 10800000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment (Paid in Full)",
+            "date": "14 Sep 26 01:59"
+          },
+          {
+            "id": 950,
+            "amount": 1175000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment Add On",
+            "date": "14 Sep 26 01:59"
           }
         ]
       },
@@ -12266,7 +12257,7 @@
         "hasHotels": true,
         "hasPaymentHistory": true,
         "hasNotes": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -13703,20 +13694,20 @@
         "days": "Mon - Wed"
       },
       "pickup": {
-        "meetingPoint": "",
+        "meetingPoint": "Surabaya Hotel",
         "arrival": null,
-        "value": null,
-        "time": "07:00",
-        "text": "  ",
-        "complete": false
+        "value": "Agogo Downtown Hotel Surabaya",
+        "time": "10:00",
+        "text": "Surabaya Hotel (Agogo Downtown Hotel Surabaya)",
+        "complete": true
       },
       "dropoff": {
-        "dropPoint": "",
+        "dropPoint": "Surabaya Hotel",
         "arrival": null,
-        "value": null,
-        "time": "07:00",
-        "text": "  ",
-        "complete": false
+        "value": "Majapahit Hôtel Surabaya",
+        "time": "17:00",
+        "text": "Surabaya Hotel (Majapahit Hôtel Surabaya)",
+        "complete": true
       },
       "itinerary": [
         {
@@ -13821,8 +13812,8 @@
         ]
       },
       "readiness": {
-        "hasPickup": false,
-        "hasDropoff": false,
+        "hasPickup": true,
+        "hasDropoff": true,
         "hasVehicle": false,
         "hasDriver": false,
         "hasGuide": false,
