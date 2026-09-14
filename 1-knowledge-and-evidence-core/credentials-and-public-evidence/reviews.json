@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 341,
-  "lastSynced": "2026-09-11",
+  "nextId": 343,
+  "lastSynced": "2026-09-14",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -6664,6 +6664,34 @@
       },
       "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT25kVlVtdDNMVU16YWxsZmVuSldlR3BIVUZrNFpsRRAB",
       "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnHCD3_sXfLUQm9-kOs-e_vr1G9azq_5JwNx6MvYGR0RmnnOudeNLALTN5I5TflKLy1oPekDA",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": []
+    },
+    {
+      "id": 341,
+      "platform": "Google",
+      "customerName": "Karl Leong",
+      "date": "2026-09-13",
+      "star": 5,
+      "review": "Throughout our 4D3N East Java tour, Romi was our guide and driver for the whole trip.\n\nFrom accommodations to permits to food, Romi made sure to take care of everything for us, making our trip truly a simple and fuss-free one! Romi was also really flexible with our request and did his very best to meet our demands. Additionally, Romi went above and beyond and isn't just another 'guide' but a friend. He never fails to show up early in the morning on time with a big smile on his face! He is truly one of the best guide, one could find!",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2pCTVptRkJOa1U0V0dkWFdUUkllRk5PYVRCVFRtYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnm6qlgs02fKUB4dnpaCFrdfbJo6A73szofn5dTXvT8TMBJFp2dk-wli6q8XyWHFsP2aJz_hw",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": []
+    },
+    {
+      "id": 342,
+      "platform": "Google",
+      "customerName": "a",
+      "date": "2026-09-13",
+      "star": 5,
+      "review": "Romi was our tour guide for our experience, and he was very entertaining throughout and helped us with many of our activities and was very accommodating to us. aku sayang kau romi!!!",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2xrMVpuQnhiV00xZDNOTFlqZHdOamxhUTJWUFluYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqmtS6NYVxorNelpgjJDGnmzc1fuSCKXX48TdCbV0iQwTlD6nPC8VFx5bpdgz8w1s0dLfHyq",
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
