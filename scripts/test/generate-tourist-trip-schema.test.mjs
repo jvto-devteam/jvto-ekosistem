@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, cp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
+import { fileURLToPath } from "node:url";
 import { generateTouristTripSchemaOutputs } from "../generate-tourist-trip-schema.mjs";
 
-const REAL_ROOT = path.resolve(new URL("../..", import.meta.url).pathname);
+const REAL_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
 async function withTempRoot(fn) {
   const dir = await mkdtemp(path.join(os.tmpdir(), "generate-tourist-trip-schema-test-"));
