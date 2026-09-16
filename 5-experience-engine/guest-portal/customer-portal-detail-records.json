@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-09-15T05:30:11.770Z",
+  "generated_at": "2026-09-16T05:23:02.960Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
   "record_count": 99,
   "records": [
@@ -4870,7 +4870,7 @@
         "due_date": "2026-07-24 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -5598,14 +5598,7 @@
       ],
       "addons": [],
       "crews": {
-        "guides": [
-          {
-            "id": 13,
-            "name": "Rendi",
-            "role": "Ijen Guide",
-            "photo_present": true
-          }
-        ],
+        "guides": [],
         "drivers": [
           {
             "id": 81,
