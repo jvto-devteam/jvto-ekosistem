@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-09-16T05:23:02.955Z",
+  "generated_at": "2026-09-17T05:32:18.263Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
   "record_count": 99,
   "records": [
@@ -435,21 +435,6 @@
         "pickup": "Surabaya Hotel  Cove Amayana",
         "pickup_time": "11:00:00",
         "drop": "",
-        "drop_time": "18:00:00",
-        "special_requirements_present": false
-      }
-    },
-    {
-      "booking_id": 3645,
-      "booking_ref": "JVTO-3645",
-      "status": "booked",
-      "travel_date_start": "2026-09-17",
-      "travel_date_end": "2026-09-19",
-      "total_pax": 2,
-      "logistics": {
-        "pickup": "Surabaya Airport Terminal 1 IU717",
-        "pickup_time": "13:50:00",
-        "drop": "Bali Hotel  Jalan Pantai Bingin, 80361 Uluwatu, Bali Indonésie",
         "drop_time": "18:00:00",
         "special_requirements_present": false
       }
@@ -1064,7 +1049,7 @@
       "logistics": {
         "pickup": "INNI homestay, Puri Niaga Araya Malang Town House B-9, 65124 Malang",
         "pickup_time": "10:00:00",
-        "drop": "Surabaya Hotel (Choice city Hotel, L9 - Mall BG Junction Jl. Bubutan 1-7, Bubutan, 60174 Surabaya, Indonesië)",
+        "drop": "Surabaya Hotel  Choice city Hotel, L9 - Mall BG Junction Jl. Bubutan 1-7, Bubutan, 60174 Surabaya, Indonesië",
         "drop_time": "18:00:00",
         "special_requirements_present": false
       }
@@ -1096,21 +1081,6 @@
         "pickup_time": "09:50:00",
         "drop": "Surabaya Train Station Gubeng Station ",
         "drop_time": "16:00:00",
-        "special_requirements_present": false
-      }
-    },
-    {
-      "booking_id": 3802,
-      "booking_ref": "JVTO-3802",
-      "status": "booked",
-      "travel_date_start": "2026-09-14",
-      "travel_date_end": "2026-09-17",
-      "total_pax": 2,
-      "logistics": {
-        "pickup": "Bali Hotel  Villa Casa Da Maria, Uluwatu",
-        "pickup_time": "08:00:00",
-        "drop": "Surabaya Airport  ",
-        "drop_time": "17:00:00",
         "special_requirements_present": false
       }
     },
@@ -1485,6 +1455,36 @@
         "pickup": "Surabaya Hotel  Swiss Belinn Tunjungan",
         "pickup_time": "00:01:00",
         "drop": "",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3855,
+      "booking_ref": "JVTO-3855",
+      "status": "booked",
+      "travel_date_start": "2026-10-04",
+      "travel_date_end": "2026-10-06",
+      "total_pax": 3,
+      "logistics": {
+        "pickup": "Surabaya Airport (TR296)",
+        "pickup_time": "10:15:00",
+        "drop": "TBC, hotel in Surabaya",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3857,
+      "booking_ref": "JVTO-3857",
+      "status": "booked",
+      "travel_date_start": "2026-09-24",
+      "travel_date_end": "2026-09-26",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "Surabaya Hotel (Double Tree by Hilton Surabaya)",
+        "pickup_time": "09:30:00",
+        "drop": "Double Tree by Hilton Surabaya",
         "drop_time": null,
         "special_requirements_present": false
       }
