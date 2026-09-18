@@ -48,6 +48,12 @@ async function loadPeopleIds() {
     for (const member of people.crew?.roster ?? []) {
       if (member.public !== false && member.rendered !== false && member.code) {
         ids.add(`${site}/why-jvto/our-team/${member.code}#person`);
+        // `#crew-<code>` is the @id jvto-web's buildCrewPersonNode() gives the same
+        // person. A Review's `itemReviewed` names it (generate-review-schema.mjs →
+        // resolveItemReviewed), from the hub and from each review's detail page —
+        // neither of which defines the Person. jvto-web appends the definition to
+        // any graph that references it (resolveGlobalEntityNodes).
+        ids.add(`${site}/#crew-${member.code}`);
       }
     }
     // The founder's node is built by jvto-web (entityGraph.ts). This exemption

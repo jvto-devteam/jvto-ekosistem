@@ -4,6 +4,7 @@ import {
   buildHubReviewNodes,
   buildReviewDetailProductNode,
   isValidStar,
+  resolveItemReviewed,
   BASE_URL,
   HUB_ROUTE,
 } from "../../lib/review-schema/build-review-nodes.mjs";
@@ -193,6 +194,37 @@ const noStarReview = { ...trustpilotReview, id: 997, star: null };
   // inline builder's `review.star ?? 5`.
   const product = buildReviewDetailProductNode({ ...trustpilotReview, star: null });
   assert.equal(product.review.reviewRating.ratingValue, 5);
+}
+
+// --- itemReviewed attribution: one named roster crew member -> that Person;
+// none / non-roster / several -> the Organization ---
+{
+  const roster = new Set(["yandi", "boy", "taufik"]);
+  const crew = (id) => ({ "@id": `${BASE_URL}/#crew-${id}` });
+  const org = { "@id": ORG_ID };
+  const base = { ...trustpilotReview, crewCodes: [] };
+  const of = (crewCodes) => resolveItemReviewed({ ...base, crewCodes }, { crewRoster: roster });
+
+  assert.deepEqual(of(["yandi"]), crew("yandi"), "exactly one roster code -> that Person");
+  assert.deepEqual(of([]), org, "no crew named -> Organization");
+  assert.deepEqual(of(["yandi", "boy"]), org, "guide + driver together is ambiguous -> Organization, never a guess");
+  assert.deepEqual(of(["yandi", "yandi"]), crew("yandi"), "a repeated code is still one person");
+  assert.deepEqual(of(["juan"]), org, "a crew member outside the published roster is never referenced");
+  assert.deepEqual(of(["juan", "taufik"]), crew("taufik"), "non-roster codes do not count as a second name");
+  assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: undefined }, { crewRoster: roster }), org, "missing crewCodes");
+  assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }), org, "no roster supplied -> old behaviour");
+  assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }, { crewRoster: ["yandi"] }), crew("yandi"), "array roster accepted");
+
+  // Hub and detail share the `#review-<id>` @id, so they must agree on itemReviewed.
+  const single = { ...googleReview, crewCodes: ["taufik"] };
+  const hubNode = buildHubReviewNodes([single], { crewRoster: roster })[0];
+  const detailNode = buildReviewDetailProductNode(single, { crewRoster: roster }).review;
+  assert.equal(hubNode["@id"], detailNode["@id"]);
+  assert.deepEqual(hubNode.itemReviewed, crew("taufik"));
+  assert.deepEqual(detailNode.itemReviewed, hubNode.itemReviewed, "hub and detail representations must agree");
+
+  // googleReview names two crew (taufik + fauzi) -> stays on the Organization.
+  assert.deepEqual(buildHubReviewNodes([googleReview], { crewRoster: new Set(["taufik", "fauzi"]) })[0].itemReviewed, org);
 }
 
 // --- isValidStar: exported so the generator can decide when a present-but-invalid
