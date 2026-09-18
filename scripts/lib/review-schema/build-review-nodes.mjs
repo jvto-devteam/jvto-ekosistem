@@ -28,6 +28,38 @@ function sanitizeStar(star) {
   return isValidStar(star) ? star : 5;
 }
 
+/**
+ * What a Review is `itemReviewed` — the crew member it names, else the Organization.
+ *
+ * `review.crewCodes` is the owner-reconciled record of which crew a review's text
+ * names (existing crew_reviews relations unioned with the alias rules in
+ * 5-experience-engine/reviews/google-review-crew-alias-reconciliation.json —
+ * Yendi→Yandi, Rendy→Rendi, Freddie→Fredi, Ahboy→Boy, Opik→Taufik, ...). It agreed
+ * with a fresh text match over all 225 hub-eligible reviews when this was written,
+ * so it is used as-is rather than re-matching prose here.
+ *
+ * Rules, applied per review:
+ *   - exactly ONE published-roster code named  → that crew member's Person @id,
+ *     `${baseUrl}/#crew-${code}` (the @id jvto-web's buildCrewPersonNode emits);
+ *   - none named, only people outside the published roster, or MORE THAN ONE roster
+ *     name (guide + driver praised together — `itemReviewed` is single-valued and
+ *     picking one would misattribute the other) → the Organization, as before.
+ *
+ * `crewRoster` is the set of published crew codes (people.json → crew.roster,
+ * minus public:false / rendered:false). Omitted or empty → every review keeps the
+ * Organization, so a caller that cannot read the roster degrades to the old output
+ * instead of pointing at a Person that may not be published.
+ */
+export function resolveItemReviewed(review, { baseUrl = BASE_URL, crewRoster } = {}) {
+  const roster = crewRoster instanceof Set ? crewRoster : new Set(crewRoster ?? []);
+  const named = [
+    ...new Set(
+      (Array.isArray(review?.crewCodes) ? review.crewCodes : []).filter((code) => roster.has(code)),
+    ),
+  ];
+  return named.length === 1 ? { "@id": `${baseUrl}/#crew-${named[0]}` } : { "@id": ORG_ID };
+}
+
 function isHubEligible(review) {
   return (
     isValidStar(review.star) &&
@@ -74,7 +106,7 @@ function platformPublisherNode(platform, pageUrl) {
  * filter jvto-web's getReviewsForSchema() used to apply upstream (star is a number
  * >= 1, platform is one of the three tracked platforms, review text is non-empty).
  */
-export function buildHubReviewNodes(reviews, { baseUrl = BASE_URL } = {}) {
+export function buildHubReviewNodes(reviews, { baseUrl = BASE_URL, crewRoster } = {}) {
   const pageUrl = `${baseUrl}${HUB_ROUTE}`;
   return reviews.filter(isHubEligible).map((review) => ({
     "@id": `${baseUrl}/#review-${review.id}`,
@@ -89,7 +121,7 @@ export function buildHubReviewNodes(reviews, { baseUrl = BASE_URL } = {}) {
     reviewBody: review.review,
     datePublished: review.date,
     ...(publicReviewUrl(review) ? { url: publicReviewUrl(review) } : {}),
-    itemReviewed: { "@id": ORG_ID },
+    itemReviewed: resolveItemReviewed(review, { baseUrl, crewRoster }),
     publisher: platformPublisherNode(review.platform, pageUrl),
   }));
 }
@@ -165,9 +197,10 @@ function packageUrlFor(slug, { baseUrl = BASE_URL } = {}) {
  * (why-jvto__reviews__<id>.schema-output.json, route /why-jvto/reviews/<id>) —
  * mirrors the shape jvto-web's why-jvto/reviews/[id]/page.tsx built inline before
  * this migration, plus two additions the design spec calls for explicitly: an @id
- * on the nested Review (`#review-<id>`) and an itemReviewed pointing at ORG_ID
- * (safe here because the caller always puts the full Organization node in the same
- * file's @graph — see generate-review-schema.mjs).
+ * on the nested Review (`#review-<id>`) and an itemReviewed (see resolveItemReviewed:
+ * the one crew member the review names, else ORG_ID — safe for ORG_ID because the
+ * caller always puts the Organization node in the same file's @graph, see
+ * generate-review-schema.mjs).
  *
  * `review.id` is preserved verbatim from reviews.json (see that file's `_comment`)
  * — never renumber it, it is baked into the live #review-{id} @id and the
@@ -184,7 +217,7 @@ function packageUrlFor(slug, { baseUrl = BASE_URL } = {}) {
  * (not emitted as `""`) when the record has no review text, so an empty record
  * doesn't get asserted as reviewed content.
  */
-export function buildReviewDetailProductNode(review, { baseUrl = BASE_URL } = {}) {
+export function buildReviewDetailProductNode(review, { baseUrl = BASE_URL, crewRoster } = {}) {
   const packageName = review.packageName ?? "Java Volcano Tour Package";
   const detailUrl = `${baseUrl}${HUB_ROUTE}/${review.id}`;
   return {
@@ -205,7 +238,7 @@ export function buildReviewDetailProductNode(review, { baseUrl = BASE_URL } = {}
       author: { "@type": "Person", name: review.customerName },
       ...(review.review ? { reviewBody: review.review } : {}),
       datePublished: review.date,
-      itemReviewed: { "@id": ORG_ID },
+      itemReviewed: resolveItemReviewed(review, { baseUrl, crewRoster }),
       publisher: platformPublisherNode(review.platform, detailUrl),
     },
   };

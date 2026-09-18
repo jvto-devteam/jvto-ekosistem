@@ -16,6 +16,7 @@ const ROOT = process.cwd();
 const GENERATED_AT = new Date().toISOString();
 const REVIEWS_SOURCE_PATH =
   "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json";
+const PEOPLE_SOURCE_PATH = "1-knowledge-and-evidence-core/people-and-crew/people.json";
 const PAGES_DIR = "5-experience-engine/json-ld/pages";
 const ROUTE_INDEX_PATH = "5-experience-engine/manifests/route-output-index.json";
 const HUB_OUTPUT_PATH = `${PAGES_DIR}/why-jvto__reviews.schema-output.json`;
@@ -52,6 +53,23 @@ async function readJsonIfExists(root, relativePath, fallback) {
   }
 }
 
+/**
+ * Codes of the crew who have a public Person node — the only ones a Review may
+ * name as its `itemReviewed`. Same publication test validate-schema.mjs applies
+ * (`public !== false && rendered !== false`), so the 3 unpublished crew (G2) can
+ * never become a reference target. A missing people.json yields an empty set: every
+ * review then keeps the Organization, the pre-attribution behaviour.
+ */
+async function loadCrewRoster() {
+  const people = await readJsonIfExists(ROOT, PEOPLE_SOURCE_PATH, null);
+  const roster = people?.crew?.roster ?? [];
+  return new Set(
+    roster
+      .filter((member) => member.public !== false && member.rendered !== false && member.code)
+      .map((member) => member.code),
+  );
+}
+
 async function writeJson(relativePath, value) {
   await writeFile(path.join(ROOT, relativePath), `${JSON.stringify(value, null, 2)}\n`);
 }
@@ -64,14 +82,14 @@ async function writeJson(relativePath, value) {
  * render-web-content-sources.mjs run) is idempotent and self-correcting rather than
  * accumulating or freezing stale review content.
  */
-async function updateHub(reviews) {
+async function updateHub(reviews, crewRoster) {
   const hub = await readJsonIfExists(ROOT, HUB_OUTPUT_PATH, null);
   if (!hub) {
     console.warn("[generate-review-schema] hub file not found, skipping hub update");
     return 0;
   }
   const baseNodes = (hub.json_ld?.["@graph"] ?? []).filter((node) => node["@type"] !== "Review");
-  const reviewNodes = buildHubReviewNodes(reviews, { baseUrl: BASE_URL });
+  const reviewNodes = buildHubReviewNodes(reviews, { baseUrl: BASE_URL, crewRoster });
   hub.json_ld = composeGraph([...baseNodes, ...reviewNodes]);
   hub.generated_at = GENERATED_AT;
 
@@ -97,7 +115,7 @@ async function updateHub(reviews) {
  * business. jvto-web only reads this file's Product node and discards Organization
  * entirely (verified safe — see the whole-branch review finding this addresses).
  */
-async function writeDetailFile(review) {
+async function writeDetailFile(review, crewRoster) {
   const route = detailRoute(review.id);
   const orgNode = await buildLeanOrganizationReference(ROOT);
   if (review.star !== null && review.star !== undefined && !isValidStar(review.star)) {
@@ -105,7 +123,7 @@ async function writeDetailFile(review) {
       `[generate-review-schema] review id=${review.id} has an invalid star rating (${JSON.stringify(review.star)}); falling back to ratingValue 5 in the detail page`,
     );
   }
-  const productNode = buildReviewDetailProductNode(review, { baseUrl: BASE_URL });
+  const productNode = buildReviewDetailProductNode(review, { baseUrl: BASE_URL, crewRoster });
   const output = {
     schema_version: "jvto/output/json-ld-page/v1",
     output_type: "json_ld_page",
@@ -236,12 +254,13 @@ async function main() {
   const reviewsFile = await readJson(REVIEWS_SOURCE_PATH);
   const reviews = Array.isArray(reviewsFile.reviews) ? reviewsFile.reviews : [];
 
-  const hubReviewNodeCount = await updateHub(reviews);
+  const crewRoster = await loadCrewRoster();
+  const hubReviewNodeCount = await updateHub(reviews, crewRoster);
   const pdp = await updatePdpReviews(reviews);
 
   const reviewEntries = [];
   for (const review of reviews) {
-    reviewEntries.push(await writeDetailFile(review));
+    reviewEntries.push(await writeDetailFile(review, crewRoster));
   }
 
   await updateRouteIndex(reviewEntries);
