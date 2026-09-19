@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-09-17T05:32:18.262Z",
+  "generated_at": "2026-09-19T05:12:33.413Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 99,
+  "record_count": 98,
   "records": [
     {
       "booking_id": 1622,
@@ -2391,7 +2391,7 @@
         "due_date": "2026-08-05 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -3306,44 +3306,6 @@
             "reference_present": true
           }
         ]
-      }
-    },
-    {
-      "booking_id": 3774,
-      "booking_ref": "JVTO-3774",
-      "booking_code": "JVR/059/09/26",
-      "channel": "KLOOK",
-      "status": "booked",
-      "product": {
-        "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
-        "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
-        "duration": "3D 2N",
-        "travel_date_start": "2026-09-20",
-        "travel_date_end": "2026-09-22",
-        "total_pax": 2
-      },
-      "tshirt_sizes": {
-        "xs": 0,
-        "s": 0,
-        "m": 0,
-        "l": 0,
-        "xl": 0,
-        "xxl": 0
-      },
-      "addons": [],
-      "finance": {
-        "grand_total": 6200000,
-        "total_addons": 0,
-        "dp_amount": 0,
-        "balance": 6200000,
-        "paid_amount": 0,
-        "due_date": "1970-01-01 00:00:00",
-        "initial_payment_method": "pay later",
-        "balance_payment_method": null,
-        "payment_link_present": false,
-        "pending_upload_proof": false,
-        "uploaded_payment_proof_present": false,
-        "payment_history": []
       }
     },
     {

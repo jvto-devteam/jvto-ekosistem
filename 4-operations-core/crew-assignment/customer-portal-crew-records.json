@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-operations/customer-portal-crew-records-v1",
-  "generated_at": "2026-09-17T05:32:18.265Z",
+  "generated_at": "2026-09-19T05:12:33.419Z",
   "privacy": "Crew names and public-facing roles/photos-present flags are retained; crew phone numbers are not present in the source portal payload and are not stored.",
-  "record_count": 99,
+  "record_count": 98,
   "records": [
     {
       "booking_id": 1622,
@@ -1195,30 +1195,6 @@
       }
     },
     {
-      "booking_id": 3774,
-      "booking_ref": "JVTO-3774",
-      "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
-      "travel_date_start": "2026-09-20",
-      "crews": {
-        "guides": [
-          {
-            "id": 4,
-            "name": "Taufik",
-            "role": "Ijen Guide",
-            "photo_present": true
-          }
-        ],
-        "drivers": [
-          {
-            "id": 1,
-            "name": "Yandi",
-            "role": "Driver",
-            "photo_present": true
-          }
-        ]
-      }
-    },
-    {
       "booking_id": 3776,
       "booking_ref": "JVTO-3776",
       "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
@@ -1734,7 +1710,14 @@
       "travel_date_start": "2026-09-21",
       "crews": {
         "guides": [],
-        "drivers": []
+        "drivers": [
+          {
+            "id": 62,
+            "name": "Yusuf",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
       }
     },
     {
