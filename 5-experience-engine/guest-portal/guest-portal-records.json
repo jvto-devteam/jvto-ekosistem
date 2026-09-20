@@ -197,7 +197,7 @@
         {
           "day": 1,
           "date": "23 Sep 2026",
-          "itinerary": "Surabaya Airport - Lumajang",
+          "itinerary": "Surabaya Airport - Bondowoso",
           "activity": "Surabaya",
           "destination_id": 4,
           "destination": "Surabaya"
@@ -205,54 +205,55 @@
         {
           "day": 2,
           "date": "24 Sep 2026",
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
+        },
+        {
+          "day": 3,
+          "date": "25 Sep 2026",
           "itinerary": "Tumpak Sewu - Bromo Area",
           "activity": "Tumpak Sewu Waterfall Tour",
           "destination_id": 7,
           "destination": "Tumpak Sewu Waterfall"
         },
         {
-          "day": 3,
-          "date": "25 Sep 2026",
-          "itinerary": "Bromo Sunrise - Bondowoso",
+          "day": 4,
+          "date": "26 Sep 2026",
+          "itinerary": "Bromo Sunrise - Surabaya Airport",
           "activity": "Bromo Sunrise Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
-        },
-        {
-          "day": 4,
-          "date": "26 Sep 2026",
-          "itinerary": "Ijen Crater - Ketapang - Bali",
-          "activity": "Ijen Crater Hike",
-          "destination_id": 2,
-          "destination": "Mount Ijen"
         }
       ],
       "hotels": [
         {
           "day": 1,
           "checkIn": "23 Sep 2026",
-          "hotelId": 38,
-          "hotel": "Artha Cottage",
+          "hotelId": 1,
+          "hotel": "Baratha Hotel and Resto",
           "rooms": [
             {
-              "roomId": 77,
-              "roomName": "Twin",
+              "roomId": 9,
+              "roomName": "Deluxe Double",
               "quantity": 1
             }
           ],
           "meals": [
-            "Breakfast"
+            "Breakfast",
+            "Dinner"
           ]
         },
         {
           "day": 2,
           "checkIn": "24 Sep 2026",
-          "hotelId": 74,
-          "hotel": "Lava Hill Resort",
+          "hotelId": 33,
+          "hotel": "Doho Homestay",
           "rooms": [
             {
-              "roomId": 275,
-              "roomName": "Deluxe Double - Weekday",
+              "roomId": 163,
+              "roomName": "Deluxe Double",
               "quantity": 1
             }
           ],
@@ -263,12 +264,12 @@
         {
           "day": 3,
           "checkIn": "25 Sep 2026",
-          "hotelId": 1,
-          "hotel": "Baratha Hotel and Resto",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
           "rooms": [
             {
-              "roomId": 9,
-              "roomName": "Deluxe Double",
+              "roomId": 24,
+              "roomName": "Double",
               "quantity": 1
             }
           ],
@@ -295,9 +296,9 @@
         "Ertiga"
       ],
       "payment": {
-        "invoiceTotal": 8600000,
+        "invoiceTotal": 7500000,
         "paid": 0,
-        "balance": 8600000
+        "balance": 7500000
       },
       "readiness": {
         "hasPickup": true,
@@ -1699,9 +1700,7 @@
           "xxxl": 0
         }
       },
-      "vehicles": [
-        "Avanza Yus 2"
-      ],
+      "vehicles": [],
       "payment": {
         "invoiceTotal": 7140000,
         "paid": 7140000,
@@ -2383,7 +2382,7 @@
         }
       },
       "vehicles": [
-        "Avanza Boy"
+        "Avanza Sub"
       ],
       "payment": {
         "invoiceTotal": 14675000,
@@ -3437,7 +3436,7 @@
         }
       },
       "vehicles": [
-        "Toyota Calya"
+        "Mitsubishi Xpander"
       ],
       "payment": {
         "invoiceTotal": 8090000,
@@ -5400,14 +5399,14 @@
       ],
       "payment": {
         "invoiceTotal": 6300000,
-        "paid": 1260000,
-        "balance": 5040000
+        "paid": 6300000,
+        "balance": 0
       },
       "readiness": {
         "hasPickup": true,
         "hasDropoff": false,
         "hasHotels": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -5980,7 +5979,7 @@
         }
       },
       "vehicles": [
-        "Toyota Calya"
+        "Mitsubishi Xpander"
       ],
       "payment": {
         "invoiceTotal": 8040000,
@@ -9158,7 +9157,7 @@
         }
       },
       "vehicles": [
-        "Toyota Calya"
+        "Mitsubishi Xpander"
       ],
       "payment": {
         "invoiceTotal": 9100000,
@@ -9461,10 +9460,10 @@
       "bookingCode": "JVTO-3811",
       "packageName": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
       "tripDate": {
-        "start_ymd": "2026-09-13",
-        "end_ymd": "2026-09-15",
-        "start": "13 Sep 26",
-        "end": "15 Sep 26",
+        "start_ymd": "2026-09-27",
+        "end_ymd": "2026-09-29",
+        "start": "27 Sep 26",
+        "end": "29 Sep 26",
         "days": "Sun - Tue"
       },
       "pickup": {
@@ -9486,7 +9485,7 @@
       "itinerary": [
         {
           "day": 1,
-          "date": "13 Sep 2026",
+          "date": "27 Sep 2026",
           "itinerary": "Surabaya Airport - Lumajang",
           "activity": "Surabaya",
           "destination_id": 4,
@@ -9494,7 +9493,7 @@
         },
         {
           "day": 2,
-          "date": "14 Sep 2026",
+          "date": "28 Sep 2026",
           "itinerary": "Tumpak Sewu - Bromo Area",
           "activity": "Tumpak Sewu Waterfall Tour",
           "destination_id": 7,
@@ -9502,7 +9501,7 @@
         },
         {
           "day": 3,
-          "date": "15 Sep 2026",
+          "date": "29 Sep 2026",
           "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bali",
           "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
           "destination_id": 1,
@@ -9512,7 +9511,7 @@
       "hotels": [
         {
           "day": 1,
-          "checkIn": "13 Sep 2026",
+          "checkIn": "27 Sep 2026",
           "hotelId": 38,
           "hotel": "Artha Cottage",
           "rooms": [
@@ -9528,7 +9527,7 @@
         },
         {
           "day": 2,
-          "checkIn": "14 Sep 2026",
+          "checkIn": "28 Sep 2026",
           "hotelId": 11,
           "hotel": "Joglo Kecombrang Bromo",
           "rooms": [
@@ -9557,7 +9556,9 @@
           "xxxl": 0
         }
       },
-      "vehicles": [],
+      "vehicles": [
+        "Avanza Yus"
+      ],
       "payment": {
         "invoiceTotal": 7540000,
         "paid": 7540000,
@@ -11079,7 +11080,7 @@
         }
       },
       "vehicles": [
-        "Avanza Yus"
+        "Avanza Boy"
       ],
       "payment": {
         "invoiceTotal": 6700000,
@@ -12192,23 +12193,23 @@
         "meetingPoint": "Surabaya Hotel",
         "arrival": null,
         "value": "Double Tree by Hilton Surabaya",
-        "time": "09:30",
-        "text": "Surabaya Hotel (Double Tree by Hilton Surabaya)",
+        "time": "11:00",
+        "text": "Surabaya Hotel  Double Tree by Hilton Surabaya",
         "complete": true
       },
       "dropoff": {
         "dropPoint": "Others",
         "arrival": null,
-        "value": "Double Tree by Hilton Surabaya",
+        "value": "",
         "time": "07:00",
-        "text": "Double Tree by Hilton Surabaya",
-        "complete": true
+        "text": "",
+        "complete": false
       },
       "itinerary": [
         {
           "day": 1,
           "date": "24 Sep 2026",
-          "itinerary": "A warm welcome to Surabaya",
+          "itinerary": "Surabaya Hotel - Bondowoso",
           "activity": "Surabaya",
           "destination_id": 4,
           "destination": "Surabaya"
@@ -12216,7 +12217,7 @@
         {
           "day": 2,
           "date": "25 Sep 2026",
-          "itinerary": "First stop: Ijen Crater",
+          "itinerary": "Ijen Crater - Bromo Area",
           "activity": "Ijen Crater Hike",
           "destination_id": 2,
           "destination": "Mount Ijen"
@@ -12224,7 +12225,7 @@
         {
           "day": 3,
           "date": "26 Sep 2026",
-          "itinerary": "From the Majestic Bromo Sunrise to the Hidden Madakaripura Waterfall",
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Surabaya Hotel",
           "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
@@ -12279,7 +12280,9 @@
           "xxxl": 0
         }
       },
-      "vehicles": [],
+      "vehicles": [
+        "Avanza Sub"
+      ],
       "payment": {
         "invoiceTotal": 6200000,
         "paid": 0,
@@ -12287,9 +12290,101 @@
       },
       "readiness": {
         "hasPickup": true,
-        "hasDropoff": true,
+        "hasDropoff": false,
         "hasHotels": true,
         "balanceStatus": "balance_due"
+      }
+    },
+    {
+      "bookingId": 3860,
+      "bookingCode": "JVTO-3860",
+      "packageName": "2 Day Bromo Sunrise Adventure from Surabaya",
+      "tripDate": {
+        "start_ymd": "2026-09-20",
+        "end_ymd": "2026-09-21",
+        "start": "20 Sep 26",
+        "end": "21 Sep 26",
+        "days": "Sun - Mon"
+      },
+      "pickup": {
+        "meetingPoint": "Surabaya Airport",
+        "arrival": "Terminal 2",
+        "value": "SQ922",
+        "time": "09:10",
+        "text": "Surabaya Airport Terminal 2 SQ922",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "Surabaya Hotel",
+        "arrival": null,
+        "value": "Fairfield by Marriott Surabaya",
+        "time": "17:05",
+        "text": "Surabaya Hotel (Fairfield by Marriott Surabaya)",
+        "complete": true
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "20 Sep 2026",
+          "itinerary": "Surabaya Airport - Madakaripura - Bromo Area",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "21 Sep 2026",
+          "itinerary": "Bromo Sunrise - Surabaya Hotel",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "20 Sep 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 24,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "S x 1, M x 1",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 1,
+          "m": 1,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [
+        "Ertiga"
+      ],
+      "payment": {
+        "invoiceTotal": 5600000,
+        "paid": 5600000,
+        "balance": 0
+      },
+      "readiness": {
+        "hasPickup": true,
+        "hasDropoff": true,
+        "hasHotels": true,
+        "balanceStatus": "settled"
       }
     }
   ]
