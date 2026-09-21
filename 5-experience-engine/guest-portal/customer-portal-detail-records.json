@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-09-20T05:29:52.093Z",
+  "generated_at": "2026-09-21T05:34:38.487Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
-  "record_count": 99,
+  "record_count": 100,
   "records": [
     {
       "booking_id": 1622,
@@ -2145,8 +2145,8 @@
         "grand_total": 9800000,
         "total_addons": 0,
         "dp_amount": 1960000,
-        "balance": 7840000,
-        "paid_amount": 1960000,
+        "balance": 0,
+        "paid_amount": 9800000,
         "due_date": "2026-06-10 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
@@ -2160,6 +2160,14 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-06-09 02:32:03",
+            "reference_present": true
+          },
+          {
+            "id": 959,
+            "nominal": 7840000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-20 15:30:28",
             "reference_present": true
           }
         ]
@@ -4631,8 +4639,8 @@
         "total_pax": 2
       },
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": null,
+        "pickup": "Surabaya Hotel  JW Marriott Hotel Surabaya",
+        "pickup_time": "11:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -4685,7 +4693,7 @@
           {
             "id": 2,
             "name": "Juan",
-            "role": "Ijen Guide",
+            "role": "Escort Guide",
             "photo_present": true
           }
         ],
@@ -7052,7 +7060,7 @@
         "paid_amount": 1608000,
         "due_date": "2026-08-05 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
+        "balance_payment_method": "cc",
         "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
@@ -7468,45 +7476,45 @@
         {
           "day": 1,
           "title": "Day 1",
-          "itinerary": "Surabaya Airport - Bondowoso",
-          "activity_text": "Pick up from airport - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
+          "itinerary": "Surabaya Airport - Bromo Area",
+          "activity_text": "Pick up from airport - Transfer to hotel in Bromo area - Check in - Take a rest."
         },
         {
           "day": 2,
           "title": "Day 2",
-          "itinerary": "Ijen Crater - Papuma Beach Sunset",
-          "activity_text": "Depart from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Continue to Papuma Beach - check in hotel."
+          "itinerary": "Bromo Sunrise - Bondowoso",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
         },
         {
           "day": 3,
           "title": "Day 3",
-          "itinerary": "Tumpak Sewu - Bromo Area",
-          "activity_text": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - Transfer to hotel in Bromo area - Check in - Take a rest."
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
+          "activity_text": "Depart from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Continue to Papuma Beach - check in hotel."
         },
         {
           "day": 4,
           "title": "Day 4",
-          "itinerary": "Bromo Sunrise - Surabaya Hotel",
-          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - drop to hotel. End of program"
+          "itinerary": "Tumpak Sewu - Surabaya Hotel",
+          "activity_text": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - drop to hotel. End of program"
         }
       ],
       "accommodations": [
         {
           "day": 1,
+          "name": "Joglo Kecombrang Bromo",
+          "rooms": "Double (2)",
+          "banner_present": true
+        },
+        {
+          "day": 2,
           "name": "Baratha Hotel and Resto",
           "rooms": "Apartment (1)",
           "banner_present": true
         },
         {
-          "day": 2,
+          "day": 3,
           "name": "Doho Homestay",
           "rooms": "Deluxe Double (2)",
-          "banner_present": true
-        },
-        {
-          "day": 3,
-          "name": "Joglo Kecombrang Bromo",
-          "rooms": "Double (2)",
           "banner_present": true
         }
       ],
@@ -10418,7 +10426,7 @@
         "due_date": "2026-08-24 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -10618,12 +10626,12 @@
         "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
         "package_link": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
         "duration": "4D 3N",
-        "travel_date_start": "2026-10-13",
-        "travel_date_end": "2026-10-16",
+        "travel_date_start": "2026-10-18",
+        "travel_date_end": "2026-10-21",
         "total_pax": 2
       },
       "logistics": {
-        "pickup": "Bali Hotel  Lloyd Inn - Jalan Arjuna (Double Six Street), Seminyak, Bali 80361",
+        "pickup": "Bali Hotel  ubud",
         "pickup_time": "10:00:00",
         "drop": "Surabaya Hotel  Hotel Majapahit Surabaya MGallery -     Jalan Tunjungan No. 65, Surabaya 60275",
         "drop_time": "18:00:00",
@@ -10685,7 +10693,7 @@
       ],
       "addons": [
         {
-          "id": 779,
+          "id": 830,
           "name": "Madakaripura Waterfall",
           "qty": 2,
           "price": 200000,
@@ -10795,45 +10803,45 @@
         {
           "day": 1,
           "title": "Day 1",
-          "itinerary": "Surabaya Airport - Bondowoso",
-          "activity_text": "Your exciting Bromo and Ijen adventure begins with a warm welcome at Surabaya Airport. We’ll pick you up (best before noon) and start our scenic 5-hour drive to Bondowoso. Along the way, we’ll stop at a local restaurant in Probolinggo for lunch at your own expense. Enjoy the changing landscapes as you make your way towards Bondowoso. After arriving at hotel in Bondowoso, take some time to relax and settle in. Enjoy a delicious dinner and rest up for the next day’s adventure."
+          "itinerary": "Surabaya Airport - Bromo Area",
+          "activity_text": "Pick up from airport - Transfer to hotel in Bromo area - Check in - Take a rest."
         },
         {
           "day": 2,
           "title": "Day 2",
-          "itinerary": "Ijen Crater - Papuma Beach Sunset",
-          "activity_text": "Your day starts early at midnight with a drive to Paltuding, the base of Ijen Crater. After about 1.5 hours on the road, you’ll begin your 1-1.5 hour trek to the crater rim. Upon reaching the rim, you’ll be greeted by the breathtaking sight of the 200-meter deep turquoise sulfuric lake, set against a dramatic volcanic landscape. Witness the extraordinary work of sulfur miners who carry heavy loads through hazardous terrain and toxic fumes. After enjoying the sunrise at Ijen Crater, we stop at the Malabar Coffee Plantation for a refreshing coffee break and snacks. Then, we return to your hotel in Bondowoso for a shower and check-out before heading to the next destination. In the afternoon, we journey to Jember City, where you’ll check in at Doho Homestay. After a brief rest, we set off for Papuma Beach, a one-hour drive away. Be mesmerized by the stunning sunset views over the sea, offering the perfect end to a day filled with natural wonders."
+          "itinerary": "Bromo Sunrise - Lumajang",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - Transfer to hotel at Tumpak Sewu Area - Check In - Take a rest"
         },
         {
           "day": 3,
           "title": "Day 3",
-          "itinerary": "Tumpak Sewu - Bromo Area",
-          "activity_text": "Our journey begins early at 4:00 AM as we check out and head to Tumpak Sewu Waterfall, one of the most beautiful waterfalls in Java. Known for its unique half-circle formation, the waterfall consists of multiple mini-waterfalls cascading from a height of around 300 meters. A short, adventurous trek takes you across rocks and streams to reach the waterfall, so be sure to bring appropriate trekking sandals or shoes. After exploring the falls and perhaps even enjoying a natural water spa, we will have lunch before continuing our journey to the Bromo area. The drive will take approximately 4 hours, bringing you closer to the iconic Bromo Volcano."
+          "itinerary": "Tumpak Sewu - Bondowoso",
+          "activity_text": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
         },
         {
           "day": 4,
           "title": "Day 4",
-          "itinerary": "Bromo Sunrise - Surabaya City",
-          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - transfer to Surabaya Gubeng train station - end program."
+          "itinerary": "Ijen Crater - Surabaya City",
+          "activity_text": "Depart from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - return to hotel for rest, shower, check out and lunch - drop off at Surabaya Gubeng Station."
         }
       ],
       "accommodations": [
         {
           "day": 1,
-          "name": "Riverside Homestay",
-          "rooms": "Deluxe Double (1)",
+          "name": "Joglo Kecombrang Bromo",
+          "rooms": "Double (1)",
           "banner_present": true
         },
         {
           "day": 2,
-          "name": "Doho Homestay",
-          "rooms": "Executive Double (1)",
+          "name": "Artha Cottage",
+          "rooms": "Double (1)",
           "banner_present": true
         },
         {
           "day": 3,
-          "name": "Joglo Kecombrang Bromo",
-          "rooms": "Double (1)",
+          "name": "Riverside Homestay",
+          "rooms": "Deluxe Double (1)",
           "banner_present": true
         }
       ],
@@ -12508,45 +12516,45 @@
         {
           "day": 1,
           "title": "Day 1",
-          "itinerary": "Surabaya Hotel - Bondowoso",
-          "activity_text": "Pick up from Surabaya Hotel - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
+          "itinerary": "Surabaya Hotel - Bromo Area",
+          "activity_text": "Pick up from Surabaya Hotel - Transfer to hotel in Bromo area - Check in - Take a rest."
         },
         {
           "day": 2,
           "title": "Day 2",
-          "itinerary": "Ijen Crater - Papuma Beach Sunset",
-          "activity_text": "Depart from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Continue to Papuma Beach - check in hotel."
+          "itinerary": "Bromo Sunrise - Bondowoso",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
         },
         {
           "day": 3,
           "title": "Day 3",
-          "itinerary": "Tumpak Sewu - Bromo Area",
-          "activity_text": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - Transfer to hotel in Bromo area - Check in - Take a rest."
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
+          "activity_text": "Depart from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Continue to Papuma Beach - check in hotel."
         },
         {
           "day": 4,
           "title": "Day 4",
-          "itinerary": "Bromo Sunrise - Surabaya Hotel",
-          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - drop to hotel. End of program"
+          "itinerary": "Tumpak Sewu - Surabaya Hotel",
+          "activity_text": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - drop to hotel. End of program"
         }
       ],
       "accommodations": [
         {
           "day": 1,
+          "name": "Joglo Kecombrang Bromo",
+          "rooms": "Double (1)",
+          "banner_present": true
+        },
+        {
+          "day": 2,
           "name": "Baratha Hotel and Resto",
           "rooms": "Deluxe Double (1)",
           "banner_present": true
         },
         {
-          "day": 2,
+          "day": 3,
           "name": "Doho Homestay",
           "rooms": "Deluxe Double (1)",
-          "banner_present": true
-        },
-        {
-          "day": 3,
-          "name": "Joglo Kecombrang Bromo",
-          "rooms": "Double (1)",
           "banner_present": true
         }
       ],
@@ -13180,12 +13188,12 @@
         "grand_total": 6700000,
         "total_addons": 400000,
         "dp_amount": 1260000,
-        "balance": 5440000,
-        "paid_amount": 1260000,
+        "balance": 0,
+        "paid_amount": 6700000,
         "due_date": "2026-09-07 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -13195,6 +13203,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-09-06 18:47:23",
+            "reference_present": true
+          },
+          {
+            "id": 960,
+            "nominal": 5040000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-20 17:13:36",
+            "reference_present": true
+          },
+          {
+            "id": 961,
+            "nominal": 400000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-20 17:13:41",
             "reference_present": true
           }
         ]
@@ -14899,6 +14923,176 @@
           }
         ],
         "media_link_present": true
+      }
+    },
+    {
+      "booking_id": 3861,
+      "booking_ref": "JVTO-3861",
+      "booking_code": "JVR/025/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "portal_record_id": "portal_468a60981cf36ccf",
+      "privacy": "Customer name, customer id, portal slug, payment links, uploaded proofs, media URLs, and payment references are excluded from this active file. Exception: the free-text itinerary activity field (itinerary_days[].activity_text) is operational text entered by ops staff and may contain coordination details such as passenger names or flight numbers/times; unlike the structured fields, it is not guaranteed to be PII-free.",
+      "product": {
+        "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+        "duration": "4D 3N",
+        "travel_date_start": "2026-10-07",
+        "travel_date_end": "2026-10-10",
+        "total_pax": 3
+      },
+      "logistics": {
+        "pickup": "Surabaya Airport (SQ-922)",
+        "pickup_time": "10:30:00",
+        "drop": null,
+        "drop_time": null,
+        "special_requirements_present": false
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "itinerary_days": [
+        {
+          "day": 1,
+          "title": "Day 1",
+          "itinerary": "Arrival in Surabaya and Journey to Bondowoso",
+          "activity_text": "Your exciting Bromo and Ijen adventure begins with a warm welcome at Surabaya Airport. We’ll pick you up (best before noon) and start our scenic 5-hour drive to Bondowoso. Along the way, we’ll stop at a local restaurant in Probolinggo for lunch at your own expense. Enjoy the changing landscapes as you make your way towards Bondowoso. After arriving at hotel in Bondowoso, take some time to relax and settle in. Enjoy a delicious dinner and rest up for the next day’s adventure."
+        },
+        {
+          "day": 2,
+          "title": "Day 2",
+          "itinerary": "Ijen Crater Adventure and Papuma Beach Sunset",
+          "activity_text": "Your day starts early at midnight with a drive to Paltuding, the base of Ijen Crater. After about 1.5 hours on the road, you’ll begin your 1-1.5 hour trek to the crater rim. Upon reaching the rim, you’ll be greeted by the breathtaking sight of the 200-meter deep turquoise sulfuric lake, set against a dramatic volcanic landscape. Witness the extraordinary work of sulfur miners who carry heavy loads through hazardous terrain and toxic fumes. After enjoying the sunrise at Ijen Crater, we stop at the Malabar Coffee Plantation for a refreshing coffee break and snacks. Then, we return to your hotel in Bondowoso for a shower and check-out before heading to the next destination. In the afternoon, we journey to Jember City, where you’ll check in at Doho Homestay. After a brief rest, we set off for Papuma Beach, a one-hour drive away. Be mesmerized by the stunning sunset views over the sea, offering the perfect end to a day filled with natural wonders."
+        },
+        {
+          "day": 3,
+          "title": "Day 3",
+          "itinerary": "Tumpak Sewu Waterfall and Journey to Bromo",
+          "activity_text": "Our journey begins early at 4:00 AM as we check out and head to Tumpak Sewu Waterfall, one of the most beautiful waterfalls in Java. Known for its unique half-circle formation, the waterfall consists of multiple mini-waterfalls cascading from a height of around 300 meters. A short, adventurous trek takes you across rocks and streams to reach the waterfall, so be sure to bring appropriate trekking sandals or shoes. After exploring the falls and perhaps even enjoying a natural water spa, we will have lunch before continuing our journey to the Bromo area. The drive will take approximately 4 hours, bringing you closer to the iconic Bromo Volcano."
+        },
+        {
+          "day": 4,
+          "title": "Day 4",
+          "itinerary": "Bromo Sunrise Adventure and Return to Surabaya",
+          "activity_text": "Prepare for an early morning adventure starting at 2:00 AM as we set out for stargazing and a Milky Way view at Mount Bromo. As the first rays of dawn break, witness the spectacular sunrise over the Bromo landscape. The majestic views of Mount Batok, Mount Bromo, and Mount Semeru will take your breath away, as they rise from the flat volcanic sand bed of the caldera. After sunrise, we will continue our journey on a thrilling 4WD ride over the vast Sand Sea to the Poten Temple. From here, you can either take a 3km hike or a pony ride to the base of Mount Bromo, where you will ascend 253 steps to reach the crater rim and witness the raw power of the volcano up close. After a morning filled with adventure, we will head back to Surabaya. Depending on your travel plans, we recommend booking a flight or train departing after 6:00 PM. End your trip with wonderful memories of East Java’s volcanic wonders."
+        }
+      ],
+      "accommodations": [
+        {
+          "day": 1,
+          "name": "Riverside Homestay",
+          "rooms": "Family (1)",
+          "banner_present": true
+        },
+        {
+          "day": 2,
+          "name": "Doho Homestay",
+          "rooms": "Family (1)",
+          "banner_present": true
+        },
+        {
+          "day": 3,
+          "name": "Joglo Kecombrang Bromo",
+          "rooms": "Family (1)",
+          "banner_present": true
+        }
+      ],
+      "addons": [
+        {
+          "id": 829,
+          "name": "Madakaripura Waterfall",
+          "qty": 3,
+          "price": 200000,
+          "subtotal": 600000
+        }
+      ],
+      "crews": {
+        "guides": [],
+        "drivers": []
+      },
+      "vehicles": [
+        {
+          "name": "MPV",
+          "capacity": "1 - 3 pax",
+          "banner_present": true,
+          "interior_image_count": 7
+        }
+      ],
+      "finance": {
+        "grand_total": 13650000,
+        "total_addons": 600000,
+        "dp_amount": 2730000,
+        "balance": 0,
+        "paid_amount": 13650000,
+        "due_date": "2026-09-21 13:47:06",
+        "initial_payment_method": "cc",
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 958,
+            "nominal": 2730000,
+            "description": "Down Payment",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-20 13:48:32",
+            "reference_present": true
+          },
+          {
+            "id": 962,
+            "nominal": 10320000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-21 10:01:42",
+            "reference_present": true
+          },
+          {
+            "id": 963,
+            "nominal": 600000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-21 10:01:50",
+            "reference_present": true
+          }
+        ]
+      },
+      "portal_content": {
+        "faq_categories": [
+          "Pre-Tour Information",
+          "During Tour Information",
+          "Activity-Based Information"
+        ],
+        "packing_categories": [
+          "Travel Documents",
+          "Clothing for Varied Climates",
+          "Footwear Essentials",
+          "Health & Safety Priorities",
+          "Must-Have Gear",
+          "Photography Gear",
+          "New Medical Check-Up Requirement",
+          "Personal Expenses"
+        ],
+        "essential_checklist": [
+          {
+            "item": "Valid passport with 6+ months validity",
+            "checked": false
+          },
+          {
+            "item": "Travel insurance purchased",
+            "checked": false
+          },
+          {
+            "item": "Warm clothing for mountain weather (2-5°C)",
+            "checked": false
+          }
+        ],
+        "media_link_present": false
       }
     }
   ]

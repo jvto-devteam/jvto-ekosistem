@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-09-20T05:29:52.084Z",
+  "generated_at": "2026-09-21T05:34:38.478Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 99,
+  "record_count": 100,
   "records": [
     {
       "booking_id": 1622,
@@ -725,8 +725,8 @@
         "grand_total": 9800000,
         "total_addons": 0,
         "dp_amount": 1960000,
-        "balance": 7840000,
-        "paid_amount": 1960000,
+        "balance": 0,
+        "paid_amount": 9800000,
         "due_date": "2026-06-10 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
@@ -740,6 +740,14 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-06-09 02:32:03",
+            "reference_present": true
+          },
+          {
+            "id": 959,
+            "nominal": 7840000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-20 15:30:28",
             "reference_present": true
           }
         ]
@@ -2383,7 +2391,7 @@
         "paid_amount": 1608000,
         "due_date": "2026-08-05 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
+        "balance_payment_method": "cc",
         "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
@@ -3526,7 +3534,7 @@
         "due_date": "2026-08-24 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -3598,8 +3606,8 @@
         "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
         "package_link": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
         "duration": "4D 3N",
-        "travel_date_start": "2026-10-13",
-        "travel_date_end": "2026-10-16",
+        "travel_date_start": "2026-10-18",
+        "travel_date_end": "2026-10-21",
         "total_pax": 2
       },
       "tshirt_sizes": {
@@ -3612,7 +3620,7 @@
       },
       "addons": [
         {
-          "id": 779,
+          "id": 830,
           "name": "Madakaripura Waterfall",
           "qty": 2,
           "price": 200000,
@@ -4489,12 +4497,12 @@
         "grand_total": 6700000,
         "total_addons": 400000,
         "dp_amount": 1260000,
-        "balance": 5440000,
-        "paid_amount": 1260000,
+        "balance": 0,
+        "paid_amount": 6700000,
         "due_date": "2026-09-07 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -4504,6 +4512,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-09-06 18:47:23",
+            "reference_present": true
+          },
+          {
+            "id": 960,
+            "nominal": 5040000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-20 17:13:36",
+            "reference_present": true
+          },
+          {
+            "id": 961,
+            "nominal": 400000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-20 17:13:41",
             "reference_present": true
           }
         ]
@@ -5085,6 +5109,77 @@
             "description": "Down Payment (Full Payment)",
             "method": "Bank Transfer",
             "created_at": "2026-09-19 14:45:08",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3861,
+      "booking_ref": "JVTO-3861",
+      "booking_code": "JVR/025/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+        "duration": "4D 3N",
+        "travel_date_start": "2026-10-07",
+        "travel_date_end": "2026-10-10",
+        "total_pax": 3
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [
+        {
+          "id": 829,
+          "name": "Madakaripura Waterfall",
+          "qty": 3,
+          "price": 200000,
+          "subtotal": 600000
+        }
+      ],
+      "finance": {
+        "grand_total": 13650000,
+        "total_addons": 600000,
+        "dp_amount": 2730000,
+        "balance": 0,
+        "paid_amount": 13650000,
+        "due_date": "2026-09-21 13:47:06",
+        "initial_payment_method": "cc",
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 958,
+            "nominal": 2730000,
+            "description": "Down Payment",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-20 13:48:32",
+            "reference_present": true
+          },
+          {
+            "id": 962,
+            "nominal": 10320000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-21 10:01:42",
+            "reference_present": true
+          },
+          {
+            "id": 963,
+            "nominal": 600000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-21 10:01:50",
             "reference_present": true
           }
         ]
