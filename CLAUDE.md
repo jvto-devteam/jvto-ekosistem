@@ -193,9 +193,11 @@ than `process.exit`, and end with the main-module guard.
   Only one of the three documented pairs shares a spelling. The mapping is the
   explicit table in `scripts/lib/llm-wiki-sync/evidence-map.mjs`; its test fails
   loudly if either side renumbers.
-- Two fields are frozen at their downstream value by owner decision and reported
-  to `archive/llm-wiki-snapshot/conflicts.json`: the 2016 PT incorporation year
-  and the `{PACKAGE_COUNT}` token. Do not let a sync resolve them.
+- One field is frozen at its downstream value by owner decision and reported
+  to `archive/llm-wiki-snapshot/conflicts.json`: the `{PACKAGE_COUNT}` token. Do
+  not let a sync resolve it. The 2016 PT incorporation year was frozen too until
+  2026-09-22, when the owner withdrew it: `legal_incorporation_year` is now `null`
+  on both sides and no PT incorporation year is asserted anywhere.
 
 ## Verifying "is this symbol used anywhere?"
 

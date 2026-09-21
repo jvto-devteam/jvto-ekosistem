@@ -91,7 +91,7 @@ function downstreamPrevious() {
           {
             decision_id: "DEC-002",
             topic: "founding_year_canonical",
-            final_value: { marketing_founding_year: 2015, legal_incorporation_year: 2016, tdup_issued_year: 2023 },
+            final_value: { marketing_founding_year: 2015, legal_incorporation_year: null, tdup_issued_year: 2023 },
             decided_at: "2026-05-28",
           },
         ],
@@ -151,7 +151,9 @@ const faq = [{ question: "fresh?", answer: "yes", source_claim_id: "C2", target_
   assert.equal("built_from" in c5.derived_artifacts[0], false, "upstream shape must not replace it");
 }
 
-// Frozen field: the published 2016 incorporation year is kept, and reported.
+// legal_incorporation_year is null on both sides since 2026-09-22: the owner withdrew the
+// 2016 incorporation narrative. It is no longer a frozen field, so the sync carries the
+// upstream null and reports no conflict for it.
 {
   const { file, conflicts } = generateTrustClaims({
     claims: upstreamClaims(),
@@ -161,14 +163,13 @@ const faq = [{ question: "fresh?", answer: "yes", source_claim_id: "C2", target_
   });
   const c8 = file.claims.find((c) => c.id === "C8");
   const dec002 = c8.decisions.find((d) => d.decision_id === "DEC-002");
-  assert.equal(dec002.final_value.legal_incorporation_year, 2016, "the published claim must not be retracted by a sync");
+  assert.equal(dec002.final_value.legal_incorporation_year, null, "no PT incorporation year is asserted");
+  assert.equal(dec002.final_value.marketing_founding_year, 2015, "the brand-era year is untouched");
+  assert.equal(dec002.final_value.tdup_issued_year, 2023, "the TDUP issue year is untouched");
   assert.equal(dec002.decided_at, "2026-08-03", "the rest of the decision still updates from upstream");
 
   const conflict = conflicts.find((c) => c.key === "legal_incorporation_year");
-  assert.ok(conflict, "a frozen divergence must be reported, not silently absorbed");
-  assert.equal(conflict.downstreamValue, 2016);
-  assert.equal(conflict.upstreamValue, null);
-  assert.equal(conflict.resolution, "kept downstream value");
+  assert.equal(conflict, undefined, "null on both sides is not a divergence");
 }
 
 // Frozen field: the {PACKAGE_COUNT} token is kept, and reported.

@@ -2,19 +2,15 @@ import { mapEvidenceEntry, findUnmappedCollisions } from "../evidence-map.mjs";
 
 /**
  * Fields the sync must never take from upstream, with the reason each is
- * frozen. Owner decision 2026-08-23: both change the meaning of copy that is
- * already published, so they hold their downstream value and the sync reports
+ * frozen. Owner decision 2026-08-23: each changes the meaning of copy that is
+ * already published, so it holds its downstream value and the sync reports
  * the conflict instead of resolving it.
+ *
+ * `legal_incorporation_year` (DEC-002) was frozen here at 2016 until 2026-09-22.
+ * The owner withdrew the 2016 incorporation narrative that day, so downstream
+ * now holds null, the same as upstream, and there is nothing left to freeze.
  */
 const FROZEN_FIELDS = Object.freeze([
-  {
-    key: "legal_incorporation_year",
-    claimId: "C8",
-    locate: (claim) => claim.decisions?.find((d) => d.decision_id === "DEC-002")?.final_value,
-    field: "legal_incorporation_year",
-    reason:
-      "Downstream asserts 2016 on three published pages (verify-jvto, history-artifacts, legal); upstream DEC-002 now carries null. Adopting upstream would retract a published legal claim.",
-  },
   {
     key: "package_count_token",
     claimId: "C2",
@@ -36,7 +32,7 @@ const FROZEN_FIELDS = Object.freeze([
  *   - `_comment`, which records downstream provenance upstream knows nothing of
  *   - `derived_artifacts`, whose downstream shape ({id,kind,title,...}) is the
  *     one upstream was changed to match in the 2026-08-21 reclassification
- *   - the two frozen fields above
+ *   - the frozen field above
  */
 export function generateTrustClaims({ claims, aeoSnippets, faq, previous }) {
   const previousClaims = new Map((previous?.claims ?? []).map((c) => [c.id, c]));

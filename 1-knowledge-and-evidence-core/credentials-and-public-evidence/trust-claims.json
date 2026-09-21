@@ -1,5 +1,5 @@
 {
-  "_comment": "Source of authorship: llm-wiki wiki/trust/*.md, compiled via llm-wiki's trust-bundle compiler. This file is the point jvto-web reads from — update here after re-running the llm-wiki compiler, do not point jvto-web at llm-wiki directly. | 2026-08-21: two entries typed 'ai_generated' (E017, E018) were moved out of evidence[] into derived_artifacts[]. Neither is primary evidence — both are documents assembled ON TOP of real proof, and each already carried proof_ids pointing at the actual exhibits (SPRIN, NIB, TDUP, press). Keeping them inside evidence[] while publishing only a count meant a reader saw 'Evidence: 5' with no way to know one of the five was a generated artifact. derived_artifacts is the honest category: a derived document is not primary evidence whatever tool assembled it. Owner decision (Q8): do not surface the words 'AI-assisted' publicly — reclassification satisfies that without hiding anything, because the underlying proof_ids are the evidence and they remain.",
+  "_comment": "Source of authorship: llm-wiki wiki/trust/*.md, compiled via llm-wiki's trust-bundle compiler. This file is the point jvto-web reads from — update here after re-running the llm-wiki compiler, do not point jvto-web at llm-wiki directly. | 2026-08-21: two entries typed 'ai_generated' (E017, E018) were moved out of evidence[] into derived_artifacts[]. Neither is primary evidence — both are documents assembled ON TOP of real proof, and each already carried proof_ids pointing at the actual exhibits (SPRIN, NIB, TDUP, press). Keeping them inside evidence[] while publishing only a count meant a reader saw 'Evidence: 5' with no way to know one of the five was a generated artifact. derived_artifacts is the honest category: a derived document is not primary evidence whatever tool assembled it. Owner decision (Q8): do not surface the words 'AI-assisted' publicly — reclassification satisfies that without hiding anything, because the underlying proof_ids are the evidence and they remain. | 2026-09-22: DEC-002 legal_incorporation_year 2016 -> null. Owner decision: the 2016 incorporation narrative is withdrawn and not replaced. It is a correction of a published claim, not a bug found by a script, and it is not backed by a document (the PT's establishment deed is dated 2023-02-06, AHU-0010187 dated 2023-02-08). 2015 remains only marketing_founding_year, 2023 only tdup_issued_year. Null matches upstream llm-wiki DEC-002, so the frozen-field hold on this value is removed.",
   "claims": [
     {
       "id": "C1",
@@ -449,7 +449,7 @@
           "topic": "founding_year_canonical",
           "final_value": {
             "marketing_founding_year": 2015,
-            "legal_incorporation_year": 2016,
+            "legal_incorporation_year": null,
             "tdup_issued_year": 2023
           },
           "decided_at": "2026-08-03"

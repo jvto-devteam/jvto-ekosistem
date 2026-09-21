@@ -83,14 +83,15 @@ function findCurrentAssertions(node, keyPath = "$", key = null, hits = []) {
   );
 }
 
-// Frozen fields: both are published copy and only the owner may change them.
+// No PT incorporation year is asserted (owner decision, corrected 2026-09-22), and the
+// {PACKAGE_COUNT} token is a frozen field: published copy only the owner may change.
 {
   const c8 = file.claims.find((c) => c.id === "C8");
   const dec002 = (c8.decisions ?? []).find((d) => d.decision_id === "DEC-002");
   assert.equal(
     dec002.final_value.legal_incorporation_year,
-    2016,
-    "the published 2016 incorporation year must not be retracted by a sync"
+    null,
+    "a sync must not reintroduce a PT incorporation year"
   );
 
   const c2 = file.claims.find((c) => c.id === "C2");
