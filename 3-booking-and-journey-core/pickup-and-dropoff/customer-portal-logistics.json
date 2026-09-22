@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-09-21T05:34:38.482Z",
+  "generated_at": "2026-09-22T05:30:59.487Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 100,
+  "record_count": 103,
   "records": [
     {
       "booking_id": 1622,
@@ -29,8 +29,8 @@
       "logistics": {
         "pickup": "Surabaya Airport Terminal 2 TR295",
         "pickup_time": "09:50:00",
-        "drop": "Ketapang Harbour Pijat Ferry selat bali",
-        "drop_time": null,
+        "drop": "Surabaya Airport",
+        "drop_time": "16:00:00",
         "special_requirements_present": false
       }
     },
@@ -387,8 +387,8 @@
       "travel_date_end": "2026-09-30",
       "total_pax": 2,
       "logistics": {
-        "pickup": "Bali Hotel  Lyana Canggu Guest House",
-        "pickup_time": "07:00:00",
+        "pickup": "Surabaya Hotel  Surabaya River View hotel",
+        "pickup_time": "11:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -449,8 +449,8 @@
       "logistics": {
         "pickup": "Surabaya Hotel  JW Marriott Hotel Surabaya",
         "pickup_time": "11:00:00",
-        "drop": "  ",
-        "drop_time": null,
+        "drop": "Surabaya Hotel  Surabaya Hotel JW Marriott Hotel Surabaya",
+        "drop_time": "17:00:00",
         "special_requirements_present": false
       }
     },
@@ -570,21 +570,6 @@
         "pickup": "Surabaya Airport Terminal 1 JT972",
         "pickup_time": "16:25:00",
         "drop": "Surabaya Hotel  Cordia Hotel Surabaya Airport",
-        "drop_time": "18:00:00",
-        "special_requirements_present": false
-      }
-    },
-    {
-      "booking_id": 3695,
-      "booking_ref": "JVTO-3695",
-      "status": "booked",
-      "travel_date_start": "2026-10-10",
-      "travel_date_end": "2026-10-12",
-      "total_pax": 5,
-      "logistics": {
-        "pickup": "Surabaya Hotel  Mercure Surabaya Manyar",
-        "pickup_time": "11:00:00",
-        "drop": "",
         "drop_time": "18:00:00",
         "special_requirements_present": false
       }
@@ -927,7 +912,7 @@
       "travel_date_end": "2026-10-02",
       "total_pax": 2,
       "logistics": {
-        "pickup": "Bali Hotel  Ubud",
+        "pickup": "Bali Hotel  Artha Dewata Homestay",
         "pickup_time": "10:00:00",
         "drop": "Bali Hotel  Sideman",
         "drop_time": "21:00:00",
@@ -1452,10 +1437,10 @@
       "travel_date_end": "2026-10-06",
       "total_pax": 3,
       "logistics": {
-        "pickup": "Surabaya Airport (TR296)",
-        "pickup_time": "10:15:00",
+        "pickup": "Surabaya Airport Terminal 2 TR296",
+        "pickup_time": "09:35:00",
         "drop": "TBC, hotel in Surabaya",
-        "drop_time": null,
+        "drop_time": "18:00:00",
         "special_requirements_present": false
       }
     },
@@ -1497,10 +1482,70 @@
       "travel_date_end": "2026-10-10",
       "total_pax": 3,
       "logistics": {
-        "pickup": "Surabaya Airport (SQ-922)",
-        "pickup_time": "10:30:00",
-        "drop": null,
+        "pickup": "Surabaya Airport Terminal 2 SQ-922",
+        "pickup_time": "09:10:00",
+        "drop": "  ",
         "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3862,
+      "booking_ref": "JVTO-3862",
+      "status": "booked",
+      "travel_date_start": "2026-09-23",
+      "travel_date_end": "2026-09-25",
+      "total_pax": 4,
+      "logistics": {
+        "pickup": "  ",
+        "pickup_time": null,
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3863,
+      "booking_ref": "JVTO-3863",
+      "status": "booked",
+      "travel_date_start": "2026-09-27",
+      "travel_date_end": "2026-09-30",
+      "total_pax": 5,
+      "logistics": {
+        "pickup": "Grand Hotel de Djokja",
+        "pickup_time": "07:00:00",
+        "drop": "Bali Hotel  Ubud",
+        "drop_time": "17:00:00",
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3864,
+      "booking_ref": "JVTO-3864",
+      "status": "booked",
+      "travel_date_start": "2026-10-03",
+      "travel_date_end": "2026-10-05",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "  ",
+        "pickup_time": null,
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3866,
+      "booking_ref": "JVTO-3866",
+      "status": "booked",
+      "travel_date_start": "2026-10-10",
+      "travel_date_end": "2026-10-12",
+      "total_pax": 4,
+      "logistics": {
+        "pickup": "Surabaya Hotel  Mercure Surabaya Manyar",
+        "pickup_time": "11:00:00",
+        "drop": "Mövenpick Surabaya City",
+        "drop_time": "18:00:00",
         "special_requirements_present": false
       }
     }
