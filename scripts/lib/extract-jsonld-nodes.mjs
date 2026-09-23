@@ -150,6 +150,23 @@ function walk(value, out, depth) {
  * `<origin>/#organization` from `<origin>/entity#organization`. Both distinctions
  * matter on a rendered page, where nodes from two repos are merged at render
  * time and a collision is the expected way that goes wrong.
+ *
+ * NESTED DUPLICATES COUNT TOO (T04_INDEXBYID_TOPLEVEL_ONLY_GAP, fixed
+ * 2026-09-24). The top-level loop below only ever saw `nodes` from
+ * collectNodes(), which stops at the top level on purpose (see collectNodes's
+ * own doc — it feeds typeCounts and must not widen). That made a duplicate
+ * @id invisible whenever one or both copies were nested, which is exactly
+ * what /verify-jvto does with #dr-ahmad-irwandanu (defined once at top level
+ * and again inside another node's property, both full definitions). A sweep
+ * that only sees top-level nodes reports "duplicateIds: 0" for a page that
+ * genuinely emits the same @id twice — the same failure shape as the dangling
+ * check before collectDefinedIds() existed: silence that looks identical to a
+ * clean result. collectNestedDefinitions() below walks the rest of the tree
+ * with the SAME pointer rule as collectDefinedIds/collectReferences (an
+ * object whose only keys are @id/@type is a reference, not a definition) and
+ * adds real nested definitions into the same byId map, so duplicateIds now
+ * reflects the whole document. This is additive only: it can add newly-found
+ * duplicates, never remove a top-level one that was already counted.
  */
 export function indexById(nodes) {
   const byId = new Map();
@@ -163,11 +180,47 @@ export function indexById(nodes) {
     if (!byId.has(id)) byId.set(id, []);
     byId.get(id).push(node);
   }
+  collectNestedDefinitions(nodes, byId);
   const duplicateIds = [...byId.entries()]
     .filter(([, list]) => list.length > 1)
     .map(([id]) => id)
     .sort();
   return { byId, duplicateIds, nodesWithoutId };
+}
+
+// Walks BELOW the top-level nodes already indexed above, registering every
+// nested full-node definition into the same byId map. Never visits a node's
+// own root object (that pass already happened in indexById's own loop) —
+// only descends into each top-level node's properties, exactly like
+// collectReferences()/collectDefinedIds() do, so the three functions agree on
+// what counts as "internal to this node" vs "a pointer to something else".
+function collectNestedDefinitions(nodes, byId) {
+  const seen = new Set();
+  const visit = (value, depth) => {
+    if (depth > 64 || value === null || typeof value !== "object") return;
+    if (Array.isArray(value)) {
+      for (const item of value) visit(item, depth + 1);
+      return;
+    }
+    if (seen.has(value)) return;
+    seen.add(value);
+    const keys = Object.keys(value);
+    const id = value["@id"];
+    const isPointer = typeof id === "string" && id !== "" && keys.every((k) => k === "@id" || k === "@type");
+    if (isPointer) return;
+    if (typeof id === "string" && id !== "") {
+      if (!byId.has(id)) byId.set(id, []);
+      byId.get(id).push(value);
+    }
+    for (const key of keys) visit(value[key], depth + 1);
+  };
+  for (const node of nodes ?? []) {
+    if (node === null || typeof node !== "object") continue;
+    for (const key of Object.keys(node)) {
+      if (key === "@id" || key === "@type") continue;
+      visit(node[key], 0);
+    }
+  }
 }
 
 /**

@@ -446,4 +446,58 @@ const ldScript = (json) =>
   );
 }
 
+// ---------------------------------------------------------------------------
+// T04_INDEXBYID_TOPLEVEL_ONLY_GAP (fixed 2026-09-24). indexById() must catch a
+// duplicate @id even when one or both copies are nested, not just top-level.
+// This is the shape /verify-jvto actually produces for #dr-ahmad-irwandanu:
+// defined once at the top level and again inside another node's property.
+{
+  const nodes = collectNodes(
+    extractJsonLdBlocks(
+      ldScript({
+        "@graph": [
+          { "@id": `${ORIGIN}/verify-jvto#dr-ahmad-irwandanu`, "@type": "Person", name: "dr. Ahmad Irwandanu" },
+          {
+            "@id": `${ORIGIN}/verify-jvto#organization`,
+            "@type": "Organization",
+            employee: {
+              "@id": `${ORIGIN}/verify-jvto#dr-ahmad-irwandanu`,
+              "@type": "Person",
+              name: "dr. Ahmad Irwandanu",
+            },
+          },
+        ],
+      }),
+    ).blocks,
+  );
+  // Control: collectNodes() must NOT have widened — still exactly 2 top-level
+  // nodes, not 3. A nested duplicate is a byId concern, not a typeCounts one.
+  assert.equal(nodes.length, 2);
+
+  const { duplicateIds, byId } = indexById(nodes);
+  assert.deepEqual(duplicateIds, [`${ORIGIN}/verify-jvto#dr-ahmad-irwandanu`]);
+  assert.equal(byId.get(`${ORIGIN}/verify-jvto#dr-ahmad-irwandanu`).length, 2);
+}
+
+// A nested {"@id","@type"} pointer to an id must NOT itself register as a
+// second definition — only a real (non-pointer) nested node counts.
+{
+  const nodes = collectNodes(
+    extractJsonLdBlocks(
+      ldScript({
+        "@graph": [
+          { "@id": `${ORIGIN}/#organization`, "@type": "Organization" },
+          {
+            "@id": `${ORIGIN}/entity#webpage`,
+            "@type": "WebPage",
+            about: { "@id": `${ORIGIN}/#organization`, "@type": "Organization" },
+          },
+        ],
+      }),
+    ).blocks,
+  );
+  const { duplicateIds } = indexById(nodes);
+  assert.deepEqual(duplicateIds, [], "a bare {@id,@type} reference is a pointer, not a duplicate definition");
+}
+
 console.log("live-html-audit extraction: all assertions passed");
