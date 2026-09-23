@@ -10,6 +10,7 @@ import {
   buildHubReviewNodes,
   buildReviewDetailProductNode,
   isValidStar,
+  promoteFirstPlatformPublisher,
 } from "./lib/review-schema/build-review-nodes.mjs";
 
 const ROOT = process.cwd();
@@ -89,7 +90,10 @@ async function updateHub(reviews, crewRoster) {
     return 0;
   }
   const baseNodes = (hub.json_ld?.["@graph"] ?? []).filter((node) => node["@type"] !== "Review");
-  const reviewNodes = buildHubReviewNodes(reviews, { baseUrl: BASE_URL, crewRoster });
+  const reviewNodes = promoteFirstPlatformPublisher(
+    buildHubReviewNodes(reviews, { baseUrl: BASE_URL, crewRoster }),
+    reviews,
+  );
   hub.json_ld = composeGraph([...baseNodes, ...reviewNodes]);
   hub.generated_at = GENERATED_AT;
 
@@ -123,6 +127,9 @@ async function writeDetailFile(review, crewRoster) {
       `[generate-review-schema] review id=${review.id} has an invalid star rating (${JSON.stringify(review.star)}); falling back to ratingValue 5 in the detail page`,
     );
   }
+  // buildReviewDetailProductNode() gives this single review's publisher the
+  // full node shape (platformPublisherNodeFull) -- one review per page, so
+  // there is no duplicate to promote away from here.
   const productNode = buildReviewDetailProductNode(review, { baseUrl: BASE_URL, crewRoster });
   const output = {
     schema_version: "jvto/output/json-ld-page/v1",
@@ -202,9 +209,15 @@ async function updatePdpReviews(reviews) {
     if (!doc || typeof route !== "string") continue;
 
     const all = buildPdpReviewNodes(reviews, route, { baseUrl: BASE_URL });
-    const kept = [...all]
-      .sort((a, b) => String(b.datePublished ?? "").localeCompare(String(a.datePublished ?? "")))
-      .slice(0, PDP_REVIEW_CAP);
+    // promoteFirstPlatformPublisher runs on `kept`, the FINAL emitted set, not
+    // `all` -- promoting a node that then gets sliced out below would leave
+    // zero real platform definition on the page that actually ships.
+    const kept = promoteFirstPlatformPublisher(
+      [...all]
+        .sort((a, b) => String(b.datePublished ?? "").localeCompare(String(a.datePublished ?? "")))
+        .slice(0, PDP_REVIEW_CAP),
+      reviews,
+    );
 
     const graph = (doc.json_ld?.["@graph"] ?? []).filter((node) => node["@type"] !== "Review");
     // ekosistem names the package node #tour (TouristTrip). jvto-web builds a

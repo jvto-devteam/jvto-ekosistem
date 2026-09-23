@@ -60,7 +60,7 @@ export function resolveItemReviewed(review, { baseUrl = BASE_URL, crewRoster } =
   return named.length === 1 ? { "@id": `${baseUrl}/#crew-${named[0]}` } : { "@id": ORG_ID };
 }
 
-function isHubEligible(review) {
+export function isHubEligible(review) {
   return (
     isValidStar(review.star) &&
     ALLOWED_PLATFORMS.has(review.platform) &&
@@ -74,28 +74,77 @@ function platformSlug(platform) {
 }
 
 /**
- * One nested Organization-class node per Review, scoped to the CALLER's own page URL
- * (`#platform-<slug>`) — the hub passes its own hub URL, the detail builder below
- * passes that review's own detail-page URL, so the two representations of the same
- * review never collide on the same `#platform-google` @id — rather than resolved
- * through the external-entities registry
- * (1-knowledge-and-evidence-core/organization-identity/external-entities.json) —
- * that registry is for third-party organisations with owner-verified `sameAs` URLs
- * ("Never add a sameAs URL without verifying it"), and Google/Trustpilot/TripAdvisor
- * as review PLATFORMS are out of this task's scope. A full inline node (not a bare
- * {"@id"} reference) is required either way: checkDanglingReferences in
+ * Bare pointer to the platform's Organization node, scoped to the CALLER's own page
+ * URL (`#platform-<slug>`) — the hub uses its own hub URL, the detail builder below
+ * uses that review's own detail-page URL, so the two representations of the same
+ * review never collide on the same `#platform-google` @id. Resolves against the ONE
+ * real definition platformOrganizationNodes() below adds to the same file's
+ * top-level @graph — required either way: checkDanglingReferences in
  * scripts/validate-schema.mjs only exempts bare references that resolve to a
- * top-level node in the same file OR the external-entities registry, and
- * checkOrganizationIdentity requires every Organization-class node to carry an @id.
- * Duplicated per review on purpose — cheap, always self-consistent, no cross-review
- * dedup bookkeeping needed.
+ * top-level node in the same file OR the external-entities registry.
+ *
+ * CHANGED 2026-09-24 (owner decision, T04_DUPLICATE_ID_NEW_FINDINGS_2026_09_24).
+ * This used to return a full {"@id","@type","name"} node, repeated identically on
+ * every Review's `publisher` — reasoned at the time as "cheap, always
+ * self-consistent, no cross-review dedup bookkeeping needed". That reasoning did
+ * not account for what a full node repeated in a NESTED position (`Review.publisher`)
+ * does to duplicate-@id detection: composeGraph()'s dedupe only inspects its own
+ * top-level array, so 161 identical #platform-google definitions on
+ * /why-jvto/reviews were invisible to every check that only walked top-level nodes.
+ * jvto-ekosistem's own indexById() fix (T04_INDEXBYID_TOPLEVEL_ONLY_GAP) is what
+ * surfaced them.
+ *
+ * Now a bare pointer everywhere EXCEPT the single-review detail page (which keeps
+ * the original full-node platformPublisherNodeFull() below — one review per page
+ * means zero duplicate risk there). For the hub and PDP builders, which each emit
+ * many reviews sharing the same platform, promoteFirstPlatformPublisher() below
+ * promotes exactly one of the final emitted nodes' `publisher` back to a full node
+ * — nested inside that one Review, never added as a separate top-level @graph
+ * entry. A top-level entry was tried first and rejected: composeGraph() treats
+ * every Organization-class node as THE page's one allowed Organization singleton
+ * (schema-route-groups.json's singletonTypes encodes the same rule), so a
+ * standalone platform node collided with JVTO's own Organization node on every
+ * render. Keeping the one real definition nested avoids that collision entirely.
+ * jvto-ekosistem's own audit tooling already treats a nested definition as real
+ * for dangling-reference purposes (collectDefinedIds in extract-jsonld-nodes.mjs,
+ * T04_INDEXBYID_TOPLEVEL_ONLY_GAP's companion fix), so this is consistent with
+ * how the rest of the audit reads the page, not a new exemption invented here.
  */
 function platformPublisherNode(platform, pageUrl) {
-  return {
-    "@id": `${pageUrl}#platform-${platformSlug(platform)}`,
-    "@type": "Organization",
-    name: platform,
-  };
+  return { "@id": `${pageUrl}#platform-${platformSlug(platform)}`, "@type": "Organization" };
+}
+
+/** The original full-node shape, kept for the single-review detail page only. */
+function platformPublisherNodeFull(platform, pageUrl) {
+  return { "@id": `${pageUrl}#platform-${platformSlug(platform)}`, "@type": "Organization", name: platform };
+}
+
+/**
+ * Promotes the FIRST node (in array order) for each distinct platform back to a
+ * full {"@id","@type","name"} publisher, leaving every later same-platform node's
+ * bare pointer alone. `reviews` is the raw record list, used to look up each
+ * node's platform by the id embedded in its own @id (`#review-<id>`) — the nodes
+ * themselves don't carry the raw platform string once built.
+ *
+ * Callers pass their FINAL emitted array (after any sort/cap), not an
+ * intermediate one: promoting a node that later gets sliced out would leave zero
+ * real definition in the page that ships, reintroducing the exact dangling
+ * reference this whole change exists to avoid.
+ */
+export function promoteFirstPlatformPublisher(nodes, reviews) {
+  const platformById = new Map(reviews.map((r) => [String(r.id), r.platform]));
+  const seenSlugs = new Set();
+  return nodes.map((node) => {
+    const publisherId = node?.publisher?.["@id"];
+    if (typeof publisherId !== "string") return node;
+    const slug = publisherId.slice(publisherId.lastIndexOf("#platform-") + "#platform-".length);
+    if (seenSlugs.has(slug)) return node;
+    const reviewId = String(node["@id"] ?? "").match(/#review-(\d+)$/)?.[1];
+    const platform = reviewId ? platformById.get(reviewId) : undefined;
+    if (!platform) return node;
+    seenSlugs.add(slug);
+    return { ...node, publisher: { ...node.publisher, name: platform } };
+  });
 }
 
 /**
@@ -239,7 +288,7 @@ export function buildReviewDetailProductNode(review, { baseUrl = BASE_URL, crewR
       ...(review.review ? { reviewBody: review.review } : {}),
       datePublished: review.date,
       itemReviewed: resolveItemReviewed(review, { baseUrl, crewRoster }),
-      publisher: platformPublisherNode(review.platform, detailUrl),
+      publisher: platformPublisherNodeFull(review.platform, detailUrl),
     },
   };
 }

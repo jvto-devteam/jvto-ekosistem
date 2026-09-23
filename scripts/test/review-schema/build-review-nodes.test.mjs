@@ -3,7 +3,9 @@ import {
   buildAggregateRating,
   buildHubReviewNodes,
   buildReviewDetailProductNode,
+  isHubEligible,
   isValidStar,
+  promoteFirstPlatformPublisher,
   resolveItemReviewed,
   BASE_URL,
   HUB_ROUTE,
@@ -79,13 +81,12 @@ const noStarReview = { ...trustpilotReview, id: 997, star: null };
     "business.google.com console links must be omitted from the emitted node",
   );
   assert.deepEqual(google.itemReviewed, { "@id": ORG_ID });
-  assert.equal(google.publisher["@type"], "Organization");
-  assert.equal(google.publisher.name, "Google");
-  assert.equal(
-    google.publisher["@id"],
-    `${BASE_URL}${HUB_ROUTE}#platform-google`,
-    "publisher must carry its own @id — an anonymous Organization node fails checkOrganizationIdentity",
-  );
+  // T04_DUPLICATE_ID_NEW_FINDINGS_2026_09_24 (owner-approved 2026-09-24): publisher
+  // is now a BARE pointer, not a full node — the real definition (with `name`)
+  // is promoted onto exactly one node per platform by promoteFirstPlatformPublisher(),
+  // not repeated per review. A bare pointer has no key besides @id/@type, so `name`
+  // must be absent here.
+  assert.deepEqual(google.publisher, { "@id": `${BASE_URL}${HUB_ROUTE}#platform-google`, "@type": "Organization" });
 
   const trustpilot = nodes.find((n) => n["@id"] === `${BASE_URL}/#review-65`);
   assert.ok(trustpilot);
@@ -134,17 +135,60 @@ const noStarReview = { ...trustpilotReview, id: 997, star: null };
     "datePublished must match the hub's raw review.date, not a re-derived ISO string — the hub and detail Review nodes share the same @id and must agree on every field",
   );
   assert.deepEqual(review.itemReviewed, { "@id": ORG_ID });
-  assert.equal(
-    review.publisher["@type"],
-    "Organization",
-    "publisher must be the actual review platform, not JVTO itself reviewing its own review",
+  assert.deepEqual(
+    review.publisher,
+    { "@id": `${BASE_URL}${HUB_ROUTE}/78#platform-google`, "@type": "Organization", name: "Google" },
+    "the detail page's publisher stays a FULL node (one review per page, zero duplicate risk), scoped to its own route so it never collides with the hub's #platform-google, and must be the actual review platform, not JVTO itself reviewing its own review",
   );
-  assert.equal(review.publisher.name, "Google");
-  assert.equal(
-    review.publisher["@id"],
-    `${BASE_URL}${HUB_ROUTE}/78#platform-google`,
-    "detail page's platform publisher @id must be scoped to its own route, not collide with the hub's #platform-google",
+}
+
+// --- promoteFirstPlatformPublisher: exactly one real definition per platform,
+// nested inside the FIRST node that uses it; every later same-platform node keeps
+// its bare pointer. ---
+{
+  const nodes = buildHubReviewNodes([googleReview, trustpilotReview]);
+  const promoted = promoteFirstPlatformPublisher(nodes, [googleReview, trustpilotReview]);
+
+  const google = promoted.find((n) => n["@id"] === `${BASE_URL}/#review-78`);
+  assert.deepEqual(google.publisher, {
+    "@id": `${BASE_URL}${HUB_ROUTE}#platform-google`,
+    "@type": "Organization",
+    name: "Google",
+  });
+  const trustpilot = promoted.find((n) => n["@id"] === `${BASE_URL}/#review-65`);
+  assert.deepEqual(trustpilot.publisher, {
+    "@id": `${BASE_URL}${HUB_ROUTE}#platform-trustpilot`,
+    "@type": "Organization",
+    name: "Trustpilot",
+  });
+}
+
+{
+  // Two Google reviews: only the first (array order) gets the full node.
+  const secondGoogleReview = { ...trustpilotReview, id: 79, platform: "Google", customerName: "Someone Else" };
+  const nodes = buildHubReviewNodes([googleReview, secondGoogleReview]);
+  const promoted = promoteFirstPlatformPublisher(nodes, [googleReview, secondGoogleReview]);
+
+  const first = promoted.find((n) => n["@id"] === `${BASE_URL}/#review-78`);
+  assert.equal(first.publisher.name, "Google", "first Google review keeps the full definition");
+  const second = promoted.find((n) => n["@id"] === `${BASE_URL}/#review-79`);
+  assert.deepEqual(
+    second.publisher,
+    { "@id": `${BASE_URL}${HUB_ROUTE}#platform-google`, "@type": "Organization" },
+    "second Google review stays a bare pointer — promoting it too would be a second definition",
   );
+}
+
+{
+  assert.deepEqual(promoteFirstPlatformPublisher([], []), []);
+}
+
+// isHubEligible must be exported for callers to derive the same platform set the
+// hub's Review nodes actually use, without re-implementing the eligibility filter.
+{
+  assert.equal(isHubEligible(googleReview), true);
+  assert.equal(isHubEligible(facebookReview), false, "Facebook is not a tracked platform");
+  assert.equal(isHubEligible(emptyTextReview), false, "empty review text is not hub-eligible");
 }
 
 {
