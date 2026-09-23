@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/tour-spine-faq/v1",
   "output_type": "tour_spine_faq_feed",
-  "generated_at": "2026-09-12T14:48:10.738Z",
+  "generated_at": "2026-09-23T18:35:36.117Z",
   "route_family": "tour-detail",
   "item_count": 9,
   "items": [
@@ -18,7 +18,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-12T14:48:10.738Z",
+        "generated_at": "2026-09-23T18:35:36.117Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
@@ -53,7 +53,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-12T14:48:10.738Z",
+        "generated_at": "2026-09-23T18:35:36.117Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/organization-identity/organization.json"
@@ -80,7 +80,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-12T14:48:10.738Z",
+        "generated_at": "2026-09-23T18:35:36.117Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json"
@@ -99,7 +99,7 @@
       "applies_when": "always",
       "facts": [],
       "source_trace": {
-        "generated_at": "2026-09-12T14:48:10.738Z",
+        "generated_at": "2026-09-23T18:35:36.117Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
         ],
@@ -115,7 +115,7 @@
       "applies_when": "always",
       "facts": [],
       "source_trace": {
-        "generated_at": "2026-09-12T14:48:10.738Z",
+        "generated_at": "2026-09-23T18:35:36.117Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
         ],
@@ -136,7 +136,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-12T14:48:10.738Z",
+        "generated_at": "2026-09-23T18:35:36.117Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
@@ -161,7 +161,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-12T14:48:10.738Z",
+        "generated_at": "2026-09-23T18:35:36.117Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json"
@@ -186,7 +186,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-12T14:48:10.738Z",
+        "generated_at": "2026-09-23T18:35:36.117Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json"
@@ -201,7 +201,7 @@
     {
       "id": "tour-review-summary",
       "question": "What do past guests say about JVTO?",
-      "answer": "JVTO holds 4.9 ★ across 171 Google Maps reviews, verified 2026-09-11. Reviews are also independently verifiable on Trustpilot and TripAdvisor. Reviews consistently cite Mr. Sam's police-safety background, guide professionalism, and the all-inclusive no-hidden-cost model. All review profiles link to the original platform so you can verify authenticity.",
+      "answer": "JVTO holds 4.9 ★ across 175 Google Maps reviews, verified 2026-09-19. Reviews are also independently verifiable on Trustpilot and TripAdvisor. Reviews consistently cite Mr. Sam's police-safety background, guide professionalism, and the all-inclusive no-hidden-cost model. All review profiles link to the original platform so you can verify authenticity.",
       "applies_when": "always",
       "facts": [
         {
@@ -211,17 +211,17 @@
         },
         {
           "key": "reviews.google.review_count",
-          "value": 171,
+          "value": 175,
           "source_pointer": "review-platforms.json#profiles[platform=Google Maps].reviewCount"
         },
         {
           "key": "reviews.google.verified_at",
-          "value": "2026-09-11",
+          "value": "2026-09-19",
           "source_pointer": "review-platforms.json#profiles[platform=Google Maps].verifiedAt"
         }
       ],
       "source_trace": {
-        "generated_at": "2026-09-12T14:48:10.738Z",
+        "generated_at": "2026-09-23T18:35:36.117Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json"
@@ -237,7 +237,7 @@
     }
   ],
   "source_trace": {
-    "generated_at": "2026-09-12T14:48:10.738Z",
+    "generated_at": "2026-09-23T18:35:36.117Z",
     "generator": "scripts/generate-tour-spine-faq.mjs",
     "source_files": [
       "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
