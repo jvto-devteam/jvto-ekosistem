@@ -416,13 +416,33 @@ jobs:
           process.stdout.write(JSON.stringify({ routes: [...routes].sort() }));
           NODE
 
-          http_status="$(curl -sS -o /tmp/jvto-web-revalidate-response.json -w '%{http_code}' \
-            -X POST "$REVALIDATE_URL" \
-            -H "Authorization: Bearer $JVTO_WEB_REVALIDATE_SECRET" \
-            -H "Content-Type: application/json" \
-            --data-binary @/tmp/jvto-web-revalidate-body.json)"
+          # Retry on Cloudflare/origin 5xx and connection failures (HTTP 000).
+          # 2026-09-24: two consecutive runs got Cloudflare 522 (origin connect
+          # timeout, ~19s) right after the PM2 reload on the shared VPS, while
+          # the endpoint itself answered in <2s minutes later. The POST only
+          # marks cache entries stale, so repeating it is idempotent. 4xx is
+          # not retried: a wrong secret must fail fast.
+          # Status digits are also printed space-separated because GitHub masks
+          # any substring equal to a secret (VPS_PORT), which hid "522" as "5***".
+          attempts=6
+          http_status=000
+          for attempt in $(seq 1 "$attempts"); do
+            http_status="$(curl -sS -m 60 -o /tmp/jvto-web-revalidate-response.json -w '%{http_code}' \
+              -X POST "$REVALIDATE_URL" \
+              -H "Authorization: Bearer $JVTO_WEB_REVALIDATE_SECRET" \
+              -H "Content-Type: application/json" \
+              --data-binary @/tmp/jvto-web-revalidate-body.json || true)"
+            http_status="${http_status:-000}"
+            echo "attempt $attempt/$attempts: HTTP status digits $(echo "$http_status" | sed 's/./& /g')"
+            if [ "$http_status" -ge 200 ] && [ "$http_status" -lt 500 ] && [ "$http_status" != "000" ]; then
+              break
+            fi
+            if [ "$attempt" -lt "$attempts" ]; then
+              sleep 20
+            fi
+          done
 
-          cat /tmp/jvto-web-revalidate-response.json
+          cat /tmp/jvto-web-revalidate-response.json || true
           echo
 
           if [ "$http_status" -lt 200 ] || [ "$http_status" -ge 300 ]; then
