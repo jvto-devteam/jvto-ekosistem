@@ -7980,14 +7980,14 @@
       ],
       "payment": {
         "invoiceTotal": 9150000,
-        "paid": 1830000,
-        "balance": 7320000
+        "paid": 9150000,
+        "balance": 0
       },
       "readiness": {
         "hasPickup": true,
         "hasDropoff": true,
         "hasHotels": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -8360,12 +8360,12 @@
         "complete": true
       },
       "dropoff": {
-        "dropPoint": "Others",
-        "arrival": null,
-        "value": "Gilimanuk Harbour",
-        "time": "12:00",
-        "text": "Gilimanuk Harbour",
-        "complete": true
+        "dropPoint": "Surabaya Airport",
+        "arrival": "Terminal 1",
+        "value": "",
+        "time": "07:00",
+        "text": "Surabaya Airport Terminal 1 ",
+        "complete": false
       },
       "itinerary": [
         {
@@ -8379,7 +8379,7 @@
         {
           "day": 2,
           "date": "25 Sep 2026",
-          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bondowoso",
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Malang City",
           "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
@@ -8387,10 +8387,10 @@
         {
           "day": 3,
           "date": "26 Sep 2026",
-          "itinerary": "Ijen Crater - Ketapang - Bali",
-          "activity": "Ijen Crater Hike",
-          "destination_id": 2,
-          "destination": "Mount Ijen"
+          "itinerary": "Malang Sightseeing Tour - Surabaya Airport",
+          "activity": "Malang Tour, Papuma Beach Tour",
+          "destination_id": 5,
+          "destination": "Malang City"
         }
       ],
       "hotels": [
@@ -8413,18 +8413,17 @@
         {
           "day": 2,
           "checkIn": "25 Sep 2026",
-          "hotelId": 34,
-          "hotel": "Riverside Homestay",
+          "hotelId": 66,
+          "hotel": "HARRIS Hotel & Conventions Malang",
           "rooms": [
             {
-              "roomId": 178,
-              "roomName": "Emerald Twin",
+              "roomId": 231,
+              "roomName": "Harris Room - Twin",
               "quantity": 3
             }
           ],
           "meals": [
-            "Breakfast",
-            "Dinner"
+            "Breakfast"
           ]
         }
       ],
@@ -8446,13 +8445,13 @@
         "Hiace Premio"
       ],
       "payment": {
-        "invoiceTotal": 17506000,
+        "invoiceTotal": 16296000,
         "paid": 0,
-        "balance": 17506000
+        "balance": 16296000
       },
       "readiness": {
         "hasPickup": true,
-        "hasDropoff": true,
+        "hasDropoff": false,
         "hasHotels": true,
         "balanceStatus": "balance_due"
       }
@@ -12888,6 +12887,120 @@
         "hasDropoff": true,
         "hasHotels": true,
         "balanceStatus": "balance_due"
+      }
+    },
+    {
+      "bookingId": 3868,
+      "bookingCode": "JVTO-3868",
+      "packageName": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
+      "tripDate": {
+        "start_ymd": "2026-09-25",
+        "end_ymd": "2026-09-27",
+        "start": "25 Sep 26",
+        "end": "27 Sep 26",
+        "days": "Fri - Sun"
+      },
+      "pickup": {
+        "meetingPoint": "Surabaya Airport",
+        "arrival": "Terminal 1",
+        "value": "ID6588",
+        "time": "21:30",
+        "text": "Surabaya Airport Terminal 1 ID6588",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "Surabaya Airport",
+        "arrival": "Terminal 1",
+        "value": "ID6575",
+        "time": "19:15",
+        "text": "Surabaya Airport Terminal 1 ID6575",
+        "complete": true
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "25 Sep 2026",
+          "itinerary": "Surabaya Airport - Lumajang",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "26 Sep 2026",
+          "itinerary": "Tumpak Sewu - Bromo Area",
+          "activity": "Tumpak Sewu Waterfall Tour",
+          "destination_id": 7,
+          "destination": "Tumpak Sewu Waterfall"
+        },
+        {
+          "day": 3,
+          "date": "27 Sep 2026",
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Surabaya Airport",
+          "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "25 Sep 2026",
+          "hotelId": 38,
+          "hotel": "Artha Cottage",
+          "rooms": [
+            {
+              "roomId": 76,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "26 Sep 2026",
+          "hotelId": 71,
+          "hotel": "De Potrek Bromo",
+          "rooms": [
+            {
+              "roomId": 271,
+              "roomName": "Superior Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 0,
+          "m": 0,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [],
+      "payment": {
+        "invoiceTotal": 6500000,
+        "paid": 6500000,
+        "balance": 0
+      },
+      "readiness": {
+        "hasPickup": true,
+        "hasDropoff": true,
+        "hasHotels": true,
+        "balanceStatus": "settled"
       }
     }
   ]

@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-09-23T05:18:05.969Z",
+  "generated_at": "2026-09-24T05:32:55.337Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
-  "record_count": 103,
+  "record_count": 104,
   "records": [
     {
       "booking_id": 1622,
@@ -9459,12 +9459,12 @@
         "grand_total": 9150000,
         "total_addons": 1050000,
         "dp_amount": 1830000,
-        "balance": 7320000,
-        "paid_amount": 1830000,
+        "balance": 0,
+        "paid_amount": 9150000,
         "due_date": "2026-08-18 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -9474,6 +9474,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-08-17 22:43:23",
+            "reference_present": true
+          },
+          {
+            "id": 970,
+            "nominal": 6270000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-24 11:30:59",
+            "reference_present": true
+          },
+          {
+            "id": 971,
+            "nominal": 1050000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-24 11:31:06",
             "reference_present": true
           }
         ]
@@ -9935,8 +9951,8 @@
       "logistics": {
         "pickup": "Surabaya Airport Terminal 2 CX629",
         "pickup_time": "18:15:00",
-        "drop": "Gilimanuk Harbour",
-        "drop_time": "12:00:00",
+        "drop": "Surabaya Airport Terminal 1 ",
+        "drop_time": null,
         "special_requirements_present": false
       },
       "tshirt_sizes": {
@@ -9957,14 +9973,14 @@
         {
           "day": 2,
           "title": "Day 2",
-          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bondowoso",
-          "activity_text": "2.30am to Mt. Bromo by private jeep (stargazing, sunrise, crater rim, whispering sands) - back to hotel for breakfast & shower - 12pm check out - Madakaripura Falls* - transfer to hotel\n*May skipped if too tired/ bad weather (Refund IDR90k/pax + IDR100k guide fares)"
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Malang City",
+          "activity_text": "2.30am to Mt. Bromo by private jeep (stargazing, sunrise, crater rim, whispering sands)- back to hotel for breakfast & shower - 12pm check out - Madakaripura Falls* - transfer to hotel *May skipped if too tired/ bad weather (Refund IDR90k/pax + IDR100k guide fares)"
         },
         {
           "day": 3,
           "title": "Day 3",
-          "itinerary": "Ijen Crater - Ketapang - Bali",
-          "activity_text": "12am Check out to Ijen - 2am start hiking - 7am descend - 8am coffee break & Indomee - To Ketapang jetty to take ferry (accompanied by tour guide) - arrive Gilimanuk Harbour around Bali time 12pm"
+          "itinerary": "Malang Sightseeing Tour - Surabaya Airport",
+          "activity_text": "9am Check out Jodipan Village - Arema Blue Village - Kajoetangan Heritage Village - Drop off to Surabaya Juanda Airport (T1) latest by 2pm"
         }
       ],
       "accommodations": [
@@ -9976,8 +9992,8 @@
         },
         {
           "day": 2,
-          "name": "Riverside Homestay",
-          "rooms": "Emerald Twin (3)",
+          "name": "HARRIS Hotel & Conventions Malang",
+          "rooms": "Harris Room - Twin (3)",
           "banner_present": true
         }
       ],
@@ -10002,10 +10018,10 @@
         }
       ],
       "finance": {
-        "grand_total": 17506000,
+        "grand_total": 16296000,
         "total_addons": 0,
         "dp_amount": 0,
-        "balance": 17506000,
+        "balance": 16296000,
         "paid_amount": 0,
         "due_date": "1970-01-01 00:00:00",
         "initial_payment_method": "pay later",
@@ -14601,14 +14617,7 @@
       ],
       "addons": [],
       "crews": {
-        "guides": [
-          {
-            "id": 46,
-            "name": "Fauzi",
-            "role": "Ijen Guide",
-            "photo_present": true
-          }
-        ],
+        "guides": [],
         "drivers": [
           {
             "id": 84,
@@ -15088,8 +15097,8 @@
           {
             "id": 968,
             "nominal": 13400000,
-            "description": "Down Payment (Full Payment)",
-            "method": "Bank Transfer",
+            "description": "Full payment",
+            "method": "Cash",
             "created_at": "2026-09-22 10:50:34",
             "reference_present": true
           }
@@ -15514,6 +15523,148 @@
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": []
+      },
+      "portal_content": {
+        "faq_categories": [
+          "Pre-Tour Information",
+          "During Tour Information",
+          "Activity-Based Information"
+        ],
+        "packing_categories": [
+          "Travel Documents",
+          "Clothing for Varied Climates",
+          "Footwear Essentials",
+          "Health & Safety Priorities",
+          "Must-Have Gear",
+          "Photography Gear",
+          "New Medical Check-Up Requirement",
+          "Personal Expenses"
+        ],
+        "essential_checklist": [
+          {
+            "item": "Valid passport with 6+ months validity",
+            "checked": false
+          },
+          {
+            "item": "Travel insurance purchased",
+            "checked": false
+          },
+          {
+            "item": "Warm clothing for mountain weather (2-5°C)",
+            "checked": false
+          }
+        ],
+        "media_link_present": false
+      }
+    },
+    {
+      "booking_id": 3868,
+      "booking_ref": "JVTO-3868",
+      "booking_code": "JVR/097/09/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "portal_record_id": "portal_d40ac26799e8cf39",
+      "privacy": "Customer name, customer id, portal slug, payment links, uploaded proofs, media URLs, and payment references are excluded from this active file. Exception: the free-text itinerary activity field (itinerary_days[].activity_text) is operational text entered by ops staff and may contain coordination details such as passenger names or flight numbers/times; unlike the structured fields, it is not guaranteed to be PII-free.",
+      "product": {
+        "package_name": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-09-25",
+        "travel_date_end": "2026-09-27",
+        "total_pax": 1
+      },
+      "logistics": {
+        "pickup": "Surabaya Airport Terminal 1 ID6588",
+        "pickup_time": "21:30:00",
+        "drop": "Surabaya Airport Terminal 1 ID6575",
+        "drop_time": "19:15:00",
+        "special_requirements_present": false
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "itinerary_days": [
+        {
+          "day": 1,
+          "title": "Day 1",
+          "itinerary": "Surabaya Airport - Lumajang",
+          "activity_text": "Pick up from airport - Transfer to hotel at Tumpak Sewu Area - Check In - Take a rest"
+        },
+        {
+          "day": 2,
+          "title": "Day 2",
+          "itinerary": "Tumpak Sewu - Bromo Area",
+          "activity_text": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - Transfer to hotel in Bromo area - Check in - Take a rest."
+        },
+        {
+          "day": 3,
+          "title": "Day 3",
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Surabaya Airport",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim- Whispering Sands) - Breakfast and Shower - check out - continue to Madakaripura waterfall - Transfer to Surabaya Airport - End program"
+        }
+      ],
+      "accommodations": [
+        {
+          "day": 1,
+          "name": "Artha Cottage",
+          "rooms": "Double (1)",
+          "banner_present": true
+        },
+        {
+          "day": 2,
+          "name": "De Potrek Bromo",
+          "rooms": "Superior Double (1)",
+          "banner_present": true
+        }
+      ],
+      "addons": [
+        {
+          "id": 839,
+          "name": "Madakaripura Waterfall",
+          "qty": 1,
+          "price": 200000,
+          "subtotal": 200000
+        }
+      ],
+      "crews": {
+        "guides": [],
+        "drivers": []
+      },
+      "vehicles": [
+        {
+          "name": "MPV",
+          "capacity": "1 - 3 pax",
+          "banner_present": true,
+          "interior_image_count": 7
+        }
+      ],
+      "finance": {
+        "grand_total": 6500000,
+        "total_addons": 200000,
+        "dp_amount": 6500000,
+        "balance": 0,
+        "paid_amount": 6500000,
+        "due_date": "2026-09-23 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 969,
+            "nominal": 6500000,
+            "description": "Down Payment (Full Payment)",
+            "method": "Bank Transfer",
+            "created_at": "2026-09-23 23:43:45",
+            "reference_present": true
+          }
+        ]
       },
       "portal_content": {
         "faq_categories": [

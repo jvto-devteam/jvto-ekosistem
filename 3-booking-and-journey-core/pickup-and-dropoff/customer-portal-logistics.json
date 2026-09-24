@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-09-23T05:18:05.964Z",
+  "generated_at": "2026-09-24T05:32:55.332Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 103,
+  "record_count": 104,
   "records": [
     {
       "booking_id": 1622,
@@ -974,8 +974,8 @@
       "logistics": {
         "pickup": "Surabaya Airport Terminal 2 CX629",
         "pickup_time": "18:15:00",
-        "drop": "Gilimanuk Harbour",
-        "drop_time": "12:00:00",
+        "drop": "Surabaya Airport Terminal 1 ",
+        "drop_time": null,
         "special_requirements_present": false
       }
     },
@@ -1546,6 +1546,21 @@
         "pickup_time": "11:00:00",
         "drop": "Mövenpick Surabaya City",
         "drop_time": "18:00:00",
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3868,
+      "booking_ref": "JVTO-3868",
+      "status": "booked",
+      "travel_date_start": "2026-09-25",
+      "travel_date_end": "2026-09-27",
+      "total_pax": 1,
+      "logistics": {
+        "pickup": "Surabaya Airport Terminal 1 ID6588",
+        "pickup_time": "21:30:00",
+        "drop": "Surabaya Airport Terminal 1 ID6575",
+        "drop_time": "19:15:00",
         "special_requirements_present": false
       }
     }
