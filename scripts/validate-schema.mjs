@@ -181,8 +181,10 @@ export function checkNoZeroRatings(graph, route) {
       violations.push(`${route}: aggregateRating with reviewCount=${rating.reviewCount} ratingValue=${rating.ratingValue}`);
     }
 
+    // A top-level Review node carries its own reviewRating; nested ones sit under `review`.
     const nestedReviews = Array.isArray(node.review) ? node.review : node.review ? [node.review] : [];
-    for (const nestedReview of nestedReviews) {
+    const ownReview = [].concat(node["@type"]).includes("Review") ? [node] : [];
+    for (const nestedReview of [...ownReview, ...nestedReviews]) {
       const reviewRating = nestedReview?.reviewRating;
       if (!reviewRating) continue;
       const numericValue = Number(reviewRating.ratingValue);

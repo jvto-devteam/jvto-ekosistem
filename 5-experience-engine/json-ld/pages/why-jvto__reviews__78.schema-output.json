@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/78",
   "domain": "why-jvto",
   "slug": "reviews/78",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/78#product",
-        "@type": "Product",
-        "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/78#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/78",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "HuiYuan Yeoh"
+        },
+        "reviewBody": "Booked the 4d3n tour to Tumpak Sewu, Mt Bromo and Kawah Ijen from the JVTO website. A really memorable trip with spectacular views, well organised itinerary, decent accommodations and the best tour guides. We always arrived early at the waterfall and mountains to avoid the crowds which is a huge plus point.\n\nSpecial thanks to Fauzi for taking good care of us the entire trip. He was friendly, hilarious and easy going where we vibed really well with him over common interests and jokes which made the experience even special. He knows all the good picture spots, takes amazing photos and helps us with anything. He was our guide for Tumpak Sewu and Mt Bromo, we always felt safe and never had to worry about anything under his care.\n\nOur driver, Fredy, was always punctual and is also very chill. Although the drives to each destination are long (avg 3-4 hours) each day, his smooth driving makes it comfortable and we slept like a baby during those journeys!\n\nTaufik, our guide at Kawah Ijen was really friendly and professional . He matches our hiking pace and always checked on us. Although we couldn’t head down to see the blue fire, he lit a small flame for us to see which was really nice.\n\nOverall verdict: I highly recommend this tour company if you want a worry-free and unforgettable trip visiting East Java. They always prioritise safety and all the guides and drivers have incredible hospitality and great attitude. Truly a well-organised and fulfilling adventure!",
+        "datePublished": "2026-07-12",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-78",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "HuiYuan Yeoh"
-          },
-          "reviewBody": "Booked the 4d3n tour to Tumpak Sewu, Mt Bromo and Kawah Ijen from the JVTO website. A really memorable trip with spectacular views, well organised itinerary, decent accommodations and the best tour guides. We always arrived early at the waterfall and mountains to avoid the crowds which is a huge plus point.\n\nSpecial thanks to Fauzi for taking good care of us the entire trip. He was friendly, hilarious and easy going where we vibed really well with him over common interests and jokes which made the experience even special. He knows all the good picture spots, takes amazing photos and helps us with anything. He was our guide for Tumpak Sewu and Mt Bromo, we always felt safe and never had to worry about anything under his care.\n\nOur driver, Fredy, was always punctual and is also very chill. Although the drives to each destination are long (avg 3-4 hours) each day, his smooth driving makes it comfortable and we slept like a baby during those journeys!\n\nTaufik, our guide at Kawah Ijen was really friendly and professional . He matches our hiking pace and always checked on us. Although we couldn’t head down to see the blue fire, he lit a small flame for us to see which was really nice.\n\nOverall verdict: I highly recommend this tour company if you want a worry-free and unforgettable trip visiting East Java. They always prioritise safety and all the guides and drivers have incredible hospitality and great attitude. Truly a well-organised and fulfilling adventure!",
-          "datePublished": "2026-07-12",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/78#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/78#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

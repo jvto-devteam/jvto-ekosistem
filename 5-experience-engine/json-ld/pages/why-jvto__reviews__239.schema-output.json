@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/239",
   "domain": "why-jvto",
   "slug": "reviews/239",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/239#product",
-        "@type": "Product",
-        "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/239#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/239",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 4,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Zohar Kritzer"
+        },
+        "reviewBody": "Everything was very good for this tour and we had wonderful sunrises. Our driver/tour guide Fredi was attentive but spoke very little English and drove a little too fast. Anjas was a fantastic guide for the Ijen hike and spoke great english. The jeep tour for Mt Bromi was great.\\nWe gave it a 4 because the Grand Whiz hotel  room needs renovation and our bathroom leaked water all night. We would suggest checking the room first because many people complain on the reviews.\\n\\nWe booked on Klook. Would recommend this tour operater.",
+        "datePublished": "2024-02-24",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-239",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 4,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Zohar Kritzer"
-          },
-          "reviewBody": "Everything was very good for this tour and we had wonderful sunrises. Our driver/tour guide Fredi was attentive but spoke very little English and drove a little too fast. Anjas was a fantastic guide for the Ijen hike and spoke great english. The jeep tour for Mt Bromi was great.\\nWe gave it a 4 because the Grand Whiz hotel  room needs renovation and our bathroom leaked water all night. We would suggest checking the room first because many people complain on the reviews.\\n\\nWe booked on Klook. Would recommend this tour operater.",
-          "datePublished": "2024-02-24",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/239#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/239#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

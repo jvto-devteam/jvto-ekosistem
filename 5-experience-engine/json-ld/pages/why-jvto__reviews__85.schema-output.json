@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/85",
   "domain": "why-jvto",
   "slug": "reviews/85",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/85#product",
-        "@type": "Product",
-        "name": "Java Volcano Tour Package",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/85#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/85",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Dawid Ziemba"
+        },
+        "reviewBody": "I got Fauzi as a guide and a Freddy as a driver. Both of them were the best i can even imagine😍\nWe had very good time together, fauzi was taking a lot of picture of us and recommend us only the best things.\nWe didn't had any problems with them.\nHospitality at its finest, a lot of smiles and the best time guaranteed!\nIf you will got them on your trip, you will be in the best hands!",
+        "datePublished": "2026-06-15",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-85",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Dawid Ziemba"
-          },
-          "reviewBody": "I got Fauzi as a guide and a Freddy as a driver. Both of them were the best i can even imagine😍\nWe had very good time together, fauzi was taking a lot of picture of us and recommend us only the best things.\nWe didn't had any problems with them.\nHospitality at its finest, a lot of smiles and the best time guaranteed!\nIf you will got them on your trip, you will be in the best hands!",
-          "datePublished": "2026-06-15",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/85#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/85#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

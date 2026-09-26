@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/314",
   "domain": "why-jvto",
   "slug": "reviews/314",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/314#product",
-        "@type": "Product",
-        "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/314#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/314",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Luqmanul H"
+        },
+        "reviewBody": "I really enjoyed the trip. The crews were helpful shared a lot of information. A well organized. The guide was nice and the driver was nice and driving skill was awesome transition place to place was very smooth. Lastly the whole tour was a pleasant one. Recomended to book your trip with javavolcanotouroperator.",
+        "datePublished": "2019-01-20",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-314",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Luqmanul H"
-          },
-          "reviewBody": "I really enjoyed the trip. The crews were helpful shared a lot of information. A well organized. The guide was nice and the driver was nice and driving skill was awesome transition place to place was very smooth. Lastly the whole tour was a pleasant one. Recomended to book your trip with javavolcanotouroperator.",
-          "datePublished": "2019-01-20",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/314#platform-tripadvisor",
-            "@type": "Organization",
-            "name": "TripAdvisor"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/314#platform-tripadvisor",
+          "@type": "Organization",
+          "name": "TripAdvisor"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

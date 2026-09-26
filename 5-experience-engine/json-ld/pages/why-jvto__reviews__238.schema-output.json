@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/238",
   "domain": "why-jvto",
   "slug": "reviews/238",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/238#product",
-        "@type": "Product",
-        "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
-        "brand": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/238#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/238",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         },
-        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-238",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "wang zhe"
-          },
-          "reviewBody": "Had an excellent 4D3N ijen-sewu-bromo trip with tour guide Anjas. He spoke decent English and we could understand each others' jokes, he was also creative at taking fun photos, all these created a lot of fun for the journey.\\n\\nThe trip was indeed tiring as there were lots of night activities but he took great care of us and recommended genuinely decent restaurants (not those kind of fake recommendation and taking commission) along the way. We managed to have a whole roast duck after 2 days of ayam goreng haha.\\n\\nAnjas was the highlight for the trip and it was certainly worth meeting this handsome young man",
-          "datePublished": "2024-02-24",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#crew-anjas"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/238#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "author": {
+          "@type": "Person",
+          "name": "wang zhe"
+        },
+        "reviewBody": "Had an excellent 4D3N ijen-sewu-bromo trip with tour guide Anjas. He spoke decent English and we could understand each others' jokes, he was also creative at taking fun photos, all these created a lot of fun for the journey.\\n\\nThe trip was indeed tiring as there were lots of night activities but he took great care of us and recommended genuinely decent restaurants (not those kind of fake recommendation and taking commission) along the way. We managed to have a whole roast duck after 2 days of ayam goreng haha.\\n\\nAnjas was the highlight for the trip and it was certainly worth meeting this handsome young man",
+        "datePublished": "2024-02-24",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/#crew-anjas"
+        },
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/238#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

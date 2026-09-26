@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/269",
   "domain": "why-jvto",
   "slug": "reviews/269",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/269#product",
-        "@type": "Product",
-        "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/269#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/269",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Andrés"
+        },
+        "reviewBody": "Incredible experience! We did 4D3N and they delivered on everything that was promised. We found this tour company very honest compared to others because you know the hotels that you'll go to (which are great btw).\\nOur driver, Yandi, was always very kind and attentive. He never rushed us, letting us take our time to rest, while always staying on schedule. He also brought us to have lunch and dinner in very nice restaurants with very reasonable prices. And he even secured us some great spots to see the sunrise in Bromo. Most importantly, mainly thanks to him, we were literally one of the first to reach Tumpak Sewu, Bromo and Ijen, so we could enjoy them without big crowds. Big thanks to Anjas too for being a super nice guide and helping us a lot in Ijen!\\nYou should really consider this tour company if you wanna visit these amazing natural treasures in East Java!",
+        "datePublished": "2025-10-15",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-269",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Andrés"
-          },
-          "reviewBody": "Incredible experience! We did 4D3N and they delivered on everything that was promised. We found this tour company very honest compared to others because you know the hotels that you'll go to (which are great btw).\\nOur driver, Yandi, was always very kind and attentive. He never rushed us, letting us take our time to rest, while always staying on schedule. He also brought us to have lunch and dinner in very nice restaurants with very reasonable prices. And he even secured us some great spots to see the sunrise in Bromo. Most importantly, mainly thanks to him, we were literally one of the first to reach Tumpak Sewu, Bromo and Ijen, so we could enjoy them without big crowds. Big thanks to Anjas too for being a super nice guide and helping us a lot in Ijen!\\nYou should really consider this tour company if you wanna visit these amazing natural treasures in East Java!",
-          "datePublished": "2025-10-15",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/269#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/269#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import {
   buildAggregateRating,
-  buildHubReviewNodes,
-  buildReviewDetailProductNode,
+  buildHubReviewItemList,
+  buildPdpReviewNodes,
+  buildReviewDetailReviewNode,
   isHubEligible,
   isValidStar,
   promoteFirstPlatformPublisher,
@@ -46,99 +47,76 @@ const facebookReview = { ...trustpilotReview, id: 999, platform: "Facebook" };
 const emptyTextReview = { ...trustpilotReview, id: 998, review: "" };
 const noStarReview = { ...trustpilotReview, id: 997, star: null };
 
-// --- buildHubReviewNodes: eligibility filter (mirrors jvto-web's now-removed
-// getReviewsForSchema() + buildIndividualReviewSchemas() combined filter: star is a
-// number >= 1, platform is one of the three tracked platforms, review text non-empty) ---
+// PDP route the two fixtures share for the publisher/url tests below (the hub no
+// longer carries Review nodes; the PDP builder applies the same url + publisher rules).
+const PDP_ROUTE = trustpilotReview.packageSlug;
+const pdpGoogle = { ...googleReview, packageSlug: PDP_ROUTE };
+const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
+
+// --- buildHubReviewItemList: one ItemList, every record, newest first, each item
+// pointing at that review's own detail page (the full Review lives there) ---
 {
-  const nodes = buildHubReviewNodes([
-    googleReview,
-    trustpilotReview,
-    facebookReview,
-    emptyTextReview,
-    noStarReview,
-  ]);
-  assert.equal(nodes.length, 2, "only the Google and Trustpilot reviews are eligible for the hub array");
-
-  const google = nodes.find((n) => n["@id"] === `${BASE_URL}/#review-78`);
-  assert.ok(google, "Google review node must be present with the exact #review-{id} @id");
-  assert.equal(google["@type"], "Review");
-  assert.deepEqual(google.author, { "@type": "Person", name: "HuiYuan Yeoh" });
-  assert.deepEqual(google.reviewRating, {
-    "@type": "Rating",
-    ratingValue: "5",
-    bestRating: "5",
-    worstRating: "1",
-  });
-  assert.equal(google.reviewBody, googleReview.review);
-  assert.equal(google.datePublished, "2026-07-12");
-  // A merchant-console link must never be emitted as the review's source: it
-  // 302s to a Google support article for anyone who is not the account owner,
-  // so publishing it claims verifiability the reader cannot exercise. The
-  // record keeps the link; the schema does not carry it.
-  assert.equal(
-    "url" in google,
-    false,
-    "business.google.com console links must be omitted from the emitted node",
+  const list = buildHubReviewItemList([trustpilotReview, googleReview, emptyTextReview, facebookReview]);
+  assert.equal(list["@type"], "ItemList");
+  assert.equal(list["@id"], `${BASE_URL}${HUB_ROUTE}#review-index`);
+  assert.equal(list.numberOfItems, 4, "every record has a detail page, so none is filtered out");
+  assert.equal(list.itemListElement.length, 4);
+  assert.deepEqual(
+    list.itemListElement[0],
+    { "@type": "ListItem", position: 1, url: `${BASE_URL}${HUB_ROUTE}/78` },
+    "newest review (2026-07-12) first",
   );
-  assert.deepEqual(google.itemReviewed, { "@id": ORG_ID });
-  // T04_DUPLICATE_ID_NEW_FINDINGS_2026_09_24 (owner-approved 2026-09-24): publisher
-  // is now a BARE pointer, not a full node — the real definition (with `name`)
-  // is promoted onto exactly one node per platform by promoteFirstPlatformPublisher(),
-  // not repeated per review. A bare pointer has no key besides @id/@type, so `name`
-  // must be absent here.
-  assert.deepEqual(google.publisher, { "@id": `${BASE_URL}${HUB_ROUTE}#platform-google`, "@type": "Organization" });
+  assert.deepEqual(list.itemListElement.map((item) => item.position), [1, 2, 3, 4]);
+  assert.equal(
+    list.itemListElement.some((item) => "review" in item || "item" in item),
+    false,
+    "list items carry only a URL — no Review node is repeated on the hub",
+  );
+}
 
-  const trustpilot = nodes.find((n) => n["@id"] === `${BASE_URL}/#review-65`);
-  assert.ok(trustpilot);
-  assert.equal(trustpilot.publisher["@id"], `${BASE_URL}${HUB_ROUTE}#platform-trustpilot`);
+{
+  // empty input must not throw — "data kosong" graceful case.
+  const list = buildHubReviewItemList([]);
+  assert.equal(list.numberOfItems, 0);
+  assert.deepEqual(list.itemListElement, []);
+}
+
+// --- publicReviewUrl (via the PDP builder): console links dropped, urlReference fallback ---
+{
+  const nodes = buildPdpReviewNodes([pdpGoogle], PDP_ROUTE);
+  assert.equal("url" in nodes[0], false, "business.google.com console links must be omitted from the emitted node");
+  assert.deepEqual(nodes[0].publisher, { "@id": `${PDP_URL}#platform-google`, "@type": "Organization" });
 }
 
 {
   // url falls back to urlReference when the primary url is absent.
-  const noUrlReview = { ...trustpilotReview, id: 996, url: null };
-  const nodes = buildHubReviewNodes([noUrlReview]);
+  const nodes = buildPdpReviewNodes([{ ...trustpilotReview, id: 996, url: null }], PDP_ROUTE);
   assert.equal(nodes[0].url, trustpilotReview.urlReference);
 }
 
 {
   // neither url nor urlReference present — the url key must be omitted, not null.
-  const noUrlAtAll = { ...trustpilotReview, id: 995, url: null, urlReference: null };
-  const nodes = buildHubReviewNodes([noUrlAtAll]);
+  const nodes = buildPdpReviewNodes([{ ...trustpilotReview, id: 995, url: null, urlReference: null }], PDP_ROUTE);
   assert.equal("url" in nodes[0], false);
 }
 
+// --- buildReviewDetailReviewNode: one top-level Review per record, unconditional
+// (every id in reviews.json gets a detail file — the [id] page reads by id) ---
 {
-  // empty input must not throw — "data kosong" graceful case.
-  assert.deepEqual(buildHubReviewNodes([]), []);
-}
-
-// --- buildReviewDetailProductNode: one node per record, unconditional (every id in
-// reviews.json must get a detail file, regardless of the hub's stricter eligibility
-// filter — the [id] page reads by id directly, not through the hub's filtered list) ---
-{
-  const product = buildReviewDetailProductNode(googleReview);
-  assert.equal(product["@id"], `${BASE_URL}${HUB_ROUTE}/78#product`);
-  assert.equal(product["@type"], "Product");
-  assert.equal(product.name, "Java Volcano Tour Package", "packageName null must fall back to the generic name");
-  assert.deepEqual(product.brand, { "@id": ORG_ID });
-  assert.equal(product.url, `${BASE_URL}/tours`, "packageSlug null must fall back to the tours hub URL");
-
-  const review = product.review;
+  const review = buildReviewDetailReviewNode(googleReview);
   assert.equal(review["@type"], "Review");
-  assert.equal(review["@id"], `${BASE_URL}/#review-78`);
+  assert.equal(review["@id"], `${BASE_URL}${HUB_ROUTE}/78#review`, "page-scoped @id");
+  assert.equal(review.url, `${BASE_URL}${HUB_ROUTE}/78`);
+  assert.equal("review" in review || "brand" in review || "name" in review, false, "no Product fields");
   assert.deepEqual(review.reviewRating, { "@type": "Rating", ratingValue: 5, bestRating: 5, worstRating: 1 });
   assert.deepEqual(review.author, { "@type": "Person", name: "HuiYuan Yeoh" });
   assert.equal(review.reviewBody, googleReview.review);
-  assert.equal(
-    review.datePublished,
-    googleReview.date,
-    "datePublished must match the hub's raw review.date, not a re-derived ISO string — the hub and detail Review nodes share the same @id and must agree on every field",
-  );
+  assert.equal(review.datePublished, googleReview.date, "raw review.date, not a re-derived ISO string");
   assert.deepEqual(review.itemReviewed, { "@id": ORG_ID });
   assert.deepEqual(
     review.publisher,
     { "@id": `${BASE_URL}${HUB_ROUTE}/78#platform-google`, "@type": "Organization", name: "Google" },
-    "the detail page's publisher stays a FULL node (one review per page, zero duplicate risk), scoped to its own route so it never collides with the hub's #platform-google, and must be the actual review platform, not JVTO itself reviewing its own review",
+    "the detail page's publisher is a FULL node scoped to its own route, and is the actual review platform, never JVTO",
   );
 }
 
@@ -146,18 +124,18 @@ const noStarReview = { ...trustpilotReview, id: 997, star: null };
 // nested inside the FIRST node that uses it; every later same-platform node keeps
 // its bare pointer. ---
 {
-  const nodes = buildHubReviewNodes([googleReview, trustpilotReview]);
-  const promoted = promoteFirstPlatformPublisher(nodes, [googleReview, trustpilotReview]);
+  const nodes = buildPdpReviewNodes([pdpGoogle, trustpilotReview], PDP_ROUTE);
+  const promoted = promoteFirstPlatformPublisher(nodes, [pdpGoogle, trustpilotReview]);
 
-  const google = promoted.find((n) => n["@id"] === `${BASE_URL}/#review-78`);
+  const google = promoted.find((n) => n["@id"] === `${PDP_URL}#review-78`);
   assert.deepEqual(google.publisher, {
-    "@id": `${BASE_URL}${HUB_ROUTE}#platform-google`,
+    "@id": `${PDP_URL}#platform-google`,
     "@type": "Organization",
     name: "Google",
   });
-  const trustpilot = promoted.find((n) => n["@id"] === `${BASE_URL}/#review-65`);
+  const trustpilot = promoted.find((n) => n["@id"] === `${PDP_URL}#review-65`);
   assert.deepEqual(trustpilot.publisher, {
-    "@id": `${BASE_URL}${HUB_ROUTE}#platform-trustpilot`,
+    "@id": `${PDP_URL}#platform-trustpilot`,
     "@type": "Organization",
     name: "Trustpilot",
   });
@@ -166,15 +144,15 @@ const noStarReview = { ...trustpilotReview, id: 997, star: null };
 {
   // Two Google reviews: only the first (array order) gets the full node.
   const secondGoogleReview = { ...trustpilotReview, id: 79, platform: "Google", customerName: "Someone Else" };
-  const nodes = buildHubReviewNodes([googleReview, secondGoogleReview]);
-  const promoted = promoteFirstPlatformPublisher(nodes, [googleReview, secondGoogleReview]);
+  const nodes = buildPdpReviewNodes([pdpGoogle, secondGoogleReview], PDP_ROUTE);
+  const promoted = promoteFirstPlatformPublisher(nodes, [pdpGoogle, secondGoogleReview]);
 
-  const first = promoted.find((n) => n["@id"] === `${BASE_URL}/#review-78`);
+  const first = promoted.find((n) => n["@id"] === `${PDP_URL}#review-78`);
   assert.equal(first.publisher.name, "Google", "first Google review keeps the full definition");
-  const second = promoted.find((n) => n["@id"] === `${BASE_URL}/#review-79`);
+  const second = promoted.find((n) => n["@id"] === `${PDP_URL}#review-79`);
   assert.deepEqual(
     second.publisher,
-    { "@id": `${BASE_URL}${HUB_ROUTE}#platform-google`, "@type": "Organization" },
+    { "@id": `${PDP_URL}#platform-google`, "@type": "Organization" },
     "second Google review stays a bare pointer — promoting it too would be a second definition",
   );
 }
@@ -183,8 +161,8 @@ const noStarReview = { ...trustpilotReview, id: 997, star: null };
   assert.deepEqual(promoteFirstPlatformPublisher([], []), []);
 }
 
-// isHubEligible must be exported for callers to derive the same platform set the
-// hub's Review nodes actually use, without re-implementing the eligibility filter.
+// isHubEligible is the eligibility filter the PDP Review nodes use (star >= 1,
+// tracked platform, non-empty text); exported so callers need not re-implement it.
 {
   assert.equal(isHubEligible(googleReview), true);
   assert.equal(isHubEligible(facebookReview), false, "Facebook is not a tracked platform");
@@ -195,9 +173,9 @@ const noStarReview = { ...trustpilotReview, id: 997, star: null };
   // Empty review text (the 14 records that fail the hub's eligibility filter on
   // review text) must omit reviewBody entirely, not assert an empty string as
   // review content.
-  const product = buildReviewDetailProductNode(emptyTextReview);
+  const product = buildReviewDetailReviewNode(emptyTextReview);
   assert.equal(
-    "reviewBody" in product.review,
+    "reviewBody" in product,
     false,
     "empty review.review must omit reviewBody entirely, not emit reviewBody: ''",
   );
@@ -206,38 +184,28 @@ const noStarReview = { ...trustpilotReview, id: 997, star: null };
 {
   // star: 0 is invalid (not nullish, so `??` would let it through) — must still
   // fall back to 5, matching the hub's own >= 1 eligibility rule.
-  const product = buildReviewDetailProductNode({ ...trustpilotReview, star: 0 });
-  assert.equal(product.review.reviewRating.ratingValue, 5);
+  const product = buildReviewDetailReviewNode({ ...trustpilotReview, star: 0 });
+  assert.equal(product.reviewRating.ratingValue, 5);
 }
 
 {
   // A non-number star (e.g. a string) must also fall back to 5, not pass through
   // type-inconsistent with the numeric bestRating/worstRating.
-  const product = buildReviewDetailProductNode({ ...trustpilotReview, star: "5" });
-  assert.equal(product.review.reviewRating.ratingValue, 5);
+  const product = buildReviewDetailReviewNode({ ...trustpilotReview, star: "5" });
+  assert.equal(product.reviewRating.ratingValue, 5);
 }
 
 {
   // star: 6 is out of range — also invalid, also falls back to 5.
-  const product = buildReviewDetailProductNode({ ...trustpilotReview, star: 6 });
-  assert.equal(product.review.reviewRating.ratingValue, 5);
-}
-
-{
-  const product = buildReviewDetailProductNode(trustpilotReview);
-  assert.equal(product.name, trustpilotReview.packageName);
-  assert.equal(
-    product.url,
-    `${BASE_URL}/${trustpilotReview.packageSlug}`,
-    "a packageSlug already prefixed with tours/ must not be double-prefixed",
-  );
+  const product = buildReviewDetailReviewNode({ ...trustpilotReview, star: 6 });
+  assert.equal(product.reviewRating.ratingValue, 5);
 }
 
 {
   // star missing/null must not crash and must fall back to 5, matching the previous
   // inline builder's `review.star ?? 5`.
-  const product = buildReviewDetailProductNode({ ...trustpilotReview, star: null });
-  assert.equal(product.review.reviewRating.ratingValue, 5);
+  const product = buildReviewDetailReviewNode({ ...trustpilotReview, star: null });
+  assert.equal(product.reviewRating.ratingValue, 5);
 }
 
 // --- itemReviewed attribution: one named roster crew member -> that Person;
@@ -259,16 +227,15 @@ const noStarReview = { ...trustpilotReview, id: 997, star: null };
   assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }), org, "no roster supplied -> old behaviour");
   assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }, { crewRoster: ["yandi"] }), crew("yandi"), "array roster accepted");
 
-  // Hub and detail share the `#review-<id>` @id, so they must agree on itemReviewed.
+  // The detail Review names the one roster crew member it attributes.
   const single = { ...googleReview, crewCodes: ["taufik"] };
-  const hubNode = buildHubReviewNodes([single], { crewRoster: roster })[0];
-  const detailNode = buildReviewDetailProductNode(single, { crewRoster: roster }).review;
-  assert.equal(hubNode["@id"], detailNode["@id"]);
-  assert.deepEqual(hubNode.itemReviewed, crew("taufik"));
-  assert.deepEqual(detailNode.itemReviewed, hubNode.itemReviewed, "hub and detail representations must agree");
+  assert.deepEqual(buildReviewDetailReviewNode(single, { crewRoster: roster }).itemReviewed, crew("taufik"));
 
   // googleReview names two crew (taufik + fauzi) -> stays on the Organization.
-  assert.deepEqual(buildHubReviewNodes([googleReview], { crewRoster: new Set(["taufik", "fauzi"]) })[0].itemReviewed, org);
+  assert.deepEqual(
+    buildReviewDetailReviewNode(googleReview, { crewRoster: new Set(["taufik", "fauzi"]) }).itemReviewed,
+    org,
+  );
 }
 
 // --- isValidStar: exported so the generator can decide when a present-but-invalid

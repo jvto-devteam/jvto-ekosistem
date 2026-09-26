@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/187",
   "domain": "why-jvto",
   "slug": "reviews/187",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/187#product",
-        "@type": "Product",
-        "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/187#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/187",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "filwyn Ma"
+        },
+        "reviewBody": "We were happy to join this tour, especially with Pras as our guide and driver. His driving was exceptional—safe, reliable, and always punctual. Despite a tight schedule that often required starting at midnight or early morning, Pras went above and beyond to ensure our comfort, accommodating our requests and making thoughtful arrangements. His cheerful and kind demeanor, combined with excellent English and communication skills, made interactions with local providers seamless. Pras enriched our experience with valuable local insights, ensuring everything ran smoothly. He's the best guide I've ever had, and I truly hope to travel with him again in Indonesia.",
+        "datePublished": "2025-07-24",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-187",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "filwyn Ma"
-          },
-          "reviewBody": "We were happy to join this tour, especially with Pras as our guide and driver. His driving was exceptional—safe, reliable, and always punctual. Despite a tight schedule that often required starting at midnight or early morning, Pras went above and beyond to ensure our comfort, accommodating our requests and making thoughtful arrangements. His cheerful and kind demeanor, combined with excellent English and communication skills, made interactions with local providers seamless. Pras enriched our experience with valuable local insights, ensuring everything ran smoothly. He's the best guide I've ever had, and I truly hope to travel with him again in Indonesia.",
-          "datePublished": "2025-07-24",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/187#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/187#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

@@ -23,8 +23,8 @@ assert.ok(organization.aggregateRating.ratingValue > 0);
 assert.ok(organization.aggregateRating.reviewCount >= 1);
 
 assert.ok(
-  reviews.json_ld["@graph"].some((node) => node["@type"] === "Review"),
-  "the review hub graph must contain Review nodes",
+  reviews.json_ld["@graph"].some((node) => node["@type"] === "ItemList" && String(node["@id"]).endsWith("#review-index")),
+  "the review hub graph must list the review detail pages in one ItemList",
 );
 
 assert.match(index.knownOmissions.AggregateRating, /emitted/i);

@@ -7,8 +7,8 @@ import {
   buildPdpReviewNodes,
   BASE_URL,
   HUB_ROUTE,
-  buildHubReviewNodes,
-  buildReviewDetailProductNode,
+  buildHubReviewItemList,
+  buildReviewDetailReviewNode,
   isValidStar,
   promoteFirstPlatformPublisher,
 } from "./lib/review-schema/build-review-nodes.mjs";
@@ -76,25 +76,23 @@ async function writeJson(relativePath, value) {
 }
 
 /**
- * Merges the freshly-built Review array into the hub file render-web-content-sources.mjs
+ * Merges the freshly-built review ItemList into the hub file render-web-content-sources.mjs
  * already wrote this run (Organization + WebPage + FAQPage nodes, no reviews — reviews.json
- * isn't one of that script's SOURCE_DIRS). Filters out any Review nodes already present
- * before re-adding, so re-running this script alone (without a preceding
- * render-web-content-sources.mjs run) is idempotent and self-correcting rather than
- * accumulating or freezing stale review content.
+ * isn't one of that script's SOURCE_DIRS). Drops any previous review ItemList (by @id)
+ * and any legacy top-level Review nodes before re-adding, so re-running this script
+ * alone is idempotent and self-correcting rather than accumulating stale content.
  */
-async function updateHub(reviews, crewRoster) {
+async function updateHub(reviews) {
   const hub = await readJsonIfExists(ROOT, HUB_OUTPUT_PATH, null);
   if (!hub) {
     console.warn("[generate-review-schema] hub file not found, skipping hub update");
     return 0;
   }
-  const baseNodes = (hub.json_ld?.["@graph"] ?? []).filter((node) => node["@type"] !== "Review");
-  const reviewNodes = promoteFirstPlatformPublisher(
-    buildHubReviewNodes(reviews, { baseUrl: BASE_URL, crewRoster }),
-    reviews,
+  const itemList = buildHubReviewItemList(reviews, { baseUrl: BASE_URL });
+  const baseNodes = (hub.json_ld?.["@graph"] ?? []).filter(
+    (node) => node["@type"] !== "Review" && node["@id"] !== itemList["@id"],
   );
-  hub.json_ld = composeGraph([...baseNodes, ...reviewNodes]);
+  hub.json_ld = composeGraph([...baseNodes, itemList]);
   hub.generated_at = GENERATED_AT;
 
   const existingSourceFiles = hub.source_trace?.source_files ?? [];
@@ -106,18 +104,18 @@ async function updateHub(reviews, crewRoster) {
   };
 
   await writeJson(HUB_OUTPUT_PATH, hub);
-  return reviewNodes.length;
+  return itemList.numberOfItems;
 }
 
 /**
  * One standalone schema-output.json per review, each carrying a LEAN Organization
- * reference (not the full node — see buildLeanOrganizationReference) so the Product
- * node's `brand` bare {"@id": ORG_ID} reference still resolves within this single
- * file — required by checkDanglingReferences in scripts/validate-schema.mjs, which
- * only inspects one file's own @graph at a time — without duplicating the business's
- * aggregateRating, sameAs, credentials, etc. onto 217 pages that aren't about the
- * business. jvto-web only reads this file's Product node and discards Organization
- * entirely (verified safe — see the whole-branch review finding this addresses).
+ * reference (not the full node — see buildLeanOrganizationReference) so the Review
+ * node's `itemReviewed` bare {"@id": ORG_ID} reference still resolves within this
+ * single file — required by checkDanglingReferences in scripts/validate-schema.mjs,
+ * which only inspects one file's own @graph at a time — without duplicating the
+ * business's aggregateRating, sameAs, credentials, etc. onto every review page.
+ * jvto-web only reads this file's Review node (or, for the legacy shape, the
+ * Product) and discards Organization entirely.
  */
 async function writeDetailFile(review, crewRoster) {
   const route = detailRoute(review.id);
@@ -127,10 +125,10 @@ async function writeDetailFile(review, crewRoster) {
       `[generate-review-schema] review id=${review.id} has an invalid star rating (${JSON.stringify(review.star)}); falling back to ratingValue 5 in the detail page`,
     );
   }
-  // buildReviewDetailProductNode() gives this single review's publisher the
+  // buildReviewDetailReviewNode() gives this single review's publisher the
   // full node shape (platformPublisherNodeFull) -- one review per page, so
   // there is no duplicate to promote away from here.
-  const productNode = buildReviewDetailProductNode(review, { baseUrl: BASE_URL, crewRoster });
+  const reviewNode = buildReviewDetailReviewNode(review, { baseUrl: BASE_URL, crewRoster });
   const output = {
     schema_version: "jvto/output/json-ld-page/v1",
     output_type: "json_ld_page",
@@ -138,7 +136,7 @@ async function writeDetailFile(review, crewRoster) {
     route,
     domain: "why-jvto",
     slug: `reviews/${review.id}`,
-    json_ld: composeGraph([orgNode, productNode]),
+    json_ld: composeGraph([orgNode, reviewNode]),
     source_trace: {
       generated_at: GENERATED_AT,
       source_files: [REVIEWS_SOURCE_PATH],
@@ -268,7 +266,7 @@ async function main() {
   const reviews = Array.isArray(reviewsFile.reviews) ? reviewsFile.reviews : [];
 
   const crewRoster = await loadCrewRoster();
-  const hubReviewNodeCount = await updateHub(reviews, crewRoster);
+  const hubReviewListItems = await updateHub(reviews);
   const pdp = await updatePdpReviews(reviews);
 
   const reviewEntries = [];
@@ -283,7 +281,7 @@ async function main() {
       {
         generatedAt: GENERATED_AT,
         reviewRecordCount: reviews.length,
-        hubReviewNodeCount,
+        hubReviewListItems,
         pdpRoutesWithReviews: pdp.routes,
         pdpReviewNodes: pdp.nodes,
         pdpPerRoute: pdp.perRoute,

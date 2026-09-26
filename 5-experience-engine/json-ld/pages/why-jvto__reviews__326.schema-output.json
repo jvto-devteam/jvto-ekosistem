@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/326",
   "domain": "why-jvto",
   "slug": "reviews/326",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/326#product",
-        "@type": "Product",
-        "name": "Java Volcano Tour Package",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/326#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/326",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Larenz Chui"
+        },
+        "reviewBody": "Amazing trip to Mount Bromo and Ijen!!! The scenes felt so AI!\n\nOur guides Sahril and Juan were so friendly, helpful, chatty! They also take photos and videos for you! Be prepared to sleep alot on the move! Driving skills are tops so dun have to worry.\n\nWe went to see Mount Semeru an active volcano. Then Tumpat Sewu waterfall which was gorgeous as well!\n\nFood was ok, spicy and savoury.",
+        "datePublished": "2026-08-29",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-326",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Larenz Chui"
-          },
-          "reviewBody": "Amazing trip to Mount Bromo and Ijen!!! The scenes felt so AI!\n\nOur guides Sahril and Juan were so friendly, helpful, chatty! They also take photos and videos for you! Be prepared to sleep alot on the move! Driving skills are tops so dun have to worry.\n\nWe went to see Mount Semeru an active volcano. Then Tumpat Sewu waterfall which was gorgeous as well!\n\nFood was ok, spicy and savoury.",
-          "datePublished": "2026-08-29",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/326#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/326#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],
