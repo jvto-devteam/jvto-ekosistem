@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-operations/customer-portal-crew-records-v1",
-  "generated_at": "2026-09-24T05:32:55.336Z",
+  "generated_at": "2026-09-26T05:38:11.329Z",
   "privacy": "Crew names and public-facing roles/photos-present flags are retained; crew phone numbers are not present in the source portal payload and are not stored.",
-  "record_count": 104,
+  "record_count": 105,
   "records": [
     {
       "booking_id": 1622,
@@ -1336,7 +1336,7 @@
     {
       "booking_id": 3811,
       "booking_ref": "JVTO-3811",
-      "package_name": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
+      "package_name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
       "travel_date_start": "2026-09-27",
       "crews": {
         "guides": [
@@ -1823,6 +1823,23 @@
       "booking_ref": "JVTO-3868",
       "package_name": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
       "travel_date_start": "2026-09-25",
+      "crews": {
+        "guides": [
+          {
+            "id": 2,
+            "name": "Juan",
+            "role": "Escort Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": []
+      }
+    },
+    {
+      "booking_id": 3871,
+      "booking_ref": "JVTO-3871",
+      "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+      "travel_date_start": "2026-10-18",
       "crews": {
         "guides": [],
         "drivers": []

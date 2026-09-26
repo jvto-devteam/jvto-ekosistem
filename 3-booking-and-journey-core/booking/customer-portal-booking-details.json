@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-09-24T05:32:55.330Z",
+  "generated_at": "2026-09-26T05:38:11.324Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 104,
+  "record_count": 105,
   "records": [
     {
       "booking_id": 1622,
@@ -2352,20 +2352,12 @@
         "xl": 0,
         "xxl": 0
       },
-      "addons": [
-        {
-          "id": 736,
-          "name": "CANGGU",
-          "qty": 1,
-          "price": 900000,
-          "subtotal": 900000
-        }
-      ],
+      "addons": [],
       "finance": {
-        "grand_total": 8040000,
-        "total_addons": 900000,
+        "grand_total": 7140000,
+        "total_addons": 0,
         "dp_amount": 1608000,
-        "balance": 6432000,
+        "balance": 5532000,
         "paid_amount": 1608000,
         "due_date": "2026-08-05 00:00:00",
         "initial_payment_method": "cc",
@@ -3816,11 +3808,11 @@
       "channel": "JVTO",
       "status": "booked",
       "product": {
-        "package_name": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
-        "package_link": "https://javavolcano-touroperator.com/",
-        "duration": "3D 2N",
+        "package_name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+        "duration": "4D 3N",
         "travel_date_start": "2026-09-27",
-        "travel_date_end": "2026-09-29",
+        "travel_date_end": "2026-09-30",
         "total_pax": 2
       },
       "tshirt_sizes": {
@@ -3833,7 +3825,7 @@
       },
       "addons": [
         {
-          "id": 828,
+          "id": 840,
           "name": "Madakaripura Waterfall",
           "qty": 2,
           "price": 200000,
@@ -3841,10 +3833,10 @@
         }
       ],
       "finance": {
-        "grand_total": 7540000,
+        "grand_total": 9500000,
         "total_addons": 400000,
         "dp_amount": 1900000,
-        "balance": 0,
+        "balance": 1960000,
         "paid_amount": 7540000,
         "due_date": "2026-08-30 00:00:00",
         "initial_payment_method": "cc",
@@ -5261,11 +5253,11 @@
         "grand_total": 28000000,
         "total_addons": 0,
         "dp_amount": 5600000,
-        "balance": 22400000,
-        "paid_amount": 5600000,
+        "balance": 0,
+        "paid_amount": 28000000,
         "due_date": "2026-09-22 00:00:00",
         "initial_payment_method": "pay later",
-        "balance_payment_method": null,
+        "balance_payment_method": "wise",
         "payment_link_present": false,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
@@ -5276,6 +5268,14 @@
             "description": "20% Deposit Payment",
             "method": "WISE",
             "created_at": "2026-09-21 19:46:15",
+            "reference_present": true
+          },
+          {
+            "id": 972,
+            "nominal": 22400000,
+            "description": "Full Payment",
+            "method": "WISE",
+            "created_at": "2026-09-26 01:06:53",
             "reference_present": true
           }
         ]
@@ -5393,7 +5393,7 @@
         "s": 0,
         "m": 0,
         "l": 0,
-        "xl": 0,
+        "xl": 1,
         "xxl": 0
       },
       "addons": [
@@ -5427,6 +5427,44 @@
             "reference_present": true
           }
         ]
+      }
+    },
+    {
+      "booking_id": 3871,
+      "booking_ref": "JVTO-3871",
+      "booking_code": "JVR/028/10/26",
+      "channel": "KLOOK",
+      "status": "booked",
+      "product": {
+        "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+        "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-10-18",
+        "travel_date_end": "2026-10-20",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 6200000,
+        "total_addons": 0,
+        "dp_amount": 0,
+        "balance": 6200000,
+        "paid_amount": 0,
+        "due_date": null,
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": []
       }
     }
   ]

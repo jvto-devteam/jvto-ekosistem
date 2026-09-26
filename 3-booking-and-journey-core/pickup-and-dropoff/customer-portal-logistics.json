@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-09-24T05:32:55.332Z",
+  "generated_at": "2026-09-26T05:38:11.325Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 104,
+  "record_count": 105,
   "records": [
     {
       "booking_id": 1622,
@@ -208,9 +208,9 @@
       "total_pax": 2,
       "logistics": {
         "pickup": "Bali Hotel  Fourteen Roses Boutique Hotel, Kuta",
-        "pickup_time": "10:00:00",
-        "drop": "  ",
-        "drop_time": null,
+        "pickup_time": "09:00:00",
+        "drop": "Ketapang Port",
+        "drop_time": "10:00:00",
         "special_requirements_present": false
       }
     },
@@ -268,7 +268,7 @@
       "total_pax": 3,
       "logistics": {
         "pickup": "Surabaya Hotel  Hotel Aria Centra",
-        "pickup_time": "11:00:00",
+        "pickup_time": "09:00:00",
         "drop": "Surabaya Airport Terminal 1 JT 910",
         "drop_time": "17:05:00",
         "special_requirements_present": false
@@ -1089,11 +1089,11 @@
       "booking_ref": "JVTO-3811",
       "status": "booked",
       "travel_date_start": "2026-09-27",
-      "travel_date_end": "2026-09-29",
+      "travel_date_end": "2026-09-30",
       "total_pax": 2,
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": null,
+        "pickup": "Surabaya Airport Terminal 2 ",
+        "pickup_time": "14:20:00",
         "drop": "Ketapang port",
         "drop_time": "10:00:00",
         "special_requirements_present": false
@@ -1561,6 +1561,21 @@
         "pickup_time": "21:30:00",
         "drop": "Surabaya Airport Terminal 1 ID6575",
         "drop_time": "19:15:00",
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3871,
+      "booking_ref": "JVTO-3871",
+      "status": "booked",
+      "travel_date_start": "2026-10-18",
+      "travel_date_end": "2026-10-20",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "",
+        "pickup_time": null,
+        "drop": "Kokoon Hotel Surabaya",
+        "drop_time": null,
         "special_requirements_present": false
       }
     }
