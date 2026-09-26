@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 345,
-  "lastSynced": "2026-09-19",
+  "nextId": 348,
+  "lastSynced": "2026-09-26",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -6734,6 +6734,143 @@
       },
       "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2pOVFZtMDVVbmhZYlcxbFZWWmxWRmx4TkZJMk1GRRAB",
       "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqkXeTiUFmjXShUH9Qksj_rwidyCXhPiaELNgccBkkvbT6v_BiPAYMp1Ur9fMpqbCc833Th_Ng",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": []
+    },
+    {
+      "id": 345,
+      "platform": "Google",
+      "customerName": "Cherry",
+      "date": "2026-09-26",
+      "star": 5,
+      "review": "⭐⭐⭐⭐⭐ Excellent East Java Tour with JVTO\n\nWe had a wonderful experience with JVTO on our 3N4D East Java tour. Everything was well organized, and we felt very well taken care of throughout the trip.\n\nA special thank you to our guide, Boy, who was friendly, helpful, knowledgeable, and always made sure we were comfortable and enjoying the experience. Boy was very attentive and made the whole trip smooth and enjoyable.\n\nWe also really appreciated our driver,Joyo,, who was safe, reliable, and professional throughout the journey.\n\nOverall, we had a fantastic experience with JVTO and would definitely recommend them to anyone planning a trip to East Java. Thank you, Boy, Joyo and JVTO, for a memorable trip! 🌟",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-09-26T06:00:16.492Z",
+        "count": 7,
+        "items": [
+          {
+            "id": "AbFvOqlZAOLQINl1qVUtcVskV8CQrJnmVQWh0qa70ll0lABGoa7A6N_xwr9DoMYv3NKpIPYAx5ss-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOHmb0P2AYRg9BzlR-gFTDIjHG5yKhEFfi9L6Uxd1K4pY2I_g3JO7wh6Ohc97XUtCbUVQXzvbvhzKWtwQ53PlQrP08oy0EGvwj-ijhuZilSVWYEVjGKLMfglZ3iR5KNFk8MHsVuF3sZmtI=k-no",
+            "thumbnailLabel": "Stargazing at mountain lookout",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqlZAOLQINl1qVUtcVskV8CQrJnmVQWh0qa70ll0lABGoa7A6N_xwr9DoMYv3NKpIPYAx5ss-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMkJ08cNPz3wVdQxszVbn6SOCgCKg4I2NkPSdSxNdjGk5KFtYmdcDGgrHvsLlSTQXv98aWnZKHUahV6yX6yrO1SvgeP-Nz4ez2CqrlitNGfr2uRk_c6b9dYbkSdT9tWsq-YqhOfMut3Oag=k-no",
+            "thumbnailLabel": "Riding ATV toward Semeru volcano",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqlZAOLQINl1qVUtcVskV8CQrJnmVQWh0qa70ll0lABGoa7A6N_xwr9DoMYv3NKpIPYAx5ss-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPrNdG_jcBLGhMMDHYxCzxuv-h9zzglRN-bI4RtQKh5O9PkTK2ptcaD0-3vGL6EbZYTymGsF5L0hHQgBuQRPtAVM0rHq4XLgxhXTiUYLnX7GYUiVVYolbMNfCeG_J3QOvV9hyX8naSj0zvY=k-no",
+            "thumbnailLabel": "Sunrise view from hiking trail",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqlZAOLQINl1qVUtcVskV8CQrJnmVQWh0qa70ll0lABGoa7A6N_xwr9DoMYv3NKpIPYAx5ss-4",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNPSQJN03fLaGhjWZBS-nuqcGRirPn8L36o1hjfud8W66Wz38xCsY-svguFuyethMTJkXw_ndu2G9g5R_BUH7q0qK-HveKXCJ3KzT4f1MtPFaGN7M0nXQCj4AXemz19amGFZNTdYkpo3Zlc=k-no",
+            "thumbnailLabel": "Off-road jeep tour experience",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqlZAOLQINl1qVUtcVskV8CQrJnmVQWh0qa70ll0lABGoa7A6N_xwr9DoMYv3NKpIPYAx5ss-5",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmORuHyCRV0_AehPYb4rNc3SOtJzsCHxTN70-jT8ONh_bXHesIhYpUQ94Nav0chq7aJjM0d_rV34YMD3TF9a8fAx6_Yz7d0IqhjWvhpbSDqXVmdM2HhHoeHOTPq5piNNfHZaNOgnoQNcHUnN=k-no",
+            "thumbnailLabel": "Sunrise view of Mount Bromo",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqlZAOLQINl1qVUtcVskV8CQrJnmVQWh0qa70ll0lABGoa7A6N_xwr9DoMYv3NKpIPYAx5ss-6",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOsFT8id7YvthJkfFXCOfwprX4B-BXe6NmZI3OVcWgRRc6ZW-aLNTsTkekGfs8Mxfr1qVw452hYZeEW7xKFh7LpS4sSbIXTyOM8410m7Xk5EHjjXMvSK7JFbtvpmBXSr3deOZt4ZpkmGPaI=k-no",
+            "thumbnailLabel": "Active volcano crater with steam",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqlZAOLQINl1qVUtcVskV8CQrJnmVQWh0qa70ll0lABGoa7A6N_xwr9DoMYv3NKpIPYAx5ss-7",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNNNDeJxXZj9R3ZefKMAMVZ3t_gPJwArJFKwByMbWWawRn_y6wujKnSgKv4jr04rOGiOCa0XFD41HH2P7yUgGkHtfZwRDu8JH2xLsq1acfMOjGBP2S93GTco6QJVe8G9sFELAWbRFx7tLjQ=k-no",
+            "thumbnailLabel": "Waterfall hiking trail excursion",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2tKTVVHRXpia0ZmUTBGc1RteFRXa0ZVWDIxdWNrRRAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqlZAOLQINl1qVUtcVskV8CQrJnmVQWh0qa70ll0lABGoa7A6N_xwr9DoMYv3NKpIPYAx5ss",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "joyo",
+        "boy"
+      ]
+    },
+    {
+      "id": 346,
+      "platform": "Google",
+      "customerName": "marzuka",
+      "date": "2026-09-25",
+      "star": 5,
+      "review": "Had the best 4d3n tour experience in East Java. Our tour guide EGY was the absolute best. He was super down to earth and recommended additional places for us to explore and ensured we were safe while having fun throughout the entire trip! He made sure we were comfortable and drove us throughout the entire trip while enriching us with the history of Java and the mountains we would be visiting. Definitely recommend this tour and would personally recommend EGY to be your tour guide. THANK YOU SM JVOT N EGY 🙏🏽❤️",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-09-26T06:00:16.492Z",
+        "count": 3,
+        "items": [
+          {
+            "id": "AbFvOqkjB0khVxXvX199SA3M_jmxrSV7TWF9Fisn0t0s9j_5EE_6kB0hTd6t2IekGMI1F7AlgTJIhQ-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNrTqFC5AVpjZSB8xXd3VmKRtANOEomzr24RL4B5Ul4aa2iePb8LsGjeNp-UnoVhg8GwrX5HVBa6sp-TKKCbqVD4qpuuYI4XwSA-xT6oI-hardV9QzkwFDjV_Y1Frzd8tTqA6sHAaEdvS4=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqkjB0khVxXvX199SA3M_jmxrSV7TWF9Fisn0t0s9j_5EE_6kB0hTd6t2IekGMI1F7AlgTJIhQ-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMjkAk1iOyppwX42Vt5QOZofKsPWdsXpgKs-UXbJnCfD9zczL8-8lOtxL3aWQsh8js_lwHhw9s2KOxBBETBZX89XtZDA5Hwpp-aUfVqoRwdwqT26b_Jr5wxr542LhHIEq6q9DP-_yKpg6s=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqkjB0khVxXvX199SA3M_jmxrSV7TWF9Fisn0t0s9j_5EE_6kB0hTd6t2IekGMI1F7AlgTJIhQ-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMSz2Av3lkyOKhEvc1L5DywixNTDjVdgqAnd1OWvf2b-S9qEqFUHFERmAe0VAEXntJEcSqA1FIi44o3UU5Tiup2AtiP5iAy5y2LO5evbuuVceIcOBEhWrb9FHVirsYCdheyERm1XjkLje0=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT21wVGVtTlBURFZOYkZKR1dXWXlZMlpDYlMxV04yYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqkjB0khVxXvX199SA3M_jmxrSV7TWF9Fisn0t0s9j_5EE_6kB0hTd6t2IekGMI1F7AlgTJIhQ",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": []
+    },
+    {
+      "id": 347,
+      "platform": "Google",
+      "customerName": "Alexey Timofeev",
+      "date": "2026-09-25",
+      "star": 5,
+      "review": "(Translated by Google) Very good service. Excellent guide. Despite the difficulty with fires in the volcanic area, we were able to change the program to suit our preferences.\n\n(Original)\nОчень хороший сервис. Отличный гид. Несмотря на сложность с пожароми в районе вулканов нам удалось изменить программу в соответствии нашими предпочтениями",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2pjd2NISlVZMWd4VTB4dk1Vb3RaSFJhZFZKWFExRRAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnSA_0y5J5Yeq-BXN6oE5KRRjyurmSyvLPlQHDO5J7uqF2V_5qzV1KaiVfv4eV4q3LcJL_ydQ",
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
