@@ -8544,13 +8544,13 @@
     {
       "bookingId": 3796,
       "bookingCode": "JVTO-3796",
-      "packageName": "3 Day Bromo, Madakaripura Waterfall & Ijen Overland from Surabaya to Bali",
+      "packageName": "2 Day Bromo Sunrise Adventure from Surabaya",
       "tripDate": {
         "start_ymd": "2026-09-27",
-        "end_ymd": "2026-09-29",
+        "end_ymd": "2026-09-28",
         "start": "27 Sep 26",
-        "end": "29 Sep 26",
-        "days": "Sun - Tue"
+        "end": "28 Sep 26",
+        "days": "Sun - Mon"
       },
       "pickup": {
         "meetingPoint": "Surabaya Airport",
@@ -8561,12 +8561,12 @@
         "complete": true
       },
       "dropoff": {
-        "dropPoint": "Others",
-        "arrival": null,
-        "value": "Ketapang port",
-        "time": "10:00",
-        "text": "Ketapang port",
-        "complete": true
+        "dropPoint": "Surabaya Airport",
+        "arrival": "Terminal 1",
+        "value": "",
+        "time": "13:35",
+        "text": "Surabaya Airport Terminal 1 ",
+        "complete": false
       },
       "itinerary": [
         {
@@ -8580,18 +8580,10 @@
         {
           "day": 2,
           "date": "28 Sep 2026",
-          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bondowoso",
-          "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
+          "itinerary": "Bromo Sunrise - Surabaya Airport",
+          "activity": "Bromo Sunrise Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
-        },
-        {
-          "day": 3,
-          "date": "29 Sep 2026",
-          "itinerary": "Ijen Crater - Ketapang - Bali",
-          "activity": "Ijen Crater Hike",
-          "destination_id": 2,
-          "destination": "Mount Ijen"
         }
       ],
       "hotels": [
@@ -8600,22 +8592,16 @@
           "checkIn": "27 Sep 2026",
           "hotelId": 17,
           "hotel": "Jiwa Jawa Bromo",
-          "rooms": [],
-          "meals": []
-        },
-        {
-          "day": 2,
-          "checkIn": "28 Sep 2026",
-          "hotelId": 72,
-          "hotel": "Bobocabin Ijen",
           "rooms": [
             {
-              "roomId": 274,
-              "roomName": "By client",
-              "quantity": 1
+              "roomId": 53,
+              "roomName": "Double",
+              "quantity": 2
             }
           ],
-          "meals": []
+          "meals": [
+            "Breakfast"
+          ]
         }
       ],
       "tshirt": {
@@ -8636,13 +8622,13 @@
         "Ertiga"
       ],
       "payment": {
-        "invoiceTotal": 8313000,
+        "invoiceTotal": 6700000,
         "paid": 1965000,
-        "balance": 6348000
+        "balance": 4735000
       },
       "readiness": {
         "hasPickup": true,
-        "hasDropoff": true,
+        "hasDropoff": false,
         "hasHotels": true,
         "balanceStatus": "balance_due"
       }
@@ -9339,11 +9325,11 @@
       },
       "pickup": {
         "meetingPoint": "Surabaya Airport",
-        "arrival": "Terminal 2",
-        "value": "",
+        "arrival": "Terminal 1",
+        "value": "IU2725",
         "time": "14:20",
-        "text": "Surabaya Airport Terminal 2 ",
-        "complete": false
+        "text": "Surabaya Airport Terminal 1 IU2725",
+        "complete": true
       },
       "dropoff": {
         "dropPoint": "Others",
@@ -9461,7 +9447,7 @@
         "balance": 1960000
       },
       "readiness": {
-        "hasPickup": false,
+        "hasPickup": true,
         "hasDropoff": true,
         "hasHotels": true,
         "balanceStatus": "balance_due"
@@ -13142,6 +13128,121 @@
       "readiness": {
         "hasPickup": false,
         "hasDropoff": true,
+        "hasHotels": true,
+        "balanceStatus": "balance_due"
+      }
+    },
+    {
+      "bookingId": 3872,
+      "bookingCode": "KLOOK-3872",
+      "packageName": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+      "tripDate": {
+        "start_ymd": "2026-10-17",
+        "end_ymd": "2026-10-19",
+        "start": "17 Oct 26",
+        "end": "19 Oct 26",
+        "days": "Sat - Mon"
+      },
+      "pickup": {
+        "meetingPoint": "Others",
+        "arrival": null,
+        "value": "Hotel Sinar 1",
+        "time": "07:00",
+        "text": "Hotel Sinar 1",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "Others",
+        "arrival": null,
+        "value": "",
+        "time": "07:00",
+        "text": "",
+        "complete": false
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "17 Oct 2026",
+          "itinerary": "A warm welcome to Surabaya",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "18 Oct 2026",
+          "itinerary": "First stop: Ijen Crater",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
+        },
+        {
+          "day": 3,
+          "date": "19 Oct 2026",
+          "itinerary": "From the Majestic Bromo Sunrise to the Hidden Madakaripura Waterfall",
+          "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "17 Oct 2026",
+          "hotelId": 1,
+          "hotel": "Baratha Hotel and Resto",
+          "rooms": [
+            {
+              "roomId": 43,
+              "roomName": "Apartment",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast",
+            "Dinner"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "18 Oct 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 24,
+              "roomName": "Double",
+              "quantity": 2
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 0,
+          "m": 0,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [],
+      "payment": {
+        "invoiceTotal": 10320000,
+        "paid": 0,
+        "balance": 10320000
+      },
+      "readiness": {
+        "hasPickup": true,
+        "hasDropoff": false,
         "hasHotels": true,
         "balanceStatus": "balance_due"
       }

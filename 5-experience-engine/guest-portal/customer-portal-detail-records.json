@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-09-26T05:38:11.331Z",
+  "generated_at": "2026-09-27T05:54:34.001Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
-  "record_count": 105,
+  "record_count": 106,
   "records": [
     {
       "booking_id": 1622,
@@ -10218,18 +10218,18 @@
       "portal_record_id": "portal_967ffca7cda2036f",
       "privacy": "Customer name, customer id, portal slug, payment links, uploaded proofs, media URLs, and payment references are excluded from this active file. Exception: the free-text itinerary activity field (itinerary_days[].activity_text) is operational text entered by ops staff and may contain coordination details such as passenger names or flight numbers/times; unlike the structured fields, it is not guaranteed to be PII-free.",
       "product": {
-        "package_name": "3 Day Bromo, Madakaripura Waterfall & Ijen Overland from Surabaya to Bali",
-        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
-        "duration": "3D 2N",
+        "package_name": "2 Day Bromo Sunrise Adventure from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n",
+        "duration": "2D 1N",
         "travel_date_start": "2026-09-27",
-        "travel_date_end": "2026-09-29",
+        "travel_date_end": "2026-09-28",
         "total_pax": 3
       },
       "logistics": {
         "pickup": "Surabaya Airport Terminal 1 IU725",
         "pickup_time": "19:10:00",
-        "drop": "Ketapang port",
-        "drop_time": "10:00:00",
+        "drop": "Surabaya Airport Terminal 1 ",
+        "drop_time": "13:35:00",
         "special_requirements_present": false
       },
       "tshirt_sizes": {
@@ -10245,53 +10245,34 @@
           "day": 1,
           "title": "Day 1",
           "itinerary": "Surabaya Airport - Bromo Area",
-          "activity_text": "Your Bromo and Ijen adventure begins as we greet you at Surabaya Airport, with an early pick-up (best before noon). From there, we’ll embark on a 3-hour scenic drive to the iconic Cemoro Lawang, the gateway to the Bromo Area. Along the way, enjoy the changing landscapes of East Java as we make our way to the hotel. Upon arrival at your hotel, Joglo Kecombrang Bromo, you’ll have time to rest and take in the quiet beauty of the surroundings. Prepare for the exciting days ahead as you settle in for a peaceful evening."
+          "activity_text": "Journey to the Highlands - From Surabaya to Cemoro Lawang"
         },
         {
           "day": 2,
           "title": "Day 2",
-          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Bondowoso",
-          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim- Whispering Sands) - Breakfast and Shower - check out - continue to Madakaripura waterfall - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
-        },
-        {
-          "day": 3,
-          "title": "Day 3",
-          "itinerary": "Ijen Crater - Ketapang - Bali",
-          "activity_text": "Depart from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - check out hotel - depart to Ketapang - take ferry to Gilimanuk Harbour - End Program."
+          "itinerary": "Bromo Sunrise - Surabaya Airport",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - Transfer to Surabaya Airport - End program"
         }
       ],
       "accommodations": [
         {
           "day": 1,
           "name": "Jiwa Jawa Bromo",
-          "rooms": "",
-          "banner_present": true
-        },
-        {
-          "day": 2,
-          "name": "Bobocabin Ijen",
-          "rooms": "By client (1)",
+          "rooms": "Double (2)",
           "banner_present": true
         }
       ],
       "addons": [
         {
-          "id": 775,
+          "id": 841,
           "name": "Refund Hotel",
           "qty": 1,
-          "price": -1512000,
-          "subtotal": -1512000
+          "price": -950000,
+          "subtotal": -950000
         }
       ],
       "crews": {
-        "guides": [
-          {
-            "id": 3,
-            "name": "Anjas",
-            "role": "Ijen Guide",
-            "photo_present": true
-          }
-        ],
+        "guides": [],
         "drivers": [
           {
             "id": 1,
@@ -10310,10 +10291,10 @@
         }
       ],
       "finance": {
-        "grand_total": 8313000,
-        "total_addons": -1512000,
+        "grand_total": 6700000,
+        "total_addons": -950000,
         "dp_amount": 1965000,
-        "balance": 6348000,
+        "balance": 4735000,
         "paid_amount": 1965000,
         "due_date": "2026-08-24 00:00:00",
         "initial_payment_method": "cc",
@@ -11159,7 +11140,7 @@
         "total_pax": 2
       },
       "logistics": {
-        "pickup": "Surabaya Airport Terminal 2 ",
+        "pickup": "Surabaya Airport Terminal 1 IU2725",
         "pickup_time": "14:20:00",
         "drop": "Ketapang port",
         "drop_time": "10:00:00",
@@ -15801,6 +15782,131 @@
         "total_addons": 0,
         "dp_amount": 0,
         "balance": 6200000,
+        "paid_amount": 0,
+        "due_date": null,
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": []
+      },
+      "portal_content": {
+        "faq_categories": [
+          "Pre-Tour Information",
+          "During Tour Information",
+          "Activity-Based Information"
+        ],
+        "packing_categories": [
+          "Travel Documents",
+          "Clothing for Varied Climates",
+          "Footwear Essentials",
+          "Health & Safety Priorities",
+          "Must-Have Gear",
+          "Photography Gear",
+          "New Medical Check-Up Requirement",
+          "Personal Expenses"
+        ],
+        "essential_checklist": [
+          {
+            "item": "Valid passport with 6+ months validity",
+            "checked": false
+          },
+          {
+            "item": "Travel insurance purchased",
+            "checked": false
+          },
+          {
+            "item": "Warm clothing for mountain weather (2-5°C)",
+            "checked": false
+          }
+        ],
+        "media_link_present": false
+      }
+    },
+    {
+      "booking_id": 3872,
+      "booking_ref": "JVTO-3872",
+      "booking_code": "JVR/029/10/26",
+      "channel": "KLOOK",
+      "status": "booked",
+      "portal_record_id": "portal_ed5ae997beada722",
+      "privacy": "Customer name, customer id, portal slug, payment links, uploaded proofs, media URLs, and payment references are excluded from this active file. Exception: the free-text itinerary activity field (itinerary_days[].activity_text) is operational text entered by ops staff and may contain coordination details such as passenger names or flight numbers/times; unlike the structured fields, it is not guaranteed to be PII-free.",
+      "product": {
+        "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+        "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-10-17",
+        "travel_date_end": "2026-10-19",
+        "total_pax": 4
+      },
+      "logistics": {
+        "pickup": "Hotel Sinar 1",
+        "pickup_time": null,
+        "drop": "",
+        "drop_time": null,
+        "special_requirements_present": false
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "itinerary_days": [
+        {
+          "day": 1,
+          "title": "Day 1",
+          "itinerary": "A warm welcome to Surabaya",
+          "activity_text": "<p>Pickup from Surabaya</p><p>Tour package bromo and ijen started with picked you up at Surabaya Airport your arrival time ( it will be better before 12 pm ) and then transfer out to hotel in Bondowoso (approx. 5 hrs) including stop at local restaurant along the way to having lunch with on own expenses.</p>"
+        },
+        {
+          "day": 2,
+          "title": "Day 2",
+          "itinerary": "First stop: Ijen Crater",
+          "activity_text": "<p>Exploring the stunning Ijen Crater</p><p>journey begins at midnight with a drive to Paltuding, the gateway to the Ijen Crater. After a 1 to 1.5-hour trek, we’ll reach the crater rim, where the breathtaking turquoise sulfuric lake awaits. Witness the incredible efforts of sulfur miners braving the harsh conditions and marvel at the sunrise over this surreal volcanic landscape—a moment you won’t forget.</p><p><br></p><p>#next-stop#</p><p>Lunch and onward to Bromo</p><p>After descending, we’ll return to the hotel to freshen up, check out, and enjoy a hearty lunch. Then, we’ll embark on a scenic 3.5-hour drive to the Bromo area, where you’ll settle in for the night, ready for tomorrow’s adventures.</p>"
+        },
+        {
+          "day": 3,
+          "title": "Day 3",
+          "itinerary": "From the Majestic Bromo Sunrise to the Hidden Madakaripura Waterfall",
+          "activity_text": "<p>Bromo: A sunrise like no other</p><p>Our adventure begins at 2:00 AM, as we head out to witness the dazzling Milky Way and the unforgettable sunrise over Mount Bromo. The caldera’s flat sea of volcanic sand gives way to the striking silhouettes of Mount Batok, the smoking Mount Bromo, and in the distance, the majestic Mount Semeru—the tallest and most active volcano in Java.</p><p>After soaking in the sunrise, we’ll ride across the iconic Sand Sea in a 4WD to Poten, a serene Tenggerese Hindu temple at the base of Mount Bromo. From here, you can either trek 3 km or opt for a pony ride to reach the foot of Mount Bromo. A short climb up 253 steps will bring you to the crater rim, where you’ll stand in awe of the volcano’s raw power and beauty.</p><p><br></p><p>#next-stop#</p><p>Madakaripura Waterfall and the journey back</p><p>Next, we drive an hour to the stunning Madakaripura Waterfall. A short 30-minute trek, guided by a local expert, leads us to this enchanting natural wonder hidden amidst towering cliffs. Don’t forget your slippers—you’ll be wading through shallow streams!</p><p>After the waterfall, we’ll begin the scenic 4-hour journey back to your hotel or the airport in Surabaya, marking the end of our unforgettable program.</p><p>(Please note: Ensure your flight departs after 7 PM on day 3.)</p>"
+        }
+      ],
+      "accommodations": [
+        {
+          "day": 1,
+          "name": "Baratha Hotel and Resto",
+          "rooms": "Apartment (1)",
+          "banner_present": true
+        },
+        {
+          "day": 2,
+          "name": "Joglo Kecombrang Bromo",
+          "rooms": "Double (2)",
+          "banner_present": true
+        }
+      ],
+      "addons": [],
+      "crews": {
+        "guides": [],
+        "drivers": []
+      },
+      "vehicles": [
+        {
+          "name": "Hiace Commuter",
+          "capacity": "4 - 0 pax",
+          "banner_present": true,
+          "interior_image_count": 1
+        }
+      ],
+      "finance": {
+        "grand_total": 10320000,
+        "total_addons": 0,
+        "dp_amount": 0,
+        "balance": 10320000,
         "paid_amount": 0,
         "due_date": null,
         "initial_payment_method": "pay later",
