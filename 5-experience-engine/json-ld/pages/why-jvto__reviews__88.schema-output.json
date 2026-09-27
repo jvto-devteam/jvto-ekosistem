@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/88",
   "domain": "why-jvto",
   "slug": "reviews/88",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/88#product",
-        "@type": "Product",
-        "name": "Java Volcano Tour Package",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/88#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/88",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Logan Shay"
+        },
+        "reviewBody": "It was a safe and fun trip all around! Gufron and Joyo were both amazing and helpful. They were both great people to commit with. I also like that Gufron explained each trek before we did it, which helped us be prepared. Great for foreigners and people wanting a safe trip!",
+        "datePublished": "2026-06-05",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-88",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Logan Shay"
-          },
-          "reviewBody": "It was a safe and fun trip all around! Gufron and Joyo were both amazing and helpful. They were both great people to commit with. I also like that Gufron explained each trek before we did it, which helped us be prepared. Great for foreigners and people wanting a safe trip!",
-          "datePublished": "2026-06-05",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/88#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/88#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

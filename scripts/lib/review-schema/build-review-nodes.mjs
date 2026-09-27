@@ -148,31 +148,32 @@ export function promoteFirstPlatformPublisher(nodes, reviews) {
 }
 
 /**
- * Flat top-level `Review` nodes for the hub page
- * (why-jvto__reviews.schema-output.json), one per eligible review record — mirrors
- * jvto-web's now-removed buildIndividualReviewSchemas()
- * (src/lib/schemas/buildWhyJvtoSchemas.ts) in shape, including the same eligibility
- * filter jvto-web's getReviewsForSchema() used to apply upstream (star is a number
- * >= 1, platform is one of the three tracked platforms, review text is non-empty).
+ * One `ItemList` for the hub page (why-jvto__reviews.schema-output.json) pointing at
+ * every review's own detail page, newest first.
+ *
+ * Until 2026-09-27 the hub carried one full `Review` node per record (~229 of them,
+ * each with author, rating, body and publisher) — a very large graph on a single
+ * page, and the same reviews were published again on their detail pages. The full
+ * Review now lives only on /why-jvto/reviews/<id>; the hub lists where to find it.
+ * Every record has a detail page (writeDetailFile runs for all of them), so the list
+ * is not eligibility-filtered.
  */
-export function buildHubReviewNodes(reviews, { baseUrl = BASE_URL, crewRoster } = {}) {
-  const pageUrl = `${baseUrl}${HUB_ROUTE}`;
-  return reviews.filter(isHubEligible).map((review) => ({
-    "@id": `${baseUrl}/#review-${review.id}`,
-    "@type": "Review",
-    author: { "@type": "Person", name: review.customerName },
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: String(review.star),
-      bestRating: "5",
-      worstRating: "1",
-    },
-    reviewBody: review.review,
-    datePublished: review.date,
-    ...(publicReviewUrl(review) ? { url: publicReviewUrl(review) } : {}),
-    itemReviewed: resolveItemReviewed(review, { baseUrl, crewRoster }),
-    publisher: platformPublisherNode(review.platform, pageUrl),
-  }));
+export function buildHubReviewItemList(reviews, { baseUrl = BASE_URL } = {}) {
+  const ordered = [...reviews]
+    .filter((review) => review && review.id !== undefined && review.id !== null)
+    .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")) || Number(b.id) - Number(a.id));
+  return {
+    "@id": `${baseUrl}${HUB_ROUTE}#review-index`,
+    "@type": "ItemList",
+    name: "JVTO guest reviews",
+    numberOfItems: ordered.length,
+    itemListOrder: "https://schema.org/ItemListOrderDescending",
+    itemListElement: ordered.map((review, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${baseUrl}${HUB_ROUTE}/${review.id}`,
+    })),
+  };
 }
 
 /**
@@ -236,60 +237,38 @@ function publicReviewUrl(review) {
   return candidate;
 }
 
-function packageUrlFor(slug, { baseUrl = BASE_URL } = {}) {
-  if (!slug) return `${baseUrl}/tours`;
-  return slug.startsWith("tours/") ? `${baseUrl}/${slug}` : `${baseUrl}/tours/${slug}`;
-}
-
 /**
- * `Product` node with a nested `Review` for one individual review detail page
- * (why-jvto__reviews__<id>.schema-output.json, route /why-jvto/reviews/<id>) —
- * mirrors the shape jvto-web's why-jvto/reviews/[id]/page.tsx built inline before
- * this migration, plus two additions the design spec calls for explicitly: an @id
- * on the nested Review (`#review-<id>`) and an itemReviewed (see resolveItemReviewed:
- * the one crew member the review names, else ORG_ID — safe for ORG_ID because the
- * caller always puts the Organization node in the same file's @graph, see
- * generate-review-schema.mjs).
+ * Top-level `Review` node for one review detail page
+ * (why-jvto__reviews__<id>.schema-output.json, route /why-jvto/reviews/<id>).
  *
- * `review.id` is preserved verbatim from reviews.json (see that file's `_comment`)
- * — never renumber it, it is baked into the live #review-{id} @id and the
- * /why-jvto/reviews/{id} URL already. Called unconditionally for every record in
- * reviews.json — unlike the hub, this is not filtered by platform/star/review-text
- * eligibility, because the [id] page looks reviews up by id directly.
+ * Until 2026-09-27 this was a `Product` (named after the package) with the Review
+ * nested inside it. The page is about one review, not a product, so the Review is
+ * now the page's own node and jvto-web points WebPage.mainEntity at it. Its @id is
+ * page-scoped (`<detailUrl>#review`); the hub no longer carries a copy to agree with.
  *
- * The nested Review here shares its `@id` (`#review-{id}`) with the hub's flat
- * Review node for the same record, so the two representations are reconciled to
- * agree on every field: `datePublished` uses the same raw `review.date` string
- * (not re-derived through `Date#toISOString`), and `publisher` points at the
- * actual review platform via `platformPublisherNode` (not at ORG_ID — JVTO is
- * never the publisher of a review of itself). `reviewBody` is omitted entirely
- * (not emitted as `""`) when the record has no review text, so an empty record
- * doesn't get asserted as reviewed content.
+ * itemReviewed: see resolveItemReviewed (the one crew member the review names, else
+ * ORG_ID — safe because the caller puts the Organization reference in the same
+ * file's @graph). publisher: the actual review platform, never JVTO. reviewBody is
+ * omitted (not "") when the record has no text. Called for every record in
+ * reviews.json — the [id] page looks reviews up by id directly.
  */
-export function buildReviewDetailProductNode(review, { baseUrl = BASE_URL, crewRoster } = {}) {
-  const packageName = review.packageName ?? "Java Volcano Tour Package";
+export function buildReviewDetailReviewNode(review, { baseUrl = BASE_URL, crewRoster } = {}) {
   const detailUrl = `${baseUrl}${HUB_ROUTE}/${review.id}`;
   return {
-    "@id": `${detailUrl}#product`,
-    "@type": "Product",
-    name: packageName,
-    brand: { "@id": ORG_ID },
-    url: packageUrlFor(review.packageSlug, { baseUrl }),
-    review: {
-      "@type": "Review",
-      "@id": `${baseUrl}/#review-${review.id}`,
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: sanitizeStar(review.star),
-        bestRating: 5,
-        worstRating: 1,
-      },
-      author: { "@type": "Person", name: review.customerName },
-      ...(review.review ? { reviewBody: review.review } : {}),
-      datePublished: review.date,
-      itemReviewed: resolveItemReviewed(review, { baseUrl, crewRoster }),
-      publisher: platformPublisherNodeFull(review.platform, detailUrl),
+    "@type": "Review",
+    "@id": `${detailUrl}#review`,
+    url: detailUrl,
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: sanitizeStar(review.star),
+      bestRating: 5,
+      worstRating: 1,
     },
+    author: { "@type": "Person", name: review.customerName },
+    ...(review.review ? { reviewBody: review.review } : {}),
+    datePublished: review.date,
+    itemReviewed: resolveItemReviewed(review, { baseUrl, crewRoster }),
+    publisher: platformPublisherNodeFull(review.platform, detailUrl),
   };
 }
 

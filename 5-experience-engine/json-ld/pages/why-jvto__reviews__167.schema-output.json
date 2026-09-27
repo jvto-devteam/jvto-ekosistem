@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/167",
   "domain": "why-jvto",
   "slug": "reviews/167",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/167#product",
-        "@type": "Product",
-        "name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/167#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/167",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "建中（漁人）"
+        },
+        "reviewBody": "(Translated by Google) I was delighted to participate in the meticulously planned 9-day, 8-night itinerary by JVTO Java Volcano Tours. From the initial itinerary consultation, to the professional guide's explanations, to the impeccable transportation and accommodation arrangements, to the breathtaking volcanic landscapes, every detail showcased the team's dedication and professionalism.\\nThis trip left us with unforgettable and wonderful memories.\\n\\n(Original)\\n非常開心參加由 JVTO爪哇火山旅遊公司為我們精心規劃的行程。這趟旅程是9天8夜的客製化行程。由最初的行程溝通，到專業的導覽解說、再來完善的交通、住宿安排，到震撼人心的火山景觀，每一個細節都展現出團隊的用心與專業。\\n這次旅程留下難以忘懷的美好回憶。",
+        "datePublished": "2025-10-13",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-167",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "建中（漁人）"
-          },
-          "reviewBody": "(Translated by Google) I was delighted to participate in the meticulously planned 9-day, 8-night itinerary by JVTO Java Volcano Tours. From the initial itinerary consultation, to the professional guide's explanations, to the impeccable transportation and accommodation arrangements, to the breathtaking volcanic landscapes, every detail showcased the team's dedication and professionalism.\\nThis trip left us with unforgettable and wonderful memories.\\n\\n(Original)\\n非常開心參加由 JVTO爪哇火山旅遊公司為我們精心規劃的行程。這趟旅程是9天8夜的客製化行程。由最初的行程溝通，到專業的導覽解說、再來完善的交通、住宿安排，到震撼人心的火山景觀，每一個細節都展現出團隊的用心與專業。\\n這次旅程留下難以忘懷的美好回憶。",
-          "datePublished": "2025-10-13",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/167#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/167#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-26T06:00:17.123Z",
+  "generated_at": "2026-09-26T23:48:29.458Z",
   "route": "/why-jvto/reviews/340",
   "domain": "why-jvto",
   "slug": "reviews/340",
@@ -19,42 +19,34 @@
         "url": "https://javavolcano-touroperator.com"
       },
       {
-        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/340#product",
-        "@type": "Product",
-        "name": "Java Volcano Tour Package",
-        "brand": {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/340#review",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/340",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Shahirul Sukor"
+        },
+        "reviewBody": "We had an amazing experience with our driver, Abang Roni.\n\nDuring our 4D3N Surabaya trip, He was very friendly, helpful, and professional throughout the entire journey.\n\nHe went above and beyond to make sure we were comfortable and well taken care of. He even helped us take lots of photos, carried our belongings, assisted us whenever we needed help, and always made sure we were comfortable throughout the trip.\n\nHe was patient, accommodating, and always willing to help. His service really made our trip much more enjoyable and stress-free. We truly appreciate all the effort he put in to make our holiday memorable.\n\nHighly recommended if you’re looking for a reliable and caring driver in Surabaya! Thank you so much for taking such good care of us during our trip. 🙏😊\n\n5 stars service! Memang Mantap!",
+        "datePublished": "2026-09-10",
+        "itemReviewed": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "url": "https://javavolcano-touroperator.com/tours",
-        "review": {
-          "@type": "Review",
-          "@id": "https://javavolcano-touroperator.com/#review-340",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": 5,
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Shahirul Sukor"
-          },
-          "reviewBody": "We had an amazing experience with our driver, Abang Roni.\n\nDuring our 4D3N Surabaya trip, He was very friendly, helpful, and professional throughout the entire journey.\n\nHe went above and beyond to make sure we were comfortable and well taken care of. He even helped us take lots of photos, carried our belongings, assisted us whenever we needed help, and always made sure we were comfortable throughout the trip.\n\nHe was patient, accommodating, and always willing to help. His service really made our trip much more enjoyable and stress-free. We truly appreciate all the effort he put in to make our holiday memorable.\n\nHighly recommended if you’re looking for a reliable and caring driver in Surabaya! Thank you so much for taking such good care of us during our trip. 🙏😊\n\n5 stars service! Memang Mantap!",
-          "datePublished": "2026-09-10",
-          "itemReviewed": {
-            "@id": "https://javavolcano-touroperator.com/#organization"
-          },
-          "publisher": {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/340#platform-google",
-            "@type": "Organization",
-            "name": "Google"
-          }
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/340#platform-google",
+          "@type": "Organization",
+          "name": "Google"
         }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-09-26T06:00:17.123Z",
+    "generated_at": "2026-09-26T23:48:29.458Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],
