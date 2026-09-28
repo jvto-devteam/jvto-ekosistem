@@ -15,7 +15,7 @@ summary: "The mandatory Ijen health screening: real checks at your hotel, a BSrE
 
 ## What the Access Rule Is
 
-BBKSDA Jawa Timur — the government conservation agency responsible for the Kawah Ijen Natural Tourism Park — issued Surat Edaran SE.1658/K2/BIDTEK.1/KSA/9/2024 establishing health-certificate requirements for Ijen crater zone access.
+BBKSDA Jawa Timur — the government conservation agency responsible for the Kawah Ijen Natural Tourism Park — issued Surat Edaran SE.1658/K2/BIDTEK.1/KSA/9/2024 reopening Ijen crater zone access. The health-certificate requirement itself rests on a separate circular, SE.35/K2/BIDTEK.1/KSA/1/2024.
 
 **A health certificate is mandatory for every guest before Kawah Ijen crater entry, per BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024.** JVTO coordinates the mandatory clinic workflow under this regulation.
 
