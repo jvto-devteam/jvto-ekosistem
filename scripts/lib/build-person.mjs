@@ -58,7 +58,7 @@ function ktaToCredential(record, registry, route) {
   return {
     "@type": "EducationalOccupationalCredential",
     name: `HPWKI membership credential ${record.kta.id}`,
-    credentialCategory: record.kta.credentialType || "HPWKI membership credential",
+    credentialCategory: record.kta.credentialType || "HPWKI licence",
     recognizedBy:
       emitEntity(registry, record.kta.issuer || "HPWKI", route) ?? {
         "@type": "Organization",
