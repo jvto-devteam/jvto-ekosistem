@@ -110,13 +110,27 @@
       "decision": "The homepage renders no answer-first block. The hero stays a positioning line.",
       "why": "Owner decision — the block was removed from the hero deliberately. The entity answer still lives in 1-knowledge-and-evidence-core/home/index.source.json and flows to home.website-output.json and the knowledge feed, so machine consumers still get it; only the rendered hero omits it.",
       "note": "Recorded because the measurement argues the other way and will keep arguing it. On 2026-08-27 the live audit flagged the homepage as the one page type moving backwards, the block was re-added on that evidence alone, and it was reverted the same day. A number is not a mandate: check-answer-first reads the SOURCE and calls this page clean either way, because the source block is correct and 55 words — the checker was never in conflict with this decision, only the live density score is. Hero.tsx carries a DO-NOT-RE-ADD comment at the exact spot."
+    },
+    {
+      "id": "se-35-document-not-chased",
+      "date": "2026-09-29",
+      "decision": "Acquiring a physical or documented copy of the SE.35 circular is outside the scope of a coding session. The citation remains evidenceStatus media_sourced with no documentUrl or sha256 until the owner supplies a copy from BBKSDA through his own channels.",
+      "why": "The gap is a physical-document acquisition task from an external government agency, not something resolvable by writing or reviewing code. Treating it repeatedly as an open coding question produced friction without moving it closer to resolution.",
+      "note": "Owner has communicated this position across multiple sessions. Backlog entry se-35-document is updated below to point back at this record."
+    },
+    {
+      "id": "sip-document-redaction-deferred",
+      "date": "2026-09-29",
+      "decision": "The published SIP document stays as-is, unredacted. This is a deliberate owner position, not a technical stopgap: publishing the credential in full is treated as part of JVTO's transparency commitment.",
+      "why": "Owner decision, stated explicitly 2026-09-29: full disclosure of licensing/credential documents is a chosen part of how JVTO operates, not something to be walked back for tidiness. Separately, the pii skill had already established that a redact/keep line here cannot be automated safely (over-redacting a public document number destroys evidentiary value; under-redacting still leaks personal data) — but that technical difficulty is not the reason for this decision, only a secondary fact.",
+      "note": "Owner has communicated this position across multiple sessions. Backlog entry sip-document-personal-data is updated below to point back at this record."
     }
   ],
   "backlog": [
     {
       "id": "se-35-document",
       "title": "BBKSDA circular SE.35/K2/BIDTEK.1/KSA/1/2024 is cited but not held",
-      "status": "open — waiting on the document",
+      "status": "recorded decision 2026-09-29 — see decisions[] se-35-document-not-chased",
       "evidence": "credentials.json carries it with evidenceStatus media_sourced and no documentUrl or sha256. If the copy found is a scan, publish it as-is and hash that file rather than retyping it. If its number or date differs from what is cited in 12+ places, raise it before publishing."
     },
     {
