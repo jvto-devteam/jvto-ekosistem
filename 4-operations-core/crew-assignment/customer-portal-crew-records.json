@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-operations/customer-portal-crew-records-v1",
-  "generated_at": "2026-09-27T05:54:34.000Z",
+  "generated_at": "2026-09-28T05:59:27.298Z",
   "privacy": "Crew names and public-facing roles/photos-present flags are retained; crew phone numbers are not present in the source portal payload and are not stored.",
   "record_count": 106,
   "records": [
@@ -85,8 +85,22 @@
       "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
       "travel_date_start": "2026-10-02",
       "crews": {
-        "guides": [],
-        "drivers": []
+        "guides": [
+          {
+            "id": 68,
+            "name": "Boy",
+            "role": "Ijen Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": [
+          {
+            "id": 7,
+            "name": "Fredi",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
       }
     },
     {
@@ -1232,23 +1246,6 @@
       }
     },
     {
-      "booking_id": 3796,
-      "booking_ref": "JVTO-3796",
-      "package_name": "2 Day Bromo Sunrise Adventure from Surabaya",
-      "travel_date_start": "2026-09-27",
-      "crews": {
-        "guides": [],
-        "drivers": [
-          {
-            "id": 1,
-            "name": "Yandi",
-            "role": "Driver",
-            "photo_present": true
-          }
-        ]
-      }
-    },
-    {
       "booking_id": 3797,
       "booking_ref": "JVTO-3797",
       "package_name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
@@ -1842,6 +1839,16 @@
       "booking_id": 3872,
       "booking_ref": "JVTO-3872",
       "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+      "travel_date_start": "2026-10-17",
+      "crews": {
+        "guides": [],
+        "drivers": []
+      }
+    },
+    {
+      "booking_id": 3874,
+      "booking_ref": "JVTO-3874",
+      "package_name": "1 Day Bromo Midnight Experience from Surabaya",
       "travel_date_start": "2026-10-17",
       "crews": {
         "guides": [],

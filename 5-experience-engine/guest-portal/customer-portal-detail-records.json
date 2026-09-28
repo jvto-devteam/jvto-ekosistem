@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-09-27T05:54:34.001Z",
+  "generated_at": "2026-09-28T05:59:27.300Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
   "record_count": 106,
   "records": [
@@ -659,8 +659,22 @@
       ],
       "addons": [],
       "crews": {
-        "guides": [],
-        "drivers": []
+        "guides": [
+          {
+            "id": 68,
+            "name": "Boy",
+            "role": "Ijen Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": [
+          {
+            "id": 7,
+            "name": "Fredi",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
       },
       "vehicles": [
         {
@@ -1364,7 +1378,7 @@
         "due_date": "2026-05-28 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -10210,143 +10224,6 @@
       }
     },
     {
-      "booking_id": 3796,
-      "booking_ref": "JVTO-3796",
-      "booking_code": "JVR/065/09/26",
-      "channel": "JVTO",
-      "status": "booked",
-      "portal_record_id": "portal_967ffca7cda2036f",
-      "privacy": "Customer name, customer id, portal slug, payment links, uploaded proofs, media URLs, and payment references are excluded from this active file. Exception: the free-text itinerary activity field (itinerary_days[].activity_text) is operational text entered by ops staff and may contain coordination details such as passenger names or flight numbers/times; unlike the structured fields, it is not guaranteed to be PII-free.",
-      "product": {
-        "package_name": "2 Day Bromo Sunrise Adventure from Surabaya",
-        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n",
-        "duration": "2D 1N",
-        "travel_date_start": "2026-09-27",
-        "travel_date_end": "2026-09-28",
-        "total_pax": 3
-      },
-      "logistics": {
-        "pickup": "Surabaya Airport Terminal 1 IU725",
-        "pickup_time": "19:10:00",
-        "drop": "Surabaya Airport Terminal 1 ",
-        "drop_time": "13:35:00",
-        "special_requirements_present": false
-      },
-      "tshirt_sizes": {
-        "xs": 0,
-        "s": 1,
-        "m": 0,
-        "l": 1,
-        "xl": 1,
-        "xxl": 0
-      },
-      "itinerary_days": [
-        {
-          "day": 1,
-          "title": "Day 1",
-          "itinerary": "Surabaya Airport - Bromo Area",
-          "activity_text": "Journey to the Highlands - From Surabaya to Cemoro Lawang"
-        },
-        {
-          "day": 2,
-          "title": "Day 2",
-          "itinerary": "Bromo Sunrise - Surabaya Airport",
-          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - Transfer to Surabaya Airport - End program"
-        }
-      ],
-      "accommodations": [
-        {
-          "day": 1,
-          "name": "Jiwa Jawa Bromo",
-          "rooms": "Double (2)",
-          "banner_present": true
-        }
-      ],
-      "addons": [
-        {
-          "id": 841,
-          "name": "Refund Hotel",
-          "qty": 1,
-          "price": -950000,
-          "subtotal": -950000
-        }
-      ],
-      "crews": {
-        "guides": [],
-        "drivers": [
-          {
-            "id": 1,
-            "name": "Yandi",
-            "role": "Driver",
-            "photo_present": true
-          }
-        ]
-      },
-      "vehicles": [
-        {
-          "name": "MPV",
-          "capacity": "1 - 3 pax",
-          "banner_present": true,
-          "interior_image_count": 7
-        }
-      ],
-      "finance": {
-        "grand_total": 6700000,
-        "total_addons": -950000,
-        "dp_amount": 1965000,
-        "balance": 4735000,
-        "paid_amount": 1965000,
-        "due_date": "2026-08-24 00:00:00",
-        "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link_present": true,
-        "pending_upload_proof": false,
-        "uploaded_payment_proof_present": false,
-        "payment_history": [
-          {
-            "id": 881,
-            "nominal": 1965000,
-            "description": "Down Payment",
-            "method": "Debit/Credit Card",
-            "created_at": "2026-08-23 15:28:58",
-            "reference_present": true
-          }
-        ]
-      },
-      "portal_content": {
-        "faq_categories": [
-          "Pre-Tour Information",
-          "During Tour Information",
-          "Activity-Based Information"
-        ],
-        "packing_categories": [
-          "Travel Documents",
-          "Clothing for Varied Climates",
-          "Footwear Essentials",
-          "Health & Safety Priorities",
-          "Must-Have Gear",
-          "Photography Gear",
-          "New Medical Check-Up Requirement",
-          "Personal Expenses"
-        ],
-        "essential_checklist": [
-          {
-            "item": "Valid passport with 6+ months validity",
-            "checked": false
-          },
-          {
-            "item": "Travel insurance purchased",
-            "checked": false
-          },
-          {
-            "item": "Warm clothing for mountain weather (2-5°C)",
-            "checked": false
-          }
-        ],
-        "media_link_present": true
-      }
-    },
-    {
       "booking_id": 3797,
       "booking_ref": "JVTO-3797",
       "booking_code": "JVR/066/09/26",
@@ -15841,8 +15718,8 @@
         "total_pax": 4
       },
       "logistics": {
-        "pickup": "Hotel Sinar 1",
-        "pickup_time": null,
+        "pickup": "Surabaya Hotel  Hotel Sinar 1",
+        "pickup_time": "11:00:00",
         "drop": "",
         "drop_time": null,
         "special_requirements_present": false
@@ -15915,6 +15792,115 @@
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": []
+      },
+      "portal_content": {
+        "faq_categories": [
+          "Pre-Tour Information",
+          "During Tour Information",
+          "Activity-Based Information"
+        ],
+        "packing_categories": [
+          "Travel Documents",
+          "Clothing for Varied Climates",
+          "Footwear Essentials",
+          "Health & Safety Priorities",
+          "Must-Have Gear",
+          "Photography Gear",
+          "New Medical Check-Up Requirement",
+          "Personal Expenses"
+        ],
+        "essential_checklist": [
+          {
+            "item": "Valid passport with 6+ months validity",
+            "checked": false
+          },
+          {
+            "item": "Travel insurance purchased",
+            "checked": false
+          },
+          {
+            "item": "Warm clothing for mountain weather (2-5°C)",
+            "checked": false
+          }
+        ],
+        "media_link_present": false
+      }
+    },
+    {
+      "booking_id": 3874,
+      "booking_ref": "JVTO-3874",
+      "booking_code": "JVR/030/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "portal_record_id": "portal_c98de06c0eebc98c",
+      "privacy": "Customer name, customer id, portal slug, payment links, uploaded proofs, media URLs, and payment references are excluded from this active file. Exception: the free-text itinerary activity field (itinerary_days[].activity_text) is operational text entered by ops staff and may contain coordination details such as passenger names or flight numbers/times; unlike the structured fields, it is not guaranteed to be PII-free.",
+      "product": {
+        "package_name": "1 Day Bromo Midnight Experience from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n",
+        "duration": "1D 1N",
+        "travel_date_start": "2026-10-17",
+        "travel_date_end": "2026-10-17",
+        "total_pax": 3
+      },
+      "logistics": {
+        "pickup": null,
+        "pickup_time": null,
+        "drop": null,
+        "drop_time": null,
+        "special_requirements_present": false
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "itinerary_days": [
+        {
+          "day": 1,
+          "title": "Day 1",
+          "itinerary": "Surabaya - Mt. Bromo - Surabaya",
+          "activity_text": "Your adventure begins with an early pickup from your hotel in Surabaya. Depart at midnight for a scenic journey to Mount Bromo, a drive that will take approximately 2 hours to reach the base at Cemoro Lawang. Arrive at Cemoro Lawang around 02:00 AM, where you’ll switch to a vintage 4WD Jeep for an exciting ride up to the stargazing and sunrise viewpoint at Kingkong Hill. You’ll wait for the breathtaking sunrise over the volcanic landscape, with panoramic views of Mount Bromo, Mount Batok, and Mount Semeru. Be sure to bring warm clothes as it can get chilly in the early morning hours. After the sunrise, continue the journey to the Bromo Crater. Take a walk or ride a pony through the Sand Sea to reach the crater, where you’ll be able to view the sulfurous smoke rising from the depths. Next, visit the Whispering Sand, a mysterious and scenic area that adds to the ethereal experience of Mount Bromo. Return to a local hotel in the Bromo area for breakfast at a hygienic restaurant. After breakfast, enjoy a short rest before checking out and heading back to Surabaya. After breakfast and rest, you will be transferred back to Surabaya, where the tour concludes around noon. This marks the end of your Mount Bromo Sunrise Adventure."
+        }
+      ],
+      "accommodations": [],
+      "addons": [],
+      "crews": {
+        "guides": [],
+        "drivers": []
+      },
+      "vehicles": [
+        {
+          "name": "MPV",
+          "capacity": "1 - 3 pax",
+          "banner_present": true,
+          "interior_image_count": 7
+        }
+      ],
+      "finance": {
+        "grand_total": 4200000,
+        "total_addons": 0,
+        "dp_amount": 840000,
+        "balance": 3360000,
+        "paid_amount": 840000,
+        "due_date": "2026-09-28 18:38:52",
+        "initial_payment_method": "cc",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 974,
+            "nominal": 840000,
+            "description": "Down Payment",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-27 18:41:54",
+            "reference_present": true
+          }
+        ]
       },
       "portal_content": {
         "faq_categories": [

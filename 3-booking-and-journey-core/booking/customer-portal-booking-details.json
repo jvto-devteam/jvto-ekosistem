@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-09-27T05:54:33.994Z",
+  "generated_at": "2026-09-28T05:59:27.293Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
   "record_count": 106,
   "records": [
@@ -464,7 +464,7 @@
         "due_date": "2026-05-28 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -3481,61 +3481,6 @@
       }
     },
     {
-      "booking_id": 3796,
-      "booking_ref": "JVTO-3796",
-      "booking_code": "JVR/065/09/26",
-      "channel": "JVTO",
-      "status": "booked",
-      "product": {
-        "package_name": "2 Day Bromo Sunrise Adventure from Surabaya",
-        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n",
-        "duration": "2D 1N",
-        "travel_date_start": "2026-09-27",
-        "travel_date_end": "2026-09-28",
-        "total_pax": 3
-      },
-      "tshirt_sizes": {
-        "xs": 0,
-        "s": 1,
-        "m": 0,
-        "l": 1,
-        "xl": 1,
-        "xxl": 0
-      },
-      "addons": [
-        {
-          "id": 841,
-          "name": "Refund Hotel",
-          "qty": 1,
-          "price": -950000,
-          "subtotal": -950000
-        }
-      ],
-      "finance": {
-        "grand_total": 6700000,
-        "total_addons": -950000,
-        "dp_amount": 1965000,
-        "balance": 4735000,
-        "paid_amount": 1965000,
-        "due_date": "2026-08-24 00:00:00",
-        "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link_present": true,
-        "pending_upload_proof": false,
-        "uploaded_payment_proof_present": false,
-        "payment_history": [
-          {
-            "id": 881,
-            "nominal": 1965000,
-            "description": "Down Payment",
-            "method": "Debit/Credit Card",
-            "created_at": "2026-08-23 15:28:58",
-            "reference_present": true
-          }
-        ]
-      }
-    },
-    {
       "booking_id": 3797,
       "booking_ref": "JVTO-3797",
       "booking_code": "JVR/066/09/26",
@@ -5503,6 +5448,53 @@
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": []
+      }
+    },
+    {
+      "booking_id": 3874,
+      "booking_ref": "JVTO-3874",
+      "booking_code": "JVR/030/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "1 Day Bromo Midnight Experience from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n",
+        "duration": "1D 1N",
+        "travel_date_start": "2026-10-17",
+        "travel_date_end": "2026-10-17",
+        "total_pax": 3
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 4200000,
+        "total_addons": 0,
+        "dp_amount": 840000,
+        "balance": 3360000,
+        "paid_amount": 840000,
+        "due_date": "2026-09-28 18:38:52",
+        "initial_payment_method": "cc",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 974,
+            "nominal": 840000,
+            "description": "Down Payment",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-27 18:41:54",
+            "reference_present": true
+          }
+        ]
       }
     }
   ]

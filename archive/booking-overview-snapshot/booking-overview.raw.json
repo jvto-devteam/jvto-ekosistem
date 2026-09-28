@@ -895,9 +895,29 @@
       "xxl": 0,
       "xxxl": 0
     },
-    "vehicles": [],
-    "drivers": [],
-    "guides": [],
+    "vehicles": [
+      "Avanza Boy"
+    ],
+    "drivers": [
+      {
+        "id": 7,
+        "name": "Fredi",
+        "tags": "JVTO,KLOOK,TWT",
+        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528837_FREDI.JPG",
+        "recap_this_month_escort": 1
+      }
+    ],
+    "guides": [
+      {
+        "id": 68,
+        "name": "Boy",
+        "type": "Ijen",
+        "tags": "JVTO,KLOOK,TWT",
+        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528760_BOY.JPG",
+        "recap_this_month_escort": 0,
+        "recap_this_month_ijen": 1
+      }
+    ],
     "is_shuttle": "NO",
     "at_ijen": "03 Oct 26",
     "financial": {
@@ -923,16 +943,16 @@
     "readiness": {
       "hasPickup": true,
       "hasDropoff": true,
-      "hasVehicle": false,
-      "hasDriver": false,
-      "hasGuide": false,
+      "hasVehicle": true,
+      "hasDriver": true,
+      "hasGuide": true,
       "hasHotels": true,
       "hasPaymentHistory": false,
       "hasNotes": false,
       "balanceStatus": "outstanding"
     },
     "paymentHistory": [],
-    "notes": null
+    "notes": ""
   },
   {
     "booking_id": 3374,
@@ -1766,7 +1786,7 @@
       "payment": 1790000,
       "balance": 7160000,
       "paymentMethod": null,
-      "paymentMethodLink": null,
+      "paymentMethodLink": "https://checkout.xendit.co/web/6ab8d08a14d6a848ba4f4cd4",
       "invoice": {
         "total": 8950000,
         "invoiceLink": [
@@ -13131,160 +13151,6 @@
     "notes": "Hotel Manis Ae by customer"
   },
   {
-    "booking_id": 3796,
-    "id": "JVTO-3796",
-    "orderChannel": "JVTO",
-    "booking_number": "JVR/065/09/26",
-    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/0e976e3e69d6669206fc084a0becce1d",
-    "guest_id": 4088,
-    "guest": "Dalal alduwairi",
-    "customer_portal": "https://javavolcano-touroperator.com/my-booking/0e976e3e69d6669206fc084a0becce1d",
-    "guestDetails": {
-      "id": 4088,
-      "name": "Dalal alduwairi",
-      "phone": "+96599558289",
-      "email": "dalal.alduwairi@hotmail.com",
-      "country_id": 116,
-      "country": "Kuwait (‫الكويت‬‎)",
-      "trip_media": "https://drive.google.com/drive/folders/11DKV5onq-K9ciQNw5QNWaScrRAIJBxac"
-    },
-    "total_pax": 3,
-    "duration": "2D 1N",
-    "package_id": 48,
-    "package": "2 Day Bromo Sunrise Adventure from Surabaya",
-    "booking_date": "23 Aug 2026",
-    "date": {
-      "start_ymd": "2026-09-27",
-      "end_ymd": "2026-09-28",
-      "start": "27 Sep 26",
-      "end": "28 Sep 26",
-      "days": "Sun - Mon"
-    },
-    "pickup": {
-      "meeting_point": "Surabaya Airport",
-      "meeting_point_arrival": "Terminal 1",
-      "meeting_point_value": "IU725",
-      "pickup_time": "19:10",
-      "text": "Surabaya Airport Terminal 1 IU725"
-    },
-    "dropoff": {
-      "drop_point": "Surabaya Airport",
-      "drop_point_arrival": "Terminal 1",
-      "drop_point_value": "",
-      "drop_time": "13:35",
-      "text": "Surabaya Airport Terminal 1 "
-    },
-    "itinerary": [
-      {
-        "day": 1,
-        "date": "27 Sep 2026",
-        "itinerary": "Surabaya Airport - Bromo Area",
-        "activity": "Surabaya",
-        "destination_id": 4,
-        "destination": "Surabaya"
-      },
-      {
-        "day": 2,
-        "date": "28 Sep 2026",
-        "itinerary": "Bromo Sunrise - Surabaya Airport",
-        "activity": "Bromo Sunrise Tour",
-        "destination_id": 1,
-        "destination": "Mount Bromo"
-      }
-    ],
-    "hotels": [
-      {
-        "day": 1,
-        "checkIn": "27 Sep 2026",
-        "hotelId": 17,
-        "hotel": "Jiwa Jawa Bromo",
-        "rooms": [
-          {
-            "roomId": 53,
-            "roomName": "Double",
-            "quantity": 2
-          }
-        ],
-        "meals": [
-          "Breakfast"
-        ]
-      }
-    ],
-    "tshirtSize": "S x 1, L x 1, XL x 1",
-    "tshirtRaw": {
-      "xss": 0,
-      "xxs": 0,
-      "xs": 0,
-      "s": 1,
-      "m": 0,
-      "l": 1,
-      "xl": 1,
-      "xxl": 0,
-      "xxxl": 0
-    },
-    "vehicles": [
-      "Ertiga"
-    ],
-    "drivers": [
-      {
-        "id": 1,
-        "name": "Yandi",
-        "tags": "JVTO,KLOOK,TWT",
-        "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528930_YANDI.JPG",
-        "recap_this_month_escort": 8
-      }
-    ],
-    "guides": [],
-    "is_shuttle": "NO",
-    "at_ijen": "29 Sep 26",
-    "financial": {
-      "payment": 1965000,
-      "balance": 4735000,
-      "paymentMethod": null,
-      "paymentMethodLink": "https://checkout.xendit.co/web/6aaf9611c10a250fc99620a3",
-      "invoice": {
-        "total": 6700000,
-        "invoiceLink": [
-          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3796",
-          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3796?addon=true"
-        ]
-      },
-      "expense": {
-        "total": 2900000,
-        "crew_expense": "2220000.00",
-        "debt_expense": "180000.00",
-        "expenseLink": "/finance/expense-manager/3796/edit",
-        "target": "_blank"
-      },
-      "profit": 3800000
-    },
-    "readiness": {
-      "hasPickup": true,
-      "hasDropoff": true,
-      "hasVehicle": true,
-      "hasDriver": true,
-      "hasGuide": false,
-      "hasHotels": true,
-      "hasPaymentHistory": true,
-      "hasNotes": true,
-      "balanceStatus": "outstanding"
-    },
-    "paymentHistory": [
-      {
-        "id": 881,
-        "booking_id": 3796,
-        "nominal": 1965000,
-        "paymentMethodId": 3,
-        "paymentMethod": "Debit/Credit Card",
-        "description": "Down Payment",
-        "receipt": "RCP/065/09/26/1",
-        "reference": "https://checkout.xendit.co/web/6a8aaec5a4ef18302b08f3f2",
-        "date": "23 Aug 26 15:28"
-      }
-    ],
-    "notes": "Hotel by client"
-  },
-  {
     "booking_id": 3797,
     "id": "JVTO-3797",
     "orderChannel": "JVTO",
@@ -20171,11 +20037,11 @@
       "days": "Sat - Mon"
     },
     "pickup": {
-      "meeting_point": "Others",
+      "meeting_point": "Surabaya Hotel",
       "meeting_point_arrival": null,
       "meeting_point_value": "Hotel Sinar 1",
-      "pickup_time": "07:00",
-      "text": "Hotel Sinar 1"
+      "pickup_time": "11:00",
+      "text": "Surabaya Hotel  Hotel Sinar 1"
     },
     "dropoff": {
       "drop_point": "Others",
@@ -20288,10 +20154,128 @@
       "hasGuide": false,
       "hasHotels": true,
       "hasPaymentHistory": false,
-      "hasNotes": false,
+      "hasNotes": true,
       "balanceStatus": "outstanding"
     },
     "paymentHistory": [],
+    "notes": "Tagihkan IDR 3,088,000 by cash"
+  },
+  {
+    "booking_id": 3874,
+    "id": "JVTO-3874",
+    "orderChannel": "JVTO",
+    "booking_number": "JVR/030/10/26",
+    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/24109a1fa07ab4700e24c2a2a689a4a7",
+    "guest_id": 4190,
+    "guest": "WONG KWAN YEE",
+    "customer_portal": "https://javavolcano-touroperator.com/my-booking/24109a1fa07ab4700e24c2a2a689a4a7",
+    "guestDetails": {
+      "id": 4190,
+      "name": "WONG KWAN YEE",
+      "phone": "+852 60523160",
+      "email": "wongkwanyee729@gmail.com",
+      "country_id": null,
+      "country": null,
+      "trip_media": null
+    },
+    "total_pax": 3,
+    "duration": "1D 1N",
+    "package_id": 73,
+    "package": "1 Day Bromo Midnight Experience from Surabaya",
+    "booking_date": "27 Sep 2026",
+    "date": {
+      "start_ymd": "2026-10-17",
+      "end_ymd": "2026-10-17",
+      "start": "17 Oct 26",
+      "end": "17 Oct 26",
+      "days": "Sat - Sat"
+    },
+    "pickup": {
+      "meeting_point": null,
+      "meeting_point_arrival": null,
+      "meeting_point_value": null,
+      "pickup_time": "07:00",
+      "text": null
+    },
+    "dropoff": {
+      "drop_point": null,
+      "drop_point_arrival": null,
+      "drop_point_value": null,
+      "drop_time": "07:00",
+      "text": null
+    },
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "17 Oct 2026",
+        "itinerary": "Surabaya - Mt. Bromo - Surabaya",
+        "activity": "Bromo Sunrise Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      }
+    ],
+    "hotels": [],
+    "tshirtSize": "",
+    "tshirtRaw": {
+      "xss": 0,
+      "xxs": 0,
+      "xs": 0,
+      "s": 0,
+      "m": 0,
+      "l": 0,
+      "xl": 0,
+      "xxl": 0,
+      "xxxl": 0
+    },
+    "vehicles": [],
+    "drivers": [],
+    "guides": [],
+    "is_shuttle": "NO",
+    "at_ijen": null,
+    "financial": {
+      "payment": 840000,
+      "balance": 3360000,
+      "paymentMethod": null,
+      "paymentMethodLink": null,
+      "invoice": {
+        "total": 4200000,
+        "invoiceLink": [
+          "https://legacy.javavolcano-touroperator.com/backoffice/invoice/view-invoice/3874"
+        ]
+      },
+      "expense": {
+        "total": 2230000,
+        "crew_expense": "2230000.00",
+        "debt_expense": "0.00",
+        "expenseLink": "/finance/expense-manager/3874/edit",
+        "target": "_blank"
+      },
+      "profit": 1970000
+    },
+    "readiness": {
+      "hasPickup": false,
+      "hasDropoff": false,
+      "hasVehicle": false,
+      "hasDriver": false,
+      "hasGuide": false,
+      "hasHotels": false,
+      "hasPaymentHistory": true,
+      "hasNotes": false,
+      "balanceStatus": "outstanding"
+    },
+    "paymentHistory": [
+      {
+        "id": 974,
+        "booking_id": 3874,
+        "nominal": 840000,
+        "paymentMethodId": 3,
+        "paymentMethod": "Debit/Credit Card",
+        "description": "Down Payment",
+        "receipt": "RCP/030/10/26/1",
+        "reference": "https://checkout.xendit.co/web/6ab9004cc8efa0790b4a9988",
+        "date": "27 Sep 26 18:41"
+      }
+    ],
     "notes": null
   }
 ]
