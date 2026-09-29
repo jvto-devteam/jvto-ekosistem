@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-09-28T05:59:27.293Z",
+  "generated_at": "2026-09-29T06:17:59.807Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 106,
+  "record_count": 109,
   "records": [
     {
       "booking_id": 1622,
@@ -459,8 +459,8 @@
         "grand_total": 8950000,
         "total_addons": 850000,
         "dp_amount": 1790000,
-        "balance": 7160000,
-        "paid_amount": 1790000,
+        "balance": 0,
+        "paid_amount": 8950000,
         "due_date": "2026-05-28 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
@@ -474,6 +474,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-05-27 18:56:42",
+            "reference_present": true
+          },
+          {
+            "id": 975,
+            "nominal": 6310000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-28 15:21:31",
+            "reference_present": true
+          },
+          {
+            "id": 976,
+            "nominal": 850000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-28 15:21:37",
             "reference_present": true
           }
         ]
@@ -3275,12 +3291,12 @@
         "grand_total": 7140000,
         "total_addons": 0,
         "dp_amount": 1428000,
-        "balance": 5712000,
-        "paid_amount": 1428000,
+        "balance": 0,
+        "paid_amount": 7140000,
         "due_date": "2026-08-18 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -3290,6 +3306,14 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-08-18 15:20:26",
+            "reference_present": true
+          },
+          {
+            "id": 977,
+            "nominal": 5712000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-28 15:43:57",
             "reference_present": true
           }
         ]
@@ -5495,6 +5519,146 @@
             "reference_present": true
           }
         ]
+      }
+    },
+    {
+      "booking_id": 3875,
+      "booking_ref": "JVTO-3875",
+      "booking_code": "JVR/098/09/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
+        "duration": "4D 3N",
+        "travel_date_start": "2026-09-29",
+        "travel_date_end": "2026-10-02",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 1,
+        "l": 1,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 9800000,
+        "total_addons": 0,
+        "dp_amount": 9800000,
+        "balance": 0,
+        "paid_amount": 9800000,
+        "due_date": "2026-09-29 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 979,
+            "nominal": 9800000,
+            "description": "Down Payment (Full Payment)",
+            "method": "Bank Transfer",
+            "created_at": "2026-09-28 16:53:46",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3876,
+      "booking_ref": "JVTO-3876",
+      "booking_code": "JVR/031/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-10-03",
+        "travel_date_end": "2026-10-05",
+        "total_pax": 1
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [
+        {
+          "id": 843,
+          "name": "Upgrade Accommodation",
+          "qty": 1,
+          "price": 1850000,
+          "subtotal": 1850000
+        }
+      ],
+      "finance": {
+        "grand_total": 8150000,
+        "total_addons": 1850000,
+        "dp_amount": 6300000,
+        "balance": 1850000,
+        "paid_amount": 6300000,
+        "due_date": "2026-09-29 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 978,
+            "nominal": 6300000,
+            "description": "Down Payment (Full Payment)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-28 16:39:30",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3877,
+      "booking_ref": "JVTO-3877",
+      "booking_code": "JVR/099/09/26",
+      "channel": "KLOOK",
+      "status": "booked",
+      "product": {
+        "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+        "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-09-30",
+        "travel_date_end": "2026-10-02",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 6200000,
+        "total_addons": 0,
+        "dp_amount": 0,
+        "balance": 6200000,
+        "paid_amount": 0,
+        "due_date": "1970-01-01 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": []
       }
     }
   ]
