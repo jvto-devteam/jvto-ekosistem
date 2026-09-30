@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-09-29T06:17:59.807Z",
+  "generated_at": "2026-09-30T06:03:28.311Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
   "record_count": 109,
   "records": [
@@ -442,7 +442,7 @@
         "xs": 0,
         "s": 0,
         "m": 0,
-        "l": 0,
+        "l": 2,
         "xl": 0,
         "xxl": 0
       },
@@ -1953,12 +1953,12 @@
         "grand_total": 8190000,
         "total_addons": 1050000,
         "dp_amount": 1638000,
-        "balance": 6552000,
-        "paid_amount": 1638000,
+        "balance": 0,
+        "paid_amount": 8190000,
         "due_date": "2026-07-28 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link_present": false,
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -1968,6 +1968,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-07-27 16:11:37",
+            "reference_present": true
+          },
+          {
+            "id": 980,
+            "nominal": 5502000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-29 15:19:51",
+            "reference_present": true
+          },
+          {
+            "id": 981,
+            "nominal": 1050000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-29 15:19:57",
             "reference_present": true
           }
         ]
@@ -2029,7 +2045,7 @@
         "xs": 0,
         "s": 0,
         "m": 0,
-        "l": 0,
+        "l": 1,
         "xl": 0,
         "xxl": 0
       },
@@ -2075,8 +2091,8 @@
       "tshirt_sizes": {
         "xs": 0,
         "s": 0,
-        "m": 0,
-        "l": 0,
+        "m": 1,
+        "l": 1,
         "xl": 0,
         "xxl": 0
       },
@@ -3008,9 +3024,9 @@
       },
       "tshirt_sizes": {
         "xs": 0,
-        "s": 0,
+        "s": 1,
         "m": 0,
-        "l": 0,
+        "l": 1,
         "xl": 0,
         "xxl": 0
       },
@@ -3945,12 +3961,12 @@
         "grand_total": 8750000,
         "total_addons": 700000,
         "dp_amount": 1750000,
-        "balance": 7000000,
-        "paid_amount": 1750000,
+        "balance": 0,
+        "paid_amount": 8750000,
         "due_date": "2026-09-01 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link_present": false,
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -3960,6 +3976,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-08-31 21:46:37",
+            "reference_present": true
+          },
+          {
+            "id": 982,
+            "nominal": 6300000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-30 01:01:22",
+            "reference_present": true
+          },
+          {
+            "id": 983,
+            "nominal": 700000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-30 01:01:26",
             "reference_present": true
           }
         ]
@@ -4269,8 +4301,8 @@
       "tshirt_sizes": {
         "xs": 0,
         "s": 0,
-        "m": 0,
-        "l": 0,
+        "m": 1,
+        "l": 1,
         "xl": 0,
         "xxl": 0
       },
@@ -5267,9 +5299,9 @@
       "tshirt_sizes": {
         "xs": 0,
         "s": 0,
-        "m": 0,
+        "m": 1,
         "l": 0,
-        "xl": 0,
+        "xl": 1,
         "xxl": 0
       },
       "addons": [
@@ -5586,7 +5618,7 @@
         "xs": 0,
         "s": 0,
         "m": 0,
-        "l": 0,
+        "l": 1,
         "xl": 0,
         "xxl": 0
       },

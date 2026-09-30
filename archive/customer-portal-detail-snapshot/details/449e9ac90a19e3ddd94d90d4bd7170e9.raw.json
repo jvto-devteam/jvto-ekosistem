@@ -22,10 +22,10 @@
       "total_pax": 2,
       "pickup": "  ",
       "pickup_time": null,
-      "drop": "Bali Hotel  Padangbai",
+      "drop": "Bali Hotel  Platinum Hotel Jimbaran Beach",
       "drop_time": "18:00:00",
       "special_requirements": null,
-      "media_link": null,
+      "media_link": "https://drive.google.com/drive/folders/19xAJeDzss47piSkGc1OoIYUdhvn7HAoo",
       "tshirt_sizes": {
         "xs": 0,
         "s": 0,
@@ -35,8 +35,22 @@
         "xxl": 0
       },
       "crews": {
-        "guides": [],
-        "drivers": []
+        "guides": [
+          {
+            "id": 4,
+            "name": "Taufik",
+            "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528916_TAUFIK.JPG",
+            "role": "Escort Guide"
+          }
+        ],
+        "drivers": [
+          {
+            "id": 7,
+            "name": "Fredi",
+            "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528837_FREDI.JPG",
+            "role": "Driver"
+          }
+        ]
       },
       "vehicle_specs": [
         {
@@ -101,12 +115,12 @@
         "grand_total": 8190000,
         "total_addons": 1050000,
         "dp_amount": 1638000,
-        "balance": 6552000,
-        "paid_amount": 1638000,
+        "balance": 0,
+        "paid_amount": 8190000,
         "due_date": "2026-07-28 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link": null,
+        "balance_payment_method": "cc",
+        "payment_link": "https://checkout.xendit.co/web/6abb733c4e80b75d28818012",
         "pending_upload_proof": false,
         "uploaded_payment_proof": null,
         "payment_history": [
@@ -117,6 +131,22 @@
             "reference": "https://checkout.xendit.co/web/6a67202f7099d1ab71f0a337",
             "method": "Debit/Credit Card",
             "created_at": "2026-07-27 16:11:37"
+          },
+          {
+            "id": 980,
+            "nominal": 5502000,
+            "description": "Payment (Paid in Full)",
+            "reference": "https://checkout.xendit.co/web/6abb733c4e80b75d28818012",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-29 15:19:51"
+          },
+          {
+            "id": 981,
+            "nominal": 1050000,
+            "description": "Payment Add On",
+            "reference": "https://checkout.xendit.co/web/6abb733c4e80b75d28818012",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-09-29 15:19:57"
           }
         ]
       },
