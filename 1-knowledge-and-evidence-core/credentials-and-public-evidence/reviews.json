@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 349,
-  "lastSynced": "2026-09-28",
+  "nextId": 352,
+  "lastSynced": "2026-10-01",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -6902,6 +6902,165 @@
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
+    },
+    {
+      "id": 349,
+      "platform": "Google",
+      "customerName": "Olavi Paide",
+      "date": "2026-10-01",
+      "star": 5,
+      "review": "We had a great experience with JVTO on our four-day East Java trip. The office was very responsive from the beginning and did an excellent job putting together a rather complicated itinerary, taking into account all our special requests and making sure everything worked smoothly.\n\nOur guide Taufik was friendly, helpful and flexible throughout the trip, and our driver did an amazing job handling the many long hours on the road tirelessly and professionally. The minivan was also very comfortable, which made a big difference on such a road-intensive itinerary.\n\nEverything went smoothly from start to finish. Excellent organisation, great people and very good communication — we can definitely recommend JVTO!",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2tNNU5qSlVhamRYYWw5UlVXMXZlbnA2WmxCa05FRRAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnOKkQRvD3S_UGY4NZGUwP0BxJY85PaohgGO1gsCY8eQcBlkltVk7ZNXhKrOf4aOZr-zbaDJg",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "taufik"
+      ]
+    },
+    {
+      "id": 350,
+      "platform": "Google",
+      "customerName": "Victoria Pirker",
+      "date": "2026-09-30",
+      "star": 5,
+      "review": "We had a wonderful experience with this organization. The tour was really beautiful, and we especially appreciated how flexible they were and how well they adapted to our individual wishes and preferences.\n\nOur taxi driver, Yandi, was absolutely kind. He was very flexible, friendly and accommodating throughout the whole experience. He was also a very pleasant and comfortable driver, which made the tour even more enjoyable.\n\nThe organization was always easy to reach and kept us updated about any changes or adjustments that had to be made due to the forest fire. We really appreciated their excellent communication and how well they handled everything.\n\nOverall, we had a great time and would definitely recommend this organization and the driver Yandi.",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2s1R2VETkpaazAxVFUxcGVYTnRhWGx6YkhCVmRuYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqkJBtjkLBaIZOftNx8H_GMCXlPNW_lNrW-SQ4ybGQ4jgtjdrTuJZy_hhA6NKjYGP6lZRbeLqg",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "yandi"
+      ]
+    },
+    {
+      "id": 351,
+      "platform": "Google",
+      "customerName": "Shu En Wong",
+      "date": "2026-09-21",
+      "star": 5,
+      "review": "Thanks to Fauzi and Fredy we had a very good time even though ijen was closed due to unexpected circumstances but they able to arrange and customise the trip for us. Both of them are very friendly, hardworking and committed to their job with full of passion which make our trip wonderful. They deserve a raise and praise.",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-10-01T07:04:29.696Z",
+        "count": 13,
+        "items": [
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfhZCkz7RVsOAjzvr5aiVMc-jV5ruXa-nV09uZM-6YjUfzWhZgIzZ6IL0hfbrwavX4BWmCo-ZWvERcHGaztNKTzU2CMLo7KGDumgqITOuYlD8LFwQeF-dUL0QxonTy2iMXbnUPSHT0PGizq=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeWJbUJUWWM1nyFPcTAEd4WGJ74D-zw0NjvQ_QYtJoCFYBYWAXQbrZakYhNL1SyfPVqgNS1RKBrHy20udxzr2Bf9wMWITRIx6tGJlDHa_eiPTLs9E0uVGr5_VIxZvXPUFjSrQG4L58J1sk=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLf9Y9bnnDOu_XuguwcNRhVQO080o5F7VZSI6V7W1ME7hU8moqDwyOYMTuqmljglCKz0gsdWqRStidnBfQwm4aZK74Z08Iem-NL8w7Wd6RCsJgomcbvJPq0yFY6rTA_-zqN4YdRSn92xRkx9=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-4",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfFsGyvwdSWSZ2-gp2SJXig09_pH82vPGSJismN3e1wq_YDNcUQy95HA5gn__DRD6ehUlQxuBE9m4ZQVQUx4FAeYWX1KZSNuV9pcWpX0u6_TgAALT-b0zz35MFWCmj4h569MPuOq0P47j_v=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-5",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfi18g4LiORsEG_gbuE0hzDkuxAe2Djfg5Nj-WSKICBkQKGv22-FClexUPR3FfjQ8J_xyCJBeCIjJEd3UeyQdMehmDUCnlTdKOY5Lqz1H6HW9Xe1RFBg7-r4IEePGfPqn5oq0JzNgzxEqKR=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-6",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeqvIyeVr6nwq5cvkdUas_WEx8xLlLJS2pbUYur5uGSH90F42fSuIHXVSRuvlpHIVCGNGMy7pKHa1Eks3A0QmKN1gZrGyifDacNmLbGIOyis13E1OmiPNc4OT1bhrUMr5jeIl4WfuZFchcQ=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-7",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc_xyPuSWG9549pRCOd6dxD6UAH3umBafnYb2otWH_sZk_irp45k_liLYrhJLsgJdnm_JXrcDAOabV4zcx8RZalJ04KBNvhIloTawNZ3mQB8c9kvfWYuh7SIzgX9QtzvWdyx6Kt1vhNzCoW=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-8",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcAXVVUpGLkdKs4BBlv-86z0KkdMSUwJVCAieQSIIm1lYvRCdD8PNJ5UT13qupJXpbpCvyLayP2j8cMzmbY0lmhsZXqwlXAo6HWe_XV3lmKeehP9cTEyeAYYq8wrSnTDftWdheggE3vv0tu=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-9",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdbh8CO-oKPGSmyeDtGFU6MZjQvsR0BSyZwXauu3fg4atsPfqXnxqn34iDK3_dBpsPf0dJ_33sjaksRvoGMbX5nlStBFoPEKtPGZWvXd_fJTz1zzbEima9OMxxwk3TqRs-jWMiHczzxK4dP=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-10",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcEL9Bf3KTy5156YguIxjPDxaxN_SXuvif0LuIeZxrGf2QsgscSn06u00gN6PfawOfOuiT0Jq0gkswPcq_pjg7g7AS2vCSCrP5ExOWZgR32QimkepGwhlTqi4qtS5nNPLN1sZsrwvvw6Xc=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-11",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcmZm4iOZteQXIfrniD77YTqEBAwkcZklOxwahIH2k9Xt-rbI3AOD9zWgvK7FL9OzLD0hcSAHqq4pwB248CymJ9Q4ZM9MqfqdsLCURINR30PdG_smi8stPMrsH7UYg3Wsz9EQGGSQ1j1EKp=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-12",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLewmrsq8DOF5ZHJLY23DMtXGu-1H02_JN9mwP4qbsAAp93obzpD7fvc54UbhLsrYjLwp8LUqT9yCjYwXYDtOSmxfE--6j9TurZ8BplCUiNYKAx-vxRJoIotqFnTlLYMd33oEd8WLnLaEcvZ=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf-13",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfo2l5XPCwRwuv8h7xbH8mVzVfC9Us_Nj0U7TuEstCfu7y-ZkjR1ZfFfV-WoiL_aVbwqTyGkljEM8VtyTBLwsqxME1Usm1zV11RHqAbe2T0-NA2aZWAyxSyLf-vIrWAZHWUumtdZeWH5pLy=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2paTmJGOTRMVVY1TVV0cGVFeHJTMVZUZERGdWJIYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqljpAqIaZfbVHNpqakAewT4bTxdIatG6UEyJGAGpHU1BVuNmJ-HeiMCPQ6BvmPm2d_pbDPf",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "fauzi",
+        "fredi"
+      ]
     }
   ]
 }
