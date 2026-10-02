@@ -84,27 +84,48 @@
     "relationship": "medical-screening-coordination",
     "relationshipNote": "Records an operating relationship for Ijen health-screening coordination. Not an employee and not operational crew.",
     "jobTitle": "Licensed General Practitioner (Dokter Umum)",
-    "role": "Coordinates the mandatory pre-hike Ijen health screening for every guest; screening is included in the tour and conducted at the guest's hotel before the guide briefing.",
+    "role": "Coordinates the mandatory pre-hike Ijen health screening for every guest; screening is included in the tour and conducted at the guest's own hotel the evening before the Ijen climb.",
     "credentials": {
       "sip": "503.446/664/DRU/4/430.9.13/2026",
       "sipIssuer": "DPMPTSP Kabupaten Bondowoso",
       "str": "QN00001073380217",
       "strValidTo": "2031-01-06",
-      "facility": "Guest's hotel in Bondowoso, Jawa Timur — currently Baratha Hotel and Riverside Homestay",
+      "sips": [
+        {
+          "number": "503.446/664/DRU/4/430.9.13/2026",
+          "issuedDate": "2026-01-06",
+          "validTo": null,
+          "issuer": "DPMPTSP Kabupaten Bondowoso",
+          "practicePlace": "Praktik Mandiri dr. Ahmad Irwandanu, Pujer, Bondowoso",
+          "evidence": "hashed document (credentials.json sip-ahmad-irwandanu-2026), BSrE-signed",
+          "lastVerified": "2026-10-02"
+        },
+        {
+          "number": "503.446/658-1268/DRU/4/430.9.13/2025",
+          "issuedDate": "2025-12-11",
+          "validTo": "2031-01-13",
+          "issuer": null,
+          "practicePlace": "RS Bhayangkara Bondowoso",
+          "evidence": "Kemenkes SatuSehat SDMK registry page (no document in repo)",
+          "document": { "documentUrl": null, "sha256": null, "status": "awaiting_pdf_from_owner" },
+          "lastVerified": "2026-10-02"
+        }
+      ],
+      "facility": "Screening sessions: the guest's own hotel the evening before the Ijen climb, including partner properties Baratha Hotel and Riverside Homestay (Bondowoso). Guests on custom accommodation outside the package hotels are screened at the JVTO office. Not the doctor's practice address.",
       "verifiableVia": "Kemenkes SatuSehat / KKI (publicly checkable)",
       "verificationUrls": [
         "https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217",
         "https://www.kki.go.id/cekdokter/form"
       ],
-      "lastVerified": "2026-08-01"
+      "lastVerified": "2026-10-02"
     },
     "clinic": {
-      "name": "Baratha Hotel / Riverside Homestay, Bondowoso",
+      "name": "Praktik Mandiri dr. Ahmad Irwandanu, Pujer, Bondowoso",
       "medicalSpecialty": "General Practice",
       "addressLocality": "Bondowoso",
       "addressRegion": "Jawa Timur",
       "addressCountry": "ID",
-      "description": "Ministry of Health-licensed clinic coordinating Ijen health screening for JVTO guests. Issues health certificates compliant with BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024."
+      "description": "Independent general practice (Praktik Mandiri) named on SIP 503.446/664/DRU/4/430.9.13/2026. JVTO's Ijen health-screening sessions are held at the guest's own hotel, not at this address."
     },
     "hasCredential": [
       {
@@ -113,6 +134,12 @@
         "identifier": "503.446/664/DRU/4/430.9.13/2026",
         "verifyUrl": "https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217",
         "recognizedBy": "DPMPTSP dan Tenaga Kerja Kabupaten Bondowoso"
+      },
+      {
+        "name": "SIP (Surat Izin Praktik) — Medical Practice Licence, RS Bhayangkara Bondowoso",
+        "credentialCategory": "Indonesian Medical Practice Licence",
+        "identifier": "503.446/658-1268/DRU/4/430.9.13/2025",
+        "verifyUrl": "https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217"
       },
       {
         "name": "KKI Registration (Konsil Kedokteran Indonesia)",
@@ -808,6 +835,99 @@
         }
       }
     ]
+  },
+  "crewCredentialSlots": {
+    "_comment": "Slots for per-crew facts the owner supplies (KTA issue/expiry dates, completed training incl. the May 2024 BBKSDA SAR+PPGD course, years guiding, first-aid certificate, KTA scan). null/empty = not yet provided: nothing is rendered or asserted from a null slot (G3). Added 2026-10-03.",
+    "slots": {
+    "anjas": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": "kta-anjas", "status": "in_inventory" }
+    },
+    "gufron": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": "kta-gufron", "status": "in_inventory" }
+    },
+    "rendi": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": "kta-rendi", "status": "in_inventory" }
+    },
+    "boy": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": null, "status": "awaiting_scan_from_owner" }
+    },
+    "kiki": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": "kta-kiki", "status": "in_inventory" }
+    },
+    "taufik": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": "kta-taufik", "status": "in_inventory" }
+    },
+    "fauzi": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": null, "status": "awaiting_scan_from_owner" }
+    },
+    "fredi": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": null, "status": "awaiting_scan_from_owner" }
+    },
+    "joyo": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": null, "status": "awaiting_scan_from_owner" }
+    },
+    "yandi": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": null, "status": "awaiting_scan_from_owner" }
+    },
+    "holili": {
+      "ktaIssuedDate": null,
+      "ktaValidTo": null,
+      "training": [],
+      "yearsGuiding": null,
+      "firstAidCertificate": null,
+      "ktaScan": { "inventorySlug": null, "status": "awaiting_scan_from_owner" }
+    }
+    }
   },
   "reviewCorrelation": {
     "note": "When the Team projection is built, person↔review links will retain each review's stable id, platform, reviewer display name (already public on the source platform), date, tour/destination context via package, and the public permalink; no quote is fabricated or paraphrased and no per-person aggregateRating is asserted. In THIS PR the validator only checks that every review-named crew resolves to a canonical person.",

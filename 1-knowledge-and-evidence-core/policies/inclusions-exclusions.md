@@ -95,7 +95,7 @@ All listed entrance tickets and environmental/park permits connected to your con
 
 - Professional gas mask (rated for sulfur environment) for each participating guest
 - Trekking poles (shared or individual, depending on configuration)
-- Ijen medical check & digital/printed clearance arranged by JVTO, conducted by licensed medical personnel at an approved facility or at your hotel in the Bondowoso area (included in the package for itineraries that visit Ijen)
+- Ijen medical check & digital/printed clearance arranged by JVTO, conducted by licensed medical personnel at the hotel where you stay, the evening before the climb (included in the package for itineraries that visit Ijen)
 
 ### 3.6 Meals & Water
 

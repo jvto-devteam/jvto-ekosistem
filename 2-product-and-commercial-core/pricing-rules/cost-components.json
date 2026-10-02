@@ -241,10 +241,10 @@
     "applies_when": [
       "destination includes Ijen"
     ],
-    "customer_visible": true,
+    "customer_visible": "included_in_package",
     "formula": "medical_check_rate * pax",
     "default_rate_idr": 20000,
-    "rate_note": "MANDATORY since 2024-01-06 (no asthma/heart history). From Feb 2025 issued on-site at Paltuding health post IDR 20,000/pax; checked at barcode->ticket exchange. Valid ~1 week.",
+    "rate_note": "MANDATORY since 2024-01-06 (no asthma/heart history). Included in every JVTO package that visits Ijen; done at the guest's own hotel the evening before the climb (owner decision 2026-10-02). default_rate_idr is JVTO's internal cost basis, not a guest price.",
     "channel_behavior": [
       "required_for_ijen"
     ],
@@ -616,7 +616,7 @@
     "customer_visible": "included_in_package",
     "formula": "equipment_rate * pax",
     "default_rate_idr": 45000,
-    "rate_note": "Gas-mask rental ~IDR 45,000 at Paltuding, separate from entrance fee. Mask use mandatory in medium/extreme crater zones (color-zone SOP, CCTV-enforced); rental-vs-own mandate unresolved.",
+    "rate_note": "JVTO-owned gas masks are provided to every guest on Ijen packages at no charge (owner decision 2026-10-02). Mask use is mandatory in medium/extreme crater zones (color-zone SOP, CCTV-enforced). default_rate_idr is JVTO's internal per-guest equipment cost basis, not a guest price.",
     "channel_behavior": [
       "required_for_ijen"
     ],

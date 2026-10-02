@@ -206,7 +206,7 @@
           "id": "E015",
           "type": "reputable_media",
           "source_file": "wiki/sources/ijen-tourist-accidents.md",
-          "description": "7 Ijen incidents (2015-2026), 4 fatalities — 50% fitness-related (heart attack, exhaustion). Directly validates health screening mandate.",
+          "description": "7 reported deaths on the Kawah Ijen trail, 2015–2024 (5 medical, 2 falls), each tied to a dated press report in destination-knowledge/ijen-incidents.json; 5 verified from article text. Not claimed exhaustive. Supports the health-screening mandate.",
           "proof_ids": [
             "press-kabar-banyuwangi-bksda-signage",
             "press-travel-weekly-asia-ijen-death",
@@ -221,7 +221,9 @@
           "description": "Sample JVTO health-screening certificate (surat keterangan sehat / FORMULIR SKRINING KESEHATAN) — a bilingual ID/EN Health Screening Form recording guest vitals (blood pressure, SpO2) and the fitness result. Bears a BSSN/BSrE (Balai Sertifikasi Elektronik) certified electronic signature — banner 'DOKUMEN INI DITANDATANGANI SECARA ELEKTRONIK ... diterbitkan oleh Balai Sertifikasi Elektronik' — issued under SIP-licensed medical supervision (see E007). Directly evidences the per-certificate electronic-signature format (upgrades the prior 'corroborated' status). Representative sample received 2026-08-01; the guest PII in the stored document is not reproduced in any published/derived text. Physical document on file: raw/evidence/credentials/surat-sehat-sample.pdf (sha256 d10b9f8a0837cc30992d9d5d0cf8f4cb40c909d5df56869615d4967d4ad04c27).",
           "proof_ids": [
             "surat-sehat-sample"
-          ]
+          ],
+          "document_sha256": "d10b9f8a0837cc30992d9d5d0cf8f4cb40c909d5df56869615d4967d4ad04c27",
+          "document_status": "held privately (contains guest PII); not published. SHA-256 re-computed from the file on 2026-10-03 and matches the hash in the description."
         }
       ],
       "narrative": {
@@ -388,7 +390,7 @@
           "id": "E011",
           "type": "jvto_verified_internal",
           "source_file": "wiki/people/crew-registry.md",
-          "description": "14 crew members with KTA credentials and review-linked profiles",
+          "description": "11 published crew members (7 guides, 4 drivers) with review-linked profiles; the HPWKI KTA credential of each guide is listed on the crew page",
           "proof_ids": [
             "kta-anjas",
             "kta-taufik",

@@ -17,7 +17,7 @@ summary: "The mandatory Ijen health screening: real checks at your hotel, a BSrE
 
 BBKSDA Jawa Timur — the government conservation agency responsible for the Kawah Ijen Natural Tourism Park — issued Surat Edaran SE.1658/K2/BIDTEK.1/KSA/9/2024 reopening Ijen crater zone access. The health-certificate requirement itself rests on a separate circular, SE.35/K2/BIDTEK.1/KSA/1/2024.
 
-**A health certificate is mandatory for every guest before Kawah Ijen crater entry, per BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024.** JVTO coordinates the mandatory clinic workflow under this regulation.
+**A health certificate is mandatory for every guest before Kawah Ijen crater entry, per BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024.** JVTO coordinates the mandatory health-screening workflow under this regulation.
 
 The certificate requirement is regulatory, set by BBKSDA East Java. It is not unilaterally imposed by JVTO — BBKSDA sets the rule; JVTO coordinates the workflow so every crater-zone guest can satisfy it. At the crater access gate, checkpoint staff check the certificate. No valid health certificate means no crater-zone access.
 
@@ -25,7 +25,7 @@ The certificate requirement is regulatory, set by BBKSDA East Java. It is not un
 
 ## Why the Screening Is Real — and Why That Matters
 
-The Kawah Ijen ascent is genuinely demanding, and the authorities have attributed multiple visitor deaths on the trail to exhaustion and pre-existing conditions — a 49-year-old visitor from Bogor in 2015, a 64-year-old visitor from Jakarta in 2023, and a 53-year-old Polish visitor in 2024, each of whom collapsed on the climb ([detikNews, 2015](https://news.detik.com/berita-jawa-timur/d-3040438/lagi-wisatawan-asal-bogor-meninggal-saat-mendaki-gunung-ijen); [detikJatim, 2023](https://www.detik.com/jatim/wisata/d-7116796/wisatawan-asal-jakarta-meninggal-usai-daki-kawah-ijen-banyuwangi); [kumparan, 2024](https://kumparan.com/kumparannews/turis-asal-polandia-tewas-saat-mendaki-kawah-ijen-diduga-kelelahan-22B6m8T4WRj)). It is a steep, gas-exposed route with limited evacuation options, and physical fitness genuinely matters.
+The Kawah Ijen ascent is genuinely demanding, and the authorities have attributed multiple visitor deaths on the trail to breathlessness, exhaustion and pre-existing conditions — a 49-year-old visitor from Bogor in 2015, a 64-year-old visitor from Jakarta in 2023, and a 53-year-old Polish visitor in 2024, each of whom collapsed on the climb ([detikNews, 2015](https://news.detik.com/berita-jawa-timur/d-3040438/lagi-wisatawan-asal-bogor-meninggal-saat-mendaki-gunung-ijen); [detikJatim, 2023](https://www.detik.com/jatim/wisata/d-7116796/wisatawan-asal-jakarta-meninggal-usai-daki-kawah-ijen-banyuwangi); [kumparan, 2024](https://kumparan.com/kumparannews/turis-asal-polandia-tewas-saat-mendaki-kawah-ijen-diduga-kelelahan-22B6m8T4WRj)). It is a steep, gas-exposed route with limited evacuation options, and physical fitness genuinely matters.
 
 That is why BBKSDA Jawa Timur has, since January 2024, required a doctor-issued health certificate (surat keterangan sehat) for every Kawah Ijen visitor — to keep people who are unwell or who have conditions such as asthma or heart disease from being cleared to force the ascent ([TIMES Indonesia, 2024](https://banyuwangi.times.co.id/news/peristiwa/e1oqyrujmv/pengunjung-kawah-ijen-wajib-bawa-surat-keterangan-sehat); [Liputan6, 2024](https://www.liputan6.com/surabaya/read/5510716/terkuak-pemalsu-surat-sehat-ke-kawah-ijen-adalah-mantan-pegawai-puskesmas-kabat-banyuwangi)).
 
@@ -56,15 +56,13 @@ The health screening is conducted by licensed medical staff. Vitals measured inc
 
 Results are recorded digitally on a BSrE-signed certificate. The BSrE (Balai Sertifikasi Elektronik / BSSN) electronic signature — a legally valid e-signature under UU ITE, traceable to the doctor's SIP — makes the certificate accountable and tamper-evident, a safeguard against a forged or self-issued paper copy. A valid certificate is checked at the crater access gate.
 
-The same screening is available beyond JVTO guests: participating clinics and hotels in the Ijen area can provide it to non-JVTO travellers. This is not a competitive restriction — it raises the safety standard for all visitors.
-
 ---
 
 ## The Process — How JVTO Coordinates It
 
 For every guest on an Ijen crater route, JVTO arranges the following mandatory sequence via the **Ijen Digital Health Security System** (https://health.mountijen.com):
 
-1. **The nurse visits your hotel** the evening before the Ijen hike — in the Bondowoso or Banyuwangi area.
+1. **The screening doctor visits your hotel** the evening before the Ijen hike — in the Bondowoso or Banyuwangi area. If you arrange your own accommodation outside our package hotels, the screening is done at the JVTO office instead.
 2. **Vitals are checked** at your accommodation. No travel to a clinic is required.
 3. **The BSrE-signed digital certificate is issued** for cleared guests.
 4. **At the Paltuding trailhead**, BBKSDA checkpoint staff check the certificate before permitting crater-zone access.
@@ -79,15 +77,19 @@ Screening can be arranged at three locations depending on your itinerary:
 |---|---|---|
 | **Baratha Hotel** | Bondowoso | Partner property — physician attends the hotel |
 | **Riverside Homestay** | Bondowoso | Partner property — physician attends the hotel |
-| **Hotel / JVTO office session** | Your accommodation | Mobile session by Dr. Irwandanu before departure |
+| **Your own hotel** | Where you stay | Mobile session by Dr. Irwandanu the evening before departure |
 
 ---
 
 ## The Doctor — Verifiable Credentials
 
-Health-screening coordination at JVTO uses licensed medical staff. The supervising physician is **Dr. Ahmad Irwandanu**, holding a valid SIP (Surat Izin Praktik) issued by the Indonesian Ministry of Health (Kemenkes RI).
+Health-screening coordination at JVTO uses licensed medical staff. The supervising physician is **Dr. Ahmad Irwandanu**, a general practitioner (Dokter Umum) whose licences can each be checked:
 
-Dr. Irwandanu's SIP is publicly verifiable at: [satusehat.kemkes.go.id/sdmk](https://satusehat.kemkes.go.id/sdmk)
+- **STR** `QN00001073380217`, valid to 6 January 2031 — shown as validated on the [Kemenkes SatuSehat SDMK registry](https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217) (checked 2 October 2026).
+- **SIP 503.446/664/DRU/4/430.9.13/2026**, issued 6 January 2026 by the Bondowoso investment and one-stop service office (DPMPTSP) for his independent practice (Praktik Mandiri) in Pujer, Bondowoso. It is electronically signed with a BSrE certificate and published as a [hashed PDF](/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf) (SHA-256 `82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa`).
+- **SIP 503.446/658-1268/DRU/4/430.9.13/2025**, issued 11 December 2025 and valid to 13 January 2031, for practice at RS Bhayangkara Bondowoso — listed on the same SatuSehat SDMK registry page.
+
+The screening sessions themselves take place at the hotel where you stay, not at either practice address.
 
 Screening is performed by a credentialed provider under an active government-issued licence — not a formality or a self-certification by JVTO.
 
@@ -95,7 +97,7 @@ Screening is performed by a credentialed provider under an active government-iss
 
 ## What Happens If You Are Not Cleared to Hike
 
-If screening staff or the JVTO team advise that you should not attempt the Ijen hike, that decision is followed. The climb is cancelled for that individual, not the group. Alternatives include waiting at base camp or a safe viewpoint area at Paltuding. The screening session cost is non-refundable. The rest of the group continues.
+If screening staff or the JVTO team advise that you should not attempt the Ijen hike, that decision is followed. The climb is cancelled for that individual, not the group. Alternatives include waiting at base camp or a safe viewpoint area at Paltuding. The screening is included in your package and is not refunded if a guest is not cleared. The rest of the group continues.
 
 This outcome protects the individual guest and other guests on the trail. The screening is not a barrier to tourism — it is a check that prevents sending a guest with an undetected condition into a demanding environment with sulphur gas, steep terrain, and limited evacuation options.
 
@@ -111,15 +113,15 @@ Guests with heart, lung, or circulation conditions are advised to consult their 
 
 ## Screening Photos
 
-Evidence of the actual screening process conducted at hotels and the JVTO office:
+Evidence of the actual screening process, conducted at guests' hotels and, for guests on custom accommodation, at the JVTO office:
 
 | Scene | Image |
 |---|---|
 | Blood pressure check at hotel lobby | https://javavolcano-touroperator.com/screening/ijen-screening-hotel-01.jpeg |
 | Vitals recorded at hotel table before night ascent | https://javavolcano-touroperator.com/screening/ijen-screening-hotel-02.jpg |
-| Blood pressure check at JVTO office | https://javavolcano-touroperator.com/screening/jvto-office-screening-1.JPG |
-| Oxygen saturation check at JVTO office | https://javavolcano-touroperator.com/screening/jvto-office-screening-2.jpg |
-| Sample surat sehat (health clearance) printout | https://javavolcano-touroperator.com/screening/print-surat-sehat-preview.png |
+| Blood pressure check at the JVTO office (guest on custom accommodation) | https://javavolcano-touroperator.com/screening/jvto-office-screening-1.JPG |
+| Oxygen saturation check at the JVTO office (guest on custom accommodation) | https://javavolcano-touroperator.com/screening/jvto-office-screening-2.jpg |
+| Sample surat sehat (health clearance) printout | https://javavolcano-touroperator.com/screening/print-surat-sehat-preview-2026.png |
 | BBKSDA ticket terms — health certificate requirement | https://javavolcano-touroperator.com/screening/bbksda/bbksda-ticket-terms-screenshot.jpeg |
 
 Asset note: `health_screening` group + `uncertain` group.
@@ -128,7 +130,7 @@ Asset note: `health_screening` group + `uncertain` group.
 
 ## Gas Masks — Separate from Screening
 
-Gas masks are provided by JVTO as a standard inclusion on all Ijen-relevant packages. This is independent of and separate from the health-screening process. Regardless of the mandatory health screening, gas masks are standard equipment on all JVTO Ijen routes.
+Every JVTO package that includes Ijen provides a professional sulfur-rated gas mask, owned and supplied by JVTO, for each participating guest at no extra charge. This is independent of and separate from the health-screening process.
 
 ---
 
@@ -146,6 +148,8 @@ No valid health certificate = no access to the crater zone. This is a BBKSDA rul
 | Blood pressure | Cardiovascular risk at 2,386 m (systolic / diastolic). |
 | Resting heart rate | Cardiovascular baseline. |
 | Respiratory history | Asthma or bronchitis — directly relevant to gas-mask use and sulfur exposure. |
+
+Why these four measurements: the crater rim sits at 2,386 m and the trail runs through sulfur gas. The visitor deaths reported by the press on this trail (Bogor 2015, Jakarta 2023, Poland 2024) were attributed to breathlessness, exhaustion and pre-existing conditions — what blood pressure, resting heart rate, oxygen saturation (SpO2) and respiratory history are measured to surface before the climb starts. The screening is included in your JVTO package and done at the hotel where you stay, the evening before.
 
 ---
 
@@ -167,6 +171,12 @@ Every JVTO _surat sehat_ is issued by a named, individually auditable doctor —
 - Bring any home-country medical paperwork relevant to altitude or respiratory conditions.
 - Get a good night of sleep before the screening session.
 - Avoid alcohol the night before — it can register as elevated blood pressure.
+
+---
+
+## Your Ijen guide
+
+Each JVTO guide on our published crew page holds an individual HPWKI licence (KTA), issued through BBKSDA Jawa Timur after BBKSDA-run training. HPWKI (Himpunan Pelaku Wisata Khusus Ijen) is a registered association (SK AHU-0001072.AH.01.07.TAHUN 2024) that BBKSDA Jawa Timur supervises, and BBKSDA's own report describes a 3-day search-and-rescue and emergency-medical (PPGD) training for 250 HPWKI guides at Paltuding on 20–22 May 2024. The crew's recorded specialties include crater safety and rescue, first aid, SO₂ and gas-mask safety, and pre-hike briefings. Meet them on the [crew page](/why-jvto/our-team); the proof library is on [Verify JVTO](/verify-jvto) and the press record on [press recognition](/verify-jvto/press-recognition).
 
 ---
 
