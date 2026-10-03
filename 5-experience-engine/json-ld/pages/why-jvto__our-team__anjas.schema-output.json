@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-28T19:43:37.668Z",
+  "generated_at": "2026-10-03T22:40:27.583Z",
   "route": "/why-jvto/our-team/anjas",
   "domain": "why-jvto",
   "slug": "our-team/anjas",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 179,
+          "reviewCount": 184,
           "bestRating": 5
         },
         "sameAs": [
@@ -286,13 +286,16 @@
         "url": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
         }
       },
       {
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person",
         "@type": "Person",
         "name": "Anjas",
-        "jobTitle": "guide",
+        "jobTitle": "Tour Guide",
         "worksFor": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
@@ -302,6 +305,16 @@
             "url": "/uploads/1768270423657-690185912-anjas.png",
             "caption": "JVTO Ijen guide Anjas"
           }
+        ],
+        "knowsLanguage": [
+          "Indonesian",
+          "English"
+        ],
+        "knowsAbout": [
+          "Blue Fire photography",
+          "astrophotography",
+          "01:00 crater night ascent",
+          "SO2 / gas-mask safety"
         ],
         "hasCredential": [
           {

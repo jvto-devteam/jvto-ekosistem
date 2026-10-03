@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-28T19:43:37.668Z",
+  "generated_at": "2026-10-03T22:40:27.583Z",
   "route": "/why-jvto/our-team/fredi",
   "domain": "why-jvto",
   "slug": "our-team/fredi",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 179,
+          "reviewCount": 184,
           "bestRating": 5
         },
         "sameAs": [
@@ -286,13 +286,16 @@
         "url": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person"
         }
       },
       {
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person",
         "@type": "Person",
         "name": "Fredi",
-        "jobTitle": "driver",
+        "jobTitle": "Tour Driver",
         "worksFor": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
@@ -302,6 +305,14 @@
             "url": "/uploads/1768276791622-262250680-freddy.png",
             "caption": "JVTO driver Fredi"
           }
+        ],
+        "knowsLanguage": [
+          "Indonesian",
+          "English"
+        ],
+        "knowsAbout": [
+          "long-haul overland (Surabaya–Bromo–Ijen)",
+          "Bali ferry crossing"
         ],
         "hasCredential": [
           {
@@ -319,6 +330,23 @@
           }
         ],
         "review": [
+          {
+            "@type": "Review",
+            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/351#crew-fredi",
+            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/351",
+            "author": {
+              "@type": "Person",
+              "name": "Shu En Wong"
+            },
+            "datePublished": "2026-09-21",
+            "reviewBody": "Thanks to Fauzi and Fredy we had a very good time even though ijen was closed due to unexpected circumstances but they able to arrange and customise the trip for us. Both of them are very friendly, hardworking and committed to their job with full of passion which make our trip wonderful. They deserve a raise and praise.",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5",
+              "worstRating": "1"
+            }
+          },
           {
             "@type": "Review",
             "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/327#crew-fredi",

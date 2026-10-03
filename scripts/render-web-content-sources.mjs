@@ -6,6 +6,7 @@ import { buildPersonNode } from "./lib/build-person.mjs";
 import { loadExternalEntities } from "./lib/external-entities.mjs";
 import { buildPoliceAuthorityNode, policeAuthorityReference } from "./lib/build-police-authority.mjs";
 import { generateTouristTripSchemaOutputs } from "./generate-tourist-trip-schema.mjs";
+import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
 
 const ROOT = process.cwd();
 const GENERATED_AT = new Date().toISOString();
@@ -215,7 +216,13 @@ async function buildSchemaOutput(source) {
       source.route,
       await loadPublishedReviews(),
     );
-    if (personNode) nodes.push(personNode);
+    if (personNode) {
+      nodes.push(personNode);
+      // ProfilePage must say whose profile it is; without mainEntity the Person
+      // sat in the graph unattached to the page that exists to describe them.
+      const profilePage = nodes.find((n) => n["@id"] === `${pageUrl}#webpage`);
+      if (profilePage) profilePage.mainEntity = { "@id": personNode["@id"] };
+    }
   }
 
   return {
@@ -264,7 +271,7 @@ async function main() {
   const feedRecords = [];
 
   for (const sourceFile of sourceFiles) {
-    const source = await readJson(sourceFile);
+    const source = resolveCrewTokens(await readJson(sourceFile), await loadPublishedReviews());
     sources.push(source);
     const base = routeToOutputBase(source.route);
     const websiteOutputPath = `5-experience-engine/public-website/pages/${base}.website-output.json`;

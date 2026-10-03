@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-28T19:43:37.668Z",
+  "generated_at": "2026-10-03T22:40:27.583Z",
   "route": "/why-jvto/our-team/taufik",
   "domain": "why-jvto",
   "slug": "our-team/taufik",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 179,
+          "reviewCount": 184,
           "bestRating": 5
         },
         "sameAs": [
@@ -286,13 +286,16 @@
         "url": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person"
         }
       },
       {
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person",
         "@type": "Person",
         "name": "Taufik",
-        "jobTitle": "guide",
+        "jobTitle": "Tour Guide",
         "worksFor": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
@@ -302,6 +305,15 @@
             "url": "/uploads/1768228083285-919198019-taufik_1_.png",
             "caption": "JVTO guide Taufik"
           }
+        ],
+        "knowsLanguage": [
+          "Indonesian",
+          "English"
+        ],
+        "knowsAbout": [
+          "pre-hike briefings",
+          "mixed-age / family guiding",
+          "patient pacing"
         ],
         "hasCredential": [
           {
@@ -319,6 +331,23 @@
           }
         ],
         "review": [
+          {
+            "@type": "Review",
+            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/349#crew-taufik",
+            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/349",
+            "author": {
+              "@type": "Person",
+              "name": "Olavi Paide"
+            },
+            "datePublished": "2026-10-01",
+            "reviewBody": "We had a great experience with JVTO on our four-day East Java trip. The office was very responsive from the beginning and did an excellent job putting together a rather complicated itinerary, taking into account all our special requests and making sure everything worked smoothly.\n\nOur guide Taufik was friendly, helpful and flexible throughout the trip, and our driver did an amazing job handling the many long hours on the road tirelessly and professionally. The minivan was also very comfortable, which made a big difference on such a road-intensive itinerary.\n\nEverything went smoothly from start to finish. Excellent organisation, great people and very good communication — we can definitely recommend JVTO!",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5",
+              "worstRating": "1"
+            }
+          },
           {
             "@type": "Review",
             "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/325#crew-taufik",

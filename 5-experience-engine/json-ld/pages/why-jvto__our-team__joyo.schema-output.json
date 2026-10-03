@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-28T19:43:37.668Z",
+  "generated_at": "2026-10-03T22:40:27.583Z",
   "route": "/why-jvto/our-team/joyo",
   "domain": "why-jvto",
   "slug": "our-team/joyo",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 179,
+          "reviewCount": 184,
           "bestRating": 5
         },
         "sameAs": [
@@ -286,13 +286,16 @@
         "url": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
         }
       },
       {
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person",
         "@type": "Person",
         "name": "Joyo",
-        "jobTitle": "driver",
+        "jobTitle": "Tour Driver",
         "worksFor": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
@@ -302,6 +305,13 @@
             "url": "/uploads/1768277336049-911840775-joyo.png",
             "caption": "JVTO driver Joyo"
           }
+        ],
+        "knowsLanguage": [
+          "Indonesian"
+        ],
+        "knowsAbout": [
+          "efficient point-to-point transfers",
+          "mountain defensive driving"
         ],
         "hasCredential": [
           {

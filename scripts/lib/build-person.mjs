@@ -114,6 +114,14 @@ function crewReviewNodes(code, reviews, baseUrl) {
     }));
 }
 
+const ROLE_TITLES = { guide: "Tour Guide", driver: "Tour Driver" };
+
+/** people.json stores the bare role ("guide"); schema.org wants a title. */
+function displayRole(role) {
+  if (!role) return undefined;
+  return ROLE_TITLES[String(role).toLowerCase()] ?? role;
+}
+
 export function buildPersonNode(record, pageUrl, registry, route, reviews) {
   if (!record) return null;
 
@@ -122,7 +130,16 @@ export function buildPersonNode(record, pageUrl, registry, route, reviews) {
   const credentials = ktaCredential ? explicitCredentials.concat(ktaCredential) : explicitCredentials;
   const images = normalizeImage(record.image);
   const aliases = record.alternateNames || record.aliases || [];
-  const jobTitle = record.jobTitle || record.roles || record.role;
+  const jobTitle = record.jobTitle || record.roles || displayRole(record.role);
+  // Both lists are rendered on the profile ("Working languages", specialties),
+  // so the graph states what the page already shows. Never sameAs: crew social
+  // handles are on the doNotPublish list.
+  const languages = Array.isArray(record.languages) ? record.languages.filter(Boolean) : [];
+  const knowsAbout = record.knowsAbout?.length
+    ? record.knowsAbout
+    : Array.isArray(record.specialties)
+      ? record.specialties.filter(Boolean)
+      : [];
 
   return {
     "@id": `${pageUrl}#person`,
@@ -139,7 +156,8 @@ export function buildPersonNode(record, pageUrl, registry, route, reviews) {
     worksFor: { "@id": ORG_ID },
     ...(images.length ? { image: images } : {}),
     ...(record.sameAs?.length ? { sameAs: record.sameAs } : {}),
-    ...(record.knowsAbout?.length ? { knowsAbout: record.knowsAbout } : {}),
+    ...(languages.length ? { knowsLanguage: languages } : {}),
+    ...(knowsAbout.length ? { knowsAbout } : {}),
     ...(credentials.length ? { hasCredential: credentials } : {}),
     ...(() => {
       const nodes = crewReviewNodes(

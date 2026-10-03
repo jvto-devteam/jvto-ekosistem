@@ -73,6 +73,17 @@ export function entityFullNode(record, registry, route) {
     name: record.canonicalName,
   };
   if (record.sameAs?.length) node.sameAs = record.sameAs;
+  // The decree number is already printed on every crew profile and on
+  // /verify-jvto/legal; the node that those pages point to carried only a
+  // sameAs link, so a machine could not read the registration it vouches for.
+  if (record.legalRegistration?.decreeNumber) {
+    if (record.legalRegistration.legalName) node.legalName = record.legalRegistration.legalName;
+    node.identifier = {
+      "@type": "PropertyValue",
+      propertyID: "Kemenkumham decree",
+      value: record.legalRegistration.decreeNumber,
+    };
+  }
   // "supervised by X" was previously baked into the name string. It is a
   // relation, so it renders as one.
   if (record.regulator) {

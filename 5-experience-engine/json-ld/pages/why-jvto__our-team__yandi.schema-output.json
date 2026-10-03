@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-09-28T19:43:37.668Z",
+  "generated_at": "2026-10-03T22:40:27.583Z",
   "route": "/why-jvto/our-team/yandi",
   "domain": "why-jvto",
   "slug": "our-team/yandi",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 179,
+          "reviewCount": 184,
           "bestRating": 5
         },
         "sameAs": [
@@ -286,13 +286,16 @@
         "url": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
         }
       },
       {
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person",
         "@type": "Person",
         "name": "Yandi",
-        "jobTitle": "driver",
+        "jobTitle": "Tour Driver",
         "worksFor": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
@@ -302,6 +305,14 @@
             "url": "/uploads/1768270364125-144711646-yandi.png",
             "caption": "JVTO driver Yandi"
           }
+        ],
+        "knowsLanguage": [
+          "Indonesian",
+          "English"
+        ],
+        "knowsAbout": [
+          "pre-tour briefings",
+          "family-friendly driving"
         ],
         "hasCredential": [
           {
@@ -319,6 +330,23 @@
           }
         ],
         "review": [
+          {
+            "@type": "Review",
+            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/350#crew-yandi",
+            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/350",
+            "author": {
+              "@type": "Person",
+              "name": "Victoria Pirker"
+            },
+            "datePublished": "2026-09-30",
+            "reviewBody": "We had a wonderful experience with this organization. The tour was really beautiful, and we especially appreciated how flexible they were and how well they adapted to our individual wishes and preferences.\n\nOur taxi driver, Yandi, was absolutely kind. He was very flexible, friendly and accommodating throughout the whole experience. He was also a very pleasant and comfortable driver, which made the tour even more enjoyable.\n\nThe organization was always easy to reach and kept us updated about any changes or adjustments that had to be made due to the forest fire. We really appreciated their excellent communication and how well they handled everything.\n\nOverall, we had a great time and would definitely recommend this organization and the driver Yandi.",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5",
+              "worstRating": "1"
+            }
+          },
           {
             "@type": "Review",
             "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/91#crew-yandi",
