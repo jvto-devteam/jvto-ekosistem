@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { timingSafeEqual } from "node:crypto";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -79,6 +80,37 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+// Public read access to /api/file is limited to the files jvto-web actually fetches over HTTP
+// (src/lib/ecosystemContent/*.ts). Everything else — bookings, payments, cost and expense data,
+// operational records, drafts — is readable only with the admin token (EKO_ADMIN_TOKEN, sent as
+// the x-eko-token header or the eko_token cookie). With no token configured, nothing but the
+// allowlist is readable. /api/tree (a listing of the whole repo) is admin-only.
+const PUBLIC_FILE_ALLOWLIST = [
+  /^1-knowledge-and-evidence-core\/destination-knowledge\/[A-Za-z0-9._-]+\.json$/,
+  /^1-knowledge-and-evidence-core\/organization-identity\/(organization|entity-graph-schema-facts|external-entities)\.json$/,
+  /^1-knowledge-and-evidence-core\/credentials-and-public-evidence\/(ijen-crater-tour-requirements|review-platforms|reviews|verify-jvto-assets-inventory|verify-jvto-ssot|trust-claims)\.json$/,
+  /^1-knowledge-and-evidence-core\/narrative-claims\/narrative-claims\.json$/,
+  /^1-knowledge-and-evidence-core\/people-and-crew\/(people|crew-reviews)\.json$/,
+  /^2-product-and-commercial-core\/tour-products\/[A-Za-z0-9._-]+\.product-contract\.json$/,
+  /^5-experience-engine\/json-ld\/pages\/[A-Za-z0-9._-]+\.schema-output\.json$/,
+  /^5-experience-engine\/knowledge-feed\/tour-spine-faq\.feed-output\.json$/
+];
+
+function isPublicFile(relativePath) {
+  const normalized = relativePath.split(path.sep).join("/");
+  return PUBLIC_FILE_ALLOWLIST.some((pattern) => pattern.test(normalized));
+}
+
+function hasAdminAccess(req) {
+  const expected = process.env.EKO_ADMIN_TOKEN;
+  if (!expected) return false;
+  const cookie = /(?:^|;\s*)eko_token=([^;]+)/.exec(req.headers.cookie || "");
+  const supplied = String(req.headers["x-eko-token"] || (cookie ? decodeURIComponent(cookie[1]) : ""));
+  const a = Buffer.from(supplied);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 function safeResolve(relativePath = "") {
   const cleaned = relativePath.replace(/^\/+/, "");
   const absolute = path.resolve(ROOT, cleaned);
@@ -135,7 +167,11 @@ async function buildTree(relativeDir = "") {
   return children;
 }
 
-async function handleTree(res) {
+async function handleTree(req, res) {
+  if (!hasAdminAccess(req)) {
+    sendJson(res, 403, { error: "Repository listing is admin-only." });
+    return;
+  }
   const children = await buildTree();
   sendJson(res, 200, {
     root: path.basename(ROOT),
@@ -148,6 +184,10 @@ async function handleFile(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const requestedPath = url.searchParams.get("path") || "";
   const { absolute, relative } = safeResolve(requestedPath);
+  if (!hasAdminAccess(req) && !isPublicFile(relative)) {
+    sendJson(res, 403, { error: "Path is not publicly readable." });
+    return;
+  }
   const info = await stat(absolute);
   if (!info.isFile()) {
     sendJson(res, 400, { error: "Requested path is not a file." });
@@ -757,7 +797,7 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host}`);
     if (url.pathname === "/api/tree") {
-      await handleTree(res);
+      await handleTree(req, res);
       return;
     }
     if (url.pathname === "/api/file") {
@@ -778,6 +818,19 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === "/llms.txt") {
       await handleLlmsTxt(res);
+      return;
+    }
+    if (url.pathname === "/_auth") {
+      const probe = { headers: { "x-eko-token": url.searchParams.get("token") || "" } };
+      if (!hasAdminAccess(probe)) {
+        sendJson(res, 403, { error: "Invalid token." });
+        return;
+      }
+      res.writeHead(302, {
+        "Set-Cookie": `eko_token=${encodeURIComponent(url.searchParams.get("token"))}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=2592000`,
+        Location: "/"
+      });
+      res.end();
       return;
     }
     if (url.pathname === "/health") {
