@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-operations/customer-portal-crew-records-v1",
-  "generated_at": "2026-10-01T06:37:50.535Z",
+  "generated_at": "2026-10-03T05:50:38.686Z",
   "privacy": "Crew names and public-facing roles/photos-present flags are retained; crew phone numbers are not present in the source portal payload and are not stored.",
-  "record_count": 36,
+  "record_count": 39,
   "records": [
     {
       "booking_id": 3426,
@@ -12,16 +12,16 @@
       "crews": {
         "guides": [
           {
-            "id": 68,
-            "name": "Boy",
+            "id": 2,
+            "name": "Juan",
             "role": "Escort Guide",
             "photo_present": true
           }
         ],
         "drivers": [
           {
-            "id": 75,
-            "name": "Didin",
+            "id": 85,
+            "name": "Indra",
             "role": "Driver",
             "photo_present": true
           }
@@ -112,8 +112,8 @@
         ],
         "drivers": [
           {
-            "id": 83,
-            "name": "Toriq",
+            "id": 81,
+            "name": "Romi",
             "role": "Driver",
             "photo_present": true
           }
@@ -202,7 +202,7 @@
           {
             "id": 2,
             "name": "Juan",
-            "role": "Escort Guide",
+            "role": "Ijen Guide",
             "photo_present": true
           }
         ],
@@ -338,14 +338,7 @@
       "package_name": "4D3N Mount Bromo, Ijen Crater & Surabaya Night Market from Surabaya",
       "travel_date_start": "2026-10-03",
       "crews": {
-        "guides": [
-          {
-            "id": 2,
-            "name": "Juan",
-            "role": "Ijen Guide",
-            "photo_present": true
-          }
-        ],
+        "guides": [],
         "drivers": [
           {
             "id": 1,
@@ -528,8 +521,8 @@
       "crews": {
         "guides": [
           {
-            "id": 2,
-            "name": "Juan",
+            "id": 39,
+            "name": "Gufron",
             "role": "Ijen Guide",
             "photo_present": true
           }
@@ -740,6 +733,64 @@
             "photo_present": true
           }
         ]
+      }
+    },
+    {
+      "booking_id": 3880,
+      "booking_ref": "JVTO-3880",
+      "package_name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+      "travel_date_start": "2026-10-03",
+      "crews": {
+        "guides": [
+          {
+            "id": 68,
+            "name": "Boy",
+            "role": "Escort Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": [
+          {
+            "id": 75,
+            "name": "Didin",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3882,
+      "booking_ref": "JVTO-3882",
+      "package_name": "4D3N Ijen Crater, Papuma Beach, Tumpak Sewu Waterfal & Mount Bromo from Surabaya",
+      "travel_date_start": "2026-10-04",
+      "crews": {
+        "guides": [
+          {
+            "id": 17,
+            "name": "Kiki",
+            "role": "Ijen Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": [
+          {
+            "id": 82,
+            "name": "Egy",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3884,
+      "booking_ref": "JVTO-3884",
+      "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
+      "travel_date_start": "2026-10-18",
+      "crews": {
+        "guides": [],
+        "drivers": []
       }
     }
   ]

@@ -137,8 +137,8 @@
       ],
       "drivers": [
         {
-          "id": 83,
-          "name": "Toriq",
+          "id": 81,
+          "name": "Romi",
           "tags": "JVTO,KLOOK",
           "monthlyEscortCount": 1
         }
@@ -150,7 +150,7 @@
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 3,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "NO",
@@ -328,12 +328,12 @@
       ],
       "guides": [
         {
-          "id": 2,
-          "name": "Juan",
+          "id": 56,
+          "name": "Local Ijen",
           "role": "Ijen",
-          "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 2,
-          "monthlyIjenCount": 2
+          "tags": "TWT,JVTO,KLOOK",
+          "monthlyEscortCount": 0,
+          "monthlyIjenCount": 1
         }
       ],
       "isShuttle": "YES",
@@ -358,7 +358,7 @@
         "hasGuide": true,
         "hasHotels": true,
         "hasPaymentHistory": false,
-        "hasNotes": false,
+        "hasNotes": true,
         "balanceStatus": "balance_due"
       }
     },
@@ -521,7 +521,7 @@
         "hasGuide": true,
         "hasHotels": true,
         "hasPaymentHistory": true,
-        "hasNotes": false,
+        "hasNotes": true,
         "balanceStatus": "settled"
       }
     },
@@ -804,14 +804,14 @@
         }
       ],
       "tshirt": {
-        "text": "",
+        "text": "S x 1, L x 1",
         "sizes": {
           "xss": 0,
           "xxs": 0,
           "xs": 0,
-          "s": 0,
+          "s": 1,
           "m": 0,
-          "l": 0,
+          "l": 1,
           "xl": 0,
           "xxl": 0,
           "xxxl": 0
@@ -862,6 +862,193 @@
         "hasPaymentHistory": false,
         "hasNotes": false,
         "balanceStatus": "balance_due"
+      }
+    },
+    {
+      "bookingId": 3880,
+      "bookingCode": "JVTO-3880",
+      "orderChannel": "JVTO",
+      "packageId": 34,
+      "packageName": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+      "duration": "4D 3N",
+      "totalPax": 2,
+      "bookingDate": "01 Oct 2026",
+      "tripDate": {
+        "start_ymd": "2026-10-03",
+        "end_ymd": "2026-10-06",
+        "start": "03 Oct 26",
+        "end": "06 Oct 26",
+        "days": "Sat - Tue"
+      },
+      "pickup": {
+        "meetingPoint": "Surabaya Hotel",
+        "arrival": null,
+        "value": "Hotel 88 - Jl. Embong Kenongo",
+        "time": "11:00",
+        "text": "Surabaya Hotel  Hotel 88 - Jl. Embong Kenongo",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "Others",
+        "arrival": null,
+        "value": "Ketapang port",
+        "time": "10:00",
+        "text": "Ketapang port",
+        "complete": true
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "03 Oct 2026",
+          "itinerary": "Surabaya Hotel - Bromo Area",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "04 Oct 2026",
+          "itinerary": "Bromo Sunrise - Lumajang",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        },
+        {
+          "day": 3,
+          "date": "05 Oct 2026",
+          "itinerary": "Tumpak Sewu - Bondowoso",
+          "activity": "Tumpak Sewu Waterfall Tour",
+          "destination_id": 7,
+          "destination": "Tumpak Sewu Waterfall"
+        },
+        {
+          "day": 4,
+          "date": "06 Oct 2026",
+          "itinerary": "Ijen Crater - Ketapang - Bali",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "03 Oct 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 24,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "04 Oct 2026",
+          "hotelId": 38,
+          "hotel": "Artha Cottage",
+          "rooms": [
+            {
+              "roomId": 76,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 3,
+          "checkIn": "05 Oct 2026",
+          "hotelId": 34,
+          "hotel": "Riverside Homestay",
+          "rooms": [
+            {
+              "roomId": 94,
+              "roomName": "Emerald Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast",
+            "Dinner"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "S x 1, M x 1",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 1,
+          "m": 1,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [
+        "Avanza Yus"
+      ],
+      "drivers": [
+        {
+          "id": 75,
+          "name": "Didin",
+          "tags": "JVTO,KLOOK,TWT",
+          "monthlyEscortCount": 1
+        }
+      ],
+      "guides": [
+        {
+          "id": 68,
+          "name": "Boy",
+          "role": "Escort",
+          "tags": "JVTO,KLOOK,TWT",
+          "monthlyEscortCount": 2,
+          "monthlyIjenCount": 1
+        }
+      ],
+      "isShuttle": "NO",
+      "ijenDate": "06 Oct 26",
+      "customer": {
+        "guestId": 4196,
+        "countryId": 232,
+        "country": "United States"
+      },
+      "payment": {
+        "paid": 9100000,
+        "invoiceTotal": 9100000,
+        "balance": 0,
+        "paymentMethod": null,
+        "history": [
+          {
+            "id": 984,
+            "amount": 9100000,
+            "methodId": 6,
+            "method": "Bank Transfer",
+            "description": "Down Payment (Full Payment)",
+            "date": "01 Oct 26 15:55"
+          }
+        ]
+      },
+      "readiness": {
+        "hasPickup": true,
+        "hasDropoff": true,
+        "hasVehicle": true,
+        "hasDriver": true,
+        "hasGuide": true,
+        "hasHotels": true,
+        "hasPaymentHistory": true,
+        "hasNotes": false,
+        "balanceStatus": "settled"
       }
     },
     {
@@ -972,20 +1159,20 @@
         }
       },
       "vehicles": [
-        "Avanza Yus"
+        "Avanza Yus 2"
       ],
       "drivers": [
         {
-          "id": 75,
-          "name": "Didin",
+          "id": 85,
+          "name": "Indra",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 1
         }
       ],
       "guides": [
         {
-          "id": 68,
-          "name": "Boy",
+          "id": 2,
+          "name": "Juan",
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
@@ -1163,12 +1350,12 @@
       ],
       "guides": [
         {
-          "id": 2,
-          "name": "Juan",
+          "id": 39,
+          "name": "Gufron",
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "NO",
@@ -1182,6 +1369,184 @@
         "paid": 0,
         "invoiceTotal": 7740000,
         "balance": 7740000,
+        "paymentMethod": null,
+        "history": []
+      },
+      "readiness": {
+        "hasPickup": true,
+        "hasDropoff": true,
+        "hasVehicle": true,
+        "hasDriver": true,
+        "hasGuide": true,
+        "hasHotels": true,
+        "hasPaymentHistory": false,
+        "hasNotes": false,
+        "balanceStatus": "balance_due"
+      }
+    },
+    {
+      "bookingId": 3882,
+      "bookingCode": "KLOOK-3882",
+      "orderChannel": "KLOOK",
+      "packageId": 84,
+      "packageName": "4D3N Ijen Crater, Papuma Beach, Tumpak Sewu Waterfal & Mount Bromo from Surabaya",
+      "duration": "4D 3N",
+      "totalPax": 2,
+      "bookingDate": "02 Oct 2026",
+      "tripDate": {
+        "start_ymd": "2026-10-04",
+        "end_ymd": "2026-10-07",
+        "start": "04 Oct 26",
+        "end": "07 Oct 26",
+        "days": "Sun - Wed"
+      },
+      "pickup": {
+        "meetingPoint": "Surabaya Hotel",
+        "arrival": null,
+        "value": "Hotel Ciputra World Surabaya managed by Swiss-Belhotel International",
+        "time": "11:00",
+        "text": "Surabaya Hotel  Hotel Ciputra World Surabaya managed by Swiss-Belhotel International",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "Surabaya Hotel",
+        "arrival": null,
+        "value": "",
+        "time": "16:00",
+        "text": "Surabaya Hotel  ",
+        "complete": true
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "04 Oct 2026",
+          "itinerary": "Surabaya Hotel - Bondowoso",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "05 Oct 2026",
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
+        },
+        {
+          "day": 3,
+          "date": "06 Oct 2026",
+          "itinerary": "Tumpak Sewu - Bromo Area",
+          "activity": "Tumpak Sewu Waterfall Tour",
+          "destination_id": 7,
+          "destination": "Tumpak Sewu Waterfall"
+        },
+        {
+          "day": 4,
+          "date": "07 Oct 2026",
+          "itinerary": "Bromo Sunrise - Surabaya Hotel",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "04 Oct 2026",
+          "hotelId": 1,
+          "hotel": "Baratha Hotel and Resto",
+          "rooms": [
+            {
+              "roomId": 9,
+              "roomName": "Deluxe Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast",
+            "Dinner"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "05 Oct 2026",
+          "hotelId": 33,
+          "hotel": "Doho Homestay",
+          "rooms": [
+            {
+              "roomId": 163,
+              "roomName": "Deluxe Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 3,
+          "checkIn": "06 Oct 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 24,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 0,
+          "m": 0,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [
+        "Avanza Sub"
+      ],
+      "drivers": [
+        {
+          "id": 82,
+          "name": "Egy",
+          "tags": "JVTO,KLOOK",
+          "monthlyEscortCount": 3
+        }
+      ],
+      "guides": [
+        {
+          "id": 17,
+          "name": "Kiki",
+          "role": "Ijen",
+          "tags": "JVTO,KLOOK,TWT",
+          "monthlyEscortCount": 3,
+          "monthlyIjenCount": 3
+        }
+      ],
+      "isShuttle": "NO",
+      "ijenDate": "05 Oct 26",
+      "customer": {
+        "guestId": 4198,
+        "countryId": 97,
+        "country": "Hong Kong (香港)"
+      },
+      "payment": {
+        "paid": 0,
+        "invoiceTotal": 7500000,
+        "balance": 7500000,
         "paymentMethod": null,
         "history": []
       },
@@ -1874,7 +2239,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "NO",
@@ -1885,9 +2250,9 @@
         "country": "Belgium (België)"
       },
       "payment": {
-        "paid": 1620000,
+        "paid": 6850000,
         "invoiceTotal": 6850000,
-        "balance": 5230000,
+        "balance": 0,
         "paymentMethod": null,
         "history": [
           {
@@ -1897,6 +2262,22 @@
             "method": "Debit/Credit Card",
             "description": "Down Payment",
             "date": "10 Aug 26 00:25"
+          },
+          {
+            "id": 985,
+            "amount": 6480000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment (Paid in Full)",
+            "date": "01 Oct 26 19:00"
+          },
+          {
+            "id": 986,
+            "amount": -1250000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment Add On",
+            "date": "01 Oct 26 19:00"
           }
         ]
       },
@@ -1909,7 +2290,7 @@
         "hasHotels": true,
         "hasPaymentHistory": true,
         "hasNotes": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -2191,7 +2572,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 3,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "NO",
@@ -2548,7 +2929,7 @@
           "id": 82,
           "name": "Egy",
           "tags": "JVTO,KLOOK",
-          "monthlyEscortCount": 2
+          "monthlyEscortCount": 3
         }
       ],
       "guides": [
@@ -2558,7 +2939,7 @@
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 3,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "NO",
@@ -2722,7 +3103,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "NO",
@@ -2945,7 +3326,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 3,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "YES",
@@ -3123,7 +3504,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 1
         }
       ],
       "isShuttle": "NO",
@@ -3744,7 +4125,7 @@
         {
           "day": 1,
           "date": "17 Oct 2026",
-          "itinerary": "A warm welcome to Surabaya",
+          "itinerary": "Surabaya Hotel - Bondowoso",
           "activity": "Surabaya",
           "destination_id": 4,
           "destination": "Surabaya"
@@ -3752,7 +4133,7 @@
         {
           "day": 2,
           "date": "18 Oct 2026",
-          "itinerary": "First stop: Ijen Crater",
+          "itinerary": "Ijen Crater - Bromo Area",
           "activity": "Ijen Crater Hike",
           "destination_id": 2,
           "destination": "Mount Ijen"
@@ -3760,7 +4141,7 @@
         {
           "day": 3,
           "date": "19 Oct 2026",
-          "itinerary": "From the Majestic Bromo Sunrise to the Hidden Madakaripura Waterfall",
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Surabaya Hotel",
           "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
@@ -3833,15 +4214,15 @@
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "NO",
       "ijenDate": "18 Oct 26",
       "customer": {
         "guestId": 4188,
-        "countryId": null,
-        "country": null
+        "countryId": 211,
+        "country": "Switzerland (Schweiz)"
       },
       "payment": {
         "paid": 0,
@@ -3883,22 +4264,22 @@
         "arrival": "Terminal 2",
         "value": "",
         "time": "00:01",
-        "text": "Surabaya Airport Terminal 2",
+        "text": "Surabaya Airport Terminal 2 ",
         "complete": true
       },
       "dropoff": {
-        "dropPoint": null,
+        "dropPoint": "",
         "arrival": null,
         "value": null,
         "time": "07:00",
-        "text": null,
+        "text": "  ",
         "complete": false
       },
       "itinerary": [
         {
           "day": 1,
           "date": "17 Oct 2026",
-          "itinerary": "Surabaya - Mt. Bromo - Surabaya",
+          "itinerary": "Bromo Sunrise - Surabaya Airport",
           "activity": "Bromo Sunrise Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
@@ -3906,13 +4287,13 @@
       ],
       "hotels": [],
       "tshirt": {
-        "text": "",
+        "text": "S x 1, M x 2",
         "sizes": {
           "xss": 0,
           "xxs": 0,
           "xs": 0,
-          "s": 0,
-          "m": 0,
+          "s": 1,
+          "m": 2,
           "l": 0,
           "xl": 0,
           "xxl": 0,
@@ -3927,7 +4308,7 @@
           "id": 82,
           "name": "Egy",
           "tags": "JVTO,KLOOK",
-          "monthlyEscortCount": 2
+          "monthlyEscortCount": 3
         }
       ],
       "guides": [],
@@ -3935,8 +4316,8 @@
       "ijenDate": null,
       "customer": {
         "guestId": 4190,
-        "countryId": null,
-        "country": null
+        "countryId": 97,
+        "country": "Hong Kong (香港)"
       },
       "payment": {
         "paid": 840000,
@@ -4169,18 +4550,18 @@
         "days": "Sun - Tue"
       },
       "pickup": {
-        "meetingPoint": "Others",
-        "arrival": null,
-        "value": "",
-        "time": "07:00",
-        "text": "",
-        "complete": false
+        "meetingPoint": "Surabaya Airport",
+        "arrival": "Terminal 2",
+        "value": "SQ922",
+        "time": "09:10",
+        "text": "Surabaya Airport Terminal 2 SQ922",
+        "complete": true
       },
       "dropoff": {
         "dropPoint": "Others",
         "arrival": null,
         "value": "Kokoon Hotel Surabaya",
-        "time": "07:00",
+        "time": "18:00",
         "text": "Kokoon Hotel Surabaya",
         "complete": true
       },
@@ -4188,7 +4569,7 @@
         {
           "day": 1,
           "date": "18 Oct 2026",
-          "itinerary": "A warm welcome to Surabaya",
+          "itinerary": "Surabaya Airport - Bondowoso",
           "activity": "Surabaya",
           "destination_id": 4,
           "destination": "Surabaya"
@@ -4196,7 +4577,7 @@
         {
           "day": 2,
           "date": "19 Oct 2026",
-          "itinerary": "First stop: Ijen Crater",
+          "itinerary": "Ijen Crater - Bromo Area",
           "activity": "Ijen Crater Hike",
           "destination_id": 2,
           "destination": "Mount Ijen"
@@ -4204,7 +4585,7 @@
         {
           "day": 3,
           "date": "20 Oct 2026",
-          "itinerary": "From the Majestic Bromo Sunrise to the Hidden Madakaripura Waterfall",
+          "itinerary": "Bromo Sunrise - Madakaripura Waterfall - Surabaya Hotel",
           "activity": "Bromo Sunrise Tour, Madakaripura Warterfall Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
@@ -4277,15 +4658,15 @@
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "NO",
       "ijenDate": "19 Oct 26",
       "customer": {
         "guestId": 4187,
-        "countryId": null,
-        "country": null
+        "countryId": 196,
+        "country": "Singapore"
       },
       "payment": {
         "paid": 0,
@@ -4295,13 +4676,181 @@
         "history": []
       },
       "readiness": {
-        "hasPickup": false,
+        "hasPickup": true,
         "hasDropoff": true,
         "hasVehicle": true,
         "hasDriver": true,
         "hasGuide": true,
         "hasHotels": true,
         "hasPaymentHistory": false,
+        "hasNotes": false,
+        "balanceStatus": "balance_due"
+      }
+    },
+    {
+      "bookingId": 3884,
+      "bookingCode": "JVTO-3884",
+      "orderChannel": "JVTO",
+      "packageId": 54,
+      "packageName": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
+      "duration": "4D 3N",
+      "totalPax": 2,
+      "bookingDate": "03 Oct 2026",
+      "tripDate": {
+        "start_ymd": "2026-10-18",
+        "end_ymd": "2026-10-21",
+        "start": "18 Oct 26",
+        "end": "21 Oct 26",
+        "days": "Sun - Wed"
+      },
+      "pickup": {
+        "meetingPoint": null,
+        "arrival": null,
+        "value": null,
+        "time": "07:00",
+        "text": null,
+        "complete": false
+      },
+      "dropoff": {
+        "dropPoint": null,
+        "arrival": null,
+        "value": null,
+        "time": "07:00",
+        "text": null,
+        "complete": false
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "18 Oct 2026",
+          "itinerary": "Bali to Banyuwangi - Arrival and Transfer",
+          "activity": "Bali",
+          "destination_id": 3,
+          "destination": "Bali"
+        },
+        {
+          "day": 2,
+          "date": "19 Oct 2026",
+          "itinerary": "Ijen Crater - Jember - Papuma Beach Sunset",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
+        },
+        {
+          "day": 3,
+          "date": "20 Oct 2026",
+          "itinerary": "Tumpak Sewu Waterfall to Bromo",
+          "activity": "Tumpak Sewu Waterfall Tour",
+          "destination_id": 7,
+          "destination": "Tumpak Sewu Waterfall"
+        },
+        {
+          "day": 4,
+          "date": "21 Oct 2026",
+          "itinerary": "Mount Bromo Stargazing and Sunrise - Transfer to Surabaya",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "18 Oct 2026",
+          "hotelId": 32,
+          "hotel": "Luminor Hotel",
+          "rooms": [
+            {
+              "roomId": 185,
+              "roomName": "Deluxe Twin",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "19 Oct 2026",
+          "hotelId": 33,
+          "hotel": "Doho Homestay",
+          "rooms": [
+            {
+              "roomId": 163,
+              "roomName": "Deluxe Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 3,
+          "checkIn": "20 Oct 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 24,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 0,
+          "m": 0,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [],
+      "drivers": [],
+      "guides": [],
+      "isShuttle": "NO",
+      "ijenDate": "19 Oct 26",
+      "customer": {
+        "guestId": 4200,
+        "countryId": null,
+        "country": null
+      },
+      "payment": {
+        "paid": 1960000,
+        "invoiceTotal": 9800000,
+        "balance": 7840000,
+        "paymentMethod": null,
+        "history": [
+          {
+            "id": 987,
+            "amount": 1960000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Down Payment",
+            "date": "03 Oct 26 07:48"
+          }
+        ]
+      },
+      "readiness": {
+        "hasPickup": false,
+        "hasDropoff": false,
+        "hasVehicle": false,
+        "hasDriver": false,
+        "hasGuide": false,
+        "hasHotels": true,
+        "hasPaymentHistory": true,
         "hasNotes": false,
         "balanceStatus": "balance_due"
       }
@@ -4453,10 +5002,10 @@
         {
           "id": 2,
           "name": "Juan",
-          "role": "Escort",
+          "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 1
         }
       ],
       "isShuttle": "YES",
@@ -4798,7 +5347,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 3,
-          "monthlyIjenCount": 2
+          "monthlyIjenCount": 3
         }
       ],
       "isShuttle": "NO",
@@ -6024,12 +6573,12 @@
         "days": "Thu - Sun"
       },
       "pickup": {
-        "meetingPoint": "Others",
-        "arrival": null,
-        "value": "",
-        "time": "07:00",
-        "text": "",
-        "complete": false
+        "meetingPoint": "Surabaya Airport",
+        "arrival": "Terminal 2",
+        "value": "TR264",
+        "time": "09:00",
+        "text": "Surabaya Airport Terminal 2 TR264",
+        "complete": true
       },
       "dropoff": {
         "dropPoint": "Others",
@@ -6043,7 +6592,7 @@
         {
           "day": 1,
           "date": "26 Nov 2026",
-          "itinerary": "Arrival in Surabaya and Journey to Bondowoso",
+          "itinerary": "Surabaya Airport - Bondowoso",
           "activity": "Surabaya",
           "destination_id": 4,
           "destination": "Surabaya"
@@ -6051,7 +6600,7 @@
         {
           "day": 2,
           "date": "27 Nov 2026",
-          "itinerary": "Ijen Crater Adventure and Papuma Beach Sunset",
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
           "activity": "Ijen Crater Hike",
           "destination_id": 2,
           "destination": "Mount Ijen"
@@ -6059,7 +6608,7 @@
         {
           "day": 3,
           "date": "28 Nov 2026",
-          "itinerary": "Tumpak Sewu Waterfall and Journey to Bromo",
+          "itinerary": "Tumpak Sewu - Bromo Area",
           "activity": "Tumpak Sewu Waterfall Tour",
           "destination_id": 7,
           "destination": "Tumpak Sewu Waterfall"
@@ -6067,7 +6616,7 @@
         {
           "day": 4,
           "date": "29 Nov 2026",
-          "itinerary": "Bromo Sunrise Adventure and Return to Surabaya",
+          "itinerary": "Bromo Sunrise - Surabaya Airport",
           "activity": "Bromo Sunrise Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
@@ -6145,8 +6694,8 @@
       "ijenDate": "27 Nov 26",
       "customer": {
         "guestId": 4194,
-        "countryId": null,
-        "country": null
+        "countryId": 196,
+        "country": "Singapore"
       },
       "payment": {
         "paid": 0,
@@ -6156,7 +6705,7 @@
         "history": []
       },
       "readiness": {
-        "hasPickup": false,
+        "hasPickup": true,
         "hasDropoff": true,
         "hasVehicle": false,
         "hasDriver": false,
