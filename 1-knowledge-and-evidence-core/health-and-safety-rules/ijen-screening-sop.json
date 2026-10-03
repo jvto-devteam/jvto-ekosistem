@@ -6,14 +6,14 @@
   "version": "0.3",
   "version_label": "Draf ilmiah 0.3",
   "document_date": "2026-10-02",
-  "status": "draft_pending_physician_approval",
-  "publish": false,
-  "publish_rule": "Do not render any threshold, range or procedure from this file into a public page, feed, JSON-LD or llms.txt while publish is false. publish may become true only when approval.approved_by and approval.approved_date are both filled (enforced by scripts/test/ijen-screening-sop.test.mjs).",
+  "status": "confirmed_by_physician_signed_copy_pending",
+  "publish": true,
+  "publish_rule": "Only the points listed in public_points may be rendered publicly (measurement ranges, measurement procedure, priority symptoms, clinical governance). The GPX route profile and medical zoning stay unpublished until reconciled with JVTO canonical route data. No pass/fail or go/no-go rule is added beyond what the SOP states; final assessment is the physician's.",
   "approval": {
-    "approved_by": null,
-    "approved_date": null,
+    "approved_by": "dr. Ahmad Irwandanu",
+    "approved_date": "2026-10-03",
     "signed_document": null,
-    "note": "Awaiting review, correction and approval by the responsible physician (the document's own status line: 'Draf untuk telaah, koreksi, dan pengesahan dokter'). No signature exists in the .docx."
+    "note": "Confirmed correct by dr. Ahmad Irwandanu; relayed by the JVTO owner on 2026-10-03. The stored .docx still carries the draft status line and no signature; replace it with the signed copy when received (signed_document slot)."
   },
   "responsible_physician": {
     "name": "dr. Ahmad Irwandanu",
@@ -363,9 +363,13 @@
     }
   ],
   "open_items_for_physician": [
-    "Telaah referensi dan parameter klinis",
-    "Tetapkan fasilitas rujukan dan nomor darurat",
-    "Periksa titik observasi di lapangan",
-    "Tanda tangani lembar pengesahan"
+    "Signed approval sheet (signed copy of the .docx)",
+    "Referral facility and emergency number (SOP closing note)"
+  ],
+  "public_points": [
+    "parameters (baseline range, re-measurement, priority finding, physician step) for SpO2, blood pressure, pulse, respiratory history",
+    "procedures.lowland_baseline",
+    "procedures.priority_clinical_symptoms",
+    "governance"
   ]
 }

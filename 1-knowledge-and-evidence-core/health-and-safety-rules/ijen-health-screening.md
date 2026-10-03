@@ -153,6 +153,31 @@ Why these four measurements: the crater rim sits at 2,386 m and the trail runs t
 
 ---
 
+## Reference values the screening doctor reads against
+
+Every JVTO guest on an Ijen package is screened by Dr. Ahmad Irwandanu under the screening SOP IHS-SOP-001 (version 0.3), which he has confirmed. The SOP records four measurements and reads each one together with the measurement conditions, the guest's own baseline, other conditions and any symptoms. Its ranges come from published guidance: the Wilderness Medical Society 2024 acute-altitude-illness guideline, the BTS 2022 clinical statement on respiratory disease, FDA pulse-oximeter guidance, the American Heart Association and the 2024 ESC hypertension guideline. The final assessment is always the doctor's.
+
+| Measurement | Baseline range | Re-measure | Priority finding | Doctor's step |
+|---|---|---|---|---|
+| SpO2 (lowland baseline) | ≥95% and stable | 92–94% confirmed | ≤91% persistent or with symptoms | Repeat the reading; clinical review for low values or symptoms |
+| Blood pressure at rest | <140/<90 without symptoms | 140–179 or 90–109 | ≥180 or ≥110 after repeat; >180/120 with symptoms | Repeat the measurement and follow clinical assessment per AHA and ESC |
+| Pulse after recovery | 50–100; 40–49 can fit an athlete's baseline | 101–119 persistent or doubtful rhythm | >120 persistent, <40 outside an athletic baseline, or arrhythmia with symptoms | Repeat after recovery and pass the finding to the doctor |
+| Respiratory history and symptoms | No active symptoms | Doubtful asthma control, new infection or exacerbation | Active wheeze, breathlessness at rest, chest pain, cyanosis, confusion or ataxia | Doctor's assessment and action according to severity |
+
+How each reading is taken:
+
+- Before the trip, at a place below 1,500 m, the doctor records elevation, symptoms, medication and the status of any condition.
+- The guest sits quietly for at least 5 minutes; measurements are not taken right after walking, smoking, caffeine or heavy activity.
+- SpO2 is read with a stable signal and warm hands; blood pressure is measured with a correctly sized cuff; pulse and its regularity are recorded.
+- If a value differs from the clinical picture, the reading is repeated on another finger or a verified device and every result is kept.
+- The respiratory history covers asthma and how well it is controlled, COPD or other lung disease, pulmonary hypertension, sleep apnoea, oxygen or CPAP use, a recent exacerbation or infection, any history of high-altitude pulmonary oedema or serious altitude illness, and prescribed medication.
+
+Recorded as priority clinical findings whatever the measured values are: chest pain or pressure, breathlessness at rest, cyanosis, inability to speak full sentences, severe wheeze; fainting or near-fainting, confusion, reduced consciousness, seizure, neurological deficit or ataxia; and blood pressure above 180/120 mmHg with acute cardiovascular or neurological symptoms.
+
+Clinical governance: the doctor confirms the thresholds, reviews borderline and priority results, sets referrals and leads incident audits; diagnosis and clinical decisions rest with the doctor. Every reading, repeat, symptom, decision, location, elevation and time is kept in an audit trail. The SOP is reviewed at least every 12 months, after an incident, after a change in park rules, or when new validation data become available.
+
+---
+
 ## Verify your physician
 
 Every JVTO _surat sehat_ is issued by a named, individually auditable doctor — not an in-house printout. You can check the licence before you book.

@@ -43,9 +43,11 @@ const sop = JSON.parse(
   assert.equal(sop.route_profile.status, "third_party_track_unreconciled", "GPX figures stay unpublished until reconciled");
 }
 
-// while unpublished, no SOP threshold or GPX figure may appear in any public output
+// GPX route figures are never public (unreconciled); SOP thresholds are public only once published
 {
-  const markers = ["IHS-SOP-001", "≥95% dan stabil", "92–94% terkonfirmasi", "≤91% menetap", "101–119 persisten", "Kawah_Ijen_Volcano", "9,30 km", "1.876 m", "2.380 m"];
+  const gpxMarkers = ["Kawah_Ijen_Volcano", "9,30 km", "1.876 m", "2.380 m", "1,876 m", "2,380 m"];
+  const thresholdMarkers = ["IHS-SOP-001", "≥95% dan stabil", "92–94% terkonfirmasi", "≤91% menetap", "101–119 persisten"];
+  const markers = sop.publish === true ? gpxMarkers : [...gpxMarkers, ...thresholdMarkers];
   const targets = [];
   const walk = (d) => {
     if (!fs.existsSync(d)) return;
@@ -57,13 +59,16 @@ const sop = JSON.parse(
   };
   for (const d of ["1-knowledge-and-evidence-core", "2-product-and-commercial-core", "3-booking-and-journey-core", "4-operations-core", "5-experience-engine"]) walk(path.join(ROOT, d));
   targets.push(path.join(ROOT, "public/llms.txt"));
-  if (sop.publish !== true) {
-    for (const f of targets) {
-      if (!fs.existsSync(f)) continue;
-      if (/ijen-screening-sop.json$/.test(f)) continue; // the draft itself
-      const t = fs.readFileSync(f, "utf8");
-      for (const m of markers) assert.ok(!t.includes(m), `${path.relative(ROOT, f)} leaks unpublished SOP content: ${m}`);
-    }
+  for (const f of targets) {
+    if (!fs.existsSync(f)) continue;
+    if (/ijen-screening-sop\.json$/.test(f)) continue; // the SOP data file itself
+    const t = fs.readFileSync(f, "utf8");
+    for (const m of markers) assert.ok(!t.includes(m), `${path.relative(ROOT, f)} leaks unpublished SOP content: ${m}`);
+  }
+  if (sop.publish === true) {
+    const page = fs.readFileSync(path.join(ROOT, "1-knowledge-and-evidence-core/travel-guide/ijen-health-screening.source.json"), "utf8");
+    assert.ok(page.includes("≥95% and stable"), "published SpO2 range must appear on the Ijen page");
+    assert.ok(page.includes("IHS-SOP-001"), "published SOP must be cited on the Ijen page");
   }
   assert.ok(targets.length > 500, "scan must cover the source and output trees (saw " + targets.length + ")");
 }
