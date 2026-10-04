@@ -87,7 +87,8 @@ const REVIEWS = [
   const { readdir } = await import("node:fs/promises");
   const dir = path.join(ROOT, "1-knowledge-and-evidence-core/why-jvto");
   const files = (await readdir(dir)).filter((f) => /^our-team-.+\.source\.json$/.test(f));
-  assert.equal(files.length, 11, "11 published crew profiles");
+  const roster = JSON.parse(await readFile(path.join(ROOT, "1-knowledge-and-evidence-core/people-and-crew/people.json"), "utf8")).crew.roster;
+  assert.equal(files.length, roster.length, "one our-team-*.source.json per published crew member");
   for (const f of files) {
     const meta = JSON.parse(await readFile(path.join(dir, f), "utf8")).meta;
     assert.equal(/Named in \d+ guest reviews/.test(meta.answerFirst), false, `${f} hard-codes a review count`);
