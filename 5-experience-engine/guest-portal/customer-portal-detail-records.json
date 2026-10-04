@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-10-03T05:50:38.686Z",
+  "generated_at": "2026-10-04T06:27:27.447Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
   "record_count": 39,
   "records": [
@@ -337,8 +337,8 @@
         "total_pax": 3
       },
       "logistics": {
-        "pickup": "Surabaya Airport Terminal 2 TR 296",
-        "pickup_time": "10:00:00",
+        "pickup": "Surabaya Airport Terminal 2 SQ922",
+        "pickup_time": "09:10:00",
         "drop": "Surabaya Airport Terminal 2 TR 267",
         "drop_time": "19:50:00",
         "special_requirements_present": false
@@ -3920,8 +3920,8 @@
         "total_pax": 3
       },
       "logistics": {
-        "pickup": "Surabaya Airport (TR 296)",
-        "pickup_time": "10:15:00",
+        "pickup": "Surabaya Airport Terminal 2 TR 296",
+        "pickup_time": "09:50:00",
         "drop": "Surabaya Hotel (Surabaya River View Hotel)",
         "drop_time": "18:00:00",
         "special_requirements_present": false
@@ -5797,7 +5797,7 @@
             "checked": false
           }
         ],
-        "media_link_present": false
+        "media_link_present": true
       }
     },
     {
@@ -5817,9 +5817,9 @@
         "total_pax": 2
       },
       "logistics": {
-        "pickup": null,
-        "pickup_time": null,
-        "drop": null,
+        "pickup": "  ",
+        "pickup_time": "10:00:00",
+        "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
       },
@@ -5835,39 +5835,39 @@
         {
           "day": 1,
           "title": "Day 1",
-          "itinerary": "Bali to Banyuwangi - Arrival and Transfer",
-          "activity_text": "Your adventure begins with a pickup at I Gusti Ngurah Rai International Airport, Bali (DPS) (ideally before 10 AM), or from your hotel in Bali. You will be transferred on a scenic 4-hour drive to Gilimanuk Port, where you'll take a ferry crossing to Ketapang Port in Java (approximately 1 hour). If the weather is clear, enjoy views of Mount Agung in Bali and Mount Raung in Java during the ferry ride. After arriving at Ketapang Port, you’ll continue your journey to your hotel in Banyuwangi for check-in and relaxation."
+          "itinerary": "Bali - Banyuwangi",
+          "activity_text": "Pick up from Bali - Transfer to hotel in Banyuwangi City - Check in - Take a rest"
         },
         {
           "day": 2,
           "title": "Day 2",
-          "itinerary": "Ijen Crater - Jember - Papuma Beach Sunset",
-          "activity_text": "At 12:00 AM, check out from your hotel and drive to Paltuding, the base area of Ijen Crater (about 1.5 hours). Begin your trek to the crater rim (approximately 1–1.5 hours). At the rim, you’ll witness the stunning turquoise sulfuric crater lake and the impressive crater. You’ll also see the hardworking sulfur miners carry heavy loads of sulfur through the hazardous terrain.After the Ijen Crater adventure, we will stop for coffee and snacks at Malabar Coffee before continuing our journey to a local restaurant in Bondowoso City for lunch.In the afternoon, continue the journey to Jember City and check in to your hotel. At 3:00 PM, head to Papuma Beach (approximately 1 hour) to enjoy stunning sunset views over the sea. Afterward, return to your hotel and relax for the evening."
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
+          "activity_text": "Depart from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Continue to Papuma Beach - check in hotel."
         },
         {
           "day": 3,
           "title": "Day 3",
-          "itinerary": "Tumpak Sewu Waterfall to Bromo",
-          "activity_text": "At 4:00 AM, check out from your hotel and drive to Tumpak Sewu Waterfall, known for its magnificent curtain-like water flow. The waterfall is surrounded by smaller cascades, creating a breathtaking sight. To reach the waterfall, follow the river up the canyon, and be prepared to cross the river (wear proper trekking sandals or shoes). Enjoy the waterfall and its natural water spa.After the waterfall adventure and a lunch break, continue your journey to the Bromo area (approximately 4 hours). Upon arrival, check into your hotel and relax overnight in preparation for the Bromo sunrise tour tomorrow."
+          "itinerary": "Tumpak Sewu - Bromo Area",
+          "activity_text": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - Transfer to hotel in Bromo area - Check in - Take a rest."
         },
         {
           "day": 4,
           "title": "Day 4",
-          "itinerary": "Mount Bromo Stargazing and Sunrise - Transfer to Surabaya",
-          "activity_text": "At 2:00 AM, prepare for the Mount Bromo Stargazing and Milky Way view. After experiencing the stunning night sky, continue to enjoy the sunrise over the Bromo landscape. See the majestic Mount Batok, Mount Bromo, and the mighty Gunung Semeru, the highest volcano in Java.After the sunrise, take a thrilling 4WD or motorcycle ride over the Sand Sea to Poten, a Hindu temple beside Mount Bromo. From Poten, you can either hike 3 km or take a pony ride to the base of Mount Bromo. Climb the 253 steps to the crater rim for an up-close view of the volcano.After exploring Mount Bromo, return to your hotel for breakfast and checkout. Then, embark on your journey back to Surabaya (approximately 4 hours). You can be dropped off at Surabaya Airport, Train Station, or your hotel in Surabaya. We recommend booking a flight after 7:00 PM to allow for the travel time."
+          "itinerary": "Bromo Sunrise - Surabaya Hotel",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - drop to hotel. End of program"
         }
       ],
       "accommodations": [
         {
           "day": 1,
           "name": "Luminor Hotel",
-          "rooms": "Deluxe Twin (1)",
+          "rooms": "Deluxe Double (1)",
           "banner_present": true
         },
         {
           "day": 2,
           "name": "Doho Homestay",
-          "rooms": "Deluxe Double (1)",
+          "rooms": "Executive Double (1)",
           "banner_present": true
         },
         {
@@ -5894,12 +5894,12 @@
         "grand_total": 9800000,
         "total_addons": 0,
         "dp_amount": 1960000,
-        "balance": 7840000,
-        "paid_amount": 1960000,
-        "due_date": "2026-10-04 07:45:04",
+        "balance": 0,
+        "paid_amount": 9800000,
+        "due_date": "2026-10-04 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link_present": false,
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -5909,6 +5909,14 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-10-03 07:48:07",
+            "reference_present": true
+          },
+          {
+            "id": 988,
+            "nominal": 7840000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-04 05:52:23",
             "reference_present": true
           }
         ]
@@ -5943,7 +5951,7 @@
             "checked": false
           }
         ],
-        "media_link_present": false
+        "media_link_present": true
       }
     }
   ]

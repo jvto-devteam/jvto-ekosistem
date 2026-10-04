@@ -1250,8 +1250,8 @@
         "meetingPoint": "Surabaya Airport",
         "arrival": "Terminal 2",
         "value": "TR 296",
-        "time": "10:15",
-        "text": "Surabaya Airport (TR 296)",
+        "time": "09:50",
+        "text": "Surabaya Airport Terminal 2 TR 296",
         "complete": true
       },
       "dropoff": {
@@ -2809,9 +2809,9 @@
       "pickup": {
         "meetingPoint": "Surabaya Airport",
         "arrival": "Terminal 2",
-        "value": "TR 296",
-        "time": "10:00",
-        "text": "Surabaya Airport Terminal 2 TR 296",
+        "value": "SQ922",
+        "time": "09:10",
+        "text": "Surabaya Airport Terminal 2 SQ922",
         "complete": true
       },
       "dropoff": {
@@ -4704,26 +4704,26 @@
         "days": "Sun - Wed"
       },
       "pickup": {
-        "meetingPoint": null,
+        "meetingPoint": "",
         "arrival": null,
         "value": null,
-        "time": "07:00",
-        "text": null,
+        "time": "10:00",
+        "text": "  ",
         "complete": false
       },
       "dropoff": {
-        "dropPoint": null,
+        "dropPoint": "",
         "arrival": null,
         "value": null,
         "time": "07:00",
-        "text": null,
+        "text": "  ",
         "complete": false
       },
       "itinerary": [
         {
           "day": 1,
           "date": "18 Oct 2026",
-          "itinerary": "Bali to Banyuwangi - Arrival and Transfer",
+          "itinerary": "Bali - Banyuwangi",
           "activity": "Bali",
           "destination_id": 3,
           "destination": "Bali"
@@ -4731,7 +4731,7 @@
         {
           "day": 2,
           "date": "19 Oct 2026",
-          "itinerary": "Ijen Crater - Jember - Papuma Beach Sunset",
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
           "activity": "Ijen Crater Hike",
           "destination_id": 2,
           "destination": "Mount Ijen"
@@ -4739,7 +4739,7 @@
         {
           "day": 3,
           "date": "20 Oct 2026",
-          "itinerary": "Tumpak Sewu Waterfall to Bromo",
+          "itinerary": "Tumpak Sewu - Bromo Area",
           "activity": "Tumpak Sewu Waterfall Tour",
           "destination_id": 7,
           "destination": "Tumpak Sewu Waterfall"
@@ -4747,7 +4747,7 @@
         {
           "day": 4,
           "date": "21 Oct 2026",
-          "itinerary": "Mount Bromo Stargazing and Sunrise - Transfer to Surabaya",
+          "itinerary": "Bromo Sunrise - Surabaya Hotel",
           "activity": "Bromo Sunrise Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
@@ -4761,8 +4761,8 @@
           "hotel": "Luminor Hotel",
           "rooms": [
             {
-              "roomId": 185,
-              "roomName": "Deluxe Twin",
+              "roomId": 107,
+              "roomName": "Deluxe Double",
               "quantity": 1
             }
           ],
@@ -4777,8 +4777,8 @@
           "hotel": "Doho Homestay",
           "rooms": [
             {
-              "roomId": 163,
-              "roomName": "Deluxe Double",
+              "roomId": 165,
+              "roomName": "Executive Double",
               "quantity": 1
             }
           ],
@@ -4824,14 +4824,14 @@
       "ijenDate": "19 Oct 26",
       "customer": {
         "guestId": 4200,
-        "countryId": null,
-        "country": null
+        "countryId": 38,
+        "country": "Canada"
       },
       "payment": {
-        "paid": 1960000,
+        "paid": 9800000,
         "invoiceTotal": 9800000,
-        "balance": 7840000,
-        "paymentMethod": null,
+        "balance": 0,
+        "paymentMethod": "cc",
         "history": [
           {
             "id": 987,
@@ -4840,6 +4840,14 @@
             "method": "Debit/Credit Card",
             "description": "Down Payment",
             "date": "03 Oct 26 07:48"
+          },
+          {
+            "id": 988,
+            "amount": 7840000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment (Paid in Full)",
+            "date": "04 Oct 26 05:52"
           }
         ]
       },
@@ -4852,7 +4860,7 @@
         "hasHotels": true,
         "hasPaymentHistory": true,
         "hasNotes": false,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {

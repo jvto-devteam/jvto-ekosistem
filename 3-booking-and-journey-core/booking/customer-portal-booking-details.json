@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-10-03T05:50:38.683Z",
+  "generated_at": "2026-10-04T06:27:27.443Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
   "record_count": 39,
   "records": [
@@ -1902,12 +1902,12 @@
         "grand_total": 9800000,
         "total_addons": 0,
         "dp_amount": 1960000,
-        "balance": 7840000,
-        "paid_amount": 1960000,
-        "due_date": "2026-10-04 07:45:04",
+        "balance": 0,
+        "paid_amount": 9800000,
+        "due_date": "2026-10-04 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link_present": false,
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -1917,6 +1917,14 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-10-03 07:48:07",
+            "reference_present": true
+          },
+          {
+            "id": 988,
+            "nominal": 7840000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-04 05:52:23",
             "reference_present": true
           }
         ]
