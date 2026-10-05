@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-10-04T06:27:27.443Z",
+  "generated_at": "2026-10-05T06:20:28.422Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 39,
+  "record_count": 41,
   "records": [
     {
       "booking_id": 3426,
@@ -380,8 +380,8 @@
         "grand_total": 6300000,
         "total_addons": 0,
         "dp_amount": 1260000,
-        "balance": 5040000,
-        "paid_amount": 1260000,
+        "balance": 0,
+        "paid_amount": 6300000,
         "due_date": "2026-07-31 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": "cc",
@@ -395,6 +395,14 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-07-30 13:20:33",
+            "reference_present": true
+          },
+          {
+            "id": 991,
+            "nominal": 5040000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-05 07:15:26",
             "reference_present": true
           }
         ]
@@ -1928,6 +1936,113 @@
             "reference_present": true
           }
         ]
+      }
+    },
+    {
+      "booking_id": 3885,
+      "booking_ref": "JVTO-3885",
+      "booking_code": "JVR/006/11/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n",
+        "duration": "5D 4N",
+        "travel_date_start": "2026-11-12",
+        "travel_date_end": "2026-11-16",
+        "total_pax": 1
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 1,
+        "xxl": 0
+      },
+      "addons": [
+        {
+          "id": 846,
+          "name": "Madakaripura Waterfall",
+          "qty": 1,
+          "price": 200000,
+          "subtotal": 200000
+        },
+        {
+          "id": 847,
+          "name": "Upgrade accommodation to Manis Ae Bromo",
+          "qty": 1,
+          "price": 500000,
+          "subtotal": 500000
+        },
+        {
+          "id": 848,
+          "name": "Extend 1 Night at Holiday Inn Express Surabaya",
+          "qty": 1,
+          "price": 650000,
+          "subtotal": 650000
+        }
+      ],
+      "finance": {
+        "grand_total": 11350000,
+        "total_addons": 1350000,
+        "dp_amount": 2040000,
+        "balance": 9310000,
+        "paid_amount": 2040000,
+        "due_date": "2026-10-05 00:00:00",
+        "initial_payment_method": "cc",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 989,
+            "nominal": 2040000,
+            "description": "Down Payment",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-04 14:49:17",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3887,
+      "booking_ref": "JVTO-3887",
+      "booking_code": "JVR/038/10/26",
+      "channel": "KLOOK",
+      "status": "booked",
+      "product": {
+        "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+        "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-10-07",
+        "travel_date_end": "2026-10-09",
+        "total_pax": 3
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 7740000,
+        "total_addons": 0,
+        "dp_amount": 0,
+        "balance": 7740000,
+        "paid_amount": 0,
+        "due_date": "1970-01-01 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": []
       }
     }
   ]

@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-10-04T06:27:27.444Z",
+  "generated_at": "2026-10-05T06:20:28.423Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 39,
+  "record_count": 41,
   "records": [
     {
       "booking_id": 3426,
@@ -585,6 +585,36 @@
         "pickup": "  ",
         "pickup_time": "10:00:00",
         "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3885,
+      "booking_ref": "JVTO-3885",
+      "status": "booked",
+      "travel_date_start": "2026-11-12",
+      "travel_date_end": "2026-11-16",
+      "total_pax": 1,
+      "logistics": {
+        "pickup": "Bali Hotel  Munduk Moding Plantation Nature Resort",
+        "pickup_time": "10:00:00",
+        "drop": "Surabaya Airport  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3887,
+      "booking_ref": "JVTO-3887",
+      "status": "booked",
+      "travel_date_start": "2026-10-07",
+      "travel_date_end": "2026-10-09",
+      "total_pax": 3,
+      "logistics": {
+        "pickup": "Surabaya Hotel  Pakuwon City- San Antonio N7-36, Kec. Multorejo Surabaya 60112",
+        "pickup_time": "11:00:00",
+        "drop": "Pakuwon City- San Antonio N7-36, Kec. Multorejo Surabaya 60112",
         "drop_time": null,
         "special_requirements_present": false
       }
