@@ -28,6 +28,7 @@
     "watch:web-content": "node scripts/watch-web-content-sources.mjs",
     "verify:evidence-hashes": "node scripts/verify-evidence-hashes.mjs",
     "audit:website-live": "node scripts/live-html-audit.mjs",
+    "audit:duplicate-content": "node scripts/audit-duplicate-content.mjs",
     "test:live-audit": "node scripts/test/live-html-audit.test.mjs"
   },
   "engines": {
