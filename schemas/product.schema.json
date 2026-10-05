@@ -28,6 +28,10 @@
     "packageId": { "type": "string" },
     "slug": { "type": "string" },
     "name": { "type": "string" },
+    "answerFirst": {
+      "type": "string",
+      "description": "Visible answer block for the product page (read by jvto-web, measured by validate-geo-ci Fact Density). Plain text, no tokens. Must agree with duration, the stops in itineraryDays and compliance.healthScreeningIncluded; scripts/test/pdp-answer-first.test.mjs enforces that."
+    },
     "version": { "type": "string" },
     "status": { "enum": ["draft", "active", "paused", "retired"] },
     "route": {
