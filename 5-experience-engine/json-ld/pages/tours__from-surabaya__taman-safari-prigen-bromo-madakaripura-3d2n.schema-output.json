@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-05T06:20:28.432Z",
+  "generated_at": "2026-10-05T17:40:50.089Z",
   "route": "/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
   "domain": "tours",
   "slug": "from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
@@ -97,10 +97,10 @@
       {
         "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n#day-1",
         "@type": "TouristTrip",
-        "name": "Day 1: Surabaya to Taman Safari Prigen and Continue Toward Bromo",
-        "description": "The first day begins with the safari segment before the route continues toward the Bromo side for overnight staging. It gives the itinerary a broader entry point than a volcano-only route while keeping the next day's timing stable.",
+        "name": "Day 1: Surabaya to Taman Safari Prigen",
+        "description": "The first day begins with the safari segment. It gives the itinerary a broader entry point than a volcano-only route while keeping the next day's timing stable.",
         "departureTime": "08:00",
-        "arrivalTime": "17:30",
+        "arrivalTime": "15:00",
         "itinerary": {
           "@type": "ItemList",
           "itemListElement": [
@@ -142,26 +142,6 @@
                 "name": "Lunch at Safari Area",
                 "description": "Lunch inside the safari area (fees not included). This is the scheduled lunch break within the park area, allowing time to order and dine before continuing the day’s onward travel.",
                 "url": "https://javavolcano-touroperator.com/destinations/local-restaurant"
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 5,
-              "item": {
-                "@type": "TouristAttraction",
-                "name": "Transfer to Bromo Area",
-                "description": "Finish at Taman Safari and begin the journey to the Bromo area. This segment marks the transition from the safari visit to the overland transfer toward your Bromo-area accommodation.",
-                "url": "https://javavolcano-touroperator.com/destinations/transfer-to-bromo-area"
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 6,
-              "item": {
-                "@type": "TouristAttraction",
-                "name": "Check-in at Bromo Hotel",
-                "description": "Arrive in the Bromo area and check in at the hotel. This is the scheduled arrival and check-in process at your accommodation in the Bromo area after the transfer.",
-                "url": "https://javavolcano-touroperator.com/destinations/bromo-hotel"
               }
             }
           ]
@@ -198,36 +178,6 @@
               "position": 2,
               "item": {
                 "@type": "TouristAttraction",
-                "name": "Pick up and Transfer to Prigen Safari",
-                "description": "Pick up at your hotel in Surabaya and depart for Prigen Safari Park. This is the transfer segment from Surabaya to the safari destination to begin the day’s planned visit.",
-                "url": "https://javavolcano-touroperator.com/destinations/pick-up-and-transfer-to-prigen-safari"
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "item": {
-                "@type": "TouristAttraction",
-                "name": "Safari Adventure at Prigen",
-                "description": "Arrive at Prigen Safari Park and start the Safari Adventure. This is the main safari visit window, allocated for entering the park and following the planned safari activities during your time on-site.",
-                "url": "https://javavolcano-touroperator.com/destinations/prigen-safari-park"
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "item": {
-                "@type": "TouristAttraction",
-                "name": "Lunch at Safari Area",
-                "description": "Lunch inside the safari area (fees not included). This is the scheduled lunch break within the park area, allowing time to order and dine before continuing the day’s onward travel.",
-                "url": "https://javavolcano-touroperator.com/destinations/local-restaurant"
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 5,
-              "item": {
-                "@type": "TouristAttraction",
                 "name": "Transfer to Bromo Area",
                 "description": "Finish at Taman Safari and begin the journey to the Bromo area. This segment marks the transition from the safari visit to the overland transfer toward your Bromo-area accommodation.",
                 "url": "https://javavolcano-touroperator.com/destinations/transfer-to-bromo-area"
@@ -235,7 +185,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 6,
+              "position": 3,
               "item": {
                 "@type": "TouristAttraction",
                 "name": "Check-in at Bromo Hotel",
@@ -443,7 +393,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-05T06:20:28.432Z",
+    "generated_at": "2026-10-05T17:40:50.089Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__taman-safari-prigen-bromo-madakaripura-3d2n.product-contract.json"
     ],

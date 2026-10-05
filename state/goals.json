@@ -149,6 +149,13 @@
       "decision": "The 249 /why-jvto/reviews/N pages are measured by the validate-geo-ci gate and reported, but never scored against the Fact Density threshold, exactly like the crew profiles. They are not given an answer block.",
       "why": "Each page is one guest's verbatim review. answer-first-editorial-rules.md already treats low density on crew pages as not a defect because raising it would mean cutting quotations to score better on a weaker metric; the same reasoning holds here, and the page already shows the date, platform and rating in plain view, so a generated block would only repeat them. Previously these routes were left out of the gate entirely, which meant nothing about them was visible at all; reporting them gives a value without letting them fail the run. Decided by the assistant under the owner's 2026-10-05 instruction to decide rather than escalate; the owner can reverse it.",
       "note": "Implementation lives in jvto-web scripts/validate-geo-ci.mjs: extend UNSCORED to cover /why-jvto/reviews/<id> and drop the route exclusion. FD stays advisory. /entity is the opposite case: it is a registry page with no verbatim content, so it gets a block (answerFirst in organization-identity/external-entities.json) and is scored."
+    },
+    {
+      "id": "tour-usp-vs-highlights-two-surfaces",
+      "date": "2026-10-06",
+      "decision": "marketing.highlightsBullets and marketing.uniqueSellingPoints in the tour product contracts are not deduplicated, even where uniqueSellingPoints is a verbatim prefix of highlightsBullets (13 of 17 contracts).",
+      "why": "They feed different surfaces. highlightsBullets goes to the tours list cards and /api/product; uniqueSellingPoints renders on the PDP under 'Why This Trip is Unique'. Live check 2026-10-06 on /tours/from-surabaya/ijen-2d1n: the bullet appears once in visible markup (the other two hits are the RSC payload), so no page shows it twice. Deleting either side blanks a surface, and rewriting one side is new copy, which is an owner call. Decided by the assistant under the owner's 2026-10-06 instruction to work the duplicate-content handoff; the owner can reverse it.",
+      "note": "scripts/audit-duplicate-content.mjs skips list items under 45 characters or 8 distinct words, so it reports only 2 of the 13 contracts. Treat any future hit on these two fields as already decided, not as a regression."
     }
   ],
   "backlog": [

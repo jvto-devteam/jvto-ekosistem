@@ -237,8 +237,8 @@
   "itineraryDays": [
     {
       "day": 1,
-      "title": "Surabaya to Taman Safari Prigen and Continue Toward Bromo",
-      "summary": "The first day begins with the safari segment before the route continues toward the Bromo side for overnight staging. It gives the itinerary a broader entry point than a volcano-only route while keeping the next day's timing stable.",
+      "title": "Surabaya to Taman Safari Prigen",
+      "summary": "The first day begins with the safari segment. It gives the itinerary a broader entry point than a volcano-only route while keeping the next day's timing stable.",
       "activities": [
         {
           "type": "TouristAttractionVisit",
@@ -282,33 +282,6 @@
           "location": "Local Restaurant",
           "timeWindow": "13:00",
           "durationMinutes": 120
-        },
-        {
-          "type": "TravelAction",
-          "name": "Transfer to Bromo Area",
-          "description": "Finish at Taman Safari and begin the journey to the Bromo area. This segment marks the transition from the safari visit to the overland transfer toward your Bromo-area accommodation.",
-          "fromLocation": "Prigen Safari Park",
-          "toLocation": "Bromo Area",
-          "timeWindow": "15:00",
-          "durationMinutes": 120,
-          "locationImage": "https://javavolcano-touroperator.com/uploads/location_bromo_area.webp",
-          "locationGeo": {
-            "lat": -7.918183,
-            "lng": 113.02834
-          }
-        },
-        {
-          "type": "CheckInAction",
-          "name": "Check-in at Bromo Hotel",
-          "description": "Arrive in the Bromo area and check in at the hotel. This is the scheduled arrival and check-in process at your accommodation in the Bromo area after the transfer.",
-          "location": "Bromo Hotel",
-          "timeWindow": "17:00",
-          "durationMinutes": 30,
-          "locationImage": "https://javavolcano-touroperator.com/uploads/location_joglo_kecombrang.webp",
-          "locationGeo": {
-            "lat": -7.918183,
-            "lng": 113.02834
-          }
         }
       ],
       "mealsPlan": {
@@ -317,7 +290,7 @@
         "dinner": "own expense"
       },
       "mealsNotes": "",
-      "overnight": "Bromo Area"
+      "overnight": "Taman Safari Prigen"
     },
     {
       "day": 2,
@@ -331,41 +304,6 @@
           "location": "Accommodation",
           "timeWindow": "08:00",
           "durationMinutes": 60
-        },
-        {
-          "type": "TravelAction",
-          "name": "Pick up and Transfer to Prigen Safari",
-          "description": "Pick up at your hotel in Surabaya and depart for Prigen Safari Park. This is the transfer segment from Surabaya to the safari destination to begin the day’s planned visit.",
-          "fromLocation": "Surabaya Hotel",
-          "toLocation": "Prigen Safari Park",
-          "timeWindow": "09:00",
-          "durationMinutes": 90,
-          "locationImage": "https://javavolcano-touroperator.com/uploads/1764650246285-383381838-1736406701_baobab4.jpg",
-          "locationGeo": {
-            "lat": -7.6975,
-            "lng": 112.6349
-          }
-        },
-        {
-          "type": "TouristAttractionVisit",
-          "name": "Safari Adventure at Prigen",
-          "description": "Arrive at Prigen Safari Park and start the Safari Adventure. This is the main safari visit window, allocated for entering the park and following the planned safari activities during your time on-site.",
-          "location": "Prigen Safari Park",
-          "timeWindow": "10:30",
-          "durationMinutes": 150,
-          "locationImage": "https://javavolcano-touroperator.com/uploads/1764650246285-383381838-1736406701_baobab4.jpg",
-          "locationGeo": {
-            "lat": -7.6975,
-            "lng": 112.6349
-          }
-        },
-        {
-          "type": "TouristAttractionVisit",
-          "name": "Lunch at Safari Area",
-          "description": "Lunch inside the safari area (fees not included). This is the scheduled lunch break within the park area, allowing time to order and dine before continuing the day’s onward travel.",
-          "location": "Local Restaurant",
-          "timeWindow": "13:00",
-          "durationMinutes": 120
         },
         {
           "type": "TravelAction",
