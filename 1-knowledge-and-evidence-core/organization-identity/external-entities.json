@@ -1,6 +1,7 @@
 {
   "schema_version": "jvto/source/external-entities/v1",
   "lastReviewed": "2026-08-27",
+  "answerFirst": "JVTO's Entity Registry defines the third-party organisations that its pages and structured data point at, each with one stable identifier, so a reference on any page resolves to a single entity. It includes the regulator BBKSDA Jawa Timur, which issued SE.35/K2/BIDTEK.1/KSA/1/2024 for Ijen health screening, and OSS Indonesia, which issued JVTO's NIB and TDUP 1102230032918. HPWKI, the Ijen guide association supervised by BBKSDA Jawa Timur, is registered under AHU-0001072.AH.01.07.TAHUN 2024, decided 2024-01-27, and none of these organisations is JVTO.",
   "owner": "knowledge",
   "idBase": "https://javavolcano-touroperator.com/entity",
   "note": "Registry of third-party organizations JVTO refers to. The @id base is the JVTO domain on purpose: the @id identifies *JVTO's reference to* the entity, not the entity itself. Ownership is asserted through sameAs. Never add a sameAs URL without verifying it — leave it empty and mark evidenceStatus 'candidate' instead. A node with an @id and no sameAs is still far better than an anonymous node, because the @id is what consolidates the entity across pages. A description field was added 2026-08-19 for records where jvto-web externalEntities.ts had one (hpwki, bbksda-jatim) — leave absent elsewhere rather than fabricating.",
