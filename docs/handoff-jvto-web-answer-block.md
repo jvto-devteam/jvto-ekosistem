@@ -1,6 +1,8 @@
 # Handoff ke sesi jvto-web: blok jawaban (`data-answer-block`)
 
-Versi 1, 2026-10-05. Ditulis dari sesi jvto-ekosistem. Dokumen ini adalah satu-satunya instruksi untuk sesi jvto-web; ia menggantikan potongan instruksi terpisah yang diberikan sebelumnya.
+Versi 2, 2026-10-05. Ditulis dari sesi jvto-ekosistem. Dokumen ini adalah satu-satunya instruksi untuk sesi jvto-web; ia menggantikan potongan instruksi terpisah yang diberikan sebelumnya.
+
+**Status per versi 2:** Tahap 1 sudah dikerjakan sesi web (`ba56f68a`, live; terukur `/policy` 1.33, `/policy/privacy` 1.50, `/policy/booking-payment-cancellation` 1.33, `/policy/inclusions-exclusions` 1.50, `/destinations` 1.00, `/tours` 1.25). **Tahap 2 (homepage) dibatalkan**: owner memutuskan homepage tetap tanpa blok. Sisa pekerjaan: Tahap 3 (PDP) dan Tahap 4 (cakupan CI).
 
 ## 0. Konteks dan aturan keras
 
@@ -57,19 +59,15 @@ JVTO_EKOSISTEM_CONTENT_ROOT=/d/jvto-ekosistem npm run audit:ecosystem-visible-co
 
 Commit: `feat(web): render answer block on destinations hub, tours index and policy pages`.
 
-## 3. Tahap 2: homepage (keputusan owner 2026-10-05)
+## 3. Tahap 2: homepage. DIBATALKAN, jangan dikerjakan
 
-**Latar.** Keputusan 2026-08-27 ("hero tanpa blok jawaban", komentar `DO NOT RE-ADD` di `Hero.tsx`, commit `74652cf9`) **dicabut owner** pada 2026-10-05. Catatannya ada di `jvto-ekosistem/state/goals.json`, entri `homepage-answer-block-reversed`, dan entri lama sudah menunjuk ke sana. Larangan "jangan sentuh homepage" yang mungkin kamu temukan di catatan lama **tidak berlaku lagi**.
+Keputusan owner 2026-10-05: **homepage tanpa blok jawaban, seperti semula.** Pada hari yang sama blok sempat dirender (`d67afaf4`), owner menilainya berisik dan jelek, lalu di-revert (`41b62e4d`, `b650788c`). Komentar `NOT AN OVERSIGHT — DO NOT RE-ADD` di `src/components/website/Home/Hero.tsx` **berlaku kembali dan benar**. Catatan resminya: `jvto-ekosistem/state/goals.json`, entri `homepage-answer-block-restored` (rantai: `homepage-answer-block` → `homepage-answer-block-reversed` → `homepage-answer-block-restored`).
 
-Teks baru sudah live di ekosistem (`home/index.source.json`), berisi NIB, TDUP, SPRIN pendiri, dan token `{GOOGLE_RATING}` / `{GOOGLE_REVIEW_COUNT}`. `src/app/(website)/page.tsx` sudah mengisi token itu lewat `applyLiveNumbers` dan meneruskan hasilnya ke `Hero` sebagai prop `answerFirst`. Prop itu masih diterima `Hero.tsx`. Jangan dihapus.
-
-**Yang dikerjakan di `src/components/website/Home/Hero.tsx`:**
-1. Render `<AnswerBlock>` dengan prop `answerFirst` (gunakan tone yang cocok dengan latar hero).
-2. Ganti komentar `NOT AN OVERSIGHT — DO NOT RE-ADD` dengan komentar pendek yang menunjuk ke entri `homepage-answer-block-reversed`. Hapus klaim "0/1 dan sekitar 0.42 density adalah bentuk yang disengaja".
-
-**BERHENTI dan tanyakan owner sebelum menulis kode** (ini satu-satunya pertanyaan yang diizinkan di sesi ini, karena desain hero adalah keputusan owner): di mana blok ditaruh di hero, dan apakah hero tetap punya satu baris positioning di atasnya. Usulkan satu opsi default: blok langsung di bawah baris positioning yang sudah ada, di atas tombol CTA.
-
-Commit: `feat(web): render answer block in the homepage hero (owner reversal 2026-10-05)`.
+Aturan untuk sesi ini:
+- Jangan render `<AnswerBlock>` di homepage dan jangan mengubah `Hero.tsx`.
+- Jangan masukkan `/` ke `routes()` di `validate-geo-ci.mjs`. FD homepage diukur pada 120 kata pertama (fallback), bukan blok, dan itu pengecualian tercatat, bukan cacat.
+- Prop `answerFirst` di `Hero.tsx` dan pengisian token di `page.tsx` tetap dibiarkan.
+- Kalau suatu hari blok diminta lagi, bentuk visualnya harus berbeda dan butuh keputusan owner baru.
 
 ## 4. Tahap 3: 17 halaman produk (PDP)
 
@@ -96,13 +94,13 @@ Commit: `feat(web): render answer block on tour package pages from the product c
 
 `routes()` di `scripts/validate-geo-ci.mjs` hanya meloloskan `/verify-jvto`, `/why-jvto` dan `/travel-guide`, tanpa `/why-jvto/reviews/`. Akibatnya halaman lain tidak pernah diukur CI. Setelah Tahap 1 sampai 3 selesai, perluas filter ke:
 
-`/destinations`, `/destinations/*`, `/tours`, `/tours/from-surabaya/*`, `/tours/from-bali/*`, `/policy`, `/policy/*`, `/blog`, `/blog/*`, `/contact`, `/isic/*`, `/markets/*`, dan `/` (homepage).
+`/destinations`, `/destinations/*`, `/tours`, `/tours/from-surabaya/*`, `/tours/from-bali/*`, `/policy`, `/policy/*`, `/blog`, `/blog/*`, `/contact`, `/isic/*`, `/markets/*`. **Tanpa** `/` (homepage, lihat Tahap 2).
 
 Biarkan `/why-jvto/reviews/*` tetap dikecualikan. Pertahankan `UNSCORED` untuk profil kru. FD tetap advisory.
 
 Urutan ini sengaja terakhir: kalau cakupan diperluas sebelum blok dirender, CI melaporkan puluhan baris `fallback` yang menyesatkan.
 
-Commit: `chore(ci): measure fact density on destinations, tours, policy, blog, contact, isic, markets and home`.
+Commit: `chore(ci): measure fact density on destinations, tours, policy, blog, contact, isic and markets`.
 
 ## 6. Verifikasi akhir (sebelum minta persetujuan push)
 
@@ -117,24 +115,25 @@ Hasil ini masih mengukur situs **live** (perubahan belum deploy), jadi jangan he
 Smoke test penutup (wajib, bukan opsional):
 
 ```bash
-for u in / /destinations /tours /policy /policy/privacy \
+for u in /destinations /tours /policy /policy/privacy \
   /tours/from-surabaya/ijen-2d1n /tours/from-bali/bromo-ijen-3d2n; do
   printf "%s " "$u"; curl -s "https://javavolcano-touroperator.com$u" | grep -o data-answer-block | wc -l
 done
+printf "/ (harus 0) "; curl -s https://javavolcano-touroperator.com/ | grep -o data-answer-block | wc -l
 curl -sI https://javavolcano-touroperator.com | head -1
 ```
 
-Setiap halaman harus mencetak `1`. Lalu jalankan ulang `validate-geo-ci.mjs` dan bandingkan dengan nilai harapan:
+Setiap halaman di loop harus mencetak `1`, dan `/` harus `0`. Lalu jalankan ulang `validate-geo-ci.mjs` dan bandingkan dengan nilai harapan:
 
-| Halaman | FD harapan (offline, token terisi) |
+| Halaman | FD harapan / terukur |
 |---|---|
-| `/destinations` | 1.00 |
-| `/tours` | 1.50 |
-| `/` (homepage) | 1.33 |
-| 17 PDP | 1.33 sampai 2.00 (terendah `bromo-1d1n` 1.33) |
-| `/policy` dan 3 anak | **belum pernah diukur sebagai blok** |
+| `/destinations` | 1.00 (terukur di live) |
+| `/tours` | 1.25 (terukur di live; sebelumnya saya salah memperkirakan 1.50) |
+| `/policy`, `/policy/privacy`, `/policy/booking-payment-cancellation`, `/policy/inclusions-exclusions` | 1.33, 1.50, 1.33, 1.50 (terukur di live) |
+| 17 PDP | 1.33 sampai 2.00 (offline, token tidak dipakai; terendah `bromo-1d1n` 1.33) |
+| `/` (homepage) | tidak diukur sebagai blok; pengecualian tercatat |
 
-Untuk `/policy*`, laporkan angka aktualnya apa adanya. Kalau di bawah 1.0, kembalikan ke sesi ekosistem untuk penulisan ulang teks. Jangan mengedit di web.
+Kalau ada halaman di bawah 1.0, kembalikan ke sesi ekosistem untuk penulisan ulang teks. Jangan mengedit di web.
 
 Jangan hitung FD dengan alat lain atau pola lain untuk dibandingkan dengan tabel ini: tabel ini memakai pola `validate-geo-ci.mjs` pada blok. Pola `audit-answer-structure.py` berbeda dan angkanya tidak sebanding.
 
@@ -158,5 +157,7 @@ Parkir, milik sesi ekosistem:
 - `from-surabaya.source.json` masih berisi "Health-certificate coordination ... when current access rules require it", framing bersyarat yang dilarang aturan owner (skrining Ijen wajib untuk setiap tamu).
 
 ## Changelog
+
+- v2 (2026-10-05): (1) Tahap 2 homepage dibatalkan sesuai keputusan owner "tanpa blok, seperti semula" (`homepage-answer-block-restored`); `/` dikeluarkan dari cakupan CI dan dari smoke test blok (kini harus `0`). (2) Tahap 1 ditandai selesai (`ba56f68a`). (3) Nilai FD harapan diganti angka terukur di live: `/tours` 1.25 (bukan 1.50), empat halaman `/policy` 1.33–1.50. (4) Commit message Tahap 4 tidak lagi menyebut "home".
 
 - v1 (2026-10-05): pertama kali dikirim. Menggabungkan paket A, B, A2 dan C. Perubahan terhadap potongan instruksi sebelumnya: (1) homepage masuk sebagai Tahap 2 setelah keputusan owner mencabut `homepage-answer-block`; (2) paket B dipindah ke Tahap 4 (terakhir); (3) paket C sudah tidak menunggu ekosistem karena kontrak sudah ter-deploy; (4) `/` dan PDP ditambahkan ke daftar cakupan CI.
