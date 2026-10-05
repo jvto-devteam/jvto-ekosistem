@@ -7,6 +7,7 @@ import { loadExternalEntities } from "./lib/external-entities.mjs";
 import { buildPoliceAuthorityNode, policeAuthorityReference } from "./lib/build-police-authority.mjs";
 import { generateTouristTripSchemaOutputs } from "./generate-tourist-trip-schema.mjs";
 import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
+import { normalizeFaqForOutput } from "./lib/faq-items.mjs";
 
 const ROOT = process.cwd();
 const GENERATED_AT = new Date().toISOString();
@@ -77,37 +78,6 @@ async function cleanGeneratedOutputs() {
   }
 }
 
-function collectFaqItems(faq) {
-  const directItems = Array.isArray(faq?.payload?.items) ? faq.payload.items : [];
-  const sectionItems = Array.isArray(faq?.payload?.sections)
-    ? faq.payload.sections.flatMap((section) =>
-        Array.isArray(section?.blocks)
-          ? section.blocks.flatMap((block) =>
-              block?.role === "faq-list" && Array.isArray(block.items) ? block.items : []
-            )
-          : []
-      )
-    : [];
-
-  return [...directItems, ...sectionItems]
-    .filter((item) => item?.question && item?.answer)
-    .map((item) => ({
-      question: String(item.question),
-      answer: String(item.answer),
-    }));
-}
-
-function normalizeFaqForOutput(faq) {
-  const items = collectFaqItems(faq);
-  if (!faq || items.length === 0) {
-    return null;
-  }
-  return {
-    ...faq,
-    payload: { items },
-  };
-}
-
 // aggregateRating: emitted inline on the Organization node by
 // buildOrganizationNode() (scripts/lib/build-organization.mjs), which reads
 // review-platforms.json's Google Maps profile directly at render time. This
@@ -150,7 +120,7 @@ function buildWebsiteOutput(source) {
       ...(source.meta?.estimatedReadMin ? { estimated_read_min: source.meta.estimatedReadMin } : {}),
       ...(source.meta?.bannerImage ? { banner_image: source.meta.bannerImage } : {}),
       content: source.content,
-      faq: normalizeFaqForOutput(source.faq)
+      faq: normalizeFaqForOutput(source.faq, source.content)
     },
     render_contract: {
       consumer: "jvto-web",
@@ -186,7 +156,7 @@ async function buildSchemaOutput(source) {
     isPartOf: { "@id": ORG_ID },
   });
 
-  const faq = normalizeFaqForOutput(source.faq);
+  const faq = normalizeFaqForOutput(source.faq, source.content);
   if (faq) {
     nodes.push({
       "@id": `${pageUrl}#faq`,
