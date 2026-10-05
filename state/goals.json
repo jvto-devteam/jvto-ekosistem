@@ -142,6 +142,13 @@
       "decision": "The published SIP document stays as-is, unredacted. This is a deliberate owner position, not a technical stopgap: publishing the credential in full is treated as part of JVTO's transparency commitment.",
       "why": "Owner decision, stated explicitly 2026-09-29: full disclosure of licensing/credential documents is a chosen part of how JVTO operates, not something to be walked back for tidiness. Separately, the pii skill had already established that a redact/keep line here cannot be automated safely (over-redacting a public document number destroys evidentiary value; under-redacting still leaks personal data) — but that technical difficulty is not the reason for this decision, only a secondary fact.",
       "note": "Owner has communicated this position across multiple sessions. Backlog entry sip-document-personal-data is updated below to point back at this record."
+    },
+    {
+      "id": "review-pages-unscored-reported",
+      "date": "2026-10-05",
+      "decision": "The 249 /why-jvto/reviews/N pages are measured by the validate-geo-ci gate and reported, but never scored against the Fact Density threshold, exactly like the crew profiles. They are not given an answer block.",
+      "why": "Each page is one guest's verbatim review. answer-first-editorial-rules.md already treats low density on crew pages as not a defect because raising it would mean cutting quotations to score better on a weaker metric; the same reasoning holds here, and the page already shows the date, platform and rating in plain view, so a generated block would only repeat them. Previously these routes were left out of the gate entirely, which meant nothing about them was visible at all; reporting them gives a value without letting them fail the run. Decided by the assistant under the owner's 2026-10-05 instruction to decide rather than escalate; the owner can reverse it.",
+      "note": "Implementation lives in jvto-web scripts/validate-geo-ci.mjs: extend UNSCORED to cover /why-jvto/reviews/<id> and drop the route exclusion. FD stays advisory. /entity is the opposite case: it is a registry page with no verbatim content, so it gets a block (answerFirst in organization-identity/external-entities.json) and is scored."
     }
   ],
   "backlog": [
