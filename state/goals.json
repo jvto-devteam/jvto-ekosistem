@@ -1,6 +1,6 @@
 {
   "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker.",
-  "updated": "2026-08-27",
+  "updated": "2026-10-05",
   "baseline": {
     "measuredAt": "2026-08-27",
     "tool": "jvto-web/scripts/audit-answer-structure.py",
@@ -109,7 +109,16 @@
       "date": "2026-08-27",
       "decision": "The homepage renders no answer-first block. The hero stays a positioning line.",
       "why": "Owner decision — the block was removed from the hero deliberately. The entity answer still lives in 1-knowledge-and-evidence-core/home/index.source.json and flows to home.website-output.json and the knowledge feed, so machine consumers still get it; only the rendered hero omits it.",
-      "note": "Recorded because the measurement argues the other way and will keep arguing it. On 2026-08-27 the live audit flagged the homepage as the one page type moving backwards, the block was re-added on that evidence alone, and it was reverted the same day. A number is not a mandate: check-answer-first reads the SOURCE and calls this page clean either way, because the source block is correct and 55 words — the checker was never in conflict with this decision, only the live density score is. Hero.tsx carries a DO-NOT-RE-ADD comment at the exact spot."
+      "note": "Recorded because the measurement argues the other way and will keep arguing it. On 2026-08-27 the live audit flagged the homepage as the one page type moving backwards, the block was re-added on that evidence alone, and it was reverted the same day. A number is not a mandate: check-answer-first reads the SOURCE and calls this page clean either way, because the source block is correct and 55 words — the checker was never in conflict with this decision, only the live density score is. Hero.tsx carries a DO-NOT-RE-ADD comment at the exact spot.",
+      "superseded_by": "homepage-answer-block-reversed"
+    },
+    {
+      "id": "homepage-answer-block-reversed",
+      "date": "2026-10-05",
+      "supersedes": "homepage-answer-block",
+      "decision": "The homepage renders an answer-first block. The 2026-08-27 decision that the hero carries none is withdrawn by the owner.",
+      "why": "Owner decision, stated in session on 2026-10-05: a hero without the block is less than optimal for the page that is the entity's entry point, so the earlier DO-NOT-RE-ADD comment in jvto-web Home/Hero.tsx is to be corrected. This is a decision, not a reading of a measurement: the 2026-08-27 block was re-added on the live score alone and reverted the same day, and nothing here changes that lesson.",
+      "note": "The earlier entry stays as history and now points here. Order of work: (1) this entry; (2) home/index.source.json answerFirst rewritten to FD 1.33 under the validate-geo-ci patterns, tokens {GOOGLE_RATING} and {GOOGLE_REVIEW_COUNT} untouched; (3) jvto-web Home/Hero.tsx renders <AnswerBlock> and the DO-NOT-RE-ADD comment is replaced with a pointer to this entry. Until step 3 ships the live hero still carries no block and the Hero.tsx comment is stale. Where the block sits in the hero, and whether the hero keeps a one-line positioning statement above it, is a design call for the owner in that session. Hero layout is not decided here."
     },
     {
       "id": "se-35-document-not-chased",
