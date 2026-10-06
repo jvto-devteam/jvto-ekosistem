@@ -1,6 +1,6 @@
 {
   "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker.",
-  "updated": "2026-10-05",
+  "updated": "2026-10-06",
   "baseline": {
     "measuredAt": "2026-08-27",
     "tool": "jvto-web/scripts/audit-answer-structure.py",
@@ -170,6 +170,20 @@
       "decision": "On a page that has a FAQ, the FAQ owns every question it asks. A second visible Q&A list on the same page (market pages' logistics) drops any question the FAQ already carries. FAQ answers may still restate the lead or a section in their own words; that is not deduplicated.",
       "why": "The FAQ is the FAQPage schema source and must read on its own, so an answer that repeats a sentence from the lead or from a section (markets/malaysia lead vs faq[1], markets/singapore entryChoices[1].why vs faq[1], travel-guide/rijik-monthly-closure sections[4] vs faq[2]) is by design. Two visible lists asking the same question are plain repetition: live check 2026-10-06 on /markets/malaysia printed the halal and ferry answers twice. Removed: logistics 'Do you manage the ferry and cross-island transfers?' and 'Is halal food available on tour?' (malaysia), 'Should I start from Bali or Surabaya?' (singapore); their FAQ twins stay. Decided by the assistant under the owner's 2026-10-06 instruction to work the duplicate-content handoff; the owner can reverse it.",
       "note": "Rijik's PVMBG monitoring sentence and every number or legal claim were left as written. If a future audit flags a FAQ answer against the lead or a section, check whether the FAQ is the schema copy before editing either side."
+    },
+    {
+      "id": "all-inclusive-no-entry-prices-in-copy",
+      "date": "2026-10-06",
+      "decision": "Every JVTO package is all-inclusive, so destination narrative does not state entry-ticket prices: answerFirst, permit_details and the schema carry no IDR/Rp amounts. The existing sentences that say JVTO includes the fees stay.",
+      "why": "Owner instruction 2026-10-06 (\"semuanya paket all inclusive\"). The prices contradicted the package promise and were inconsistent with each other: Bromo printed IDR 220,000 on the page while its schema estimatedCost said 160000; Ijen, Madakaripura and Tumpak Sewu quoted entry costs while Madakaripura and Papuma said the fee was included.",
+      "note": "Removed from the five destination content.json files, mount-bromo.json, the Bromo estimatedCost fallback in jvto-web, and public/llms.txt. Tour package pricing under /tours is a separate subject and unchanged. Enforced by jvto-web scripts/audit-render-quality.mjs (PRICE on /destinations and /verify-jvto, visible text and JSON-LD)."
+    },
+    {
+      "id": "english-first-credential-names",
+      "date": "2026-10-06",
+      "decision": "Display names of credentials, licences and permits lead with the English name; the acronym printed on the document stays (NIB, TDUP, SIP, KTA). Indonesian official names appear only as citations of document text (SE.35/K2/BIDTEK.1/KSA/1/2024, SPRIN and Sprin/... references, quoted licence wording). Acronyms are spelled out at first visible use. surat sehat may stay when its English gloss is next to it.",
+      "why": "Owner instruction 2026-10-06: if Indonesian terms add nothing for the reader there is no reason to use them. No earlier written decision on naming language was found in goals.json or trust-claims.json.",
+      "note": "Applied to credentials.json, organization.json, entity-graph-schema-facts.json, the verify-jvto legal and press-recognition page sources and their twins, the inventory and ssot captions, the NIB vs TDUP and KTA FAQ answers, the /legal title, and the why-not-unlicensed-ijen-operator blog. Left as written on purpose: external-entities.json sourceNote (quotes the licence) and trust-claims.json (document titles). Enforced by jvto-web scripts/audit-render-quality.mjs (DENYLIST, ACRONYM, NAMING)."
     }
   ],
   "backlog": [

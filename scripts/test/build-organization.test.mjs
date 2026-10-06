@@ -141,4 +141,39 @@ await withTempRoot(async (root) => {
   assert.equal(Object.keys(node).length, 4, "must carry ONLY @id/@type/name/url — no aggregateRating, sameAs, credentials, etc.");
 });
 
+// ── credential identifier propertyID — acronym, not the first word of the English name ──
+// Regression: propertyID was name.split(" ")[0], which gave "Business"/"Tourism" for NIB/TDUP
+// once the display names led with English words, and "Surat"/"Medical" for the SIP.
+
+await withTempRoot(async (root) => {
+  await writeFixtures(root);
+  const orgPath = path.join(root, "1-knowledge-and-evidence-core/organization-identity/organization.json");
+  await writeFile(
+    orgPath,
+    JSON.stringify({
+      ...ORG_FIXTURE,
+      hasCredential: [
+        { name: "Business Identification Number (NIB)", identifierValue: "1102230032918" },
+        { name: "Tourism Business Registration (TDUP)", identifierValue: "1102230032918" },
+        {
+          name: "Medical Practice Licence (SIP) — dr. Ahmad Irwandanu, Ijen pre-ascent screening physician",
+          identifierValue: "503.446/664/DRU/4/430.9.13/2026",
+        },
+        {
+          name: "HPWKI (Ijen Special-Interest Tourism Association) — Supervisory Board member",
+          identifierValue: "AHU-0001072.AH.01.07.TAHUN 2023",
+        },
+        { name: "NPWP — Indonesian tax registration, PT Java Volcano Rendezvous", identifierValue: "62.802.938.1-656.000" },
+        { name: "Menkumham decree — legal entity approval, PT Java Volcano Rendezvous", identifierValue: "AHU-0010187.AH.01.01.TAHUN 2023" },
+        { name: "BBKSDA Jawa Timur circular — TWA Kawah Ijen access regime", identifierValue: "SE.1658/K2/BIDTEK.1/KSA/9/2024" },
+        { name: "SPRIN POLPAR (Tourist Police Assignment Letter)" },
+      ],
+    })
+  );
+  const node = await buildOrganizationNode(root, "/");
+  const propertyIds = node.hasCredential.map((c) => c.identifier?.propertyID);
+  assert.deepEqual(propertyIds, ["NIB", "TDUP", "SIP", "HPWKI", "NPWP", "Menkumham", "BBKSDA", undefined]);
+  assert.equal(node.hasCredential[0].identifier.value, "1102230032918");
+});
+
 console.log("build-organization.test.mjs: all assertions passed");

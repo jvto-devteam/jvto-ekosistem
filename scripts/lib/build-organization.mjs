@@ -53,6 +53,15 @@ async function loadReviewProfiles(root) {
   }
 }
 
+// The identifier's propertyID is the acronym printed on the document. Display names lead
+// with the English name and carry the acronym in brackets ("Business Identification Number
+// (NIB)"), so take the bracketed all-caps token; names that already lead with the acronym
+// or a proper noun ("NPWP — ...", "Menkumham decree — ...") fall back to the first word.
+function credentialPropertyId(name) {
+  const acronym = /\(([A-Z][A-Z0-9]{1,9})\)/.exec(name);
+  return acronym ? acronym[1] : name.split(" ")[0];
+}
+
 function credentialToSchema(credential, registry, route) {
   return {
     "@type": "EducationalOccupationalCredential",
@@ -73,7 +82,7 @@ function credentialToSchema(credential, registry, route) {
       ? {
           identifier: {
             "@type": "PropertyValue",
-            propertyID: credential.name.split(" ")[0],
+            propertyID: credentialPropertyId(credential.name),
             value: credential.identifierValue,
           },
         }
