@@ -70,12 +70,13 @@ jobs:
           git config user.name "jvto-ekosistem-bot"
           git config user.email "actions@users.noreply.github.com"
           if git status --porcelain | grep -q .; then
+            # render:web-content rewrites every output (PDPs, crew profiles, ...) from the
+            # new review counts, not only why-jvto__reviews*. Stage all of core 5 so the
+            # committed outputs match what the deploy renders.
             git add \
               1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json \
-              1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json \
-              5-experience-engine/json-ld/pages/why-jvto__reviews.schema-output.json \
-              5-experience-engine/json-ld/pages/why-jvto__reviews__*.schema-output.json \
-              5-experience-engine/manifests/route-output-index.json
+              1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json
+            git add -A 5-experience-engine
             git commit -m "chore(reviews): sync Google reviews + rating + review schema $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push
           else
