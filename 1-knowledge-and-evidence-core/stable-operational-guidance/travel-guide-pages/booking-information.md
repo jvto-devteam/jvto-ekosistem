@@ -54,7 +54,7 @@ The named people behind JVTO are just as checkable, and its track record is exte
 - HPWKI association registration — Ministry of Law AHU/SABH *perkumpulan* registry (official verification). https://ahu.go.id/sabh/perkumpulan/qrcode/?kode=NjAyNDAxMjczNTEwMTM2MV8wXzA3IEZlYnJ1YXJpIDIwMjRfMjcgSmFudWFyaSAyMDI0
 - Detik.com, 2020 — "Dukung Ijen Geopark, Kini Ada Polisi Pariwisata di Bondowoso" (creation of the Bondowoso tourism-police unit). https://news.detik.com/berita-jawa-timur/d-5262697/dukung-ijen-geopark-kini-ada-polisi-pariwisata-di-bondowoso
 - Detik.com, 2021 — "Suka Duka Polisi Pariwisata Bondowoso Tegakkan Prokes Sambil Lawan Dingin" (names Bripka Agung Sambuko on duty). https://news.detik.com/berita-jawa-timur/d-5492690/suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin
-- Dr. Ahmad Irwandanu — medical registration STR QN00001073380217 (valid to 2031-01-06), verifiable via Kemenkes SatuSehat. https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217
+- Dr. Ahmad Irwandanu — medical registration STR QN00001073380217 (validity to 2031-01-06 per his SIP document), shown as validated on Kemenkes SatuSehat. https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217
 
 ---
 

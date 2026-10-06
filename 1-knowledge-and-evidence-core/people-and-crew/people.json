@@ -81,6 +81,12 @@
   "medicalPartner": {
     "id": "dr-ahmad-irwandanu",
     "name": "Dr. Ahmad Irwandanu",
+    "alternateNames": [
+      "dr. Irwandanu",
+      "Dr. Danu"
+    ],
+    "namingRule": "credential documents and registries → Ahmad Irwandanu (as printed on SIP/STR) · public pages → Dr. Ahmad Irwandanu · owner/crew shorthand → Dr. Danu (owner-confirmed 2026-10-06; not used on credentials)",
+    "profileLastReviewed": "2026-10-06",
     "relationship": "medical-screening-coordination",
     "relationshipNote": "Records an operating relationship for Ijen health-screening coordination. Not an employee and not operational crew.",
     "jobTitle": "Licensed General Practitioner (Dokter Umum)",
@@ -90,14 +96,22 @@
       "sipIssuer": "DPMPTSP Kabupaten Bondowoso",
       "str": "QN00001073380217",
       "strValidTo": "2031-01-06",
+      "strValidToSource": "Printed on the SIP 503.446/664/DRU/4/430.9.13/2026 document beside the STR number (\"Nomor STR QN00001073380217 — Berlaku s/d 06 Januari 2031\"). The SatuSehat registry page shows the STR as \"Tervalidasi\" but prints NO STR end date, so this date is document-sourced, not registry-sourced.",
       "sips": [
         {
           "number": "503.446/664/DRU/4/430.9.13/2026",
           "issuedDate": "2026-01-06",
+          "issuedPlace": "Bondowoso",
           "validTo": null,
+          "validToNote": "The SIP document states no end date for the SIP itself; its only \"Berlaku s/d\" (06 Januari 2031) sits beside the STR number. The SatuSehat page (checked 2026-10-06) does not list this SIP.",
           "issuer": "DPMPTSP Kabupaten Bondowoso",
+          "signedBy": "Dr. Hari Cahyono, ST.MM, Kepala DPMPTSP Kabupaten Bondowoso (BSrE electronic signature)",
+          "practiceForm": "Dokter Umum",
+          "legalBasis": "Permenkes 2052/Menkes/Per/X/2011",
           "practicePlace": "Praktik Mandiri dr. Ahmad Irwandanu, Pujer, Bondowoso",
+          "authenticityCheck": "Document carries a QR code (\"Surat ini dapat dibuktikan keasliannya (scan QR Code)\") and a BSrE certificate; UU ITE 2008 Pasal 5 ayat 1 note printed on the document.",
           "evidence": "hashed document (credentials.json sip-ahmad-irwandanu-2026), BSrE-signed",
+          "evidenceAssetSlugs": ["sip-dr-ahmad-irwandanu-2026", "screenshot-sip-dr-ahmad-irwandanu-2026"],
           "lastVerified": "2026-10-02"
         },
         {
@@ -105,10 +119,14 @@
           "issuedDate": "2025-12-11",
           "validTo": "2031-01-13",
           "issuer": null,
+          "issuerNote": "Not stated on the SatuSehat registry page (it lists number, issue date, end date and practice place only). Observation, not an attribution: the number uses the same series (503.446/…/DRU/4/430.9.13) as the DPMPTSP Kabupaten Bondowoso SIP of 2026.",
           "practicePlace": "RS Bhayangkara Bondowoso",
+          "practiceProvince": "Jawa Timur",
+          "practiceRegency": "Kab. Bondowoso",
+          "status": "listed on the SatuSehat SDMK registry (checked 2026-10-06)",
           "evidence": "Kemenkes SatuSehat SDMK registry page (no document in repo)",
           "document": { "documentUrl": null, "sha256": null, "status": "awaiting_pdf_from_owner" },
-          "lastVerified": "2026-10-02"
+          "lastVerified": "2026-10-06"
         }
       ],
       "facility": "Screening sessions: the guest's own hotel the evening before the Ijen climb, including partner properties Baratha Hotel and Riverside Homestay (Bondowoso). Guests on custom accommodation outside the package hotels are screened at the JVTO office. Not the doctor's practice address.",
@@ -117,7 +135,34 @@
         "https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217",
         "https://www.kki.go.id/cekdokter/form"
       ],
-      "lastVerified": "2026-10-02"
+      "registryCheck": {
+        "authority": "Kementerian Kesehatan Republik Indonesia — SATUSEHAT SDMK (government registry)",
+        "url": "https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217",
+        "checkedOn": "2026-10-06",
+        "registrySourceUpdated": "06 Oktober 2026, 14:30 WIB (as printed on the page)",
+        "method": "Raw page text read directly; a summarising fetch had mislabelled the SKP period as the STR validity, so only the raw text is relied on.",
+        "shows": {
+          "strNumber": "QN00001073380217",
+          "strStatus": "Tervalidasi",
+          "name": "AHMAD IRWANDANU",
+          "competence": "- (not specified on the profile)",
+          "skpStatus": "Tercukupi (per 06 Oktober 2026)",
+          "skpFulfilmentPeriod": "14 Januari 2021 – 13 Januari 2026",
+          "listedSip": {
+            "number": "503.446/658-1268/DRU/4/430.9.13/2025",
+            "issued": "2025-12-11",
+            "validTo": "2031-01-13",
+            "practicePlace": "RS Bhayangkara Bondowoso, Jawa Timur, Kab. Bondowoso"
+          }
+        },
+        "doesNotShow": [
+          "an STR end date (the 2031-01-06 date comes from the SIP document)",
+          "the 2026 Praktik Mandiri SIP 503.446/664/DRU/4/430.9.13/2026 (verifiable through the BSrE QR on the document instead)",
+          "the issuing authority of the listed 2025 SIP"
+        ],
+        "registryRule": "Page note: SKP status TERCUKUPI is the requirement to renew a SIP for the next 5-year period; the SIP end date is set 5 years after the end of the SKP fulfilment period or the previous SIP end date. 13 Jan 2026 + 5 years = 13 Jan 2031, consistent with the listed SIP."
+      },
+      "lastVerified": "2026-10-06"
     },
     "clinic": {
       "name": "Praktik Mandiri dr. Ahmad Irwandanu, Pujer, Bondowoso",
@@ -129,6 +174,16 @@
     },
     "hasCredential": [
       {
+        "name": "STR (Surat Tanda Registrasi) — Indonesian medical practitioner registration",
+        "credentialCategory": "Indonesian Medical Practitioner Registration",
+        "identifier": "QN00001073380217",
+        "validTo": "2031-01-06",
+        "validToSource": "SIP 2026 document (not shown on the registry page)",
+        "status": "Tervalidasi on Kemenkes SATUSEHAT SDMK, checked 2026-10-06",
+        "verifyUrl": "https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217",
+        "recognizedBy": "Kementerian Kesehatan Republik Indonesia (SATUSEHAT SDMK registry)"
+      },
+      {
         "name": "Medical Practice Licence (SIP)",
         "credentialCategory": "Indonesian Medical Practice Licence",
         "identifier": "503.446/664/DRU/4/430.9.13/2026",
@@ -139,6 +194,9 @@
         "name": "Medical Practice Licence (SIP), RS Bhayangkara Bondowoso",
         "credentialCategory": "Indonesian Medical Practice Licence",
         "identifier": "503.446/658-1268/DRU/4/430.9.13/2025",
+        "dateIssued": "2025-12-11",
+        "validTo": "2031-01-13",
+        "status": "listed on Kemenkes SATUSEHAT SDMK, checked 2026-10-06",
         "verifyUrl": "https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217"
       },
       {
@@ -147,6 +205,55 @@
         "verifyUrl": "https://kki.go.id/cekdokter/form",
         "recognizedBy": "Konsil Kedokteran Indonesia (Indonesian Medical Council)"
       }
+    ],
+    "screeningLocations": [
+      { "type": "partner-hotel", "name": "Baratha Hotel", "locality": "Bondowoso", "evidence": "ijen-screening-hotel-03..06" },
+      { "type": "partner-hotel", "name": "Riverside Homestay", "locality": "Bondowoso" },
+      { "type": "guest-own-hotel", "note": "mobile session by the physician the evening before departure" },
+      { "type": "office", "name": "JVTO office", "note": "guests on custom accommodation outside the package hotels" }
+    ],
+    "knowsAbout": [
+      "Pre-ascent health screening for Kawah Ijen (SpO2, blood pressure, resting heart rate, respiratory history)",
+      "General practice (Dokter Umum)",
+      "SE.35/K2/BIDTEK.1/KSA/1/2024 — Ijen Health Certificate Regulation"
+    ],
+    "sameAs": [
+      "https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217"
+    ],
+    "image": [
+      {
+        "url": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-04.jpg",
+        "caption": "Dr. Ahmad Irwandanu examining a guest's chest with a stethoscope during the Ijen pre-ascent health screening at Baratha Hotel, Bondowoso"
+      },
+      {
+        "url": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-06.jpg",
+        "caption": "Dr. Ahmad Irwandanu examining a second guest's chest with a stethoscope during the Ijen pre-ascent health screening at Baratha Hotel, Bondowoso"
+      }
+    ],
+    "evidence": {
+      "assetSlugs": {
+        "screeningInPractice": [
+          "ijen-screening-hotel-03",
+          "ijen-screening-hotel-04",
+          "ijen-screening-hotel-05",
+          "ijen-screening-hotel-06"
+        ],
+        "credentialDocuments": [
+          "sip-dr-ahmad-irwandanu-2026",
+          "screenshot-sip-dr-ahmad-irwandanu-2026"
+        ],
+        "screeningProcessContext": [
+          "ijen-screening-hotel-01",
+          "ijen-screening-hotel-02"
+        ]
+      },
+      "notes": "Asset files are described only in verify-jvto-ssot.json and verify-jvto-assets-inventory.json; this record holds slugs, never URLs, except image[] which must match an inventory file_url (checked by scripts/test/person-profile-assets.test.mjs). screeningInPractice = the physician is visible. screeningProcessContext = ijen-screening-hotel-01/02, viewed 2026-10-06: they show screening staff in navy vests taking readings (blood pressure, temperature, SpO2) in hotel lobbies; the physician is not visible and the hotel is not identified, so they are attached as process context only and make no claim about who or where."
+    },
+    "openItems": [
+      { "id": "sip-2026-validity-end", "status": "FLAG ONLY", "item": "The 2026 SIP carries no end date of its own: the document prints \"Berlaku s/d 06 Januari 2031\" only beside the STR number, and SatuSehat does not list this SIP.", "checked": "SIP document read 2026-10-06; SatuSehat raw page read 2026-10-06.", "closesWith": "A date stated by the issuer or the SatuSehat registry. Until then the field stays null; no date is derived from the 5-year rule." },
+      { "id": "sip-2025-issuer-and-document", "status": "BLOCKED BY MISSING SOURCE", "item": "Issuing authority and PDF of SIP 503.446/658-1268/DRU/4/430.9.13/2025 (RS Bhayangkara Bondowoso). The registry confirms number, dates and practice place but names no issuer.", "checked": "SatuSehat raw page read 2026-10-06; no document in the repo.", "closesWith": "The signed PDF from the owner (document.status awaiting_pdf_from_owner)." },
+      { "id": "sop-signed-copy", "status": "BLOCKED BY MISSING SOURCE", "item": "Physician-signed copy of screening SOP IHS-SOP-001 (ijen-screening-sop.json approval.signed_document is null).", "checked": "ijen-screening-sop.json read 2026-10-06; it records the physician's confirmation relayed by the owner on 2026-10-03.", "closesWith": "The signed document, to replace the stored draft-status .docx." },
+      { "id": "public-wording-str-2031-attribution", "status": "RESOLVED 2026-10-06", "item": "travel-guide/ijen-health-screening.source.json (STR bullet) reads \"valid to 6 January 2031 — shown as validated on the Kemenkes SatuSehat SDMK registry\". The registry shows \"Tervalidasi\" but no end date; 2031-01-06 comes from the SIP document. The same bullet also says SIP 2025 is \"listed on the same registry page\", which is correct, but the 2026 SIP is not listed there.", "checked": "Registry raw page vs SIP document, 2026-10-06.", "closesWith": "Owner approved the reword on 2026-10-06; applied per state/proposal-2026-10-06-registry-wording.md (8 replacements, 12 files). Not yet committed or deployed." }
     ],
     "claimBoundary": "License validity is evidenced. Do not assert private-practice marketing details and do not certify individual guest screening certificates. The screening requirement is set by the conservation authority (BBKSDA), not by JVTO or this doctor.",
     "countsAsCrew": false

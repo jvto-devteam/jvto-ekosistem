@@ -85,8 +85,8 @@ Screening can be arranged at three locations depending on your itinerary:
 
 Health-screening coordination at JVTO uses licensed medical staff. The supervising physician is **Dr. Ahmad Irwandanu**, a general practitioner (Dokter Umum) whose licences can each be checked:
 
-- **STR** `QN00001073380217`, valid to 6 January 2031 — shown as validated on the [Kemenkes SatuSehat SDMK registry](https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217) (checked 2 October 2026).
-- **SIP 503.446/664/DRU/4/430.9.13/2026**, issued 6 January 2026 by the Bondowoso investment and one-stop service office (DPMPTSP) for his independent practice (Praktik Mandiri) in Pujer, Bondowoso. It is electronically signed with a BSrE certificate and published as a [hashed PDF](/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf) (SHA-256 `82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa`).
+- **STR** `QN00001073380217` is shown as "Tervalidasi" (validated) on the [Kemenkes SatuSehat SDMK registry](https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217) (checked 6 October 2026), with continuing-education (SKP) status "Tercukupi". The registry page prints no STR end date; the SIP document below states the STR runs to 6 January 2031.
+- **SIP 503.446/664/DRU/4/430.9.13/2026**, issued 6 January 2026 by the Bondowoso investment and one-stop service office (DPMPTSP) for his independent practice (Praktik Mandiri) in Pujer, Bondowoso. It is electronically signed with a BSrE certificate and published as a [hashed PDF](/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf) (SHA-256 `82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa`). The registry page does not list this SIP; the document carries a QR code for checking its authenticity.
 - **SIP 503.446/658-1268/DRU/4/430.9.13/2025**, issued 11 December 2025 and valid to 13 January 2031, for practice at RS Bhayangkara Bondowoso — listed on the same SatuSehat SDMK registry page.
 
 The screening sessions themselves take place at the hotel where you stay, not at either practice address.
@@ -119,6 +119,10 @@ Evidence of the actual screening process, conducted at guests' hotels and, for g
 |---|---|
 | Blood pressure check at hotel lobby | https://javavolcano-touroperator.com/screening/ijen-screening-hotel-01.jpeg |
 | Vitals recorded at hotel table before night ascent | https://javavolcano-touroperator.com/screening/ijen-screening-hotel-02.jpg |
+| Pulse oximeter (SpO2) reading by Dr. Ahmad Irwandanu at Baratha Hotel, Bondowoso | https://javavolcano-touroperator.com/screening/ijen-screening-hotel-03.jpg |
+| Chest auscultation by Dr. Ahmad Irwandanu at Baratha Hotel, Bondowoso | https://javavolcano-touroperator.com/screening/ijen-screening-hotel-04.jpg |
+| Equipment set-up: pulse oximeter, blood-pressure cuff and stethoscope before the examination at Baratha Hotel, Bondowoso | https://javavolcano-touroperator.com/screening/ijen-screening-hotel-05.jpg |
+| Chest auscultation of a second guest by Dr. Ahmad Irwandanu at Baratha Hotel, Bondowoso | https://javavolcano-touroperator.com/screening/ijen-screening-hotel-06.jpg |
 | Blood pressure check at the JVTO office (guest on custom accommodation) | https://javavolcano-touroperator.com/screening/jvto-office-screening-1.JPG |
 | Oxygen saturation check at the JVTO office (guest on custom accommodation) | https://javavolcano-touroperator.com/screening/jvto-office-screening-2.jpg |
 | Sample surat sehat (health clearance) printout | https://javavolcano-touroperator.com/screening/print-surat-sehat-preview-2026.png |
