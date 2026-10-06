@@ -52,6 +52,8 @@ If it is not written in your confirmed inclusions and voucher, it is not part of
 | 2–3 guests | 1 × MPV (e.g., Toyota Avanza or similar) |
 | 4–9 guests | 1 × Toyota Hiace (or similar 16-seat minibus) |
 | 10–11 guests | 1 × Toyota Hiace + 1 × MPV (for seating and luggage space) |
+| 12–18 guests | 2 × Toyota Hiace |
+| 19 guests and above | 1 × Toyota Hiace for every 9 guests, rounded up (e.g., 19–27 guests = 3 × Toyota Hiace) |
 
 **4WD Jeep at Mount Bromo (when Bromo is included):**
 

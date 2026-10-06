@@ -184,6 +184,13 @@
       "decision": "Display names of credentials, licences and permits lead with the English name; the acronym printed on the document stays (NIB, TDUP, SIP, KTA). Indonesian official names appear only as citations of document text (SE.35/K2/BIDTEK.1/KSA/1/2024, SPRIN and Sprin/... references, quoted licence wording). Acronyms are spelled out at first visible use. surat sehat may stay when its English gloss is next to it.",
       "why": "Owner instruction 2026-10-06: if Indonesian terms add nothing for the reader there is no reason to use them. No earlier written decision on naming language was found in goals.json or trust-claims.json.",
       "note": "Applied to credentials.json, organization.json, entity-graph-schema-facts.json, the verify-jvto legal and press-recognition page sources and their twins, the inventory and ssot captions, the NIB vs TDUP and KTA FAQ answers, the /legal title, and the why-not-unlicensed-ijen-operator blog. Left as written on purpose: external-entities.json sourceNote (quotes the licence) and trust-claims.json (document titles). Enforced by jvto-web scripts/audit-render-quality.mjs (DENYLIST, ACRONYM, NAMING)."
+    },
+    {
+      "id": "vehicle-capacity-ladder",
+      "date": "2026-10-06",
+      "decision": "One Toyota Hiace carries at most 9 guests. 1-3 guests: MPV. 4-9: 1 Hiace. 10-11: 1 Hiace plus 1 MPV for seating and luggage space. 12-18: 2 Hiace. Above that: one Hiace per 9 guests, rounded up. The 'Minibus for 4-11 guests' wording and a Hiace maxPax of 11 are wrong and retired.",
+      "why": "Owner decision 2026-10-06, stated as final so it is not asked again. The published policy table and narrative claim POL-IE-02 already said 4-9 and 10-11 as Hiace + MPV; only the 17 product contracts (Minibus 4-11) and vehicle-plans.json (maxPax 11, a legacy API value) disagreed.",
+      "note": "The ladder lives in 2-product-and-commercial-core/luggage-and-pax-rules/vehicle-rooming-pax-rules.json (reviewStatus owner_confirmed), the policy table in inclusions-exclusions.md and its source.json body_md, and the transport sentence in all 17 product contracts. Not changed: 4-operations-core booking-specific records, and Hiace baggageCapacity '11 medium bags' in vehicle-plans.json (no owner figure for 9). jvto-web still hardcodes 'Toyota Hiace 4-9' fallbacks in tours/from-bali and from-surabaya page.tsx and DestinationsHub.tsx; these are true under the ladder and are overridden by ecosystem content."
     }
   ],
   "backlog": [
