@@ -79,6 +79,26 @@ not this repo.
 
 ---
 
+# Working rules (owner's standing instructions, apply in every session)
+
+- **Read the latest handoff first.** At session start read the newest
+  `state/handoff-*.md` before asking the owner anything about project state.
+  It lists what is open, each item's exact status, and the commands that verify it.
+- **Look before you ask.** Before asking the owner, check whether the answer is in
+  `state/goals.json`, `git log`, or can be verified with grep/curl. Ask only for a real
+  owner preference, never for a fact that can be looked up.
+- **Verify with a tool before concluding.** Do not assume, then build on it. A wrong
+  assumption at the start is the most common cause of rework in this repo.
+- **Findings with real impact do not stop at a report.** For a data leak, a live bug,
+  or harm to a third party, prepare an execution plan ready to run: steps, files,
+  how to verify, how to undo. The owner should only have to approve once.
+- **Exception: hold the final execution.** If the action is irreversible AND touches a
+  third party's personal data, legal evidence, or published content that is itself
+  evidence (for example the SIP document in `sip-document-personal-data`), still prepare
+  the full plan but wait for the owner's approval before the last step.
+- Commit and push to `main` still need the owner's approval every time: a push deploys
+  to production.
+
 # Working notes
 
 Conventions and traps in this repo. Every entry below was paid for by a real
