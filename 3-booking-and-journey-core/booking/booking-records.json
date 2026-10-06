@@ -149,7 +149,7 @@
           "name": "Kiki",
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 3,
+          "monthlyEscortCount": 4,
           "monthlyIjenCount": 1
         }
       ],
@@ -477,7 +477,7 @@
           "id": 28,
           "name": "Holili",
           "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 3
+          "monthlyEscortCount": 4
         }
       ],
       "guides": [
@@ -660,10 +660,10 @@
         "country": "China (中国)"
       },
       "payment": {
-        "paid": 6300000,
+        "paid": 8150000,
         "invoiceTotal": 8150000,
-        "balance": 1850000,
-        "paymentMethod": null,
+        "balance": 0,
+        "paymentMethod": "cc",
         "history": [
           {
             "id": 978,
@@ -672,6 +672,22 @@
             "method": "Debit/Credit Card",
             "description": "Down Payment (Full Payment)",
             "date": "28 Sep 26 16:39"
+          },
+          {
+            "id": 994,
+            "amount": 0,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment (Paid in Full)",
+            "date": "05 Oct 26 16:57"
+          },
+          {
+            "id": 995,
+            "amount": 1850000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment Add On",
+            "date": "05 Oct 26 16:57"
           }
         ]
       },
@@ -684,7 +700,7 @@
         "hasHotels": true,
         "hasPaymentHistory": true,
         "hasNotes": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -1735,6 +1751,193 @@
       }
     },
     {
+      "bookingId": 3886,
+      "bookingCode": "JVTO-3886",
+      "orderChannel": "JVTO",
+      "packageId": 34,
+      "packageName": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+      "duration": "4D 3N",
+      "totalPax": 2,
+      "bookingDate": "04 Oct 2026",
+      "tripDate": {
+        "start_ymd": "2026-10-06",
+        "end_ymd": "2026-10-09",
+        "start": "06 Oct 26",
+        "end": "09 Oct 26",
+        "days": "Tue - Fri"
+      },
+      "pickup": {
+        "meetingPoint": "Surabaya Hotel",
+        "arrival": null,
+        "value": "Grand Sungkono Lagoon Tower Caspian, Jalan KH Abdul Wahab Siamin Surabaya, Dukuh Pakis, Dukuhpakis, East Java, 60225, Indonesia",
+        "time": "09:00",
+        "text": "Surabaya Hotel  Grand Sungkono Lagoon Tower Caspian, Jalan KH Abdul Wahab Siamin Surabaya, Dukuh Pakis, Dukuhpakis, East Java, 60225, Indonesia",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "Others",
+        "arrival": null,
+        "value": "Ketapang port",
+        "time": "10:00",
+        "text": "Ketapang port",
+        "complete": true
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "06 Oct 2026",
+          "itinerary": "Surabaya Hotel - Lumajang",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "07 Oct 2026",
+          "itinerary": "Tumpak Sewu - Bromo Area",
+          "activity": "Tumpak Sewu Waterfall Tour",
+          "destination_id": 7,
+          "destination": "Tumpak Sewu Waterfall"
+        },
+        {
+          "day": 3,
+          "date": "08 Oct 2026",
+          "itinerary": "Bromo Sunrise - Bondowoso",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        },
+        {
+          "day": 4,
+          "date": "09 Oct 2026",
+          "itinerary": "Ijen Crater - Ketapang - Bali",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "06 Oct 2026",
+          "hotelId": 38,
+          "hotel": "Artha Cottage",
+          "rooms": [
+            {
+              "roomId": 76,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "07 Oct 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 24,
+              "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 3,
+          "checkIn": "08 Oct 2026",
+          "hotelId": 34,
+          "hotel": "Riverside Homestay",
+          "rooms": [
+            {
+              "roomId": 84,
+              "roomName": "Deluxe Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast",
+            "Dinner"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "S x 1, M x 1",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 1,
+          "m": 1,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [
+        "Mitsubishi Xpander"
+      ],
+      "drivers": [
+        {
+          "id": 28,
+          "name": "Holili",
+          "tags": "JVTO,KLOOK,TWT",
+          "monthlyEscortCount": 4
+        }
+      ],
+      "guides": [
+        {
+          "id": 17,
+          "name": "Kiki",
+          "role": "Escort",
+          "tags": "JVTO,KLOOK,TWT",
+          "monthlyEscortCount": 4,
+          "monthlyIjenCount": 1
+        }
+      ],
+      "isShuttle": "NO",
+      "ijenDate": "09 Oct 26",
+      "customer": {
+        "guestId": 4202,
+        "countryId": 76,
+        "country": "France"
+      },
+      "payment": {
+        "paid": 9100000,
+        "invoiceTotal": 9100000,
+        "balance": 0,
+        "paymentMethod": null,
+        "history": [
+          {
+            "id": 993,
+            "amount": 9100000,
+            "methodId": 6,
+            "method": "Bank Transfer",
+            "description": "Down Payment (Full Payment)",
+            "date": "05 Oct 26 15:36"
+          }
+        ]
+      },
+      "readiness": {
+        "hasPickup": true,
+        "hasDropoff": true,
+        "hasVehicle": true,
+        "hasDriver": true,
+        "hasGuide": true,
+        "hasHotels": true,
+        "hasPaymentHistory": true,
+        "hasNotes": false,
+        "balanceStatus": "settled"
+      }
+    },
+    {
       "bookingId": 3861,
       "bookingCode": "JVTO-3861",
       "orderChannel": "JVTO",
@@ -1853,15 +2056,15 @@
         }
       ],
       "tshirt": {
-        "text": "",
+        "text": "L x 2, XL x 1",
         "sizes": {
           "xss": 0,
           "xxs": 0,
           "xs": 0,
           "s": 0,
           "m": 0,
-          "l": 0,
-          "xl": 0,
+          "l": 2,
+          "xl": 1,
           "xxl": 0,
           "xxxl": 0
         }
@@ -2725,7 +2928,7 @@
           "name": "Kiki",
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 3,
+          "monthlyEscortCount": 4,
           "monthlyIjenCount": 1
         }
       ],
@@ -3487,7 +3690,7 @@
           "name": "Kiki",
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 3,
+          "monthlyEscortCount": 4,
           "monthlyIjenCount": 1
         }
       ],
@@ -3656,18 +3859,10 @@
           "id": 28,
           "name": "Holili",
           "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 3
+          "monthlyEscortCount": 4
         }
       ],
       "guides": [
-        {
-          "id": 2,
-          "name": "Juan",
-          "role": "Escort",
-          "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 3,
-          "monthlyIjenCount": 1
-        },
         {
           "id": 2,
           "name": "Juan",
@@ -4874,26 +5069,26 @@
         "days": "Sun - Wed"
       },
       "pickup": {
-        "meetingPoint": "",
+        "meetingPoint": "Bali Hotel",
         "arrival": null,
-        "value": null,
-        "time": "10:00",
-        "text": "  ",
-        "complete": false
+        "value": "Best Western Premier Agung Resort Ubud",
+        "time": "07:00",
+        "text": "Bali Hotel  Best Western Premier Agung Resort Ubud",
+        "complete": true
       },
       "dropoff": {
-        "dropPoint": "",
+        "dropPoint": "Others",
         "arrival": null,
-        "value": null,
-        "time": "07:00",
-        "text": "  ",
-        "complete": false
+        "value": "Ketapang port",
+        "time": "10:00",
+        "text": "Ketapang port",
+        "complete": true
       },
       "itinerary": [
         {
           "day": 1,
           "date": "18 Oct 2026",
-          "itinerary": "Bali - Banyuwangi",
+          "itinerary": "Bali - Papuma Beach Sunset",
           "activity": "Bali",
           "destination_id": 3,
           "destination": "Bali"
@@ -4901,48 +5096,32 @@
         {
           "day": 2,
           "date": "19 Oct 2026",
-          "itinerary": "Ijen Crater - Papuma Beach Sunset",
-          "activity": "Ijen Crater Hike",
-          "destination_id": 2,
-          "destination": "Mount Ijen"
-        },
-        {
-          "day": 3,
-          "date": "20 Oct 2026",
           "itinerary": "Tumpak Sewu - Bromo Area",
           "activity": "Tumpak Sewu Waterfall Tour",
           "destination_id": 7,
           "destination": "Tumpak Sewu Waterfall"
         },
         {
-          "day": 4,
-          "date": "21 Oct 2026",
-          "itinerary": "Bromo Sunrise - Surabaya Hotel",
+          "day": 3,
+          "date": "20 Oct 2026",
+          "itinerary": "Bromo Sunrise - Bondowoso",
           "activity": "Bromo Sunrise Tour",
           "destination_id": 1,
           "destination": "Mount Bromo"
+        },
+        {
+          "day": 4,
+          "date": "21 Oct 2026",
+          "itinerary": "Ijen Crater - Ketapang - Bali",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
         }
       ],
       "hotels": [
         {
           "day": 1,
           "checkIn": "18 Oct 2026",
-          "hotelId": 32,
-          "hotel": "Luminor Hotel",
-          "rooms": [
-            {
-              "roomId": 107,
-              "roomName": "Deluxe Double",
-              "quantity": 1
-            }
-          ],
-          "meals": [
-            "Breakfast"
-          ]
-        },
-        {
-          "day": 2,
-          "checkIn": "19 Oct 2026",
           "hotelId": 33,
           "hotel": "Doho Homestay",
           "rooms": [
@@ -4957,14 +5136,30 @@
           ]
         },
         {
-          "day": 3,
-          "checkIn": "20 Oct 2026",
+          "day": 2,
+          "checkIn": "19 Oct 2026",
           "hotelId": 11,
           "hotel": "Joglo Kecombrang Bromo",
           "rooms": [
             {
               "roomId": 24,
               "roomName": "Double",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 3,
+          "checkIn": "20 Oct 2026",
+          "hotelId": 34,
+          "hotel": "Riverside Homestay",
+          "rooms": [
+            {
+              "roomId": 84,
+              "roomName": "Deluxe Double",
               "quantity": 1
             }
           ],
@@ -4995,12 +5190,21 @@
           "id": 28,
           "name": "Holili",
           "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 3
+          "monthlyEscortCount": 4
         }
       ],
-      "guides": [],
+      "guides": [
+        {
+          "id": 2,
+          "name": "Juan",
+          "role": "Escort",
+          "tags": "JVTO,KLOOK,TWT",
+          "monthlyEscortCount": 3,
+          "monthlyIjenCount": 1
+        }
+      ],
       "isShuttle": "NO",
-      "ijenDate": "19 Oct 26",
+      "ijenDate": "21 Oct 26",
       "customer": {
         "guestId": 4200,
         "countryId": 38,
@@ -5031,11 +5235,11 @@
         ]
       },
       "readiness": {
-        "hasPickup": false,
-        "hasDropoff": false,
+        "hasPickup": true,
+        "hasDropoff": true,
         "hasVehicle": true,
         "hasDriver": true,
-        "hasGuide": false,
+        "hasGuide": true,
         "hasHotels": true,
         "hasPaymentHistory": true,
         "hasNotes": false,
@@ -5533,7 +5737,7 @@
           "name": "Kiki",
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 3,
+          "monthlyEscortCount": 4,
           "monthlyIjenCount": 1
         }
       ],

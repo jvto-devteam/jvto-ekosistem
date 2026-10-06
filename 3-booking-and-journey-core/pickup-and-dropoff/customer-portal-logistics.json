@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-10-05T06:20:28.423Z",
+  "generated_at": "2026-10-06T06:55:50.307Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 41,
+  "record_count": 42,
   "records": [
     {
       "booking_id": 3426,
@@ -582,10 +582,10 @@
       "travel_date_end": "2026-10-21",
       "total_pax": 2,
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": "10:00:00",
-        "drop": "  ",
-        "drop_time": null,
+        "pickup": "Bali Hotel  Best Western Premier Agung Resort Ubud",
+        "pickup_time": "07:00:00",
+        "drop": "Ketapang port",
+        "drop_time": "10:00:00",
         "special_requirements_present": false
       }
     },
@@ -601,6 +601,21 @@
         "pickup_time": "10:00:00",
         "drop": "Surabaya Airport  ",
         "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3886,
+      "booking_ref": "JVTO-3886",
+      "status": "booked",
+      "travel_date_start": "2026-10-06",
+      "travel_date_end": "2026-10-09",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "Surabaya Hotel  Grand Sungkono Lagoon Tower Caspian, Jalan KH Abdul Wahab Siamin Surabaya, Dukuh Pakis, Dukuhpakis, East Java, 60225, Indonesia",
+        "pickup_time": "09:00:00",
+        "drop": "Ketapang port",
+        "drop_time": "10:00:00",
         "special_requirements_present": false
       }
     },

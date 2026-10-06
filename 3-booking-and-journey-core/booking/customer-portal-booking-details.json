@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-10-05T06:20:28.422Z",
+  "generated_at": "2026-10-06T06:55:50.306Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 41,
+  "record_count": 42,
   "records": [
     {
       "booking_id": 3426,
@@ -1360,8 +1360,8 @@
         "xs": 0,
         "s": 0,
         "m": 0,
-        "l": 0,
-        "xl": 0,
+        "l": 2,
+        "xl": 1,
         "xxl": 0
       },
       "addons": [
@@ -1702,12 +1702,12 @@
         "grand_total": 8150000,
         "total_addons": 1850000,
         "dp_amount": 6300000,
-        "balance": 1850000,
-        "paid_amount": 6300000,
+        "balance": 0,
+        "paid_amount": 8150000,
         "due_date": "2026-09-29 00:00:00",
         "initial_payment_method": "pay later",
-        "balance_payment_method": null,
-        "payment_link_present": false,
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -1717,6 +1717,22 @@
             "description": "Down Payment (Full Payment)",
             "method": "Debit/Credit Card",
             "created_at": "2026-09-28 16:39:30",
+            "reference_present": true
+          },
+          {
+            "id": 994,
+            "nominal": 0,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-05 16:57:22",
+            "reference_present": true
+          },
+          {
+            "id": 995,
+            "nominal": 1850000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-05 16:57:27",
             "reference_present": true
           }
         ]
@@ -2002,6 +2018,53 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-10-04 14:49:17",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3886,
+      "booking_ref": "JVTO-3886",
+      "booking_code": "JVR/037/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+        "duration": "4D 3N",
+        "travel_date_start": "2026-10-06",
+        "travel_date_end": "2026-10-09",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 1,
+        "m": 1,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 9100000,
+        "total_addons": 0,
+        "dp_amount": 9100000,
+        "balance": 0,
+        "paid_amount": 9100000,
+        "due_date": "2026-10-05 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": true,
+        "uploaded_payment_proof_present": true,
+        "payment_history": [
+          {
+            "id": 993,
+            "nominal": 9100000,
+            "description": "Down Payment (Full Payment)",
+            "method": "Bank Transfer",
+            "created_at": "2026-10-05 15:36:28",
             "reference_present": true
           }
         ]

@@ -108,12 +108,12 @@
         "grand_total": 8150000,
         "total_addons": 1850000,
         "dp_amount": 6300000,
-        "balance": 1850000,
-        "paid_amount": 6300000,
+        "balance": 0,
+        "paid_amount": 8150000,
         "due_date": "2026-09-29 00:00:00",
         "initial_payment_method": "pay later",
-        "balance_payment_method": null,
-        "payment_link": null,
+        "balance_payment_method": "cc",
+        "payment_link": "https://checkout.xendit.co/web/6ac373c02fcaec64206ab4ca",
         "pending_upload_proof": false,
         "uploaded_payment_proof": null,
         "payment_history": [
@@ -124,6 +124,22 @@
             "reference": "https://javavolcano-touroperator.com/my-booking/b040ff294823062ebdfe4362e4ec5ef3/bank-transfer",
             "method": "Debit/Credit Card",
             "created_at": "2026-09-28 16:39:30"
+          },
+          {
+            "id": 994,
+            "nominal": 0,
+            "description": "Payment (Paid in Full)",
+            "reference": "https://checkout.xendit.co/web/6ac373c02fcaec64206ab4ca",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-05 16:57:22"
+          },
+          {
+            "id": 995,
+            "nominal": 1850000,
+            "description": "Payment Add On",
+            "reference": "https://checkout.xendit.co/web/6ac373c02fcaec64206ab4ca",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-05 16:57:27"
           }
         ]
       },
