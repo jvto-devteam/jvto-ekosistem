@@ -204,6 +204,18 @@
       "title": "The published SIP carries the physician's home address, birth date and photograph",
       "status": "open — needs an owner decision, deliberately not actioned",
       "evidence": "/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf and its derivative /screening/SCREENSHOT_SIP_DOKTER_AHMAD_IRWANDANU_2026.png are both public and both carry, for a third party rather than the site owner: Tempat/Tanggal lahir; Alamat, a residential address at RT/RW granularity; a passport-style photograph; and the signing official's NIP, which encodes his own birth date. Found 2026-08-27 by rendering the PDF to an image — the document extracts zero text, so every text-based scan over it returns a false all-clear.\n\nWhat must NOT be touched, because it is the evidence: the SIP number, the STR number and its validity, the physician's name, the practice address, the issuing office and the electronic-signature block.\n\nWhy this was not actioned: the pii skill states the redact/keep line is not automatable — over-redacting a public document number destroys evidence, under-redacting leaks personal data. Redaction also changes the file, so its published SHA-256 anchor must be recomputed, and both the PDF and the screenshot have to be done together or the derivative keeps leaking what the primary no longer shows.\n\nChecked and clean: /screening/Print_Surat_Sehat_2026.pdf is a watermarked SPECIMEN naming 'John Doe' — no real guest data. The other eight credential documents show no NIK, no phone number and no residential address. The HPWKI and AHU decrees carry officials' signatures and NIPs in their official capacity, which is normal for a Menkumham decree and is a separate judgment from the SIP."
+    },
+    {
+      "id": "drift-reviewCount-at-id-pdp-why-jvto-reviews",
+      "title": "Committed review render output lags what the current code renders",
+      "status": "open — owner decision; root not fully locked, not investigated further",
+      "evidence": "On 2026-10-06 a local render at 96d5ab00 differed from the committed outputs: reviewCount 179 to 184 and new @id values (#review-N, #platform-*) on 21 tours__ pages, and changes in 251 why-jvto__reviews* files. reviews.json and review-platforms.json were unchanged since 9b2faafa (2026-10-03) and no later commit re-rendered those outputs. Candidate: a9975e66 (2026-10-04, crew review counts and Person fields, touches scripts/lib/crew-review-tokens.mjs); it is not proven to explain the reviewCount or @id changes. The uncommitted render was discarded, so nothing is held locally."
+    },
+    {
+      "id": "verify-jvto-propertyid-leaks-field-name",
+      "title": "/verify-jvto JSON-LD has propertyID values that look like field names",
+      "status": "open — not investigated; suspected only",
+      "evidence": "Live JSON-LD on /verify-jvto, measured 2026-10-06 after deploy 37449630565, carries propertyID \"registry_url\" (8 times) and \"value\" (1 time) next to the real ones (KTA, SIP, STR, Kemenkumham decree). Suspected: a field name leaking in as the value, from a code path other than scripts/lib/build-organization.mjs. Unverified."
     }
   ]
 }
