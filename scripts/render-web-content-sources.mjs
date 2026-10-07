@@ -258,7 +258,7 @@ async function main() {
       schemaOutput: schemaOutputPath
     });
     sourceOutputMap.push({
-      source: sourceFile,
+      source: sourceFile.split(path.sep).join("/"),
       outputs: [
         websiteOutputPath,
         schemaOutputPath,
