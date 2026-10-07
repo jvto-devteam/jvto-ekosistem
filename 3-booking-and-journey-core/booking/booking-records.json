@@ -1192,7 +1192,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 3,
-          "monthlyIjenCount": 1
+          "monthlyIjenCount": 0
         }
       ],
       "isShuttle": "NO",
@@ -1371,7 +1371,7 @@
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 3
+          "monthlyIjenCount": 4
         }
       ],
       "isShuttle": "NO",
@@ -2596,7 +2596,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 3
+          "monthlyIjenCount": 4
         }
       ],
       "isShuttle": "NO",
@@ -3468,7 +3468,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 3
+          "monthlyIjenCount": 4
         }
       ],
       "isShuttle": "NO",
@@ -3869,7 +3869,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 3,
-          "monthlyIjenCount": 1
+          "monthlyIjenCount": 0
         }
       ],
       "isShuttle": "NO",
@@ -4579,7 +4579,7 @@
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 3
+          "monthlyIjenCount": 4
         }
       ],
       "isShuttle": "NO",
@@ -4871,10 +4871,10 @@
         "country": "Australia"
       },
       "payment": {
-        "paid": 2040000,
+        "paid": 10200000,
         "invoiceTotal": 10200000,
-        "balance": 8160000,
-        "paymentMethod": null,
+        "balance": 0,
+        "paymentMethod": "cc",
         "history": [
           {
             "id": 885,
@@ -4883,6 +4883,22 @@
             "method": "Debit/Credit Card",
             "description": "Down Payment",
             "date": "25 Aug 26 19:33"
+          },
+          {
+            "id": 996,
+            "amount": 7760000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment (Paid in Full)",
+            "date": "07 Oct 26 04:44"
+          },
+          {
+            "id": 997,
+            "amount": 400000,
+            "methodId": 3,
+            "method": "Debit/Credit Card",
+            "description": "Payment Add On",
+            "date": "07 Oct 26 04:44"
           }
         ]
       },
@@ -4895,7 +4911,7 @@
         "hasHotels": true,
         "hasPaymentHistory": true,
         "hasNotes": false,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -5023,7 +5039,7 @@
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 2,
-          "monthlyIjenCount": 3
+          "monthlyIjenCount": 4
         }
       ],
       "isShuttle": "NO",
@@ -5169,14 +5185,14 @@
         }
       ],
       "tshirt": {
-        "text": "",
+        "text": "S x 1, L x 1",
         "sizes": {
           "xss": 0,
           "xxs": 0,
           "xs": 0,
-          "s": 0,
+          "s": 1,
           "m": 0,
-          "l": 0,
+          "l": 1,
           "xl": 0,
           "xxl": 0,
           "xxxl": 0
@@ -5200,7 +5216,7 @@
           "role": "Escort",
           "tags": "JVTO,KLOOK,TWT",
           "monthlyEscortCount": 3,
-          "monthlyIjenCount": 1
+          "monthlyIjenCount": 0
         }
       ],
       "isShuttle": "NO",
@@ -5391,12 +5407,12 @@
       ],
       "guides": [
         {
-          "id": 2,
-          "name": "Juan",
+          "id": 39,
+          "name": "Gufron",
           "role": "Ijen",
           "tags": "JVTO,KLOOK,TWT",
-          "monthlyEscortCount": 3,
-          "monthlyIjenCount": 1
+          "monthlyEscortCount": 2,
+          "monthlyIjenCount": 4
         }
       ],
       "isShuttle": "YES",
@@ -5442,12 +5458,12 @@
         "days": "Tue - Fri"
       },
       "pickup": {
-        "meetingPoint": "",
+        "meetingPoint": "Surabaya Hotel",
         "arrival": null,
-        "value": null,
-        "time": "07:00",
-        "text": "  ",
-        "complete": false
+        "value": "The Alana Hotel Surabaya. JI. Ketintang Baru I No. 10-12, Gayungan, 60231 Surabaya.",
+        "time": "10:00",
+        "text": "Surabaya Hotel  The Alana Hotel Surabaya. JI. Ketintang Baru I No. 10-12, Gayungan, 60231 Surabaya.",
+        "complete": true
       },
       "dropoff": {
         "dropPoint": "",
@@ -5543,17 +5559,17 @@
         }
       ],
       "tshirt": {
-        "text": "",
+        "text": "M x 1, XL x 2, XXXL x 1",
         "sizes": {
           "xss": 0,
           "xxs": 0,
           "xs": 0,
           "s": 0,
-          "m": 0,
+          "m": 1,
           "l": 0,
-          "xl": 0,
+          "xl": 2,
           "xxl": 0,
-          "xxxl": 0
+          "xxxl": 1
         }
       },
       "vehicles": [
@@ -5601,7 +5617,7 @@
         ]
       },
       "readiness": {
-        "hasPickup": false,
+        "hasPickup": true,
         "hasDropoff": false,
         "hasVehicle": true,
         "hasDriver": true,

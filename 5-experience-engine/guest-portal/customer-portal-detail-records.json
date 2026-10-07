@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-10-06T06:55:50.312Z",
+  "generated_at": "2026-10-07T06:37:38.850Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
   "record_count": 42,
   "records": [
@@ -1489,8 +1489,8 @@
       "crews": {
         "guides": [
           {
-            "id": 2,
-            "name": "Juan",
+            "id": 39,
+            "name": "Gufron",
             "role": "Ijen Guide",
             "photo_present": true
           }
@@ -2442,12 +2442,12 @@
         "grand_total": 10200000,
         "total_addons": 400000,
         "dp_amount": 2040000,
-        "balance": 8160000,
-        "paid_amount": 2040000,
+        "balance": 0,
+        "paid_amount": 10200000,
         "due_date": "2026-08-26 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
-        "payment_link_present": false,
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -2457,6 +2457,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-08-25 19:33:21",
+            "reference_present": true
+          },
+          {
+            "id": 996,
+            "nominal": 7760000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-07 04:44:21",
+            "reference_present": true
+          },
+          {
+            "id": 997,
+            "nominal": 400000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-07 04:44:26",
             "reference_present": true
           }
         ]
@@ -3326,8 +3342,8 @@
         "total_pax": 4
       },
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": null,
+        "pickup": "Surabaya Hotel  The Alana Hotel Surabaya. JI. Ketintang Baru I No. 10-12, Gayungan, 60231 Surabaya.",
+        "pickup_time": "10:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -3335,9 +3351,9 @@
       "tshirt_sizes": {
         "xs": 0,
         "s": 0,
-        "m": 0,
+        "m": 1,
         "l": 0,
-        "xl": 0,
+        "xl": 2,
         "xxl": 0
       },
       "itinerary_days": [
@@ -5842,9 +5858,9 @@
       },
       "tshirt_sizes": {
         "xs": 0,
-        "s": 0,
+        "s": 1,
         "m": 0,
-        "l": 0,
+        "l": 1,
         "xl": 0,
         "xxl": 0
       },
