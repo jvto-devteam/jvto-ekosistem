@@ -1,6 +1,6 @@
 {
   "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker.",
-  "updated": "2026-10-06",
+  "updated": "2026-10-08",
   "baseline": {
     "measuredAt": "2026-08-27",
     "tool": "jvto-web/scripts/audit-answer-structure.py",
@@ -191,6 +191,13 @@
       "decision": "One Toyota Hiace carries at most 9 guests. 1-3 guests: MPV. 4-9: 1 Hiace. 10-11: 1 Hiace plus 1 MPV for seating and luggage space. 12-18: 2 Hiace. Above that: one Hiace per 9 guests, rounded up. The 'Minibus for 4-11 guests' wording and a Hiace maxPax of 11 are wrong and retired.",
       "why": "Owner decision 2026-10-06, stated as final so it is not asked again. The published policy table and narrative claim POL-IE-02 already said 4-9 and 10-11 as Hiace + MPV; only the 17 product contracts (Minibus 4-11) and vehicle-plans.json (maxPax 11, a legacy API value) disagreed.",
       "note": "The ladder lives in 2-product-and-commercial-core/luggage-and-pax-rules/vehicle-rooming-pax-rules.json (reviewStatus owner_confirmed), the policy table in inclusions-exclusions.md and its source.json body_md, and the transport sentence in all 17 product contracts. Not changed: 4-operations-core booking-specific records, and Hiace baggageCapacity '11 medium bags' in vehicle-plans.json (no owner figure for 9). jvto-web still hardcodes 'Toyota Hiace 4-9' fallbacks in tours/from-bali and from-surabaya page.tsx and DestinationsHub.tsx; these are true under the ladder and are overridden by ecosystem content."
+    },
+    {
+      "id": "page-metadata-index-removed",
+      "date": "2026-10-08",
+      "decision": "5-experience-engine/seo-metadata/page-metadata-index.json is deleted, together with the seo_metadata_ref pointer in the 17 product contracts and the matching source_trace entries in 20 source files. Titles and descriptions live in each *.source.json and in the rendered website-output; do not recreate a separate index.",
+      "why": "The file was a hand snapshot reverse-extracted from jvto-web 75a21d11 (2026-08-11), which contradicts the architecture decision that *.source.json is the only source of truth (docs/cms-source-render-architecture-decision-2026-08-12.md). It disagreed with sources on 32 title/description fields and listed 19 routes absent from route-output-index. Live pages matched sources on 8 of 8 routes compared and never the index. It is not in PUBLIC_FILE_ALLOWLIST and only the one-shot scripts/migrate-web-content-to-source.mjs read it (via readJsonIfExists). The 2026-08-30 jvto-web audit had already moved it to archive; the 2026-08-31 revert restored it.",
+      "note": "Closes PAGE_METADATA_INDEX_STALE (jvto-web STATUS.yaml). Commit d2e95392. The quality control the index was meant to give is a test, not a copy: see next step in the 2026-10-08 handoff (meta description <=160, title <=65 after the A4 rewrite). Also guarded since 045a556b: retired-terms.test.mjs (no Travel Credit) and render-path-normalisation.test.mjs."
     }
   ],
   "backlog": [
@@ -215,8 +222,8 @@
     {
       "id": "drift-reviewCount-at-id-pdp-why-jvto-reviews",
       "title": "Committed review render output lags what the current code renders",
-      "status": "open — owner decision; root not fully locked, not investigated further",
-      "evidence": "On 2026-10-06 a local render at 96d5ab00 differed from the committed outputs: reviewCount 179 to 184 and new @id values (#review-N, #platform-*) on 21 tours__ pages, and changes in 251 why-jvto__reviews* files. reviews.json and review-platforms.json were unchanged since 9b2faafa (2026-10-03) and no later commit re-rendered those outputs. Candidate: a9975e66 (2026-10-04, crew review counts and Person fields, touches scripts/lib/crew-review-tokens.mjs); it is not proven to explain the reviewCount or @id changes. The uncommitted render was discarded, so nothing is held locally."
+      "status": "closed 2026-10-08 — resolved upstream; render in sync with sources",
+      "evidence": "On 2026-10-06 a local render at 96d5ab00 differed from the committed outputs: reviewCount 179 to 184 and new @id values (#review-N, #platform-*) on 21 tours__ pages, and changes in 251 why-jvto__reviews* files. reviews.json and review-platforms.json were unchanged since 9b2faafa (2026-10-03) and no later commit re-rendered those outputs. Candidate: a9975e66 (2026-10-04, crew review counts and Person fields, touches scripts/lib/crew-review-tokens.mjs); it is not proven to explain the reviewCount or @id changes. The uncommitted render was discarded, so nothing is held locally. Closed 2026-10-08: after git pull to 21d6cbb5 (which carried the booking-sync and Google-review sync commits 5b7a5cf9 and 21d6cbb5), a full render:web-content plus render:llms differed from the committed outputs only in generated_at and the llms.txt date lines. The reviewCount and @id drift is no longer reproducible. The cause was not bisected; the pre-pull patch is not kept in the repo."
     },
     {
       "id": "verify-jvto-propertyid-leaks-field-name",
