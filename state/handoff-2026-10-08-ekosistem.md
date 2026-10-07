@@ -7,26 +7,27 @@ Perintah dijalankan dari `D:\jvto-ekosistem` (Git Bash).
 
 ## 1. Selesai dan live
 
-Tiga commit di-push ke `main`. Deploy `37677010059` (untuk `8d85c4ff`) dan `37682243337` (untuk `d2e95392`) sama-sama `success`, termasuk langkah revalidate jvto-web.
+Lima commit di-push ke `main`. Deploy `37677010059` (`8d85c4ff`), `37682243337` (`d2e95392`) dan `37685064090` (`79818f46` + `a113f546`) semuanya `success`, termasuk langkah revalidate jvto-web.
 
 | Commit | Isi | Bukti |
 |---|---|---|
 | `8d85c4ff` | `render-web-content-sources.mjs:261` menulis path `source` dengan `/` (di Windows sebelumnya backslash di 102 entri `source-output-map.json`). | [terukur] render ulang: 0 baris berbackslash; `/health` 200. |
 | `045a556b` | "Lifetime Travel Credit" → "Lifetime Package Credit" di klausa force majeure Day 1 (`policies/booking-payment-cancellation.source.json` dan `.json` saudara, plus output). Dua tes penjaga baru di rantai `test:schema`: `retired-terms.test.mjs`, `render-path-normalisation.test.mjs`. | [terukur] tes merah dulu (tepat 1 temuan), lalu hijau; live `/policy/booking-payment-cancellation`: "Travel Credit" 0, "Package Credit" 40. |
 | `d2e95392` | `5-experience-engine/seo-metadata/page-metadata-index.json` dihapus, `seo_metadata_ref` dihapus dari 17 kontrak produk, entri `source_trace` yang menunjuk file itu dihapus dari 20 source; output dirender ulang. Menutup `PAGE_METADATA_INDEX_STALE`. | [terukur] `test:review-schema` dan `test:schema` exit 0; `validate:schema` 318 route 0 pelanggaran; 0 sisa referensi. |
+| `79818f46` | `state/goals.json`: drift reviewCount ditutup, keputusan `page-metadata-index-removed` dicatat; handoff ini. | [terukur] JSON valid; diff 10/3 baris. |
+| `a113f546` | 8 description dan 5 judul dipendekkan di semua salinan identik (source + 4 `.json` saudara), `meta-length.test.mjs` masuk rantai `test:schema`. | [terukur] tes hijau; live 10 route sama dengan sumber (lihat 2.1). |
 
 Alasan hapus index: salinan hasil ekstraksi-balik dari jvto-web `75a21d11` (2026-08-11), bertentangan dengan keputusan arsitektur bahwa `*.source.json` satu-satunya sumber. Live cocok dengan sumber di 8 dari 8 route yang dibandingkan [terukur]. Jangan buat ulang index terpisah; rincian di `state/goals.json` keputusan `page-metadata-index-removed`.
 
 Drift `drift-reviewCount-at-id-pdp-why-jvto-reviews` ditutup di `state/goals.json`: setelah `git pull` ke `21d6cbb5`, render ulang hanya beda `generated_at` [terukur]. Akar tidak di-bisect [dugaan: masuk lewat commit sync `5b7a5cf9`/`21d6cbb5`].
 
-## 2. Langkah berikutnya di ekosistem
+## 2. Status ekosistem
 
-### 2.1 Panjang meta description dan judul (butuh persetujuan teks owner)
-[terukur 2026-10-08] 8 description >160 karakter: `verify-jvto` (260), `why-not-unlicensed-ijen-operator` (225), `booking-payment-cancellation` (215), `home` (199), `ijen-medical-checkup-requirement` (190), `press-recognition` (171), `blog/index` (161), `our-story` (161). 5 judul >65 karakter. Semua halaman sudah punya `answerFirst`.
-Langkah: (1) tulis draf Inggris ≤155 karakter ke `state/meta-length-proposals.md`, klaim kredensial tidak diubah; (2) owner menyetujui; (3) terapkan ke source (kedua salinan bila ada `body_md`); (4) `render:web-content` lalu `render:llms`; (5) tambah `scripts/test/meta-length.test.mjs` (description ≤160, title ≤65) ke rantai `test:schema` secara manual; (6) tes, commit, push.
-Aturan: ini redaksi, jangan terapkan tanpa persetujuan.
+### 2.1 Panjang meta description dan judul: SELESAI dan live (`a113f546`)
+8 description dan 5 judul dipendekkan (deskripsi ≤155, judul ≤60) di semua salinan identik, termasuk 4 file `.json` saudara yang memegang teks lama. Draf yang disetujui: `state/meta-length-proposals.md`. Tes penjaga `scripts/test/meta-length.test.mjs` ada di rantai `test:schema` (deskripsi ≤160, judul ≤65, tanpa salinan deskripsi setengah-diedit). [terukur] live: 10 route, `<title>` dan meta description sama dengan sumber, 0 beda; 0 fragmen teks lama dan 0 "Travel Credit" di HTML ke-10 route.
+Jangan ulang. Kalau menambah halaman, tes akan menolak deskripsi/judul yang terlalu panjang.
 
-### 2.2 Tetap ke owner (tidak berubah)
+### 2.2 Satu-satunya yang tersisa di ekosistem: tetap ke owner
 - E5 `sip-document-personal-data`, E6 (tur excluded di sitemap, kapasitas kendaraan): lihat handoff 2026-10-06 bagian 2.3 dan 2.4. Syarat (a) "murni teknis" gagal.
 
 ## 3. Urutan sesi jvto-web (repo terpisah, setelah langkah di atas aman)
