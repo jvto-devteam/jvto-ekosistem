@@ -1408,13 +1408,13 @@
         ]
       },
       "expense": {
-        "total": 5452500,
-        "crew_expense": "5142500.00",
-        "debt_expense": "310000.00",
+        "total": 6459500,
+        "crew_expense": "6189500.00",
+        "debt_expense": "270000.00",
         "expenseLink": "/finance/expense-manager/3673/edit",
         "target": "_blank"
       },
-      "profit": 2737500
+      "profit": 1730500
     },
     "readiness": {
       "hasPickup": true,
@@ -2407,13 +2407,13 @@
         ]
       },
       "expense": {
-        "total": 4985000,
-        "crew_expense": "4675000.00",
-        "debt_expense": "310000.00",
+        "total": 5010001,
+        "crew_expense": "4740001.00",
+        "debt_expense": "270000.00",
         "expenseLink": "/finance/expense-manager/3748/edit",
         "target": "_blank"
       },
-      "profit": 1865000
+      "profit": 1839999
     },
     "readiness": {
       "hasPickup": true,
@@ -6498,10 +6498,10 @@
     "is_shuttle": "NO",
     "at_ijen": null,
     "financial": {
-      "payment": 840000,
-      "balance": 3360000,
-      "paymentMethod": null,
-      "paymentMethodLink": null,
+      "payment": 4200000,
+      "balance": 0,
+      "paymentMethod": "cc",
+      "paymentMethodLink": "https://checkout.xendit.co/web/6ac6312dfbf2c9f33b0a70f1",
       "invoice": {
         "total": 4200000,
         "invoiceLink": [
@@ -6526,7 +6526,7 @@
       "hasHotels": false,
       "hasPaymentHistory": true,
       "hasNotes": false,
-      "balanceStatus": "outstanding"
+      "balanceStatus": "settled"
     },
     "paymentHistory": [
       {
@@ -6539,6 +6539,17 @@
         "receipt": "RCP/030/10/26/1",
         "reference": "https://checkout.xendit.co/web/6ab9004cc8efa0790b4a9988",
         "date": "27 Sep 26 18:41"
+      },
+      {
+        "id": 998,
+        "booking_id": 3874,
+        "nominal": 3360000,
+        "paymentMethodId": 3,
+        "paymentMethod": "Debit/Credit Card",
+        "description": "Payment (Paid in Full)",
+        "receipt": "RCP/030/10/26/2",
+        "reference": "https://checkout.xendit.co/web/6ac6312dfbf2c9f33b0a70f1",
+        "date": "07 Oct 26 18:52"
       }
     ],
     "notes": ""
@@ -8369,5 +8380,183 @@
     },
     "paymentHistory": [],
     "notes": ""
+  },
+  {
+    "booking_id": 3888,
+    "id": "KLOOK-3888",
+    "orderChannel": "KLOOK",
+    "booking_number": "CCJ724284",
+    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/1bb10199abd34d933d8760e672b73f79",
+    "guest_id": 4204,
+    "guest": "lau cheuk kit",
+    "customer_portal": "https://javavolcano-touroperator.com/my-booking/1bb10199abd34d933d8760e672b73f79",
+    "guestDetails": {
+      "id": 4204,
+      "name": "lau cheuk kit",
+      "phone": "+85297581469",
+      "email": "jeffreylau426@gmail.com",
+      "country_id": null,
+      "country": null,
+      "trip_media": null
+    },
+    "total_pax": 2,
+    "duration": "4D 3N",
+    "package_id": 84,
+    "package": "4D3N Ijen Crater, Papuma Beach, Tumpak Sewu Waterfal & Mount Bromo from Surabaya",
+    "booking_date": "07 Oct 2026",
+    "date": {
+      "start_ymd": "2026-10-13",
+      "end_ymd": "2026-10-16",
+      "start": "13 Oct 26",
+      "end": "16 Oct 26",
+      "days": "Tue - Fri"
+    },
+    "pickup": {
+      "meeting_point": "Others",
+      "meeting_point_arrival": null,
+      "meeting_point_value": "",
+      "pickup_time": "07:00",
+      "text": ""
+    },
+    "dropoff": {
+      "drop_point": "Others",
+      "drop_point_arrival": null,
+      "drop_point_value": "SUB泗水朱安達國際機場 T2",
+      "drop_time": "07:00",
+      "text": "SUB泗水朱安達國際機場 T2"
+    },
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "13 Oct 2026",
+        "itinerary": "Arrival in Surabaya and Journey to Bondowoso",
+        "activity": "Surabaya",
+        "destination_id": 4,
+        "destination": "Surabaya"
+      },
+      {
+        "day": 2,
+        "date": "14 Oct 2026",
+        "itinerary": "Ijen Crater Adventure and Papuma Beach Sunset",
+        "activity": "Ijen Crater Hike",
+        "destination_id": 2,
+        "destination": "Mount Ijen"
+      },
+      {
+        "day": 3,
+        "date": "15 Oct 2026",
+        "itinerary": "Tumpak Sewu Waterfall and Journey to Bromo",
+        "activity": "Tumpak Sewu Waterfall Tour",
+        "destination_id": 7,
+        "destination": "Tumpak Sewu Waterfall"
+      },
+      {
+        "day": 4,
+        "date": "16 Oct 2026",
+        "itinerary": "Bromo Sunrise Adventure and Return to Surabaya",
+        "activity": "Bromo Sunrise Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      }
+    ],
+    "hotels": [
+      {
+        "day": 1,
+        "checkIn": "13 Oct 2026",
+        "hotelId": 1,
+        "hotel": "Baratha Hotel and Resto",
+        "rooms": [
+          {
+            "roomId": 9,
+            "roomName": "Deluxe Double",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast",
+          "Dinner"
+        ]
+      },
+      {
+        "day": 2,
+        "checkIn": "14 Oct 2026",
+        "hotelId": 33,
+        "hotel": "Doho Homestay",
+        "rooms": [
+          {
+            "roomId": 163,
+            "roomName": "Deluxe Double",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      },
+      {
+        "day": 3,
+        "checkIn": "15 Oct 2026",
+        "hotelId": 11,
+        "hotel": "Joglo Kecombrang Bromo",
+        "rooms": [
+          {
+            "roomId": 24,
+            "roomName": "Double",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      }
+    ],
+    "tshirtSize": "",
+    "tshirtRaw": {
+      "xss": 0,
+      "xxs": 0,
+      "xs": 0,
+      "s": 0,
+      "m": 0,
+      "l": 0,
+      "xl": 0,
+      "xxl": 0,
+      "xxxl": 0
+    },
+    "vehicles": [],
+    "drivers": [],
+    "guides": [],
+    "is_shuttle": "NO",
+    "at_ijen": "14 Oct 26",
+    "financial": {
+      "payment": 0,
+      "balance": 7500000,
+      "paymentMethod": null,
+      "paymentMethodLink": null,
+      "invoice": {
+        "total": 7500000,
+        "invoiceLink": []
+      },
+      "expense": {
+        "total": 6513000,
+        "crew_expense": "6513000.00",
+        "debt_expense": "0.00",
+        "expenseLink": "/finance/expense-manager/3888/edit",
+        "target": "_blank"
+      },
+      "profit": 987000
+    },
+    "readiness": {
+      "hasPickup": true,
+      "hasDropoff": true,
+      "hasVehicle": false,
+      "hasDriver": false,
+      "hasGuide": false,
+      "hasHotels": true,
+      "hasPaymentHistory": false,
+      "hasNotes": false,
+      "balanceStatus": "outstanding"
+    },
+    "paymentHistory": [],
+    "notes": null
   }
 ]
