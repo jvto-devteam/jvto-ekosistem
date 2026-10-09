@@ -103,6 +103,8 @@ not this repo.
 
 Conventions and traps in this repo. Every entry below was paid for by a real
 mistake or a real debugging session; read it before writing code here.
+Sync-script idioms live in `scripts/CLAUDE.md` and workflow/deploy traps in
+`.github/CLAUDE.md`; each loads when you work under that directory.
 
 ## Content pipeline
 
@@ -135,48 +137,6 @@ from the merged sources. A merge from `main` typically conflicts in 200+
   `console.log("<file>.test.mjs: all assertions passed")`.
 - **Every new test file must be appended by hand to the `&&` chain** in the
   relevant `test:*` script in `package.json`. Nothing globs them.
-
-## Sync scripts (Idiom A)
-
-`scripts/sync-booking-data.mjs` is the model. Export
-`runSync({dryRun, now, archiveRoot, ...injectedIO})` with every I/O dependency
-injectable, build paths from `archiveRoot` (never `__dirname`), `throw` rather
-than `process.exit`, and end with the main-module guard.
-
-- **A dry run and a no-change run must write zero bytes** so the workflow's
-  git-status check finds nothing and makes no empty commit.
-- **Never fold one sync's generators into another's runner.** `run-generators.mjs`
-  belongs to booking-sync; llm-wiki has its own under
-  `scripts/lib/llm-wiki-sync/`. Wiring them together made every booking sync try
-  to load an llm-wiki snapshot, and rewrote ten booking artifacts on every
-  llm-wiki sync.
-- **Never hash a field the producer restamps.** The llm-wiki manifest carries
-  `compiled_at`, refreshed on every compile even when inputs are identical.
-  Fingerprint `input_hashes` + `outputs` instead, or the nightly job commits
-  noise forever.
-- Module constants stay **private**. `sync-booking-data.mjs` declares
-  `const MASS_REMOVAL_THRESHOLD = 0.3` without exporting it; export only what
-  another module or a test actually imports.
-
-## Workflows
-
-- **`actions/checkout` rejects any `path` outside `$GITHUB_WORKSPACE`.**
-  `path: ../sibling-repo` fails with *"Repository path ... is not under ..."*.
-  Check the second repo out into a gitignored subdirectory instead and point the
-  script at it via an env var.
-  Preseden di repo ini: `verify-evidence-hashes.yml` pernah mati karena persis
-  ini. Sudah diperbaiki di `ed19f4fa` (2026-08-26) — workflow checkout ke
-  `.jvto-web` di dalam workspace dan meneruskan `JVTO_WEB_PATH`; script memakai
-  env itu dan menyisakan jalur sibling sebagai fallback lokal. Pola perbaikannya
-  di sana yang dipakai kalau kasus serupa muncul lagi. Diverifikasi 2026-09-02.
-- Sync workflows run on **stock Node with zero dependencies — no `npm ci`**.
-- **`deploy-vps.yml` needs two edits, not one**, when a job writes new paths:
-  add them to `paths-ignore` **and** to the `case` allowlist in the
-  *Classify deployment mode* step. Miss the second and the commit falls through
-  to `*)` = full deploy, which `cancel-in-progress: true` can use to kill a
-  legitimate deploy in flight.
-- A scheduled workflow proves nothing until it has actually run. Trigger it with
-  `workflow_dispatch` and read the step results before calling it done.
 
 ## Data rules
 
