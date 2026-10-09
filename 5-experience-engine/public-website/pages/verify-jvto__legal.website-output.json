@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-10-08T07:12:00.591Z",
+  "generated_at": "2026-10-09T10:46:45.161Z",
   "route": "/verify-jvto/legal",
   "domain": "verify-jvto",
   "slug": "legal",
@@ -242,7 +242,8 @@
               ]
             }
           ],
-          "medicalIntro": "Because a health certificate is mandatory for every Ijen guest (BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024), JVTO coordinates the health-screening workflow with a named, licensed physician — not an in-house printout. The doctor behind every surat sehat is individually auditable.",
+          "medicalIntroBefore": "Because a health certificate is mandatory for every Ijen guest (BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024), JVTO coordinates the health-screening workflow with a named, licensed physician — not an in-house printout. The doctor behind every ",
+          "medicalIntroAfter": " is individually auditable.",
           "medicalOfficer": {
             "name": "Dr. Ahmad Irwandanu",
             "desc": "Licensed Medical Doctor (Dokter Umum), holding a Medical Practice Licence (SIP). Registered with Kemenkes RI · SatuSehat SDMK · KKI.",
@@ -259,7 +260,8 @@
               }
             ]
           },
-          "forensicIntro": "The source document for each credential is published with a SHA-256 hash in public/llms.txt on our website. A SHA-256 hash is a cryptographic fingerprint: if a single character of a document changes, the hash changes completely. You can compute the hash of any document we send you and confirm it matches — proof the file has not been altered, without us having to release the original.",
+          "forensicIntroBefore": "The source document for each credential is published with a SHA-256 hash in ",
+          "forensicIntroAfter": " on our website. A SHA-256 hash is a cryptographic fingerprint: if a single character of a document changes, the hash changes completely. You can compute the hash of any document we send you and confirm it matches — proof the file has not been altered, without us having to release the original.",
           "whyIntro": "A credential is trustworthy in proportion to how expensive it is to fake. Each item above is a barrier to entry that an illegitimate operator cannot clear:",
           "whyList": [
             {

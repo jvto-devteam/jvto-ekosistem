@@ -24,7 +24,7 @@
  * What is asserted, for every person that has evidence.assetSlugs:
  *   1. each slug exists in the SSOT AND in the inventory;
  *   2. both records agree on filename, and file_url / preview end with it;
- *   3. the inventory holds a sha256; a withheld asset (is_show:false) may omit file_url,
+ *   3. the inventory holds a sha256; an asset with is_show:false (kept out of the gallery, file still live) may omit file_url,
  *      a shown one must publish it;
  *   4. every image[].url that points at our site is the file_url of a shown inventory asset;
  *   5. when jvto-web is checked out, the file on disk hashes to the inventory sha256.
@@ -110,7 +110,7 @@ for (const { label, record } of profiles) {
 
     assert.equal(s.filename, i.filename, `${label}/${slug}: SSOT and inventory disagree on filename`);
     assert.ok(s.preview.endsWith(`/${s.filename}`), `${label}/${slug}: SSOT preview does not end with its filename`);
-    // A withheld asset (is_show:false, e.g. a SIP scan holding a third party's personal data)
+    // is_show:false = not in the gallery; the file itself stays live (decision sip-document-redaction-deferred).
     // may publish no file_url on purpose; one that does must point at its own file, never a sibling's.
     if (i.file_url) {
       assert.ok(i.file_url.endsWith(`/${i.filename}`), `${label}/${slug}: inventory file_url does not end with its filename`);
@@ -134,7 +134,7 @@ for (const { label, record } of profiles) {
     if (!image.url.startsWith(SITE)) continue;
     const asset = byUrl.get(image.url);
     assert.ok(asset, `${label}: image url is not an inventory file_url: ${image.url}`);
-    assert.equal(asset.is_show, true, `${label}: image url points at a withheld asset: ${image.url}`);
+    assert.equal(asset.is_show, true, `${label}: image url points at an asset kept out of the gallery (is_show:false): ${image.url}`);
   }
 }
 
