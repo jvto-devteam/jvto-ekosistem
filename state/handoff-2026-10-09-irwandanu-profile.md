@@ -79,6 +79,7 @@ Undo: `git revert <commit>` + render ulang. Jangan deploy ekosistem berdekatan d
 Semuanya tercatat di `people.json` → `medicalPartner.openItems`.
 
 ## 8. Sesi berikutnya setelah ini: Mr. Sam (Agung Sambuko) — SESI TERPISAH
+**Resep lengkap + angka ukur + protokol bukti dampak AI: skill `profil-tim-bukti` (`~/.claude/skills/profil-tim-bukti/SKILL.md`). Baca itu dulu.** Baseline celah 2026-10-09: Mr. Sam 16 kunci / 0 slug aset vs dr. Irwandanu 20 kunci / 8 slug.
 Perintah awal: `node -e "const p=require('./1-knowledge-and-evidence-core/people-and-crew/people.json').leadership[0];console.log(Object.keys(p))"`;
 cari aset: `git grep -n "founder\|SPRIN\|agung" -- 1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-ssot.json | head`;
 baca daftar field pola di komentar kepala `scripts/test/person-profile-assets.test.mjs`. Pola: `alternateNames`, `namingRule` (sudah ada), `evidence.assetSlugs`,
