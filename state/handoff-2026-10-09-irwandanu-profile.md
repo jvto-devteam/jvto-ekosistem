@@ -108,3 +108,10 @@ baca daftar field pola di komentar kepala `scripts/test/person-profile-assets.te
 
 ### Temuan baru di luar scope C (jangan dikerjakan di commit ini) [terukur, satu putaran]
 Render ulang di `main` bersih menghasilkan perubahan ISI (bukan hanya `generated_at`) di 17 `5-experience-engine/json-ld/pages/tours__*.schema-output.json`: output ter-commit belum memuat `review[]`/`aggregateRating` + referensi `reviews.json` yang kini dihasilkan sumbernya (contoh `tours__from-surabaya__ijen-2d1n`: +`#review-91`, ratingValue 5, reviewCount 1). Terakhir disentuh `b6d0b5b4` (booking-sync). **Sudah diverifikasi, JANGAN dikejar lagi:** live 17/17 HTTP 200 dan memuat `aggregateRating`; jumlah ID review live = render dari sumber di 6 halaman yang dibandingkan (4/16/20/20/1/0). Git tertinggal dari live (0 `aggregateRating` ter-commit), live benar. Dugaan penyebab: CI me-render sebelum rsync (belum dibaca di `deploy-vps.yml`). Tidak ada yang perlu di-commit; `git diff` pasca-render akan ramai di 17 file ini, itu normal.
+
+## C8–C10 selesai (2026-10-09) [terukur]
+- Push `23ea0f6c..8611682a` ke `main`; deploy 37920678345 sukses (mode full; Classify, Deploy full, Wait content API, Revalidate semua success).
+- Live: `/verify-jvto/legal` 200; teks medical 272 / `9edab284…df1f8` dan forensic 386 / `725102f2…2a8` IDENTIK dengan baseline. Kontrol `/verify-jvto/police-safety` 200, 205063 B, teks 9881, title tak berubah. `/health` 200. API ekosistem `/api/website/page` legal memuat 4 kunci pecahan, 0 polos.
+- Status `LEGAL_PAGE_KEY_MISMATCH` di jvto-web `STATUS.yaml` tetap `IN_PROGRESS` sampai ada pembeda terukur di layar (build lokal jvto-web, mahal; hanya bila pemilik minta). Pindah ke DONE dengan menumpang push jvto-web berikutnya, tanpa deploy sendiri.
+- Berkas ini sendiri berubah setelah push: commit catatan ini belum di-push; ikut deploy berikutnya.
+- Berikutnya: profil Mr. Sam (§8) di sesi terpisah; 3 butir dokumen pemilik (§7).
