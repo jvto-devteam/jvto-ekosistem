@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-10-08T06:43:11.273Z",
+  "generated_at": "2026-10-09T06:50:16.181Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 43,
+  "record_count": 44,
   "records": [
     {
       "booking_id": 3426,
@@ -1103,7 +1103,7 @@
         "due_date": "2026-09-08 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -2160,6 +2160,44 @@
         "total_addons": 0,
         "dp_amount": 0,
         "balance": 7500000,
+        "paid_amount": 0,
+        "due_date": null,
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": []
+      }
+    },
+    {
+      "booking_id": 3889,
+      "booking_ref": "JVTO-3889",
+      "booking_code": "JVR/040/10/26",
+      "channel": "KLOOK",
+      "status": "booked",
+      "product": {
+        "package_name": "4D3N Ijen Crater, Papuma Beach, Tumpak Sewu Waterfal & Mount Bromo from Surabaya",
+        "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
+        "duration": "4D 3N",
+        "travel_date_start": "2026-10-24",
+        "travel_date_end": "2026-10-27",
+        "total_pax": 5
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 16000000,
+        "total_addons": 0,
+        "dp_amount": 0,
+        "balance": 16000000,
         "paid_amount": 0,
         "due_date": null,
         "initial_payment_method": "pay later",

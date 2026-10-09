@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-10-08T06:43:11.275Z",
+  "generated_at": "2026-10-09T06:50:16.182Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 43,
+  "record_count": 44,
   "records": [
     {
       "booking_id": 3426,
@@ -642,9 +642,24 @@
       "travel_date_end": "2026-10-16",
       "total_pax": 2,
       "logistics": {
+        "pickup": "Surabaya Hotel (Jl. Raya Bandara Juanda No.73, Semawalang, Semambung, 61254)",
+        "pickup_time": "11:00:00",
+        "drop": "SUB泗水朱安達國際機場 T2",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3889,
+      "booking_ref": "JVTO-3889",
+      "status": "booked",
+      "travel_date_start": "2026-10-24",
+      "travel_date_end": "2026-10-27",
+      "total_pax": 5,
+      "logistics": {
         "pickup": "",
         "pickup_time": null,
-        "drop": "SUB泗水朱安達國際機場 T2",
+        "drop": "TR296",
         "drop_time": null,
         "special_requirements_present": false
       }

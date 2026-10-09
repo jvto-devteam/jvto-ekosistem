@@ -4273,7 +4273,7 @@
       "payment": 1960000,
       "balance": 7840000,
       "paymentMethod": null,
-      "paymentMethodLink": null,
+      "paymentMethodLink": "https://checkout.xendit.co/web/6ac7510a02ace74eefae9c62",
       "invoice": {
         "total": 9800000,
         "invoiceLink": [
@@ -8412,11 +8412,11 @@
       "days": "Tue - Fri"
     },
     "pickup": {
-      "meeting_point": "Others",
+      "meeting_point": "Surabaya Hotel",
       "meeting_point_arrival": null,
-      "meeting_point_value": "",
-      "pickup_time": "07:00",
-      "text": ""
+      "meeting_point_value": "Jl. Raya Bandara Juanda No.73, Semawalang, Semambung, 61254",
+      "pickup_time": "11:00",
+      "text": "Surabaya Hotel (Jl. Raya Bandara Juanda No.73, Semawalang, Semambung, 61254)"
     },
     "dropoff": {
       "drop_point": "Others",
@@ -8544,6 +8544,199 @@
         "target": "_blank"
       },
       "profit": 987000
+    },
+    "readiness": {
+      "hasPickup": true,
+      "hasDropoff": true,
+      "hasVehicle": false,
+      "hasDriver": false,
+      "hasGuide": false,
+      "hasHotels": true,
+      "hasPaymentHistory": false,
+      "hasNotes": false,
+      "balanceStatus": "outstanding"
+    },
+    "paymentHistory": [],
+    "notes": null
+  },
+  {
+    "booking_id": 3889,
+    "id": "KLOOK-3889",
+    "orderChannel": "KLOOK",
+    "booking_number": "BJU204432",
+    "client_portal_url": "https://javavolcano-touroperator.com/my-booking/83f508dccbd1694cb932ef32cf2964ad",
+    "guest_id": 4205,
+    "guest": "Chang Tien Yu",
+    "customer_portal": "https://javavolcano-touroperator.com/my-booking/83f508dccbd1694cb932ef32cf2964ad",
+    "guestDetails": {
+      "id": 4205,
+      "name": "Chang Tien Yu",
+      "phone": "+886912130880",
+      "email": "judy880912max@gmail.com",
+      "country_id": null,
+      "country": null,
+      "trip_media": null
+    },
+    "total_pax": 5,
+    "duration": "4D 3N",
+    "package_id": 84,
+    "package": "4D3N Ijen Crater, Papuma Beach, Tumpak Sewu Waterfal & Mount Bromo from Surabaya",
+    "booking_date": "09 Oct 2026",
+    "date": {
+      "start_ymd": "2026-10-24",
+      "end_ymd": "2026-10-27",
+      "start": "24 Oct 26",
+      "end": "27 Oct 26",
+      "days": "Sat - Tue"
+    },
+    "pickup": {
+      "meeting_point": "Others",
+      "meeting_point_arrival": null,
+      "meeting_point_value": "",
+      "pickup_time": "07:00",
+      "text": ""
+    },
+    "dropoff": {
+      "drop_point": "Others",
+      "drop_point_arrival": null,
+      "drop_point_value": "TR296",
+      "drop_time": "07:00",
+      "text": "TR296"
+    },
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "24 Oct 2026",
+        "itinerary": "Arrival in Surabaya and Journey to Bondowoso",
+        "activity": "Surabaya",
+        "destination_id": 4,
+        "destination": "Surabaya"
+      },
+      {
+        "day": 2,
+        "date": "25 Oct 2026",
+        "itinerary": "Ijen Crater Adventure and Papuma Beach Sunset",
+        "activity": "Ijen Crater Hike",
+        "destination_id": 2,
+        "destination": "Mount Ijen"
+      },
+      {
+        "day": 3,
+        "date": "26 Oct 2026",
+        "itinerary": "Tumpak Sewu Waterfall and Journey to Bromo",
+        "activity": "Tumpak Sewu Waterfall Tour",
+        "destination_id": 7,
+        "destination": "Tumpak Sewu Waterfall"
+      },
+      {
+        "day": 4,
+        "date": "27 Oct 2026",
+        "itinerary": "Bromo Sunrise Adventure and Return to Surabaya",
+        "activity": "Bromo Sunrise Tour",
+        "destination_id": 1,
+        "destination": "Mount Bromo"
+      }
+    ],
+    "hotels": [
+      {
+        "day": 1,
+        "checkIn": "24 Oct 2026",
+        "hotelId": 1,
+        "hotel": "Baratha Hotel and Resto",
+        "rooms": [
+          {
+            "roomId": 9,
+            "roomName": "Deluxe Double",
+            "quantity": 1
+          },
+          {
+            "roomId": 43,
+            "roomName": "Apartment",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast",
+          "Dinner"
+        ]
+      },
+      {
+        "day": 2,
+        "checkIn": "25 Oct 2026",
+        "hotelId": 33,
+        "hotel": "Doho Homestay",
+        "rooms": [
+          {
+            "roomId": 163,
+            "roomName": "Deluxe Double",
+            "quantity": 1
+          },
+          {
+            "roomId": 81,
+            "roomName": "Family",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      },
+      {
+        "day": 3,
+        "checkIn": "26 Oct 2026",
+        "hotelId": 11,
+        "hotel": "Joglo Kecombrang Bromo",
+        "rooms": [
+          {
+            "roomId": 24,
+            "roomName": "Double",
+            "quantity": 2
+          },
+          {
+            "roomId": 109,
+            "roomName": "Family",
+            "quantity": 1
+          }
+        ],
+        "meals": [
+          "Breakfast"
+        ]
+      }
+    ],
+    "tshirtSize": "",
+    "tshirtRaw": {
+      "xss": 0,
+      "xxs": 0,
+      "xs": 0,
+      "s": 0,
+      "m": 0,
+      "l": 0,
+      "xl": 0,
+      "xxl": 0,
+      "xxxl": 0
+    },
+    "vehicles": [],
+    "drivers": [],
+    "guides": [],
+    "is_shuttle": "NO",
+    "at_ijen": "25 Oct 26",
+    "financial": {
+      "payment": 0,
+      "balance": 16000000,
+      "paymentMethod": null,
+      "paymentMethodLink": null,
+      "invoice": {
+        "total": 16000000,
+        "invoiceLink": []
+      },
+      "expense": {
+        "total": 13640000,
+        "crew_expense": "13640000.00",
+        "debt_expense": "0.00",
+        "expenseLink": "/finance/expense-manager/3889/edit",
+        "target": "_blank"
+      },
+      "profit": 2360000
     },
     "readiness": {
       "hasPickup": true,
