@@ -1,5 +1,7 @@
 # Handoff ke sesi jvto-web: blok jawaban (`data-answer-block`)
 
+> **SELESAI (v3, 2026-10-08). Jangan dikerjakan ulang.** Semua tahap sudah live dan terukur: Tahap 1 (`ba56f68a`), PDP (`41694346`), `/entity` dan perluasan `routes()` ke sekitar 322 route (`9ff687c8`). Homepage tetap tanpa blok (keputusan owner). Hasil ukur live 2026-10-08: 73 halaman berblok, tidak satu pun di bawah 1.0. Rangkuman dan penjaga ada di `state/goals.json` keputusan `answer-block-fd-workstream-closed`. Isi di bawah dipertahankan hanya sebagai riwayat; bagian "Parkir" di dalamnya juga sudah usang (kapasitas kendaraan, status `tumpak-sewu-bromo-3d2n` dan frasa bersyarat Ijen sudah ditutup sesi 2026-10-06).
+
 Versi 2, 2026-10-05. Ditulis dari sesi jvto-ekosistem. Dokumen ini adalah satu-satunya instruksi untuk sesi jvto-web; ia menggantikan potongan instruksi terpisah yang diberikan sebelumnya.
 
 **Status per versi 2:** Tahap 1 sudah dikerjakan sesi web (`ba56f68a`, live; terukur `/policy` 1.33, `/policy/privacy` 1.50, `/policy/booking-payment-cancellation` 1.33, `/policy/inclusions-exclusions` 1.50, `/destinations` 1.00, `/tours` 1.25). **Tahap 2 (homepage) dibatalkan**: owner memutuskan homepage tetap tanpa blok. Sisa pekerjaan: Tahap 3 (PDP) dan Tahap 4 (cakupan CI).
