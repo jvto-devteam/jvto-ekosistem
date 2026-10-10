@@ -72,9 +72,58 @@
       }
     ],
     "namingRule": "legal → Agung Sambuko · guest-facing → Mr. Sam · press/police → Bripka Agung Sambuko",
-      "evidence": {
-        "policeVerification": "SPRIN POLPAR + SPRIN WAL-TRAVEL 2024; independent press (Detik.com 2021-03-14, Radar Jember 2021)"
+      "profileLastReviewed": "2026-10-10",
+      "hpwkiPosition": {
+        "organ": "Pengawas",
+        "jabatan": "Anggota",
+        "decree": "AHU-0001072.AH.01.07.TAHUN 2024",
+        "decreeDate": "2024-01-27",
+        "source": "Annex 'Susunan Organ Perkumpulan' of the Menkumham decree establishing HPWKI (printed from SABH 2024-02-07), read from the page image 2026-10-10. Supervisory organ, member; the chair of that organ is a different person."
       },
+      "evidence": {
+        "policeVerification": "SPRIN POLPAR Sprin/4954/XI/2020 (13 Nov 2020, names him as addressee no. 2); independent press (Detik.com 2021-03-14 names him)",
+        "assetSlugs": {
+          "policeAuthority": ["sprin-polpar", "sprin-polpar-webp"],
+          "hpwkiPosition": ["hpwki-approval"],
+          "portrait": ["agung-sambuko-portrait-jpg"],
+          "pressNamingHim": ["press-detik-polisi-pariwisata-2021-03-14"],
+          "pressContext": ["press-radarjember-polpar-ijen-geopark-2021-03-24"],
+          "history": ["booking-2015-plaque", "booking-2015-shipping-label"],
+          "inPractice": ["group-at-jvto-office", "guest-welcome-evening"]
+        },
+        "notes": "Asset files are described only in verify-jvto-ssot.json and verify-jvto-assets-inventory.json; this record holds slugs. policeAuthority: SPRIN POLPAR prints his name and rank (Bripka, S.IP.). hpwkiPosition: the annex prints his name as Pengawas / Anggota. pressNamingHim: the article names him; pressContext: the Radar Jember piece covers the unit's formation and does not need to name him. history: the Booking.com award was issued to 'Ijen Bondowoso Home Stay' and the shipping label is addressed to 'Agung' at the same street address; this shows continuity of address, not a separate identity claim. inPractice: owner confirmed on 2026-10-10 that he is visible in both photos (captions do not name him). Not attached on purpose: field and escort photos whose captions say only 'police support', the Stefan Loose guidebook photos, and the SPRIN WAL-TRAVEL scans (see claimBoundary)."
+      },
+      "openItems": [
+        {
+          "id": "sprin-wal-travel-names-company-not-person",
+          "status": "FLAG ONLY",
+          "item": "SPRIN WAL-TRAVEL (Sprin/70/II/HUK.6.6./2024, 12 Feb 2024) is an escort order issued by Kasatlantas Polres Bondowoso to two Satlantas officers (Aipda Rocky Marciano, Bripka Sony Budi P) to escort 'PT. Java Volcano Rendezvous' on 12 Feb 2024. It does not name Agung Sambuko. It is therefore not his credential; hasCredential and police-authority.json still list it under him.",
+          "checked": "PDF text read 2026-10-10 (pdftotext) and compared with the record.",
+          "closesWith": "Owner decision to move it from his hasCredential to the company's evidence. Not changed here because hasCredential feeds public JSON-LD."
+        },
+        {
+          "id": "sprin-polpar-no-end-date",
+          "status": "FLAG ONLY",
+          "item": "SPRIN POLPAR states 'berlaku sejak tanggal dikeluarkan' (valid from issue date, 13 Nov 2020) and prints no end date. 'Active' is therefore a present-tense claim the document alone does not support.",
+          "checked": "PDF text read 2026-10-10.",
+          "closesWith": "A current dated source (unit roster, press or a renewed order). Until then, wording stays 'assigned as Tourist Police Bondowoso by Sprin/4954/XI/2020'."
+        },
+        {
+          "id": "booking-label-identity",
+          "status": "FLAG ONLY",
+          "item": "The shipping label names 'Agung' and a street address, not 'Agung Sambuko'. The link to him rests on the same address and the site's own history page.",
+          "checked": "Plaque and label image read 2026-10-10.",
+          "closesWith": "A document naming him in full (for example the booking.com partner contract or a homestay licence)."
+        },
+        {
+          "id": "founder-portraits-not-registered",
+          "status": "BLOCKED BY MISSING SOURCE",
+          "item": "/founder/agung_sambuko.jpg and .webp (used in image[] and on why-jvto) have no slug in the inventory.",
+          "checked": "Inventory and SSOT searched 2026-10-10.",
+          "closesWith": "Owner approval to register them with hashes taken from jvto-web/public/founder."
+        }
+      ],
+      "claimBoundary": "Evidence shows: a named Tourist Police assignment order (2020), a named press article (2021), and a named seat as member of HPWKI's supervisory organ (2024 decree annex). It does not show a current Tourist Police assignment after 2020, any HPWKI officer role, or that the 2024 escort order is his personal credential. Do not publish rank numbers (NRP), ID numbers, birth date or home address.",
       "countsAsCrew": false
     }
   ],

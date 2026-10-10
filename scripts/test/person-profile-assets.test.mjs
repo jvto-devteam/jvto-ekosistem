@@ -91,6 +91,33 @@ const profiles = collectProfiles(people);
   assert.ok(labels.includes("dr-ahmad-irwandanu"), "dr-ahmad-irwandanu must carry evidence.assetSlugs");
 }
 
+// Agung Sambuko (Mr. Sam): the profile is narrow on purpose. Every attached asset either names him in the
+// document itself, or is attached on the owner's confirmation that he is visible (noted in evidence.notes).
+{
+  const sam = profiles.find((p) => p.label === "agung-sambuko");
+  assert.ok(sam, "agung-sambuko must carry evidence.assetSlugs");
+  const g = sam.record.evidence.assetSlugs;
+  assert.deepEqual(
+    Object.keys(g).sort(),
+    ["hpwkiPosition", "inPractice", "portrait", "pressNamingHim", "pressContext", "history", "policeAuthority"].sort(),
+    "agung-sambuko: unexpected assetSlugs groups",
+  );
+  assert.deepEqual(g.inPractice.sort(), ["group-at-jvto-office", "guest-welcome-evening"]);
+  assert.ok(g.hpwkiPosition.includes("hpwki-approval"), "agung-sambuko: hpwkiPosition must cite hpwki-approval");
+  assert.ok(g.policeAuthority.includes("sprin-polpar"), "agung-sambuko: policeAuthority must cite sprin-polpar");
+  assert.ok(g.history.includes("booking-2015-plaque"), "agung-sambuko: history must cite booking-2015-plaque");
+  // Position as printed in the annex of Menkumham decree AHU-0001072.AH.01.07.TAHUN 2024 (read 2026-10-10).
+  const pos = sam.record.hpwkiPosition;
+  assert.equal(pos?.organ, "Pengawas");
+  assert.equal(pos?.jabatan, "Anggota");
+  assert.equal(pos?.decree, "AHU-0001072.AH.01.07.TAHUN 2024");
+  assert.ok(Array.isArray(sam.record.openItems) && sam.record.openItems.length > 0, "agung-sambuko: openItems missing");
+  assert.ok(typeof sam.record.claimBoundary === "string" && sam.record.claimBoundary.length > 40, "agung-sambuko: claimBoundary missing");
+  assert.ok(sam.record.profileLastReviewed, "agung-sambuko: profileLastReviewed missing");
+  // Never describe him as a board officer of HPWKI: the annex lists him in the supervisory organ only.
+  assert.doesNotMatch(JSON.stringify(sam.record), /(ketua|chairman|wakil ketua|sekretaris|bendahara)/i, "agung-sambuko: HPWKI officer wording");
+}
+
 let hashChecked = 0;
 let hashSkipped = 0;
 
