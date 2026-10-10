@@ -73,6 +73,24 @@
     ],
     "namingRule": "legal → Agung Sambuko · guest-facing → Mr. Sam · press/police → Bripka Agung Sambuko",
       "profileLastReviewed": "2026-10-10",
+      "policeAssignment": {
+        "instrument": "Sprin/4954/XI/2020",
+        "issued": "2020-11-13",
+        "issuer": "Kapolres Bondowoso (Polres Bondowoso, Polda Jawa Timur)",
+        "designation": "Designated Polisi Pariwisata (Tourist Police) Bondowoso in addition to regular duties; named as addressee no. 2 with rank Bripka",
+        "validity": "Valid from the date of issue; the document prints no end date",
+        "assetSlug": "sprin-polpar"
+      },
+      "recognition": [
+        {
+          "type": "Booking.com Guest Review Award",
+          "year": 2015,
+          "score": "9.4 out of 10",
+          "recipient": "Ijen Bondowoso Home Stay (predecessor business at the same Bondowoso address as JVTO; shipping label addressed to 'Agung')",
+          "issuer": "Booking.com",
+          "assetSlugs": ["booking-2015-plaque", "booking-2015-shipping-label"]
+        }
+      ],
       "hpwkiPosition": {
         "organ": "Pengawas",
         "jabatan": "Anggota",
@@ -96,7 +114,7 @@
       "openItems": [
         {
           "id": "sprin-wal-travel-names-company-not-person",
-          "status": "FLAG ONLY",
+          "status": "DECIDED 2026-10-10: kept under the founder as company-level evidence; published wording says escort order for PT Java Volcano Rendezvous",
           "item": "SPRIN WAL-TRAVEL (Sprin/70/II/HUK.6.6./2024, 12 Feb 2024) is an escort order issued by Kasatlantas Polres Bondowoso to two Satlantas officers (Aipda Rocky Marciano, Bripka Sony Budi P) to escort 'PT. Java Volcano Rendezvous' on 12 Feb 2024. It does not name Agung Sambuko. It is therefore not his credential; hasCredential and police-authority.json still list it under him.",
           "checked": "PDF text read 2026-10-10 (pdftotext) and compared with the record.",
           "closesWith": "Owner decision to move it from his hasCredential to the company's evidence. Not changed here because hasCredential feeds public JSON-LD."
@@ -123,7 +141,8 @@
           "closesWith": "Owner approval to register them with hashes taken from jvto-web/public/founder."
         }
       ],
-      "claimBoundary": "Evidence shows: a named Tourist Police assignment order (2020), a named press article (2021), and a named seat as member of HPWKI's supervisory organ (2024 decree annex). It does not show a current Tourist Police assignment after 2020, any HPWKI officer role, or that the 2024 escort order is his personal credential. Do not publish rank numbers (NRP), ID numbers, birth date or home address.",
+      "claimBoundary": "Evidence shows: a named Tourist Police assignment order (2020), a named press article (2021), and a named seat as member of HPWKI's supervisory organ (2024 decree annex). The held documents include no assignment order dated after 2020 (the 2020 order has no end date), no HPWKI officer role, and the 2024 escort order is company-level evidence rather than his personal credential.",
+      "doNotPublish": ["police service number (NRP)", "ID numbers", "birth date", "home address"],
       "countsAsCrew": false
     }
   ],

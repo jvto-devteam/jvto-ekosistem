@@ -9,6 +9,8 @@ const CLAIMS_PATH = "1-knowledge-and-evidence-core/narrative-claims/narrative-cl
 const REVIEW_PLATFORMS_PATH = "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json";
 const CREDENTIALS_PATH = "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json";
 const PEOPLE_PATH = "1-knowledge-and-evidence-core/people-and-crew/people.json";
+const INVENTORY_PATH = "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-assets-inventory.json";
+const SITE = "https://javavolcano-touroperator.com";
 const DESTINATION_GLOB_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
 const TOUR_PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
 const OUTPUT_PATH = "public/llms.txt";
@@ -96,8 +98,77 @@ async function readDestinationFacts() {
   return out;
 }
 
+/** Public URL + lowercase SHA-256 of an inventory asset, by slug. Throws on an unknown slug so the section can never cite a file the inventory does not hold. */
+function assetRef(inventory, slug) {
+  const asset = inventory.find((a) => a.slug === slug);
+  if (!asset) throw new Error(`render-llms-txt: unknown asset slug ${slug}`);
+  return { url: `${SITE}${asset.preview}`, sha: String(asset.sha256).toLowerCase() };
+}
+
+function namedPeopleLines(people, inventory) {
+  const ref = (slug) => assetRef(inventory, slug);
+  const cite = (slug) => {
+    const { url, sha } = ref(slug);
+    return `${url}; SHA-256 ${sha}`;
+  };
+  const lines = [];
+  const sam = people.leadership?.find((p) => p.public !== false);
+  if (sam) {
+    const press = sam.subjectOf?.[0];
+    const pos = sam.hpwkiPosition;
+    const police = sam.policeAssignment;
+    const award = sam.recognition?.[0];
+    lines.push(
+      `- **${sam.name}** (${[...(sam.alternateNames ?? [])].join("; ")}): ${(sam.jobTitle ?? []).join("; ")}. ${sam.background}`
+    );
+    if (police) {
+      lines.push(
+        `  - Tourist Police assignment: ${police.instrument}, issued ${police.issued} by ${police.issuer}. ${police.designation}. ${police.validity}. Document ${cite(police.assetSlug)}.`
+      );
+    }
+    if (pos) {
+      lines.push(
+        `  - HPWKI (Himpunan Pelaku Wisata Khusus Ijen): ${pos.jabatan} (member) of the ${pos.organ === "Pengawas" ? "Supervisory" : pos.organ} organ, per the annex of Menkumham decree ${pos.decree} dated ${pos.decreeDate}. Not a board officer. Document ${cite(sam.evidence.assetSlugs.hpwkiPosition[0])}.`
+      );
+    }
+    if (press) {
+      lines.push(`  - Named in the press: ${press.headline}, ${press.publisherName}, ${press.datePublished}. ${press.url}`);
+    }
+    if (award) {
+      lines.push(
+        `  - ${award.type} ${award.year}, ${award.score}, issued by ${award.issuer} to ${award.recipient}. Plaque ${cite(award.assetSlugs[0])}; shipping label ${cite(award.assetSlugs[1])}.`
+      );
+    }
+    lines.push(`  - Company-level evidence kept with the founder: traffic-escort order for PT Java Volcano Rendezvous, Sprin/70/II/HUK.6.6./2024, 12 February 2024 (names the escort officers, not the founder). Document ${cite("sprin-wal-travel-2024-02-12")}.`);
+    lines.push(`  - Portrait ${cite(sam.evidence.assetSlugs.portrait[0])}.`);
+    lines.push(
+      `  - Photographed at the JVTO office with guests: ${cite(sam.evidence.assetSlugs.inPractice[0])}; ${cite(sam.evidence.assetSlugs.inPractice[1])}.`
+    );
+    lines.push(`  - Boundary: ${sam.claimBoundary}`);
+  }
+  const doc = people.medicalPartner;
+  if (doc) {
+    const c = doc.credentials ?? {};
+    const hotel = (doc.screeningLocations ?? []).find((l) => l.name === "Baratha Hotel");
+    const practice = doc.evidence.assetSlugs.screeningInPractice;
+    lines.push(
+      `- **${doc.name}** (${(doc.alternateNames ?? []).join("; ")}): ${doc.jobTitle}. ${doc.relationshipNote}`
+    );
+    lines.push(
+      `  - Licence: SIP ${c.sip} issued by ${c.sipIssuer}; STR ${c.str}, shown as Tervalidasi on the Kemenkes SATUSEHAT registry (checked 2026-10-06), end date 2031-01-06 taken from the SIP document. Registry ${doc.hasCredential?.[0]?.verifyUrl ?? ""}`
+    );
+    if (hotel) {
+      lines.push(
+        `  - Screening in practice at ${hotel.name}, ${hotel.locality}: ${practice.map((slug) => cite(slug)).join("; ")}.`
+      );
+    }
+    lines.push(`  - Boundary: ${doc.claimBoundary}`);
+  }
+  return lines;
+}
+
 async function main() {
-  const [feed, organization, narrativeClaims, reviewPlatforms, credentials, people, destinations, priceFloor] =
+  const [feed, organization, narrativeClaims, reviewPlatforms, credentials, people, destinations, priceFloor, inventoryRaw] =
     await Promise.all([
       readJson(FEED_PATH),
       readJson(ORGANIZATION_PATH),
@@ -107,6 +178,7 @@ async function main() {
       readJson(PEOPLE_PATH),
       readDestinationFacts(),
       readPriceFloor(),
+      readJson(INVENTORY_PATH),
     ]);
   const records = feed.records ?? feed;
   const compiledAt = new Date().toISOString();
@@ -221,6 +293,13 @@ async function main() {
       .join(" — ");
     if (parts) lines.push(`- ${parts}${subject.url ? `. ${subject.url}` : ""}`);
   }
+
+  lines.push("");
+  lines.push("## Named People and Their Evidence");
+  lines.push(
+    "The founder and the screening physician are named because each is tied to a document that prints their name. Each line cites the file and its SHA-256 so the claim can be checked against the original."
+  );
+  lines.push(...namedPeopleLines(people, inventoryRaw.assets_inventory));
 
   lines.push("");
   lines.push("## Crew (named in guest reviews)");
