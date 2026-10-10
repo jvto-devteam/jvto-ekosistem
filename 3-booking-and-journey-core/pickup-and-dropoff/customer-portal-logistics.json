@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-10-09T06:50:16.182Z",
+  "generated_at": "2026-10-10T06:28:23.232Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 44,
+  "record_count": 47,
   "records": [
     {
       "booking_id": 3426,
@@ -642,10 +642,10 @@
       "travel_date_end": "2026-10-16",
       "total_pax": 2,
       "logistics": {
-        "pickup": "Surabaya Hotel (Jl. Raya Bandara Juanda No.73, Semawalang, Semambung, 61254)",
+        "pickup": "Surabaya Hotel  Jl. Raya Bandara Juanda No.73, Semawalang, Semambung, 61254",
         "pickup_time": "11:00:00",
-        "drop": "SUB泗水朱安達國際機場 T2",
-        "drop_time": null,
+        "drop": "",
+        "drop_time": "16:00:00",
         "special_requirements_present": false
       }
     },
@@ -657,9 +657,54 @@
       "travel_date_end": "2026-10-27",
       "total_pax": 5,
       "logistics": {
-        "pickup": "",
+        "pickup": "Surabaya Airport Terminal 2 TR296",
+        "pickup_time": "09:50:00",
+        "drop": "Surabaya Hotel (Four Points by Sheraton Surabaya, Tunjungan Plaza)",
+        "drop_time": "16:00:00",
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3890,
+      "booking_ref": "JVTO-3890",
+      "status": "booked",
+      "travel_date_start": "2026-11-01",
+      "travel_date_end": "2026-11-04",
+      "total_pax": 3,
+      "logistics": {
+        "pickup": "Bali Hotel  ",
+        "pickup_time": "10:00:00",
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3891,
+      "booking_ref": "JVTO-3891",
+      "status": "booked",
+      "travel_date_start": "2026-10-24",
+      "travel_date_end": "2026-10-28",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": null,
         "pickup_time": null,
-        "drop": "TR296",
+        "drop": null,
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3892,
+      "booking_ref": "JVTO-3892",
+      "status": "booked",
+      "travel_date_start": "2026-10-22",
+      "travel_date_end": "2026-10-23",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": null,
+        "pickup_time": null,
+        "drop": null,
         "drop_time": null,
         "special_requirements_present": false
       }

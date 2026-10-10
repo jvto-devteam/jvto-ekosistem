@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-operations/customer-portal-crew-records-v1",
-  "generated_at": "2026-10-09T06:50:16.184Z",
+  "generated_at": "2026-10-10T06:28:23.235Z",
   "privacy": "Crew names and public-facing roles/photos-present flags are retained; crew phone numbers are not present in the source portal payload and are not stored.",
-  "record_count": 44,
+  "record_count": 47,
   "records": [
     {
       "booking_id": 3426,
@@ -387,14 +387,7 @@
             "photo_present": true
           }
         ],
-        "drivers": [
-          {
-            "id": 7,
-            "name": "Fredi",
-            "role": "Driver",
-            "photo_present": true
-          }
-        ]
+        "drivers": []
       }
     },
     {
@@ -864,8 +857,22 @@
       "package_name": "4D3N Ijen Crater, Papuma Beach, Tumpak Sewu Waterfal & Mount Bromo from Surabaya",
       "travel_date_start": "2026-10-13",
       "crews": {
-        "guides": [],
-        "drivers": []
+        "guides": [
+          {
+            "id": 13,
+            "name": "Rendi",
+            "role": "Ijen Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": [
+          {
+            "id": 84,
+            "name": "Zamroni",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
       }
     },
     {
@@ -873,6 +880,43 @@
       "booking_ref": "JVTO-3889",
       "package_name": "4D3N Ijen Crater, Papuma Beach, Tumpak Sewu Waterfal & Mount Bromo from Surabaya",
       "travel_date_start": "2026-10-24",
+      "crews": {
+        "guides": [
+          {
+            "id": 4,
+            "name": "Taufik",
+            "role": "Escort Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": []
+      }
+    },
+    {
+      "booking_id": 3890,
+      "booking_ref": "JVTO-3890",
+      "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
+      "travel_date_start": "2026-11-01",
+      "crews": {
+        "guides": [],
+        "drivers": []
+      }
+    },
+    {
+      "booking_id": 3891,
+      "booking_ref": "JVTO-3891",
+      "package_name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya",
+      "travel_date_start": "2026-10-24",
+      "crews": {
+        "guides": [],
+        "drivers": []
+      }
+    },
+    {
+      "booking_id": 3892,
+      "booking_ref": "JVTO-3892",
+      "package_name": "2 Day Bromo Sunrise Adventure from Surabaya",
+      "travel_date_start": "2026-10-22",
       "crews": {
         "guides": [],
         "drivers": []

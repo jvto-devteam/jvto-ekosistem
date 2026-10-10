@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-10-09T06:50:16.181Z",
+  "generated_at": "2026-10-10T06:28:23.231Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 44,
+  "record_count": 47,
   "records": [
     {
       "booking_id": 3426,
@@ -1098,8 +1098,8 @@
         "grand_total": 9800000,
         "total_addons": 0,
         "dp_amount": 1960000,
-        "balance": 7840000,
-        "paid_amount": 1960000,
+        "balance": 0,
+        "paid_amount": 9800000,
         "due_date": "2026-09-08 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
@@ -1113,6 +1113,14 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-09-07 15:53:27",
+            "reference_present": true
+          },
+          {
+            "id": 1000,
+            "nominal": 7840000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-09 23:28:41",
             "reference_present": true
           }
         ]
@@ -2161,7 +2169,7 @@
         "dp_amount": 0,
         "balance": 7500000,
         "paid_amount": 0,
-        "due_date": null,
+        "due_date": "1970-01-01 00:00:00",
         "initial_payment_method": "pay later",
         "balance_payment_method": null,
         "payment_link_present": false,
@@ -2194,18 +2202,183 @@
       },
       "addons": [],
       "finance": {
-        "grand_total": 16000000,
+        "grand_total": 15200000,
         "total_addons": 0,
         "dp_amount": 0,
-        "balance": 16000000,
+        "balance": 15200000,
         "paid_amount": 0,
-        "due_date": null,
+        "due_date": "1970-01-01 00:00:00",
         "initial_payment_method": "pay later",
         "balance_payment_method": null,
         "payment_link_present": false,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": []
+      }
+    },
+    {
+      "booking_id": 3890,
+      "booking_ref": "JVTO-3890",
+      "booking_code": "JVR/007/11/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
+        "duration": "4D 3N",
+        "travel_date_start": "2026-11-01",
+        "travel_date_end": "2026-11-04",
+        "total_pax": 3
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 14100000,
+        "total_addons": 0,
+        "dp_amount": 2820000,
+        "balance": 11280000,
+        "paid_amount": 2820000,
+        "due_date": "2026-10-10 00:00:00",
+        "initial_payment_method": "cc",
+        "balance_payment_method": "wise",
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 999,
+            "nominal": 2820000,
+            "description": "Down Payment",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-09 15:41:54",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3891,
+      "booking_ref": "JVTO-3891",
+      "booking_code": "JVR/041/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n",
+        "duration": "5D 4N",
+        "travel_date_start": "2026-10-24",
+        "travel_date_end": "2026-10-28",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [
+        {
+          "id": 849,
+          "name": "Madakaripura Waterfall",
+          "qty": 2,
+          "price": 200000,
+          "subtotal": 400000
+        }
+      ],
+      "finance": {
+        "grand_total": 10500000,
+        "total_addons": 400000,
+        "dp_amount": 2100000,
+        "balance": 0,
+        "paid_amount": 10500000,
+        "due_date": "2026-10-11 10:45:43",
+        "initial_payment_method": "cc",
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 1001,
+            "nominal": 2100000,
+            "description": "Down Payment",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-10 10:51:21",
+            "reference_present": true
+          },
+          {
+            "id": 1002,
+            "nominal": 8000000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-10 10:54:36",
+            "reference_present": true
+          },
+          {
+            "id": 1003,
+            "nominal": 400000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-10 10:54:41",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3892,
+      "booking_ref": "JVTO-3892",
+      "booking_code": "JVR/042/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "2 Day Bromo Sunrise Adventure from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n",
+        "duration": "2D 1N",
+        "travel_date_start": "2026-10-22",
+        "travel_date_end": "2026-10-23",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 5600000,
+        "total_addons": 0,
+        "dp_amount": 5600000,
+        "balance": 0,
+        "paid_amount": 5600000,
+        "due_date": "2026-10-11 13:03:36",
+        "initial_payment_method": "cc",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 1004,
+            "nominal": 5600000,
+            "description": "Down Payment (Full Payment)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-10 13:08:44",
+            "reference_present": true
+          }
+        ]
       }
     }
   ]
