@@ -50,6 +50,15 @@
   },
   "decisions": [
     {
+      "id": "migration-originals-removed",
+      "date": "2026-10-10",
+      "decision": "Delete the 46 migration originals and scripts/migrate-web-content-to-source.mjs; guard with no-retained-originals.test.mjs",
+      "why": "Render reads only *.source.json and Tina only matches *.source, so the originals were stale second copies of page text (retired phrases such as Lifetime Travel Credit survived in them, every edit had to be made twice). The one-shot migration script rewrote sources from those originals without a guard, so running it would have overwritten edited sources with old text. police-authority.json stays: scripts/lib/build-police-authority.mjs reads it.",
+      "evidence": "Measured 2026-10-10: render:web-content + render:llms before and after the deletion gave 0 content differences in 5-experience-engine (421 files, 374 differ only in generated_at) and llms.txt differs only in the Compiled line. test:schema, test:review-schema, validate:schema, test:llm-wiki-sync, test:booking-sync, test:live-audit, cms:audit all pass. The guard was red on 46 files before the deletion and green after.",
+      "undo": "git revert the commit that carries this entry; it restores all 47 files and the npm script.",
+      "open": "D1: the sentence about VONA flight notifications in travel-guide-pages/index.md was not moved anywhere; it is recoverable from git."
+    },
+    {
       "id": "content-signal-ai-train",
       "date": "2026-08-18",
       "decision": "Content-Signal is search=yes,ai-train=yes,use=reference",
