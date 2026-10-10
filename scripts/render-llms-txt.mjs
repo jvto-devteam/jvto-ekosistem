@@ -155,7 +155,7 @@ function namedPeopleLines(people, inventory) {
       `- **${doc.name}** (${(doc.alternateNames ?? []).join("; ")}): ${doc.jobTitle}. ${doc.relationshipNote}`
     );
     lines.push(
-      `  - Licence: SIP ${c.sip} issued by ${c.sipIssuer}; STR ${c.str}, shown as Tervalidasi on the Kemenkes SATUSEHAT registry (checked 2026-10-06), end date 2031-01-06 taken from the SIP document. Registry ${doc.hasCredential?.[0]?.verifyUrl ?? ""}`
+      `  - Licence: SIP ${c.sip} issued by ${c.sipIssuer}; STR ${c.str}: ${doc.hasCredential?.[0]?.status ?? "registry status not recorded"}; end date ${c.strValidTo} (${doc.hasCredential?.[0]?.validToSource ?? "source not recorded"}). Registry ${doc.hasCredential?.[0]?.verifyUrl ?? ""}`
     );
     if (hotel) {
       lines.push(
