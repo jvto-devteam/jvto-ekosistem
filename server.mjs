@@ -842,6 +842,12 @@ const server = createServer(async (req, res) => {
     }
     send(res, 200, renderApp());
   } catch (error) {
+    // A missing or non-directory path is a 404 with a fixed message: error.message for these carries
+    // the absolute server path ("ENOENT ... stat '/var/www/...'").
+    if (error.code === "ENOENT" || error.code === "ENOTDIR") {
+      sendJson(res, 404, { error: "Not found." });
+      return;
+    }
     sendJson(res, 500, { error: error.message || "Internal server error" });
   }
 });

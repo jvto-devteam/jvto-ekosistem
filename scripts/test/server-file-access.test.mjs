@@ -111,6 +111,15 @@ try {
       }
     }
   }
+
+  // 7. a path the allowlist permits but that does not exist is a 404, and the answer never carries
+  // the server's filesystem path (it used to be a 500 whose message was the raw ENOENT text).
+  {
+    const missing = await file("1-knowledge-and-evidence-core/destination-knowledge/does-not-exist.json");
+    assert.equal(missing.status, 404, "missing allowlisted file must be 404, not 500");
+    const body = await missing.text();
+    assert.ok(!body.includes(ROOT) && !/\/var\/www|ENOENT/.test(body), `error body must not expose server paths: ${body}`);
+  }
 } finally {
   child.kill();
 }
