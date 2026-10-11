@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-10-08T07:12:00.591Z",
+  "generated_at": "2026-10-11T21:55:40.213Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -24,13 +24,79 @@
       "format": "json",
       "payload": {
         "heroChip": "Java Volcano Tour Operator",
-        "lede": [
-          "Private Bromo, Ijen & Tumpak Sewu tours from Surabaya or Bali. Business ID (NIB) 1102230032918, police-led safety, all-inclusive, Ijen screening included."
+        "layout": [
+          {
+            "id": "hero",
+            "active": true
+          },
+          {
+            "id": "tours",
+            "active": true
+          },
+          {
+            "id": "destinations",
+            "active": true
+          },
+          {
+            "id": "trust-verification",
+            "active": true
+          },
+          {
+            "id": "reviews",
+            "active": true
+          },
+          {
+            "id": "story-teaser",
+            "active": true
+          },
+          {
+            "id": "faq",
+            "active": true
+          },
+          {
+            "id": "cta",
+            "active": true
+          },
+          {
+            "id": "differentiators",
+            "active": false
+          }
         ],
+        "ctas": {
+          "browseTours": {
+            "label": "Browse Tours",
+            "href": "/tours"
+          },
+          "verify": {
+            "label": "Verify JVTO",
+            "href": "/verify-jvto"
+          }
+        },
         "lastReviewed": "2026-08-18",
         "owner": "editorial",
         "reviewStatus": "migrated-from-jvto-web-hardcoded-home-components-2026-08-19",
         "sections": [
+          {
+            "id": "hero",
+            "h1Emphasis": "Private Volcano Tours",
+            "proofGoogleLabel": "Google Maps · {GOOGLE_REVIEW_COUNT} reviews",
+            "proofItinerariesLabel": "{PACKAGE_COUNT} private itineraries"
+          },
+          {
+            "id": "tours",
+            "eyebrow": "Tour Packages",
+            "heading": "Private tours. From Surabaya or Bali. 1 to 6 days.",
+            "headingEmphasis": "From Surabaya or Bali.",
+            "description": "Prices are per person in IDR and drop with group size, starting from {PRICE_FROM}. Accommodation, breakfast, entrance fees, jeep, gas masks, and transfers are included on all packages.",
+            "ctaLabel": "View All Tours",
+            "ctaHref": "/tours"
+          },
+          {
+            "id": "destinations",
+            "eyebrow": "Destinations",
+            "heading": "East Java's volcanoes, waterfalls and coast.",
+            "description": "Every destination is served by dedicated private transport, with full logistics covered from start to end."
+          },
           {
             "id": "differentiators",
             "heading": "Six things that separate JVTO from every other operator in East Java.",
@@ -110,8 +176,17 @@
                 "external": false
               }
             ],
-            "ctaLabel": "See all 5 credentials",
+            "ctaLabel": "See all 10 credentials",
             "ctaSubLabel": "Medical officer · ISIC provider · press recognition · history artifacts"
+          },
+          {
+            "id": "reviews",
+            "eyebrow": "Trusted by travelers",
+            "heading": "Loved by the travelers.",
+            "description": "Every review links to its original profile on Google, Trustpilot or TripAdvisor.",
+            "ctaLabel": "See all Google reviews",
+            "ctaPlatform": "Google Maps",
+            "maxItems": 4
           },
           {
             "id": "story-teaser",
@@ -124,10 +199,16 @@
             "founderTitle": "Founder · Active Tourist Police Officer"
           },
           {
+            "id": "faq",
+            "eyebrow": "FAQ",
+            "heading": "Frequently Asked Questions"
+          },
+          {
             "id": "cta",
             "eyebrow": "Ready to book?",
             "heading": "Private tours, documented legitimacy, written policies.",
             "description": "Read the Rulebook Before You Book — cancellation rules, inclusions, and screening protocols are published in full before payment.",
+            "itinerariesLabel": "{PACKAGE_COUNT} private itineraries from Surabaya and Bali",
             "subLabel2": "Check licenses, press coverage, and founder credentials"
           }
         ],
@@ -156,16 +237,16 @@
       "payload": {
         "items": [
           {
-            "question": "Is JVTO a legitimate company?",
-            "answer": "Yes. JVTO operates under PT Java Volcano Rendezvous (AHU-registered February 2023, NIB and TDUP 1102230032918) and uses a publicly verifiable business identity. We also maintain a dedicated proof library so travelers can review our trust layers before paying a deposit."
+            "question": "Is JVTO a legitimate company I can trust with a deposit?",
+            "answer": "Yes. JVTO is PT Java Volcano Rendezvous, registered at AHU in February 2023 (NIB and TDUP 1102230032918), founded by Bripka Agung Sambuko, an active Tourist Police officer (POLPAR) appointed by Polres Bondowoso. Our legal documents are published upfront, so you can verify us through official government channels before paying a deposit."
           },
           {
             "question": "Are all your tours private?",
-            "answer": "Yes. All JVTO tours are private by default. You will have your own vehicle, your own driver, and your own guide or team, without being mixed into a shared group. This is a deliberate operational choice — private execution is what enables our safety standards."
+            "answer": "Yes. Every JVTO booking gets its own vehicle, driver, and guide or team, with no shared groups and no strangers added to your seat. Private execution is what lets us hold our safety standards."
           },
           {
-            "question": "Is the Ijen health screening included?",
-            "answer": "Yes. For routes that include Ijen, JVTO coordinates the BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024 health screening with Dr. Ahmad Irwandanu, who attends the guest's hotel in Bondowoso — currently Baratha Hotel and Riverside Homestay. His registration (STR) and a practice licence (SIP) are publicly verifiable on satusehat.kemkes.go.id. Guests do not have to navigate the process alone."
+            "question": "Is the Ijen health screening included, and how is safety handled at the crater?",
+            "answer": "Yes. For routes that include Ijen, JVTO coordinates the health screening required by BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024 with Dr. Ahmad Irwandanu, who attends the guest's hotel in Bondowoso — currently Baratha Hotel and Riverside Homestay. His registration (STR) and a practice licence (SIP) are publicly verifiable on satusehat.kemkes.go.id. We also provide professional-grade gas masks and a crew trained in volcanic risk management, working to police-standard procedures."
           },
           {
             "question": "What happens if weather or volcanic conditions change the plan?",
@@ -174,18 +255,6 @@
           {
             "question": "How can I verify JVTO before booking?",
             "answer": "You can review our legal, police, medical, press, and history-artifact proof through the /verify-jvto cluster before you make any payment. Every credential is verifiable on Indonesian government registries (ahu.go.id, satusehat.kemkes.go.id, polri.go.id) — not just on our own site."
-          },
-          {
-            "question": "Why should I trust JVTO with my deposit?",
-            "answer": "JVTO operates with a 'Trust First' philosophy. We are a legally registered PT (Perseroan Terbatas) in Indonesia, founded by Bripka Agung Sambuko — an active Tourist Police officer (POLPAR) appointed by Polres Bondowoso. We provide our NIB (Business Identification Number: 1102230032918) and legal documents upfront so you can verify us through official government channels before paying a single dollar."
-          },
-          {
-            "question": "How do you ensure safety at Ijen Crater?",
-            "answer": "Safety is our core product. Under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024, JVTO coordinates the mandatory health certificate process (surat sehat) with licensed medical partners. We provide professional-grade gas masks and a team trained in volcanic risk management. Our founder's background in the Tourist Police means our safety protocols are not just 'guidelines' — they are police-standard procedures."
-          },
-          {
-            "question": "Are your tours truly private?",
-            "answer": "We do not operate 'shared' tours where you are mixed with strangers. Every JVTO booking gets its own dedicated vehicle, driver, and guide. This ensures we can maintain strict safety standards and provide a personalized experience that shared tours simply cannot match."
           },
           {
             "question": "What happens if my trip is cancelled?",

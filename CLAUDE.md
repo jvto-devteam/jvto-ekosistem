@@ -127,6 +127,11 @@ Sync-script idioms live in `scripts/CLAUDE.md` and workflow/deploy traps in
   `llm-wiki-link-cut`); nothing overwrites it. `trust-claims-integrity.test.mjs` guards it.
   The migration originals (old `.md`/`.json` beside each `*.source.json`, including the whole
   `faqs/` folder) were deleted 2026-10-10; `no-retained-originals.test.mjs` fails if one returns.
+- Homepage section order and presence is `content.payload.layout` in `home/index.source.json`
+  (decision `home-layout-owned-by-ekosistem`). Every layout id needs a `payload.sections` object, and
+  `{TOKENS}` in section text must be ones jvto-web resolves; `home-source-integrity.test.mjs` checks both.
+  Add a new field first and let jvto-web move to it: never turn an existing live field into a `{TOKEN}`
+  while the web still prints it raw.
 - Generated files carry a fresh `generated_at` on **every** run, so re-rendering
   always produces a diff even when nothing changed. Before committing a render,
   check whether the diff is content or only timestamps — a timestamp-only commit
