@@ -20,12 +20,12 @@
       "travel_date_start": "2026-10-22",
       "travel_date_end": "2026-10-23",
       "total_pax": 2,
-      "pickup": null,
+      "pickup": "  ",
       "pickup_time": null,
-      "drop": null,
+      "drop": "  ",
       "drop_time": null,
       "special_requirements": null,
-      "media_link": null,
+      "media_link": "https://drive.google.com/drive/folders/1I36gFKjcV4HZhVxD9atbS8rDMj391UTU",
       "tshirt_sizes": {
         "xs": 0,
         "s": 0,
@@ -36,7 +36,14 @@
       },
       "crews": {
         "guides": [],
-        "drivers": []
+        "drivers": [
+          {
+            "id": 1,
+            "name": "Yandi",
+            "photo": "https://legacy.javavolcano-touroperator.com/assets/img/guide/1725528930_YANDI.JPG",
+            "role": "Driver"
+          }
+        ]
       },
       "vehicle_specs": [
         {
@@ -58,32 +65,40 @@
         {
           "day": 1,
           "title": "Day 1",
-          "itinerary": "Journey to the Highlands - From Surabaya to Cemoro Lawang",
-          "activity": "Your adventure begins with a pickup in Surabaya at your hotel, train station, or international airport (ideally before 03:00 PM). Travel to Cemoro Lawang, a serene village near Mount Bromo (approx. 3–4 hours). En route, stop for lunch at a local restaurant in Probolinggo (at your own expense). Afterward, proceed to your hotel for check-in and rest. The evening is free for you to relax and prepare for the early morning adventure."
+          "itinerary": "Surabaya Airport - Madakaripura - Bromo Area",
+          "activity": "Pick up from airport - Explore Madakaripura Waterfall - Transfer to hotel in Bromo area  - Check in - Take a rest."
         },
         {
           "day": 2,
           "title": "Day 2",
-          "itinerary": "The Magic of Bromo - Stargazing, Sunrise, and Madakaripura Waterfall",
-          "activity": "Mount Bromo Stargazing and Sunrise Tour: Begin your day at 2:00 AM, departing for Mount Bromo Stargazing. Witness the stunning Milky Way in a sky untouched by light pollution. As dawn approaches, enjoy breathtaking sunrise views over the Bromo landscape. Marvel at the iconic peaks of Mount Batok, Mount Bromo, and the towering Gunung Semeru, Java’s highest volcano. From there, take a thrilling 4WD or motorcycle ride across the Sand Sea to Poten, a Tenggerese Hindu temple. Choose to hike 3 km or take a pony ride to the base of Mount Bromo. Climb a steep 253-step staircase for a close-up view of the volcanic crater rim. Breakfast and Madakaripura Waterfall Adventure: After exploring Mount Bromo, return to your hotel in Cemoro Lawang to rest, enjoy breakfast, and check out by 12:00 PM. Continue the journey with a 1-hour drive to Madakaripura Waterfall, a mesmerizing natural wonder surrounded by lush greenery. Trek for about 30 minutes, accompanied by a local guide, to reach the waterfall. Wear waterproof slippers and prepare to be awed by the towering cascades. Afterward, begin your 4-hour journey back to Surabaya, concluding the program. Drop-off will be at your hotel, train station, or airport in Surabaya (recommended flights after 7:00 PM)."
+          "itinerary": "Bromo Sunrise - Surabaya Airport",
+          "activity": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - Transfer to Surabaya Airport - End program"
         }
       ],
       "accommodations": [
         {
           "day": 1,
-          "name": "Joglo Kecombrang Bromo",
-          "banner": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/kecombrang.jpg",
-          "rooms": "Double (1)"
+          "name": "Manis Ae Cabin & Resto Bromo",
+          "banner": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/1728394039_2024-05-05.jpg",
+          "rooms": "Single Cabin Double - Weekday (1)"
         }
       ],
-      "addons": [],
+      "addons": [
+        {
+          "id": 850,
+          "name": "Upgrade accommodation to Manis Ae Bromo",
+          "qty": 1,
+          "price": 500000,
+          "subtotal": 500000
+        }
+      ],
       "finance": {
-        "grand_total": 5600000,
-        "total_addons": 0,
+        "grand_total": 6100000,
+        "total_addons": 500000,
         "dp_amount": 5600000,
-        "balance": 0,
+        "balance": 500000,
         "paid_amount": 5600000,
-        "due_date": "2026-10-11 13:03:36",
+        "due_date": "2026-10-11 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
         "payment_link": null,

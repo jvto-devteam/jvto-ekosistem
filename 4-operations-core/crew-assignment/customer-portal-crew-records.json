@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-operations/customer-portal-crew-records-v1",
-  "generated_at": "2026-10-10T06:28:23.235Z",
+  "generated_at": "2026-10-11T06:34:05.923Z",
   "privacy": "Crew names and public-facing roles/photos-present flags are retained; crew phone numbers are not present in the source portal payload and are not stored.",
-  "record_count": 47,
+  "record_count": 48,
   "records": [
     {
       "booking_id": 3426,
@@ -200,8 +200,8 @@
       "crews": {
         "guides": [
           {
-            "id": 39,
-            "name": "Gufron",
+            "id": 68,
+            "name": "Boy",
             "role": "Ijen Guide",
             "photo_present": true
           }
@@ -258,16 +258,16 @@
       "crews": {
         "guides": [
           {
-            "id": 3,
-            "name": "Anjas",
+            "id": 17,
+            "name": "Kiki",
             "role": "Escort Guide",
             "photo_present": true
           }
         ],
         "drivers": [
           {
-            "id": 1,
-            "name": "Yandi",
+            "id": 7,
+            "name": "Fredi",
             "role": "Driver",
             "photo_present": true
           }
@@ -480,16 +480,16 @@
       "crews": {
         "guides": [
           {
-            "id": 17,
-            "name": "Kiki",
+            "id": 3,
+            "name": "Anjas",
             "role": "Escort Guide",
             "photo_present": true
           }
         ],
         "drivers": [
           {
-            "id": 7,
-            "name": "Fredi",
+            "id": 1,
+            "name": "Yandi",
             "role": "Driver",
             "photo_present": true
           }
@@ -620,8 +620,8 @@
       "crews": {
         "guides": [
           {
-            "id": 39,
-            "name": "Gufron",
+            "id": 68,
+            "name": "Boy",
             "role": "Ijen Guide",
             "photo_present": true
           }
@@ -908,8 +908,22 @@
       "package_name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya",
       "travel_date_start": "2026-10-24",
       "crews": {
-        "guides": [],
-        "drivers": []
+        "guides": [
+          {
+            "id": 39,
+            "name": "Gufron",
+            "role": "Escort Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": [
+          {
+            "id": 7,
+            "name": "Fredi",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
       }
     },
     {
@@ -917,6 +931,23 @@
       "booking_ref": "JVTO-3892",
       "package_name": "2 Day Bromo Sunrise Adventure from Surabaya",
       "travel_date_start": "2026-10-22",
+      "crews": {
+        "guides": [],
+        "drivers": [
+          {
+            "id": 1,
+            "name": "Yandi",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3894,
+      "booking_ref": "JVTO-3894",
+      "package_name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+      "travel_date_start": "2026-10-12",
       "crews": {
         "guides": [],
         "drivers": []

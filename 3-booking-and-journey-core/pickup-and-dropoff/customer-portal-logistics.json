@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-10-10T06:28:23.232Z",
+  "generated_at": "2026-10-11T06:34:05.920Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 47,
+  "record_count": 48,
   "records": [
     {
       "booking_id": 3426,
@@ -57,10 +57,10 @@
       "travel_date_end": "2026-11-19",
       "total_pax": 2,
       "logistics": {
-        "pickup": "Surabaya Airport Terminal 1 ",
-        "pickup_time": "08:25:00",
-        "drop": "Bali Hotel  Sanur House",
-        "drop_time": "18:00:00",
+        "pickup": "Surabaya Hotel  Premier Place Surabaya Airport",
+        "pickup_time": "11:00:00",
+        "drop": "Bali Hotel  RakaAyu Kuta 31 Gang Sandat, 80361 Kuta, Indonesia",
+        "drop_time": "12:00:00",
         "special_requirements_present": false
       }
     },
@@ -687,9 +687,9 @@
       "travel_date_end": "2026-10-28",
       "total_pax": 2,
       "logistics": {
-        "pickup": null,
+        "pickup": "  ",
         "pickup_time": null,
-        "drop": null,
+        "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
       }
@@ -700,6 +700,21 @@
       "status": "booked",
       "travel_date_start": "2026-10-22",
       "travel_date_end": "2026-10-23",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "  ",
+        "pickup_time": null,
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3894,
+      "booking_ref": "JVTO-3894",
+      "status": "booked",
+      "travel_date_start": "2026-10-12",
+      "travel_date_end": "2026-10-15",
       "total_pax": 2,
       "logistics": {
         "pickup": null,
