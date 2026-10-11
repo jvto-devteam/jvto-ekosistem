@@ -1,0 +1,66 @@
+# Peta kerja: merapikan website JVTO sampai tuntas
+
+Dibuat 2026-10-11. Satu urutan, satu pemilik tiap fase, bukti selesai yang bisa dijalankan. Jangan loncat: fase berikutnya hanya dimulai bila bukti fase sebelumnya hijau. Rincian teknis: `state/handoff-2026-10-11-web-single-author-strategy.md` dan rencana `C:\Users\JAVA VOLCANO\.claude\plans\pahami-disini-aku-itu-clever-avalanche.md`.
+
+Prinsip: ekosistem satu-satunya penulis; web hanya menampilkan; bila dua tempat berbeda, `fact-registry.json` memutuskan; satu klaim satu rumah (anti-noise). Aturan deploy: ekosistem dan web TIDAK dideploy berdekatan; satu push per fase; tiap push atas persetujuan Anda.
+
+Legenda repo: **EKO** = `D:\jvto-ekosistem`, **WEB** = `D:\jvto-web`, **WIKI** = `sambuko82/llm-wiki` (GitHub).
+
+## Fase 0 — Selesai (jangan diulang)
+EKO: 46 file asli dan kembaran basi dihapus; angka ulasan/harga/ketinggian yang salah dibetulkan; MPV 1–3; G4 (satu field per kalimat); gerbang paritas live; registri fakta + pencocok; tes penjaga; 4 commit tertahan (lihat Fase 1). Token `JVTO_WEB_READ_TOKEN` dibuat dan workflow verifikasi hash hijau.
+
+## Fase 1 — Rilis yang sudah siap  [EKO]
+- Tindakan: `git fetch --all`, `gh run list` di EKO dan WEB (tidak ada `in_progress`), push 4 commit (`0b9fa47e`, `3e6d678e`, `6994c356`, `4e543ecd`), tunggu deploy penuh.
+- Bukti selesai: deploy hijau termasuk langkah baru "Verify live pages show the ekosistem text"; `node scripts/verify-live-parity.mjs` ≥ 55/57; `curl -sI https://ekosistem.javavolcano-touroperator.com/health` 200; 22 halaman website-output tidak berbeda di web.
+- Anda: setujui push.
+
+## Fase 2 — Bersihkan hulu  [WIKI]
+Mengapa sekarang: sync malam menyalin teks wiki ke `trust-claims.json` (publik); selama wiki salah, ekosistem dirusak ulang tiap malam.
+- Tindakan: `gh repo clone sambuko82/llm-wiki`; `grep -rnE '51 reviews|123 reviews|when conditions require' output wiki`; ganti dengan angka dari `review-platforms.json` (Trustpilot 4.7 dari 61, Google 186) atau hapus angka; buang hedge Ijen "when conditions require it" (skrining wajib untuk semua tamu).
+- Bukti selesai: sync berikutnya (`Sync Knowledge from llm-wiki`) hijau dan `node scripts/reconcile-facts.mjs --web=none` di EKO tidak lagi mencetak baris `derived`.
+- Anda: setujui commit/push di WIKI.
+
+## Fase 3 — Ukur dasar sebelum mengubah web  [WEB, hanya baca]
+- Tindakan (sesi baru di `D:\jvto-web`): G0.2 matikan akar ekosistem di build lokal dan catat halaman yang kosong/berubah (daftar pasti teks cadangan yang menutupi lubang); `node ../jvto-ekosistem/scripts/reconcile-facts.mjs` (harus 10 konflik); `node ../jvto-ekosistem/scripts/measure-site-noise.mjs` (baseline: tour 5.248 kata, 43% boilerplate); `audit-render-quality` (89 duplikasi tour); prototipe `audit-provenance` (49 blok hanya-web).
+- Bukti selesai: satu file angka dasar `state/baseline-web-YYYY-MM-DD.md` di EKO (jangan di web). Tidak ada perubahan kode.
+
+## Fase 4 — Teks yang dibutuhkan web masuk ke ekosistem dulu  [EKO]
+Mengapa sebelum Fase 6: bila web menghapus teks tulisan tangan sebelum ekosistem punya padanannya, halaman jadi kosong.
+- Tindakan: dari daftar Fase 3, tulis SEKALI di ekosistem: teks Home (TrustVerification, Differentiators, HomeCTA, WhyJVTO), tagline `DestinationDetailView`, catatan transport `DestinationsHub`, harga "from" di `FeaturedTours` (sebagai token/field, bukan angka), deskripsi kebugaran per tingkat (bila Anda memutuskan perlu), fakta kontak/WA/NIB sudah ada di `organization.json`. Daftarkan fakta baru ke `fact-registry.json` (harga "From" per kontrak, jumlah paket, NIB, nomor WA).
+- Bukti selesai: tiap teks punya jalur di ekosistem; `test:schema` hijau (render + pencocok); deploy EKO hijau; `verify-live-parity` tetap hijau. Halaman live TIDAK berubah (data baru belum dipakai web).
+- Anda: setujui push; satu keputusan teks bila ada (kalimat kebugaran, teaser ponsel) — defaultnya: tidak ada kalimat kebugaran, teaser tanpa ringkasan hari.
+
+## Fase 5 — Satu pintu baca  [WEB] (G1)
+- Tindakan: buat `src/lib/ecosystemContent/client.ts` (satu env, satu urutan HTTP→disk→null berlog, satu tag cache, validasi zod); pindahkan ±15 reader menjadi pemanggil tipis; satu ejaan env.
+- Bukti selesai: `git grep -n ecosystemContentRoot` hanya di client; `npm run build` lulus; HTML dua mode (normal, dan `JVTO_ECOSYSTEM_BASE_URL=http://127.0.0.1:9`) identik dengan sebelum; `reconcile-facts` masih 10 (belum menyentuh teks).
+- Deploy WEB sendiri (tidak berdekatan dengan deploy EKO).
+
+## Fase 6 — Hapus penulisan konten di web  [WEB] (G2), empat langkah, satu commit tiap langkah
+- 6a Konstanta data → ekosistem: `STATIC_VEHICLE_PLAN` dari `vehicle-plans.json` (Hiace 9), `KNOWN_TOUR_SLUGS` dari route index, elevasi `HomeVolcanoStatus` dari `*.content.json` (Ijen 2,386), nomor WA/NIB/TDUP dari `organization.json`.
+- 6b Hapus semua `FALLBACK_*`/`fallbackSeo` prosa (±23 file); pengganti tier disk dan satu konstanta netral di `site.ts`.
+- 6c Teks pemasaran komponen (Home/*, DestinationsHub, TrustVerification, FeaturedTours) membaca field dari Fase 4.
+- 6d Noise halaman tour: ringkasan hari tercetak sekali, hapus kalimat hotel dan klaim kebugaran tulisan tangan, ulasan tidak ganda, tampilkan N ulasan paling relevan, blok armada/inklusi umum menjadi satu bagian yang menaut ke panduan.
+- Bukti selesai tiap langkah: `reconcile-facts` turun ke 0; `audit-render-quality` tour < 20 duplikasi; `measure-site-noise` tour < 3.000 kata rata-rata dan boilerplate < 20% (estimasi; laporkan angka sebenarnya); halaman live berubah hanya pada koreksi yang disengaja; dua lebar peramban (375, 1280) satu salinan tiap teks; `verify-live-parity` dari EKO hijau.
+- Deploy WEB setelah 6a+6b, lalu setelah 6c+6d.
+
+## Fase 7 — Pagar supaya tidak kembali  [WEB + EKO] (G3)
+- WEB: ESLint `no-restricted-syntax` untuk literal panjang di `src/app/(website)/**` dan `src/components/website/**` (ratchet dari angka Fase 6); `audit:provenance` memblokir di `deploy.yml` sebelum `pm2 restart`; `audit:ecosystem-visible-content` diperluas ke semua rute; `reconcile-facts` dipanggil di `deploy.yml`. `ci.yml` tidak disentuh.
+- EKO: `reconcile-facts` dan `measure-site-noise` (ambang ratchet) di `deploy-vps.yml` setelah revalidate.
+- Bukti selesai: tiap pagar merah pada fixture lalu hijau; satu perubahan uji yang sengaja menulis teks karangan di web gagal di lint/deploy.
+
+## Fase 8 — Tutup  [EKO + WEB]
+- Ukur ulang semua angka Fase 3 dan bandingkan; perbarui `goals.json`, `CLAUDE.md` kedua repo (paragraf "web tidak menulis konten", cara menambah fakta ke registry), `STATUS.yaml` web, memori; tulis handoff terakhir.
+- Pantau: Senin 2026-10-19 run `verify-evidence-hashes` mandiri hijau; catat tanggal kedaluwarsa `JVTO_WEB_READ_TOKEN`; sync ulasan berikutnya membuktikan `render:llms` di CI.
+- Di luar cakupan: booking/invoice/login, aset `public/`, UI checkout/my-booking, 249 halaman ulasan/profil kru.
+
+## Ringkasan: siapa mengerjakan apa
+| Fase | Repo | Anda perlu |
+|---|---|---|
+| 1 Rilis | EKO | setujui push |
+| 2 Hulu | WIKI | setujui push |
+| 3 Ukur | WEB (baca) | tidak ada |
+| 4 Teks ke ekosistem | EKO | setujui push (+ keputusan teks, default tersedia) |
+| 5 Satu pintu | WEB | setujui push |
+| 6 Hapus hardcode + noise | WEB | setujui 2 push |
+| 7 Pagar | WEB + EKO | setujui push |
+| 8 Tutup | EKO + WEB | tidak ada |
