@@ -6,6 +6,13 @@ Prinsip: ekosistem satu-satunya penulis; web hanya menampilkan; bila dua tempat 
 
 Legenda repo: **EKO** = `D:\jvto-ekosistem`, **WEB** = `D:\jvto-web`, **WIKI** = `sambuko82/llm-wiki` (GitHub).
 
+## STATUS 2026-10-11 (akhir sesi)
+- Fase 1 selesai dan live (deploy `d1d9e717`; gerbang paritas 55/57; pencocok fakta bersih).
+- Fase 2 selesai di EKO, secret WIKI dan secret WEB; tersisa `ci.yml` web (Fase 5). Token pribadi sudah Anda cabut; `JVTO_WEB_READ_TOKEN` tetap hidup.
+- Tina: pilihan A dikerjakan (langkah Tina tidak memblokir deploy); pensiun (B) diputuskan di Fase 8.
+- Fase 4 sebagian: catatan logo ISIC/INDECON/Trustpilot/Google/TripAdvisor dan fakta NIB + WhatsApp sudah di ekosistem. TERSISA untuk sesi berikutnya: logo HPWKI, folder gambar tunggal, field `layout` dan teks homepage, harga "From" per kontrak dan jumlah paket di registri.
+- Sesi berikutnya: homepage (EKO: `layout` + teks; lalu WEB Fase 3, 5, 6, 7, 8).
+
 ## Fase 0 — Selesai (jangan diulang)
 EKO: 46 file asli dan kembaran basi dihapus; angka ulasan/harga/ketinggian yang salah dibetulkan; MPV 1–3; G4 (satu field per kalimat); gerbang paritas live; registri fakta + pencocok; tes penjaga; 4 commit tertahan (lihat Fase 1). Token `JVTO_WEB_READ_TOKEN` dibuat dan workflow verifikasi hash hijau.
 
