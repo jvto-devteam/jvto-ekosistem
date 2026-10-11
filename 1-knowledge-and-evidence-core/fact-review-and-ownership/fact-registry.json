@@ -1,0 +1,121 @@
+{
+  "_comment": "Which value is TRUE when two places disagree. Each fact points at its ONE canonical home (file + path); the registry never stores the value itself, so it cannot become a third copy. scripts/reconcile-facts.mjs finds every other place that states the same fact and reports the ones that differ.",
+  "authority_ladder": [
+    "tier 0: owner decision in state/goals.json decisions[] (overrides everything, never re-asked)",
+    "tier 1: primary source with its own verification date: platform profile (review-platforms.json), government document or credential (credentials.json), operational record (vehicle-plans.json, product contracts)",
+    "tier 2: hand-authored ekosistem data without its own verification date (destination content, narrative claims)",
+    "tier 3: synced or derived (llm-wiki claims, rendered outputs): never a source, only a copy",
+    "tier 4: anything written in jvto-web code or a rendered page: never authoritative"
+  ],
+  "tie_rule": "A copy that differs from its canonical home is wrong by default (fix the copy or replace it with a token). If the copy was changed AFTER the canonical file, the report says REVIEW: someone may have learned a newer truth; confirm it, update the canonical home in ekosistem, then fix the other copies. The newer date alone never decides.",
+  "facts": [
+    {
+      "id": "elevation.bromo.crater",
+      "meaning": "Height of Mount Bromo's crater/summit",
+      "tier": 2,
+      "canonical": {
+        "file": "1-knowledge-and-evidence-core/destination-knowledge/mount-bromo.content.json",
+        "path": "hub_elevation_label",
+        "number": true
+      },
+      "patterns": [
+        "Bromo(?:(?!Penanjakan)[^.\\n]){0,40}?(\\d,\\d{3})\\s?m\\b(?!\\s+(?:Penanjakan|viewpoint))"
+      ]
+    },
+    {
+      "id": "elevation.penanjakan.viewpoint",
+      "meaning": "Height of the Penanjakan sunrise viewpoint (not Bromo itself)",
+      "tier": 2,
+      "canonical": {
+        "file": "1-knowledge-and-evidence-core/destination-knowledge/mount-bromo.content.json",
+        "path": "hero_meta_override.viewpoint",
+        "number": true
+      },
+      "patterns": [
+        "Penanjakan[^.\\n]{0,40}?(\\d,\\d{3})\\s?m\\b"
+      ]
+    },
+    {
+      "id": "elevation.ijen.crater-rim",
+      "meaning": "Height of the Kawah Ijen crater rim, the figure the site publishes for Ijen. The volcano summit (2,769 m in the Volcano schema node) is a different reference point and must be labelled as such, never printed as 'Ijen' height.",
+      "tier": 0,
+      "decision": "madakaripura-height / handoff 2026-10-10: 2,386 m applies; 2,769 m is a retired comment",
+      "canonical": {
+        "file": "1-knowledge-and-evidence-core/destination-knowledge/ijen-crater.content.json",
+        "path": "hub_elevation_label",
+        "number": true
+      },
+      "patterns": [
+        "Ijen[^.\\n]{0,40}?(\\d,\\d{3})\\s?m\\b"
+      ]
+    },
+    {
+      "id": "review.trustpilot.rating",
+      "meaning": "Trustpilot star rating",
+      "tier": 1,
+      "maxAgeDays": 45,
+      "canonical": {
+        "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+        "path": "profiles[platform=Trustpilot].rating",
+        "dateAt": "profiles[platform=Trustpilot].verifiedAt",
+        "reverify": "profiles[platform=Trustpilot].profileUrl"
+      },
+      "patterns": [
+        "Trustpilot[^.\\n]{0,15}?(\\d\\.\\d{1,2})\\s*(?:/|★)",
+        "(\\d\\.\\d{1,2})\\s*★\\s*Trustpilot"
+      ]
+    },
+    {
+      "id": "review.trustpilot.count",
+      "meaning": "Number of Trustpilot reviews",
+      "tier": 1,
+      "maxAgeDays": 45,
+      "canonical": {
+        "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+        "path": "profiles[platform=Trustpilot].reviewCount",
+        "dateAt": "profiles[platform=Trustpilot].verifiedAt",
+        "reverify": "profiles[platform=Trustpilot].profileUrl"
+      },
+      "patterns": [
+        "Trustpilot[^.\\n]{0,30}?\\((\\d+)\\s*(?:reviews)?\\)",
+        "Trustpilot[^.\\n]{0,30}?(\\d+)\\s+reviews"
+      ]
+    },
+    {
+      "id": "review.google.count",
+      "meaning": "Number of Google Maps reviews",
+      "tier": 1,
+      "maxAgeDays": 45,
+      "canonical": {
+        "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+        "path": "profiles[platform=Google Maps].reviewCount",
+        "dateAt": "profiles[platform=Google Maps].verifiedAt",
+        "reverify": "profiles[platform=Google Maps].profileUrl"
+      },
+      "patterns": [
+        "Google(?: Maps)?[^.\\n]{0,30}?\\((\\d+)\\s*(?:reviews)?\\)",
+        "Google(?: Maps)?[^.\\n]{0,30}?(\\d+)\\s+reviews"
+      ]
+    },
+    {
+      "id": "vehicle.hiace.max-guests",
+      "meaning": "Largest group one Toyota Hiace carries",
+      "tier": 0,
+      "decision": "vehicle-capacity-ladder 2026-10-06: Hiace carries at most 9; Hiace maxPax 11 is retired",
+      "canonical": {
+        "file": "4-operations-core/vehicle-assignment/vehicle-plans.json",
+        "path": "vehiclePlans[0].vehiclePlan.primary[type=Hiace].maxPax"
+      },
+      "patterns": [
+        "Hiace[\\s\\S]{0,200}?maxPax\"?\\s*[:=]\\s*(\\d+)",
+        "Hiace[^.\\n]{0,40}?\\bMax\\s+(\\d+)\\s*Pax"
+      ]
+    }
+  ],
+  "derived_copies": {
+    "_comment": "Tier 3: files a sync overwrites. Listed copies are reported as 'derived' and do not fail the run; fix them at their upstream.",
+    "files": {
+      "1-knowledge-and-evidence-core/credentials-and-public-evidence/trust-claims.json": "written nightly from sambuko82/llm-wiki; correct the wiki, not this file"
+    }
+  }
+}
