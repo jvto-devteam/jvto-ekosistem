@@ -13,10 +13,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const SCANNED = /\.(source|content|product-contract)\.json$/;
 const SKIP_DIRS = new Set(["node_modules", "archive", "5-experience-engine", ".git", "state", "docs", "tina", "public"]);
 const SKIP_KEYS = new Set(["migration_note"]);
-const PLATFORM = "(?:Trustpilot|Google(?: Maps)?|TripAdvisor)";
 const TYPED_FIGURE = [
-  new RegExp(`${PLATFORM}\s*(?:rating\s*)?\d\.\d{1,2}\s*(?:/|★|stars?|out of)`, "i"),
-  new RegExp(`\d\.\d{1,2}\s*[★/]\s*(?:5\s*)?(?:on\s+|from\s+)?${PLATFORM}`, "i"),
+  /(?:Trustpilot|Google(?: Maps)?|TripAdvisor)\s*(?:rating\s*)?\d\.\d{1,2}\s*(?:\/|★|stars?|out of)/i,
+  /\d\.\d{1,2}\s*[★/]\s*(?:5\s*)?(?:on\s+|from\s+)?(?:Trustpilot|Google|TripAdvisor)/i,
   /\d\.\d{1,2}★/,
   /\d\.\d{1,2}\/5(?:\.0)?\s+(?:across|average|from)\b/i,
   /\(\d+ reviews?[,)]/i,
