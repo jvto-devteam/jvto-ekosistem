@@ -58,6 +58,14 @@
       "undo": "The gate is one workflow step plus one script: git revert the commit. The web-side waves (G1-G3) are tracked in the handoff and each is a separate revertable commit."
     },
     {
+      "id": "fact-registry-arbitrates-conflicts",
+      "date": "2026-10-11",
+      "decision": "When two places state the same fact differently, the registry decides: tier 0 owner decision > tier 1 primary source with a verification date > tier 2 hand-authored ekosistem data > tier 3 synced/derived > tier 4 jvto-web code. A differing copy is wrong by default; if it changed after the canonical file the report says REVIEW and the truth is confirmed once, then written to the canonical home.",
+      "why": "Fixes were guesses (Ijen 2,769 vs 2,386, Hiace 11 vs 9, Trustpilot 4.8 vs 4.7) because nothing named the canonical home or ranked sources.",
+      "evidence": "[terukur] scripts/reconcile-facts.mjs + fact-registry.json; ekosistem alone: no conflicting copies; against jvto-web: 10 conflicting copies (handoff state/handoff-2026-10-11-web-single-author-strategy.md section 5a).",
+      "undo": "git revert 6994c356. New facts are added to the registry, never to code."
+    },
+    {
       "id": "live-numbers-not-typed-in-prose",
       "date": "2026-10-11",
       "decision": "Review ratings/counts are never typed into prose that cannot carry a {TOKEN}; meta descriptions, market credibility lines and why-jvto cards name the platforms without figures.",

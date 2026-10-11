@@ -30,3 +30,23 @@ Label: [terukur] dijalankan dan dilihat; [terbaca] dibaca dari kode; [BELUM DIVE
 
 ## 4. Di luar cakupan
 Booking/invoice/login (API lama, Prisma), aset `public/`, UI transaksional (checkout, my-booking), 249 halaman ulasan dan profil kru.
+
+## 5. Tambahan 2026-10-11 (sesudah arahan owner): kebenaran data, noise, G4
+
+### 5a. Mana yang benar? (sudah dibangun di ekosistem)
+- `1-knowledge-and-evidence-core/fact-review-and-ownership/fact-registry.json` = tangga otoritas + rumah kanonik tiap fakta (file + path, bukan nilainya). `node scripts/reconcile-facts.mjs` (di ekosistem; memindai web otomatis bila `../jvto-web` ada) melaporkan salinan yang berbeda: `STALE-COPY` = perbaiki salinan; `REVIEW` = salinan berubah SESUDAH file kanonik, konfirmasi kebenarannya dulu, perbarui ekosistem, baru perbaiki yang lain. Tes `facts-reconcile.test.mjs` menjaga ekosistem sendiri.
+- Hasil terhadap jvto-web hari ini [terukur] (semua harus hilang di G2; jalankan ulang untuk bukti, harus `no conflicting copies`):
+  - `Home/HomeVolcanoStatus.tsx:23` "Mount Ijen 2,769 m" (live di homepage); keputusan: 2,386 m (bibir kawah). 2,769 m adalah titik acuan lain (puncak gunung, node `Volcano` di `ijen-crater.content.json`); bila ingin menampilkannya, label sebagai puncak, jangan sebagai "Ijen".
+  - `lib/ecosystemContent/tourPackageDetail.ts:92` Hiace `maxPax: 11` (keputusan: 9).
+  - Trustpilot 4.8 di `destinations/page.tsx:28`, `destinations/[slug]/page.tsx:68-71`, `tours/from-bali/page.tsx:31`, `tours/from-surabaya/page.tsx:31` (kanonik 4.7).
+- Menambah fakta baru: tambahkan satu objek ke registry (id, tier, `canonical`, `patterns`), jalankan `reconcile-facts`, perbaiki hasilnya. Tambahkan ke registry fakta berikutnya yang pernah salah: harga "From" per kontrak, jumlah paket, nomor NIB/TDUP, nomor WA.
+
+### 5b. Noise dan pengulangan kata (terukur live 2026-10-11, `node scripts/measure-site-noise.mjs` di ekosistem)
+- 62 halaman, 155.554 kata. Pengulangan kalimat persis di dalam satu halaman hanya 1,3%; **masalah utamanya ada di halaman tour**: 20 halaman rata-rata **5.248 kata** (halaman lain 230-2.400) dan **43% katanya kalimat yang sama di 10+ halaman** (rata-rata situs 29%, bagian lain ≈0%).
+- Kalimat yang tampil di 17-18 halaman tour: kutipan ulasan tamu yang sama (18 halaman), blok armada "Travel in comfort and safety with our private fleet / MPV for 1-3 guests / Toyota Hiace for 4-9 guests", "This includes fuel, tolls and parking fees", "Meals, gear and medical checkup covered".
+- Kemiripan di dalam halaman (bukan persis sama): 46 pasangan kalimat; terbanyak di `/travel-guide/ijen-health-screening` (17, keterangan foto bernomor), `/tours/from-surabaya/ijen-*` ("screening completed after hotel check-in" ditulis dua kali).
+- Aturan yang diusulkan (anggaran konten): **satu klaim, satu rumah.** Klaim yang sama (armada, inklusi, ulasan yang sama, kredensial) ditulis lengkap di SATU halaman pemilik dan di halaman lain hanya satu baris plus tautan. Untuk halaman tour: tampilkan N ulasan paling relevan paket itu (bukan semua), blok armada dan inklusi umum menjadi satu bagian ringkas yang menaut ke halaman panduan, ringkasan hari tampil sekali (Titik 1 handoff 10-10).
+- Ratchet: `measure-site-noise.mjs` dijalankan setelah tiap perubahan template; target awal [estimasi]: rata-rata halaman tour < 3.000 kata dan boilerplate < 20%; angka sebenarnya dilaporkan, tidak dipaksakan. Keputusan terdahulu `page-faq-owns-its-qa-and-may-restate-the-page` dan `policy-pages-source-copies-are-intentional` membolehkan pengulangan di FAQ dan kebijakan; ukuran di atas menunjukkan bagian itu bukan sumber noise terbesar, jadi tidak dibatalkan.
+
+### 5c. G4 selesai (ekosistem)
+`meta.description` dan `meta.summary` adalah satu-satunya tempat edit; `seo.description` diturunkan oleh render dan hanya menjadi override (Tina diberi label). 90 salinan dihapus dari 49 sumber, output `seo` identik di semua 57 halaman, derivasi meta di web identik (0 beda). Guard `no-duplicate-source-strings`. Sisa sengaja: `lede == meta.description` (3 sumber), `pageContent.metaDescriptionLong` dan `schemaFacts.description` (dibaca langsung oleh halaman blog Ijen di web: `pc.metaDescriptionLong ?? FALLBACK...`; saat G2 ganti ke `meta.description`).
