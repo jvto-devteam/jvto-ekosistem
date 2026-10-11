@@ -116,8 +116,10 @@ Sync-script idioms live in `scripts/CLAUDE.md` and workflow/deploy traps in
   consumes the feed the previous step produces. **Order is mandatory:
   `render:web-content` first, then `render:llms`.** Never the reverse.
 - Hand-authored and rendered by nothing: `organization.json`, `credentials.json`,
-  `narrative-claims.json`, `trust-claims.json`, `destination-knowledge/*.json`,
+  `narrative-claims.json`, `destination-knowledge/*.json`,
   `tour-products/*.product-contract.json`, `4-operations-core/**`.
+  `trust-claims.json` is NOT hand-authored: the nightly llm-wiki sync overwrites it (see "llm-wiki
+  sync specifics"), so a hand edit there is lost. Fix a claim upstream in llm-wiki.
   The migration originals (old `.md`/`.json` beside each `*.source.json`, including the whole
   `faqs/` folder) were deleted 2026-10-10; `no-retained-originals.test.mjs` fails if one returns.
 - Generated files carry a fresh `generated_at` on **every** run, so re-rendering

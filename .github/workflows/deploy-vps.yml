@@ -94,7 +94,7 @@ jobs:
               case "$file" in
                 "")
                   ;;
-                1-knowledge-and-evidence-core/travel-guide/*.source.json|1-knowledge-and-evidence-core/why-jvto/*.source.json|1-knowledge-and-evidence-core/policies/*.source.json|1-knowledge-and-evidence-core/markets/*.source.json|1-knowledge-and-evidence-core/blog/*.source.json|1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/*.source.json|1-knowledge-and-evidence-core/destinations/*.source.json|1-knowledge-and-evidence-core/contact/*.source.json|1-knowledge-and-evidence-core/isic/*.source.json|1-knowledge-and-evidence-core/tours/*.source.json|1-knowledge-and-evidence-core/home/*.source.json|5-experience-engine/public-website/*|5-experience-engine/public-website/**|5-experience-engine/json-ld/*|5-experience-engine/json-ld/**|5-experience-engine/manifests/*|5-experience-engine/knowledge-feed/*)
+                1-knowledge-and-evidence-core/travel-guide/*.source.json|1-knowledge-and-evidence-core/why-jvto/*.source.json|1-knowledge-and-evidence-core/policies/*.source.json|1-knowledge-and-evidence-core/markets/*.source.json|1-knowledge-and-evidence-core/blog/*.source.json|1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/*.source.json|1-knowledge-and-evidence-core/destinations/*.source.json|1-knowledge-and-evidence-core/contact/*.source.json|1-knowledge-and-evidence-core/isic/*.source.json|1-knowledge-and-evidence-core/tours/*.source.json|1-knowledge-and-evidence-core/home/*.source.json|public/llms.txt|5-experience-engine/public-website/*|5-experience-engine/public-website/**|5-experience-engine/json-ld/*|5-experience-engine/json-ld/**|5-experience-engine/manifests/*|5-experience-engine/knowledge-feed/*)
                   ;;
                 # llm-wiki sync output. Mirrors the paths-ignore entries above:
                 # neither the raw upstream snapshot nor the composed
@@ -326,6 +326,11 @@ jobs:
           rsync -az --delete -e "ssh $SSH_OPTS" \
             5-experience-engine/knowledge-feed/ \
             "$USERNAME@$VPS_HOST:$DEPLOY_PATH/5-experience-engine/knowledge-feed/"
+          # llms.txt is rendered from the knowledge feed and committed, never rendered on the VPS;
+          # a fast deploy that skipped it left the served /llms.txt behind the feed.
+          rsync -az -e "ssh $SSH_OPTS" \
+            public/llms.txt \
+            "$USERNAME@$VPS_HOST:$DEPLOY_PATH/public/llms.txt"
 
       - name: Install production dependencies and restart PM2
         if: steps.deploy-mode.outputs.full == 'true'

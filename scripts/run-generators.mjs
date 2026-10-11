@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { loadGeneratorContext } from "./lib/booking-sync/generators/context.mjs";
@@ -38,7 +39,7 @@ export async function runGenerators({ archiveRoot = process.cwd() } = {}) {
   return { written };
 }
 
-const isMainModule = path.resolve(process.argv[1] ?? "") === path.resolve(new URL(import.meta.url).pathname);
+const isMainModule = path.resolve(process.argv[1] ?? "") === path.resolve(fileURLToPath(import.meta.url));
 if (isMainModule) {
   const result = await runGenerators({});
   console.log(JSON.stringify(result, null, 2));

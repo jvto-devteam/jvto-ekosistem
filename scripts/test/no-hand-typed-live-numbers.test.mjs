@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+// Review ratings and counts move with every sync (review-platforms.json is the one owner).
+// A figure typed into prose is a second copy: by 2026-10-10 the live site said "Trustpilot 4.8
+// (51 reviews)" while the owner file said 4.7 from 61, and a crew table said "4.94/5.0 across 17
+// reviews" for a guide with 19 reviews averaging 5.00. Prose may carry a {TOKEN} or no figure at all.
+// Sync-written files (trust-claims.json) and `migration_note` history are out of scope.
+const SCANNED = /\.(source|content|product-contract)\.json$/;
+const SKIP_DIRS = new Set(["node_modules", "archive", "5-experience-engine", ".git", "state", "docs", "tina", "public"]);
+const SKIP_KEYS = new Set(["migration_note"]);
+const PLATFORM = "(?:Trustpilot|Google(?: Maps)?|TripAdvisor)";
+const TYPED_FIGURE = [
+  new RegExp(`${PLATFORM}\s*(?:rating\s*)?\d\.\d{1,2}\s*(?:/|★|stars?|out of)`, "i"),
+  new RegExp(`\d\.\d{1,2}\s*[★/]\s*(?:5\s*)?(?:on\s+|from\s+)?${PLATFORM}`, "i"),
+  /\d\.\d{1,2}★/,
+  /\d\.\d{1,2}\/5(?:\.0)?\s+(?:across|average|from)\b/i,
+  /\(\d+ reviews?[,)]/i,
+];
+
+const files = [];
+const walk = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP_DIRS.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (SCANNED.test(entry.name)) files.push(full);
+  }
+};
+walk(root);
+assert.ok(files.length > 50, "scan found too few files: the guard would pass vacuously");
+
+const strings = (node, trail, out) => {
+  if (typeof node === "string") out.push([trail, node]);
+  else if (Array.isArray(node)) node.forEach((v, i) => strings(v, `${trail}[${i}]`, out));
+  else if (node && typeof node === "object") {
+    for (const [k, v] of Object.entries(node)) if (!SKIP_KEYS.has(k)) strings(v, `${trail}.${k}`, out);
+  }
+};
+
+const load = (file) => {
+  const out = [];
+  strings(JSON.parse(readFileSync(file, "utf8")), "", out);
+  return out;
+};
+
+{
+  const hits = [];
+  for (const file of files) {
+    for (const [trail, text] of load(file)) {
+      if (TYPED_FIGURE.some((re) => re.test(text))) hits.push(`${path.relative(root, file)} ${trail}`);
+    }
+  }
+  assert.deepEqual(hits, [], `review figures typed into prose (use a {TOKEN} or drop the figure):\n${hits.join("\n")}`);
+}
+
+{
+  // "From IDR 2.85M/pax" in a contract's seoDescription must be that contract's own lowest price.
+  const dir = path.join(root, "2-product-and-commercial-core/tour-products");
+  let checked = 0;
+  for (const name of readdirSync(dir).filter((n) => n.endsWith(".product-contract.json"))) {
+    const contract = JSON.parse(readFileSync(path.join(dir, name), "utf8"));
+    const match = /From IDR ([\d.]+)M/.exec(contract.seoDescription ?? "");
+    if (!match) continue;
+    checked += 1;
+    assert.equal(
+      Number(match[1]) * 1_000_000,
+      contract.pricing.low_price,
+      `${name}: seoDescription says From IDR ${match[1]}M but pricing.low_price is ${contract.pricing.low_price}`,
+    );
+  }
+  assert.ok(checked > 0, "no contract carries a 'From IDR' price: the check is vacuous");
+}
+
+{
+  // Penanjakan viewpoint is 2,770 m; 2,329 m is Mount Bromo itself.
+  const hits = [];
+  for (const file of files) {
+    for (const [trail, text] of load(file)) {
+      if (/Penanjakan[^.;|]{0,40}2,329\s?m/i.test(text)) hits.push(`${path.relative(root, file)} ${trail}`);
+    }
+  }
+  assert.deepEqual(hits, [], `Penanjakan given Bromo's 2,329 m height:\n${hits.join("\n")}`);
+}
+
+console.log("no-hand-typed-live-numbers.test.mjs: all assertions passed");

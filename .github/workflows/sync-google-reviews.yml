@@ -55,9 +55,11 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Regenerate schema (rating + review)
+      - name: Regenerate schema (rating + review) and llms.txt
         if: steps.check-changes.outputs.changed == 'true'
-        run: npm run render:web-content
+        # Order is mandatory: render:llms consumes the knowledge feed render:web-content writes.
+        # The llms.txt aggregate-rating line is read from review-platforms.json.
+        run: npm run render:web-content && npm run render:llms
 
       - name: Validate schema
         if: steps.check-changes.outputs.changed == 'true'
@@ -77,6 +79,7 @@ jobs:
               1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json \
               1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json
             git add -A 5-experience-engine
+            git add public/llms.txt
             git commit -m "chore(reviews): sync Google reviews + rating + review schema $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push
           else

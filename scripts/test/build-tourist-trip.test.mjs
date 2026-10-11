@@ -141,4 +141,33 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
   assert.deepEqual(result.touristTripNode.image, ["https://javavolcano-touroperator.com/assets/img/hero/home.webp"]);
 }
 
+{
+  // An attraction links to /destinations/<slug> only when that page exists; it used to link to a
+  // 404 for every activity name ("transit-stop", "bromo-hotel").
+  const pkg = {
+    name: "x",
+    originCity: "Bali",
+    marketing: { perfectFor: [] },
+    itineraryDays: [
+      {
+        day: 1,
+        title: "t",
+        summary: "s",
+        activities: [
+          { name: "Sunrise", location: "Mount Bromo", timeWindow: "03:00", durationMinutes: 60 },
+          { name: "Transit stop", location: "Transit Stop", timeWindow: "05:00", durationMinutes: 30 },
+        ],
+      },
+    ],
+  };
+  const withPages = buildTouristTripOfferNodes(pkg, ROUTE, { destinationSlugs: new Set(["mount-bromo"]) });
+  const [linked, unlinked] = withPages.dayNodes[0].itinerary.itemListElement.map((e) => e.item);
+  assert.equal(linked.url, "https://javavolcano-touroperator.com/destinations/mount-bromo");
+  assert.ok(!("url" in unlinked), "an activity with no destination page must not carry a url");
+  const noPages = buildTouristTripOfferNodes(pkg, ROUTE);
+  assert.ok(noPages.dayNodes[0].itinerary.itemListElement.every((e) => !("url" in e.item)), "no known destinations means no attraction url");
+  // The audience is never invented: an empty perfectFor leaves touristType out.
+  assert.ok(!("touristType" in withPages.touristTripNode), "touristType must be omitted when perfectFor is empty");
+}
+
 console.log("build-tourist-trip.test.mjs: all assertions passed");

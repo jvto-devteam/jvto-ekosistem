@@ -11,7 +11,7 @@ content/
 └── faqs/        # FAQ sets — one object feeds visible HTML AND FAQPage JSON-LD
 ```
 
-Rules (enforced by `npm run content:check`, which runs on every build via `prebuild`):
+Rules (written for the retired jvto-web `content/` pipeline; no `content:check` script exists in this repo or in jvto-web now, so nothing enforces them mechanically):
 
 - A page's `route` frontmatter/meta field is authoritative — one file per route.
 - `meta.title` is the page's only `<h1>`; Markdown bodies start at `##`.

@@ -30,12 +30,19 @@ function calculateEndTime(startTime, durationMinutes) {
   }
 }
 
-function getDestinationUrl(name) {
+// A TouristAttraction gets a url only when a destination page exists for it. The slug used to be
+// derived from the activity name alone, so 322 of 348 attraction urls (".../destinations/transit-stop",
+// ".../destinations/bromo-hotel") pointed at pages that return 404.
+function getDestinationUrl(name, destinationSlugs) {
   const slug = String(name || "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)+/g, "");
-  return `${PRODUCTION_ORIGIN}/destinations/${slug}`;
+  return destinationSlugs?.has(slug) ? `${PRODUCTION_ORIGIN}/destinations/${slug}` : undefined;
+}
+
+function optionalUrl(url) {
+  return url ? { url } : {};
 }
 
 function absoluteImage(rawPath) {
@@ -52,7 +59,7 @@ function fallbackImage(route, originCity) {
   return `${PRODUCTION_ORIGIN}/ops/ijen-geopark-briefing.png`;
 }
 
-function buildDayNode(dayItem, pageUrl) {
+function buildDayNode(dayItem, pageUrl, destinationSlugs) {
   const dayId = `${pageUrl}#day-${dayItem.day}`;
   const activities = dayItem.activities ?? [];
   const firstActivity = activities[0];
@@ -78,7 +85,7 @@ function buildDayNode(dayItem, pageUrl) {
           "@type": "TouristAttraction",
           name: act.name,
           description: act.description,
-          url: getDestinationUrl(act.location || act.name || ""),
+          ...optionalUrl(getDestinationUrl(act.location || act.name || "", destinationSlugs)),
         },
       })),
     },
@@ -113,7 +120,7 @@ function buildDayNode(dayItem, pageUrl) {
  * Returns null (no crash) when the product contract is missing the minimum
  * fields a TouristTrip needs.
  */
-export function buildTouristTripOfferNodes(pkg, route) {
+export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}) {
   if (!pkg?.name || !Array.isArray(pkg.itineraryDays) || pkg.itineraryDays.length === 0) {
     return null;
   }
@@ -139,7 +146,7 @@ export function buildTouristTripOfferNodes(pkg, route) {
     url: pageUrl,
   }));
 
-  const dayNodes = pkg.itineraryDays.map((dayItem) => buildDayNode(dayItem, pageUrl));
+  const dayNodes = pkg.itineraryDays.map((dayItem) => buildDayNode(dayItem, pageUrl, destinationSlugs));
 
   const touristTripNode = {
     "@id": `${pageUrl}#tour`,
@@ -150,7 +157,8 @@ export function buildTouristTripOfferNodes(pkg, route) {
     image: [schemaImageUrl],
     inLanguage: "en",
     duration: `P${pkg.itineraryDays.length}D`,
-    touristType: pkg.marketing?.perfectFor?.length ? pkg.marketing.perfectFor : ["Adventure seekers"],
+    // No invented audience: the property is omitted when the contract has no perfectFor.
+    ...(pkg.marketing?.perfectFor?.length ? { touristType: pkg.marketing.perfectFor } : {}),
     tripOrigin: { "@type": "Place", name: pkg.originCity },
     mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
     itinerary: {

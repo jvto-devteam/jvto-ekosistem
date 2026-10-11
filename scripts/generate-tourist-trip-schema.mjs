@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { composeGraph } from "./lib/schema-contract.mjs";
@@ -5,6 +6,7 @@ import { buildLeanOrganizationReference } from "./lib/build-organization.mjs";
 import { buildTouristTripOfferNodes } from "./lib/build-tourist-trip.mjs";
 
 const PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
+const DESTINATIONS_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
 const PAGES_DIR = "5-experience-engine/json-ld/pages";
 const ROUTE_INDEX_PATH = "5-experience-engine/manifests/route-output-index.json";
 const SCHEMA_TYPES_INDEX_PATH = "5-experience-engine/json-ld/schema-types-index.json";
@@ -31,6 +33,18 @@ async function listProductContracts(root) {
   }
 }
 
+// Destination pages that exist: one per destination-knowledge/<slug>.content.json. An itinerary
+// activity links to /destinations/<slug> only when its slug is in this set.
+async function listDestinationSlugs(root) {
+  try {
+    const entries = await readdir(path.join(root, DESTINATIONS_DIR));
+    return new Set(entries.filter((f) => f.endsWith(".content.json")).map((f) => f.slice(0, -".content.json".length)));
+  } catch (err) {
+    if (err.code === "ENOENT") return new Set();
+    throw err;
+  }
+}
+
 async function readJson(root, relativePath) {
   return JSON.parse(await readFile(path.join(root, relativePath), "utf8"));
 }
@@ -51,6 +65,7 @@ function routeToOutputBase(route) {
 export async function generateTouristTripSchemaOutputs({ archiveRoot = process.cwd() } = {}) {
   const generatedAt = new Date().toISOString();
   const files = await listProductContracts(archiveRoot);
+  const destinationSlugs = await listDestinationSlugs(archiveRoot);
 
   const written = [];
   const pdpRouteEntries = [];
@@ -60,7 +75,7 @@ export async function generateTouristTripSchemaOutputs({ archiveRoot = process.c
   for (const file of files) {
     const pkg = await readJson(archiveRoot, path.join(PRODUCTS_DIR, file));
     const route = `/${pkg.slug}`;
-    const built = buildTouristTripOfferNodes(pkg, route);
+    const built = buildTouristTripOfferNodes(pkg, route, { destinationSlugs });
     if (!built) {
       console.warn(`[generate-tourist-trip-schema] skipped ${file}: missing required fields for TouristTrip`);
       continue;
@@ -163,9 +178,7 @@ async function mergeSchemaTypesIndex(archiveRoot, schemaTypeEntries) {
         "REVERSED 2026-08-20 (was: intentionally absent). Design spec " +
         "2026-08-20-ekosistem-schema-rendering-consolidation-design.md Bagian 3 moved TouristTrip/Offer " +
         "assembly into ekosistem for the 17 tour-product PDP routes — see schemaByType.TouristTrip and " +
-        "scripts/generate-tourist-trip-schema.mjs. The AggregateRating/Review omissions recorded " +
-        "elsewhere in this object are UNRELATED and still stand (separate Bagian 1/2 of the same spec, " +
-        "not touched by this generator).",
+        "scripts/generate-tourist-trip-schema.mjs.",
     },
     schemaByType: { ...existing.schemaByType, TouristTrip: touristTripRoutes },
     pages,
@@ -177,7 +190,7 @@ async function mergeSchemaTypesIndex(archiveRoot, schemaTypeEntries) {
   );
 }
 
-const isMainModule = path.resolve(process.argv[1] ?? "") === path.resolve(new URL(import.meta.url).pathname);
+const isMainModule = path.resolve(process.argv[1] ?? "") === path.resolve(fileURLToPath(import.meta.url));
 if (isMainModule) {
   const result = await generateTouristTripSchemaOutputs({});
   console.log(JSON.stringify(result, null, 2));

@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -115,7 +116,7 @@ export async function runSync({
 }
 
 const isMainModule =
-  path.resolve(process.argv[1] ?? "") === path.resolve(new URL(import.meta.url).pathname);
+  path.resolve(process.argv[1] ?? "") === path.resolve(fileURLToPath(import.meta.url));
 if (isMainModule) {
   const dryRun = process.argv.includes("--dry-run");
   const result = await runSync({ dryRun });
