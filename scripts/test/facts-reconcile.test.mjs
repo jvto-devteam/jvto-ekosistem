@@ -10,7 +10,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 // 1. The real ekosistem: no registered fact may be stated differently anywhere in hand-authored data.
 {
   const result = reconcile({ root: repo, webRoot: null });
-  assert.ok(result.facts >= 7, "registry lost facts");
+  assert.ok(result.facts >= 9, "registry lost facts");
   assert.ok(result.scanned > 100, `scan found only ${result.scanned} files: the check would pass vacuously`);
   assert.deepEqual(result.unresolved, [], `canonical homes missing: ${JSON.stringify(result.unresolved)}`);
   assert.deepEqual(

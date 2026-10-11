@@ -110,6 +110,31 @@
         "Hiace[\\s\\S]{0,200}?maxPax\"?\\s*[:=]\\s*(\\d+)",
         "Hiace[^.\\n]{0,40}?\\bMax\\s+(\\d+)\\s*Pax"
       ]
+    },
+    {
+      "id": "identity.nib",
+      "meaning": "JVTO business identification number (NIB)",
+      "tier": 1,
+      "canonical": {
+        "file": "1-knowledge-and-evidence-core/organization-identity/organization.json",
+        "path": "identifiers.0.value"
+      },
+      "patterns": [
+        "NIB[^.\\n]{0,15}?(\\d{13})"
+      ]
+    },
+    {
+      "id": "contact.whatsapp",
+      "meaning": "JVTO WhatsApp / telephone number",
+      "tier": 1,
+      "canonical": {
+        "file": "1-knowledge-and-evidence-core/organization-identity/organization.json",
+        "path": "telephone"
+      },
+      "patterns": [
+        "wa\\.me/(\\d+)",
+        "(?:telephone|whatsapp)[^.\\n]{0,20}?\\+?(62\\d{9,12})"
+      ]
     }
   ]
 }
