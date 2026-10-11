@@ -128,7 +128,7 @@ const seoFields = {
     {
       type: "string",
       name: "description",
-      label: "SEO Description (override only: leave empty to use the page description in Meta)",
+      label: "SEO Description",
       ui: {
         component: "textarea"
       }
