@@ -454,3 +454,11 @@ jobs:
             echo "jvto-web cache revalidation failed with HTTP $http_status"
             exit 1
           fi
+
+      # The revalidate POST above only marks pages stale. This proves the new text actually reached the
+      # live site: every CMS page's answerFirst and every tour's name, day titles and From price must be
+      # on the page (scripts/verify-live-parity.mjs; exceptions need a reason in verify-live-parity.allow.json).
+      # Pages regenerate on the first request after a revalidate, so the script retries.
+      - name: Verify live pages show the ekosistem text
+        if: success()
+        run: node scripts/verify-live-parity.mjs --retries=3 --delay=20

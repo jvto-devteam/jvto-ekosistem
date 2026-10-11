@@ -108,6 +108,7 @@ try {
       for (const p of wanted) {
         const r = await file(p);
         assert.notEqual(r.status, 403, `jvto-web fetches ${p} but the allowlist blocks it`);
+        assert.ok(fs.existsSync(path.join(ROOT, p)), `jvto-web fetches ${p} but the file does not exist in this repo`);
       }
     }
   }

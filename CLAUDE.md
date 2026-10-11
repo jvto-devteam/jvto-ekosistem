@@ -60,6 +60,12 @@ Tina (`tina/config.ts`) edits the same `*.source.json` files.
 `destination-knowledge/*.content.json` slugs) to jvto-web's revalidate endpoint.
 A content change here is not live on the website until that revalidation runs.
 
+**Single author.** Visitor-visible text, numbers, names and prices are authored here and only here;
+`jvto-web` renders them and shows nothing when data is missing (decision `web-renders-never-authors`).
+After every deploy, `scripts/verify-live-parity.mjs` fetches each live route and fails the run if its
+`answerFirst` (or a tour's name, day titles and From price) is not on the page; a route may be excused
+only with a written reason in `scripts/verify-live-parity.allow.json`.
+
 **Deploy modes.** The *Classify deployment mode* step picks **fast** (rsync only
 the source dirs and core-5 outputs) when every changed file matches its
 allowlist, otherwise **full** (`npm ci`, `cms:audit`, Tina build, full rsync, PM2

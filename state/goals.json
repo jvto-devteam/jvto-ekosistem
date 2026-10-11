@@ -50,6 +50,14 @@
   },
   "decisions": [
     {
+      "id": "web-renders-never-authors",
+      "date": "2026-10-11",
+      "decision": "jvto-ekosistem is the only author of visitor-visible content; jvto-web renders it. When ekosistem data is absent the web shows nothing (rule G3), not hand-written text. Pure UI labels may live in web code; claims, numbers, names, prices and policies may not.",
+      "why": "Piecemeal fixes kept returning. Measured 2026-10-11: ~750 string literals of 40+ characters in ~75 web files, fallbackSeo/FALLBACK_* in 17-23 files, ~15 duplicated readers, and a live 'Hiace Max 11 Pax' that contradicts decision vehicle-capacity-ladder because STATIC_VEHICLE_PLAN is hand-written in tourPackageDetail.ts. Nothing in the system forbade it: no lint rule, audits manual, the one deploy gate sees only ekosistem-to-web for three route prefixes.",
+      "evidence": "[terukur] plan C:/Users/JAVA VOLCANO/.claude/plans/pahami-disini-aku-itu-clever-avalanche.md; handoff state/handoff-2026-10-11-web-single-author-strategy.md. First gate shipped on the ekosistem side: scripts/verify-live-parity.mjs in deploy-vps.yml, baseline 55 of 57 routes show their ekosistem text (2 reasoned exceptions).",
+      "undo": "The gate is one workflow step plus one script: git revert the commit. The web-side waves (G1-G3) are tracked in the handoff and each is a separate revertable commit."
+    },
+    {
       "id": "live-numbers-not-typed-in-prose",
       "date": "2026-10-11",
       "decision": "Review ratings/counts are never typed into prose that cannot carry a {TOKEN}; meta descriptions, market credibility lines and why-jvto cards name the platforms without figures.",

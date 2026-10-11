@@ -13,6 +13,7 @@
     "render:review-schema": "node scripts/generate-review-schema.mjs",
     "render:tour-spine-faq": "node scripts/generate-tour-spine-faq.mjs",
     "render:llms": "node scripts/render-llms-txt.mjs",
+    "verify:live-parity": "node scripts/verify-live-parity.mjs",
     "validate:schema": "node scripts/validate-schema.mjs",
     "sync:booking": "node scripts/sync-booking-data.mjs",
     "sync:booking:dry-run": "node scripts/sync-booking-data.mjs --dry-run",
