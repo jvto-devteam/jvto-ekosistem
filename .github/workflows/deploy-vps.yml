@@ -104,7 +104,9 @@ jobs:
         if: steps.deploy-mode.outputs.full == 'true'
         run: npm ci
 
+      # Same reason: the audit checks editor forms only; the site's own tests run in the next steps.
       - name: Audit Tina CMS content
+        continue-on-error: true
         if: steps.deploy-mode.outputs.full == 'true'
         run: npm run cms:audit -- --verbose
 
@@ -144,7 +146,10 @@ jobs:
             exit 1
           fi
 
+      # Tina is only the /admin editor; the website never reads it. A TinaCloud schema mismatch used to
+      # fail the whole deploy (2026-10-11), so this step may fail without stopping the site from shipping.
       - name: Build Tina admin
+        continue-on-error: true
         if: steps.deploy-mode.outputs.full == 'true'
         env:
           NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
