@@ -1,6 +1,6 @@
 {
   "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker.",
-  "updated": "2026-10-08",
+  "updated": "2026-10-12",
   "baseline": {
     "measuredAt": "2026-08-27",
     "tool": "jvto-web/scripts/audit-answer-structure.py",
@@ -50,19 +50,35 @@
   },
   "decisions": [
     {
+      "id": "tina-retired",
+      "date": "2026-10-12",
+      "decision": "TinaCMS is retired. tina/, the Tina packages, the cms:* npm scripts, the Tina deploy steps, the TINA_TOKEN and NEXT_PUBLIC_TINA_CLIENT_ID secrets and the /admin route are removed. The removal is executed in Session 2 of state/PLAN.md, before any source column is deleted. *.source.json stay editable as plain files.",
+      "why": "Tina covers 3 collections (33 of 52 page sources), the owner does not use it, and its schema pins columns that are due for deletion (seo.*, cms, payload.readingTime), so every deletion would need a TinaCloud schema sync, which already failed one deploy once.",
+      "evidence": "[terukur] column audits of 2026-10-12 recorded in state/PLAN.md section 2; the earlier option A (Tina steps do not block deploy) is commit c27b056f.",
+      "undo": "git revert the Session 2 commit that removes Tina; until then nothing is removed."
+    },
+    {
+      "id": "home-layout-owned-by-ekosistem",
+      "date": "2026-10-12",
+      "decision": "The homepage storyline is authored in jvto-ekosistem: the ordered list of section ids, and whether each is active, is a layout field in 1-knowledge-and-evidence-core/home/index.source.json. jvto-web page.tsx renders sections in that order and holds no copy of its own. A legitimacy claim (licence, police, NIB, verification) has one home section; the hero carries one line and other sections link to it.",
+      "why": "Section order lived in web code and the legitimacy claim was repeated 12-18 times across 10 sections, so nobody decided the story. Decision web-renders-never-authors already says ekosistem authors visitor-visible content; order and presence of sections is content.",
+      "evidence": "[terukur] baseline 2026-10-11: homepage 2,377 words, reviews 551 and FAQ 473 words; 12 'police', 11 'licen*', 15 'verif*' mentions. Target (to be measured): under 1,200 words, legitimacy claim at most 3 times. homepage-answer-block-restored still holds: the hero renders no answer block.",
+      "undo": "Remove the layout field and let page.tsx order sections again; the Session 1 commits are separate for EKO and WEB, so each can be reverted alone."
+    },
+    {
       "id": "llm-wiki-link-cut",
       "date": "2026-10-11",
       "decision": "jvto-ekosistem has no connection to the sambuko82/llm-wiki repo: sync script, nightly workflow, repository_dispatch listener and archive/llm-wiki-snapshot are deleted. trust-claims.json is owned and edited here.",
       "why": "The wiki still carried 'Trustpilot 4.8/5 from 51 reviews', 'Google 123 reviews' and the retired Ijen hedge, and the nightly sync copied them into the public trust-claims.json every time they were fixed here. The file had no runtime reader in either repo (only /api/file, a test and web's manual check-fact-drift), so the link carried risk and no function.",
       "evidence": "[terukur] reader search over both repos; wiki secrets JVTO_EKOSISTEM_DISPATCH_TOKEN (2026-08-22) and JVTO_WEB_DISPATCH_TOKEN (2026-06-09) exist in sambuko82/llm-wiki. trust-claims-integrity.test.mjs keeps the retired-term and composition checks; no-hand-typed-live-numbers now scans trust-claims.json.",
-      "undo": "git revert the commit; the sync and snapshot return from history. Remaining steps outside this repo are in state/handoff-2026-10-11-llm-wiki-cut.md."
+      "undo": "git revert the commit; the sync and snapshot return from history. Remaining steps outside this repo (token revocation, web ci.yml) are in state/PLAN.md sections 4 (Session 4) and 5."
     },
     {
       "id": "web-renders-never-authors",
       "date": "2026-10-11",
       "decision": "jvto-ekosistem is the only author of visitor-visible content; jvto-web renders it. When ekosistem data is absent the web shows nothing (rule G3), not hand-written text. Pure UI labels may live in web code; claims, numbers, names, prices and policies may not.",
       "why": "Piecemeal fixes kept returning. Measured 2026-10-11: ~750 string literals of 40+ characters in ~75 web files, fallbackSeo/FALLBACK_* in 17-23 files, ~15 duplicated readers, and a live 'Hiace Max 11 Pax' that contradicts decision vehicle-capacity-ladder because STATIC_VEHICLE_PLAN is hand-written in tourPackageDetail.ts. Nothing in the system forbade it: no lint rule, audits manual, the one deploy gate sees only ekosistem-to-web for three route prefixes.",
-      "evidence": "[terukur] plan C:/Users/JAVA VOLCANO/.claude/plans/pahami-disini-aku-itu-clever-avalanche.md; handoff state/handoff-2026-10-11-web-single-author-strategy.md. First gate shipped on the ekosistem side: scripts/verify-live-parity.mjs in deploy-vps.yml, baseline 55 of 57 routes show their ekosistem text (2 reasoned exceptions).",
+      "evidence": "[terukur] plan state/PLAN.md (rewritten 2026-10-12 from the owner-approved master plan). First gate shipped on the ekosistem side: scripts/verify-live-parity.mjs in deploy-vps.yml, baseline 55 of 57 routes show their ekosistem text (2 reasoned exceptions).",
       "undo": "The gate is one workflow step plus one script: git revert the commit. The web-side waves (G1-G3) are tracked in the handoff and each is a separate revertable commit."
     },
     {
@@ -70,7 +86,7 @@
       "date": "2026-10-11",
       "decision": "When two places state the same fact differently, the registry decides: tier 0 owner decision > tier 1 primary source with a verification date > tier 2 hand-authored ekosistem data > tier 3 synced/derived > tier 4 jvto-web code. A differing copy is wrong by default; if it changed after the canonical file the report says REVIEW and the truth is confirmed once, then written to the canonical home.",
       "why": "Fixes were guesses (Ijen 2,769 vs 2,386, Hiace 11 vs 9, Trustpilot 4.8 vs 4.7) because nothing named the canonical home or ranked sources.",
-      "evidence": "[terukur] scripts/reconcile-facts.mjs + fact-registry.json; ekosistem alone: no conflicting copies; against jvto-web: 10 conflicting copies (handoff state/handoff-2026-10-11-web-single-author-strategy.md section 5a).",
+      "evidence": "[terukur] scripts/reconcile-facts.mjs + fact-registry.json; ekosistem alone: no conflicting copies; against jvto-web: 10 conflicting copies when written; re-measured 2026-10-11 against jvto-web 23c2278d it reports 9 (the difference of 1 was not traced). Plan: state/PLAN.md.",
       "undo": "git revert 6994c356. New facts are added to the registry, never to code."
     },
     {
