@@ -21,7 +21,7 @@ npm run render:llms             # feed → public/llms.txt (always AFTER render:
 npm run validate:schema         # checks json-ld/pages against contracts/schema-route-groups.json
 
 npm run test:schema             # also test:review-schema, test:booking-sync,
-npm run test:llm-wiki-sync      #      test:live-audit
+                                #      test:live-audit
 node scripts/test/<path>.test.mjs   # single test file; exits non-zero on first failed assert
 
 npm run sync:booking:dry-run    # every sync:* has a :dry-run twin; use it locally
@@ -71,13 +71,12 @@ the source dirs and core-5 outputs) when every changed file matches its
 allowlist, otherwise **full** (`npm ci`, `cms:audit`, Tina build, full rsync, PM2
 reload). See the Workflows section below for the two-edit rule.
 
-**Sync jobs** (daily/weekly cron; booking and llm-wiki also fire on `repository_dispatch`):
+**Sync jobs** (daily/weekly cron; booking also fires on `repository_dispatch`):
 
 | Script | Upstream | Writes |
 |---|---|---|
 | `sync-booking-data.mjs` | new-backoffice booking-overview API + legacy booking details | `archive/*-snapshot`, cores 2–5 via `run-generators.mjs` |
 | `sync-google-reviews.mjs` | Google Business Profile API | `reviews.json` + `review-platforms.json`, then workflow re-renders |
-| `sync-knowledge-from-llm-wiki.mjs` | `sambuko82/llm-wiki` checkout at `LLM_WIKI_PATH` | `archive/llm-wiki-snapshot`, `trust-claims.json` |
 | `verify-evidence-hashes.mjs` | jvto-web checkout at `JVTO_WEB_PATH` | with `--write`, stamps verified hashes into `verify-jvto-assets-inventory.json` and related evidence files |
 
 `graph-integrity-live.yml` runs a checker that lives in `jvto-devteam/jvto-ops`,
@@ -124,8 +123,8 @@ Sync-script idioms live in `scripts/CLAUDE.md` and workflow/deploy traps in
 - Hand-authored and rendered by nothing: `organization.json`, `credentials.json`,
   `narrative-claims.json`, `destination-knowledge/*.json`,
   `tour-products/*.product-contract.json`, `4-operations-core/**`.
-  `trust-claims.json` is NOT hand-authored: the nightly llm-wiki sync overwrites it (see "llm-wiki
-  sync specifics"), so a hand edit there is lost. Fix a claim upstream in llm-wiki.
+  `trust-claims.json` is hand-owned here (the nightly llm-wiki sync was removed 2026-10-11, decision
+  `llm-wiki-link-cut`); nothing overwrites it. `trust-claims-integrity.test.mjs` guards it.
   The migration originals (old `.md`/`.json` beside each `*.source.json`, including the whole
   `faqs/` folder) were deleted 2026-10-10; `no-retained-originals.test.mjs` fails if one returns.
 - Generated files carry a fresh `generated_at` on **every** run, so re-rendering
@@ -154,7 +153,7 @@ from the merged sources. A merge from `main` typically conflicts in 200+
   "Ditpamobvit"` and `superseded_number: "SE.1658/KSA.9/2024"` are *correct* —
   they record what was replaced. Only a present-tense claim carrying a retired
   term is a regression. A grep that does not make this distinction reports false
-  positives; `scripts/test/llm-wiki-sync/anti-regression.test.mjs` encodes the
+  positives; `scripts/test/trust-claims-integrity.test.mjs` encodes the
   correct check.
 - **Ijen health screening is mandatory for every guest** (retired 2026-07-06).
   No "when required", "where applicable", or "if thresholds apply" framing.
@@ -174,24 +173,15 @@ from the merged sources. A merge from `main` typically conflicts in 200+
   `seo`/`page`. `seo.description` exists only as an *override* with different wording;
   `no-duplicate-source-strings.test.mjs` fails if it (or a payload copy) repeats the meta text.
 
-## llm-wiki sync specifics
+## trust-claims.json and the llm-wiki link (cut 2026-10-11)
 
-- The upstream manifest lists `people.json`, `policies.json`, `destinations.json`,
-  `products.json`, `operational.json` under `unmanaged_files`. **They are not
-  compiler output and must never be synced.** Only the six artifacts in
-  `sync_contract.required_files` are in scope.
-- `trust-claims.json` is a **composition** of `claims.json` + `aeo-snippets.json`
-  + `faq.json`. Overwriting it from `claims.json` alone deletes the
-  `aeoSnippets[]` and `faq[]` blocks.
-- **Evidence ids do not join on `proof_id`**, despite what the handoff says.
-  Only one of the three documented pairs shares a spelling. The mapping is the
-  explicit table in `scripts/lib/llm-wiki-sync/evidence-map.mjs`; its test fails
-  loudly if either side renumbers.
-- One field is frozen at its downstream value by owner decision and reported
-  to `archive/llm-wiki-snapshot/conflicts.json`: the `{PACKAGE_COUNT}` token. Do
-  not let a sync resolve it. The 2016 PT incorporation year was frozen too until
-  2026-09-22, when the owner withdrew it: `legal_incorporation_year` is now `null`
-  on both sides and no PT incorporation year is asserted anywhere.
+- This repo has no connection to the `sambuko82/llm-wiki` repo any more: no sync script, no workflow,
+  no snapshot, no `repository_dispatch` listener. Do not add one back; a wrong wiki figure used to
+  re-enter the public `trust-claims.json` every night. Edit claims here, with sources.
+- `trust-claims.json` is a composition of `claims[]` + `aeoSnippets[]` + `faq[]`; keep all three.
+- The `{PACKAGE_COUNT}` token in claim C2 is frozen by owner decision: change it only on the owner's word.
+  `legal_incorporation_year` is `null` (owner withdrew the 2016 year on 2026-09-22): no PT
+  incorporation year is asserted anywhere.
 
 ## Verifying "is this symbol used anywhere?"
 
@@ -207,9 +197,7 @@ where a wrong answer causes a deletion.
 
 ## Read the contract before building against it
 
-The first llm-wiki sync implementation shipped eight generators writing to
-directories that do not exist, five of them for files the upstream manifest
-explicitly marks unmanaged, behind a gate that skipped two of the four checks the
-manifest's own `failure_rule` demands. All of it was avoidable by opening
-`_manifest.json` first. When a plan describes an external contract, open the
-contract — the plan may be out of date or simply wrong.
+A past sync implementation shipped generators writing to directories that do not
+exist, behind a gate that skipped half the checks the upstream manifest's own
+`failure_rule` demanded. All of it was avoidable by opening the manifest first.
+When a plan describes an external contract, open the contract — the plan may be out of date or simply wrong.

@@ -50,6 +50,14 @@
   },
   "decisions": [
     {
+      "id": "llm-wiki-link-cut",
+      "date": "2026-10-11",
+      "decision": "jvto-ekosistem has no connection to the sambuko82/llm-wiki repo: sync script, nightly workflow, repository_dispatch listener and archive/llm-wiki-snapshot are deleted. trust-claims.json is owned and edited here.",
+      "why": "The wiki still carried 'Trustpilot 4.8/5 from 51 reviews', 'Google 123 reviews' and the retired Ijen hedge, and the nightly sync copied them into the public trust-claims.json every time they were fixed here. The file had no runtime reader in either repo (only /api/file, a test and web's manual check-fact-drift), so the link carried risk and no function.",
+      "evidence": "[terukur] reader search over both repos; wiki secrets JVTO_EKOSISTEM_DISPATCH_TOKEN (2026-08-22) and JVTO_WEB_DISPATCH_TOKEN (2026-06-09) exist in sambuko82/llm-wiki. trust-claims-integrity.test.mjs keeps the retired-term and composition checks; no-hand-typed-live-numbers now scans trust-claims.json.",
+      "undo": "git revert the commit; the sync and snapshot return from history. Remaining steps outside this repo are in state/handoff-2026-10-11-llm-wiki-cut.md."
+    },
+    {
       "id": "web-renders-never-authors",
       "date": "2026-10-11",
       "decision": "jvto-ekosistem is the only author of visitor-visible content; jvto-web renders it. When ekosistem data is absent the web shows nothing (rule G3), not hand-written text. Pure UI labels may live in web code; claims, numbers, names, prices and policies may not.",
@@ -272,7 +280,7 @@
     },
     {
       "id": "llm-wiki-upstream-stale-review-figures",
-      "status": "open, llm-wiki repo",
+      "status": "closed 2026-10-11 by decision llm-wiki-link-cut: ekosistem no longer reads the wiki; trust-claims.json corrected here",
       "evidence": "[terukur] gh search code on sambuko82/llm-wiki: output/website/faq/*.md and output/social/*.md still say 'Trustpilot 4.8/5 from 51 reviews' and 'when conditions require it' (retired Ijen hedge). trust-claims.json lines ~354/363 inherit 4.8/51 and Google 123 on every nightly sync.",
       "next": "In llm-wiki: gh repo clone sambuko82/llm-wiki; grep -rnE '51 reviews|123 reviews|when conditions require' output wiki"
     },

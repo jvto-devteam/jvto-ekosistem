@@ -9,8 +9,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 // A figure typed into prose is a second copy: by 2026-10-10 the live site said "Trustpilot 4.8
 // (51 reviews)" while the owner file said 4.7 from 61, and a crew table said "4.94/5.0 across 17
 // reviews" for a guide with 19 reviews averaging 5.00. Prose may carry a {TOKEN} or no figure at all.
-// Sync-written files (trust-claims.json) and `migration_note` history are out of scope.
-const SCANNED = /\.(source|content|product-contract)\.json$/;
+// trust-claims.json is hand-owned since the llm-wiki link was cut and is scanned too; `migration_note` history is out of scope.
+const SCANNED = /(?:\.(?:source|content|product-contract)|^trust-claims)\.json$/;
 const SKIP_DIRS = new Set(["node_modules", "archive", "5-experience-engine", ".git", "state", "docs", "tina", "public"]);
 const SKIP_KEYS = new Set(["migration_note"]);
 const TYPED_FIGURE = [

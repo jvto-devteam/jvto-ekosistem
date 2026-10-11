@@ -14,11 +14,13 @@ EKO: 46 file asli dan kembaran basi dihapus; angka ulasan/harga/ketinggian yang 
 - Bukti selesai: deploy hijau termasuk langkah baru "Verify live pages show the ekosistem text"; `node scripts/verify-live-parity.mjs` ≥ 55/57; `curl -sI https://ekosistem.javavolcano-touroperator.com/health` 200; 22 halaman website-output tidak berbeda di web.
 - Anda: setujui push.
 
-## Fase 2 — Bersihkan hulu  [WIKI]
-Mengapa sekarang: sync malam menyalin teks wiki ke `trust-claims.json` (publik); selama wiki salah, ekosistem dirusak ulang tiap malam.
-- Tindakan: `gh repo clone sambuko82/llm-wiki`; `grep -rnE '51 reviews|123 reviews|when conditions require' output wiki`; ganti dengan angka dari `review-platforms.json` (Trustpilot 4.7 dari 61, Google 186) atau hapus angka; buang hedge Ijen "when conditions require it" (skrining wajib untuk semua tamu).
-- Bukti selesai: sync berikutnya (`Sync Knowledge from llm-wiki`) hijau dan `node scripts/reconcile-facts.mjs --web=none` di EKO tidak lagi mencetak baris `derived`.
-- Anda: setujui commit/push di WIKI.
+## Fase 2 — Putuskan hubungan dengan repo llm-wiki  [EKO + WIKI + WEB]
+Diganti dari rencana semula (membersihkan wiki): wiki tidak perlu dibersihkan bila tidak ada yang membacanya. Rincian dan alasan: `state/handoff-2026-10-11-llm-wiki-cut.md`, keputusan `llm-wiki-link-cut`.
+- EKO (sudah dikerjakan lokal, ikut push Fase 1): sync, workflow, snapshot, pendengar dispatch dihapus; `trust-claims.json` milik ekosistem dan dijaga tes.
+- WIKI (sudah dikerjakan): dua secret dispatch dihapus.
+- WEB `GH_PAT` (sudah dikerjakan): secret mati dihapus.
+- Anda: cabut token pribadi terkait di GitHub (daftar di handoff). Bagian web (`ci.yml` + `sync:packages`) dikerjakan di sesi web pada Fase 5 dengan izin tertulis Anda untuk `ci.yml`.
+- Bukti selesai: tidak ada run "Sync Knowledge from llm-wiki" sesudah push; `git grep -i llm-wiki -- scripts .github` kosong di EKO; `reconcile-facts --web=none` bersih.
 
 ## Fase 3 — Ukur dasar sebelum mengubah web  [WEB, hanya baca]
 - Tindakan (sesi baru di `D:\jvto-web`): G0.2 matikan akar ekosistem di build lokal dan catat halaman yang kosong/berubah (daftar pasti teks cadangan yang menutupi lubang); `node ../jvto-ekosistem/scripts/reconcile-facts.mjs` (harus 10 konflik); `node ../jvto-ekosistem/scripts/measure-site-noise.mjs` (baseline: tour 5.248 kata, 43% boilerplate); `audit-render-quality` (89 duplikasi tour); prototipe `audit-provenance` (49 blok hanya-web).
@@ -57,7 +59,7 @@ Mengapa sebelum Fase 6: bila web menghapus teks tulisan tangan sebelum ekosistem
 | Fase | Repo | Anda perlu |
 |---|---|---|
 | 1 Rilis | EKO | setujui push |
-| 2 Hulu | WIKI | setujui push |
+| 2 Putus wiki | EKO + WIKI + WEB | cabut token pribadi di GitHub; izin `ci.yml` web |
 | 3 Ukur | WEB (baca) | tidak ada |
 | 4 Teks ke ekosistem | EKO | setujui push (+ keputusan teks, default tersedia) |
 | 5 Satu pintu | WEB | setujui push |

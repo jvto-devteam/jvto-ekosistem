@@ -4,7 +4,7 @@
     "tier 0: owner decision in state/goals.json decisions[] (overrides everything, never re-asked)",
     "tier 1: primary source with its own verification date: platform profile (review-platforms.json), government document or credential (credentials.json), operational record (vehicle-plans.json, product contracts)",
     "tier 2: hand-authored ekosistem data without its own verification date (destination content, narrative claims)",
-    "tier 3: synced or derived (llm-wiki claims, rendered outputs): never a source, only a copy",
+    "tier 3: rendered outputs: never a source, only a copy",
     "tier 4: anything written in jvto-web code or a rendered page: never authoritative"
   ],
   "tie_rule": "A copy that differs from its canonical home is wrong by default (fix the copy or replace it with a token). If the copy was changed AFTER the canonical file, the report says REVIEW: someone may have learned a newer truth; confirm it, update the canonical home in ekosistem, then fix the other copies. The newer date alone never decides.",
@@ -111,11 +111,5 @@
         "Hiace[^.\\n]{0,40}?\\bMax\\s+(\\d+)\\s*Pax"
       ]
     }
-  ],
-  "derived_copies": {
-    "_comment": "Tier 3: files a sync overwrites. Listed copies are reported as 'derived' and do not fail the run; fix them at their upstream.",
-    "files": {
-      "1-knowledge-and-evidence-core/credentials-and-public-evidence/trust-claims.json": "written nightly from sambuko82/llm-wiki; correct the wiki, not this file"
-    }
-  }
+  ]
 }

@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { TRUST_CLAIMS_PATH } from "../../lib/llm-wiki-sync/run-generators.mjs";
+const TRUST_CLAIMS_PATH = "1-knowledge-and-evidence-core/credentials-and-public-evidence/trust-claims.json";
 
 /**
- * The checks handoff §4 requires after a real sync, run against the file that
- * is actually committed. Upstream's verify_claims.py scans only .md and .txt,
- * so nothing else lints this JSON at all.
+ * trust-claims.json is owned and edited here. It used to be overwritten nightly from the llm-wiki
+ * repo; that link was cut on 2026-10-11 (decision llm-wiki-link-cut) because a wrong wiki figure
+ * kept re-entering the public file. These checks run against the committed file.
  */
 
 const file = JSON.parse(await readFile(path.join(process.cwd(), TRUST_CLAIMS_PATH), "utf8"));
@@ -71,15 +71,15 @@ function findCurrentAssertions(node, keyPath = "$", key = null, hits = []) {
   assert.equal(new Set(allIds).size, allIds.length, "an evidence id must never denote two documents");
 }
 
-// The composed blocks a whole-file overwrite would have deleted.
+// The composed blocks (claims, aeoSnippets, faq) must all be present.
 {
   assert.equal(file.claims.length, 9);
-  assert.equal(file.aeoSnippets.length, 9, "aeoSnippets[] must survive the sync");
-  assert.equal(file.faq.length, 9, "faq[] must survive the sync");
+  assert.equal(file.aeoSnippets.length, 9, "aeoSnippets[] must stay in the file");
+  assert.equal(file.faq.length, 9, "faq[] must stay in the file");
   assert.ok(file._comment, "downstream provenance note must survive");
   assert.ok(
     file.claims.some((c) => (c.derived_artifacts ?? []).length > 0),
-    "derived_artifacts[] must survive the sync"
+    "derived_artifacts[] must stay in the file"
   );
 }
 
@@ -91,7 +91,7 @@ function findCurrentAssertions(node, keyPath = "$", key = null, hits = []) {
   assert.equal(
     dec002.final_value.legal_incorporation_year,
     null,
-    "a sync must not reintroduce a PT incorporation year"
+    "no PT incorporation year may be asserted"
   );
 
   const c2 = file.claims.find((c) => c.id === "C2");
@@ -101,4 +101,4 @@ function findCurrentAssertions(node, keyPath = "$", key = null, hits = []) {
   );
 }
 
-console.log("anti-regression.test.mjs: all assertions passed");
+console.log("trust-claims-integrity.test.mjs: all assertions passed");
