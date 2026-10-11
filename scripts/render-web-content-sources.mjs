@@ -95,6 +95,27 @@ async function cleanGeneratedOutputs() {
 // every render, never duplicated into organization.json where it could drift
 // again. checkNoZeroRatings (validate-schema.mjs) remains the enforcement net.
 
+// One field, one place: meta.description is the page's description. source.seo only OVERRIDES it
+// (a different search-result wording); when seo.description is absent it is derived here, so the
+// same sentence is never stored twice in a source. Key order is kept so outputs stay byte-stable.
+function deriveSeo(source) {
+  const fallback = {
+    title: source.meta?.browserTitle || source.meta?.title || "",
+    description: source.meta?.description || "",
+    canonicalRoute: source.route,
+    schemaTypes: source.meta?.schemaTypes || ["WebPage"]
+  };
+  if (!source.seo) return fallback;
+  const { title, description, canonicalRoute, schemaTypes, ...rest } = source.seo;
+  return {
+    title,
+    description: description ?? fallback.description,
+    canonicalRoute,
+    schemaTypes,
+    ...rest
+  };
+}
+
 function buildWebsiteOutput(source) {
   return {
     schema_version: "jvto/output/public-website-page/v1",
@@ -104,12 +125,7 @@ function buildWebsiteOutput(source) {
     domain: source.domain,
     slug: source.slug,
     status: source.meta?.status || "published",
-    seo: source.seo || {
-      title: source.meta?.browserTitle || source.meta?.title || "",
-      description: source.meta?.description || "",
-      canonicalRoute: source.route,
-      schemaTypes: source.meta?.schemaTypes || ["WebPage"]
-    },
+    seo: deriveSeo(source),
     page: {
       title: source.meta?.title || "",
       summary: source.meta?.summary || "",

@@ -169,6 +169,10 @@ from the merged sources. A merge from `main` typically conflicts in 200+
   the surat sehat — no source states one.
 - Some source files store the same prose twice (a `body_md` block and a
   structured block). Edit both copies.
+- **A page's description is `meta.description`, its summary `meta.summary`; edit nothing else.**
+  The renderer derives `seo.description`, and jvto-web falls back from `payload.frontmatter` to
+  `seo`/`page`. `seo.description` exists only as an *override* with different wording;
+  `no-duplicate-source-strings.test.mjs` fails if it (or a payload copy) repeats the meta text.
 
 ## llm-wiki sync specifics
 
