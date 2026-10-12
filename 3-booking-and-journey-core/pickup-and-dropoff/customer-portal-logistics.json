@@ -1,6 +1,6 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-10-11T06:34:05.920Z",
+  "generated_at": "2026-10-12T06:39:20.123Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
   "record_count": 48,
   "records": [
@@ -117,8 +117,8 @@
       "travel_date_end": "2026-10-14",
       "total_pax": 1,
       "logistics": {
-        "pickup": "Surabaya Airport Terminal 1 JT972",
-        "pickup_time": "16:25:00",
+        "pickup": "Surabaya Airport Terminal 1 JT970",
+        "pickup_time": "10:55:00",
         "drop": "Surabaya Hotel  Cordia Hotel Surabaya Airport",
         "drop_time": "18:00:00",
         "special_requirements_present": false
@@ -470,21 +470,6 @@
       }
     },
     {
-      "booking_id": 3872,
-      "booking_ref": "JVTO-3872",
-      "status": "booked",
-      "travel_date_start": "2026-10-17",
-      "travel_date_end": "2026-10-19",
-      "total_pax": 4,
-      "logistics": {
-        "pickup": "Surabaya Hotel  Hotel Sinar 1",
-        "pickup_time": "11:00:00",
-        "drop": "",
-        "drop_time": null,
-        "special_requirements_present": false
-      }
-    },
-    {
       "booking_id": 3874,
       "booking_ref": "JVTO-3874",
       "status": "booked",
@@ -717,9 +702,24 @@
       "travel_date_end": "2026-10-15",
       "total_pax": 2,
       "logistics": {
-        "pickup": null,
+        "pickup": "  ",
         "pickup_time": null,
-        "drop": null,
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3895,
+      "booking_ref": "JVTO-3895",
+      "status": "booked",
+      "travel_date_start": "2026-10-15",
+      "travel_date_end": "2026-10-18",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "",
+        "pickup_time": null,
+        "drop": "Surabaya",
         "drop_time": null,
         "special_requirements_present": false
       }
