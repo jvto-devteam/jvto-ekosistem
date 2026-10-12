@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-10-13T07:34:20.509Z",
+  "generated_at": "2026-10-14T04:30:56.128Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -38,11 +38,19 @@
             "active": true
           },
           {
-            "id": "trust-verification",
+            "id": "volcano-status",
             "active": true
           },
           {
-            "id": "reviews",
+            "id": "ijen-medical",
+            "active": true
+          },
+          {
+            "id": "crew",
+            "active": true
+          },
+          {
+            "id": "trust-verification",
             "active": true
           },
           {
@@ -56,6 +64,10 @@
           {
             "id": "cta",
             "active": true
+          },
+          {
+            "id": "reviews",
+            "active": false
           },
           {
             "id": "differentiators",
@@ -96,6 +108,64 @@
             "eyebrow": "Destinations",
             "heading": "East Java's volcanoes, waterfalls and coast.",
             "description": "Every destination is served by dedicated private transport, with full logistics covered from start to end."
+          },
+          {
+            "id": "volcano-status",
+            "eyebrow": "Live Status",
+            "heading": "Volcano activity today",
+            "description": "Alert levels are published by PVMBG and checked every day. Whether we run tours is JVTO's own decision for each volcano.",
+            "sourceLabel": "Source: PVMBG / MAGMA Indonesia",
+            "verifiedLabel": "Verified",
+            "staleLabel": "The last reading is older than 48 hours. Check the source before you travel.",
+            "operatingLabel": "Tours operating",
+            "suspendedLabel": "Tours suspended",
+            "zoneLabel": "exclusion zone active",
+            "staleAfterHours": 48,
+            "volcanoes": [
+              "mount-bromo",
+              "ijen-crater"
+            ]
+          },
+          {
+            "id": "ijen-medical",
+            "eyebrow": "Ijen Medical",
+            "heading": "A doctor checks every guest before the Kawah Ijen climb.",
+            "body": "A health certificate is mandatory for every guest entering the crater, under BBKSDA circular SE.35/K2/BIDTEK.1/KSA/1/2024, as reported by TIMES Indonesia, detikJatim and Liputan6. On our Ijen packages the screening is included. The doctor visits your hotel the evening before, checks SpO₂, blood pressure, pulse and respiratory history, and issues a BSrE-signed digital certificate to cleared guests.",
+            "officeLine": "Staying outside our package hotels? You are screened at the JVTO office instead.",
+            "outcomeLine": "If a guest is not cleared, only that guest's climb is cancelled; the group continues.",
+            "doctorLine": "Dr. Ahmad Irwandanu, licensed general practitioner. His registration (STR) is listed as validated on Kemenkes SatuSehat, and his practice licence (SIP) is published with its SHA-256 hash.",
+            "masksLine": "Gas masks are provided free on every package that includes Ijen.",
+            "limitLine": "The screening is a pre-hike assessment, not a guarantee.",
+            "cta": {
+              "label": "Read the Ijen health screening guide",
+              "href": "/travel-guide/ijen-health-screening"
+            },
+            "photoSlugs": [
+              "ijen-screening-hotel-03"
+            ]
+          },
+          {
+            "id": "crew",
+            "eyebrow": "Meet The Crew",
+            "heading": "Our own guides and drivers. Not freelancers.",
+            "description": "Every guide and driver on a JVTO trip is permanent JVTO staff. Guests name them in their reviews: {CREW_NAMED_REVIEW_COUNT} reviews name one of our {CREW_ROSTER_COUNT} crew.",
+            "membershipLine": "Our guides and drivers are members of HPWKI, the Ijen guide association.",
+            "perCrewLabel": "Named in {CREW_REVIEW_COUNT} guest reviews, {CREW_FIRST_REVIEW_YEAR} to {CREW_LAST_REVIEW_YEAR}",
+            "reviewPick": {
+              "requireCrewNamed": true,
+              "minStar": 5,
+              "maxItems": 4,
+              "mixPlatforms": true
+            },
+            "guestNameFormat": "firstNameInitial",
+            "teamLink": {
+              "label": "Meet the full crew",
+              "href": "/why-jvto/our-team"
+            },
+            "reviewsLink": {
+              "label": "Read all guest reviews",
+              "href": "/why-jvto/reviews"
+            }
           },
           {
             "id": "differentiators",
@@ -223,8 +293,8 @@
               "aboutThingName": "Pre-ascent health screening (SpO₂ & Blood Pressure)",
               "featureList": [
                 "Digital recording of SpO₂ and blood pressure",
-                "BSrE-signed certificate checked at the gate",
-                "Supports go/no-go safety decisions"
+                "BSrE-signed digital certificate issued to cleared guests",
+                "Pre-hike assessment by a licensed physician"
               ],
               "usageInfo": "Operational safety screening only. Does not replace medical diagnosis or treatment."
             }

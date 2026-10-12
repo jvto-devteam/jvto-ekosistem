@@ -29,6 +29,33 @@ const faqItems = home.faq.payload.items;
   }
 }
 
+// Approved order (plan 2026-10-13): one purpose per section. Reviews are merged into the crew section, so
+// the generic reviews section stays in the source but inactive until jvto-web stops reading it.
+{
+  const active = payload.layout.filter((entry) => entry.active).map((entry) => entry.id);
+  assert.deepEqual(
+    active,
+    ["hero", "tours", "destinations", "volcano-status", "ijen-medical", "crew", "trust-verification", "story-teaser", "faq", "cta"],
+    `active layout order changed: ${active.join(", ")}`,
+  );
+  assert.equal(payload.layout.find((entry) => entry.id === "reviews")?.active, false, "reviews are shown inside the crew section");
+}
+
+// Volcano status: the numbers come from the daily feed in jvto-web, so the source holds only labels and the
+// list of volcanoes. One staleness threshold (48 h, the feed's own note), not a second one in the component.
+{
+  const status = section("volcano-status");
+  assert.ok(status?.eyebrow && status?.heading, "volcano-status: eyebrow and heading are required");
+  assert.equal(status.staleAfterHours, 48, "volcano-status.staleAfterHours must be 48");
+  assert.deepEqual(status.volcanoes, ["mount-bromo", "ijen-crater"], "volcano-status.volcanoes must list the two feed slugs");
+  for (const slug of status.volcanoes) {
+    readJson(`${core1}/destination-knowledge/${slug}.content.json`);
+  }
+  assert.ok(status.operatingLabel && status.suspendedLabel && status.sourceLabel, "volcano-status: labels for operating, suspended and source are required");
+  assert.ok(/JVTO/.test(status.description), "volcano-status must say the operating decision is JVTO's, apart from the PVMBG facts");
+  assert.ok(!/(Waspada|Siaga|Awas|Normal|Level [IV1-4]+)/.test(JSON.stringify(status)), "volcano-status must not type an alert level: it changes daily");
+}
+
 // The hero lede was a byte copy of meta.description: one sentence, one home.
 {
   assert.equal(payload.lede, undefined, "payload.lede repeats meta.description; delete it");
@@ -64,6 +91,8 @@ const faqItems = home.faq.payload.items;
   const known = new Set([
     "GOOGLE_RATING", "GOOGLE_REVIEW_COUNT", "TRUSTPILOT_RATING", "TRUSTPILOT_COUNT", "TRIPADVISOR_RATING",
     "TRIPADVISOR_COUNT", "TOTAL_REVIEW_COUNT", "PACKAGE_COUNT", "PACKAGE_COUNT_BALI", "PACKAGE_COUNT_SURABAYA", "PRICE_FROM",
+    // Crew section: derived from people.json and the reviews corpus, never typed.
+    "CREW_ROSTER_COUNT", "CREW_NAMED_REVIEW_COUNT", "CREW_REVIEW_COUNT", "CREW_FIRST_REVIEW_YEAR", "CREW_LAST_REVIEW_YEAR",
   ]);
   const text = JSON.stringify(sections);
   for (const [, name] of text.matchAll(/[{]([A-Z][A-Z_]{3,})[}]/g)) {

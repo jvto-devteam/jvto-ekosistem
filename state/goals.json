@@ -50,6 +50,14 @@
   },
   "decisions": [
     {
+      "id": "crew-permanent-proof-from-reviews",
+      "date": "2026-10-13",
+      "decision": "All JVTO guides and drivers are permanent JVTO staff, not freelancers. The homepage says so plainly and proves it with what guests say (reviews that name a crew member, per-crew review count and year range, derived from the reviews corpus), not with KTA numbers or card scans. KTA is HPWKI membership and appears once, as membership. Guest names beside matched reviews are shown as first name and initial. The homepage also carries a live volcano-status section (feed from jvto-web, JVTO's operating decision labelled apart from the PVMBG level) and an Ijen Medical section limited to claims the sources and earlier decisions allow.",
+      "why": "Owner instruction 2026-10-13: the crew are staff, the KTA is only an HPWKI card, and proof of 'not a freelancer' comes from reviews. Do not reopen the question of booking-file names outside the roster, and do not ask again.",
+      "evidence": "[terukur] 136 reviews in the corpus name a published crew member (Google 107, Trustpilot 25, TripAdvisor 4); guards home-crew-sync.test.mjs and home-ijen-medical.test.mjs; plan in state/PLAN.md.",
+      "undo": "git revert the commit that adds the three sections; layout keeps working without them."
+    },
+    {
       "id": "tina-retired",
       "date": "2026-10-12",
       "decision": "TinaCMS is retired. tina/, the Tina packages, the cms:* npm scripts, the Tina deploy steps, the TINA_TOKEN and NEXT_PUBLIC_TINA_CLIENT_ID secrets and the /admin route are removed. The removal is executed in Session 2 of state/PLAN.md, before any source column is deleted. *.source.json stay editable as plain files.",

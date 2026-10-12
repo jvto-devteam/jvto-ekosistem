@@ -10,6 +10,7 @@ const REVIEW_PLATFORMS_PATH = "1-knowledge-and-evidence-core/credentials-and-pub
 const CREDENTIALS_PATH = "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json";
 const PEOPLE_PATH = "1-knowledge-and-evidence-core/people-and-crew/people.json";
 const INVENTORY_PATH = "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-assets-inventory.json";
+const SCREENING_WORKFLOW_PATH = "4-operations-core/health-certificate-status/ijen-health-screening-workflow.json";
 const SITE = "https://javavolcano-touroperator.com";
 const DESTINATION_GLOB_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
 const TOUR_PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
@@ -168,7 +169,7 @@ function namedPeopleLines(people, inventory) {
 }
 
 async function main() {
-  const [feed, organization, narrativeClaims, reviewPlatforms, credentials, people, destinations, priceFloor, inventoryRaw] =
+  const [feed, organization, narrativeClaims, reviewPlatforms, credentials, people, destinations, priceFloor, inventoryRaw, screening] =
     await Promise.all([
       readJson(FEED_PATH),
       readJson(ORGANIZATION_PATH),
@@ -179,6 +180,7 @@ async function main() {
       readDestinationFacts(),
       readPriceFloor(),
       readJson(INVENTORY_PATH),
+      readJson(SCREENING_WORKFLOW_PATH),
     ]);
   const records = feed.records ?? feed;
   const compiledAt = new Date().toISOString();
@@ -314,6 +316,18 @@ async function main() {
       `- **${member.name}** (${member.role}${mentionText})${specialties ? `: ${specialties}` : ""}`
     );
   }
+
+  lines.push("");
+  lines.push("## Live Safety Status and Ijen Health Screening");
+  // The status numbers live in jvto-web's daily feed; only the pointer and its staleness rule are stated here.
+  lines.push(
+    `- Volcano alert levels for Mount Bromo and Kawah Ijen (PVMBG / MAGMA Indonesia), with each entry's last_verified date: ${organization.websiteUrl}/ops/volcanic-status.json. Treat entries older than 48 hours as potentially stale. Whether JVTO operates is JVTO's own decision, recorded apart from the PVMBG level.`
+  );
+  // Derived from the workflow record, not retyped: requirement, who is screened and where, outcome, boundary.
+  lines.push(`- ${screening.requirement}`);
+  lines.push(`- ${screening.workflow[0]}`);
+  lines.push(`- ${screening.notClearedOutcome}`);
+  lines.push(`- ${screening.riskBoundary}`);
 
   lines.push("");
   lines.push("## Destination Facts");

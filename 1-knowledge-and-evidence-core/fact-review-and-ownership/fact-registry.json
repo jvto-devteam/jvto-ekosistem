@@ -135,6 +135,19 @@
         "wa\\.me/(\\d+)",
         "(?:telephone|whatsapp)[^.\\n]{0,20}?\\+?(62\\d{9,12})"
       ]
+    },
+    {
+      "id": "identity.str",
+      "meaning": "STR registration number of the Ijen screening doctor (digits after QN)",
+      "tier": 1,
+      "canonical": {
+        "file": "1-knowledge-and-evidence-core/people-and-crew/people.json",
+        "path": "medicalPartner.credentials.str",
+        "number": true
+      },
+      "patterns": [
+        "STR[^.\n]{0,25}?QN([0-9]{14})"
+      ]
     }
   ]
 }
