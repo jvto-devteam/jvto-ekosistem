@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 356,
-  "lastSynced": "2026-10-08",
+  "nextId": 357,
+  "lastSynced": "2026-10-13",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -7203,6 +7203,77 @@
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
+    },
+    {
+      "id": 356,
+      "platform": "Google",
+      "customerName": "Guenièvre-Marie de Poncheville",
+      "date": "2026-10-12",
+      "star": 5,
+      "review": "We had four incredible days with Fauzi and Fredy ! The best one 🫶🏻🌞We were so well taken care of throughout the entire trip, and it was truly a once-in-a-lifetime experience. The atmosphere within the team was amazing, and we all got along so well.\n\nThey really listened to our needs, paid attention to every detail, and did their best to make sure we enjoyed every moment to the fullest.\n\nA huge thank you to both of them for making these four days so special! We hope to see them again if we ever return to Indonesia. ❤️",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-10-13T07:34:20.170Z",
+        "count": 6,
+        "items": [
+          {
+            "id": "AbFvOqmel_H56BEB5x6u3xSeeLtWr-dPKfEkXQlObcdF8SgZiN_8SzzE0LTFD6Xcl7M7-V6ql1-lQw-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdduvFkyf67EZZiBYtwWvfKlLl6Evj2lKzy8Gpx1YINlWPVj0G6CToDXSgwoC26I3TOtnJBCJlRiEnmgA4R8PJzic4lMKKSMtdrdSY7ZmG_jeIxaX9eeq8vXFbgtXsSoXRgEgsAROe527XR=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": "https://lh3.googleusercontent.com/gpms-cs-s/AM4Q-U-FfsZ4IH42pc8kXXT51-nqwLlbQnTVDCwiGuxzfQ9XKxoQEoRhuA3wY34_Gysq7F6REdH2D63lKifhh5GRK_4bhHhfRWP1cwxlmOd48b0G6pWCxI6GNpESXcd2B6kJosZ1Tvydd7aSGmVU=m18",
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqmel_H56BEB5x6u3xSeeLtWr-dPKfEkXQlObcdF8SgZiN_8SzzE0LTFD6Xcl7M7-V6ql1-lQw-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdEvXDU2l0ixEs4QeOnxagNYyzxJM4LaOmS6BV6q3W_oUW1EQlNZ9_QbbWG3K5mdwd_89mFJFJeGsz4C6g_07JMxa1cYX-8N-nisqyoJH2-6-2YSJRNRqFlHiLewLfXRZpPsFss9c6Bd6I=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqmel_H56BEB5x6u3xSeeLtWr-dPKfEkXQlObcdF8SgZiN_8SzzE0LTFD6Xcl7M7-V6ql1-lQw-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeRYeT49MbVulJqVRO6mbKjlTTTI6iPxqhSarwaz5XRFpFAvAf0qfPo_lR-Y7GrIx3MeIHiJ6mBoCE3h4v_Bl56yuESch9hdpnLRE00qFyZpaSqAgsoOb5aS9Eadz0FxQkMTPMoUCtWOgA=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqmel_H56BEB5x6u3xSeeLtWr-dPKfEkXQlObcdF8SgZiN_8SzzE0LTFD6Xcl7M7-V6ql1-lQw-4",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcF8xmillGs45GCvxEsGP2CcSxunAhjySziAYmy-tKr_rvgn6FnCxgsHa-UknHccVWD_itX4D3Y6zh-6SAiExkpjuS6U_QCvY6wlx7_Fxp1rUgh9zr-rtPJmqJeoQM5tvtw-vXvJ5nFM3bj=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqmel_H56BEB5x6u3xSeeLtWr-dPKfEkXQlObcdF8SgZiN_8SzzE0LTFD6Xcl7M7-V6ql1-lQw-5",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdKYCn9TGuNiuw1FZ4Hr_kSmTbD1Phbto0kNeTW3MOSCZ76wLQ9RUwvy-7kKfSFvxnrElC61trYwsKUl8e1YO6RLD9BLk0gYN7Lv4fpUnbtc81SHJC2OzwyRGK1ygP9D83dkKURVCLPeWI=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqmel_H56BEB5x6u3xSeeLtWr-dPKfEkXQlObcdF8SgZiN_8SzzE0LTFD6Xcl7M7-V6ql1-lQw-6",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcnWwQAC4bYolBne4li4cJq_CHDLYAIg_GsY3Nr7oJ4pgfrZVPOeKfvHmPVq3t9G8JtFdUSlTkjJsjOxbtIjBL_tC65SOm5rW8CzklOY49OU8e3ziluQ0yYspOoB4SUhTNXF6xZ7-C-Rg1H=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2tobUxUbHVObE5rZGtkQ1RqTkZVMFZqVUU0MFNHYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqmel_H56BEB5x6u3xSeeLtWr-dPKfEkXQlObcdF8SgZiN_8SzzE0LTFD6Xcl7M7-V6ql1-lQw",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "fauzi",
+        "fredi"
+      ]
     }
   ]
 }
