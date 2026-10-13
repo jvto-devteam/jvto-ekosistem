@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-10-12T06:39:20.122Z",
+  "generated_at": "2026-10-13T07:10:00.991Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 48,
+  "record_count": 51,
   "records": [
     {
       "booking_id": 3426,
@@ -435,11 +435,11 @@
         "grand_total": 8100000,
         "total_addons": 0,
         "dp_amount": 1620000,
-        "balance": 6480000,
-        "paid_amount": 1620000,
+        "balance": 0,
+        "paid_amount": 8100000,
         "due_date": "2026-08-02 00:00:00",
         "initial_payment_method": "cc",
-        "balance_payment_method": null,
+        "balance_payment_method": "cc",
         "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
@@ -450,6 +450,14 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-08-01 05:03:09",
+            "reference_present": true
+          },
+          {
+            "id": 1010,
+            "nominal": 6480000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-12 17:22:28",
             "reference_present": true
           }
         ]
@@ -2375,9 +2383,9 @@
       },
       "tshirt_sizes": {
         "xs": 0,
-        "s": 0,
+        "s": 1,
         "m": 0,
-        "l": 0,
+        "l": 1,
         "xl": 0,
         "xxl": 0
       },
@@ -2442,6 +2450,154 @@
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": []
+      }
+    },
+    {
+      "booking_id": 3896,
+      "booking_ref": "JVTO-3896",
+      "booking_code": "JVR/046/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-10-29",
+        "travel_date_end": "2026-10-31",
+        "total_pax": 4
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 1,
+        "xl": 2,
+        "xxl": 1
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 12200000,
+        "total_addons": 0,
+        "dp_amount": 2440000,
+        "balance": 0,
+        "paid_amount": 12200000,
+        "due_date": "2026-10-13 00:00:00",
+        "initial_payment_method": "cc",
+        "balance_payment_method": "cc",
+        "payment_link_present": true,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 1008,
+            "nominal": 2440000,
+            "description": "Down Payment",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-12 16:10:55",
+            "reference_present": true
+          },
+          {
+            "id": 1009,
+            "nominal": 9760000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-12 16:12:12",
+            "reference_present": true
+          }
+        ]
+      }
+    },
+    {
+      "booking_id": 3897,
+      "booking_ref": "JVTO-3897",
+      "booking_code": "JVR/047/10/26",
+      "channel": "KLOOK",
+      "status": "booked",
+      "product": {
+        "package_name": "3D2N Mount Bromo, Madakaripura Waterfall & Ijen Crater Tour from Surabaya",
+        "package_link": "https://klook.com/activity/99790-3-day-mount-bromo-sunrise-ijen-madakaripura-trekking-trip-surabaya/",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-10-23",
+        "travel_date_end": "2026-10-25",
+        "total_pax": 4
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 9804000,
+        "total_addons": 0,
+        "dp_amount": 0,
+        "balance": 9804000,
+        "paid_amount": 0,
+        "due_date": "1970-01-01 00:00:00",
+        "initial_payment_method": "pay later",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": []
+      }
+    },
+    {
+      "booking_id": 3899,
+      "booking_ref": "JVTO-3899",
+      "booking_code": "JVR/049/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "3 Day Bromo, Madakaripura Waterfall & Ijen Overland from Surabaya to Bali",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+        "duration": "3D 2N",
+        "travel_date_start": "2026-10-20",
+        "travel_date_end": "2026-10-22",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [
+        {
+          "id": 854,
+          "name": "CANGGU",
+          "qty": 1,
+          "price": 900000,
+          "subtotal": 900000
+        }
+      ],
+      "finance": {
+        "grand_total": 8040000,
+        "total_addons": 900000,
+        "dp_amount": 8040000,
+        "balance": 0,
+        "paid_amount": 8040000,
+        "due_date": "2026-10-14 00:00:00",
+        "initial_payment_method": "cc",
+        "balance_payment_method": null,
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 1011,
+            "nominal": 8040000,
+            "description": "Down Payment (Full Payment)",
+            "method": "Bank Transfer",
+            "created_at": "2026-10-13 12:59:20",
+            "reference_present": true
+          }
+        ]
       }
     }
   ]

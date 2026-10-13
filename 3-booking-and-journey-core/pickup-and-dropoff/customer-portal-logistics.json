@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-10-12T06:39:20.123Z",
+  "generated_at": "2026-10-13T07:10:00.992Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 48,
+  "record_count": 51,
   "records": [
     {
       "booking_id": 3426,
@@ -721,6 +721,51 @@
         "pickup_time": null,
         "drop": "Surabaya",
         "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3896,
+      "booking_ref": "JVTO-3896",
+      "status": "booked",
+      "travel_date_start": "2026-10-29",
+      "travel_date_end": "2026-10-31",
+      "total_pax": 4,
+      "logistics": {
+        "pickup": "  ",
+        "pickup_time": null,
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3897,
+      "booking_ref": "JVTO-3897",
+      "status": "booked",
+      "travel_date_start": "2026-10-23",
+      "travel_date_end": "2026-10-25",
+      "total_pax": 4,
+      "logistics": {
+        "pickup": "NORTHWEST CENTRAL",
+        "pickup_time": "11:00:00",
+        "drop": "Airbnb villa",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3899,
+      "booking_ref": "JVTO-3899",
+      "status": "booked",
+      "travel_date_start": "2026-10-20",
+      "travel_date_end": "2026-10-22",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "  ",
+        "pickup_time": null,
+        "drop": "Bali Hotel  Canggu",
+        "drop_time": "12:00:00",
         "special_requirements_present": false
       }
     }
