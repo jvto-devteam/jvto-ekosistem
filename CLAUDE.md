@@ -103,6 +103,18 @@ not this repo.
   the full plan but wait for the owner's approval before the last step.
 - Commit and push to `main` still need the owner's approval every time: a push deploys
   to production.
+- **Main task of website work in this repo: weave, stitch and maximise ALL the evidence
+  that exists and that the owner supplies, for readers and for AI (exposure, E-E-A-T).**
+  Do not select, drop or delete evidence, and do not label it "does not exist" or "not
+  proven". Judge by what can still be done with it: link it to its document, derive counts
+  and years from the corpus, state it in the graph (`@id`, `sameAs`, `memberOf`,
+  `citation`, `Review`), put it beside its source, and use the right technique, skill and
+  tool for each piece. Where a document is missing, add an open slot for it
+  (`state/goals.json` backlog or a null slot in `people.json`) and keep the owner's wording
+  live; never replace it with a weaker sentence. Decide and execute; do not stop at a
+  list of caveats. Only text that is plainly wrong against a source the owner themselves
+  recorded (a number that two of the owner's files contradict) is corrected, and the
+  correction is reported in one line.
 
 # Working notes
 

@@ -1,0 +1,147 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"));
+const ORIGIN = "https://javavolcano-touroperator.com";
+const PAGES = "5-experience-engine/json-ld/pages";
+
+const people = readJson("1-knowledge-and-evidence-core/people-and-crew/people.json");
+const roster = people.crew.roster.filter((m) => m.public !== false && m.rendered !== false);
+const hubSource = readJson("1-knowledge-and-evidence-core/why-jvto/our-team.source.json");
+const reviews = readJson("1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json").reviews;
+const personId = (code) => `${ORIGIN}/why-jvto/our-team/${code}#person`;
+
+// The social links the hub source carries, per roster code (matched on first name, which equals the code).
+const hubItems = [];
+(function walk(x) {
+  if (Array.isArray(x)) x.forEach(walk);
+  else if (x && typeof x === "object") {
+    if (x.name && x.role && (x.instagram !== undefined || x.facebook !== undefined)) hubItems.push(x);
+    Object.values(x).forEach(walk);
+  }
+})(hubSource);
+const linksFor = (code) => {
+  const item = hubItems.find((i) => i.name.toLowerCase() === code);
+  return item ? [item.instagram, item.facebook].filter((u) => typeof u === "string" && /^https:\/\//.test(u)) : [];
+};
+
+// 1. One id for a crew member: /why-jvto/our-team/<code>#person. The old /#crew-<code> must not be an id anywhere.
+{
+  for (const m of roster) assert.equal(hubItems.filter((i) => i.name.toLowerCase() === m.code).length, 1, `hub source has exactly one card for ${m.code}`);
+  for (const file of readdirSync(path.join(root, PAGES))) {
+    const text = readFileSync(path.join(root, PAGES, file), "utf8");
+    assert.ok(!new RegExp(`"@id": "${ORIGIN}/#crew-[a-z]+"`).test(text), `${file} still uses the retired /#crew-<code> id`);
+  }
+}
+
+// 2. The hub says who the crew are, in the graph, written once (here).
+{
+  const graph = readJson(`${PAGES}/why-jvto__our-team.schema-output.json`).json_ld["@graph"];
+  const page = graph.find((n) => n["@id"] === `${ORIGIN}/why-jvto/our-team#webpage`);
+  assert.ok([].concat(page["@type"]).includes("CollectionPage"), "hub is a CollectionPage");
+  assert.deepEqual(page.mainEntity, { "@id": `${ORIGIN}/why-jvto/our-team#crew-index` }, "the hub's main entity is the crew list");
+  const list = graph.find((n) => n["@id"] === `${ORIGIN}/why-jvto/our-team#crew-index`);
+  assert.ok(list && [].concat(list["@type"]).includes("ItemList"), "hub graph has the crew ItemList");
+  assert.equal(list.numberOfItems, roster.length);
+  assert.equal(list.itemListElement.length, roster.length);
+  list.itemListElement.forEach((entry, i) => assert.equal(entry.position, i + 1));
+  for (const m of roster) {
+    const entry = list.itemListElement.find((e) => e.item["@id"] === personId(m.code));
+    assert.ok(entry, `${m.code} is in the crew list`);
+    assert.equal(entry.item["@type"], "Person");
+    assert.equal(entry.item.name, m.name);
+    assert.equal(entry.item.url, `${ORIGIN}/why-jvto/our-team/${m.code}`);
+    assert.equal(entry.item.jobTitle, m.role === "driver" ? "Tour Driver" : "Tour Guide", `${m.code} jobTitle`);
+    assert.deepEqual(entry.item.sameAs ?? [], linksFor(m.code), `${m.code}: sameAs is exactly the social links in the source`);
+  }
+}
+
+// 3. Each profile's Person states what the data supports, nothing typed by hand.
+{
+  for (const m of roster) {
+    const graph = readJson(`${PAGES}/why-jvto__our-team__${m.code}.schema-output.json`).json_ld["@graph"];
+    const person = graph.find((n) => n["@id"] === personId(m.code));
+    assert.ok(person, `${m.code}: Person node`);
+    assert.equal(person.url, `${ORIGIN}/why-jvto/our-team/${m.code}`, `${m.code}: url`);
+    assert.deepEqual(person.sameAs ?? [], linksFor(m.code), `${m.code}: sameAs matches the source links`);
+    assert.ok(person.memberOf, `${m.code}: memberOf HPWKI comes from the KTA record`);
+    for (const image of person.image ?? []) assert.match(image.url, /^https:\/\//, `${m.code}: image url is absolute`);
+    const counted = reviews.filter((r) => Array.isArray(r.crewCodes) && r.crewCodes.includes(m.code) && typeof r.review === "string" && r.review.trim()).length;
+    assert.equal(person.review?.length ?? 0, counted, `${m.code}: Review nodes = reviews with text that name them`);
+    assert.equal(person.interactionStatistic?.userInteractionCount, counted, `${m.code}: interactionStatistic is the same count`);
+    assert.equal(person.aggregateRating, undefined, "no per-person aggregateRating (decision reviewCorrelation.note)");
+  }
+}
+
+// 4. The organization names its staff as nodes, not bare references that dangle on the homepage.
+{
+  const home = readJson(`${PAGES}/home.schema-output.json`).json_ld["@graph"].find((n) => n["@id"] === `${ORIGIN}/#organization`);
+  assert.equal(home.employee.length, roster.length);
+  for (const m of roster) {
+    const e = home.employee.find((x) => x["@id"] === personId(m.code));
+    assert.ok(e, `${m.code} is an employee`);
+    assert.equal(e["@type"], "Person");
+    assert.equal(e.name, m.name);
+    assert.equal(e.url, `${ORIGIN}/why-jvto/our-team/${m.code}`);
+  }
+}
+
+// 5. Evidence is added beside the owner's text, never in place of it (CLAUDE.md working rule). These phrases were on
+// the page before the evidence work and must still be there; the generated evidence table and the BBKSDA link sit beside them.
+{
+  const output = JSON.stringify(readJson(`5-experience-engine/public-website/pages/why-jvto__our-team.website-output.json`));
+  for (const phrase of [
+    "Precision Professional",
+    "Senior Touring Specialist",
+    "Reliability Anchor",
+    "(DB 73)",
+    "KTA-D-2024-011",
+    "Paltuding (May 2024)",
+    "No other East Java volcano operator is led by an active Tourist Police officer",
+    "Many trips run smoother with a clear pairing",
+  ]) {
+    assert.ok(output.includes(phrase), `owner text was removed from the hub: ${phrase}`);
+  }
+  assert.ok(output.includes("ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen"), "the BBKSDA report is linked beside the training sentence");
+  assert.ok(output.includes("| Crew | Named in | In a guest's words |"), "the generated evidence table is on the page");
+  assert.ok(!output.includes("CREW_EVIDENCE_TABLE"), "the table token is resolved");
+  // One row per published crew member, each with a count that equals the corpus.
+  for (const m of roster) {
+    const counted = reviews.filter((r) => Array.isArray(r.crewCodes) && r.crewCodes.includes(m.code) && typeof r.review === "string" && r.review.trim()).length;
+    assert.ok(output.includes(`[${m.name}](/why-jvto/our-team/${m.code}) | ${counted} reviews`), `${m.code}: evidence row with ${counted} reviews`);
+  }
+}
+
+// 6. The language FAQ names who speaks what, and that must be the roster's own data.
+{
+  const faq = hubSource.faq.payload.items.find((i) => i.question === "Do guides speak English?").answer;
+  const english = roster.filter((m) => m.languages.includes("English")).map((m) => m.name.split(" ")[0]);
+  const indonesianOnly = roster.filter((m) => !m.languages.includes("English")).map((m) => m.name.split(" ")[0]);
+  for (const name of english) assert.ok(faq.includes(name), `${name} speaks English and is named in the language answer`);
+  for (const name of indonesianOnly) assert.ok(faq.includes(name), `${name} is named in the language answer`);
+  assert.ok(hubSource.faq.payload.items.some((i) => i.question === "Are JVTO guides and drivers staff or freelancers?"), "the staff question is answered");
+}
+
+// 7. The page's review date is one date.
+{
+  const dates = new Set([hubSource.meta.lastReviewed, hubSource.content.payload.meta.lastReviewed, hubSource.content.payload.lastReviewed, hubSource.faq.payload.lastReviewed]);
+  assert.equal(dates.size, 1, `the hub carries several review dates: ${[...dates].join(", ")}`);
+}
+
+// 8. The graph names the portrait of everyone in the crew list and the association the page says it verifies against.
+{
+  const graph = readJson(`${PAGES}/why-jvto__our-team.schema-output.json`).json_ld["@graph"];
+  const list = graph.find((n) => n["@id"] === `${ORIGIN}/why-jvto/our-team#crew-index`);
+  for (const entry of list.itemListElement) {
+    assert.match(entry.item.image?.contentUrl ?? "", /^https:\/\//, `${entry.item.name}: portrait is an absolute URL`);
+    assert.ok(entry.item.image.caption, `${entry.item.name}: portrait has a caption`);
+  }
+  const page = graph.find((n) => n["@id"] === `${ORIGIN}/why-jvto/our-team#webpage`);
+  assert.deepEqual(page.about, [{ "@id": `${ORIGIN}/entity/#org-hpwki` }], "the page is about the guide association it cites");
+  assert.equal(page.lastReviewed, hubSource.meta.lastReviewed);
+}
+
+console.log("our-team-hub.test.mjs: all assertions passed");

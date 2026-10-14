@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { loadExternalEntities, emitEntity } from "./external-entities.mjs";
+import { crewPersonSummary } from "./build-crew-graph.mjs";
 
 const SOURCE_PATH = "1-knowledge-and-evidence-core/organization-identity/organization.json";
 const REVIEW_PLATFORMS_PATH =
@@ -176,9 +177,9 @@ async function buildPeopleEdges(root) {
       ...(leader ? { founder: { "@id": `${site}/#agung-sambuko` } } : {}),
       ...(roster.length
         ? {
-            employee: roster.map((m) => ({
-              "@id": `${site}/why-jvto/our-team/${m.code}#person`,
-            })),
+            // Compact Person nodes, not bare references: the profile page defines the full node, and a
+            // bare @id here dangled on every page that carries the Organization (the homepage included).
+            employee: roster.map((m) => crewPersonSummary(m)),
             numberOfEmployees: {
               "@type": "QuantitativeValue",
               value: roster.length + (leader ? 1 : 0),

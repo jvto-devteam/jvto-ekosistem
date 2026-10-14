@@ -40,7 +40,7 @@ function sanitizeStar(star) {
  *
  * Rules, applied per review:
  *   - exactly ONE published-roster code named  → that crew member's Person @id,
- *     `${baseUrl}/#crew-${code}` (the @id jvto-web's buildCrewPersonNode emits);
+ *     `${baseUrl}/why-jvto/our-team/${code}#person` (the profile page's own Person node);
  *   - none named, only people outside the published roster, or MORE THAN ONE roster
  *     name (guide + driver praised together — `itemReviewed` is single-valued and
  *     picking one would misattribute the other) → the Organization, as before.
@@ -57,7 +57,7 @@ export function resolveItemReviewed(review, { baseUrl = BASE_URL, crewRoster } =
       (Array.isArray(review?.crewCodes) ? review.crewCodes : []).filter((code) => roster.has(code)),
     ),
   ];
-  return named.length === 1 ? { "@id": `${baseUrl}/#crew-${named[0]}` } : { "@id": ORG_ID };
+  return named.length === 1 ? { "@id": `${baseUrl}/why-jvto/our-team/${named[0]}#person` } : { "@id": ORG_ID };
 }
 
 export function isHubEligible(review) {

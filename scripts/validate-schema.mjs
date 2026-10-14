@@ -48,12 +48,8 @@ async function loadPeopleIds() {
     for (const member of people.crew?.roster ?? []) {
       if (member.public !== false && member.rendered !== false && member.code) {
         ids.add(`${site}/why-jvto/our-team/${member.code}#person`);
-        // `#crew-<code>` is the @id jvto-web's buildCrewPersonNode() gives the same
-        // person. A Review's `itemReviewed` names it (generate-review-schema.mjs →
-        // resolveItemReviewed), from the hub and from each review's detail page —
-        // neither of which defines the Person. jvto-web appends the definition to
-        // any graph that references it (resolveGlobalEntityNodes).
-        ids.add(`${site}/#crew-${member.code}`);
+        // 2026-10-14: the retired `/#crew-<code>` id is no longer accepted. A Review's
+        // `itemReviewed` now names the same `…/our-team/<code>#person` id the profile defines.
       }
     }
     // The founder's node is built by jvto-web (entityGraph.ts). This exemption
@@ -78,6 +74,9 @@ async function loadPeopleIds() {
     // isolation was ever the whole story. Verify with
     // `npm run audit:website-live`, not from this comment.
     ids.add(`${site}/#agung-sambuko`);
+    // The doctor and the two BBKSDA circulars are defined by jvto-web (entityGraph.ts) and appended by
+    // resolveGlobalEntityNodes to any page that references them, exactly like the founder.
+    for (const id of ["#dr-ahmad-irwandanu", "#term-se35", "#term-se1658"]) ids.add(`${site}/${id}`);
     return ids;
   } catch {
     return new Set();

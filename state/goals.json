@@ -58,6 +58,14 @@
       "undo": "Edit the section in home/index.source.json and the guard together."
     },
     {
+      "id": "weave-all-evidence-ledger",
+      "date": "2026-10-14",
+      "decision": "Website work weaves ALL existing and owner-supplied evidence into pages and JSON-LD; nothing is selected, dropped or labelled unproven. Evidence is read through one ledger (scripts/lib/evidence-ledger.mjs): slug to absolute URL, caption, hash and verified date, with image and document kept as two sides of one piece of evidence. A crew member has one @id, https://javavolcano-touroperator.com/why-jvto/our-team/<code>#person. Crew social links shown on the profile are sameAs. The homepage stays compact (decision home-word-budget-source-only); evidence that does not fit it lives on /verify-jvto.",
+      "why": "Owner 2026-10-14: maximise every piece of evidence for AI and E-E-A-T, add support beside claims, never delete them. Measured: 49 inventory assets, 10 hashed documents, 3 press items and 70 crew reviews with photos were mostly text or files, not structured data. The inventory hash belongs to the preview image in 5 of 5 re-hashed files; the PDF hash is in credentials.json.",
+      "evidence": "[terukur] guards: evidence-ledger.test.mjs, our-team-hub.test.mjs (owner phrases must stay), ijen-guide-schema.test.mjs, schema-size-budget.test.mjs (graph budgets and no repeated long text; one known tour repeat is listed), crew-profile-graph.test.mjs (KTA scans), home-schema-graph.test.mjs.",
+      "undo": "git revert the evidence-weaving commit; the hub source edit is additive, so the previous text is unchanged underneath."
+    },
+    {
       "id": "home-word-budget-source-only",
       "date": "2026-10-14",
       "decision": "The homepage text budget is measured on the source, not the rendered page: the active non-reviews sections plus the FAQ in home/index.source.json stay at or below 830 words, and licen*/verif* wording at or below 9 mentions. The reviews section (587 words, kept as live) and the 10 tour cards (data from product contracts, the main sales surface) are excluded. The earlier target of under 1,200 words on the rendered page is dropped.",

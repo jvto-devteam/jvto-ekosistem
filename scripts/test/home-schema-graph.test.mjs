@@ -29,7 +29,7 @@ const destinationNames = readdirSync(path.join(root, destinationDir))
   for (const node of nodes) assert.ok(node["@id"], `node without @id: ${JSON.stringify(node).slice(0, 80)}`);
   // Known and resolved elsewhere: the entity registry (/entity/#org-*), the crew person pages (our-team/<code>#person)
   // and the founder node jvto-web adds at render. Anything else that dangles is new and a mistake.
-  const resolvedElsewhere = /\/entity\/#org-|\/why-jvto\/our-team\/[a-z]+#person$|\/#agung-sambuko$/;
+  const resolvedElsewhere = /\/entity\/#org-|\/#agung-sambuko$/;
   const dangling = checkDanglingReferences(graph, "/").filter((v) => !resolvedElsewhere.test(v));
   assert.deepEqual(dangling, [], "the homepage graph has dangling @id references");
 }
@@ -80,6 +80,16 @@ const destinationNames = readdirSync(path.join(root, destinationDir))
   const parts = (page.hasPart ?? []).map((p) => p["@id"]);
   assert.ok(parts.includes(`${ORIGIN}/#tour-list`), "WebPage.hasPart lists the tour list");
   assert.ok(parts.includes(`${ORIGIN}/#faq`), "WebPage.hasPart lists the FAQ");
+  // The page states the date its owner last reviewed it, and the doctor photo it shows, as the inventory records them.
+  const homeSource = readJson("1-knowledge-and-evidence-core/home/index.source.json");
+  assert.equal(page.lastReviewed, homeSource.meta.lastReviewed, "WebPage.lastReviewed is the source's review date");
+  const photoSlug = homeSource.content.payload.sections.find((s) => s.id === "ijen-medical").photoSlugs[0];
+  const asset = readJson("1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-assets-inventory.json").assets_inventory.find((a) => a.slug === photoSlug);
+  const photo = page.associatedMedia.find((m) => m["@id"] === `${ORIGIN}/#image-${photoSlug}`);
+  assert.ok(photo, "the doctor photo shown on the page is in the graph");
+  assert.equal(photo.caption, asset.caption, "caption is the inventory's");
+  assert.equal(photo.identifier.value, String(asset.sha256).toLowerCase(), "hash is the inventory's");
+  assert.match(photo.contentUrl, /^https:\/\/javavolcano-touroperator\.com\/screening\/.+\.jpg$/);
 }
 
 console.log("home-schema-graph.test.mjs: all assertions passed");

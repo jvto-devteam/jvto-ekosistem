@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-14T05:58:18.329Z",
+  "generated_at": "2026-10-14T16:01:43.879Z",
   "route": "/why-jvto/our-team",
   "domain": "why-jvto",
   "slug": "our-team",
@@ -71,37 +71,81 @@
         },
         "employee": [
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person",
+            "@type": "Person",
+            "name": "Anjas",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person",
+            "@type": "Person",
+            "name": "Gufron",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi#person",
+            "@type": "Person",
+            "name": "Rendi",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/boy#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/boy#person",
+            "@type": "Person",
+            "name": "Boy (Ahboy)",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/boy"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person",
+            "@type": "Person",
+            "name": "Kiki",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person",
+            "@type": "Person",
+            "name": "Taufik",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi#person",
+            "@type": "Person",
+            "name": "Fauzi",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person",
+            "@type": "Person",
+            "name": "Fredi",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person",
+            "@type": "Person",
+            "name": "Joyo",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person",
+            "@type": "Person",
+            "name": "Yandi",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/holili#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/holili#person",
+            "@type": "Person",
+            "name": "Holili",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/holili"
           }
         ],
         "numberOfEmployees": {
@@ -279,14 +323,249 @@
       {
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-team#webpage",
         "@type": [
-          "WebPage"
+          "WebPage",
+          "CollectionPage"
         ],
         "name": "Meet JVTO's Local Guides & Drivers in East Java",
         "description": "Meet JVTO's local East Java crew: 11 active profiles of guides and drivers who run private Bromo, Ijen and Tumpak Sewu volcano tours.",
         "url": "https://javavolcano-touroperator.com/why-jvto/our-team",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#organization"
-        }
+        },
+        "mainEntity": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team#crew-index"
+        },
+        "about": [
+          {
+            "@id": "https://javavolcano-touroperator.com/entity/#org-hpwki"
+          }
+        ],
+        "lastReviewed": "2026-10-14"
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/why-jvto/our-team#crew-index",
+        "@type": "ItemList",
+        "name": "JVTO guides and drivers",
+        "numberOfItems": 11,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person",
+              "@type": "Person",
+              "name": "Anjas",
+              "jobTitle": "Tour Guide",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768270423657-690185912-anjas.png",
+                "caption": "JVTO Ijen guide Anjas"
+              },
+              "sameAs": [
+                "https://www.instagram.com/anjasstywn"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person",
+              "@type": "Person",
+              "name": "Gufron",
+              "jobTitle": "Tour Guide",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768225567764-405955176-gufron.png",
+                "caption": "JVTO Bromo guide Gufron"
+              },
+              "sameAs": [
+                "https://www.instagram.com/gfranosept",
+                "https://www.facebook.com/ghufrano.septian"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi#person",
+              "@type": "Person",
+              "name": "Rendi",
+              "jobTitle": "Tour Guide",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768228514527-518051332-rendi.png",
+                "caption": "JVTO Tumpak Sewu guide Rendi"
+              },
+              "sameAs": [
+                "https://www.instagram.com/rrivaldy17",
+                "https://www.facebook.com/share/14TiR46vXSx/"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/boy#person",
+              "@type": "Person",
+              "name": "Boy (Ahboy)",
+              "jobTitle": "Tour Guide",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/boy",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768228191022-893381041-boy.png",
+                "caption": "JVTO senior Ijen guide Boy (Ahboy)"
+              },
+              "sameAs": [
+                "https://www.instagram.com/trisbalii",
+                "https://www.facebook.com/muhammad.trezzakuzha"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person",
+              "@type": "Person",
+              "name": "Kiki",
+              "jobTitle": "Tour Guide",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768271545598-834784538-kiki.png",
+                "caption": "JVTO guide Kiki"
+              },
+              "sameAs": [
+                "https://www.instagram.com/kiki.the.explorer",
+                "https://m.facebook.com/osamu.tezuka.5243/"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person",
+              "@type": "Person",
+              "name": "Taufik",
+              "jobTitle": "Tour Guide",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768228083285-919198019-taufik_1_.png",
+                "caption": "JVTO guide Taufik"
+              },
+              "sameAs": [
+                "https://www.instagram.com/taufik_fik.21",
+                "https://www.facebook.com/share/1GGHkXSBQH/"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi#person",
+              "@type": "Person",
+              "name": "Fauzi",
+              "jobTitle": "Tour Guide",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768226003889-338819579-fauzi.png",
+                "caption": "JVTO guide Fauzi"
+              },
+              "sameAs": [
+                "https://www.instagram.com/srjdnfauzi_",
+                "https://www.facebook.com/share/14TnVhvZg6Q"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person",
+              "@type": "Person",
+              "name": "Fredi",
+              "jobTitle": "Tour Driver",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768276791622-262250680-freddy.png",
+                "caption": "JVTO driver Fredi"
+              },
+              "sameAs": [
+                "https://www.instagram.com/frdyska",
+                "https://www.facebook.com/share/1BY73z5qs5/"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person",
+              "@type": "Person",
+              "name": "Joyo",
+              "jobTitle": "Tour Driver",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768277336049-911840775-joyo.png",
+                "caption": "JVTO driver Joyo"
+              },
+              "sameAs": [
+                "https://www.facebook.com/udit.wahyudi.2025"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person",
+              "@type": "Person",
+              "name": "Yandi",
+              "jobTitle": "Tour Driver",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768270364125-144711646-yandi.png",
+                "caption": "JVTO driver Yandi"
+              },
+              "sameAs": [
+                "https://www.facebook.com/yendi.juned"
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "item": {
+              "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/holili#person",
+              "@type": "Person",
+              "name": "Holili",
+              "jobTitle": "Tour Driver",
+              "url": "https://javavolcano-touroperator.com/why-jvto/our-team/holili",
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://javavolcano-touroperator.com/uploads/1768277053384-470130286-holili.jpg",
+                "caption": "JVTO driver Holili"
+              },
+              "sameAs": [
+                "https://www.instagram.com/hongzsevenfoldism",
+                "https://www.facebook.com/hongz.sevenfoldism"
+              ]
+            }
+          }
+        ]
       },
       {
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-team#faq",
@@ -302,10 +581,18 @@
           },
           {
             "@type": "Question",
+            "name": "Are JVTO guides and drivers staff or freelancers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Permanent JVTO staff, not freelancers. Each holds an individual HPWKI licence (KTA), and guests name them in their reviews on Google, Trustpilot and TripAdvisor. Each profile lists the reviews that name that person."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Do guides speak English?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Most JVTO guides are English-speaking. Driver-only roles may be Indonesian-speaking, always paired with an English-speaking escort guide on multi-day routes."
+              "text": "Most JVTO guides are English-speaking. Driver-only roles may be Indonesian-speaking, always paired with an English-speaking escort guide on multi-day routes. Working languages by person: English and Indonesian for Anjas, Gufron, Rendi, Boy, Kiki and Taufik (guides) and Fredi and Yandi (drivers); Indonesian for Fauzi (guide) and Joyo and Holili (drivers). Each profile lists the crew member's working languages."
             }
           },
           {

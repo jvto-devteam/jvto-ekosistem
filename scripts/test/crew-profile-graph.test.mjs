@@ -32,7 +32,11 @@ const REVIEWS = [
   assert.deepEqual(node.knowsLanguage, ["Indonesian", "English"]);
   assert.deepEqual(node.knowsAbout, ["Blue Fire photography", "astrophotography"]);
   assert.equal(node.worksFor["@id"].endsWith("#organization"), true);
-  assert.equal(node.sameAs, undefined, "no personal sameAs (G1)");
+  assert.equal(node.sameAs, undefined, "sameAs only when the record carries social links from the source (owner decision 2026-10-14); never guessed");
+  const linked = buildPersonNode({ ...ANJAS, sameAs: ["https://www.instagram.com/anjasstywn"] }, "https://javavolcano-touroperator.com/why-jvto/our-team/anjas", { byAlias: new Map(), byKey: new Map(), emitted: new Map() }, "/why-jvto/our-team/anjas", REVIEWS);
+  assert.deepEqual(linked.sameAs, ["https://www.instagram.com/anjasstywn"]);
+  assert.equal(linked.url, "https://javavolcano-touroperator.com/why-jvto/our-team/anjas");
+  assert.equal(linked.interactionStatistic.userInteractionCount, 3, "the statistic is the Review node count");
   const driver = buildPersonNode({ ...ANJAS, role: "driver" }, "https://x/y", { byAlias: new Map(), byKey: new Map(), emitted: new Map() }, "/r", []);
   assert.equal(driver.jobTitle, "Tour Driver");
   // The count in the sentence must equal the Review nodes in the graph.
@@ -94,6 +98,30 @@ const REVIEWS = [
     assert.equal(/Named in \d+ guest reviews/.test(meta.answerFirst), false, `${f} hard-codes a review count`);
     assert.equal(meta.answerFirst.includes("{CREW_REVIEW_COUNT}"), true, `${f} lost its count token`);
   }
+}
+
+// The KTA card scans the inventory holds are stated on the credential, with the scan's own hash; people without a scan
+// get no invented URL (their slot stays open in people.json crewCredentialSlots).
+{
+  const { loadEvidenceLedger } = await import("../lib/evidence-ledger.mjs");
+  const ledger = await loadEvidenceLedger(ROOT);
+  const roster = JSON.parse(await readFile(path.join(ROOT, "1-knowledge-and-evidence-core/people-and-crew/people.json"), "utf8")).crew.roster;
+  let withScan = 0;
+  for (const m of roster) {
+    const graph = JSON.parse(await readFile(path.join(ROOT, `5-experience-engine/json-ld/pages/why-jvto__our-team__${m.code}.schema-output.json`), "utf8")).json_ld["@graph"];
+    const person = graph.find((n) => n["@id"].endsWith("#person"));
+    const kta = person.hasCredential.find((c) => c.identifier?.propertyID === "KTA");
+    const scan = ledger.get(`kta-${m.code}`);
+    if (scan) {
+      withScan += 1;
+      assert.equal(kta.url, scan.imageUrl, `${m.code}: KTA credential links its scan`);
+      assert.equal(kta.additionalProperty.value, scan.sha256, `${m.code}: scan hash is the inventory's`);
+    } else {
+      assert.equal(kta.url, undefined, `${m.code}: no scan in the inventory, so no url is invented`);
+    }
+    for (const r of person.review ?? []) if (r.image) assert.match(r.image.contentUrl, /^https:\/\//, `${m.code}: review photo is absolute`);
+  }
+  assert.equal(withScan, 5, "five crew KTA scans are in the inventory today");
 }
 
 console.log("crew-profile-graph.test.mjs: all assertions passed");

@@ -78,11 +78,18 @@ export async function buildHomeOrganizationExtras(root) {
   };
 }
 
-/** WebPage properties for the homepage: its language and the structured parts of it that exist as graph nodes. */
-export function buildHomeWebPageExtras(pageUrl) {
+/**
+ * WebPage properties for the homepage: its language, the structured parts of it that exist as graph nodes, the date
+ * the owner last reviewed it, and the photo it shows beside the doctor section (caption, hash and verified date come
+ * from the evidence ledger, so the picture is stated in the graph exactly as the inventory records it).
+ */
+export function buildHomeWebPageExtras(pageUrl, { source, ledger } = {}) {
+  const ijen = source?.content?.payload?.sections?.find((s) => s.id === "ijen-medical");
+  const photos = (ijen?.photoSlugs ?? []).map((slug) => ledger?.imageObject(slug)).filter(Boolean);
   return {
     inLanguage: "en",
+    ...(source?.meta?.lastReviewed ? { lastReviewed: source.meta.lastReviewed } : {}),
+    ...(photos.length ? { associatedMedia: photos } : {}),
     hasPart: [{ "@id": TOUR_LIST_ID }, { "@id": `${pageUrl}#faq` }],
   };
 }
-

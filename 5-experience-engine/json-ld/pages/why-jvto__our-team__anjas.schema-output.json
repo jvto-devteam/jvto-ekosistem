@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-14T05:58:18.329Z",
+  "generated_at": "2026-10-14T16:01:43.879Z",
   "route": "/why-jvto/our-team/anjas",
   "domain": "why-jvto",
   "slug": "our-team/anjas",
@@ -71,37 +71,81 @@
         },
         "employee": [
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person",
+            "@type": "Person",
+            "name": "Anjas",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person",
+            "@type": "Person",
+            "name": "Gufron",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi#person",
+            "@type": "Person",
+            "name": "Rendi",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/boy#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/boy#person",
+            "@type": "Person",
+            "name": "Boy (Ahboy)",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/boy"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person",
+            "@type": "Person",
+            "name": "Kiki",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person",
+            "@type": "Person",
+            "name": "Taufik",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi#person",
+            "@type": "Person",
+            "name": "Fauzi",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person",
+            "@type": "Person",
+            "name": "Fredi",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person",
+            "@type": "Person",
+            "name": "Joyo",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person",
+            "@type": "Person",
+            "name": "Yandi",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/holili#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/holili#person",
+            "@type": "Person",
+            "name": "Holili",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/holili"
           }
         ],
         "numberOfEmployees": {
@@ -295,6 +339,7 @@
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person",
         "@type": "Person",
         "name": "Anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas",
         "jobTitle": "Tour Guide",
         "worksFor": {
           "@id": "https://javavolcano-touroperator.com/#organization"
@@ -302,9 +347,12 @@
         "image": [
           {
             "@type": "ImageObject",
-            "url": "/uploads/1768270423657-690185912-anjas.png",
+            "url": "https://javavolcano-touroperator.com/uploads/1768270423657-690185912-anjas.png",
             "caption": "JVTO Ijen guide Anjas"
           }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/anjasstywn"
         ],
         "knowsLanguage": [
           "Indonesian",
@@ -316,8 +364,18 @@
           "01:00 crater night ascent",
           "SO2 / gas-mask safety"
         ],
+        "memberOf": {
+          "@id": "https://javavolcano-touroperator.com/entity/#org-hpwki"
+        },
         "hasCredential": [
           {
+            "url": "https://javavolcano-touroperator.com/uploads/1771428583288-513992233-kta_anjas.jpg",
+            "additionalProperty": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "name": "HPWKI licence (KTA) of Anjas. (scan)",
+              "value": "8f34a7ad62425dfa0e591d7cfcddcafae9e444dbc80ac3f3518247203837df72"
+            },
             "@type": "EducationalOccupationalCredential",
             "name": "HPWKI licence KTA-G-2024-006",
             "credentialCategory": "HPWKI licence (KTA)",
@@ -359,6 +417,10 @@
             },
             "datePublished": "2026-08-05",
             "reviewBody": "(Translated by Google) We booked our three-day trip through the agency: a visit to Temack Sewu, Bromo, and then Ijen. Everything went perfectly. I highly recommend requesting Anjas as your guide. He's fantastic. He did everything he could to make our trip as unforgettable as possible.\n\n(Original)\nNous sommes passé par l’agence pour organiser 3 jours : visite de temack sewu, Bromo puis Ijen. Tous s’est très bien passé. Je vous recommande de demander Anjas comme guide. Il est formidable. Il a tout fait pour que notre voyage soit le plus inoubliable possible.",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOQ0D-D35RhhQ2sw3busdGq0ypxbYjv-tC18Te49ZQuiJ04uN20iTtt6PrVDsIkdW0d9KHKu8EKnPiDN3ren89Djzea-eEWJt3rfcJf8MBN_PDqzZa6HRvkgUhkTmYFFnMcGCd5Dyf0-IMv=k-no"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -376,6 +438,10 @@
             },
             "datePublished": "2026-06-05",
             "reviewBody": "It was truly amazing to experience the majestic beauty of Mount Bromo, Mount Ijen, and Madakaripura Waterfall. Despite waking up very early for two consecutive days, it was absolutely worth it. From hiking and sunrise viewing to jeep rides, pony rides, photography, and even hearing the rumbling of Mount Bromo, every moment was unforgettable.\n\nA big thank you to Java Volcano Tour Operator for the excellent arrangements. Special thanks to Anjas, Izu, Andy, and the entire team for their professionalism and hospitality. Thank you for creating such wonderful memories. Highly recommended!👍",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPBuRVEM7j7xC8-YDArjQKyr_Rsu0tn4GdtTVrZWpqXXpEkOfLcxEMc-ccu670l8mmuL85D43MF2oabQ4aeuagtrCTtIYCujX1b0De-Z18aZ8Ad7nuJi0klLYLIufSLdtoGVd0HR5q42Fw=k-no"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -444,6 +510,10 @@
             },
             "datePublished": "2025-08-02",
             "reviewBody": "We joined the Bromo–Ijen–Sewu trip with JVTO, and we were lucky to have Rendi and Anjas as our tour guides. They were absolutely amazing! Both of them were clear with their instructions, helpful throughout the journey, and brought such good vibes to the whole experience.\n\nThey provided strong emotional support and knew exactly how to connect with our young team. Always friendly, patient, and cheerful, they made a physically demanding trip feel a lot more enjoyable.\n\nIf we get the chance to travel with JVTO again, we truly hope Renji and Anjas will be our guides once more. Highly recommended!",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPHiNeGgsEZVE-7-aSHQ5A9PC7P6pp6aqG4ovHDcZaUb0B9paPKMmLi2qbR4Sjd1o7v3aQgC8XVdy_ifg98XxlM3bGu6h0G-2rCV6rf0-yh6YeJnjQEpG5YK67GKFkU7AqlVAGxgq-uSAVI=k-no"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -461,6 +531,10 @@
             },
             "datePublished": "2025-07-27",
             "reviewBody": "One of my best trip ever! Everything was so good, the stays are nice even tho just slept for few hours\\n\\nThank you so much for Anjas and Rendi for taking good care of us , they are professional and knowledgeable. we had so much fun during this trip!\\n\\none disappointed things about the hotel we stay at Bromo, don't have water heater :(",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNKjhX-QSUVPGaFVN-_fZcTU81nC8jg5G_kstoiMZ0IqiTISoRnd3hunAXf9_54a8HFh9efm-DzlsNHUFQ2vIB6f5ie93Tzo6KqUggLA3bwLMmyC6YUIAcTCxrkrK2h2fFfUj2r23f8_nEc=k-no"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -478,6 +552,10 @@
             },
             "datePublished": "2025-07-04",
             "reviewBody": "We joined the volcano tour and had an amazing experience! Our guide, Anjas, was incredibly professional, knowledgeable, and made the whole trip smooth and enjoyable. He also has a great eye for photography and helped us capture some truly stunning photos along the way. Highly recommended for anyone looking for an unforgettable and well-organized adventure!",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMG_xsz4BwvBd062Ka_i2E_FHb5oNVrjVacwIE1yzO-Lyxl5PnU0X_Z3IDn2T4bW3ULVsGWLsp93HKDH3f2wNYLm1tbg4DBZ8pXby8AWvCWYuIrAuKcMYF47RGE6eRNONex9cET6UThN1jq=k-no"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -495,6 +573,10 @@
             },
             "datePublished": "2024-07-03",
             "reviewBody": "We did the 4d3n East Java tour for 11pax! The founder, Sam, was professional and understanding as we had last minute changes due to emergency situation. Communication from pre-trip to actual trip itself was very smooth. Our tour guide Anjas, and our driver Johan were professional, fun and took great care of us :) It was a hassle-free trip for such a big group and definitely value for money. Highly recommend Java Volcano Tour Operator!",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPnGxITM5iZo2q2wq7XO5I713Sb8w_kjRfPkYaM0QKPHzMccVH1lNDdoOvPLnIOixXZCAX4hl6heqK-lKrzbQfjQxxNNPLpNppcgTjLBURh94oJjhwonyYeq_--2RuXsGbynd15=k-no"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -536,7 +618,12 @@
               "worstRating": "1"
             }
           }
-        ]
+        ],
+        "interactionStatistic": {
+          "@type": "InteractionCounter",
+          "interactionType": "https://schema.org/ReviewAction",
+          "userInteractionCount": 12
+        }
       }
     ]
   },

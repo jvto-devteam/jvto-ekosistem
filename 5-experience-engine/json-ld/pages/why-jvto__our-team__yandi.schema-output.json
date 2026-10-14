@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-14T05:58:18.329Z",
+  "generated_at": "2026-10-14T16:01:43.879Z",
   "route": "/why-jvto/our-team/yandi",
   "domain": "why-jvto",
   "slug": "our-team/yandi",
@@ -71,37 +71,81 @@
         },
         "employee": [
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person",
+            "@type": "Person",
+            "name": "Anjas",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person",
+            "@type": "Person",
+            "name": "Gufron",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi#person",
+            "@type": "Person",
+            "name": "Rendi",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/boy#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/boy#person",
+            "@type": "Person",
+            "name": "Boy (Ahboy)",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/boy"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person",
+            "@type": "Person",
+            "name": "Kiki",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person",
+            "@type": "Person",
+            "name": "Taufik",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi#person",
+            "@type": "Person",
+            "name": "Fauzi",
+            "jobTitle": "Tour Guide",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/fauzi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person",
+            "@type": "Person",
+            "name": "Fredi",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person",
+            "@type": "Person",
+            "name": "Joyo",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person",
+            "@type": "Person",
+            "name": "Yandi",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi"
           },
           {
-            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/holili#person"
+            "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/holili#person",
+            "@type": "Person",
+            "name": "Holili",
+            "jobTitle": "Tour Driver",
+            "url": "https://javavolcano-touroperator.com/why-jvto/our-team/holili"
           }
         ],
         "numberOfEmployees": {
@@ -295,6 +339,7 @@
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person",
         "@type": "Person",
         "name": "Yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi",
         "jobTitle": "Tour Driver",
         "worksFor": {
           "@id": "https://javavolcano-touroperator.com/#organization"
@@ -302,9 +347,12 @@
         "image": [
           {
             "@type": "ImageObject",
-            "url": "/uploads/1768270364125-144711646-yandi.png",
+            "url": "https://javavolcano-touroperator.com/uploads/1768270364125-144711646-yandi.png",
             "caption": "JVTO driver Yandi"
           }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/yendi.juned"
         ],
         "knowsLanguage": [
           "Indonesian",
@@ -314,6 +362,9 @@
           "pre-tour briefings",
           "family-friendly driving"
         ],
+        "memberOf": {
+          "@id": "https://javavolcano-touroperator.com/entity/#org-hpwki"
+        },
         "hasCredential": [
           {
             "@type": "EducationalOccupationalCredential",
@@ -340,6 +391,11 @@
             },
             "datePublished": "2026-10-14",
             "reviewBody": "We booked the 3D2N tour from Surabaya to Bali and it was truly an unforgettable experience. Madakaripura waterfall was stunning, the sunrise over Mt. Bromo felt unreal, and the trek to Ijen was such an adventure. The accommodation was comfortable and everyone along the was very friendly.\n\nKiki was an amazing guide; he took us to spots where there were fewer crowds, snapped some awesome pictures for us, and gave us tips for the rest of our time in Indonesia and Southeast Asia. And we had a great driver in Yandi, we felt very comfortable the whole time with him behind the wheel. We also booked a transfer to Ubud which was nice and convenient, a porter took us across the ferry to bali and our driver was there waiting for us on the other side. Didn’t catch his name but he was very friendly and gave us advice on what to do near our hotel in Ubud.\n\nThis was a very well organized tour and I would absolutely recommend JVTO to anyone considering coming to East Java.",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc4bRzeNc-oyFeCQE5l59pfGTazW0Dkih6c92gjFv2dIPI0IPXZwPxtFCZF2NKcZTF79MYjxSWirwB-b-2xo5ZoKSOcLs2ZJp3oh8XyZTfnPJBnbaE6e7p0LX_KdYZY0DSRbSXeItlJoOg=k-no",
+              "caption": "Blue fire at Ijen"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -544,6 +600,10 @@
             },
             "datePublished": "2025-07-24",
             "reviewBody": "We really loved and were very satisfied with this trip. Throughout the journey, we were well taken care of by Yandi and Kiki, who gave us many helpful suggestions for our itinerary. At Madakaripura, our guide Alim helped us take lots of great photos and videos, which made us really happy.\\n\\nAlthough the weather at Mount Ijen wasn't ideal, the views at Bromo were absolutely stunning, and the waterfall was also incredibly impressive.\\n\\nWe're truly grateful to JVTO for arranging and preparing this trip for us. It was a wonderful and fun experience, and one we'll remember for a long time.",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPLa_pVdAgTEDREWtnzwi55E91nmWJzyqPJY1WlSaKRheezs13aSu9jIcGkEkVSxC0K6aCkMmZ35btvn33VDtmyzGS49RGNPDgZg2NH7fOO2QvvCbzFTGEIw_5nKKkjiPdwsBZ061o6Bvva=k-no"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -646,6 +706,10 @@
             },
             "datePublished": "2023-12-29",
             "reviewBody": "Yandi and Dosi made our 5 Days 4 Nights tour to Ijen, Papuma, Tumpak Sewu, Bromo, and Surabaya truly enjoyable. Highly recommend their services!",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNCZQoENfzNQeFnrsMzZQw-qzyXPU71727ORCS41sRXWYtBAu9IFmdGSd52-TW5FypdIxdjzFq6Vm9mQi7axb0Qpt9GGEG0Tgesu1gXclXyZ2Qiuw1E9id49G4wbc48SlUIylxLpg=k-no"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
@@ -670,7 +734,12 @@
               "worstRating": "1"
             }
           }
-        ]
+        ],
+        "interactionStatistic": {
+          "@type": "InteractionCounter",
+          "interactionType": "https://schema.org/ReviewAction",
+          "userInteractionCount": 20
+        }
       }
     ]
   },

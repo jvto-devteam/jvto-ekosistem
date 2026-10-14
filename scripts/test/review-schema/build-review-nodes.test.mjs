@@ -212,7 +212,7 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
 // none / non-roster / several -> the Organization ---
 {
   const roster = new Set(["yandi", "boy", "taufik"]);
-  const crew = (id) => ({ "@id": `${BASE_URL}/#crew-${id}` });
+  const crew = (id) => ({ "@id": `${BASE_URL}/why-jvto/our-team/${id}#person` });
   const org = { "@id": ORG_ID };
   const base = { ...trustpilotReview, crewCodes: [] };
   const of = (crewCodes) => resolveItemReviewed({ ...base, crewCodes }, { crewRoster: roster });

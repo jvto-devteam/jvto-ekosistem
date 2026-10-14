@@ -1,6 +1,13 @@
 import { ORG_ID } from "./build-organization.mjs";
 import { emitEntity } from "./external-entities.mjs";
 
+const ORIGIN = "https://javavolcano-touroperator.com";
+
+/** Profile photos are stored as site-relative paths; a graph must carry absolute URLs. */
+function absoluteUrl(url) {
+  return typeof url === "string" && url.startsWith("/") ? `${ORIGIN}${url}` : url;
+}
+
 function normalizeImage(image) {
   if (!image) return [];
   if (Array.isArray(image)) {
@@ -8,7 +15,7 @@ function normalizeImage(image) {
       .filter((item) => item?.url || item?.src)
       .map((item) => ({
         "@type": "ImageObject",
-        url: item.url || item.src,
+        url: absoluteUrl(item.url || item.src),
         ...(item.caption || item.alt ? { caption: item.caption || item.alt } : {}),
       }));
   }
@@ -16,7 +23,7 @@ function normalizeImage(image) {
     return [
       {
         "@type": "ImageObject",
-        url: image.url || image.src,
+        url: absoluteUrl(image.url || image.src),
         ...(image.caption || image.alt ? { caption: image.caption || image.alt } : {}),
       },
     ];
@@ -53,9 +60,22 @@ function credentialToSchema(credential, registry, route) {
   };
 }
 
-function ktaToCredential(record, registry, route) {
+/** The KTA card scan, when the inventory holds one for this person (slug kta-<code>): its URL and the scan's own hash. */
+function ktaScan(record, ledger) {
+  const entry = ledger && record?.code ? ledger.get(`kta-${record.code}`) : null;
+  if (!entry?.imageUrl) return {};
+  return {
+    url: entry.imageUrl,
+    ...(entry.sha256
+      ? { additionalProperty: { "@type": "PropertyValue", propertyID: "SHA-256", name: `${entry.caption} (scan)`, value: entry.sha256 } }
+      : {}),
+  };
+}
+
+function ktaToCredential(record, registry, route, ledger) {
   if (!record?.kta?.id) return null;
   return {
+    ...ktaScan(record, ledger),
     "@type": "EducationalOccupationalCredential",
     name: `HPWKI licence ${record.kta.id}`,
     credentialCategory: record.kta.credentialType || "HPWKI licence",
@@ -93,6 +113,13 @@ function subjectToSchema(subject) {
  * belong on the Person node instead, which is the thing being reviewed.
  */
 function crewReviewNodes(code, reviews, baseUrl) {
+  // The guest photo a review carries, stated as the review's image with the label the review page shows.
+  const photoOf = (r) => {
+    const photo = Array.isArray(r.photos?.items) ? r.photos.items.find((p) => p?.thumbnailUrl) : null;
+    return photo
+      ? { "@type": "ImageObject", contentUrl: photo.thumbnailUrl, ...(photo.thumbnailLabel ? { caption: photo.thumbnailLabel } : {}) }
+      : null;
+  };
   if (!code || !Array.isArray(reviews)) return [];
   return reviews
     .filter((r) => Array.isArray(r.crewCodes) && r.crewCodes.includes(code))
@@ -105,6 +132,7 @@ function crewReviewNodes(code, reviews, baseUrl) {
       author: { "@type": "Person", name: r.customerName },
       datePublished: String(r.date).slice(0, 10),
       reviewBody: r.review,
+      ...(photoOf(r) ? { image: photoOf(r) } : {}),
       reviewRating: {
         "@type": "Rating",
         ratingValue: String(r.star ?? 5),
@@ -122,18 +150,18 @@ function displayRole(role) {
   return ROLE_TITLES[String(role).toLowerCase()] ?? role;
 }
 
-export function buildPersonNode(record, pageUrl, registry, route, reviews) {
+export function buildPersonNode(record, pageUrl, registry, route, reviews, { ledger } = {}) {
   if (!record) return null;
 
   const explicitCredentials = (record.hasCredential ?? []).map((c) => credentialToSchema(c, registry, route));
-  const ktaCredential = ktaToCredential(record, registry, route);
+  const ktaCredential = ktaToCredential(record, registry, route, ledger);
   const credentials = ktaCredential ? explicitCredentials.concat(ktaCredential) : explicitCredentials;
   const images = normalizeImage(record.image);
   const aliases = record.alternateNames || record.aliases || [];
   const jobTitle = record.jobTitle || record.roles || displayRole(record.role);
   // Both lists are rendered on the profile ("Working languages", specialties),
-  // so the graph states what the page already shows. Never sameAs: crew social
-  // handles are on the doNotPublish list.
+  // so the graph states what the page already shows. The crew social profiles are
+  // shown on the page on purpose (owner decision 2026-10-14), so they are sameAs.
   const languages = Array.isArray(record.languages) ? record.languages.filter(Boolean) : [];
   const knowsAbout = record.knowsAbout?.length
     ? record.knowsAbout
@@ -141,10 +169,16 @@ export function buildPersonNode(record, pageUrl, registry, route, reviews) {
       ? record.specialties.filter(Boolean)
       : [];
 
+  const reviewNodes = crewReviewNodes(record.code, reviews, ORIGIN);
+  // A crew member is a member of the association that issued their KTA: the same entity the credential
+  // names, stated as a relation and not only inside the credential.
+  const membership = record.kta?.id ? emitEntity(registry, record.kta.issuer || "HPWKI", route) : null;
+
   return {
     "@id": `${pageUrl}#person`,
     "@type": "Person",
     name: record.name,
+    url: pageUrl,
     ...(aliases.length ? { alternateName: aliases } : {}),
     ...(jobTitle ? { jobTitle } : {}),
     // worksFor is the edge that distinguishes an employed crew member from a
@@ -158,15 +192,19 @@ export function buildPersonNode(record, pageUrl, registry, route, reviews) {
     ...(record.sameAs?.length ? { sameAs: record.sameAs } : {}),
     ...(languages.length ? { knowsLanguage: languages } : {}),
     ...(knowsAbout.length ? { knowsAbout } : {}),
+    ...(membership ? { memberOf: membership } : {}),
     ...(credentials.length ? { hasCredential: credentials } : {}),
-    ...(() => {
-      const nodes = crewReviewNodes(
-        record.code,
-        reviews,
-        "https://javavolcano-touroperator.com",
-      );
-      return nodes.length ? { review: nodes } : {};
-    })(),
+    ...(reviewNodes.length
+      ? {
+          review: reviewNodes,
+          // The same count as the Review nodes: a number, not a rating (no per-person aggregateRating).
+          interactionStatistic: {
+            "@type": "InteractionCounter",
+            interactionType: "https://schema.org/ReviewAction",
+            userInteractionCount: reviewNodes.length,
+          },
+        }
+      : {}),
     ...(record.subjectOf?.length ? { subjectOf: record.subjectOf.map(subjectToSchema) } : {}),
   };
 }

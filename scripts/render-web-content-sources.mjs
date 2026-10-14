@@ -2,9 +2,13 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { composeGraph } from "./lib/schema-contract.mjs";
 import { buildOrganizationNode, ORG_ID } from "./lib/build-organization.mjs";
+import { crewPersonSummary, loadCrewSocialLinks } from "./lib/build-crew-graph.mjs";
+import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
 import { buildHomeOrganizationExtras, buildHomeWebPageExtras, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
 import { buildPersonNode } from "./lib/build-person.mjs";
-import { loadExternalEntities } from "./lib/external-entities.mjs";
+import { emitEntity, loadExternalEntities } from "./lib/external-entities.mjs";
+import { loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
+import { buildGuideWebPageExtras } from "./lib/build-guide-schema.mjs";
 import { buildPoliceAuthorityNode, policeAuthorityReference } from "./lib/build-police-authority.mjs";
 import { generateTouristTripSchemaOutputs } from "./generate-tourist-trip-schema.mjs";
 import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
@@ -26,6 +30,11 @@ const SOURCE_DIRS = [
   "1-knowledge-and-evidence-core/home"
 ];
 let peopleCache = null;
+let ledgerCache = null;
+async function getLedger() {
+  ledgerCache ??= await loadEvidenceLedger(ROOT);
+  return ledgerCache;
+}
 
 function routeToOutputBase(route) {
   return route.split("/").filter(Boolean).join("__") || "home";
@@ -155,6 +164,7 @@ async function buildSchemaOutput(source) {
   const nodes = [];
 
   const externalEntities = await loadExternalEntities(ROOT);
+  const ledger = await getLedger();
   const orgNode = await buildOrganizationNode(ROOT, source.route);
   nodes.push(orgNode);
 
@@ -173,9 +183,40 @@ async function buildSchemaOutput(source) {
     isPartOf: { "@id": ORG_ID },
   });
 
+  if (source.route === "/why-jvto/our-team") {
+    // The hub lists the published crew once, here. jvto-web used to assemble this list with /#crew-<code> ids.
+    const crew = ((await loadPeople()).crew?.roster ?? []).filter((m) => m.public !== false && m.rendered !== false);
+    const socialLinks = await loadCrewSocialLinks(ROOT);
+    const listId = `${pageUrl}#crew-index`;
+    const hubPage = nodes.find((n) => n["@id"] === `${pageUrl}#webpage`);
+    hubPage["@type"] = ["WebPage", "CollectionPage"];
+    hubPage.mainEntity = { "@id": listId };
+    nodes.push({
+      "@id": listId,
+      "@type": "ItemList",
+      name: "JVTO guides and drivers",
+      numberOfItems: crew.length,
+      itemListElement: crew.map((member, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: crewPersonSummary(member, socialLinks, { image: true }),
+      })),
+    });
+    // The page says crew licences are verified at the guide association; the association is a node here, and the page points at it.
+    const association = emitEntity(externalEntities, "HPWKI", source.route);
+    if (association?.["@id"]) {
+      hubPage.about = [{ "@id": association["@id"] }];
+    }
+    if (source.meta?.lastReviewed) hubPage.lastReviewed = source.meta.lastReviewed;
+  }
+
+  if (source.route === "/travel-guide/ijen-health-screening") {
+    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildGuideWebPageExtras(source, ledger));
+  }
+
   if (source.route === "/") {
     Object.assign(orgNode, await buildHomeOrganizationExtras(ROOT));
-    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildHomeWebPageExtras(pageUrl));
+    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildHomeWebPageExtras(pageUrl, { source, ledger }));
     nodes.push(await buildTourCatalogNode(ROOT));
   }
 
@@ -202,12 +243,14 @@ async function buildSchemaOutput(source) {
       const candidateSlug = person.id || person.slug || person.code;
       return candidateSlug === teamMatch[1];
     });
+    const socialLinks = (await loadCrewSocialLinks(ROOT)).get(record?.code) ?? [];
     const personNode = buildPersonNode(
-      record,
+      record && socialLinks.length ? { ...record, sameAs: socialLinks } : record,
       pageUrl,
       externalEntities,
       source.route,
       await loadPublishedReviews(),
+      { ledger },
     );
     if (personNode) {
       nodes.push(personNode);
@@ -264,7 +307,9 @@ async function main() {
   const feedRecords = [];
 
   for (const sourceFile of sourceFiles) {
-    const source = resolveCrewTokens(await readJson(sourceFile), await loadPublishedReviews());
+    const publishedReviews = await loadPublishedReviews();
+    const publishedCrew = ((await loadPeople()).crew?.roster ?? []).filter((m) => m.public !== false && m.rendered !== false);
+    const source = resolveCrewEvidence(resolveCrewTokens(await readJson(sourceFile), publishedReviews), publishedReviews, publishedCrew);
     sources.push(source);
     const base = routeToOutputBase(source.route);
     const websiteOutputPath = `5-experience-engine/public-website/pages/${base}.website-output.json`;
