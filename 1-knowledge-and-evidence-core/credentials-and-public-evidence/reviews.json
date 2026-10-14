@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 357,
-  "lastSynced": "2026-10-13",
+  "nextId": 359,
+  "lastSynced": "2026-10-14",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -7273,6 +7273,109 @@
       "crewCodes": [
         "fauzi",
         "fredi"
+      ]
+    },
+    {
+      "id": 357,
+      "platform": "Google",
+      "customerName": "Colin Ranck",
+      "date": "2026-10-14",
+      "star": 5,
+      "review": "We booked the 3D2N tour from Surabaya to Bali and it was truly an unforgettable experience. Madakaripura waterfall was stunning, the sunrise over Mt. Bromo felt unreal, and the trek to Ijen was such an adventure. The accommodation was comfortable and everyone along the was very friendly.\n\nKiki was an amazing guide; he took us to spots where there were fewer crowds, snapped some awesome pictures for us, and gave us tips for the rest of our time in Indonesia and Southeast Asia. And we had a great driver in Yandi, we felt very comfortable the whole time with him behind the wheel. We also booked a transfer to Ubud which was nice and convenient, a porter took us across the ferry to bali and our driver was there waiting for us on the other side. Didn’t catch his name but he was very friendly and gave us advice on what to do near our hotel in Ubud.\n\nThis was a very well organized tour and I would absolutely recommend JVTO to anyone considering coming to East Java.",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-10-14T05:58:17.954Z",
+        "count": 8,
+        "items": [
+          {
+            "id": "AbFvOqloNOTNE2fC3KO34RLScwH82sQ_HGjHmeRz23AJ2KTweZ-mFif0ts6ajcfafG3XwixNJuEOow-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc4bRzeNc-oyFeCQE5l59pfGTazW0Dkih6c92gjFv2dIPI0IPXZwPxtFCZF2NKcZTF79MYjxSWirwB-b-2xo5ZoKSOcLs2ZJp3oh8XyZTfnPJBnbaE6e7p0LX_KdYZY0DSRbSXeItlJoOg=k-no",
+            "thumbnailLabel": "Blue fire at Ijen",
+            "videoUrl": "https://lh3.googleusercontent.com/gpms-cs-s/AM4Q-U8dsT22ZFrXum5l4tOYN3hMxsc1zzUnCb44LMzJiLeUatPWyyoGjM6-GYgShc12RDIKovO6nCbMZGlDardIH9yh7Z050QVXC4Z81bofVe_tj8GdA1CauP_XMtGaXuH7szEWCRJMxMA333M=m18",
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqloNOTNE2fC3KO34RLScwH82sQ_HGjHmeRz23AJ2KTweZ-mFif0ts6ajcfafG3XwixNJuEOow-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfPqLd0TPxXTTfvNxQrfaDYDlUEVy40TkjNE9LVzRDI3NEDSCHg9vCMcxgvLDvwxBnGcmn4ocbbLfszU-0UbaNXdyh0vy3q4kTQBIVHfeY1gu6w8ugp-_rMiqz6SLHOU8vKz51c8OB-KbnA=k-no",
+            "thumbnailLabel": "Madakaripura Waterfall",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqloNOTNE2fC3KO34RLScwH82sQ_HGjHmeRz23AJ2KTweZ-mFif0ts6ajcfafG3XwixNJuEOow-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdFdiAyQmhlgtBAq_7kNoD-jLyZYFRwka_jT3plDns1zZrw6q4gTebYB1N0ECE8nb-slaKt6OcVvz2tHLtHPTFGBjkkb0TZUSppCSwXNrItuQYSqOFLsw6bsnpp-cnbXMaL4Ed9qgYxgAnl=k-no",
+            "thumbnailLabel": "Madakaripura Waterfall",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqloNOTNE2fC3KO34RLScwH82sQ_HGjHmeRz23AJ2KTweZ-mFif0ts6ajcfafG3XwixNJuEOow-4",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLebpX3Bjbb3XFYZzVu29gdmSIHLP2C17FH4l7mKUSRiZz-K0C37zf9A0qO4tfxMOsClgm0nMIHcv-KLpp3QOtFz8ql7r9enF99Bp5tLfnVjQFWrlfZ2u_bwWdKrHxy56Oy-x6B_9psx07Se=k-no",
+            "thumbnailLabel": "Mount Bromo volcano view",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqloNOTNE2fC3KO34RLScwH82sQ_HGjHmeRz23AJ2KTweZ-mFif0ts6ajcfafG3XwixNJuEOow-5",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfok6LcjVmaKfgtXPlLBZB77W01kKSw_bwNfHJrlXHWV1hghdTcPyXyFj9bSCe9zPw9FRkWxYEQ8LqjtBhQuMBONA50wmgoQBjXY9Ss9oWfkHOYLYvCS-9l2MUNQvzHI035Wjft17Cwk99h=k-no",
+            "thumbnailLabel": "Sunrise view of Mount Bromo",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqloNOTNE2fC3KO34RLScwH82sQ_HGjHmeRz23AJ2KTweZ-mFif0ts6ajcfafG3XwixNJuEOow-6",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdgAC63UMenY5qOWp8xpsIf69-oXaJb-CvOLX9JYDhY56i2leMV2yONFZw5NT-odbgH4NFS7mJNjeAF6BY7cLSqB3sDGauiAiqyPYKnu0MwnjfIPezRXRQq9fxJRygSfMkMPRQn5SbAtNi7=k-no",
+            "thumbnailLabel": "Mount Bromo volcanic landscape",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqloNOTNE2fC3KO34RLScwH82sQ_HGjHmeRz23AJ2KTweZ-mFif0ts6ajcfafG3XwixNJuEOow-7",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc1y8tBEu70pVKxs-qBRScDyXJsHM9gk9fzUNHUbmD-DVRUUkJ0IypbvnNt_f_FvMLnSSEEjZF5nKvq2arTOq-WfwD1FD1P03b2eF_lDJ9629a3IP0ZlwoEUN0OAQsRLm2nsaVfReaiWoeF=k-no",
+            "thumbnailLabel": "Ijen crater",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqloNOTNE2fC3KO34RLScwH82sQ_HGjHmeRz23AJ2KTweZ-mFif0ts6ajcfafG3XwixNJuEOow-8",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLe67iSbN6b4e3-AE7F18BzbDGxcC_p1BebPVQRrKgeSjHNwVNZ82FC1mPxHawo4UePghEbp95zPV1SahOwwpb6l6rJ2sPwjvorYNPMhWcWqa2jUF_0P-f15q8qohSu3aEnrmFxHHoq0q5UD=k-no",
+            "thumbnailLabel": "Night hiking with headlamps",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT25wSFltTXlaR2hRYkRKdWRUSmhVeTF3TjJoUFgyYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqloNOTNE2fC3KO34RLScwH82sQ_HGjHmeRz23AJ2KTweZ-mFif0ts6ajcfafG3XwixNJuEOow",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "yandi",
+        "kiki"
+      ]
+    },
+    {
+      "id": 358,
+      "platform": "Google",
+      "customerName": "Adu Marcel",
+      "date": "2026-10-13",
+      "star": 5,
+      "review": "We had a great time on our Java tour! Our guide was friendly, attentive, and proactive throughout the day, and he even took some great photos of us. He really helped make the experience special. As a bonus, when we found out Ijen was closed because of a fire, Fauzi and the team were quick to suggest alternatives and arrange other places for us to visit. We ended up going to the waterfalls, which were beautiful and made for a really fun day. Thanks for being so flexible and helping us make the most of our time in Java!",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT21KcFVHOXdlR2d4YW01emJraFhMVWN0Y3padFdtYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOql33tgCpkDVfUQ07JeD9_cMkoCFyVkTXQC8iIgTlpFpKPmWT-7iZoxYzYiKjpGpCnBW7TGlng",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "fauzi"
       ]
     }
   ]
