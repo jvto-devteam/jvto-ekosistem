@@ -1,0 +1,88 @@
+import { readFile, readdir } from "node:fs/promises";
+import path from "node:path";
+
+const ORIGIN = "https://javavolcano-touroperator.com";
+const PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
+const DESTINATIONS_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
+const ORGANIZATION_PATH = "1-knowledge-and-evidence-core/organization-identity/organization.json";
+
+export const TOUR_LIST_ID = `${ORIGIN}/#tour-list`;
+
+async function readJson(root, relativePath) {
+  return JSON.parse(await readFile(path.join(root, relativePath), "utf8"));
+}
+
+async function listFiles(root, dir, suffix) {
+  const entries = await readdir(path.join(root, dir));
+  return entries.filter((name) => name.endsWith(suffix)).sort();
+}
+
+/**
+ * The tour catalogue as the homepage sells it: one ItemList of every published package. Each item carries the
+ * same @id, name and from-price as that package's own page (they are read from the same product contract), so an
+ * AI engine that meets the package here and on its page sees one entity, not two. Items are nested objects, not
+ * bare {"@id"} references: the package nodes live on other pages and this graph must stand on its own.
+ */
+export async function buildTourCatalogNode(root) {
+  const files = await listFiles(root, PRODUCTS_DIR, ".product-contract.json");
+  const items = [];
+  for (const file of files) {
+    const contract = await readJson(root, `${PRODUCTS_DIR}/${file}`);
+    const aggregate = contract.offers?.aggregateOffer;
+    if (!contract.name || !contract.slug || aggregate?.lowPrice === undefined) continue;
+    items.push({
+      "@id": `${ORIGIN}/${contract.slug}#tour`,
+      "@type": "TouristTrip",
+      name: contract.name,
+      url: `${ORIGIN}/${contract.slug}`,
+      duration: `P${contract.itineraryDays?.length ?? contract.duration?.days}D`,
+      ...(contract.originCity ? { tripOrigin: { "@type": "Place", name: contract.originCity } } : {}),
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: contract.offers.currency ?? "IDR",
+        lowPrice: aggregate.lowPrice,
+        ...(aggregate.highPrice !== undefined ? { highPrice: aggregate.highPrice } : {}),
+      },
+    });
+  }
+  return {
+    "@id": TOUR_LIST_ID,
+    "@type": "ItemList",
+    name: "JVTO private tour packages",
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, item })),
+  };
+}
+
+/** Organization properties for the homepage, taken from data the repo already holds. */
+export async function buildHomeOrganizationExtras(root) {
+  const organization = await readJson(root, ORGANIZATION_PATH);
+  const destinationFiles = await listFiles(root, DESTINATIONS_DIR, ".content.json");
+  const destinationNames = [];
+  for (const file of destinationFiles) {
+    const destination = await readJson(root, `${DESTINATIONS_DIR}/${file}`);
+    if (destination.name) destinationNames.push(destination.name);
+  }
+  return {
+    hasOfferCatalog: { "@id": TOUR_LIST_ID },
+    ...(organization.identifiers?.length
+      ? {
+          identifier: organization.identifiers.map((entry) => ({
+            "@type": "PropertyValue",
+            propertyID: entry.type,
+            value: entry.value,
+          })),
+        }
+      : {}),
+    ...(destinationNames.length ? { knowsAbout: destinationNames } : {}),
+  };
+}
+
+/** WebPage properties for the homepage: its language and the structured parts of it that exist as graph nodes. */
+export function buildHomeWebPageExtras(pageUrl) {
+  return {
+    inLanguage: "en",
+    hasPart: [{ "@id": TOUR_LIST_ID }, { "@id": `${pageUrl}#faq` }],
+  };
+}
+

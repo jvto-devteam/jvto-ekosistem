@@ -39,11 +39,11 @@
     "home": {
       "enforcement": "ekosistem-artifact",
       "routeCount": 1,
-      "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "requiredTypes": ["WebPage", "FAQPage", "ItemList", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
-      "singletonTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "singletonTypes": ["WebPage", "FAQPage", "ItemList", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
-      "requiredIdFragments": ["#webpage", "#faq", "#organization"],
+      "requiredIdFragments": ["#webpage", "#faq", "#tour-list", "#organization"],
       "webAssembledTypes": {
         "sampledRoute": "/",
         "types": ["BreadcrumbList", "DefinedTerm", "GovernmentService", "Person", "Physician", "Service", "WebApplication", "WebSite"]

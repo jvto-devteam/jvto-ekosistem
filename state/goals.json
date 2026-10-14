@@ -58,6 +58,14 @@
       "undo": "Edit the section in home/index.source.json and the guard together."
     },
     {
+      "id": "home-word-budget-source-only",
+      "date": "2026-10-14",
+      "decision": "The homepage text budget is measured on the source, not the rendered page: the active non-reviews sections plus the FAQ in home/index.source.json stay at or below 830 words, and licen*/verif* wording at or below 9 mentions. The reviews section (587 words, kept as live) and the 10 tour cards (data from product contracts, the main sales surface) are excluded. The earlier target of under 1,200 words on the rendered page is dropped.",
+      "why": "Owner 2026-10-14: the 10 tour cards stay, and reviews stay as live. With both fixed, 1,200 needed the editable source to fall to about 130 words, which is not possible (the Ijen section alone is 168 and is test-guarded).",
+      "evidence": "[terukur] source text 899 to 829 words; live HTML main 1,968 to 1,898 words (commit 6ad56390, deploy run 38580002448, parity 55/57); licen*/verif* 14 to 9 in the source. Guard: home-source-integrity.test.mjs (text budget block).",
+      "undo": "Change the two numbers in the guard and the source together."
+    },
+    {
       "id": "sprin-no-end-date-in-force",
       "date": "2026-10-14",
       "decision": "A police Sprin carries no end date and stays in force until a newer Sprin replaces it. Sprin/4954/XI/2020 (issued 2020-11-13, Polres Bondowoso) therefore supports saying the founder is an active Tourist Police (POLPAR) officer, and public wording cites the instrument and its issue date. If a newer Sprin is ever issued, the wording and the date change.",
@@ -94,7 +102,7 @@
       "date": "2026-10-12",
       "decision": "The homepage storyline is authored in jvto-ekosistem: the ordered list of section ids, and whether each is active, is a layout field in 1-knowledge-and-evidence-core/home/index.source.json. jvto-web page.tsx renders sections in that order and holds no copy of its own. A legitimacy claim (licence, police, NIB, verification) has one home section; the hero carries one line and other sections link to it.",
       "why": "Section order lived in web code and the legitimacy claim was repeated 12-18 times across 10 sections, so nobody decided the story. Decision web-renders-never-authors already says ekosistem authors visitor-visible content; order and presence of sections is content.",
-      "evidence": "[terukur] baseline 2026-10-11: homepage 2,377 words, reviews 551 and FAQ 473 words; 12 'police', 11 'licen*', 15 'verif*' mentions. Target (to be measured): under 1,200 words, legitimacy claim at most 3 times. homepage-answer-block-restored still holds: the hero renders no answer block.",
+      "evidence": "[terukur] baseline 2026-10-11: homepage 2,377 words, reviews 551 and FAQ 473 words; 12 'police', 11 'licen*', 15 'verif*' mentions. The first target (under 1,200 words, legitimacy claim at most 3 times) was replaced 2026-10-14 by decision home-word-budget-source-only. homepage-answer-block-restored still holds: the hero renders no answer block.",
       "undo": "Remove the layout field and let page.tsx order sections again; the Session 1 commits are separate for EKO and WEB, so each can be reverted alone."
     },
     {

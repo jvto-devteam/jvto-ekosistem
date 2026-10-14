@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { composeGraph } from "./lib/schema-contract.mjs";
 import { buildOrganizationNode, ORG_ID } from "./lib/build-organization.mjs";
+import { buildHomeOrganizationExtras, buildHomeWebPageExtras, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
 import { buildPersonNode } from "./lib/build-person.mjs";
 import { loadExternalEntities } from "./lib/external-entities.mjs";
 import { buildPoliceAuthorityNode, policeAuthorityReference } from "./lib/build-police-authority.mjs";
@@ -171,6 +172,12 @@ async function buildSchemaOutput(source) {
     url: pageUrl,
     isPartOf: { "@id": ORG_ID },
   });
+
+  if (source.route === "/") {
+    Object.assign(orgNode, await buildHomeOrganizationExtras(ROOT));
+    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildHomeWebPageExtras(pageUrl));
+    nodes.push(await buildTourCatalogNode(ROOT));
+  }
 
   const faq = normalizeFaqForOutput(source.faq, source.content);
   if (faq) {

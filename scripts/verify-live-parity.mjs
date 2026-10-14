@@ -36,7 +36,23 @@ const allow = existsSync(path.join(root, "scripts/verify-live-parity.allow.json"
   ? readJson("scripts/verify-live-parity.allow.json")
   : {};
 
+// The homepage prints no answerFirst (decision homepage-answer-block-restored), so its parity check is the text
+// the layout does print: the heading of every active section and every FAQ question, read from the source.
+function homeExpectations() {
+  const payload = readJson("1-knowledge-and-evidence-core/home/index.source.json").content.payload;
+  const out = [];
+  for (const { id, active } of payload.layout) {
+    if (!active) continue;
+    const heading = payload.sections.find((s) => s.id === id)?.heading;
+    if (heading) out.push({ label: `heading ${id}`, needle: squash(heading) });
+  }
+  const faq = readJson("1-knowledge-and-evidence-core/home/index.source.json").faq.payload.items;
+  faq.forEach((item, i) => out.push({ label: `faq question ${i + 1}`, needle: squash(item.question) }));
+  return out;
+}
+
 function expectationsFor(entry) {
+  if (entry.route === "/") return homeExpectations();
   const out = [];
   const outputPath = path.join(root, entry.websiteOutput ?? "");
   if (entry.websiteOutput && existsSync(outputPath)) {
