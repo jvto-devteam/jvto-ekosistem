@@ -40,15 +40,11 @@ const text = JSON.stringify(crew);
   assert.equal(crew.reviewsLink?.href, "/why-jvto/reviews", "reviews link must point at the review index");
 }
 
-// Matching rule executed by jvto-web: only reviews that name a published crew member, five stars, a mix of platforms.
+// Owner decision 2026-10-14: the homepage crew section shows no review text. Matched reviews live on a separate
+// page; the homepage only counts them (tokens) and links there.
 {
-  const pick = crew.reviewPick;
-  assert.ok(pick, "crew.reviewPick is required");
-  assert.equal(pick.requireCrewNamed, true, "pick only reviews that name a crew member");
-  assert.equal(pick.minStar, 5);
-  assert.ok(Number.isInteger(pick.maxItems) && pick.maxItems >= 3 && pick.maxItems <= 4, "3 or 4 reviews: the section must stay short");
-  assert.equal(pick.mixPlatforms, true);
-  assert.equal(crew.guestNameFormat, "firstNameInitial", "guest names are shown as first name and initial");
+  assert.equal(crew.reviewPick, undefined, "crew must not carry reviewPick: no review text on the homepage crew section");
+  assert.equal(crew.guestNameFormat, undefined, "crew must not carry a guest name format: no guest names on the homepage crew section");
 }
 
 // Unpublished crew never become visible through this section: the roster flag is the gate.

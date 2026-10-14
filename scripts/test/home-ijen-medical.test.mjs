@@ -48,6 +48,13 @@ const text = JSON.stringify(medical);
   }
 }
 
+// Compact: the section is a summary, the full process is on the guide page it links to.
+{
+  const words = (s) => String(s).split(" ").filter(Boolean).length;
+  const total = [medical.heading, medical.body, medical.officeLine, medical.outcomeLine, medical.doctorLine, medical.masksLine, medical.limitLine, medical.cta?.label].reduce((n, s) => n + words(s), 0);
+  assert.ok(total <= 115, "ijen-medical is " + total + " words; keep it to 115 or fewer");
+}
+
 // The link and the photos must resolve.
 {
   assert.equal(medical.cta?.href, "/travel-guide/ijen-health-screening", "cta must point at the full guide");

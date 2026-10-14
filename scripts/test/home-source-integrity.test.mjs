@@ -29,16 +29,16 @@ const faqItems = home.faq.payload.items;
   }
 }
 
-// Approved order (plan 2026-10-13): one purpose per section. Reviews are merged into the crew section, so
-// the generic reviews section stays in the source but inactive until jvto-web stops reading it.
+// Approved order (plan 2026-10-13, amended by the owner 2026-10-14): one purpose per section. Guest reviews
+// stay on the homepage in their own section after the credentials; the crew section shows no reviews.
 {
   const active = payload.layout.filter((entry) => entry.active).map((entry) => entry.id);
   assert.deepEqual(
     active,
-    ["hero", "tours", "destinations", "volcano-status", "ijen-medical", "crew", "trust-verification", "story-teaser", "faq", "cta"],
+    ["hero", "tours", "destinations", "volcano-status", "ijen-medical", "crew", "trust-verification", "reviews", "story-teaser", "faq", "cta"],
     `active layout order changed: ${active.join(", ")}`,
   );
-  assert.equal(payload.layout.find((entry) => entry.id === "reviews")?.active, false, "reviews are shown inside the crew section");
+  assert.equal(payload.layout.find((entry) => entry.id === "differentiators")?.active, false, "differentiators stay off");
 }
 
 // Volcano status: the numbers come from the daily feed in jvto-web, so the source holds only labels and the
