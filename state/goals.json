@@ -50,6 +50,14 @@
   },
   "decisions": [
     {
+      "id": "booking-sync-disabled",
+      "date": "2026-10-14",
+      "decision": "The GitHub workflow 'Sync Booking Data' (daily 01:00 UTC cron and repository_dispatch booking-changed) is disabled. The code (scripts/sync-booking-data.mjs, scripts/lib/booking-sync, run-generators.mjs, tests, archive snapshots) stays in the repo.",
+      "why": "Owner decision 2026-10-14: booking data has nothing to do with the website. Measured the same day, two independent rounds: no file the sync writes (3-booking-and-journey-core, 4-operations-core/*customer-portal*, 5-experience-engine/guest-portal, customer-portal-faq-packing-feed, customer-portal-itinerary-records) is read by jvto-web (the only hits in src are two comments) or by any EKO render, llms or deploy script, and none is in the server.mjs PUBLIC_FILE_ALLOWLIST. Its commits raced with owner pushes three times in one session and regenerated schema outputs with timestamp-only diffs.",
+      "evidence": "[terukur] gh workflow list shows disabled_manually; grep over both repos; deploy-vps.yml paths-ignore already treats these paths as non-website. Not measured: consumers outside these two repos (new-backoffice, jvto-ops, an authenticated /api/file caller). If one exists, its copy of booking data stops updating.",
+      "undo": "gh workflow enable 'Sync Booking Data' (the next scheduled run catches up from the upstream API)."
+    },
+    {
       "id": "crew-permanent-proof-from-reviews",
       "date": "2026-10-13",
       "decision": "All JVTO guides and drivers are permanent JVTO staff, not freelancers. The homepage says so plainly and proves it with what guests say (how many reviews name each crew member and the year range, derived from the reviews corpus), not with KTA numbers or card scans. KTA is HPWKI membership and appears once, as membership. Amended by the owner 2026-10-14: the crew section shows no review text (matched reviews go on a separate page, linked from the section), and the generic guest-reviews section is back on the homepage after the credentials (up to 4 reviews). The homepage also carries a live volcano-status section (feed from jvto-web, JVTO's operating decision labelled apart from the PVMBG level) and a compact Ijen Medical section (about 110 words) limited to claims the sources and earlier decisions allow.",

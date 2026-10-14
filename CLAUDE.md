@@ -75,7 +75,7 @@ reload). See the Workflows section below for the two-edit rule.
 
 | Script | Upstream | Writes |
 |---|---|---|
-| `sync-booking-data.mjs` | new-backoffice booking-overview API + legacy booking details | `archive/*-snapshot`, cores 2–5 via `run-generators.mjs` |
+| `sync-booking-data.mjs` (workflow DISABLED 2026-10-14, decision `booking-sync-disabled`) | new-backoffice booking-overview API + legacy booking details | `archive/*-snapshot`, cores 2–5 via `run-generators.mjs` |
 | `sync-google-reviews.mjs` | Google Business Profile API | `reviews.json` + `review-platforms.json`, then workflow re-renders |
 | `verify-evidence-hashes.mjs` | jvto-web checkout at `JVTO_WEB_PATH` | with `--write`, stamps verified hashes into `verify-jvto-assets-inventory.json` and related evidence files |
 
