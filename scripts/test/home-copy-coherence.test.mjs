@@ -76,14 +76,17 @@ const platforms = readJson(`${core1}/credentials-and-public-evidence/review-plat
   assert.ok(section("differentiators").heading.includes("JVTO"), "differentiators heading names JVTO");
 }
 
-// 5. Reviews: the title names the platforms the review profiles file lists, nothing else.
+// 5. Reviews: a short, general title. No platform names (the platforms are named where they are measured: hero proof
+// line, the review index), no typed number, and the claim is one the section can keep: the words are the guests' own,
+// each linked to the original.
 {
   const reviews = section("reviews");
-  for (const name of ["Google", "Trustpilot", "TripAdvisor"]) {
-    assert.ok(reviews.heading.includes(name), `reviews heading names ${name}`);
-    assert.ok(platforms.some((p) => p.startsWith(name)), `${name} is not in review-platforms.json`);
+  for (const name of platforms.map((p) => p.split(" ")[0])) {
+    assert.ok(!JSON.stringify(reviews).includes(name), `reviews section must not name a platform: ${name}`);
   }
+  assert.ok(reviews.heading.split(" ").length <= 6, `reviews heading is ${reviews.heading.split(" ").length} words; keep it to 6 or fewer`);
   assert.ok(!/[0-9]/.test(reviews.heading), "no typed number in the reviews heading");
+  assert.ok(/original/i.test(reviews.description), "the description says each review links to the original");
 }
 
 // 6. The founder section points at what the page proves: crew, Ijen screening, published policies.

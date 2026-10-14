@@ -72,7 +72,8 @@ const faqItems = home.faq.payload.items;
     assert.ok(s?.eyebrow && s?.heading, `section ${id}: eyebrow and heading are required`);
   }
   assert.ok(section("reviews").ctaLabel, "reviews section needs the label of its Google reviews button");
-  assert.equal(section("reviews").ctaPlatform, "Google Maps", "the reviews button reads its URL from review-platforms.json");
+  assert.equal(section("reviews").ctaHref, "/why-jvto/reviews", "the reviews button leads to the site's review index, which links every original profile");
+  assert.equal(section("reviews").ctaPlatform, undefined, "the reviews title and button stay general: no single platform is named");
   assert.ok(Number.isInteger(section("reviews").maxItems) && section("reviews").maxItems <= 4, "reviews.maxItems must be 4 or fewer");
   assert.ok(section("tours").ctaLabel && section("tours").ctaHref, "tours section needs its 'all tours' link");
 }

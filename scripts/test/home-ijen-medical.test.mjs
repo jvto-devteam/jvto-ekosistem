@@ -35,6 +35,7 @@ const str = people.medicalPartner.credentials.str;
   assert.ok(medical.answer.includes(`STR ${str}`), `the lead gives the doctor's registration number: STR ${str}`);
   assert.ok(medical.answer.includes(people.medicalPartner.name), `the doctor is named exactly as people.json: ${people.medicalPartner.name}`);
   assert.ok(/every guest/i.test(medical.answer), "the lead says the certificate is for every guest");
+  assert.ok(/private JVTO Ijen tour/i.test(medical.answer), "the lead ties the screening to the page's H1: private JVTO Ijen tours");
   assert.ok(/reported by TIMES Indonesia/.test(medical.answer), "SE.35 is press-sourced: say 'reported by TIMES Indonesia', never that JVTO holds the document");
   assert.ok(/not a guarantee/i.test(medical.answer), "state the limit in the lead: a pre-hike assessment, not a guarantee");
   assert.ok(!/(^| )we |(^| )our (own )?doctor/i.test(medical.answer.replace(/Our Ijen packages/g, "")), "keep the lead in the third person: the doctor is a medical partner, not an employee");
@@ -64,6 +65,9 @@ const str = people.medicalPartner.credentials.str;
   assert.deepEqual(labels, ["Doctor", "Where and when", "Checked", "Result", "Included"], `fact rows: ${labels.join(", ")}`);
   const row = (label) => medical.facts.find((f) => f.label === label).value;
   assert.ok(/general practitioner/i.test(row("Doctor")) && /SatuSehat/.test(row("Doctor")) && /SHA-256/.test(row("Doctor")), "Doctor row: role, Kemenkes SatuSehat registry, hashed SIP");
+  // Trust: say what the relationship is. people.json records a medical-screening partner who is not an employee.
+  assert.equal(people.medicalPartner.relationship, "medical-screening-coordination");
+  assert.ok(/medical partner/i.test(row("Doctor")) && /not (JVTO )?staff/i.test(row("Doctor")), "Doctor row states the relationship plainly: JVTO's medical partner, not staff");
   assert.ok(/evening before/i.test(row("Where and when")) && /JVTO office/.test(row("Where and when")), "Where and when: the hotel the evening before, the JVTO office for guests outside package hotels");
   for (const vital of workflow.vitalsMentioned) {
     assert.ok(new RegExp(vital.replace("SpO2", "SpO").replace("heart rate", "pulse"), "i").test(row("Checked")), `Checked row must name: ${vital}`);
@@ -104,6 +108,10 @@ const str = people.medicalPartner.credentials.str;
   assert.ok(medical.cta?.label, "cta label is required");
   assert.ok(Array.isArray(medical.photoSlugs) && medical.photoSlugs.length >= 1 && medical.photoSlugs.length <= 2, "one or two photo slugs");
   for (const slug of medical.photoSlugs) assert.ok(inventory.includes(slug), `photo slug ${slug} is not in verify-jvto-assets-inventory.json`);
+  // Experience: the photo shows the physician at work (screeningInPractice), and its caption lives only in the inventory.
+  const inPractice = people.medicalPartner.evidence.assetSlugs.screeningInPractice;
+  for (const slug of medical.photoSlugs) assert.ok(inPractice.includes(slug), `photo ${slug} must be one where the physician is visible (screeningInPractice)`);
+  assert.equal(medical.photoCaption, undefined, "the caption is read from the assets inventory by slug; do not copy it here");
 }
 
 // One claim, one home: the section owns the Ijen question, so the homepage FAQ must not ask it again.
