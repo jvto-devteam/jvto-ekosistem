@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-logistics-v1",
-  "generated_at": "2026-10-13T07:10:00.992Z",
+  "generated_at": "2026-10-14T05:31:59.793Z",
   "privacy": "Logistics values are operational booking fields. Customer identity and portal access slugs are excluded.",
-  "record_count": 51,
+  "record_count": 52,
   "records": [
     {
       "booking_id": 3426,
@@ -672,8 +672,8 @@
       "travel_date_end": "2026-10-28",
       "total_pax": 2,
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": null,
+        "pickup": "Surabaya Hotel  DoubleTree by Hilton Surabaya",
+        "pickup_time": "11:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -687,8 +687,8 @@
       "travel_date_end": "2026-10-23",
       "total_pax": 2,
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": null,
+        "pickup": "Surabaya Hotel  Hotel Majapahit Surabaya Mgallery",
+        "pickup_time": "10:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -750,6 +750,21 @@
         "pickup": "NORTHWEST CENTRAL",
         "pickup_time": "11:00:00",
         "drop": "Airbnb villa",
+        "drop_time": null,
+        "special_requirements_present": false
+      }
+    },
+    {
+      "booking_id": 3898,
+      "booking_ref": "JVTO-3898",
+      "status": "booked",
+      "travel_date_start": "2026-10-26",
+      "travel_date_end": "2026-10-29",
+      "total_pax": 2,
+      "logistics": {
+        "pickup": "Surabaya Train Station Gubeng Station Sancaka 84",
+        "pickup_time": "10:47:00",
+        "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
       }

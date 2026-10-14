@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-booking/customer-portal-booking-details-v1",
-  "generated_at": "2026-10-13T07:10:00.991Z",
+  "generated_at": "2026-10-14T05:31:59.791Z",
   "privacy": "No customer names, contact details, portal slugs, payment links, media links, payment references, or uploaded proof URLs are stored.",
-  "record_count": 51,
+  "record_count": 52,
   "records": [
     {
       "booking_id": 3426,
@@ -1177,12 +1177,12 @@
         "grand_total": 17200000,
         "total_addons": 1000000,
         "dp_amount": 3440000,
-        "balance": 13760000,
-        "paid_amount": 3440000,
+        "balance": 0,
+        "paid_amount": 17200000,
         "due_date": "2026-09-09 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -1192,6 +1192,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-09-08 18:38:47",
+            "reference_present": true
+          },
+          {
+            "id": 1015,
+            "nominal": 12760000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-14 00:24:45",
+            "reference_present": true
+          },
+          {
+            "id": 1016,
+            "nominal": 1000000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-14 00:24:49",
             "reference_present": true
           }
         ]
@@ -2259,8 +2275,8 @@
         "xs": 0,
         "s": 0,
         "m": 0,
-        "l": 0,
-        "xl": 0,
+        "l": 1,
+        "xl": 1,
         "xxl": 0
       },
       "addons": [
@@ -2329,7 +2345,7 @@
       "tshirt_sizes": {
         "xs": 0,
         "s": 0,
-        "m": 0,
+        "m": 2,
         "l": 0,
         "xl": 0,
         "xxl": 0
@@ -2543,6 +2559,53 @@
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": []
+      }
+    },
+    {
+      "booking_id": 3898,
+      "booking_ref": "JVTO-3898",
+      "booking_code": "JVR/048/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "product": {
+        "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+        "duration": "4D 3N",
+        "travel_date_start": "2026-10-26",
+        "travel_date_end": "2026-10-29",
+        "total_pax": 2
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "addons": [],
+      "finance": {
+        "grand_total": 9100000,
+        "total_addons": 0,
+        "dp_amount": 9100000,
+        "balance": 7280000,
+        "paid_amount": 1820000,
+        "due_date": "2026-10-14 00:00:00",
+        "initial_payment_method": "cc",
+        "balance_payment_method": "cash",
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 1014,
+            "nominal": 1820000,
+            "description": "Down Payment",
+            "method": "Bank Transfer",
+            "created_at": "2026-10-13 19:37:10",
+            "reference_present": true
+          }
+        ]
       }
     },
     {

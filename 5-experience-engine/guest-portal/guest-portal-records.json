@@ -2923,14 +2923,14 @@
       ],
       "payment": {
         "invoiceTotal": 17200000,
-        "paid": 3440000,
-        "balance": 13760000
+        "paid": 17200000,
+        "balance": 0
       },
       "readiness": {
         "hasPickup": true,
         "hasDropoff": false,
         "hasHotels": true,
-        "balanceStatus": "balance_due"
+        "balanceStatus": "settled"
       }
     },
     {
@@ -5832,12 +5832,12 @@
         "days": "Sat - Wed"
       },
       "pickup": {
-        "meetingPoint": "",
+        "meetingPoint": "Surabaya Hotel",
         "arrival": null,
-        "value": null,
-        "time": "07:00",
-        "text": "  ",
-        "complete": false
+        "value": "DoubleTree by Hilton Surabaya",
+        "time": "11:00",
+        "text": "Surabaya Hotel  DoubleTree by Hilton Surabaya",
+        "complete": true
       },
       "dropoff": {
         "dropPoint": "",
@@ -5958,15 +5958,15 @@
         }
       ],
       "tshirt": {
-        "text": "",
+        "text": "L x 1, XL x 1",
         "sizes": {
           "xss": 0,
           "xxs": 0,
           "xs": 0,
           "s": 0,
           "m": 0,
-          "l": 0,
-          "xl": 0,
+          "l": 1,
+          "xl": 1,
           "xxl": 0,
           "xxxl": 0
         }
@@ -5980,7 +5980,7 @@
         "balance": 0
       },
       "readiness": {
-        "hasPickup": false,
+        "hasPickup": true,
         "hasDropoff": false,
         "hasHotels": true,
         "balanceStatus": "settled"
@@ -5998,12 +5998,12 @@
         "days": "Thu - Fri"
       },
       "pickup": {
-        "meetingPoint": "",
+        "meetingPoint": "Surabaya Hotel",
         "arrival": null,
-        "value": null,
-        "time": "07:00",
-        "text": "  ",
-        "complete": false
+        "value": "Hotel Majapahit Surabaya Mgallery",
+        "time": "10:00",
+        "text": "Surabaya Hotel  Hotel Majapahit Surabaya Mgallery",
+        "complete": true
       },
       "dropoff": {
         "dropPoint": "",
@@ -6050,13 +6050,13 @@
         }
       ],
       "tshirt": {
-        "text": "",
+        "text": "M x 2",
         "sizes": {
           "xss": 0,
           "xxs": 0,
           "xs": 0,
           "s": 0,
-          "m": 0,
+          "m": 2,
           "l": 0,
           "xl": 0,
           "xxl": 0,
@@ -6072,7 +6072,7 @@
         "balance": 500000
       },
       "readiness": {
-        "hasPickup": false,
+        "hasPickup": true,
         "hasDropoff": false,
         "hasHotels": true,
         "balanceStatus": "balance_due"
@@ -6591,6 +6591,148 @@
       "readiness": {
         "hasPickup": true,
         "hasDropoff": true,
+        "hasHotels": true,
+        "balanceStatus": "balance_due"
+      }
+    },
+    {
+      "bookingId": 3898,
+      "bookingCode": "JVTO-3898",
+      "packageName": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+      "tripDate": {
+        "start_ymd": "2026-10-26",
+        "end_ymd": "2026-10-29",
+        "start": "26 Oct 26",
+        "end": "29 Oct 26",
+        "days": "Mon - Thu"
+      },
+      "pickup": {
+        "meetingPoint": "Surabaya Train Station",
+        "arrival": "Gubeng Station",
+        "value": "Sancaka 84",
+        "time": "10:47",
+        "text": "Surabaya Train Station Gubeng Station Sancaka 84",
+        "complete": true
+      },
+      "dropoff": {
+        "dropPoint": "",
+        "arrival": null,
+        "value": null,
+        "time": "07:00",
+        "text": "  ",
+        "complete": false
+      },
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "26 Oct 2026",
+          "itinerary": "Surabaya Airport - Bondowoso",
+          "activity": "Surabaya",
+          "destination_id": 4,
+          "destination": "Surabaya"
+        },
+        {
+          "day": 2,
+          "date": "27 Oct 2026",
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
+          "activity": "Ijen Crater Hike",
+          "destination_id": 2,
+          "destination": "Mount Ijen"
+        },
+        {
+          "day": 3,
+          "date": "28 Oct 2026",
+          "itinerary": "Tumpak Sewu - Bromo Area",
+          "activity": "Tumpak Sewu Waterfall Tour",
+          "destination_id": 7,
+          "destination": "Tumpak Sewu Waterfall"
+        },
+        {
+          "day": 4,
+          "date": "29 Oct 2026",
+          "itinerary": "Bromo Sunrise - Surabaya Hotel",
+          "activity": "Bromo Sunrise Tour",
+          "destination_id": 1,
+          "destination": "Mount Bromo"
+        }
+      ],
+      "hotels": [
+        {
+          "day": 1,
+          "checkIn": "26 Oct 2026",
+          "hotelId": 34,
+          "hotel": "Riverside Homestay",
+          "rooms": [
+            {
+              "roomId": 118,
+              "roomName": "Deluxe Twin",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast",
+            "Lunch",
+            "Dinner"
+          ]
+        },
+        {
+          "day": 2,
+          "checkIn": "27 Oct 2026",
+          "hotelId": 33,
+          "hotel": "Doho Homestay",
+          "rooms": [
+            {
+              "roomId": 164,
+              "roomName": "Executive Twin",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        },
+        {
+          "day": 3,
+          "checkIn": "28 Oct 2026",
+          "hotelId": 11,
+          "hotel": "Joglo Kecombrang Bromo",
+          "rooms": [
+            {
+              "roomId": 23,
+              "roomName": "Twin",
+              "quantity": 1
+            }
+          ],
+          "meals": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "tshirt": {
+        "text": "",
+        "sizes": {
+          "xss": 0,
+          "xxs": 0,
+          "xs": 0,
+          "s": 0,
+          "m": 0,
+          "l": 0,
+          "xl": 0,
+          "xxl": 0,
+          "xxxl": 0
+        }
+      },
+      "vehicles": [
+        "Mitsubishi Xpander"
+      ],
+      "payment": {
+        "invoiceTotal": 9100000,
+        "paid": 1820000,
+        "balance": 7280000
+      },
+      "readiness": {
+        "hasPickup": true,
+        "hasDropoff": false,
         "hasHotels": true,
         "balanceStatus": "balance_due"
       }

@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto-experience-output/customer-portal-detail-records-v1",
-  "generated_at": "2026-10-13T07:10:00.996Z",
+  "generated_at": "2026-10-14T05:31:59.797Z",
   "source": "legacy customer portal details, sanitized from /bookings/details/{portal_slug}?json=true",
-  "record_count": 51,
+  "record_count": 52,
   "records": [
     {
       "booking_id": 3426,
@@ -1497,8 +1497,8 @@
       "crews": {
         "guides": [
           {
-            "id": 68,
-            "name": "Boy",
+            "id": 13,
+            "name": "Rendi",
             "role": "Ijen Guide",
             "photo_present": true
           }
@@ -3451,12 +3451,12 @@
         "grand_total": 17200000,
         "total_addons": 1000000,
         "dp_amount": 3440000,
-        "balance": 13760000,
-        "paid_amount": 3440000,
+        "balance": 0,
+        "paid_amount": 17200000,
         "due_date": "2026-09-09 00:00:00",
         "initial_payment_method": "cc",
         "balance_payment_method": null,
-        "payment_link_present": false,
+        "payment_link_present": true,
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": [
@@ -3466,6 +3466,22 @@
             "description": "Down Payment",
             "method": "Debit/Credit Card",
             "created_at": "2026-09-08 18:38:47",
+            "reference_present": true
+          },
+          {
+            "id": 1015,
+            "nominal": 12760000,
+            "description": "Payment (Paid in Full)",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-14 00:24:45",
+            "reference_present": true
+          },
+          {
+            "id": 1016,
+            "nominal": 1000000,
+            "description": "Payment Add On",
+            "method": "Debit/Credit Card",
+            "created_at": "2026-10-14 00:24:49",
             "reference_present": true
           }
         ]
@@ -6824,8 +6840,8 @@
         "total_pax": 2
       },
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": null,
+        "pickup": "Surabaya Hotel  DoubleTree by Hilton Surabaya",
+        "pickup_time": "11:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -6834,8 +6850,8 @@
         "xs": 0,
         "s": 0,
         "m": 0,
-        "l": 0,
-        "xl": 0,
+        "l": 1,
+        "xl": 1,
         "xxl": 0
       },
       "itinerary_days": [
@@ -7020,8 +7036,8 @@
         "total_pax": 2
       },
       "logistics": {
-        "pickup": "  ",
-        "pickup_time": null,
+        "pickup": "Surabaya Hotel  Hotel Majapahit Surabaya Mgallery",
+        "pickup_time": "10:00:00",
         "drop": "  ",
         "drop_time": null,
         "special_requirements_present": false
@@ -7029,7 +7045,7 @@
       "tshirt_sizes": {
         "xs": 0,
         "s": 0,
-        "m": 0,
+        "m": 2,
         "l": 0,
         "xl": 0,
         "xxl": 0
@@ -7669,8 +7685,8 @@
       "crews": {
         "guides": [
           {
-            "id": 68,
-            "name": "Boy",
+            "id": 2,
+            "name": "Juan",
             "role": "Ijen Guide",
             "photo_present": true
           }
@@ -7705,6 +7721,166 @@
         "pending_upload_proof": false,
         "uploaded_payment_proof_present": false,
         "payment_history": []
+      },
+      "portal_content": {
+        "faq_categories": [
+          "Pre-Tour Information",
+          "During Tour Information",
+          "Activity-Based Information"
+        ],
+        "packing_categories": [
+          "Travel Documents",
+          "Clothing for Varied Climates",
+          "Footwear Essentials",
+          "Health & Safety Priorities",
+          "Must-Have Gear",
+          "Photography Gear",
+          "New Medical Check-Up Requirement",
+          "Personal Expenses"
+        ],
+        "essential_checklist": [
+          {
+            "item": "Valid passport with 6+ months validity",
+            "checked": false
+          },
+          {
+            "item": "Travel insurance purchased",
+            "checked": false
+          },
+          {
+            "item": "Warm clothing for mountain weather (2-5°C)",
+            "checked": false
+          }
+        ],
+        "media_link_present": true
+      }
+    },
+    {
+      "booking_id": 3898,
+      "booking_ref": "JVTO-3898",
+      "booking_code": "JVR/048/10/26",
+      "channel": "JVTO",
+      "status": "booked",
+      "portal_record_id": "portal_9d539e1cb934d106",
+      "privacy": "Customer name, customer id, portal slug, payment links, uploaded proofs, media URLs, and payment references are excluded from this active file. Exception: the free-text itinerary activity field (itinerary_days[].activity_text) is operational text entered by ops staff and may contain coordination details such as passenger names or flight numbers/times; unlike the structured fields, it is not guaranteed to be PII-free.",
+      "product": {
+        "package_name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+        "package_link": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+        "duration": "4D 3N",
+        "travel_date_start": "2026-10-26",
+        "travel_date_end": "2026-10-29",
+        "total_pax": 2
+      },
+      "logistics": {
+        "pickup": "Surabaya Train Station Gubeng Station Sancaka 84",
+        "pickup_time": "10:47:00",
+        "drop": "  ",
+        "drop_time": null,
+        "special_requirements_present": false
+      },
+      "tshirt_sizes": {
+        "xs": 0,
+        "s": 0,
+        "m": 0,
+        "l": 0,
+        "xl": 0,
+        "xxl": 0
+      },
+      "itinerary_days": [
+        {
+          "day": 1,
+          "title": "Day 1",
+          "itinerary": "Surabaya Airport - Bondowoso",
+          "activity_text": "Pick up from airport - Transfer to hotel in Bondowoso City - Check in - Dinner - Take a rest"
+        },
+        {
+          "day": 2,
+          "title": "Day 2",
+          "itinerary": "Ijen Crater - Papuma Beach Sunset",
+          "activity_text": "Depart from hotel at 12.00 AM - depart to Mount Ijen - start hiking - coffee break - Continue to Papuma Beach - check in hotel."
+        },
+        {
+          "day": 3,
+          "title": "Day 3",
+          "itinerary": "Tumpak Sewu - Bromo Area",
+          "activity_text": "Check out and depart to Tumpak Sewu - explore Tumpak Sewu (Around 5hours) - Shower and Lunch - Transfer to hotel in Bromo area - Check in - Take a rest."
+        },
+        {
+          "day": 4,
+          "title": "Day 4",
+          "itinerary": "Bromo Sunrise - Surabaya Hotel",
+          "activity_text": "Depart at 2am by private jeep to Bromo (Sunrise - Bromo Crater Rim - Whispering Sands) - Breakfast and Shower - check out - drop to hotel. End of program"
+        }
+      ],
+      "accommodations": [
+        {
+          "day": 1,
+          "name": "Riverside Homestay",
+          "rooms": "Deluxe Twin (1)",
+          "banner_present": true
+        },
+        {
+          "day": 2,
+          "name": "Doho Homestay",
+          "rooms": "Executive Twin (1)",
+          "banner_present": true
+        },
+        {
+          "day": 3,
+          "name": "Joglo Kecombrang Bromo",
+          "rooms": "Twin (1)",
+          "banner_present": true
+        }
+      ],
+      "addons": [],
+      "crews": {
+        "guides": [
+          {
+            "id": 68,
+            "name": "Boy",
+            "role": "Escort Guide",
+            "photo_present": true
+          }
+        ],
+        "drivers": [
+          {
+            "id": 73,
+            "name": "Joyo",
+            "role": "Driver",
+            "photo_present": true
+          }
+        ]
+      },
+      "vehicles": [
+        {
+          "name": "MPV",
+          "capacity": "1 - 3 pax",
+          "banner_present": true,
+          "interior_image_count": 7
+        }
+      ],
+      "finance": {
+        "grand_total": 9100000,
+        "total_addons": 0,
+        "dp_amount": 9100000,
+        "balance": 7280000,
+        "paid_amount": 1820000,
+        "due_date": "2026-10-14 00:00:00",
+        "initial_payment_method": "cc",
+        "balance_payment_method": "cash",
+        "payment_link_present": false,
+        "pending_upload_proof": false,
+        "uploaded_payment_proof_present": false,
+        "payment_history": [
+          {
+            "id": 1014,
+            "nominal": 1820000,
+            "description": "Down Payment",
+            "method": "Bank Transfer",
+            "created_at": "2026-10-13 19:37:10",
+            "reference_present": true
+          }
+        ]
       },
       "portal_content": {
         "faq_categories": [
@@ -7892,7 +8068,7 @@
             "checked": false
           }
         ],
-        "media_link_present": false
+        "media_link_present": true
       }
     }
   ]
