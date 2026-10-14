@@ -29,16 +29,17 @@ const faqItems = home.faq.payload.items;
   }
 }
 
-// Order set by the owner 2026-10-14: credentials first, then where and whether it is safe, then the packages,
-// the founder and the guests, then Ijen medical and the crew, FAQ and CTA. The crew section shows no reviews.
+// Order set by the owner 2026-10-14 (the live homepage order, with the new sections added): the six things that
+// set JVTO apart, where and whether it is safe, the packages, guests, founder, then Ijen medical and the crew,
+// FAQ and CTA. The credentials section is off (the hero Verify JVTO button covers it). The crew shows no reviews.
 {
   const active = payload.layout.filter((entry) => entry.active).map((entry) => entry.id);
   assert.deepEqual(
     active,
-    ["hero", "trust-verification", "destinations", "volcano-status", "tours", "story-teaser", "reviews", "ijen-medical", "crew", "faq", "cta"],
+    ["hero", "differentiators", "destinations", "volcano-status", "tours", "reviews", "story-teaser", "ijen-medical", "crew", "faq", "cta"],
     `active layout order changed: ${active.join(", ")}`,
   );
-  assert.equal(payload.layout.find((entry) => entry.id === "differentiators")?.active, false, "differentiators stay off");
+  assert.equal(payload.layout.find((entry) => entry.id === "trust-verification")?.active, false, "trust-verification is off: the hero Verify JVTO button leads to the verify pages");
 }
 
 // Volcano status: the numbers come from the daily feed in jvto-web, so the source holds only labels and the
