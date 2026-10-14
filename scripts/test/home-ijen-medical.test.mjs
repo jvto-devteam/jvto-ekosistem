@@ -10,24 +10,66 @@ const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"))
 const home = readJson(`${core1}/home/index.source.json`);
 const medical = home.content.payload.sections.find((s) => s.id === "ijen-medical");
 const people = readJson(`${core1}/people-and-crew/people.json`);
+const credentials = readJson(`${core1}/credentials-and-public-evidence/credentials.json`).credentials;
 const workflow = readJson("4-operations-core/health-certificate-status/ijen-health-screening-workflow.json");
 const inventory = JSON.stringify(readJson(`${core1}/credentials-and-public-evidence/verify-jvto-assets-inventory.json`));
 
 assert.ok(medical, "home source has no ijen-medical section");
-const text = JSON.stringify(medical);
+const words = (s) => String(s).split(" ").filter(Boolean).length;
+const factText = (medical.facts ?? []).map((f) => `${f.label}: ${f.value}`).join(" ");
+const text = [medical.heading, medical.answer, factText, medical.cta?.label].join(" ");
+const se35 = credentials.find((c) => c.key === "bbksda-se-35");
+const str = people.medicalPartner.credentials.str;
 
-// Claims the owner and the sources allow. Each rule below was decided and recorded; see CLAUDE.md data rules
-// and state/goals.json (se-35-document-not-chased, vehicle and screening decisions).
+// Shape for search and AI answers (docs/answer-first-editorial-rules.md): the heading is the question a traveller
+// types, the first paragraph answers it on its own in 40-60 words, and the details sit in labelled rows a crawler can
+// lift one by one. For a regulatory topic the lead names the rule, its issuer, its number and its date.
 {
-  assert.ok(/every guest/i.test(text), "the screening is mandatory for every guest; say so");
-  assert.ok(text.includes(workflow.requirement.match(/SE\.35[^ ,]*/)[0].replace(/[.]$/, "")), "cite the SE.35 circular by its number");
-  assert.ok(!/SE\.1658/.test(text), "SE.1658 reopens the crater; it is a different instrument from SE.35");
-  assert.ok(/evening before/i.test(text), "the screening happens at the guest's hotel the evening before the climb");
-  assert.ok(/JVTO office/.test(text), "guests on custom accommodation are screened at the JVTO office");
-  assert.ok(text.includes(people.medicalPartner.name), `the doctor must be named exactly as people.json: ${people.medicalPartner.name}`);
-  assert.ok(/not a guarantee/i.test(text), "state the risk boundary: a pre-hike assessment, not a guarantee");
-  assert.ok(/only that guest/i.test(text) || /not the group/i.test(text), "a guest who is not cleared cancels only their own climb");
-  assert.ok(/SpO/.test(text) && /blood pressure/i.test(text), "name what is measured");
+  assert.match(medical.heading, /^(Do|Does|Is|Are|Can|What|How|Why|When|Where|Who)\b.*[?]$/, "heading must be the question a traveller asks");
+  assert.ok(medical.heading.includes("Kawah Ijen"), "the heading names the place: Kawah Ijen");
+  const n = words(medical.answer);
+  assert.ok(n >= 40 && n <= 60, `answer is ${n} words; the answer-first rule is 40-60`);
+  assert.ok(medical.answer.includes(se35.value), `the lead cites the circular by its number: ${se35.value}`);
+  assert.ok(medical.answer.includes(se35.dateIssued), `the lead gives the circular's date: ${se35.dateIssued}`);
+  assert.ok(medical.answer.includes("BBKSDA Jawa Timur"), "the lead names the issuing authority");
+  assert.ok(medical.answer.includes(`STR ${str}`), `the lead gives the doctor's registration number: STR ${str}`);
+  assert.ok(medical.answer.includes(people.medicalPartner.name), `the doctor is named exactly as people.json: ${people.medicalPartner.name}`);
+  assert.ok(/every guest/i.test(medical.answer), "the lead says the certificate is for every guest");
+  assert.ok(/reported by TIMES Indonesia/.test(medical.answer), "SE.35 is press-sourced: say 'reported by TIMES Indonesia', never that JVTO holds the document");
+  assert.ok(/not a guarantee/i.test(medical.answer), "state the limit in the lead: a pre-hike assessment, not a guarantee");
+  assert.ok(!/(^| )we |(^| )our (own )?doctor/i.test(medical.answer.replace(/Our Ijen packages/g, "")), "keep the lead in the third person: the doctor is a medical partner, not an employee");
+}
+
+// Fact density the way jvto-web scripts/validate-geo-ci.mjs counts it (keep these patterns in step with its
+// FACT_PATTERNS): distinct facts divided by sentences of three words or more. The homepage is not scored there
+// and must not get a data-answer-block (decision homepage-answer-block-restored); the bar is the same one the
+// other pages meet.
+{
+  const patterns = [
+    /\bSE\.\d+(?:\/[\w.]+)*/g,
+    /\b(?:KTA|SIP|STR|NPWP)[-\s:]?[A-Z0-9][\w\-./]{3,}/g,
+    /\b\d{4}-\d{2}-\d{2}\b/g,
+    /\bSHA-256\b/g,
+  ];
+  const facts = new Set();
+  for (const re of patterns) for (const m of medical.answer.matchAll(re)) facts.add(m[0].trim().toLowerCase());
+  const sentences = medical.answer.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).filter((s) => s.trim().split(" ").length >= 3);
+  assert.ok(facts.size >= 3, `lead carries ${facts.size} measurable facts; at least 3 are required`);
+  assert.ok(facts.size / sentences.length >= 1, `lead fact density ${(facts.size / sentences.length).toFixed(2)} is below 1.0`);
+}
+
+// Labelled rows: one fact per row, in a fixed order, each value readable on its own.
+{
+  const labels = (medical.facts ?? []).map((f) => f.label);
+  assert.deepEqual(labels, ["Doctor", "Where and when", "Checked", "Result", "Included"], `fact rows: ${labels.join(", ")}`);
+  const row = (label) => medical.facts.find((f) => f.label === label).value;
+  assert.ok(/general practitioner/i.test(row("Doctor")) && /SatuSehat/.test(row("Doctor")) && /SHA-256/.test(row("Doctor")), "Doctor row: role, Kemenkes SatuSehat registry, hashed SIP");
+  assert.ok(/evening before/i.test(row("Where and when")) && /JVTO office/.test(row("Where and when")), "Where and when: the hotel the evening before, the JVTO office for guests outside package hotels");
+  for (const vital of workflow.vitalsMentioned) {
+    assert.ok(new RegExp(vital.replace("SpO2", "SpO").replace("heart rate", "pulse"), "i").test(row("Checked")), `Checked row must name: ${vital}`);
+  }
+  assert.ok(/BSrE/.test(row("Result")) && /only that guest/i.test(row("Result")), "Result row: BSrE-signed certificate, and only that guest's climb is cancelled when not cleared");
+  assert.ok(/gas masks/i.test(row("Included")), "Included row: gas masks");
 }
 
 // Things that must never appear on the homepage.
@@ -40,6 +82,7 @@ const text = JSON.stringify(medical);
     [/Banyuwangi/, "people.json records no Banyuwangi screening location"],
     [/Travel Credit/i, "retired product name"],
     [/checked at (the )?(gate|Paltuding)|gate (checks|verifies)/i, "the guide makes no claim about what the ticket gate verifies"],
+    [/SE\.1658/, "SE.1658 reopens the crater; it is a different instrument from SE.35"],
     [/95 ?%|IHS-SOP|SOP/, "SOP ranges and the document number belong on the guide page, not the homepage"],
     [/GPX|9,30 km/i, "route figures are not published"],
   ];
@@ -48,19 +91,25 @@ const text = JSON.stringify(medical);
   }
 }
 
-// Compact: the section is a summary, the full process is on the guide page it links to.
+// The section is a summary: the full process lives on the guide it links to. Keep it short enough to scan.
 {
-  const words = (s) => String(s).split(" ").filter(Boolean).length;
-  const total = [medical.heading, medical.body, medical.officeLine, medical.outcomeLine, medical.doctorLine, medical.masksLine, medical.limitLine, medical.cta?.label].reduce((n, s) => n + words(s), 0);
-  assert.ok(total <= 115, "ijen-medical is " + total + " words; keep it to 115 or fewer");
+  const total = words(text);
+  assert.ok(total <= 150, `ijen-medical is ${total} words; keep it to 150 or fewer`);
 }
 
-// The link and the photos must resolve.
+// The link, the anchor and the photo must resolve.
 {
+  assert.equal(medical.anchorId, "ijen-medical", "anchorId lets jvto-web give the section an id for in-page links and for hasPart in the JSON-LD");
   assert.equal(medical.cta?.href, "/travel-guide/ijen-health-screening", "cta must point at the full guide");
   assert.ok(medical.cta?.label, "cta label is required");
   assert.ok(Array.isArray(medical.photoSlugs) && medical.photoSlugs.length >= 1 && medical.photoSlugs.length <= 2, "one or two photo slugs");
   for (const slug of medical.photoSlugs) assert.ok(inventory.includes(slug), `photo slug ${slug} is not in verify-jvto-assets-inventory.json`);
+}
+
+// One claim, one home: the section owns the Ijen question, so the homepage FAQ must not ask it again.
+{
+  const faq = home.faq.payload.items;
+  assert.ok(!faq.some((item) => /Ijen/i.test(item.question)), "the homepage FAQ must not repeat the Ijen question the ijen-medical section answers");
 }
 
 // The schema facts the homepage emits for the screening must not claim more than the prose does.

@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-10-14T05:58:18.329Z",
+  "generated_at": "2026-10-14T06:09:25.798Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -106,14 +106,14 @@
           {
             "id": "destinations",
             "eyebrow": "Destinations",
-            "heading": "East Java's volcanoes, waterfalls and coast.",
+            "heading": "Mount Bromo, Kawah Ijen, Tumpak Sewu and more across East Java.",
             "description": "Every destination is served by dedicated private transport, with full logistics covered from start to end."
           },
           {
             "id": "volcano-status",
-            "eyebrow": "Live Status",
-            "heading": "Volcano activity today",
-            "description": "Alert levels are published by PVMBG and checked every day. Whether we run tours is JVTO's own decision for each volcano.",
+            "eyebrow": "Live Safety Status",
+            "heading": "Are Mount Bromo and Kawah Ijen open today?",
+            "description": "Alert levels come from PVMBG (MAGMA Indonesia) and are checked daily. Whether JVTO runs tours is our own decision for each volcano.",
             "sourceLabel": "Source: PVMBG / MAGMA Indonesia",
             "verifiedLabel": "Verified",
             "staleLabel": "The last reading is older than 48 hours. Check the source before you travel.",
@@ -128,16 +128,34 @@
           },
           {
             "id": "ijen-medical",
-            "eyebrow": "Ijen Medical",
-            "heading": "A doctor checks every guest before the Kawah Ijen climb.",
-            "body": "Under BBKSDA circular SE.35/K2/BIDTEK.1/KSA/1/2024 (reported by TIMES Indonesia), a health certificate is mandatory for every guest entering the crater. It is included on our Ijen packages: the doctor visits your hotel the evening before, checks SpO₂ and blood pressure, and issues a BSrE-signed digital certificate.",
-            "officeLine": "Staying elsewhere? We screen you at the JVTO office.",
-            "outcomeLine": "Only that guest's climb is cancelled if not cleared; the group continues.",
-            "doctorLine": "Dr. Ahmad Irwandanu, licensed GP. STR validated on Kemenkes SatuSehat; SIP published with its SHA-256.",
-            "masksLine": "Gas masks are free on every Ijen package.",
-            "limitLine": "A pre-hike assessment, not a guarantee.",
+            "anchorId": "ijen-medical",
+            "eyebrow": "Ijen Health Screening",
+            "heading": "Do I need a health certificate to climb Kawah Ijen?",
+            "answer": "Yes. BBKSDA Jawa Timur circular SE.35/K2/BIDTEK.1/KSA/1/2024 (2024-01-06), as reported by TIMES Indonesia, makes a doctor's health certificate mandatory for every guest entering the Kawah Ijen crater. Dr. Ahmad Irwandanu (STR QN00001073380217) screens you at your hotel the evening before, included in our Ijen packages. It is a pre-hike assessment, not a guarantee.",
+            "facts": [
+              {
+                "label": "Doctor",
+                "value": "Licensed general practitioner. STR validated on Kemenkes SatuSehat; SIP published with its SHA-256."
+              },
+              {
+                "label": "Where and when",
+                "value": "Your hotel, the evening before; the JVTO office if you stay outside our package hotels."
+              },
+              {
+                "label": "Checked",
+                "value": "SpO₂, blood pressure, pulse and respiratory history."
+              },
+              {
+                "label": "Result",
+                "value": "A BSrE-signed digital certificate for cleared guests. If a guest is not cleared, only that guest's climb is cancelled."
+              },
+              {
+                "label": "Included",
+                "value": "The screening and gas masks, on every Ijen package."
+              }
+            ],
             "cta": {
-              "label": "Read the Ijen health screening guide",
+              "label": "Read the full Ijen health screening guide",
               "href": "/travel-guide/ijen-health-screening"
             },
             "photoSlugs": [
@@ -146,9 +164,9 @@
           },
           {
             "id": "crew",
-            "eyebrow": "Meet The Crew",
-            "heading": "Our own guides and drivers. Not freelancers.",
-            "description": "Every guide and driver on a JVTO trip is permanent JVTO staff. Guests name them in their reviews: {CREW_NAMED_REVIEW_COUNT} reviews name one of our {CREW_ROSTER_COUNT} crew.",
+            "eyebrow": "Our Crew",
+            "heading": "Who guides and drives on a JVTO tour?",
+            "description": "Our own permanent staff, not freelancers. Guests name them in their reviews: {CREW_NAMED_REVIEW_COUNT} reviews name one of our {CREW_ROSTER_COUNT} crew.",
             "membershipLine": "Our guides and drivers are members of HPWKI, the Ijen guide association.",
             "perCrewLabel": "Named in {CREW_REVIEW_COUNT} guest reviews, {CREW_FIRST_REVIEW_YEAR} to {CREW_LAST_REVIEW_YEAR}",
             "teamLink": {
@@ -162,12 +180,12 @@
           },
           {
             "id": "differentiators",
-            "heading": "Six things that separate JVTO from every other operator in East Java.",
+            "heading": "Why book with JVTO: six commitments, each linked to its source.",
             "largeCards": [
               {
                 "icon": "ShieldCheck",
                 "headline": "Police-Led",
-                "body": "Mr. Sam is an active Polpar officer — the only licensed East Java operator founded and led by an active Tourist Police.",
+                "body": "Founder Agung Sambuko is an active Tourist Police (Polisi Pariwisata) officer in Bondowoso, assigned by Sprin/4954/XI/2020 of 2020-11-13, which stays in force until a newer Sprin replaces it.",
                 "href": "/verify-jvto/police-safety"
               },
               {
@@ -188,7 +206,7 @@
               {
                 "icon": "Activity",
                 "headline": "Ijen Health Screening",
-                "body": "Medical screening coordinated before the hike — not improvised. Licensed doctor on file with Kemenkes RI.",
+                "body": "Every Ijen guest is screened by a licensed doctor the evening before the climb, as BBKSDA requires.",
                 "href": "/travel-guide/ijen-health-screening",
                 "variant": "white"
               },
@@ -244,27 +262,27 @@
           },
           {
             "id": "reviews",
-            "eyebrow": "Trusted by travelers",
-            "heading": "Loved by the travelers.",
-            "description": "Every review links to its original profile on Google, Trustpilot or TripAdvisor.",
+            "eyebrow": "Guest Reviews",
+            "heading": "Reviewed by guests on Google, Trustpilot and TripAdvisor.",
+            "description": "Each review links to its original profile, so you can check it yourself.",
             "ctaLabel": "See all Google reviews",
             "ctaPlatform": "Google Maps",
             "maxItems": 4
           },
           {
             "id": "story-teaser",
-            "eyebrow": "Our Story",
-            "heading": "Built by someone who saw what the alternatives looked like.",
-            "body": "We saw the gaps first-hand — unlicensed guides, no medical screening, operators with no BBKSDA clearance, no written rules for guests. We built something different: private-only routes, realistic driving days, and clear written policies — shaped by a founder who is an active Tourist Police officer.",
-            "bodyStrongPhrase": "private-only routes, realistic driving days, and clear written policies",
+            "eyebrow": "Our Founder",
+            "heading": "Why a Tourist Police officer started a tour company.",
+            "body": "The founder saw the gaps first-hand: unlicensed guides, no medical screening, operators with no BBKSDA clearance, no written rules for guests. JVTO answers each with something you can check on this page: our own permanent crew, a doctor's screening before Ijen, public credentials and written policies.",
+            "bodyStrongPhrase": "our own permanent crew, a doctor's screening before Ijen, public credentials and written policies",
             "quote": "The Tourist Police experience isn't a marketing credential — it's how every safety decision is made.",
             "founderName": "Agung \"Mr. Sam\" Sambuko",
             "founderTitle": "Founder · Active Tourist Police Officer"
           },
           {
             "id": "faq",
-            "eyebrow": "FAQ",
-            "heading": "Frequently Asked Questions"
+            "eyebrow": "Questions",
+            "heading": "JVTO questions answered before you book."
           },
           {
             "id": "cta",
@@ -306,10 +324,6 @@
           {
             "question": "Are all your tours private?",
             "answer": "Yes. Every JVTO booking gets its own vehicle, driver, and guide or team, with no shared groups and no strangers added to your seat. Private execution is what lets us hold our safety standards."
-          },
-          {
-            "question": "Is the Ijen health screening included, and how is safety handled at the crater?",
-            "answer": "Yes. For routes that include Ijen, JVTO coordinates the health screening required by BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024 with Dr. Ahmad Irwandanu, who attends the guest's hotel in Bondowoso — currently Baratha Hotel and Riverside Homestay. His registration (STR) and a practice licence (SIP) are publicly verifiable on satusehat.kemkes.go.id. We also provide professional-grade gas masks and a crew trained in volcanic risk management, working to police-standard procedures."
           },
           {
             "question": "What happens if weather or volcanic conditions change the plan?",

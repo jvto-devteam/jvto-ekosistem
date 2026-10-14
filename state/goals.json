@@ -50,6 +50,14 @@
   },
   "decisions": [
     {
+      "id": "sprin-no-end-date-in-force",
+      "date": "2026-10-14",
+      "decision": "A police Sprin carries no end date and stays in force until a newer Sprin replaces it. Sprin/4954/XI/2020 (issued 2020-11-13, Polres Bondowoso) therefore supports saying the founder is an active Tourist Police (POLPAR) officer, and public wording cites the instrument and its issue date. If a newer Sprin is ever issued, the wording and the date change.",
+      "why": "Owner statement 2026-10-14, correcting the earlier flag that 'active' was not supported because the document prints no end date. Closes people.json openItems sprin-polpar-no-end-date.",
+      "evidence": "[terukur] people.json leadership[0].policeAssignment (instrument, issued, validity) and the open item now DECIDED; guard scripts/test/home-copy-coherence.test.mjs section 4. No source supports 'the only licensed operator', so that superlative is not claimed.",
+      "undo": "Revert the commit; the open item returns to FLAG ONLY."
+    },
+    {
       "id": "booking-sync-disabled",
       "date": "2026-10-14",
       "decision": "The GitHub workflow 'Sync Booking Data' (daily 01:00 UTC cron and repository_dispatch booking-changed) is disabled. The code (scripts/sync-booking-data.mjs, scripts/lib/booking-sync, run-generators.mjs, tests, archive snapshots) stays in the repo.",
