@@ -29,13 +29,13 @@ const faqItems = home.faq.payload.items;
   }
 }
 
-// Approved order (plan 2026-10-13, amended by the owner 2026-10-14): one purpose per section. Guest reviews
-// stay on the homepage in their own section after the credentials; the crew section shows no reviews.
+// Order set by the owner 2026-10-14: credentials first, then where and whether it is safe, then the packages,
+// the founder and the guests, then Ijen medical and the crew, FAQ and CTA. The crew section shows no reviews.
 {
   const active = payload.layout.filter((entry) => entry.active).map((entry) => entry.id);
   assert.deepEqual(
     active,
-    ["hero", "tours", "destinations", "volcano-status", "ijen-medical", "crew", "trust-verification", "reviews", "story-teaser", "faq", "cta"],
+    ["hero", "trust-verification", "destinations", "volcano-status", "tours", "story-teaser", "reviews", "ijen-medical", "crew", "faq", "cta"],
     `active layout order changed: ${active.join(", ")}`,
   );
   assert.equal(payload.layout.find((entry) => entry.id === "differentiators")?.active, false, "differentiators stay off");
