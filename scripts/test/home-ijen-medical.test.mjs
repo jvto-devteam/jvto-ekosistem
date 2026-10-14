@@ -17,7 +17,7 @@ const inventory = JSON.stringify(readJson(`${core1}/credentials-and-public-evide
 assert.ok(medical, "home source has no ijen-medical section");
 const words = (s) => String(s).split(" ").filter(Boolean).length;
 const factText = (medical.facts ?? []).map((f) => `${f.label}: ${f.value}`).join(" ");
-const text = [medical.heading, medical.answer, factText, medical.cta?.label].join(" ");
+const text = [medical.heading, medical.answer, medical.sideNote, factText, medical.cta?.label].join(" ");
 const se35 = credentials.find((c) => c.key === "bbksda-se-35");
 const str = people.medicalPartner.credentials.str;
 
@@ -98,7 +98,17 @@ const str = people.medicalPartner.credentials.str;
 // The section is a summary: the full process lives on the guide it links to. Keep it short enough to scan.
 {
   const total = words(text);
-  assert.ok(total <= 155, `ijen-medical is ${total} words; keep it to 155 or fewer`);
+  assert.ok(total <= 170, `ijen-medical is ${total} words; keep it to 170 or fewer`);
+}
+
+// Layout (owner instruction 2026-10-14): the title and the lead come first and sit beside the photo; the photo is never
+// above the title. The side note is one sourced sentence next to the photo: the workflow records a mobile session at the
+// hotel with no clinic visit, so nothing new is claimed.
+{
+  assert.equal(medical.photoPlacement, "beside-answer", "photoPlacement: heading and lead first, photo beside the lead, never above the heading");
+  assert.ok(workflow.screeningLocations.some((l) => /no clinic visit/.test(l)), "the workflow must record 'no clinic visit' for the side note to hold");
+  assert.ok(/doctor comes to you/i.test(medical.sideNote) && /no clinic visit/i.test(medical.sideNote), "side note: the doctor comes to you, no clinic visit");
+  assert.ok(words(medical.sideNote) <= 20, "the side note is one short sentence");
 }
 
 // The link, the anchor and the photo must resolve.

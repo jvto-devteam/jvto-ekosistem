@@ -72,9 +72,9 @@ const faqItems = home.faq.payload.items;
     assert.ok(s?.eyebrow && s?.heading, `section ${id}: eyebrow and heading are required`);
   }
   assert.ok(section("reviews").ctaLabel, "reviews section needs the label of its Google reviews button");
-  assert.equal(section("reviews").ctaHref, "/why-jvto/reviews", "the reviews button leads to the site's review index, which links every original profile");
-  assert.equal(section("reviews").ctaPlatform, undefined, "the reviews title and button stay general: no single platform is named");
-  assert.ok(Number.isInteger(section("reviews").maxItems) && section("reviews").maxItems <= 4, "reviews.maxItems must be 4 or fewer");
+  assert.equal(section("reviews").ctaPlatform, "Google Maps", "the reviews button goes to the Google profile, as on the live page");
+  assert.equal(section("reviews").ctaHref, undefined, "the reviews button has no site link: it goes to the Google profile, as live");
+  assert.equal(section("reviews").maxItems, 10, "the carousel shows 10 reviews, as on the live page");
   assert.ok(section("tours").ctaLabel && section("tours").ctaHref, "tours section needs its 'all tours' link");
 }
 

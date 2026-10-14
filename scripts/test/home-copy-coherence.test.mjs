@@ -18,11 +18,16 @@ const platforms = readJson(`${core1}/credentials-and-public-evidence/review-plat
 // has a source a visitor or an AI engine can follow. These checks keep the wording of the section titles and their
 // derivatives in step with that line, so no section reads as a separate brochure.
 
+// Owner instruction 2026-10-14: the reviews section stays exactly as the live page shows it (measured from the live
+// HTML that day). It is exempt from the wording rules below and pinned in section 5.
+const OWNER_KEEPS_AS_LIVE = new Set(["reviews"]);
+
 // 1. The words that decide how a section is quoted: no superlative nobody can verify, no empty praise, no generic title.
 {
   const bannedWords = /\b(every other|the only|best|world-class|unforgettable|amazing|loved|the leading|number one)\b/i;
   const genericTitles = [/^Frequently Asked Questions$/i, /^Our Story$/i, /^Trusted by travelers$/i, /^Built by someone/i];
   for (const id of activeIds) {
+    if (OWNER_KEEPS_AS_LIVE.has(id)) continue;
     const s = section(id);
     for (const [key, value] of Object.entries(s)) {
       if (typeof value === "string") assert.ok(!bannedWords.test(value), `${id}.${key} uses an unverifiable or empty phrase: ${value}`);
@@ -76,17 +81,17 @@ const platforms = readJson(`${core1}/credentials-and-public-evidence/review-plat
   assert.ok(section("differentiators").heading.includes("JVTO"), "differentiators heading names JVTO");
 }
 
-// 5. Reviews: a short, general title. No platform names (the platforms are named where they are measured: hero proof
-// line, the review index), no typed number, and the claim is one the section can keep: the words are the guests' own,
-// each linked to the original.
+// 5. Reviews: kept exactly as the live page (owner instruction 2026-10-14). Known and accepted: the description says
+// 'two independent platforms' while three are listed in review-platforms.json.
 {
   const reviews = section("reviews");
-  for (const name of platforms.map((p) => p.split(" ")[0])) {
-    assert.ok(!JSON.stringify(reviews).includes(name), `reviews section must not name a platform: ${name}`);
-  }
-  assert.ok(reviews.heading.split(" ").length <= 6, `reviews heading is ${reviews.heading.split(" ").length} words; keep it to 6 or fewer`);
-  assert.ok(!/[0-9]/.test(reviews.heading), "no typed number in the reviews heading");
-  assert.ok(/original/i.test(reviews.description), "the description says each review links to the original");
+  assert.equal(reviews.eyebrow, "Trusted by travelers");
+  assert.equal(reviews.heading, "Loved by the travelers.");
+  assert.equal(
+    reviews.description,
+    "Ratings verified across two independent platforms. Every review links to the original profile — browse by guide, by destination, or by trip length to find what matters to you."
+  );
+  assert.equal(reviews.ctaLabel, "See all Google reviews");
 }
 
 // 6. The founder section points at what the page proves: crew, Ijen screening, published policies.
@@ -139,8 +144,6 @@ const platforms = readJson(`${core1}/credentials-and-public-evidence/review-plat
   assert.ok(!/polri\.go\.id/.test(faqText), "polri.go.id is not a verification registry in the data");
   assert.ok(!/every credential/i.test(faqText), "not every credential is verifiable on a registry (SE.35 has no document)");
 
-  // Reviews: only the Google items shown carry a link to the original for every item; TripAdvisor has none.
-  assert.ok(/shown here/i.test(section("reviews").description), "the reviews description is scoped to the reviews shown on this page");
   // Private: 4+ guests get a separate local guide at each main destination, so the card must not promise 'your guide'.
   const privateCard = section("differentiators").largeCards.find((c) => /Private/.test(c.headline)).body;
   assert.ok(!/your guide/i.test(privateCard), "the Private card must not say 'your guide'");

@@ -50,6 +50,14 @@
   },
   "decisions": [
     {
+      "id": "reviews-section-kept-as-live",
+      "date": "2026-10-14",
+      "decision": "The homepage reviews section keeps exactly the copy and button the live page shows (eyebrow 'Trusted by travelers', heading 'Loved by the travelers.', the 'Ratings verified across two independent platforms…' description, button 'See all Google reviews' to the Google profile, 10 reviews). It is exempt from the wording audit and must not be reworded.",
+      "why": "Owner instruction 2026-10-14, after two rewording attempts. Known and accepted: the description says two platforms while review-platforms.json lists three, and 'every review links to the original' holds for Google (189/189) but not TripAdvisor (0/21).",
+      "evidence": "[terukur] each string compared with the live HTML on 2026-10-14: identical; the Google URL equals the profileUrl in review-platforms.json. Guard: home-copy-coherence.test.mjs section 5.",
+      "undo": "Edit the section in home/index.source.json and the guard together."
+    },
+    {
       "id": "sprin-no-end-date-in-force",
       "date": "2026-10-14",
       "decision": "A police Sprin carries no end date and stays in force until a newer Sprin replaces it. Sprin/4954/XI/2020 (issued 2020-11-13, Polres Bondowoso) therefore supports saying the founder is an active Tourist Police (POLPAR) officer, and public wording cites the instrument and its issue date. If a newer Sprin is ever issued, the wording and the date change.",

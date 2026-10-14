@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-10-14T06:49:18.688Z",
+  "generated_at": "2026-10-14T06:56:14.716Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -139,7 +139,7 @@
               },
               {
                 "label": "Where and when",
-                "value": "Your hotel, the evening before; the JVTO office if you stay outside our package hotels."
+                "value": "The evening before; the JVTO office if you stay outside our package hotels."
               },
               {
                 "label": "Checked",
@@ -160,7 +160,9 @@
             },
             "photoSlugs": [
               "ijen-screening-hotel-03"
-            ]
+            ],
+            "photoPlacement": "beside-answer",
+            "sideNote": "The doctor comes to you: a mobile session at your hotel, with no clinic visit."
           },
           {
             "id": "crew",
@@ -262,12 +264,12 @@
           },
           {
             "id": "reviews",
-            "eyebrow": "Guest Reviews",
-            "heading": "In our guests' words.",
-            "description": "The reviews shown here link to the originals.",
-            "ctaLabel": "Read all reviews",
-            "maxItems": 4,
-            "ctaHref": "/why-jvto/reviews"
+            "eyebrow": "Trusted by travelers",
+            "heading": "Loved by the travelers.",
+            "description": "Ratings verified across two independent platforms. Every review links to the original profile — browse by guide, by destination, or by trip length to find what matters to you.",
+            "ctaLabel": "See all Google reviews",
+            "maxItems": 10,
+            "ctaPlatform": "Google Maps"
           },
           {
             "id": "story-teaser",
