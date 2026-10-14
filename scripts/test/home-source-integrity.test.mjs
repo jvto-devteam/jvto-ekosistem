@@ -125,4 +125,26 @@ const faqItems = home.faq.payload.items;
   assert.ok(faqItems.length <= 6, `homepage FAQ has ${faqItems.length} entries; the three near-twin pairs must be merged (6 or fewer)`);
 }
 
+// Text budget (trim 2026-10-14). The homepage was 1.968 words; the reviews section (587, kept as live) and the tour
+// cards (data from product contracts, kept at 10 cards by owner) are not in this file. What this file controls was
+// 899 words in the active non-reviews sections plus FAQ; it must not grow back, and the legitimacy wording
+// (licen*/verif*) was 14 mentions and stays at or below 9.
+{
+  const skipKeys = new Set(["icon", "href", "id", "variant", "anchorId", "photoSlugs", "photoPlacement", "ctaPlatform", "ctaHref", "link", "tier"]);
+  const texts = [];
+  const walk = (x, key) => {
+    if (typeof x === "string") { if (!skipKeys.has(key)) texts.push(x); }
+    else if (Array.isArray(x)) x.forEach((y) => walk(y, key));
+    else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) walk(v, k);
+  };
+  const activeIds = payload.layout.filter((entry) => entry.active && entry.id !== "reviews").map((entry) => entry.id);
+  for (const s of sections) if (activeIds.includes(s.id)) walk(s);
+  walk(faqItems);
+  const all = texts.join(" ");
+  const words = all.split(/\s+/).filter(Boolean).length;
+  assert.ok(words <= 830, `homepage source text is ${words} words; the budget is 830 (was 899 before the 2026-10-14 trim)`);
+  const legitimacy = (all.match(/licen[sc]|verif/gi) ?? []).length;
+  assert.ok(legitimacy <= 9, `legitimacy wording (licen*/verif*) appears ${legitimacy} times; the budget is 9 (was 14)`);
+}
+
 console.log("home-source-integrity.test.mjs: all assertions passed");
