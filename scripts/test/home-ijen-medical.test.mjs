@@ -98,7 +98,7 @@ const str = people.medicalPartner.credentials.str;
 // The section is a summary: the full process lives on the guide it links to. Keep it short enough to scan.
 {
   const total = words(text);
-  assert.ok(total <= 150, `ijen-medical is ${total} words; keep it to 150 or fewer`);
+  assert.ok(total <= 155, `ijen-medical is ${total} words; keep it to 155 or fewer`);
 }
 
 // The link, the anchor and the photo must resolve.

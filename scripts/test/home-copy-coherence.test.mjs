@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -104,6 +104,50 @@ const platforms = readJson(`${core1}/credentials-and-public-evidence/review-plat
   assert.ok(section("faq").heading.includes("JVTO"), "faq heading names JVTO");
   assert.ok(/book/i.test(section("faq").heading), "faq heading says what the questions are for: before booking");
   assert.ok(/legitimacy/i.test(section("cta").heading) && /polic/i.test(section("cta").heading), "cta heading repeats the page's through-line: legitimacy and written policies");
+}
+
+// 8. Claims must hold against the sources they summarise (audit 2026-10-14).
+{
+  const dir = path.join(root, "2-product-and-commercial-core/tour-products");
+  const contracts = readdirSync(dir).filter((n) => n.endsWith(".product-contract.json")).map((n) => readJson(`2-product-and-commercial-core/tour-products/${n}`));
+  const items = { "accommodation": /accommodation|hotel/i, "breakfast": /breakfast/i, "jeep": /jeep/i, "gas masks": /gas mask/i, "entrance fees": /entrance|permit/i, "transfers": /transport|transfer/i };
+  const universal = new Set(Object.entries(items).filter(([, re]) => contracts.every((c) => re.test(c.inclusions.join(" | ")))).map(([name]) => name));
+  assert.ok(universal.has("entrance fees") && universal.has("transfers"), "entrance fees and transfers are in every contract");
+  assert.ok(!universal.has("gas masks") && !universal.has("accommodation"), "gas masks and accommodation are not in every contract");
+
+  // Anything said to be on every package must be on every package; a list without that wording must say where the route needs the item.
+  const tours = section("tours").description;
+  for (const sentence of tours.split(/(?<=[.])\s+/)) {
+    if (/(all|every) packages?/i.test(sentence)) {
+      for (const [name, re] of Object.entries(items)) {
+        if (re.test(sentence)) assert.ok(universal.has(name), `tours says "${name}" is on every package, but ${contracts.filter((c) => !re.test(c.inclusions.join(" | "))).length} of ${contracts.length} contracts lack it`);
+      }
+    }
+  }
+  const inclusive = section("differentiators").smallCards.find((c) => /Inclusive/.test(c.headline)).body;
+  for (const [name, re] of Object.entries(items)) {
+    if (re.test(inclusive) && !universal.has(name)) assert.ok(/where your route needs/i.test(inclusive), `the All-Inclusive card lists "${name}" without saying it depends on the route`);
+  }
+
+  // Plan B: the policy says JVTO "may offer" an alternative, Lifetime Package Credit or a refund; do not promise one outcome.
+  const planB = section("differentiators").smallCards.find((c) => /Plan B/.test(c.headline)).body;
+  assert.ok(!/you get/i.test(planB), "Plan B must not promise an outcome the policy only offers");
+  assert.ok(/policy/i.test(planB) && /Lifetime Package Credit/.test(planB), "Plan B points to the written policy and names its options");
+
+  // FAQ: no verification registry that the data does not show (polri.go.id is only the publisher of the Sprin; SE.35 has no document).
+  const faqText = home.faq.payload.items.map((i) => i.answer).join(" ");
+  assert.ok(!/polri\.go\.id/.test(faqText), "polri.go.id is not a verification registry in the data");
+  assert.ok(!/every credential/i.test(faqText), "not every credential is verifiable on a registry (SE.35 has no document)");
+
+  // Reviews: only the Google items shown carry a link to the original for every item; TripAdvisor has none.
+  assert.ok(/shown here/i.test(section("reviews").description), "the reviews description is scoped to the reviews shown on this page");
+  // Private: 4+ guests get a separate local guide at each main destination, so the card must not promise 'your guide'.
+  const privateCard = section("differentiators").largeCards.find((c) => /Private/.test(c.headline)).body;
+  assert.ok(!/your guide/i.test(privateCard), "the Private card must not say 'your guide'");
+  // A typed count in a heading must match what it counts.
+  const wordsToNumber = { six: 6, five: 5, seven: 7 };
+  const typed = /\b(five|six|seven)\b/i.exec(section("differentiators").heading);
+  if (typed) assert.equal(wordsToNumber[typed[1].toLowerCase()], section("differentiators").largeCards.length + section("differentiators").smallCards.length, "the number in the differentiators heading equals the number of cards");
 }
 
 console.log("home-copy-coherence.test.mjs: all assertions passed");
