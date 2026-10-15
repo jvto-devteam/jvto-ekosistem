@@ -218,6 +218,13 @@ export function checkDanglingReferences(graph, route, registryIds = new Set()) {
       ? `${INTERNAL_ID_PREFIX.slice(0, -1)}${route}#webpage`
       : null;
 
+  // Every page's WebPage.isPartOf points at the site's WebSite node (isPartOf takes a
+  // CreativeWork, so it cannot point at #organization). ekosistem never emits that WebSite
+  // node; jvto-web's PageJsonLdCombined adds it to every combined page graph, so here it
+  // only looks dangling for the same reason as the PDP #webpage above. Whether the combined
+  // page really defines it is checked on the live HTML by extract-jsonld-nodes.mjs.
+  const siteWebSiteId = `${INTERNAL_ID_PREFIX}#website`;
+
   function walk(value) {
     if (Array.isArray(value)) {
       value.forEach(walk);
@@ -232,7 +239,8 @@ export function checkDanglingReferences(graph, route, registryIds = new Set()) {
       isInternalGraphReference(value["@id"]) &&
       !knownIds.has(value["@id"]) &&
       !registryIds.has(value["@id"]) &&
-      value["@id"] !== expectedExternalWebPageId
+      value["@id"] !== expectedExternalWebPageId &&
+      value["@id"] !== siteWebSiteId
     ) {
       violations.push(`${route}: dangling @id reference ${value["@id"]}`);
       return;

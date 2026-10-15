@@ -36,7 +36,8 @@ function credentialToSchema(credential, registry, route) {
     "@type": "EducationalOccupationalCredential",
     name: credential.name,
     ...(credential.credentialCategory ? { credentialCategory: credential.credentialCategory } : {}),
-    ...(credential.dateIssued ? { dateIssued: credential.dateIssued } : {}),
+    // schema.org has no dateIssued on a credential; it is a CreativeWork, whose issue date is datePublished.
+    ...(credential.dateIssued ? { datePublished: credential.dateIssued } : {}),
     ...(credential.documentUrl || credential.verifyUrl ? { url: credential.documentUrl || credential.verifyUrl } : {}),
     ...(credential.recognizedBy
       ? {
@@ -60,15 +61,18 @@ function credentialToSchema(credential, registry, route) {
   };
 }
 
-/** The KTA card scan, when the inventory holds one for this person (slug kta-<code>): its URL and the scan's own hash. */
+/**
+ * The KTA card scan, when the inventory holds one for this person (slug kta-<code>): its URL, and the scan
+ * itself as the ledger's ImageObject, which carries the scan's own hash. additionalProperty used to hold the
+ * hash, but schema.org does not define it on a credential (a CreativeWork); the image does take an identifier.
+ */
 function ktaScan(record, ledger) {
   const entry = ledger && record?.code ? ledger.get(`kta-${record.code}`) : null;
   if (!entry?.imageUrl) return {};
+  const image = ledger.imageObject(`kta-${record.code}`);
   return {
     url: entry.imageUrl,
-    ...(entry.sha256
-      ? { additionalProperty: { "@type": "PropertyValue", propertyID: "SHA-256", name: `${entry.caption} (scan)`, value: entry.sha256 } }
-      : {}),
+    ...(image ? { image } : {}),
   };
 }
 

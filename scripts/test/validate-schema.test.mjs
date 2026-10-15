@@ -89,6 +89,24 @@ import { checkDanglingReferences, checkNoMissingIds, checkNoZeroRatings } from "
 }
 
 {
+  // WebPage.isPartOf → the site's WebSite node, which jvto-web adds to every combined page
+  // graph: not dangling here. Only that exact root id is exempt — a sibling stays caught.
+  const graph = {
+    "@graph": [
+      {
+        "@id": "https://javavolcano-touroperator.com/travel-guide#webpage",
+        "@type": "WebPage",
+        isPartOf: { "@id": "https://javavolcano-touroperator.com/#website" },
+        about: { "@id": "https://javavolcano-touroperator.com/#websites" },
+      },
+    ],
+  };
+  const violations = checkDanglingReferences(graph, "route-website");
+  assert.equal(violations.length, 1);
+  assert.match(violations[0], /#websites$/);
+}
+
+{
   const graph = {
     "@graph": [
       {

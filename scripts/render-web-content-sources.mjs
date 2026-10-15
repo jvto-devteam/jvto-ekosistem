@@ -1,7 +1,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { composeGraph } from "./lib/schema-contract.mjs";
-import { buildOrganizationNode, ORG_ID } from "./lib/build-organization.mjs";
+import { buildOrganizationNode, ORG_ID, WEBSITE_ID } from "./lib/build-organization.mjs";
 import { crewPersonSummary, loadCrewSocialLinks } from "./lib/build-crew-graph.mjs";
 import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
 import { buildHomeOrganizationExtras, buildHomeWebPageExtras, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
@@ -180,7 +180,8 @@ async function buildSchemaOutput(source) {
     name: source.meta?.title || "",
     description: source.meta?.description || "",
     url: pageUrl,
-    isPartOf: { "@id": ORG_ID },
+    // isPartOf takes a CreativeWork: the WebSite node (added by jvto-web), not the Organization.
+    isPartOf: { "@id": WEBSITE_ID },
   });
 
   if (source.route === "/why-jvto/our-team") {

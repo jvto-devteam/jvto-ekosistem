@@ -115,7 +115,8 @@ const REVIEWS = [
     if (scan) {
       withScan += 1;
       assert.equal(kta.url, scan.imageUrl, `${m.code}: KTA credential links its scan`);
-      assert.equal(kta.additionalProperty.value, scan.sha256, `${m.code}: scan hash is the inventory's`);
+      assert.equal(kta.image.identifier.value, scan.sha256, `${m.code}: scan hash is the inventory's`);
+      assert.equal(kta.additionalProperty, undefined, `${m.code}: no additionalProperty on a credential`);
     } else {
       assert.equal(kta.url, undefined, `${m.code}: no scan in the inventory, so no url is invented`);
     }

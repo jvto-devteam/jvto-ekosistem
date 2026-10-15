@@ -7,6 +7,8 @@ const SOURCE_PATH = "1-knowledge-and-evidence-core/organization-identity/organiz
 const REVIEW_PLATFORMS_PATH =
   "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json";
 export const ORG_ID = "https://javavolcano-touroperator.com/#organization";
+// The WebSite node is built by jvto-web (PageJsonLdCombined); ekosistem only references it.
+export const WEBSITE_ID = "https://javavolcano-touroperator.com/#website";
 
 // The platform whose figure is the public aggregate — matches review-platforms.json's
 // profiles[].platform. Same single-figure rule jvto-web's getPublicAggregateRating()
@@ -68,7 +70,8 @@ function credentialToSchema(credential, registry, route) {
     "@type": "EducationalOccupationalCredential",
     name: credential.name,
     ...(credential.credentialCategory ? { credentialCategory: credential.credentialCategory } : {}),
-    ...(credential.dateIssued ? { dateIssued: credential.dateIssued } : {}),
+    // schema.org has no dateIssued on a credential; it is a CreativeWork, whose issue date is datePublished.
+    ...(credential.dateIssued ? { datePublished: credential.dateIssued } : {}),
     ...(credential.documentUrl ? { url: credential.documentUrl } : {}),
     ...(credential.recognizedBy
       ? {
@@ -88,13 +91,17 @@ function credentialToSchema(credential, registry, route) {
           },
         }
       : {}),
-    ...(credential.sha256
+    // The hash is the PDF's own, so it sits on the document the credential rests on — a
+    // DigitalDocument linked by isBasedOn, the shape evidence-ledger.mjs digitalDocument() and
+    // jvto-web's /verify-jvto use. It used to be additionalProperty, which schema.org does not
+    // define on a credential (a CreativeWork).
+    ...(credential.sha256 && credential.documentUrl
       ? {
-          additionalProperty: {
-            "@type": "PropertyValue",
-            propertyID: "SHA-256",
-            name: `${credential.name} document SHA-256`,
-            value: credential.sha256,
+          isBasedOn: {
+            "@type": "DigitalDocument",
+            url: credential.documentUrl,
+            encodingFormat: "application/pdf",
+            identifier: { "@type": "PropertyValue", propertyID: "SHA-256", value: credential.sha256 },
           },
         }
       : {}),

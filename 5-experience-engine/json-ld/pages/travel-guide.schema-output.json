@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-15T05:44:20.856Z",
+  "generated_at": "2026-10-15T23:19:47.836Z",
   "route": "/travel-guide",
   "domain": "travel-guide",
   "slug": "index",
@@ -52,7 +52,7 @@
           "https://www.tripadvisor.com/Attraction_Review-g297715-d19983165-Reviews-Java_Volcano_Tour_Operator-Surabaya_East_Java_Java.html",
           "https://www.getyourguide.com/java-volcano-tour-operator-s260697/",
           "https://www.isic.org/discounts/?providerId=259268",
-          "https://www.indecon.id/spotlight-networks/java-volcano-tour-operator",
+          "https://www.indecon.id/spotlight-networks/java-volcano-tour-operator/",
           "https://ahu.go.id/sabh/perseroan/qrcode/?kode=NDAyMzAyMDYzNTEwMjE3NF8yXzA4IEZlYnJ1YXJpIDIwMjNfMDggRmVicnVhcmkgMjAyMw==",
           "https://www.facebook.com/javavolcanotours/",
           "https://www.instagram.com/javavolcanotouroperator/"
@@ -212,18 +212,22 @@
               "propertyID": "NIB",
               "value": "1102230032918"
             },
-            "additionalProperty": {
-              "@type": "PropertyValue",
-              "propertyID": "SHA-256",
-              "name": "Business Identification Number (NIB) document SHA-256",
-              "value": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7"
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7"
+              }
             }
           },
           {
             "@type": "EducationalOccupationalCredential",
             "name": "Tourism Business Registration (TDUP)",
             "credentialCategory": "Indonesian Tourism Business Licence",
-            "dateIssued": "2023-02-11",
+            "datePublished": "2023-02-11",
             "url": "https://javavolcano-touroperator.com/legal/TDUP-1102230032918.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-oss-indonesia"
@@ -233,11 +237,15 @@
               "propertyID": "TDUP",
               "value": "1102230032918"
             },
-            "additionalProperty": {
-              "@type": "PropertyValue",
-              "propertyID": "SHA-256",
-              "name": "Tourism Business Registration (TDUP) document SHA-256",
-              "value": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3"
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/TDUP-1102230032918.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3"
+              }
             }
           },
           {
@@ -248,18 +256,22 @@
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham"
             },
-            "additionalProperty": {
-              "@type": "PropertyValue",
-              "propertyID": "SHA-256",
-              "name": "HPWKI (Ijen Special-Interest Tourism Association) — Supervisory Board member, held by founder Agung Sambuko document SHA-256",
-              "value": "dbb57389b62b1554e4d66ccd82c6888dd4c31cb0f85619601a9befb786ac32c3"
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "dbb57389b62b1554e4d66ccd82c6888dd4c31cb0f85619601a9befb786ac32c3"
+              }
             }
           },
           {
             "@type": "EducationalOccupationalCredential",
             "name": "Menkumham decree — legal entity approval, PT Java Volcano Rendezvous",
             "credentialCategory": "Indonesian legal-entity establishment decree",
-            "dateIssued": "2023-02-08",
+            "datePublished": "2023-02-08",
             "url": "https://javavolcano-touroperator.com/legal/AHU-PTJVR.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham"
@@ -269,18 +281,22 @@
               "propertyID": "Menkumham",
               "value": "AHU-0010187.AH.01.01.TAHUN 2023"
             },
-            "additionalProperty": {
-              "@type": "PropertyValue",
-              "propertyID": "SHA-256",
-              "name": "Menkumham decree — legal entity approval, PT Java Volcano Rendezvous document SHA-256",
-              "value": "957312ca258206b36cd2594546964029f1d5ffc442e855976a125ca0f3a659bd"
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/AHU-PTJVR.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "957312ca258206b36cd2594546964029f1d5ffc442e855976a125ca0f3a659bd"
+              }
             }
           },
           {
             "@type": "EducationalOccupationalCredential",
             "name": "Medical Practice Licence (SIP) — dr. Ahmad Irwandanu, Ijen pre-ascent screening physician",
             "credentialCategory": "Indonesian medical practice licence (Permenkes 2052/Menkes/Per/X/2011)",
-            "dateIssued": "2026-01-06",
+            "datePublished": "2026-01-06",
             "url": "https://javavolcano-touroperator.com/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-dpmptsp-bondowoso"
@@ -290,18 +306,22 @@
               "propertyID": "SIP",
               "value": "503.446/664/DRU/4/430.9.13/2026"
             },
-            "additionalProperty": {
-              "@type": "PropertyValue",
-              "propertyID": "SHA-256",
-              "name": "Medical Practice Licence (SIP) — dr. Ahmad Irwandanu, Ijen pre-ascent screening physician document SHA-256",
-              "value": "82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa"
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa"
+              }
             }
           },
           {
             "@type": "EducationalOccupationalCredential",
             "name": "BBKSDA Jawa Timur circular — TWA Kawah Ijen access regime",
             "credentialCategory": "Conservation-authority circular — regulates access to the Ijen crater area; not a permit issued to JVTO",
-            "dateIssued": "2024-09-06",
+            "datePublished": "2024-09-06",
             "url": "https://javavolcano-touroperator.com/screening/bbksda/05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-bbksda-jatim"
@@ -311,11 +331,15 @@
               "propertyID": "BBKSDA",
               "value": "SE.1658/K2/BIDTEK.1/KSA/9/2024"
             },
-            "additionalProperty": {
-              "@type": "PropertyValue",
-              "propertyID": "SHA-256",
-              "name": "BBKSDA Jawa Timur circular — TWA Kawah Ijen access regime document SHA-256",
-              "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/screening/bbksda/05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
+              }
             }
           }
         ]
@@ -329,7 +353,7 @@
         "description": "JVTO's official travel guide: booking steps, safety rules, Ijen health screening, weather and closures, packing list, and police escort for groups.",
         "url": "https://javavolcano-touroperator.com/travel-guide",
         "isPartOf": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+          "@id": "https://javavolcano-touroperator.com/#website"
         }
       },
       {
