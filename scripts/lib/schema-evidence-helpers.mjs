@@ -4,6 +4,9 @@
  * same way, so the link scanner and the publisher node live here once instead of drifting apart in two copies.
  */
 export const ORIGIN = "https://javavolcano-touroperator.com";
+// Person @ids both repos define (jvto-web globalEntityNodes.ts). Shared here so the guide and article builders need not import each other.
+export const FOUNDER_ID = `${ORIGIN}/#agung-sambuko`;
+export const DOCTOR_ID = `${ORIGIN}/#dr-ahmad-irwandanu`;
 export const OWN_HOST = /(^|\.)javavolcano-touroperator\.com$/;
 
 const clean = (url) => url.replace(/\\n.*$/s, "").replace(/[)\].,;]+$/, "");

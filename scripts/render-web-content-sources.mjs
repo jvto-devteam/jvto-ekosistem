@@ -215,7 +215,8 @@ async function buildSchemaOutput(source) {
 
   if (source.route === "/travel-guide/ijen-health-screening") {
     Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildGuideWebPageExtras(source, ledger));
-  } else if (source.domain === "blog" && source.slug !== "index") {
+  } else if ((source.domain === "blog" && source.slug !== "index") || source.domain === "travel-guide") {
+    // travel-guide includes its index hub: a collection page, but the founder still authors it.
     Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildArticleEeatExtras(source, { ledger, orgNode }));
   }
 

@@ -8,9 +8,9 @@
  *   - associatedMedia: every image the source links under /screening/, resolved through the ledger (caption, hash, date);
  *   - about / mentions: the doctor and the two BBKSDA circulars the text discusses, by the @ids the site already uses.
  */
-import { ORIGIN, OWN_HOST, linksIn, payloadText, publisherNode, publisherOf } from "./schema-evidence-helpers.mjs";
+import { DOCTOR_ID, FOUNDER_ID, ORIGIN, OWN_HOST, linksIn, payloadText, publisherNode, publisherOf } from "./schema-evidence-helpers.mjs";
 
-export const DOCTOR_ID = `${ORIGIN}/#dr-ahmad-irwandanu`;
+export { DOCTOR_ID };
 export const GUIDE_MENTIONS = [`${ORIGIN}/#term-se35`, `${ORIGIN}/#term-se1658`];
 const REGISTRY_HOSTS = /(^|\.)satusehat\.kemkes\.go\.id$|(^|\.)kki\.go\.id$|(^|\.)mountijen\.com$/;
 
@@ -46,6 +46,9 @@ export function buildGuideEvidence(source, ledger) {
 export function buildGuideWebPageExtras(source, ledger) {
   const { citation, associatedMedia } = buildGuideEvidence(source, ledger);
   return {
+    // The founder wrote the guide and the doctor reviewed it (meta.eeat in the source names both).
+    author: { "@id": FOUNDER_ID },
+    reviewedBy: { "@id": DOCTOR_ID },
     about: [{ "@id": DOCTOR_ID }],
     mentions: GUIDE_MENTIONS.map((id) => ({ "@id": id })),
     ...(source?.meta?.lastReviewed ? { lastReviewed: source.meta.lastReviewed } : {}),

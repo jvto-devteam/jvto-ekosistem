@@ -11,7 +11,7 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const SOURCE_DIRS = ["1-knowledge-and-evidence-core"];
-const RETIRED_TERMS = ["Travel Credit"];
+const RETIRED_TERMS = ["Travel Credit", "JVTO ops team"];
 const HISTORICAL_FIELDS = new Set(["superseded_unit", "superseded_number", "superseded_by", "previous_value"]);
 
 async function listSourceFiles(dir) {
@@ -60,7 +60,7 @@ function findCurrentAssertions(node, keyPath, key, hits) {
       }
     }
   }
-  assert.deepEqual(hits, [], `retired credit name asserted as current: ${hits.join("; ")}`);
+  assert.deepEqual(hits, [], `retired term asserted as current: ${hits.join("; ")}`);
 }
 
 console.log("retired-terms.test.mjs: all assertions passed");

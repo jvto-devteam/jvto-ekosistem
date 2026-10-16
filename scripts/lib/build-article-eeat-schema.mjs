@@ -19,15 +19,17 @@
  *
  * The link scanner and the publisher node are shared with the guide builder (schema-evidence-helpers.mjs).
  */
-import { DOCTOR_ID } from "./build-guide-schema.mjs";
-import { ORIGIN, OWN_HOST, linksIn, payloadText, publisherNode, publisherOf } from "./schema-evidence-helpers.mjs";
+import { DOCTOR_ID, FOUNDER_ID, ORIGIN, OWN_HOST, linksIn, payloadText, publisherNode, publisherOf } from "./schema-evidence-helpers.mjs";
 
-export { DOCTOR_ID };
-export const FOUNDER_ID = `${ORIGIN}/#agung-sambuko`;
+export { DOCTOR_ID, FOUNDER_ID };
 export const TERM_SE35_ID = `${ORIGIN}/#term-se35`;
 export const TERM_SE1658_ID = `${ORIGIN}/#term-se1658`;
 
-const CROSS_REPO_SAFE_IDS = new Set([FOUNDER_ID, DOCTOR_ID, TERM_SE35_ID, TERM_SE1658_ID]);
+// Domains whose pages are written by the founder by default. A travel-guide page has no tags, so its reviewer
+// only ever comes from an explicit meta.eeat.reviewedBy.
+const ARTICLE_DOMAINS = new Set(["blog", "travel-guide"]);
+
+const CROSS_REPO_SAFE_IDS =new Set([FOUNDER_ID, DOCTOR_ID, TERM_SE35_ID, TERM_SE1658_ID]);
 
 // Registry pages are evidence for the credential nodes, not press citations.
 const REGISTRY_HOSTS =
@@ -72,7 +74,7 @@ export function buildArticleEeatExtras(source, { ledger, orgNode } = {}) {
   // Author and medical reviewer. A blog post defaults to the founder; the doctor is only added when the
   // source declares him or the topic is medical, because a reviewer who did not review is worse than none.
   const medical = tags.includes("medical") || tags.includes("health-screening");
-  const authorId = resolveExpertEntityId(eeat.author) ?? (source?.domain === "blog" ? FOUNDER_ID : null);
+  const authorId = resolveExpertEntityId(eeat.author) ?? (ARTICLE_DOMAINS.has(source?.domain) ? FOUNDER_ID : null);
   const reviewerId = resolveExpertEntityId(eeat.reviewedBy) ?? (medical ? DOCTOR_ID : null);
 
   const about = new Set((eeat.about ?? []).filter((id) => CROSS_REPO_SAFE_IDS.has(id)));
