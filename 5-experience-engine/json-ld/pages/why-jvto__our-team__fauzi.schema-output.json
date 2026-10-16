@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-15T23:19:47.836Z",
+  "generated_at": "2026-10-16T05:41:24.792Z",
   "route": "/why-jvto/our-team/fauzi",
   "domain": "why-jvto",
   "slug": "our-team/fauzi",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 190,
+          "reviewCount": 191,
           "bestRating": 5
         },
         "sameAs": [
@@ -408,6 +408,23 @@
         "review": [
           {
             "@type": "Review",
+            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/360#crew-fauzi",
+            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/360",
+            "author": {
+              "@type": "Person",
+              "name": "Jonathan Meier"
+            },
+            "datePublished": "2026-10-16",
+            "reviewBody": "We had an amazing time with Fauzi and our Driver Joyo. Fauzi knew the best spots to be away from the crowd and have an amazing view. Will never forget this experience.\n\nIt was also possible to customise the tour with the helpful and patient customer service on WhatsApp.\n\nWould definitely recommend this to everyone.",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5",
+              "worstRating": "1"
+            }
+          },
+          {
+            "@type": "Review",
             "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/358#crew-fauzi",
             "url": "https://javavolcano-touroperator.com/why-jvto/reviews/358",
             "author": {
@@ -724,7 +741,7 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 16
+          "userInteractionCount": 17
         }
       }
     ]
