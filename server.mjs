@@ -88,7 +88,7 @@ function escapeHtml(value) {
 const PUBLIC_FILE_ALLOWLIST = [
   /^1-knowledge-and-evidence-core\/destination-knowledge\/[A-Za-z0-9._-]+\.json$/,
   /^1-knowledge-and-evidence-core\/organization-identity\/(organization|entity-graph-schema-facts|external-entities)\.json$/,
-  /^1-knowledge-and-evidence-core\/credentials-and-public-evidence\/(ijen-crater-tour-requirements|review-platforms|reviews|verify-jvto-assets-inventory|verify-jvto-ssot|trust-claims)\.json$/,
+  /^1-knowledge-and-evidence-core\/credentials-and-public-evidence\/(credentials|ijen-crater-tour-requirements|review-platforms|reviews|verify-jvto-assets-inventory|verify-jvto-ssot|trust-claims)\.json$/,
   /^1-knowledge-and-evidence-core\/narrative-claims\/narrative-claims\.json$/,
   /^1-knowledge-and-evidence-core\/people-and-crew\/(people|crew-reviews)\.json$/,
   /^2-product-and-commercial-core\/tour-products\/[A-Za-z0-9._-]+\.product-contract\.json$/,
