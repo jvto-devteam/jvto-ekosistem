@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-16T05:41:24.792Z",
+  "generated_at": "2026-10-16T20:59:15.286Z",
   "route": "/blog/why-not-unlicensed-ijen-operator",
   "domain": "blog",
   "slug": "why-not-unlicensed-ijen-operator",
@@ -354,7 +354,65 @@
         "url": "https://javavolcano-touroperator.com/blog/why-not-unlicensed-ijen-operator",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#website"
-        }
+        },
+        "author": {
+          "@id": "https://javavolcano-touroperator.com/#agung-sambuko"
+        },
+        "lastReviewed": "2026-05-27",
+        "about": [
+          {
+            "@id": "https://javavolcano-touroperator.com/#agung-sambuko"
+          }
+        ],
+        "mentions": [
+          {
+            "@id": "https://javavolcano-touroperator.com/#term-se35"
+          }
+        ],
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-agung-sambuko-portrait-jpg",
+            "contentUrl": "https://javavolcano-touroperator.com/founder/agung_sambuko.jpg",
+            "url": "https://javavolcano-touroperator.com/founder/agung_sambuko.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Agung Sambuko (Mr. Sam), founder, in Tourist Police uniform - studio portrait.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "ff59cf343fe8725533fb912cf4322326a07bbc211a2d478ec6307319a22ab421"
+            },
+            "uploadDate": "2026-10-12"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-sprin-polpar-webp",
+            "contentUrl": "https://javavolcano-touroperator.com/legal/SPRIN-POLPAR.webp",
+            "url": "https://javavolcano-touroperator.com/legal/SPRIN-POLPAR.webp",
+            "encodingFormat": "image/webp",
+            "caption": "Tourist Police assignment letter (SPRIN POLPAR) preview image.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "c402afd91ee7e3ab61ed368b343d8921c716e759f6181ce7c91d2c9e739d61c0"
+            },
+            "uploadDate": "2026-10-12"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-hpwki-approval-preview-webp",
+            "contentUrl": "https://javavolcano-touroperator.com/legal/HPWKI-approval-preview.webp",
+            "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval-preview.webp",
+            "encodingFormat": "image/webp",
+            "caption": "HPWKI approval letter preview image (WebP).",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "26f166c571c25b3d89d91bb41409ec1d0ddc670ee1b1b813f5037909731efc6d"
+            },
+            "uploadDate": "2026-10-12"
+          }
+        ]
       }
     ]
   },

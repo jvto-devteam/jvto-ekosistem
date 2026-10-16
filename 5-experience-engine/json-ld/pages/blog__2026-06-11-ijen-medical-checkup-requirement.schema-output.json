@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-16T05:41:24.792Z",
+  "generated_at": "2026-10-16T20:59:15.286Z",
   "route": "/blog/2026-06-11-ijen-medical-checkup-requirement",
   "domain": "blog",
   "slug": "ijen-medical-checkup-requirement",
@@ -354,7 +354,60 @@
         "url": "https://javavolcano-touroperator.com/blog/2026-06-11-ijen-medical-checkup-requirement",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#website"
-        }
+        },
+        "author": {
+          "@id": "https://javavolcano-touroperator.com/#agung-sambuko"
+        },
+        "reviewedBy": {
+          "@id": "https://javavolcano-touroperator.com/#dr-ahmad-irwandanu"
+        },
+        "lastReviewed": "2026-06-11",
+        "about": [
+          {
+            "@id": "https://javavolcano-touroperator.com/#dr-ahmad-irwandanu"
+          }
+        ],
+        "mentions": [
+          {
+            "@id": "https://javavolcano-touroperator.com/#agung-sambuko"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/#term-se35"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/#term-se1658"
+          }
+        ],
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-ijen-screening-hotel-03",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-03.jpg",
+            "url": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-03.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Dr. Ahmad Irwandanu attaches a fingertip pulse oximeter to a guest's finger during the Ijen pre-ascent health screening at Baratha Hotel, Bondowoso.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "bedf0ecd50dd395d1638e0689bb753da40a1766ae289a0e2f9bd93cb90166f98"
+            },
+            "uploadDate": "2026-10-12"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-ijen-screening-hotel-04",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-04.jpg",
+            "url": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-04.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Dr. Ahmad Irwandanu listens to a guest's chest with a stethoscope during the Ijen pre-ascent health screening at Baratha Hotel, Bondowoso.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "24c77d1a0f9fdf60588dabeab282aec3d3af450e8c5c854c14e8a9ee8455267f"
+            },
+            "uploadDate": "2026-10-12"
+          }
+        ]
       }
     ]
   },

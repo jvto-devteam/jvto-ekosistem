@@ -9,6 +9,7 @@ import { buildPersonNode } from "./lib/build-person.mjs";
 import { emitEntity, loadExternalEntities } from "./lib/external-entities.mjs";
 import { loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
 import { buildGuideWebPageExtras } from "./lib/build-guide-schema.mjs";
+import { buildArticleEeatExtras } from "./lib/build-article-eeat-schema.mjs";
 import { buildPoliceAuthorityNode, policeAuthorityReference } from "./lib/build-police-authority.mjs";
 import { generateTouristTripSchemaOutputs } from "./generate-tourist-trip-schema.mjs";
 import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
@@ -145,6 +146,7 @@ function buildWebsiteOutput(source) {
       ...(source.meta?.tags ? { tags: source.meta.tags } : {}),
       ...(source.meta?.estimatedReadMin ? { estimated_read_min: source.meta.estimatedReadMin } : {}),
       ...(source.meta?.bannerImage ? { banner_image: source.meta.bannerImage } : {}),
+      ...(source.meta?.eeat ? { eeat: source.meta.eeat } : {}),
       content: source.content,
       faq: normalizeFaqForOutput(source.faq, source.content)
     },
@@ -213,6 +215,8 @@ async function buildSchemaOutput(source) {
 
   if (source.route === "/travel-guide/ijen-health-screening") {
     Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildGuideWebPageExtras(source, ledger));
+  } else if (source.domain === "blog" && source.slug !== "index") {
+    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildArticleEeatExtras(source, { ledger, orgNode }));
   }
 
   if (source.route === "/") {

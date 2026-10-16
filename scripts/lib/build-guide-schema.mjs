@@ -8,50 +8,14 @@
  *   - associatedMedia: every image the source links under /screening/, resolved through the ledger (caption, hash, date);
  *   - about / mentions: the doctor and the two BBKSDA circulars the text discusses, by the @ids the site already uses.
  */
-const ORIGIN = "https://javavolcano-touroperator.com";
+import { ORIGIN, OWN_HOST, linksIn, payloadText, publisherNode, publisherOf } from "./schema-evidence-helpers.mjs";
+
 export const DOCTOR_ID = `${ORIGIN}/#dr-ahmad-irwandanu`;
 export const GUIDE_MENTIONS = [`${ORIGIN}/#term-se35`, `${ORIGIN}/#term-se1658`];
 const REGISTRY_HOSTS = /(^|\.)satusehat\.kemkes\.go\.id$|(^|\.)kki\.go\.id$|(^|\.)mountijen\.com$/;
-const OWN_HOST = /(^|\.)javavolcano-touroperator\.com$/;
-
-function bodyTexts(source) {
-  const out = [];
-  (function walk(x) {
-    if (typeof x === "string") out.push(x);
-    else if (Array.isArray(x)) x.forEach(walk);
-    else if (x && typeof x === "object") Object.values(x).forEach(walk);
-  })(source?.content?.payload ?? []);
-  return out.join("\n");
-}
-
-const clean = (url) => url.replace(/\\n.*$/s, "").replace(/[)\].,;]+$/, "");
-
-/** [text](url) links and bare URLs, with the first link text seen for each URL. */
-function linksIn(text) {
-  const found = new Map();
-  for (const m of text.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)) {
-    const url = clean(m[2]);
-    if (!found.has(url)) found.set(url, m[1].trim());
-  }
-  for (const m of text.matchAll(/https?:\/\/[^\s)"'<>\]|]+/g)) {
-    const url = clean(m[0]);
-    if (!found.has(url)) found.set(url, null);
-  }
-  return found;
-}
-
-/** A publisher is an organisation, and every organisation node in the graph carries a stable @id (validate-schema.mjs). */
-function publisherNode(name) {
-  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return { "@type": "Organization", "@id": `${ORIGIN}/#publisher-${slug}`, name };
-}
-
-function publisherOf(host) {
-  return host.replace(/^www\./, "").replace(/^(news|surabaya|banyuwangi)\./, "");
-}
 
 export function buildGuideEvidence(source, ledger) {
-  const links = linksIn(bodyTexts(source));
+  const links = linksIn(payloadText(source));
   const citation = [];
   const media = new Map();
   for (const [url, label] of links) {
