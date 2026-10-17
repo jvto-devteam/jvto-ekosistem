@@ -107,7 +107,11 @@ const linksFor = (code) => {
   ]) {
     assert.ok(output.includes(phrase), `owner text was removed from the hub: ${phrase}`);
   }
-  assert.ok(!output.includes("completed BBKSDA-supervised SAR"), "no per-crew SAR-training claim: there is no per-crew record behind it");
+  // Owner decision all-guides-attended-bbksda-training (state/goals.json, 2026-10-17): every guide took part in the training and the
+  // KTA licence is the proof, so the page says so. It still must not use the old 'completed SAR training' wording, and each of the
+  // guides it speaks for must have a KTA record in people.json (checked below with the roster).
+  assert.ok(!output.includes("completed BBKSDA-supervised SAR"), "the old per-crew wording is gone");
+  assert.ok(output.includes("took part in the BBKSDA-supervised"), "the page states that the guides took part in the BBKSDA-supervised training");
   assert.ok(output.includes("ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen"), "the BBKSDA report is linked beside the training sentence");
   assert.ok(output.includes("| Crew | Named in | In a guest's words |"), "the generated evidence table is on the page");
   assert.ok(!output.includes("CREW_EVIDENCE_TABLE"), "the table token is resolved");

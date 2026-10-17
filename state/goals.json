@@ -327,6 +327,13 @@
       "decision": "The answer-block / Fact Density workstream is closed. Live 2026-10-08: 73 pages carry a data-answer-block and none of them scores below 1.0 on the validate-geo-ci patterns (crew profiles and review pages are reported, never scored). Do not rewrite answerFirst text to chase a higher score.",
       "why": "Measured live with the validate-geo-ci factDensity() patterns over the whole sitemap: block pages at or above 1.0 everywhere; lowest are /markets/singapore, /markets/malaysia, /destinations and /blog/2026-06-11-kawah-ijen-guide at exactly 1.00, then /why-jvto, /verify-jvto/police-safety and /tours at 1.25. All 17 product pages (1.33 to 2.00) and /entity (1.33) now render a block. Three pages are deliberate exceptions, each recorded: the homepage has no block (homepage-answer-block-restored), review pages and crew profiles are unscored (review-pages-unscored-reported).",
       "note": "Guards in the test:schema chain: pdp-answer-first (17 contracts: duration, origin/end city, SE.35 for Ijen, inclusions), package-count-titles (hub title count equals active contracts per origin), policy-version-claims (version 5 / 2026-01-17 only where the document carries the stamp), plus meta-length. A hub title saying 12 while 13 contracts were active, and a policy hub claiming all four documents are version 5, were found and fixed on 2026-10-08. The remaining lever is not more text but the 1.00 pages having no margin: change one of their sentences and re-measure with validate-geo-ci before pushing."
+    },
+    {
+      "id": "all-guides-attended-bbksda-training",
+      "date": "2026-10-17",
+      "decision": "Every guide on the JVTO team took part in the BBKSDA-supervised guide training (Paltuding, 20-22 May 2024), and the proof is each guide's HPWKI KTA licence. The team page may say this about the guides (7 published, each with a KTA-G-2024-* record in people.json). It does not extend to the 4 drivers, who hold KTA-D licences but are not guides.",
+      "why": "Owner statement, 2026-10-17, answering the open question of what backs the sentence on /why-jvto/our-team that each guide completed BBKSDA-supervised training at Paltuding. The licence card is the evidence: entity-graph-schema-facts.json describes the HPWKI guide card as issued to guides who completed BBKSDA-supervised safety training.",
+      "note": "Replaces the interim association-level wording ('the association whose 250 guides BBKSDA trained') used earlier the same day while the per-crew basis was unknown."
     }
   ],
   "backlog": [
