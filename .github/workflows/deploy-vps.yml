@@ -73,11 +73,16 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             FULL_DEPLOY=true
             REASON="manual workflow dispatch"
-          elif ! git rev-parse HEAD^ >/dev/null 2>&1; then
+          elif [ -z "${{ github.event.before }}" ] \
+            || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ] \
+            || ! git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            # A push can carry several commits. Looking only at HEAD^..HEAD missed a package.json change in
+            # an earlier commit and skipped npm ci. With checkout depth 2 a multi-commit push has no usable
+            # "before" commit, which lands here: a full deploy, the safe side.
             FULL_DEPLOY=true
-            REASON="no parent commit available"
+            REASON="push range unknown (no usable before commit)"
           else
-            CHANGED_FILES="$(git diff --name-only HEAD^ HEAD)"
+            CHANGED_FILES="$(git diff --name-only "${{ github.event.before }}" HEAD)"
             echo "Changed files:"
             printf '%s\n' "$CHANGED_FILES"
 
