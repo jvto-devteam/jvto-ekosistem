@@ -99,12 +99,15 @@ const linksFor = (code) => {
     "Reliability Anchor",
     "(DB 73)",
     "KTA-D-2024-011",
-    "Paltuding (May 2024)",
+    // Owner decision 2026-10-17: the per-crew claim of SAR training had no per-crew record, so the sentence now states
+    // the association-level fact (BBKSDA trained 250 HPWKI guides at Paltuding, 20-22 May 2024), which has a source.
+    "Paltuding on 20–22 May 2024",
     "No other East Java volcano operator is led by an active Tourist Police officer",
     "Many trips run smoother with a clear pairing",
   ]) {
     assert.ok(output.includes(phrase), `owner text was removed from the hub: ${phrase}`);
   }
+  assert.ok(!output.includes("completed BBKSDA-supervised SAR"), "no per-crew SAR-training claim: there is no per-crew record behind it");
   assert.ok(output.includes("ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen"), "the BBKSDA report is linked beside the training sentence");
   assert.ok(output.includes("| Crew | Named in | In a guest's words |"), "the generated evidence table is on the page");
   assert.ok(!output.includes("CREW_EVIDENCE_TABLE"), "the table token is resolved");

@@ -80,4 +80,28 @@ const contentWithFaqList = {
   assert.equal(new Set(out.payload.items.map((item) => item.question)).size, 20);
 }
 
+// A page has ONE FAQ list. /verify-jvto once carried faq.payload.items (the FAQPage schema) and a different
+// pageContent.faq (the visible section): a question showed twice and the schema held questions the page did not
+// show. Any source that has faq.payload.items must not also carry pageContent.faq.
+{
+  const { readdir } = await import("node:fs/promises");
+  const dirs = [
+    "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages",
+    "1-knowledge-and-evidence-core/why-jvto",
+    "1-knowledge-and-evidence-core/travel-guide",
+    "1-knowledge-and-evidence-core/policies",
+  ];
+  let checked = 0;
+  for (const dir of dirs) {
+    for (const name of await readdir(path.join(ROOT, dir))) {
+      if (!name.endsWith(".source.json")) continue;
+      const source = JSON.parse(await readFile(path.join(ROOT, dir, name), "utf8"));
+      checked += 1;
+      const twoLists = Array.isArray(source?.faq?.payload?.items) && Array.isArray(source?.content?.payload?.pageContent?.faq);
+      assert.ok(!twoLists, `${dir}/${name} carries two FAQ lists (faq.payload.items and pageContent.faq)`);
+    }
+  }
+  assert.ok(checked >= 10, `expected to scan the page sources, scanned ${checked}`);
+}
+
 console.log("faq-items.test.mjs: all assertions passed");
