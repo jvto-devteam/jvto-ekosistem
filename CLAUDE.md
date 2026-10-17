@@ -99,7 +99,7 @@ not this repo.
   how to verify, how to undo. The owner should only have to approve once.
 - **Exception: hold the final execution.** If the action is irreversible AND touches a
   third party's personal data, legal evidence, or published content that is itself
-  evidence (for example the SIP document in `sip-document-personal-data`), still prepare
+  evidence (for example a document that carries a third party's identifiers), still prepare
   the full plan but wait for the owner's approval before the last step.
 - Commit and push to `main` still need the owner's approval every time: a push deploys
   to production.

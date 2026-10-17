@@ -48,4 +48,14 @@ import { composeGraph } from "../lib/schema-contract.mjs";
   assert.equal(graph["@graph"].length, 1);
 }
 
+// The node-class helpers live in schema-contract.mjs only. validate-schema.mjs once kept byte-identical
+// private copies that could drift from the composer's own rule; it imports them now and must not redefine them.
+{
+  const validator = (await import("node:fs")).readFileSync(new URL("../validate-schema.mjs", import.meta.url), "utf8");
+  for (const name of ["singletonClassOf", "typesOf"]) {
+    assert.ok(!validator.includes("function " + name + "("), "validate-schema.mjs must import " + name + ", not redefine it");
+  }
+  assert.ok(!/const ORGANIZATION_CLASS/.test(validator), "validate-schema.mjs must import ORGANIZATION_CLASS, not redefine it");
+}
+
 console.log("schema-contract.test.mjs: all assertions passed");

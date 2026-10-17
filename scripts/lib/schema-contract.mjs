@@ -1,11 +1,11 @@
-const ORGANIZATION_CLASS = new Set(["Organization", "TravelAgency", "LocalBusiness"]);
+export const ORGANIZATION_CLASS = new Set(["Organization", "TravelAgency", "LocalBusiness"]);
 
-function typesOf(node) {
+export function typesOf(node) {
   const type = node["@type"];
   return Array.isArray(type) ? type : [type];
 }
 
-function singletonClassOf(node) {
+export function singletonClassOf(node) {
   const types = typesOf(node);
   if (types.some((type) => ORGANIZATION_CLASS.has(type))) return "Organization";
   if (types.includes("FAQPage")) return "FAQPage";

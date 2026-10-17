@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { validateArtifacts } from "./lib/validate-route-schema-contract.mjs";
+import { ORGANIZATION_CLASS, singletonClassOf, typesOf } from "./lib/schema-contract.mjs";
 
 const ROOT = process.cwd();
 const PAGES_DIR = "5-experience-engine/json-ld/pages";
@@ -92,12 +93,6 @@ async function loadRegistryIds() {
   }
 }
 
-function typesOf(node) {
-  const type = node["@type"];
-  return Array.isArray(type) ? type : [type];
-}
-
-const ORGANIZATION_CLASS = new Set(["Organization", "TravelAgency", "LocalBusiness"]);
 // Broader than the singleton set on purpose: the singleton rule is about JVTO's
 // own node, while the identity rule below applies to every organisation in the
 // graph, third parties included.
@@ -130,16 +125,6 @@ export function checkOrganizationIdentity(graph, route) {
   }
   walk(graph["@graph"] ?? []);
   return violations;
-}
-
-function singletonClassOf(node) {
-  const types = typesOf(node);
-  if (types.some((type) => ORGANIZATION_CLASS.has(type))) return "Organization";
-  if (types.includes("FAQPage")) return "FAQPage";
-  if (types.some((type) => typeof type === "string" && type.endsWith("Page") && type !== "FAQPage")) {
-    return "WebPage-class";
-  }
-  return null;
 }
 
 export function checkNoMissingIds(graph, route) {
