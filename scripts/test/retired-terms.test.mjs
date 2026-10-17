@@ -11,7 +11,9 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const SOURCE_DIRS = ["1-knowledge-and-evidence-core"];
-const RETIRED_TERMS = ["Travel Credit", "JVTO ops team"];
+// "The framing principle" and "let the named moments" are editorial instructions to a writer that once shipped as
+// reader-facing text on /why-jvto/our-team.
+const RETIRED_TERMS = ["Travel Credit", "JVTO ops team", "The framing principle", "let the named moments"];
 const HISTORICAL_FIELDS = new Set(["superseded_unit", "superseded_number", "superseded_by", "previous_value"]);
 
 async function listSourceFiles(dir) {
