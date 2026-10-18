@@ -1,9 +1,10 @@
-// One fact, one home. Reads every /travel-guide source and finds sentences printed on more than one
-// page (or twice on one page): the cause of the pile-up, because nothing compared pages with each
-// other while they were being written. Exact and near-identical sentences are both reported.
+// One fact, one home. Reads the sources of one page family and finds sentences and topics printed on
+// more than one page (or twice on one page): the cause of the pile-up, because nothing compared pages
+// with each other while they were being written. Exact, near-identical and same-topic text is reported.
 //
-//   node scripts/check-single-home.mjs                    list every group, exit 1 if one is NEW
-//   node scripts/check-single-home.mjs --write-baseline   record today's groups (it may only shrink)
+//   node scripts/check-single-home.mjs --family=travel-guide                  list groups, exit 1 if one is NEW
+//   node scripts/check-single-home.mjs --family=travel-guide --write-baseline record today's groups (may only shrink)
+//   node scripts/check-single-home.mjs --family=all                           every family, one after the other
 //
 // answerFirst / meta text is excluded on purpose: a page may restate its own answer.
 import { createHash } from "node:crypto";
@@ -12,8 +13,29 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DIR = "1-knowledge-and-evidence-core/travel-guide";
-export const BASELINE_PATH = path.join(root, "scripts/test/single-home-baseline.json");
+const CORE = "1-knowledge-and-evidence-core";
+// family name -> source folder (the same folders scripts/render-web-content-sources.mjs reads)
+export const FAMILIES = {
+  "travel-guide": `${CORE}/travel-guide`,
+  "why-jvto": `${CORE}/why-jvto`,
+  policies: `${CORE}/policies`,
+  markets: `${CORE}/markets`,
+  blog: `${CORE}/blog`,
+  "verify-jvto": `${CORE}/credentials-and-public-evidence/verify-jvto-pages`,
+  destinations: `${CORE}/destinations`,
+  contact: `${CORE}/contact`,
+  isic: `${CORE}/isic`,
+  tours: `${CORE}/tours`,
+  home: `${CORE}/home`,
+};
+// Pages built from one template on purpose (a person's profile, a market's landing page) share standard
+// sentences by design; they are compared with nothing. Keep this list short and give the reason.
+const TEMPLATED = [new RegExp("^/why-jvto/our-team/[^/]+$"), new RegExp("^/markets/[^/]+$")];
+export const baselinePath = (family) =>
+  family === "travel-guide"
+    ? path.join(root, "scripts/test/single-home-baseline.json")
+    : path.join(root, `scripts/test/single-home-baseline.${family}.json`);
+export const BASELINE_PATH = baselinePath("travel-guide");
 const MIN_WORDS = 8;
 const NEAR = 0.8;
 
@@ -40,7 +62,7 @@ function strings(value, out = []) {
 
 /** Visible blocks of one source: { where, text }. Meta, hero, headings and cta are not counted. */
 export function blocksOf(source) {
-  const page = source.slug;
+  const page = source.route ?? source.slug;
   const blocks = [];
   const payload = source.content?.payload ?? {};
   (payload.sections ?? []).forEach((section) => {
@@ -58,9 +80,15 @@ export function blocksOf(source) {
   (source.faq?.payload?.items ?? []).forEach((item, i) => {
     blocks.push({ where: `${page}#faq-${i}`, text: item.answer ?? "" });
   });
+  // other families keep text under other keys (lede, layout, members, ...); sections and pageContent are done above
+  for (const [k, v] of Object.entries(payload)) {
+    if (k === "sections" || k === "pageContent" || NON_TEXT_KEYS.has(k)) continue;
+    strings(v).forEach((t) => blocks.push({ where: `${page}#${k}`, text: t }));
+  }
   return blocks;
 }
 
+const NON_TEXT_KEYS = new Set(["frontmatter", "meta", "lastReviewed", "owner", "reviewStatus", "source", "readingTime", "layout", "ctas", "hero", "heroChip"]);
 const key = (fp) => createHash("sha1").update(fp).digest("hex").slice(0, 10);
 
 /** Groups of sentences that appear in two or more places. */
@@ -70,7 +98,7 @@ export function findSingleHomeViolations(sources) {
     for (const block of blocksOf(source)) {
       for (const sentence of sentencesOf(block.text)) {
         const w = words(sentence);
-        items.push({ where: block.where, page: source.slug, sentence, fp: w.join(" "), set: new Set(w) });
+        items.push({ where: block.where, page: source.route ?? source.slug, sentence, fp: w.join(" "), set: new Set(w) });
       }
     }
   }
@@ -111,7 +139,7 @@ function paragraphs(sources) {
       for (const part of String(block.text).split(/\n{2,}/)) {
         const w = words(part).filter((x) => !STOP.has(x) && x.length > 2);
         if (w.length >= MIN_BLOCK_WORDS / 2 && words(part).length >= MIN_BLOCK_WORDS) {
-          out.push({ where: block.where, page: source.slug, text: part.trim(), w });
+          out.push({ where: block.where, page: source.route ?? source.slug, text: part.trim(), w });
         }
       }
     }
@@ -164,26 +192,41 @@ export function findAllViolations(sources) {
   return [...findSingleHomeViolations(sources), ...findTopicOverlaps(sources)];
 }
 
-export function loadSources() {
+export function loadSources(family = "travel-guide") {
+  const DIR = FAMILIES[family];
+  if (!DIR) throw new Error(`unknown family "${family}"; known: ${Object.keys(FAMILIES).join(", ")}`);
   return readdirSync(path.join(root, DIR))
     .filter((n) => n.endsWith(".source.json"))
     .sort()
-    .map((n) => JSON.parse(readFileSync(path.join(root, DIR, n), "utf8")));
+    .map((n) => JSON.parse(readFileSync(path.join(root, DIR, n), "utf8")))
+    .filter((source) => !TEMPLATED.some((re) => re.test(source.route ?? "")));
 }
 
-function main(argv) {
-  const groups = findAllViolations(loadSources());
+function runFamily(family, argv) {
+  const groups = findAllViolations(loadSources(family));
+  const file = baselinePath(family);
   if (argv.includes("--write-baseline")) {
-    writeFileSync(BASELINE_PATH, JSON.stringify({ note: "Sentences that still appear in more than one place. Only remove keys; a new key means new duplication.", keys: groups.map((g) => g.key) }, null, 2) + "\n");
-    console.log(`baseline written: ${groups.length} group(s)`);
+    writeFileSync(file, JSON.stringify({ note: "Sentences and topics that still appear in more than one place. Only remove keys; a new key means new duplication.", keys: groups.map((g) => g.key) }, null, 2) + "\n");
+    console.log(`[${family}] baseline written: ${groups.length} group(s)`);
     return 0;
   }
   let known = [];
-  try { known = JSON.parse(readFileSync(BASELINE_PATH, "utf8")).keys; } catch { /* no baseline yet */ }
+  try { known = JSON.parse(readFileSync(file, "utf8")).keys; } catch { /* no baseline yet */ }
   const fresh = groups.filter((g) => !known.includes(g.key));
-  for (const g of groups) console.log(`${known.includes(g.key) ? "  " : "NEW"} [${g.kind}] ${g.key}  ${g.where.join("  |  ")}\n      ${g.sample}`);
-  console.log(`\n${groups.length} group(s) printed in more than one place; ${fresh.length} new since the baseline`);
+  if (argv.includes("--list")) {
+    for (const g of groups) console.log(`${known.includes(g.key) ? "  " : "NEW"} [${g.kind}] ${g.key}  ${g.where.join("  |  ")}\n      ${g.sample}`);
+  }
+  console.log(`[${family}] ${groups.length} group(s) printed in more than one place; ${fresh.length} new since the baseline`);
   return fresh.length ? 1 : 0;
+}
+
+function main(argv) {
+  const arg = argv.find((a) => a.startsWith("--family="));
+  const family = arg ? arg.slice("--family=".length) : "travel-guide";
+  const families = family === "all" ? Object.keys(FAMILIES) : [family];
+  let code = 0;
+  for (const f of families) code = Math.max(code, runFamily(f, argv));
+  return code;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) process.exit(main(process.argv.slice(2)));

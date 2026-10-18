@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-17T02:47:54.131Z",
+  "generated_at": "2026-10-18T13:51:59.529Z",
   "route": "/verify-jvto",
   "domain": "verify-jvto",
   "slug": "verify-jvto",
@@ -378,18 +378,10 @@
           },
           {
             "@type": "Question",
-            "name": "Does JVTO have official Police authority?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "JVTO was founded by an active Tourist Police officer (POLPAR Bondowoso). Official coordination evidence is provided via SPRIN (assignment order) documents in the evidence locker, and the founder's role is independently confirmed by Detik.com's March 2021 article. JVTO is a private operator; the police reference describes the founder's professional background and does not imply government endorsement."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "How can I verify the documents provided by JVTO?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every document in the evidence locker includes a published SHA-256 hash. Download the original file, compute its SHA-256 locally, and compare it to the published value to detect tampering. Where a registry link is provided, follow it to cross-check the details on the official government portal."
+              "text": "Download the original file, compute its SHA-256 locally, and compare it to the published value to detect tampering. Where a registry link is provided, follow it to cross-check the details on the official government portal."
             }
           },
           {

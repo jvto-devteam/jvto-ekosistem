@@ -26,7 +26,7 @@ const pageContent = hub.content.payload.pageContent;
   assert.equal(new Set(cardSlugs).size, cardSlugs.length, "a guide card appears twice");
   assert.deepEqual([...cardSlugs].sort(), guides.map((g) => g.slug).sort(), "hub cards must match the guide sources");
   for (const card of pageContent.articles) {
-    assert.ok(card.name?.trim() && card.desc?.trim(), `${card.slug} card needs a name and a description`);
+    assert.ok(card.desc?.trim(), `${card.slug} card needs a description (its name is the guide's navLabel)`);
   }
 }
 

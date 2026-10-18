@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-10-16T05:41:24.792Z",
+  "generated_at": "2026-10-18T13:51:59.529Z",
   "route": "/why-jvto",
   "domain": "why-jvto",
   "slug": "index",
@@ -94,9 +94,9 @@
             "title": "The JVTO Difference",
             "eyebrow_num": "§ 01",
             "eyebrow_label": "The JVTO Difference",
-            "heading": "Six differentiators,",
+            "heading": "Differentiators,",
             "heading_accent": "each verifiable.",
-            "lede_text": "Not marketing language — every one is backed by a credential you can check. Tap a pillar to see what proves it.",
+            "lede_text": "Not marketing language — every one is backed by a credential you can check.",
             "media_tag": "POLPAR Bondowoso · operational authority",
             "badge_title": "Official Safety Authority",
             "badge_sub": "Active Tourist Police officer",
@@ -111,32 +111,11 @@
                 "role": "differentiators",
                 "items": [
                   {
-                    "key": "police-led",
-                    "label": "Police-led",
-                    "title": "Police-Led Safety Authority",
-                    "text": "Our founder is an active Tourist Police (POLPAR) officer for Bondowoso, the regency that holds the Kawah Ijen access route. No other East Java operator is led by an active Tourist Police officer.",
-                    "cred": "Proof · SPRIN documents + independent press"
-                  },
-                  {
-                    "key": "private",
-                    "label": "100% private",
-                    "title": "100% Private Tours",
-                    "text": "A dedicated vehicle, driver, and guide assigned to your group only. No shared groups, no mixed itineraries, no timing compromises.",
-                    "cred": "Proof · NIB + TDUP, OSS-verifiable"
-                  },
-                  {
                     "key": "all-inclusive",
                     "label": "All-inclusive",
                     "title": "All-Inclusive Clarity",
-                    "text": "Transport, accommodation, permits, water and safety gear written into the price. If it is not on the E-Voucher, it is not included.",
+                    "text": "Transport, accommodation, permits, water and safety gear written into the price.",
                     "cred": "Proof · Inclusions & Exclusions Policy"
-                  },
-                  {
-                    "key": "screening",
-                    "label": "Ijen Health Screening",
-                    "title": "Ijen Health-Screening",
-                    "text": "Mandatory for every guest under BBKSDA (East Java Nature Conservation Agency) SE.35/K2/BIDTEK.1/KSA/1/2024 — we coordinate a BSrE-signed surat sehat through an SIP-licensed doctor, checked at the crater gate.",
-                    "cred": "Proof · BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024"
                   },
                   {
                     "key": "licenses",
@@ -144,13 +123,6 @@
                     "title": "Verifiable Licenses",
                     "text": "NIB, TDUP, HPWKI-credentialed guides, BBKSDA clearance, listed ISIC provider and INDECON network listing — a proof library, not a logo wall.",
                     "cred": "Proof · /verify-jvto/legal"
-                  },
-                  {
-                    "key": "plan-b",
-                    "label": "Plan B",
-                    "title": "Plan B Framework",
-                    "text": "Documented alternative routes activated when a site closes or conditions change — a written SOP published before you book.",
-                    "cred": "Proof · Travel Guide, pre-booking"
                   }
                 ]
               }
@@ -169,28 +141,18 @@
             "badge_sub": "Ijen Bondowoso Homestay",
             "blocks": [
               {
-                "type": "image",
-                "src": "/history/booking-2015-plaque.jpg",
-                "alt": "2015 Booking.com Guest Review Award plaque, Ijen Bondowoso Homestay (score 9.4/10)."
-              },
-              {
                 "type": "grid",
                 "role": "timeline-tabs",
                 "items": [
                   {
-                    "tab": "'15",
-                    "title": "The Guesthouse",
-                    "body": "Mr. Sam opens the Ijen Bondowoso Homestay on Jl. Khairil Anwar No.102 — the same address JVTO operates from today. Booking.com guests rate the property 9.4 / 10."
-                  },
-                  {
                     "tab": "Legal",
                     "title": "PT Java Volcano Rendezvous",
-                    "body": "The guesthouse grows into PT Java Volcano Rendezvous — the licensed legal entity behind JVTO today, verifiable via NIB 1102230032918."
+                    "body": "The guesthouse grows into PT Java Volcano Rendezvous — the licensed legal entity behind JVTO today."
                   },
                   {
                     "tab": "'23",
                     "title": "TDUP Formalization",
-                    "body": "The Tourism Business Permit is formalized, completing the regulatory chain. NIB 1102230032918 is OSS-verifiable through Indonesia's government system."
+                    "body": "The Tourism Business Permit is formalized, completing the regulatory chain."
                   }
                 ]
               }
@@ -248,10 +210,6 @@
                     "attribution": "Karthika TS · Trustpilot"
                   },
                   {
-                    "text": "When we went down the steep crater, he held our hands to prevent us from falling.",
-                    "attribution": "Wing Shan Lui · Google Maps · guide Rendi"
-                  },
-                  {
                     "text": "One of our friends was injured and they helped him as well. Fantastic planning.",
                     "attribution": "Jiang Tianjian · Trustpilot"
                   },
@@ -278,25 +236,7 @@
               {
                 "type": "grid",
                 "role": "standards",
-                "items": [
-                  {
-                    "heading": "We don't operate shared groups",
-                    "body": "Every tour is private to your booking — a dedicated vehicle, driver, and guide for your group alone."
-                  },
-                  {
-                    "heading": "We don't make verbal promises",
-                    "body": "The E-Voucher is the binding document. If it is not on the voucher, it is not included."
-                  },
-                  {
-                    "heading": "We don't guarantee natural phenomena",
-                    "body": "Blue Fire is a natural phenomenon subject to weather and gas activity — it cannot be guaranteed. We plan around the viewing window; we don't promise outcomes we can't control.",
-                    "note": "drift-ok: canonical negation — states the phenomenon cannot be guaranteed (facts-lock compliant)"
-                  },
-                  {
-                    "heading": "We don't source crew from marketplaces",
-                    "body": "Every guide and driver is a named, registered team member recruited from local Bondowoso and Banyuwangi communities. Separately, JVTO is publicly listed in the INDECON ecotourism network — the listing is verifiable on the INDECON site."
-                  }
-                ]
+                "items": []
               }
             ]
           },

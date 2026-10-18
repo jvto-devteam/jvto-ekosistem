@@ -159,6 +159,9 @@ function buildWebsiteOutput(source) {
       ...(source.meta?.estimatedReadMin ? { estimated_read_min: source.meta.estimatedReadMin } : {}),
       ...(source.meta?.bannerImage ? { banner_image: source.meta.bannerImage } : {}),
       ...(source.meta?.eeat ? { eeat: source.meta.eeat } : {}),
+      // One short name and one menu position per page, read by the menu, the cards and the breadcrumb.
+      ...(source.meta?.navLabel ? { navLabel: source.meta.navLabel } : {}),
+      ...(Number.isInteger(source.meta?.navOrder) ? { navOrder: source.meta.navOrder } : {}),
       content: source.content,
       faq: normalizeFaqForOutput(source.faq, source.content)
     },
