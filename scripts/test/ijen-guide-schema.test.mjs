@@ -16,7 +16,7 @@ const page = graph.find((n) => n["@id"] === `${ORIGIN}/travel-guide/ijen-health-
 
 // Every outbound article the guide links to is a citation in its graph (read from the source text, none typed).
 {
-  const body = source.content.payload.body_md;
+  const body = source.content.payload.sections.map((section) => section.body_md ?? "").join(" ");
   const articleHosts = /times\.co\.id|kompas\.com|detik\.com|kumparan\.com|liputan6\.com|kabarbanyuwangi\.co\.id|bwi24jam\.co\.id/;
   const linked = new Set([...body.matchAll(/https?:\/\/[^\s)"'<>\]|\\]+/g)].map((m) => m[0]).filter((u) => articleHosts.test(u)));
   assert.equal(page.citation.length, linked.size, "one citation per linked article");

@@ -79,6 +79,18 @@ async function readJson(relativePath) {
   return JSON.parse(await readFile(path.join(ROOT, relativePath), "utf8"));
 }
 
+/** Published guide pages under the /travel-guide hub, in route order, named by their own titles. */
+async function loadTravelGuideListing() {
+  const dir = "1-knowledge-and-evidence-core/travel-guide";
+  const pages = [];
+  for (const file of await listSourceFiles(dir)) {
+    const guide = await readJson(file);
+    if (guide.route === "/travel-guide" || guide.meta?.status !== "published" || !guide.meta?.title) continue;
+    pages.push({ route: guide.route, name: guide.meta.title });
+  }
+  return pages.sort((a, b) => a.route.localeCompare(b.route));
+}
+
 async function cleanGeneratedOutputs() {
   const targets = [
     "5-experience-engine/public-website/pages",
@@ -211,6 +223,28 @@ async function buildSchemaOutput(source) {
       hubPage.about = [{ "@id": association["@id"] }];
     }
     if (source.meta?.lastReviewed) hubPage.lastReviewed = source.meta.lastReviewed;
+  }
+
+  if (source.route === "/travel-guide") {
+    // The hub lists its guides once, here, from the same sources that render them. jvto-web used to
+    // assemble this list from its own typed slugs, which dropped three guides for months.
+    const guides = await loadTravelGuideListing();
+    if (guides.length) {
+      const listId = `${pageUrl}#sub-pages`;
+      nodes.find((n) => n["@id"] === `${pageUrl}#webpage`).mainEntity = { "@id": listId };
+      nodes.push({
+        "@id": listId,
+        "@type": "ItemList",
+        name: "JVTO Travel Guide — Pre-Trip Knowledge Base",
+        numberOfItems: guides.length,
+        itemListElement: guides.map((guide, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `https://javavolcano-touroperator.com${guide.route}`,
+          name: guide.name,
+        })),
+      });
+    }
   }
 
   if (source.route === "/travel-guide/ijen-health-screening") {

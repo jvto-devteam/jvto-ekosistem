@@ -181,12 +181,12 @@
     "travel-guide": {
       "enforcement": "ekosistem-artifact",
       "routeCount": 1,
-      "requiredTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "requiredTypes": ["CollectionPage", "ItemList", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
-      "singletonTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "singletonTypes": ["CollectionPage", "ItemList", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
-      "requiredIdFragments": ["#webpage", "#faq", "#organization"],
-      "webAssembledTypes": { "sampledRoute": "/travel-guide", "types": ["BreadcrumbList", "ItemList", "WebSite"] }
+      "requiredIdFragments": ["#webpage", "#faq", "#organization", "#sub-pages"],
+      "webAssembledTypes": { "sampledRoute": "/travel-guide", "types": ["BreadcrumbList", "WebSite"] }
     },
     "travel-guide/detail": {
       "enforcement": "ekosistem-artifact",
