@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-18T13:09:00.160Z",
+  "generated_at": "2026-10-18T13:17:25.265Z",
   "route": "/travel-guide",
   "domain": "travel-guide",
   "slug": "index",
@@ -448,42 +448,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is the Travel Guide for?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "This is JVTO's planning hub for safety rules, Ijen screening, closures/weather logic, packing/fitness, booking flow, and group escort context. It helps you prepare before departure."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the binding reference if anything differs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Your Official E-Voucher / Invoice (PDF) is the highest authority for your specific booking. If anything differs, follow the document precedence stated on this page and in the policy pack."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which pages should I read before paying?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Read /travel-guide/booking-information, then /policy/booking-payment-cancellation and /policy/inclusions-exclusions. Use /travel-guide/weather-and-closures for route uncertainty."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "Where can I find the Ijen screening process?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Read /travel-guide/ijen-health-screening. Health screening is mandatory for Ijen night hike logistics and is required by BBKSDA regulations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What should I do close to departure?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Re-check /travel-guide/packing-and-fitness and /travel-guide/weather-and-closures. If you are unsure how a rule applies, verify via official channels before travel."
             }
           }
         ]
