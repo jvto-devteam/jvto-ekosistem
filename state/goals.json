@@ -334,6 +334,27 @@
       "decision": "Every guide on the JVTO team took part in the BBKSDA-supervised guide training (Paltuding, 20-22 May 2024), and the proof is each guide's HPWKI KTA licence. The team page may say this about the guides (7 published, each with a KTA-G-2024-* record in people.json). It does not extend to the 4 drivers, who hold KTA-D licences but are not guides.",
       "why": "Owner statement, 2026-10-17, answering the open question of what backs the sentence on /why-jvto/our-team that each guide completed BBKSDA-supervised training at Paltuding. The licence card is the evidence: entity-graph-schema-facts.json describes the HPWKI guide card as issued to guides who completed BBKSDA-supervised safety training.",
       "note": "Replaces the interim association-level wording ('the association whose 250 guides BBKSDA trained') used earlier the same day while the per-crew basis was unknown."
+    },
+    {
+      "id": "travel-guide-pilot-order",
+      "date": "2026-10-18",
+      "decision": "Pilot of the page-family approach is /travel-guide (hub plus 11 guides), worked in both repos to completion in order P0-P8, starting with P1 (one list of the family's pages). No other page family is touched until P8 closes the pilot.",
+      "why": "The owner asked for one page worked through end to end so the work does not sprawl or get repeated. /travel-guide has a closed scope (19 web files, 41 ekosistem files), one existing template, and holds the page closest to AI probe question Q1 (Ijen health certificate).",
+      "note": "Handoff jvto-web state/handoff-2026-10-18-travel-guide-pilot.md; peta https://claude.ai/artifact/MDzUjgaeAq8RmCGrZFRNNn."
+    },
+    {
+      "id": "travel-guide-assets-og-only",
+      "date": "2026-10-18",
+      "decision": "Assets for the travel-guide pilot: give the 9 guides that use the default share image (default.jpg) their own Open Graph image, taken from images already in jvto-web public/. No images are added to page bodies.",
+      "why": "Measured 2026-10-18: 9 of 12 pages share default.jpg; 11 of 12 have no image in the body. Choosing new body imagery is a content decision; using existing files is not.",
+      "note": "Handoff jvto-web state/handoff-2026-10-18-travel-guide-pilot.md; peta https://claude.ai/artifact/MDzUjgaeAq8RmCGrZFRNNn."
+    },
+    {
+      "id": "travel-guide-text-edits-by-approval",
+      "date": "2026-10-18",
+      "decision": "Page text in the travel-guide pilot is not changed without the owner's approval per page. Repeated structure (for example the hub's second heading equal to its H1) may be tidied without changing words. Proposed wording for answer-first blocks over 60 words and for long titles is prepared after P3 and saved only when approved.",
+      "why": "Repo guardrail: no content or copy rewrites. Measured 2026-10-18: 8 of 12 answer-first blocks exceed the 40-60 word guideline (docs/answer-first-editorial-rules.md); no test enforces it for travel-guide.",
+      "note": "Handoff jvto-web state/handoff-2026-10-18-travel-guide-pilot.md; peta https://claude.ai/artifact/MDzUjgaeAq8RmCGrZFRNNn."
     }
   ],
   "backlog": [
