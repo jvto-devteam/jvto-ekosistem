@@ -5,10 +5,14 @@
 //   node scripts/check-single-home.mjs --family=travel-guide                  list groups, exit 1 if one is NEW
 //   node scripts/check-single-home.mjs --family=travel-guide --write-baseline record today's groups (may only shrink)
 //   node scripts/check-single-home.mjs --family=all                           every family, one after the other
+//   node scripts/check-single-home.mjs --within-file [--min=0.7] [--group=destinations|tours|pages|all]
+//                                      [--file=<substring>] [--json] [--fail-on-found]
+//        the same sentence in two fields of ONE source file (summary vs answerFirst, overview vs practical);
+//        advisory (exit 0) unless --fail-on-found; writes nothing.
 //
 // answerFirst / meta text is excluded on purpose: a page may restate its own answer.
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -220,7 +224,112 @@ function runFamily(family, argv) {
   return fresh.length ? 1 : 0;
 }
 
+// ---- --within-file: the same sentence (exact or near) in two different fields of one source file ----
+const WF_GROUPS = {
+  destinations: [[`${CORE}/destination-knowledge`, /\.content\.json$/]],
+  tours: [["2-product-and-commercial-core/tour-products", /\.product-contract\.json$/]],
+  pages: ["home", "why-jvto", "travel-guide", "markets", "policies", "contact", "isic", "tours"].map((d) => [`${CORE}/${d}`, /\.source\.json$/]),
+};
+// Machine data, metadata and intentionally repeated text (meta/SEO copy restates the page by design).
+const WF_SKIP = /^(schema_json|schema_version|source_trace|output_targets|cms|seo|seo_title|seo_description|meta|schemaFacts|@.*|id|slug|route|canonical.*|.*url|.*image.*|.*Url|hero_meta_override|gallery|.*_ref|.*Ref|src)$/i;
+
+function* wfFiles(dir, pattern) {
+  let names;
+  try { names = readdirSync(path.join(root, dir)); } catch { return; }
+  for (const n of names) {
+    const rel = path.join(dir, n);
+    if (statSync(path.join(root, rel)).isDirectory()) yield* wfFiles(rel, pattern);
+    else if (pattern.test(n)) yield rel;
+  }
+}
+
+function* wfLeaves(node, p = []) {
+  if (typeof node === "string") yield { path: p.join("."), text: node };
+  else if (Array.isArray(node)) for (let i = 0; i < node.length; i++) yield* wfLeaves(node[i], [...p.slice(0, -1), `${p.at(-1) ?? ""}[${i}]`]);
+  else if (node && typeof node === "object") {
+    for (const [k, v] of Object.entries(node)) if (!WF_SKIP.test(k)) yield* wfLeaves(v, [...p, k]);
+  }
+}
+
+const wfClean = (s) => s.replace(/<[^>]+>/g, " ").replace(/[*_`#>]+/g, " ").replace(/\s+/g, " ").trim();
+const wfProse = (s) => s.split(" ").length >= 7 && !/\.(json|webp|jpe?g|png|md)|\/uploads\/|^https?:/i.test(s);
+const wfSentences = (s) => wfClean(s).split(/(?<=[.!?])\s+|\n+/).map((x) => x.trim()).filter((x) => x.length >= 45 && wfProse(x));
+const wfWords = (s) => new Set(s.toLowerCase().match(/[a-z0-9]{4,}/g) ?? []);
+
+/** Pairs of fields in one parsed file that hold the same sentence (jaccard >= min). */
+export function withinFilePairs(json, min = 0.7) {
+  const items = [];
+  for (const { path: fieldPath, text } of wfLeaves(json)) {
+    for (const s of wfSentences(text)) {
+      const w = wfWords(s);
+      if (w.size >= 8) items.push({ path: fieldPath, s, w });
+    }
+  }
+  const out = [];
+  const seen = new Set();
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const a = items[i], b = items[j];
+      if (a.path === b.path) continue; // same field: not cross-field duplication
+      let inter = 0;
+      for (const w of a.w) if (b.w.has(w)) inter++;
+      const jac = inter / (a.w.size + b.w.size - inter);
+      if (jac < min) continue;
+      const k = `${a.path}|${b.path}`;
+      if (seen.has(k)) continue; // one report per field pair
+      seen.add(k);
+      out.push({ jac: Number(jac.toFixed(2)), a: { path: a.path, s: a.s }, b: { path: b.path, s: b.s } });
+    }
+  }
+  return out.sort((x, y) => y.jac - x.jac);
+}
+
+function runWithinFile(argv) {
+  const opt = (n, d) => (argv.find((a) => a.startsWith(`--${n}=`)) ?? "").split("=")[1] ?? d;
+  const min = Number(opt("min", "0.7"));
+  const group = opt("group", "all");
+  const only = opt("file", "");
+  const groups = group === "all" ? Object.keys(WF_GROUPS) : [group];
+  if (groups.some((g) => !WF_GROUPS[g])) {
+    console.error(`unknown --group. one of: all, ${Object.keys(WF_GROUPS).join(", ")}`);
+    return 2;
+  }
+  const report = [];
+  let scanned = 0;
+  for (const g of groups) {
+    for (const [dir, pattern] of WF_GROUPS[g]) {
+      for (const rel0 of wfFiles(dir, pattern)) {
+        const rel = rel0.replace(/\\/g, "/");
+        if (only && !rel.includes(only)) continue;
+        scanned++;
+        let json;
+        try { json = JSON.parse(readFileSync(path.join(root, rel), "utf8")); } catch { continue; }
+        const pairs = withinFilePairs(json, min);
+        if (pairs.length) report.push({ group: g, file: rel, pairs });
+      }
+    }
+  }
+  if (argv.includes("--json")) {
+    console.log(JSON.stringify({ scanned, minJaccard: min, files: report }, null, 2));
+  } else {
+    for (const r of report) {
+      console.log(`
+[${r.group}] ${r.file}  (${r.pairs.length} field pair${r.pairs.length > 1 ? "s" : ""})`);
+      for (const p of r.pairs.slice(0, 6)) console.log(`  ${p.jac}  ${p.a.path}
+        ${p.a.s.slice(0, 90)}
+        ${p.b.path}
+        ${p.b.s.slice(0, 90)}`);
+      if (r.pairs.length > 6) console.log(`  ... +${r.pairs.length - 6} more`);
+    }
+    const total = report.reduce((n, r) => n + r.pairs.length, 0);
+    console.log(`
+${report.length}/${scanned} files with the same sentence in two fields (jaccard >= ${min}); ${total} field pairs. Advisory.`);
+  }
+  return argv.includes("--fail-on-found") && report.length ? 1 : 0;
+}
+
 function main(argv) {
+  if (argv.includes("--within-file")) return runWithinFile(argv);
   const arg = argv.find((a) => a.startsWith("--family="));
   const family = arg ? arg.slice("--family=".length) : "travel-guide";
   const families = family === "all" ? Object.keys(FAMILIES) : [family];

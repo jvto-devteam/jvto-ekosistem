@@ -8,7 +8,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const REGISTRY = "1-knowledge-and-evidence-core/fact-review-and-ownership/fact-registry.json";
-const SKIP_DIRS = new Set(["node_modules", "archive", "5-experience-engine", ".git", "state", "docs", "tina", "public", ".next"]);
+const SKIP_DIRS = new Set(["node_modules", "archive", "5-experience-engine", ".git", "state", "docs", "public", ".next"]);
 
 function pick(node, pathExpr) {
   // "a.b[0].c", "profiles[platform=Trustpilot].rating"

@@ -1,9 +1,4 @@
 {
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "schema_version": "jvto/source/public-web-page/v1",
   "source_type": "public_web_page_source",
   "domain": "travel-guide",
@@ -14,6 +9,27 @@
     "title": "Ijen Health Certificate — Real Checks, Digital Proof",
     "navLabel": "Ijen Health Screening",
     "navOrder": 2,
+    "scope": {
+      "answers": "What is the Ijen health certificate, how is the screening done, and what happens if a guest is not cleared?",
+      "notHere": [
+        {
+          "topic": "The Rijik monthly closure of Kawah Ijen",
+          "home": "/travel-guide/rijik-monthly-closure"
+        },
+        {
+          "topic": "Gas masks and safety briefings",
+          "home": "/travel-guide/safety-on-tours"
+        },
+        {
+          "topic": "Weather, volcano alerts, closures and the Plan-B framework",
+          "home": "/travel-guide/weather-and-closures"
+        },
+        {
+          "topic": "Packing list and fitness",
+          "home": "/travel-guide/packing-and-fitness"
+        }
+      ]
+    },
     "browserTitle": "Ijen Health Certificate — BBKSDA Permit & Screening | JVTO",
     "description": "Ijen health certificate is mandatory under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024. JVTO arranges hotel-based screening, vitals check & BSrE-signed certificate.",
     "section": "travel-guide",

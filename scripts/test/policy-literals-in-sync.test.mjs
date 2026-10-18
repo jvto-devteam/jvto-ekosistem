@@ -47,7 +47,7 @@ const read = (rel) => readFileSync(path.join(root, rel), "utf8");
 // tiers from 1 pax, so "2-3 guests" in public text and rules left a solo guest without a vehicle.
 {
   const { readdirSync } = await import("node:fs");
-  const SKIP = new Set(["node_modules", "archive", "5-experience-engine", ".git", "state", "docs", "tina", "public"]);
+  const SKIP = new Set(["node_modules", "archive", "5-experience-engine", ".git", "state", "docs", "public"]);
   const retired = ["2–3 guests", "2-3 guests", "2–3 pax", "2-3 pax"];
   const hits = [];
   const walk = (dir) => {

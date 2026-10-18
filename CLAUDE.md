@@ -15,7 +15,7 @@ Node ≥18, ESM (`"type": "module"`). No lint, no build step for the data itself
 
 ```bash
 npm start                       # server.mjs on PORT (default 4178)
-npm run cms:dev                 # TinaCMS + server; cms:dev:auto also runs the source watcher
+npm run watch:web-content       # re-render when a *.source.json changes
 npm run render:web-content      # sources → website/schema outputs, manifests, feeds
 npm run render:llms             # feed → public/llms.txt (always AFTER render:web-content)
 npm run validate:schema         # checks json-ld/pages against contracts/schema-route-groups.json
@@ -50,11 +50,11 @@ Person, police authority, TouristTrip for PDPs), and writes
 Output filenames are the route with `/` → `__` (`/tours/from-bali/x` →
 `tours__from-bali__x.*`). `route-output-index.json` is the route registry that
 the deploy count check, `validate:schema`, and jvto-web revalidation all read.
-Tina (`tina/config.ts`) edits the same `*.source.json` files.
+Sources are edited directly as JSON (Tina was retired, decision `tina-retired`).
 
 **Serving.** `server.mjs` (zero deps) exposes `/api/tree`, `/api/file?path=`,
 `/api/website/page`, `/api/website/routes`, `/api/schema/page`, `/llms.txt`,
-`/health`, plus the Tina admin under `/admin`. Production is PM2 on a VPS at
+`/health`, plus `/uploads/*`. Production is PM2 on a VPS at
 `ekosistem.javavolcano-touroperator.com`. After deploy, CI waits for
 `/api/file` to return 200, then POSTs every route in the index (plus
 `destination-knowledge/*.content.json` slugs) to jvto-web's revalidate endpoint.
@@ -68,7 +68,7 @@ only with a written reason in `scripts/verify-live-parity.allow.json`.
 
 **Deploy modes.** The *Classify deployment mode* step picks **fast** (rsync only
 the source dirs and core-5 outputs) when every changed file matches its
-allowlist, otherwise **full** (`npm ci`, `cms:audit`, Tina build, full rsync, PM2
+allowlist, otherwise **full** (`npm ci`, full rsync, PM2
 reload). See the Workflows section below for the two-edit rule.
 
 **Sync jobs** (daily/weekly cron; booking also fires on `repository_dispatch`):
@@ -144,6 +144,7 @@ Sync-script idioms live in `scripts/CLAUDE.md` and workflow/deploy traps in
   `{TOKENS}` in section text must be ones jvto-web resolves; `home-source-integrity.test.mjs` checks both.
   Add a new field first and let jvto-web move to it: never turn an existing live field into a `{TOKEN}`
   while the web still prints it raw.
+- One fact, one home: `npm run check:single-home` (`scripts/check-single-home.mjs`, add `-- --list` to see groups) compares the sources of each page family and fails on a NEW sentence or topic printed on two pages. Each family has a baseline in `scripts/test/single-home-baseline*.json` that may only shrink (now: why-jvto 1, policies 3, all others 0; `single-home-families.test.mjs` guards it). `--within-file` is the same check across fields of one file. Each travel-guide page has ONE name, `meta.navLabel`/`meta.navOrder` in its own source; nothing else types it. `meta.scope` ({answers, notHere}) is internal metadata the renderer does not copy; `travel-guide-source-shape.test.mjs` holds it.
 - Generated files carry a fresh `generated_at` on **every** run, so re-rendering
   always produces a diff even when nothing changed. Before committing a render,
   check whether the diff is content or only timestamps — a timestamp-only commit

@@ -4,16 +4,28 @@
   "domain": "travel-guide",
   "slug": "packing-and-fitness",
   "route": "/travel-guide/packing-and-fitness",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide/packing-and-fitness",
     "title": "Packing & Fitness for Bromo, Ijen & Tumpak Sewu",
     "navLabel": "Packing & Fitness",
     "navOrder": 5,
+    "scope": {
+      "answers": "What should I pack and how fit do I need to be for Bromo, Ijen, Tumpak Sewu and Madakaripura?",
+      "notHere": [
+        {
+          "topic": "Best months and seasons for each destination",
+          "home": "/travel-guide/best-time-to-visit"
+        },
+        {
+          "topic": "Gas masks and safety briefings",
+          "home": "/travel-guide/safety-on-tours"
+        },
+        {
+          "topic": "The Ijen health certificate and screening",
+          "home": "/travel-guide/ijen-health-screening"
+        }
+      ]
+    },
     "browserTitle": "Packing & Fitness for Bromo, Ijen & Tumpak Sewu | JVTO",
     "description": "What to pack and how fit you need to be for Bromo, Ijen, and Tumpak Sewu tours. Specific gear list, fitness expectations, and what JVTO provides.",
     "section": "travel-guide",

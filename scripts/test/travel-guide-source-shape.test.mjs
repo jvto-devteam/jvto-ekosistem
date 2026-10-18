@@ -49,4 +49,25 @@ assert.ok(shapeProblems({ content: { payload: { sections: [{ id: "a", title: " "
 assert.ok(shapeProblems({ content: { payload: { sections: [{ id: "a", title: "A" }] } } }).length >= 1, "section with no content is flagged");
 assert.deepEqual(shapeProblems({ content: { payload: { sections: [{ id: "lead", body_md: "x" }, { id: "b", title: "B", body_md: "y" }] } } }), []);
 
+// Internal metadata, not page text: each page says which question it answers and where the neighbouring
+// topics live. The answer is unique per page and every notHere.home is a real travel-guide route.
+{
+  const sources = files.map((name) => JSON.parse(readFileSync(path.join(dir, name), "utf8")));
+  const routes = new Set(sources.map((source) => source.route));
+  const answers = new Set();
+  for (const source of sources) {
+    const scope = source.meta?.scope;
+    const answer = scope?.answers;
+    assert.ok(typeof answer === "string" && answer.trim(), `${source.route}: meta.scope.answers is missing`);
+    assert.ok(!answers.has(answer), `${source.route}: meta.scope.answers repeats another page`);
+    answers.add(answer);
+    assert.ok(Array.isArray(scope.notHere), `${source.route}: meta.scope.notHere must be a list`);
+    for (const entry of scope.notHere) {
+      assert.ok(typeof entry?.topic === "string" && entry.topic.trim(), `${source.route}: notHere entry has no topic`);
+      assert.ok(routes.has(entry.home), `${source.route}: notHere.home "${entry.home}" is not a travel-guide route`);
+      assert.notEqual(entry.home, source.route, `${source.route}: notHere points at the page itself`);
+    }
+  }
+}
+
 console.log("travel-guide-source-shape.test.mjs: all assertions passed");

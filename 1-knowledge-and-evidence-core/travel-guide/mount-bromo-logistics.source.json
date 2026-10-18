@@ -4,16 +4,28 @@
   "domain": "travel-guide",
   "slug": "mount-bromo-logistics",
   "route": "/travel-guide/mount-bromo-logistics",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide/mount-bromo-logistics",
     "title": "Mount Bromo Logistics",
     "navLabel": "Mount Bromo Logistics",
     "navOrder": 3,
+    "scope": {
+      "answers": "How does a Bromo sunrise day run: the night sequence, viewpoints, jeep and crater walk?",
+      "notHere": [
+        {
+          "topic": "Best months and seasons for each destination",
+          "home": "/travel-guide/best-time-to-visit"
+        },
+        {
+          "topic": "Weather, volcano alerts, closures and the Plan-B framework",
+          "home": "/travel-guide/weather-and-closures"
+        },
+        {
+          "topic": "Packing list and fitness",
+          "home": "/travel-guide/packing-and-fitness"
+        }
+      ]
+    },
     "browserTitle": "Mount Bromo Logistics Guide | JVTO",
     "description": "Mount Bromo logistics for JVTO private tours: 03:00 jeep start, sunrise viewpoints, crater steps, park fees, timing, and safety notes.",
     "section": "travel-guide",

@@ -17,7 +17,7 @@ on:
       # files with a fresh generated_at even when no product-contract field
       # actually changed (accepted tradeoff, see generate-tourist-trip-schema.mjs) —
       # without paths-ignore this timestamp-only diff triggers a full deploy
-      # (npm ci, cms:audit, Tina build, full rsync) able to cancel a legitimate
+      # (npm ci, full rsync) able to cancel a legitimate
       # in-flight deploy via concurrency:cancel-in-progress. Same class of fix as
       # d64c81a for the review-schema sibling case.
       - '5-experience-engine/json-ld/pages/tours__*.schema-output.json'
@@ -109,12 +109,6 @@ jobs:
         if: steps.deploy-mode.outputs.full == 'true'
         run: npm ci
 
-      # Same reason: the audit checks editor forms only; the site's own tests run in the next steps.
-      - name: Audit Tina CMS content
-        continue-on-error: true
-        if: steps.deploy-mode.outputs.full == 'true'
-        run: npm run cms:audit -- --verbose
-
       - name: Validate CMS source JSON
         if: steps.deploy-mode.outputs.full != 'true'
         run: |
@@ -139,29 +133,6 @@ jobs:
 
       - name: Render website outputs
         run: npm run render:web-content
-
-      - name: Validate TinaCloud secrets
-        if: steps.deploy-mode.outputs.full == 'true'
-        env:
-          NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
-          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
-        run: |
-          if [ -z "$NEXT_PUBLIC_TINA_CLIENT_ID" ] || [ -z "$TINA_TOKEN" ]; then
-            echo "Missing NEXT_PUBLIC_TINA_CLIENT_ID or TINA_TOKEN secret."
-            exit 1
-          fi
-
-      # Tina is only the /admin editor; the website never reads it. A TinaCloud schema mismatch used to
-      # fail the whole deploy (2026-10-11), so this step may fail without stopping the site from shipping.
-      - name: Build Tina admin
-        continue-on-error: true
-        if: steps.deploy-mode.outputs.full == 'true'
-        env:
-          NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
-          NEXT_PUBLIC_TINA_BRANCH: main
-          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
-          NODE_OPTIONS: --max-old-space-size=6144
-        run: npm run cms:build
 
       - name: Verify generated route count
         run: |

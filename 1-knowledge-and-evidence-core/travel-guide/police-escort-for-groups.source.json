@@ -4,16 +4,20 @@
   "domain": "travel-guide",
   "slug": "police-escort-for-groups",
   "route": "/travel-guide/police-escort-for-groups",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide/police-escort-for-groups",
     "title": "Traffic Police Escort for Tourist Groups in East Java",
     "navLabel": "Police Escort for Groups",
     "navOrder": 9,
+    "scope": {
+      "answers": "How does JVTO request an official traffic police escort for a large group, and what does approval mean?",
+      "notHere": [
+        {
+          "topic": "Deposit, payments and the E-Voucher",
+          "home": "/travel-guide/booking-information"
+        }
+      ]
+    },
     "browserTitle": "Traffic Police Escort for Tourist Groups in East Java | JVTO",
     "description": "Official traffic police escort for groups around 18+ guests: JVTO requests written approval, SPRIN documents, convoy routes, and limits.",
     "section": "travel-guide",

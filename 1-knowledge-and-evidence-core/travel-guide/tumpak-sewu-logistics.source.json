@@ -4,16 +4,28 @@
   "domain": "travel-guide",
   "slug": "tumpak-sewu-logistics",
   "route": "/travel-guide/tumpak-sewu-logistics",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide/tumpak-sewu-logistics",
     "title": "Tumpak Sewu Logistics",
     "navLabel": "Tumpak Sewu Logistics",
     "navOrder": 4,
+    "scope": {
+      "answers": "How does a Tumpak Sewu visit run: the route, the canyon descent and when not to go?",
+      "notHere": [
+        {
+          "topic": "Best months and seasons for each destination",
+          "home": "/travel-guide/best-time-to-visit"
+        },
+        {
+          "topic": "Weather, volcano alerts, closures and the Plan-B framework",
+          "home": "/travel-guide/weather-and-closures"
+        },
+        {
+          "topic": "Packing list and fitness",
+          "home": "/travel-guide/packing-and-fitness"
+        }
+      ]
+    },
     "browserTitle": "Tumpak Sewu Logistics Guide | JVTO",
     "description": "Tumpak Sewu logistics for JVTO private tours: canyon descent, footwear, wet-season risks, timings, guide decisions, and included fees.",
     "section": "travel-guide",

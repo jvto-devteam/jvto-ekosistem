@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 // reviews" for a guide with 19 reviews averaging 5.00. Prose may carry a {TOKEN} or no figure at all.
 // trust-claims.json is hand-owned since the llm-wiki link was cut and is scanned too; `migration_note` history is out of scope.
 const SCANNED = /(?:\.(?:source|content|product-contract)|^trust-claims)\.json$/;
-const SKIP_DIRS = new Set(["node_modules", "archive", "5-experience-engine", ".git", "state", "docs", "tina", "public"]);
+const SKIP_DIRS = new Set(["node_modules", "archive", "5-experience-engine", ".git", "state", "docs", "public"]);
 const SKIP_KEYS = new Set(["migration_note"]);
 const TYPED_FIGURE = [
   /(?:Trustpilot|Google(?: Maps)?|TripAdvisor)\s*(?:rating\s*)?\d\.\d{1,2}\s*(?:\/|★|stars?|out of)/i,

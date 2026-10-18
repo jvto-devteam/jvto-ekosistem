@@ -315,19 +315,13 @@ async function handleLlmsTxt(res) {
 }
 
 async function handlePublicAsset(url, res) {
-  const isAdminPath = url.pathname === "/admin" || url.pathname.startsWith("/admin/");
-  const isUploadPath = url.pathname.startsWith("/uploads/");
-  if (!isAdminPath && !isUploadPath) return false;
+  if (!url.pathname.startsWith("/uploads/")) return false;
 
   let assetPath = url.pathname;
-  if (assetPath === "/admin") {
-    assetPath = "/admin/index.html";
-  } else if (assetPath.endsWith("/")) {
-    assetPath = `${assetPath}index.html`;
-  }
+  if (assetPath.endsWith("/")) assetPath = `${assetPath}index.html`;
 
   try {
-    let absolute = safeResolvePublic(assetPath);
+    const absolute = safeResolvePublic(assetPath);
     const info = await stat(absolute);
     if (!info.isFile()) {
       sendJson(res, 404, { error: "Static asset not found." });
@@ -338,22 +332,6 @@ async function handlePublicAsset(url, res) {
     sendStatic(res, 200, body, contentType);
     return true;
   } catch (error) {
-    if (error.code === "ENOENT" && isAdminPath) {
-      try {
-        const fallback = safeResolvePublic("/admin/index.html");
-        const body = await readFile(fallback);
-        sendStatic(res, 200, body, "text/html; charset=utf-8");
-        return true;
-      } catch (fallbackError) {
-        if (fallbackError.code === "ENOENT") {
-          sendJson(res, 404, {
-            error: "Tina admin has not been built yet. Run npm run cms:build first."
-          });
-          return true;
-        }
-        throw fallbackError;
-      }
-    }
     if (error.code === "ENOENT") {
       sendJson(res, 404, { error: "Static asset not found." });
       return true;
@@ -622,7 +600,6 @@ function renderApp() {
         <p>Browse every ecosystem directory and open Markdown, JSON, and other text files directly from this project.</p>
       </div>
       <div style="display:flex; gap:10px; flex:0 0 auto;">
-        <a class="header-link" href="/admin">Tina CMS</a>
         <a class="header-link" href="${GITHUB_URL}" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </div>

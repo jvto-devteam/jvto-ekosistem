@@ -4,16 +4,28 @@
   "domain": "travel-guide",
   "slug": "best-time-to-visit",
   "route": "/travel-guide/best-time-to-visit",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide/best-time-to-visit",
     "title": "Best Time to Visit East Java: Bromo, Ijen & Tumpak Sewu",
     "navLabel": "Best Time to Visit",
     "navOrder": 11,
+    "scope": {
+      "answers": "Which months suit Bromo, Ijen blue fire and Tumpak Sewu, and what changes between the dry and the wet season?",
+      "notHere": [
+        {
+          "topic": "Weather, volcano alerts, closures and the Plan-B framework",
+          "home": "/travel-guide/weather-and-closures"
+        },
+        {
+          "topic": "The Rijik monthly closure of Kawah Ijen",
+          "home": "/travel-guide/rijik-monthly-closure"
+        },
+        {
+          "topic": "Packing list and fitness",
+          "home": "/travel-guide/packing-and-fitness"
+        }
+      ]
+    },
     "browserTitle": "Best Time to Visit Bromo, Ijen & Tumpak Sewu | JVTO",
     "description": "Dry season (May–Oct) is optimal for Bromo, Ijen blue fire, and Tumpak Sewu. JVTO private tours run year-round — monthly conditions guide for each destination.",
     "section": "travel-guide",

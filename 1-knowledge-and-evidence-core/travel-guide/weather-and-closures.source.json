@@ -4,16 +4,32 @@
   "domain": "travel-guide",
   "slug": "weather-and-closures",
   "route": "/travel-guide/weather-and-closures",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide/weather-and-closures",
     "title": "Weather, Volcano Alerts & Closures",
     "navLabel": "Weather & Closures",
     "navOrder": 6,
+    "scope": {
+      "answers": "How do weather, volcano alerts and closures affect tours, and what does JVTO do when conditions change?",
+      "notHere": [
+        {
+          "topic": "Best months and seasons for each destination",
+          "home": "/travel-guide/best-time-to-visit"
+        },
+        {
+          "topic": "The Rijik monthly closure of Kawah Ijen",
+          "home": "/travel-guide/rijik-monthly-closure"
+        },
+        {
+          "topic": "The Ijen health certificate and screening",
+          "home": "/travel-guide/ijen-health-screening"
+        },
+        {
+          "topic": "Deposit, payments and the E-Voucher",
+          "home": "/travel-guide/booking-information"
+        }
+      ]
+    },
     "browserTitle": "Weather, Volcano Alerts & Closures – How JVTO Handles Changes",
     "description": "How JVTO handles weather, volcano alerts, closures, reroutes, and Package Credit when Bromo, Ijen, or Tumpak Sewu conditions change.",
     "section": "travel-guide",

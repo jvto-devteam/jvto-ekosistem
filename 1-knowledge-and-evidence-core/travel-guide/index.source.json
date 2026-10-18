@@ -4,16 +4,15 @@
   "domain": "travel-guide",
   "slug": "index",
   "route": "/travel-guide",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide",
     "title": "Travel Guide – Safety, Health & Practical Information",
     "navLabel": "Travel Guide Hub",
     "navOrder": 1,
+    "scope": {
+      "answers": "Which travel guide page answers my question about booking, safety, health screening, conditions or preparing to travel?",
+      "notHere": []
+    },
     "browserTitle": "Travel Guide – Safety, Booking & Practical Info | JVTO",
     "description": "JVTO's official travel guide: booking steps, safety rules, Ijen health screening, weather and closures, packing list, and police escort for groups.",
     "section": "travel-guide",

@@ -4,16 +4,32 @@
   "domain": "travel-guide",
   "slug": "safety-on-tours",
   "route": "/travel-guide/safety-on-tours",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide/safety-on-tours",
     "title": "Safety on JVTO Tours",
     "navLabel": "Safety on Tours",
     "navOrder": 7,
+    "scope": {
+      "answers": "How does JVTO plan for safety on private volcano tours, including briefings, gas masks and emergency handling?",
+      "notHere": [
+        {
+          "topic": "Weather, volcano alerts, closures and the Plan-B framework",
+          "home": "/travel-guide/weather-and-closures"
+        },
+        {
+          "topic": "The Ijen health certificate and screening",
+          "home": "/travel-guide/ijen-health-screening"
+        },
+        {
+          "topic": "Packing list and fitness",
+          "home": "/travel-guide/packing-and-fitness"
+        },
+        {
+          "topic": "Traffic police escort for large groups",
+          "home": "/travel-guide/police-escort-for-groups"
+        }
+      ]
+    },
     "browserTitle": "Safety on JVTO Tours – How We Plan & What You Should Know",
     "description": "JVTO safety approach: Tourist Police-led planning, gear requirements, Ijen gas mask sterilisation, emergency protocols, and what guests must follow.",
     "section": "travel-guide",

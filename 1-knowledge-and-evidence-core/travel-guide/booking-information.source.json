@@ -4,16 +4,28 @@
   "domain": "travel-guide",
   "slug": "booking-information",
   "route": "/travel-guide/booking-information",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide/booking-information",
     "title": "Booking Information – How JVTO Private Tours Work",
     "navLabel": "Booking & Payments",
     "navOrder": 8,
+    "scope": {
+      "answers": "How does booking a JVTO private tour work: payment steps, changes, cancellation and Lifetime Package Credit?",
+      "notHere": [
+        {
+          "topic": "The Ijen health certificate and screening",
+          "home": "/travel-guide/ijen-health-screening"
+        },
+        {
+          "topic": "Weather, volcano alerts, closures and the Plan-B framework",
+          "home": "/travel-guide/weather-and-closures"
+        },
+        {
+          "topic": "Traffic police escort for large groups",
+          "home": "/travel-guide/police-escort-for-groups"
+        }
+      ]
+    },
     "browserTitle": "Booking Information – Payments, Changes & Package Credit | JVTO",
     "description": "How JVTO bookings work: deposit, balance deadlines, payment methods, Package Credit, cancellation rules, and official E-Voucher priority.",
     "section": "travel-guide",

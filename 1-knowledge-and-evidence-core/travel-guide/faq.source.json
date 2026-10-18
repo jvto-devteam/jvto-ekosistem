@@ -4,16 +4,48 @@
   "domain": "travel-guide",
   "slug": "faq",
   "route": "/travel-guide/faq",
-  "cms": {
-    "editable": true,
-    "primary_editor": "tina",
-    "edit_scope": "one source file per public page object"
-  },
   "meta": {
     "route": "/travel-guide/faq",
     "title": "Frequently Asked Questions",
     "navLabel": "FAQ",
     "navOrder": 12,
+    "scope": {
+      "answers": "What are the most common questions about JVTO private tours, answered briefly?",
+      "notHere": [
+        {
+          "topic": "Best months and seasons for each destination",
+          "home": "/travel-guide/best-time-to-visit"
+        },
+        {
+          "topic": "Weather, volcano alerts, closures and the Plan-B framework",
+          "home": "/travel-guide/weather-and-closures"
+        },
+        {
+          "topic": "The Rijik monthly closure of Kawah Ijen",
+          "home": "/travel-guide/rijik-monthly-closure"
+        },
+        {
+          "topic": "The Ijen health certificate and screening",
+          "home": "/travel-guide/ijen-health-screening"
+        },
+        {
+          "topic": "Gas masks and safety briefings",
+          "home": "/travel-guide/safety-on-tours"
+        },
+        {
+          "topic": "Packing list and fitness",
+          "home": "/travel-guide/packing-and-fitness"
+        },
+        {
+          "topic": "Deposit, payments and the E-Voucher",
+          "home": "/travel-guide/booking-information"
+        },
+        {
+          "topic": "Traffic police escort for large groups",
+          "home": "/travel-guide/police-escort-for-groups"
+        }
+      ]
+    },
     "browserTitle": "Bromo, Ijen & Tumpak Sewu Tour FAQ | JVTO",
     "description": "Common questions about JVTO private tours: booking steps, pricing, safety protocols, health screening, and what to expect on Bromo, Ijen, and Tumpak Sewu.",
     "section": "travel-guide",

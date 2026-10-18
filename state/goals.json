@@ -277,7 +277,7 @@
       "date": "2026-10-06",
       "decision": "marketing.highlightsBullets and marketing.uniqueSellingPoints in the tour product contracts are not deduplicated, even where uniqueSellingPoints is a verbatim prefix of highlightsBullets (13 of 17 contracts).",
       "why": "They feed different surfaces. highlightsBullets goes to the tours list cards and /api/product; uniqueSellingPoints renders on the PDP under 'Why This Trip is Unique'. Live check 2026-10-06 on /tours/from-surabaya/ijen-2d1n: the bullet appears once in visible markup (the other two hits are the RSC payload), so no page shows it twice. Deleting either side blanks a surface, and rewriting one side is new copy, which is an owner call. Decided by the assistant under the owner's 2026-10-06 instruction to work the duplicate-content handoff; the owner can reverse it.",
-      "note": "scripts/audit-duplicate-content.mjs skips list items under 45 characters or 8 distinct words, so it reports only 2 of the 13 contracts. Treat any future hit on these two fields as already decided, not as a regression."
+      "note": "scripts/check-single-home.mjs --within-file (formerly audit-duplicate-content.mjs) skips list items under 45 characters or 8 distinct words, so it reports only 2 of the 13 contracts. Treat any future hit on these two fields as already decided, not as a regression."
     },
     {
       "id": "policy-pages-source-copies-are-intentional",

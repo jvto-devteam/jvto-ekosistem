@@ -26,7 +26,7 @@ const ALLOW_PATH = arg("allowlist", path.join(HERE, "render-quality.provenance-a
 const WRITE = process.argv.includes("--write-baseline");
 const KEY_LEN = 45;
 const DIRS = ["1-knowledge-and-evidence-core", "2-product-and-commercial-core", "3-booking-and-journey-core", "4-operations-core", "5-experience-engine"];
-const SKIP_DIR = new Set(["node_modules", ".git", "archive", "tina"]);
+const SKIP_DIR = new Set(["node_modules", ".git", "archive"]);
 // Verbatim guest quotes: same exception as UNSCORED in validate-geo-ci.mjs.
 const SKIP_ROUTE = [/^\/why-jvto\/reviews\//, /^\/why-jvto\/our-team\/[^/]+$/];
 
