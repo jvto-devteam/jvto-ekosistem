@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-10-19T03:30:00.379Z",
+  "generated_at": "2026-10-19T21:59:27.984Z",
   "route": "/contact",
   "domain": "contact",
   "slug": "index",
@@ -40,7 +40,22 @@
           "phoneHours": "Available 08:00 - 22:00 WIB",
           "emailLabel": "Email",
           "email": "hello@javavolcano-touroperator.com",
-          "emailNote": "We generally reply within a few business hours."
+          "emailNote": "We generally reply within a few business hours.",
+          "bookingForm": {
+            "heading": "Book Your Adventure",
+            "intro": "Fill out the form below to start planning.",
+            "fullNameLabel": "Full Name",
+            "fullNameHint": "Enter your full name as on ID.",
+            "emailLabel": "Email Address",
+            "emailHint": "Booking confirmation will be sent here.",
+            "phoneLabel": "Phone Number",
+            "phoneHint": "Include country code for international numbers.",
+            "travelDateLabel": "Travel Date",
+            "travelersLabel": "Travelers",
+            "tripTypeLabel": "Trip Type",
+            "tripTypeNote": "Exclusively for your group.",
+            "submitLabel": "Request to Book"
+          }
         }
       }
     },

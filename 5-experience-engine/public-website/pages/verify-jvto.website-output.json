@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-10-19T03:30:00.379Z",
+  "generated_at": "2026-10-19T21:59:27.984Z",
   "route": "/verify-jvto",
   "domain": "verify-jvto",
   "slug": "verify-jvto",
@@ -126,6 +126,76 @@
                 ],
                 "credentialName": "Official Ijen Climbing License"
               }
+            }
+          },
+          "hub": {
+            "eyebrow": "Operational Transparency",
+            "fileLabel": "FILE 006 / PROOF LIBRARY",
+            "lede": "Audit JVTO's legal identity, historical continuity, and safety authority through our verifiable proof library.",
+            "statLabels": {
+              "database": "Database",
+              "official": "Official documents",
+              "media": "Media references",
+              "operational": "Operational records",
+              "hashes": "Hashes re-verified",
+              "status": "Status"
+            },
+            "statValues": {
+              "database": "Evidence_Database_v2.0",
+              "status": "OPEN"
+            },
+            "gridLabel": "EVIDENCE_DATABASE_v2.0",
+            "categoryMeta": {
+              "BusinessID": "Legal · Business ID",
+              "License": "Legal · License",
+              "Membership": "Legal · Member",
+              "PoliceDocs": "Safety · Police",
+              "Screening": "Safety · Screening",
+              "Founder": "Safety · Founder",
+              "Credentials": "Safety · Credentials",
+              "OpsPhoto": "Safety · Operations",
+              "Press": "Press · Media",
+              "History": "History · Archive"
+            },
+            "history": {
+              "intro": "JVTO is not a new startup. We have a documented history of operational excellence and the same legal entity since day one.",
+              "archiveLink": "Full artifact archive"
+            },
+            "police": {
+              "caption": "Active Tourist Police · POLPAR Bondowoso, POLRI",
+              "headingLead": "Police &",
+              "headingAccent": "safety proof.",
+              "items": [
+                {
+                  "title": "Tourist Police Leadership",
+                  "text": "Founder Agung Sambuko is an active member of the Indonesian Tourist Police (POLRI). Official assignment orders (SPRIN) are published in the proof library — independently verifiable."
+                },
+                {
+                  "title": "Ijen Health Screening",
+                  "text": "Mandatory for every Ijen guest under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024, JVTO coordinates the health certificate process with licensed physician Dr. Ahmad Irwandanu — every screening is documented and real."
+                },
+                {
+                  "title": "HPWKI-Certified Guides",
+                  "text": "All JVTO Ijen guides hold KTA cards from HPWKI — the state-recognized Ijen specialist association. BBKSDA Jawa Timur ran a 3-day search-and-rescue and emergency-medical (PPGD) training for 250 HPWKI guides at Paltuding on 20–22 May 2024."
+                }
+              ],
+              "link": "View police credentials"
+            },
+            "ratings": {
+              "headingLead": "Independent",
+              "headingAccent": "platform ratings.",
+              "scoreTemplate": "{rating} / 5",
+              "cardDescriptions": {
+                "Trustpilot": "{count} verified reviews",
+                "Google Maps": "{count} reviews · verified location",
+                "TripAdvisor": "{count} reviews"
+              },
+              "footer": "{total} independent reviews across three platforms · Trustpilot is the schema-primary source"
+            },
+            "evidenceClassLabels": {
+              "official_authority": "Official authority",
+              "reputable_media": "Independent media",
+              "operational_record": "Operational record"
             }
           }
         }

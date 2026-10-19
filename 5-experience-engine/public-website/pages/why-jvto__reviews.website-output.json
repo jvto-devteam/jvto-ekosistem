@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-10-19T03:30:00.379Z",
+  "generated_at": "2026-10-19T21:59:27.984Z",
   "route": "/why-jvto/reviews",
   "domain": "why-jvto",
   "slug": "reviews",
@@ -76,6 +76,17 @@
         "owner": "narrative-claims",
         "reviewStatus": "domain-owner-assigned-by-audit",
         "pageContent": {
+          "scoresHeading": "Verified across three platforms.",
+          "themesEyebrow": "What guests say · Five themes",
+          "themesHeading": "Five recurring patterns.",
+          "excerptsHeading": "In guests' own words.",
+          "namedGuideAttribution": {
+            "before": "Reviews that name guides (Anjas, Taufik, Rendi, Gufron, Kiki, Fauzi, Boy (Ahboy)) are linked to their profiles in",
+            "linkLabel": "Our Team",
+            "after": ". Each profile includes the guide's KTA credential, languages, routes, and selected review mentions. Named guides are verified against the HPWKI crew registry, not sourced from freelance marketplaces."
+          },
+          "allReviewsNote": "All {COUNT} reviews have their own page, each linking back to the original profile on the platform it was left on. Nothing here is paraphrased or summarised.",
+          "reviewCrewNote": "Each of them is a JVTO crew member with an HPWKI (Ijen Special-Interest Tourism Association) climbing credential, not a freelancer booked for the day.",
           "reviewThemes": [
             {
               "themeId": "T1",
@@ -107,7 +118,23 @@
               "pattern": "Guests note that everything was included as described — no unexpected costs or negotiations.",
               "claimLinkage": "C3"
             }
-          ]
+          ],
+          "cta": {
+            "lead": "Read the patterns.",
+            "accent": "Then verify.",
+            "primary": {
+              "href": "/why-jvto/our-team",
+              "label": "Meet the named crew"
+            },
+            "secondary": {
+              "href": "/verify-jvto",
+              "label": "Verify JVTO"
+            }
+          },
+          "themesRow": {
+            "label": "Themes",
+            "valueTemplate": "{count} patterns"
+          }
         }
       }
     },
