@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-16T05:41:24.792Z",
+  "generated_at": "2026-10-19T03:30:00.379Z",
   "route": "/why-jvto/our-team/gufron",
   "domain": "why-jvto",
   "slug": "our-team/gufron",
@@ -425,6 +425,27 @@
         "review": [
           {
             "@type": "Review",
+            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/352#crew-gufron",
+            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/352",
+            "author": {
+              "@type": "Person",
+              "name": "Amandine Bajart"
+            },
+            "datePublished": "2026-10-01",
+            "reviewBody": "We did the 4-day / 3-night tour with JVTO and we loved it! Before we left, Kawah Ijen was closed. But two days before the tour started, they announced it was reopening. The admin team changed our whole itinerary so we could visit Ijen. That was really great of them.\n\nHolili was our driver and Guffron was our guide. Both were very friendly and always attentive to our needs. We were looked after from start to finish, and everything was very professional. We also had great chats with Guffron about local life and the best places to see. Guffron took a lot of beautiful pictures and gave us amazing memories. Our trip wouldn't have been the same without them.\n\nTo sum up: 5 stars for the organization, 5 stars for the places we visited, and 5 stars for the human experience. We highly recommend this tour!",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmN4fn9ASqf1-b7-afSXFKY82f5Ioy27aky6otYItzM_wnsXB2kdYi3ZOABykEX4SfISvB3z772MiHDhlJsHTFd6o6PahCHPa9SLiC_Upco0RCkoUyapJjDi34Tv7mPCPS4EoYvlqCHEU8UF=k-no"
+            },
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5",
+              "worstRating": "1"
+            }
+          },
+          {
+            "@type": "Review",
             "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/134#crew-gufron",
             "url": "https://javavolcano-touroperator.com/why-jvto/reviews/134",
             "author": {
@@ -808,7 +829,7 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 21
+          "userInteractionCount": 22
         }
       }
     ]

@@ -1,8 +1,8 @@
 {
   "id": "google-review-crew-alias-reconciliation",
-  "generatedAt": "2026-08-07T07:46:11.823Z",
+  "generatedAt": "2026-10-19T06:45:00.000Z",
   "owner": "public-evidence-experience-engine",
-  "lastReviewed": "2026-08-07",
+  "lastReviewed": "2026-10-19",
   "reviewStatus": "source-backed_alias-reconciled_needs-owner-confirmation-for-unresolved-names",
   "sourceRefs": [
     "5-experience-engine/reviews/google-review-records.json",
@@ -10,10 +10,10 @@
     "/Users/macbook/Code/jvto-web prisma.crew_members"
   ],
   "summary": {
-    "totalGoogleReviews": 147,
+    "totalGoogleReviews": 189,
     "relationOnlyReviewsWithCrew": 86,
-    "aliasAdjustedReviewsWithCrew": 97,
-    "additionalReviewsResolvedByAlias": 11,
+    "aliasAdjustedReviewsWithCrew": 132,
+    "additionalReviewsResolvedByAlias": 23,
     "crewCountWithMentions": 17,
     "unresolvedDetectedNameCount": 7
   },
@@ -39,9 +39,10 @@
         "Ah Boi",
         "Ahboi",
         "Ehboy",
-        "Oboy"
+        "Oboy",
+        "Aboy"
       ],
-      "aliasNote": "Added 2026-08-22 from the published corpus, each verified in context rather than assumed: 'Goyo' appears only as \"driver Goyo\" (twice, same trip, paired with the guide), 'Ehboy' only as \"Guide Ehboy\", 'Oboy' as the person being recommended by name. Not added: 'Joy'. Review #287 reads \"Driver Joy is very experienced\" and is almost certainly Joyo, but 'Joy' is an ordinary English word and a blanket alias would mis-attribute any review calling the trip a joy. That one needs a human decision, not a rule."
+      "aliasNote": "Added 2026-08-22 from the published corpus, each verified in context rather than assumed: 'Goyo' appears only as \"driver Goyo\" (twice, same trip, paired with the guide), 'Ehboy' only as \"Guide Ehboy\", 'Oboy' as the person being recommended by name. Not added: 'Joy'. Review #287 reads \"Driver Joy is very experienced\" and is almost certainly Joyo, but 'Joy' is an ordinary English word and a blanket alias would mis-attribute any review calling the trip a joy. That one needs a human decision, not a rule. | Updated 2026-10-19: added ['Aboy'] from Aug-Oct 2026 Google Reviews sync (#322-#358)."
     },
     {
       "crewId": "75",
@@ -92,8 +93,10 @@
         "Fredi",
         "Fredy",
         "Freddy",
-        "Freddie"
-      ]
+        "Freddie",
+        "Freud"
+      ],
+      "aliasNote": "Updated 2026-10-19: added ['Freud'] from Aug-Oct 2026 Google Reviews sync (#322-#358)."
     },
     {
       "crewId": "39",
@@ -102,8 +105,10 @@
       "status": "active",
       "aliases": [
         "Gufron",
-        "Gufran"
-      ]
+        "Gufran",
+        "Guffron"
+      ],
+      "aliasNote": "Updated 2026-10-19: added ['Guffron'] from Aug-Oct 2026 Google Reviews sync (#322-#358)."
     },
     {
       "crewId": "28",
@@ -112,8 +117,11 @@
       "status": "active",
       "aliases": [
         "Holili",
-        "Holily"
-      ]
+        "Holily",
+        "Holly",
+        "holi"
+      ],
+      "aliasNote": "Updated 2026-10-19: added ['Holly', 'holi'] from Aug-Oct 2026 Google Reviews sync (#322-#358)."
     },
     {
       "crewId": "73",
@@ -162,8 +170,10 @@
       "status": "active",
       "aliases": [
         "Rendi",
-        "Rendy"
-      ]
+        "Rendy",
+        "Randy"
+      ],
+      "aliasNote": "Updated 2026-10-19: added ['Randy'] from Aug-Oct 2026 Google Reviews sync (#322-#358)."
     },
     {
       "crewId": "81",
@@ -193,8 +203,10 @@
         "Tufik",
         "Taufiq",
         "Mas Opik",
-        "Opik"
-      ]
+        "Opik",
+        "guideTaufik"
+      ],
+      "aliasNote": "Updated 2026-10-19: added ['guideTaufik'] from Aug-Oct 2026 Google Reviews sync (#322-#358)."
     },
     {
       "crewId": "1",
@@ -227,13 +239,14 @@
       "crewType": "driver",
       "crewStatus": "active",
       "relationReviewCount": 9,
-      "reviewCount": 21,
-      "aliasAdjustedDelta": 12,
+      "reviewCount": 22,
+      "aliasAdjustedDelta": 13,
       "aliases": [
         "Fredi",
         "Fredy",
         "Freddy",
-        "Freddie"
+        "Freddie",
+        "Freud"
       ]
     },
     {
@@ -242,11 +255,12 @@
       "crewType": "guide",
       "crewStatus": "active",
       "relationReviewCount": 17,
-      "reviewCount": 18,
-      "aliasAdjustedDelta": 1,
+      "reviewCount": 19,
+      "aliasAdjustedDelta": 2,
       "aliases": [
         "Gufron",
-        "Gufran"
+        "Gufran",
+        "Guffron"
       ]
     },
     {
@@ -255,11 +269,12 @@
       "crewType": "guide",
       "crewStatus": "active",
       "relationReviewCount": 13,
-      "reviewCount": 15,
-      "aliasAdjustedDelta": 2,
+      "reviewCount": 16,
+      "aliasAdjustedDelta": 3,
       "aliases": [
         "Rendi",
-        "Rendy"
+        "Rendy",
+        "Randy"
       ]
     },
     {
@@ -293,14 +308,15 @@
       "crewType": "guide",
       "crewStatus": "active",
       "relationReviewCount": 9,
-      "reviewCount": 10,
-      "aliasAdjustedDelta": 1,
+      "reviewCount": 14,
+      "aliasAdjustedDelta": 5,
       "aliases": [
         "Boy",
         "Ahboy",
         "Ah Boy",
         "Ah Boi",
-        "Ahboi"
+        "Ahboi",
+        "Aboy"
       ]
     },
     {
@@ -323,8 +339,8 @@
       "crewType": "guide",
       "crewStatus": "active",
       "relationReviewCount": 9,
-      "reviewCount": 9,
-      "aliasAdjustedDelta": 0,
+      "reviewCount": 10,
+      "aliasAdjustedDelta": 1,
       "aliases": [
         "Fauzi",
         "Fauzy",
@@ -352,14 +368,15 @@
       "crewType": "guide",
       "crewStatus": "active",
       "relationReviewCount": 5,
-      "reviewCount": 7,
-      "aliasAdjustedDelta": 2,
+      "reviewCount": 8,
+      "aliasAdjustedDelta": 3,
       "aliases": [
         "Taufik",
         "Tufik",
         "Taufiq",
         "Mas Opik",
-        "Opik"
+        "Opik",
+        "guideTaufik"
       ]
     },
     {
@@ -368,11 +385,13 @@
       "crewType": "driver",
       "crewStatus": "active",
       "relationReviewCount": 6,
-      "reviewCount": 6,
-      "aliasAdjustedDelta": 0,
+      "reviewCount": 8,
+      "aliasAdjustedDelta": 2,
       "aliases": [
         "Holili",
-        "Holily"
+        "Holily",
+        "Holly",
+        "holi"
       ]
     },
     {
@@ -514,11 +533,11 @@
           "sampleSnippets": [
             {
               "reviewId": "google-review-168",
-              "snippet": "ectly designed so that all you have to worry about is enjoying it.\\n\\nOur guide, Ahboy, made a tremendous effort with us since we barely spoke English, but he made su"
+              "snippet": "ectly designed so that all you have to worry about is enjoying it.\n\nOur guide, Ahboy, made a tremendous effort with us since we barely spoke English, but he made su"
             },
             {
               "reviewId": "google-review-220",
-              "snippet": "n and will keep great memories of those few days 😊\\nSpecial thanks to our guide Ahboy for making us discover indonesian songs during our long car drives 🎶\\nThank yo"
+              "snippet": "n and will keep great memories of those few days ð\nSpecial thanks to our guide Ahboy for making us discover indonesian songs during our long car drives ð¶\nThank yo"
             }
           ]
         },
@@ -563,7 +582,7 @@
           "sampleSnippets": [
             {
               "reviewId": "google-review-202",
-              "snippet": "ing atmosphere.\\n\\nAll our concerns were quickly and easily resolved. Our driver Didin was also very kind. My friends and I had a lot of fun thanks to the team. I wou"
+              "snippet": "ing atmosphere.\n\nAll our concerns were quickly and easily resolved. Our driver Didin was also very kind. My friends and I had a lot of fun thanks to the team. I wou"
             }
           ]
         }
@@ -582,11 +601,11 @@
           "sampleSnippets": [
             {
               "reviewId": "google-review-174",
-              "snippet": "(Translated by Google) Completely delighted, Kiki and Dika were super friendly and attentive at all times!\\n\\n(Original)\\nCompletamente en"
+              "snippet": "(Translated by Google) Completely delighted, Kiki and Dika were super friendly and attentive at all times!\n\n(Original)\nCompletamente en"
             },
             {
               "reviewId": "google-review-181",
-              "snippet": "\\nWe joined the tour from 31/7 to 3/8. We have had a great trip with our driver, Dika, he was being very helpful and caring, sharing things about Indonesia with us,"
+              "snippet": "\nWe joined the tour from 31/7 to 3/8. We have had a great trip with our driver, Dika, he was being very helpful and caring, sharing things about Indonesia with us,"
             }
           ]
         }
@@ -693,7 +712,7 @@
             },
             {
               "reviewId": "google-review-171",
-              "snippet": "airport, as well as nighttime transportation and guiding, so we were grateful to Freddie, who accompanied us with a smile until the very end despite the hard work.\\n\\n("
+              "snippet": "airport, as well as nighttime transportation and guiding, so we were grateful to Freddie, who accompanied us with a smile until the very end despite the hard work.\n\n("
             }
           ]
         },
@@ -706,7 +725,7 @@
           "sampleSnippets": [
             {
               "reviewId": "google-review-85",
-              "snippet": "I got Fauzi as a guide and a Freddy as a driver. Both of them were the best i can even imagine😍 We had very good t"
+              "snippet": "I got Fauzi as a guide and a Freddy as a driver. Both of them were the best i can even imagineð We had very good t"
             },
             {
               "reviewId": "google-review-171",
@@ -714,7 +733,7 @@
             },
             {
               "reviewId": "google-review-226",
-              "snippet": "he wonders of their homeland made our journey an absolute delight.\\n\\nThank you, Freddy and Juan , for an incredible adventure that exceeded all expectations.\\nWe look"
+              "snippet": "he wonders of their homeland made our journey an absolute delight.\n\nThank you, Freddy and Juan , for an incredible adventure that exceeded all expectations.\nWe look"
             }
           ]
         },
@@ -843,7 +862,7 @@
             },
             {
               "reviewId": "google-review-226",
-              "snippet": "of their homeland made our journey an absolute delight.\\n\\nThank you, Freddy and Juan , for an incredible adventure that exceeded all expectations.\\nWe look forward"
+              "snippet": "of their homeland made our journey an absolute delight.\n\nThank you, Freddy and Juan , for an incredible adventure that exceeded all expectations.\nWe look forward"
             }
           ]
         }
@@ -941,7 +960,7 @@
             },
             {
               "reviewId": "google-review-229",
-              "snippet": "unt Bromo as the weather was good\\n\\nWe are lucky to meet a very friendly driver Rendy. His hospitality made us feel the whole trip to be safe and comfortable.\\nAlso"
+              "snippet": "unt Bromo as the weather was good\n\nWe are lucky to meet a very friendly driver Rendy. His hospitality made us feel the whole trip to be safe and comfortable.\nAlso"
             }
           ]
         }
@@ -964,11 +983,11 @@
             },
             {
               "reviewId": "google-review-213",
-              "snippet": "iendly and warm.\\nWe were well taken care of throughout. Big thanks to our guide Taufik and driver Johan."
+              "snippet": "iendly and warm.\nWe were well taken care of throughout. Big thanks to our guide Taufik and driver Johan."
             },
             {
               "reviewId": "google-review-215",
-              "snippet": "3 nights private group tour to Ijen and Mount Bromo!\\n\\nKudos to our tour guide Taufik who's friendly and did well to cater to our needs throughout the trip.\\n\\nWould"
+              "snippet": "3 nights private group tour to Ijen and Mount Bromo!\n\nKudos to our tour guide Taufik who's friendly and did well to cater to our needs throughout the trip.\n\nWould"
             }
           ]
         },
@@ -1030,7 +1049,7 @@
             },
             {
               "reviewId": "google-review-269",
-              "snippet": "ecause you know the hotels that you'll go to (which are great btw).\\nOur driver, Yandi, was always very kind and attentive. He never rushed us, letting us take our ti"
+              "snippet": "ecause you know the hotels that you'll go to (which are great btw).\nOur driver, Yandi, was always very kind and attentive. He never rushed us, letting us take our ti"
             },
             {
               "reviewId": "google-review-173",
@@ -1082,6 +1101,153 @@
     }
   ],
   "addedCrewMentionsByReview": [
+    {
+      "reviewId": "google-review-358",
+      "reviewerName": "Adu Marcel",
+      "date": "2026-10-12",
+      "added": [
+        {
+          "id": "46",
+          "name": "Fauzi",
+          "aliasesMatched": [
+            "Fauzi"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewId": "google-review-355",
+      "reviewerName": "Mireia",
+      "date": "2026-10-08",
+      "added": [
+        {
+          "id": "4",
+          "name": "Taufik",
+          "aliasesMatched": [
+            "guideTaufik"
+          ]
+        },
+        {
+          "id": "7",
+          "name": "Fredi",
+          "aliasesMatched": [
+            "Freud"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewId": "google-review-353",
+      "reviewerName": "Elodie",
+      "date": "2026-10-07",
+      "added": [
+        {
+          "id": "13",
+          "name": "Rendi",
+          "aliasesMatched": [
+            "Randy"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewId": "google-review-352",
+      "reviewerName": "Caitlin",
+      "date": "2026-10-06",
+      "added": [
+        {
+          "id": "39",
+          "name": "Gufron",
+          "aliasesMatched": [
+            "Guffron"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewId": "google-review-339",
+      "reviewerName": "Gemma",
+      "date": "2026-09-16",
+      "added": [
+        {
+          "id": "68",
+          "name": "Boy",
+          "aliasesMatched": [
+            "Aboy"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewId": "google-review-335",
+      "reviewerName": "Anastasia",
+      "date": "2026-09-11",
+      "added": [
+        {
+          "id": "28",
+          "name": "Holili",
+          "aliasesMatched": [
+            "Holly"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewId": "google-review-330",
+      "reviewerName": "Alba",
+      "date": "2026-09-05",
+      "added": [
+        {
+          "id": "68",
+          "name": "Boy",
+          "aliasesMatched": [
+            "Aboy"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewId": "google-review-329",
+      "reviewerName": "Javier",
+      "date": "2026-09-05",
+      "added": [
+        {
+          "id": "68",
+          "name": "Boy",
+          "aliasesMatched": [
+            "Aboy"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewId": "google-review-328",
+      "reviewerName": "Marta",
+      "date": "2026-09-05",
+      "added": [
+        {
+          "id": "68",
+          "name": "Boy",
+          "aliasesMatched": [
+            "Aboy"
+          ]
+        }
+      ]
+    },
+    {
+      "reviewId": "google-review-322",
+      "reviewerName": "Sonia",
+      "date": "2026-08-22",
+      "added": [
+        {
+          "id": "28",
+          "name": "Holili",
+          "aliasesMatched": [
+            "holi"
+          ]
+        }
+      ]
+    },
     {
       "reviewId": "google-review-127",
       "reviewerName": "Tam",
@@ -1454,7 +1620,7 @@
           "aliasesMatched": [
             "Johan"
           ],
-          "snippet": ".\\nA significant part of what made this trip enjoyable was our driver cum guide, Johan. Firstly he was always on time and he also made sure we had ample time for trav"
+          "snippet": ".\nA significant part of what made this trip enjoyable was our driver cum guide, Johan. Firstly he was always on time and he also made sure we had ample time for trav"
         },
         {
           "reviewId": "google-review-235",
@@ -1498,7 +1664,7 @@
           "aliasesMatched": [
             "Sulis"
           ],
-          "snippet": "guided us along the rocky paths. She also took beautiful pictures for us.\\nGawan Sulis was our guide at the waterfall. He never hesitated to lend his arm for us to ho"
+          "snippet": "guided us along the rocky paths. She also took beautiful pictures for us.\nGawan Sulis was our guide at the waterfall. He never hesitated to lend his arm for us to ho"
         }
       ]
     },

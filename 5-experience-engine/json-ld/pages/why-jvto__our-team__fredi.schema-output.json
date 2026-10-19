@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-16T05:41:24.792Z",
+  "generated_at": "2026-10-19T03:30:00.379Z",
   "route": "/why-jvto/our-team/fredi",
   "domain": "why-jvto",
   "slug": "our-team/fredi",
@@ -419,6 +419,27 @@
             "image": {
               "@type": "ImageObject",
               "contentUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdduvFkyf67EZZiBYtwWvfKlLl6Evj2lKzy8Gpx1YINlWPVj0G6CToDXSgwoC26I3TOtnJBCJlRiEnmgA4R8PJzic4lMKKSMtdrdSY7ZmG_jeIxaX9eeq8vXFbgtXsSoXRgEgsAROe527XR=k-no"
+            },
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5",
+              "worstRating": "1"
+            }
+          },
+          {
+            "@type": "Review",
+            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/355#crew-fredi",
+            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/355",
+            "author": {
+              "@type": "Person",
+              "name": "Marie-Amandine Lefebvre"
+            },
+            "datePublished": "2026-10-07",
+            "reviewBody": "Amazing experience, we were only the two of us, not in a big group, that made the experience more unique. They took us to the best places, always a little away from the crowd\nOur guideTaufik  and driver Freud were super nice,  the hotels were very qualitative, there was always some time to rest in the hotel after the hike, all the timing was perfect and everything was well planned\nBest team ! Thank you",
+            "image": {
+              "@type": "ImageObject",
+              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfiMqoLfQOLJcNKmp9Hd4_yyRHf22fa343O48LvCYzcMVPnH9YSNmm3487kB7S4l9CKds3z86WokMKteJlwhfpzdaYRbhpR148BPHF7qJtyQclH2q_Ylr40hksyawk90nXR3DB4esUT3_BM=k-no"
             },
             "reviewRating": {
               "@type": "Rating",
@@ -965,7 +986,7 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 29
+          "userInteractionCount": 30
         }
       }
     ]
