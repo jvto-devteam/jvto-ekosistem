@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-19T21:59:27.984Z",
+  "generated_at": "2026-10-20T05:48:50.676Z",
   "route": "/why-jvto/our-team/taufik",
   "domain": "why-jvto",
   "slug": "our-team/taufik",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 191,
+          "reviewCount": 192,
           "bestRating": 5
         },
         "sameAs": [
@@ -424,6 +424,23 @@
         "review": [
           {
             "@type": "Review",
+            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/361#crew-taufik",
+            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/361",
+            "author": {
+              "@type": "Person",
+              "name": "Keith Chan"
+            },
+            "datePublished": "2026-10-19",
+            "reviewBody": "We had a great experience doing the East Java 4d3n tour with Taufik. He is very friendly and knowledgeable about East Java, and I would highly recommend this tour. He made sure to get us to all our destinations on time (sometimes very early in the morning!) and was a pleasure to get to know. The hotels are all amazing, although don't expect to spend too much time in them! The itinerary is packed with the most beautiful sites of East Java, which would be difficult to do on our own! Overall, would recommend Java Volcano Tour Operator to anyone looking to see the beautiful nature of Indonesia.",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5",
+              "worstRating": "1"
+            }
+          },
+          {
+            "@type": "Review",
             "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/355#crew-taufik",
             "url": "https://javavolcano-touroperator.com/why-jvto/reviews/355",
             "author": {
@@ -630,7 +647,7 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 11
+          "userInteractionCount": 12
         }
       }
     ]
