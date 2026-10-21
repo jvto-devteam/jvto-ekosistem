@@ -1,3 +1,5 @@
+> ARSIP per 2026-10-21: sejarah saja. Item terbuka dari berkas ini harus ada di STATUS.yaml (web) atau state/goals.json (ekosistem); daftar kerja aktif: web state/handoff-2026-10-21-typed-text-all-families.md.
+
 # Handoff 2026-10-14: homepage Sesi 1 ditutup
 
 Versi 3. Menggantikan `handoff-2026-10-14-homepage-session1.md` (yang menunggu sisi web). Sumber status tetap `state/PLAN.md` (baris "Sesi 1 DITUTUP") dan `state/goals.json`.

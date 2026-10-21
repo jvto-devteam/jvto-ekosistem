@@ -1,3 +1,5 @@
+> ARSIP per 2026-10-21: sejarah saja. Item terbuka dari berkas ini harus ada di STATUS.yaml (web) atau state/goals.json (ekosistem); daftar kerja aktif: web state/handoff-2026-10-21-typed-text-all-families.md.
+
 # Handoff ekosistem 2026-10-11: pembersihan ronde 2 (sesudah penghapusan 46 file asli)
 
 Label: [terukur] dijalankan dan dilihat sesi ini; [dugaan] belum diverifikasi. Jangan ulangi yang sudah selesai di bawah.

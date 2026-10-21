@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "session:start": "node ../jvto-web/scripts/session-hygiene.mjs start",
+    "session:end": "node ../jvto-web/scripts/session-hygiene.mjs end",
     "start": "node server.mjs",
     "render:web-content": "node scripts/render-web-content-sources.mjs && node scripts/generate-review-schema.mjs && node scripts/generate-tour-spine-faq.mjs",
     "render:review-schema": "node scripts/generate-review-schema.mjs",

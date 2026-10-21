@@ -1,3 +1,5 @@
+> ARSIP per 2026-10-21: sejarah saja. Item terbuka dari berkas ini harus ada di STATUS.yaml (web) atau state/goals.json (ekosistem); daftar kerja aktif: web state/handoff-2026-10-21-typed-text-all-families.md.
+
 # Handoff sesi ekosistem, 2026-10-08 (blok jawaban / Fact Density + doctor)
 
 Sesi berikutnya baca `handoff-2026-10-08-ekosistem.md` juga; file ini hanya menambah. Aturan kerja: `CLAUDE.md` "Working rules". Perintah dari `D:\jvto-ekosistem` (Git Bash).

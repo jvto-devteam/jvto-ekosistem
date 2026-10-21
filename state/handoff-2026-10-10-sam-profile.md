@@ -1,3 +1,5 @@
+> ARSIP per 2026-10-21: sejarah saja. Item terbuka dari berkas ini harus ada di STATUS.yaml (web) atau state/goals.json (ekosistem); daftar kerja aktif: web state/handoff-2026-10-21-typed-text-all-families.md.
+
 # Handoff 2026-10-10 - profil Mr. Sam (Agung Sambuko), sesi ekosistem
 
 Status: dikerjakan dan di-commit LOKAL; BELUM di-push (push = deploy, menunggu kata pemilik).

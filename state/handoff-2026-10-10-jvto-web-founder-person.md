@@ -1,3 +1,5 @@
+> ARSIP per 2026-10-21: sejarah saja. Item terbuka dari berkas ini harus ada di STATUS.yaml (web) atau state/goals.json (ekosistem); daftar kerja aktif: web state/handoff-2026-10-21-typed-text-all-families.md.
+
 # Handoff 2026-10-10 - perbaikan node Person founder di jvto-web
 
 Untuk sesi yang dibuka dari `D:\jvto-web` (hook proyek harus aktif; cek `CLAUDE_PROJECT_DIR` = `D:/jvto-web`).
