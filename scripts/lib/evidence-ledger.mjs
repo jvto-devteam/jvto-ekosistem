@@ -14,6 +14,7 @@
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { requireSha256 } from "./sha256.mjs";
 
 export const ORIGIN = "https://javavolcano-touroperator.com";
 const INVENTORY = "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-assets-inventory.json";
@@ -64,7 +65,7 @@ export async function loadEvidenceLedger(root) {
       evidenceClass: asset.evidenceClass,
       verified: String(asset.last_verified_iso ?? "").slice(0, 10) || undefined,
       shown: asset.is_show !== false,
-      sha256: String(asset.sha256 ?? "").toLowerCase() || undefined,
+      sha256: requireSha256(asset.sha256, `inventory asset ${asset.slug}`),
       imageUrl: previewIsImage ? imageUrl : undefined,
       imageMime: previewIsImage ? mimeOf(imageUrl) : undefined,
       documentUrl,

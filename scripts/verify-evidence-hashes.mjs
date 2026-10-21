@@ -199,9 +199,8 @@ async function main() {
   }
 
   for (const asset of inventory.assets_inventory ?? []) {
-    if (!asset.sha256) continue;
     const relative = String(asset.preview ?? "").replace(/^\/+/, "");
-    if (!relative) {
+    if (!asset.sha256 || !relative) {
       assetResults.set(asset.filename, "missing");
       continue;
     }
@@ -231,6 +230,13 @@ async function main() {
       "record the current hashes, but only after confirming the files changed for a\n" +
       "legitimate reason — a mismatch can also mean a document was altered.",
     );
+    process.exit(1);
+  }
+
+  // Unresolved = no hash recorded, no preview path, or no file behind it. Counting them without failing let an
+  // unchecked asset pass as verified.
+  if (assetMissing > 0) {
+    console.error(`\n${assetMissing} inventory asset(s) could not be verified (no hash, no preview path, or no file). Fix them before stamping.`);
     process.exit(1);
   }
 

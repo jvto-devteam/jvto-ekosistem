@@ -134,6 +134,17 @@ jobs:
       - name: Render website outputs
         run: npm run render:web-content
 
+      - name: Verify public/llms.txt matches the knowledge feed
+        run: |
+          set -euo pipefail
+          cp public/llms.txt "$RUNNER_TEMP/llms.committed.txt"
+          npm run render:llms
+          if ! diff <(grep -v -i 'compiled' "$RUNNER_TEMP/llms.committed.txt") <(grep -v -i 'compiled' public/llms.txt); then
+            echo "::error::public/llms.txt is stale against the knowledge feed. Run npm run render:web-content && npm run render:llms and commit it."
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/llms.committed.txt" public/llms.txt
+
       - name: Verify generated route count
         run: |
           node - <<'NODE'
@@ -357,7 +368,7 @@ jobs:
           set -euo pipefail
 
           if [ -z "${JVTO_WEB_REVALIDATE_SECRET:-}" ]; then
-            echo "JVTO_WEB_REVALIDATE_SECRET is not configured; skipping jvto-web cache revalidation."
+            echo "::warning::JVTO_WEB_REVALIDATE_SECRET is not configured; jvto-web cache revalidation SKIPPED, the website may keep serving stale text."
             exit 0
           fi
 

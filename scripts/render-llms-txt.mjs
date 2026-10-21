@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { requireSha256 } from "./lib/sha256.mjs";
 
 const ROOT = process.cwd();
 const FEED_PATH = "5-experience-engine/knowledge-feed/public-web-content.feed-output.json";
@@ -103,7 +104,7 @@ async function readDestinationFacts() {
 function assetRef(inventory, slug) {
   const asset = inventory.find((a) => a.slug === slug);
   if (!asset) throw new Error(`render-llms-txt: unknown asset slug ${slug}`);
-  return { url: `${SITE}${asset.preview}`, sha: String(asset.sha256).toLowerCase() };
+  return { url: `${SITE}${asset.preview}`, sha: requireSha256(asset.sha256, `render-llms-txt: asset ${slug}`) };
 }
 
 function namedPeopleLines(people, inventory) {
@@ -227,7 +228,7 @@ async function main() {
     const value = credential.value ? ` (${credential.value})` : "";
     const recognizedBy = credential.recognizedBy ? `; recognized by ${credential.recognizedBy}` : "";
     const document = credential.documentUrl ? `; document ${credential.documentUrl}` : "";
-    const hash = credential.sha256 ? `; SHA-256 ${credential.sha256}` : "";
+    const hash = credential.documentUrl || credential.sha256 ? `; SHA-256 ${requireSha256(credential.sha256, `credential ${credential.name}`)}` : "";
     lines.push(`- **${credential.name}**${value}: ${credential.category}${recognizedBy}${document}${hash}`);
   }
 
