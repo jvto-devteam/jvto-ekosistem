@@ -1,0 +1,17 @@
+{
+  "_comment": "Visitor-facing advisory sentence per destination and PVMBG alert code. Authored here; jvto-web scripts/update-volcanic-status.mjs fetches it and copies the sentence into public/ops/volcanic-status.json.",
+  "destinations": {
+    "ijen-crater": {
+      "level-1": "Ijen Crater open and accessible. Do not descend to or camp within 500 m of the crater lake. Gas masks and health screening arranged by JVTO.",
+      "level-2": "Ijen at Waspada (Level II). Restricted access. Contact JVTO for current tour status.",
+      "level-3": "Ijen at Siaga (Level III). Tours currently suspended. Contact JVTO.",
+      "level-4": "Ijen at Awas (Level IV). Crater closed. Tours suspended."
+    },
+    "mount-bromo": {
+      "level-1": "Mount Bromo at Normal (Level I). All JVTO tour routes operating normally.",
+      "level-2": "Mount Bromo at Waspada (Level II). 1 km exclusion zone from crater rim enforced by Bromo-Tengger-Semeru National Park. All JVTO tour routes operate outside the exclusion zone. Sunrise viewpoints and jeep routes operating normally.",
+      "level-3": "Mount Bromo at Siaga (Level III). Significant access restrictions in place. Contact JVTO for current status.",
+      "level-4": "Mount Bromo at Awas (Level IV). Tours suspended. Contact JVTO."
+    }
+  }
+}
