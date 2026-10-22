@@ -4,6 +4,7 @@ import { loadExternalEntities, emitEntity } from "./external-entities.mjs";
 import { crewPersonSummary } from "./build-crew-graph.mjs";
 
 const SOURCE_PATH = "1-knowledge-and-evidence-core/organization-identity/organization.json";
+const CREDENTIALS_PATH = "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json";
 const REVIEW_PLATFORMS_PATH =
   "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json";
 export const ORG_ID = "https://javavolcano-touroperator.com/#organization";
@@ -199,10 +200,42 @@ async function buildPeopleEdges(root) {
   }
 }
 
+/**
+ * credentials.json is the one home of a credential's number, issue date, issuer, document URL and hash. An entry in
+ * organization.json names the record by `credentialKey` and may set the label (`name`, `credentialCategory`); the facts
+ * are read from the record, never copied.
+ */
+export function resolveCredential(entry, credentialsByKey) {
+  if (!entry.credentialKey) return entry;
+  const record = credentialsByKey.get(entry.credentialKey);
+  if (!record) throw new Error(`organization.json credential ${entry.credentialKey} has no record in credentials.json`);
+  return {
+    ...(record.value ? { identifierValue: record.value } : {}),
+    ...(record.dateIssued ? { dateIssued: record.dateIssued } : {}),
+    ...(record.sha256 ? { sha256: record.sha256 } : {}),
+    ...(record.documentUrl ? { documentUrl: record.documentUrl } : {}),
+    ...(record.recognizedBy ? { recognizedBy: record.recognizedBy } : {}),
+    ...(record.category ? { credentialCategory: record.category } : {}),
+    ...entry,
+  };
+}
+
+export async function loadCredentialsByKey(root) {
+  let records = [];
+  try {
+    records = JSON.parse(await readFile(path.join(root, CREDENTIALS_PATH), "utf8")).credentials ?? [];
+  } catch (error) {
+    // A root with no credentials.json has no keyed credentials; an entry that names a key then fails loudly in resolveCredential.
+    if (error.code !== "ENOENT") throw error;
+  }
+  return new Map(records.map((record) => [record.key, record]));
+}
+
 export async function buildOrganizationNode(root, route) {
   const raw = await readFile(path.join(root, SOURCE_PATH), "utf8");
   const data = JSON.parse(raw);
   const registry = await loadExternalEntities(root);
+  const credentialsByKey = await loadCredentialsByKey(root);
   const aggregateRating = buildAggregateRating(await loadReviewProfiles(root));
   const peopleEdges = await buildPeopleEdges(root);
 
@@ -288,7 +321,7 @@ export async function buildOrganizationNode(root, route) {
         }
       : {}),
     ...(data.subjectOf?.length ? { subjectOf: data.subjectOf.map((s) => subjectToSchema(s, registry, route)) } : {}),
-    ...(data.hasCredential?.length ? { hasCredential: data.hasCredential.map((c) => credentialToSchema(c, registry, route)) } : {}),
+    ...(data.hasCredential?.length ? { hasCredential: data.hasCredential.map((c) => credentialToSchema(resolveCredential(c, credentialsByKey), registry, route)) } : {}),
   };
 
   return node;

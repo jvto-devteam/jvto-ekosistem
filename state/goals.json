@@ -1,6 +1,6 @@
 {
   "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker.",
-  "updated": "2026-10-12",
+  "updated": "2026-10-22",
   "baseline": {
     "measuredAt": "2026-08-27",
     "tool": "jvto-web/scripts/audit-answer-structure.py",
@@ -405,6 +405,30 @@
       "title": "/verify-jvto JSON-LD has propertyID values that look like field names",
       "status": "open — not investigated; suspected only",
       "evidence": "Live JSON-LD on /verify-jvto, measured 2026-10-06 after deploy 37449630565, carries propertyID \"registry_url\" (8 times) and \"value\" (1 time) next to the real ones (KTA, SIP, STR, Kemenkumham decree). Suspected: a field name leaking in as the value, from a code path other than scripts/lib/build-organization.mjs. Unverified."
+    },
+    {
+      "id": "web-fallback-constants",
+      "title": "16 typed FALLBACK_* constants remain in jvto-web",
+      "status": "open, locked by jvto-web scripts/no-new-fallback.test.ts (may only shrink)",
+      "evidence": "Read each value from ekosistem and render empty when absent; entityGraph.ts uses them in about 40 places. Also the minLeadTimeHours default 24 in tourPackageDetail.ts."
+    },
+    {
+      "id": "volcano-status-sentence-in-contracts",
+      "title": "Dated volcano-status sentence typed in 16 product contracts",
+      "status": "open",
+      "evidence": "The text 'As of 2026-05-16' repeats across tour-products/*.product-contract.json; replace it with a token jvto-web resolves from the daily feed."
+    },
+    {
+      "id": "se35-source-url-slots",
+      "title": "SE.35 corroboration URLs and the Radar 2021-05-27 URL are missing",
+      "status": "open slots, owner supplies URLs",
+      "evidence": "Only Kompas is known for SE.35; TIMES Indonesia, detikJatim and Liputan6 URLs are absent. The Radar Jember article dated 2021-05-27 is in organization.json subjectOf without a url."
+    },
+    {
+      "id": "tina-secrets-delete",
+      "title": "Delete the TINA_TOKEN and NEXT_PUBLIC_TINA_CLIENT_ID secrets",
+      "status": "owner action (decision tina-retired)",
+      "evidence": "No workflow reads them any more."
     }
   ]
 }

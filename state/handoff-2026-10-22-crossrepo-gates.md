@@ -1,42 +1,31 @@
-# Handoff 2026-10-22: gerbang lintas-repo, penjaga hash, referensi @id
+# Handoff 2026-10-22: jahitan bukti lintas repo, gerbang, vocab schema.org
 
-Belum di-commit, belum di-push (menunggu persetujuan pemilik). Rencana: `C:\Users\JAVA VOLCANO\.claude\plans\polymorphic-foraging-orbit.md`.
+Status: belum di-commit, belum di-push (menunggu persetujuan pemilik). Rencana: `C:\Users\JAVA VOLCANO\.claude\plans\polymorphic-foraging-orbit.md`. Keputusan pemilik sesi ini: `state/owner-decisions-2026-10-22.md`.
+Verifikasi: `npm run verify:jvto` (14 gerbang di dua repo) hijau; web `npx tsc --noEmit` bersih.
 
 ## Selesai lokal [terukur]
-- EKO: `scripts/lib/sha256.mjs` (`requireSha256`) dipakai `render-llms-txt.mjs` dan `lib/evidence-ledger.mjs`: hash kosong/bukan 64 hex kini melempar error, tidak lagi tercetak "undefined" atau hilang diam-diam. Kredensial ber-`documentUrl` wajib punya hash.
-- EKO: `verify-evidence-hashes.mjs` gagal bila ada aset inventory tanpa hash/preview/file ("unresolved" sebelumnya hanya dicetak). Hasil: 17 kredensial ok, 49 inventory ok, 0 mismatch.
-- EKO: `deploy-vps.yml` langkah baru "Verify public/llms.txt matches the knowledge feed" (render ulang, diff tanpa baris `compiled`); revalidate tanpa secret kini `::warning::` (tetap exit 0).
-- EKO: `scripts/verify-jvto.mjs` + `npm run verify:jvto` (14 gerbang offline di dua repo, `--live` menambah verify-live-parity). Offline hijau, 70 detik. Tes: `sha256-guard.test.mjs`, `verify-jvto.test.mjs` (di rantai `test:schema`; bagian web dilewati bila jvto-web tidak ada).
-- WEB (cabang `live`): `globalEntityNodes.ts` kini menyelesaikan 14 organisasi eksternal (`/entity/#org-*`) sebagai stub; tes baru di `scripts/global-entity-nodes.test.ts` (20 lulus). `buildPolicySchemas.ts`: fallback hardcoded pembatalan dihapus, node tidak dikeluarkan bila `schemaFacts` kosong; tsc bersih.
+- Gerbang: `scripts/verify-jvto.mjs`, `requireSha256`, `verify-evidence-hashes` gagal bila hash hilang, langkah CI llms.txt dan (baru) `check:single-home` + `reconcile:facts` di `deploy-vps.yml`; web: `test:robots`, `test:no-new-fallback`, `test:tour-schema` di CI.
+- Vocab: `scripts/lib/schema-vocab.mjs` (schema.org 29.2); baseline EKO `{}` (nol pelanggaran); bagian `live` di `schema-vocab-baseline.json` masih angka lama, perbarui setelah deploy.
+- Graf: tur = satu simpul `["TouristTrip","Product"]` dari EKO (web tidak membuat Product kedua); blog = satu simpul `["WebPage","BlogPosting"]`; ulasan kru = Review tingkat atas; ulasan ber-rute -> `itemReviewed` tur (Q12); lapisan halaman bersama (inLanguage, publisher, lastReviewed) dipaksa kontrak; dokumen bukti ber-hash dikutip lewat `meta.evidenceDocumentSlugs`; rujukan organisasi berdiri sendiri (stub dari registri).
+- Satu rumah: `credentials.json` pemilik tunggal nomor/tanggal/penerbit/hash kredensial; `organization.json` merujuk `credentialKey`; NPWP + AHU masuk inventaris (51 aset, hash cocok); 5 JPG KTA masuk repo web; ISBN Stefan Loose satu nilai (lama = `superseded_isbn_13`).
+- llms.txt v1.3.0: bagian Blog (3 artikel), Evidence Index (39 berkas di luar bagian orang, URL + SHA-256), Radar Jember 2021-03-24 + artikel kedua 2021-05-27 (tanpa URL, slot terbuka). Tes: `llms-people-section.test.mjs` kini memeriksa semua hash inventaris, blog, tanggal Radar.
+- `robots.ts`: tiap grup crawler AI mengulang Disallow `/api/` dan `/_next/` (grup bernama menggantikan grup `*`). Revalidate CI kini menyertakan `/entity`.
+- Bundel basi web dihapus (`src/data/package-readiness/*`, `sync-package-readiness`, `sync-blog`, `jvto-config.json`, langkah llm-wiki di CI).
+- Ijen: koordinat/elevasi satu nilai (-8.0635, 114.2362, 2386 m) di EKO dan web; kontak: deskripsi + jam buka dari `schemaFacts`.
 
-## Koreksi atas temuan auditor
-- Enam KTA kru tanpa pindaian sudah punya slot terbuka (`crewCredentialSlots`, `awaiting_scan_from_owner`) dan tes menghitungnya: tidak diubah.
-- "685 referensi menggantung" = jumlah per-berkas dari 32 id unik di output EKO; sebagian besar disuplai web (orang, WebSite, istilah, `#webpage` tur).
+## Utang tercatat (bukan hilang)
+1. `FALLBACK_*` tertulis di web (16 konstanta, daftar di `scripts/no-new-fallback.test.ts`): gerbang mengunci agar tidak bertambah dan hanya boleh menyusut. Penghapusan = baca dari EKO, kosong bila hilang (entityGraph.ts ~40 titik pakai). Plus `minLeadTimeHours` default 24 di `tourPackageDetail.ts`.
+2. Kalimat status gunung bertanggal ("As of 2026-05-16") terketik di 16 kontrak produk: perlu token `{VOLCANO_*}` yang diselesaikan web.
+3. Slot terbuka dokumen: URL TIMES Indonesia/detikJatim/Liputan6 untuk SE.35 (hanya Kompas diketahui); URL artikel Radar 2021-05-27; pindaian 6 KTA kru; ISIC/INDECON bukti jaringan (One Planet/AEN tidak ada di repo).
+4. Belum dikerjakan: ItemList hub dengan `@id`/harga, `speakable`, `sameAs`/tipe spesifik destinasi, bidang ops (syarat kesehatan, rencana B penutupan) di kontrak, generator feed Things-to-do (Q7), `llms-full.txt` (di luar lingkup).
+5. Tindakan pemilik: hapus secret `TINA_TOKEN` dan `NEXT_PUBLIC_TINA_CLIENT_ID`; setujui commit/push.
 
-## Belum / keputusan pemilik
-1. D3: bukti kredensial Organization hanya di `/`. Usul: simpul `@id` terpisah dari EKO untuk rute lain. Belum dikerjakan.
-2. `llms-full.txt` tidak ada generatornya: buat atau keluarkan dari lingkup.
-3. `#org-kemenkumham` (51 berkas EKO) tidak ada di `EXTERNAL_ENTITIES` web: perlu entri baru atau penentuan pemilik node.
-4. Belum dikerjakan: `CollectionPage` di `SINGLETON_TYPES` (perlu ukur dulu agar tidak menjatuhkan simpul sah), gerbang web tak-CI (`validate:geo` dll.) ke `ci.yml` web, pengecekan harga/lead-time lintas repo, `jvto-config.json` (2019/2016 vs `legal_incorporation_year` null; belum dua metode).
-5. Setelah commit: urutan push EKO dulu, tunggu deploy + `curl -sI`, baru WEB. Tinjau langkah llms.txt di CI pada run pertama.
+## Urutan setelah persetujuan
+1. Commit dengan path eksplisit, hanya keluaran yang isinya berubah (bandingkan JSON tanpa `generated_at`); jangan stage ratusan berkas hanya-cap-waktu.
+2. `git fetch` + `gh run list` di kedua repo (tidak ada run `in_progress`). Push EKO; tunggu CI hijau, `curl -sI https://ekosistem.javavolcano-touroperator.com/health`. Lalu push WEB; tunggu deploy; `curl -sI https://javavolcano-touroperator.com`.
+3. `node scripts/crawl-live-jsonld.mjs --out=state/crawl/after.json` lalu `--compare=state/crawl/baseline-2026-10-22.json,state/crawl/after.json`; perbarui bagian `live` baseline vocab; `npm run verify:jvto -- --live`.
 
-## Tambahan 2026-10-22 (setelah Drive terbaca)
-Dokumen Drive 01-06 dibaca dan diaudit terhadap kode (commit dasar 53920aa8 / ee521919 keduanya leluhur HEAD).
-
-### Terbukti benar dan sudah diperbaiki (belum di-commit)
-- EKO `legal.source.json`: hash Detik.com dan Radar Jember di tabel /verify-jvto/legal salah (tidak cocok file maupun inventaris); diganti a68a0ac0... dan 034be340.... Tes penjaga baru `legal-hash-table.test.mjs` (merah di sumber lama, hijau sekarang).
-- EKO `verify-jvto.source.json`: footer "Trustpilot is the schema-primary source" -> Google Maps (`build-organization.mjs` memang memakai entri Google Maps).
-- EKO `schema-route-groups.json`: "Review" opsional untuk dua grup detail tur; peringatan UNKNOWN_TYPE 10 -> 0.
-- WEB: kartu nama Kemenkumham di `externalEntities.ts` (cocok dengan external-entities.json); `entityGraph.ts` dan `buildVerifySchemas.ts` SPRIN-WAL-TRAVEL url -> .pdf (hash 179b... adalah hash PDF; hash .webp = 8b65...); rute pemilik founder/dokter/istilah diperluas ke klaster /verify-jvto; `jvto-config.json` (tidak dipakai kode mana pun) incorporated 2019 -> null, sinceOperational 2016 -> 2015.
-
-### Doc salah / tidak dipakai [terukur]
-- Doc 01 "bbksdajatim.org mati": curl 200, URL di inventaris TIDAK diganti.
-- Berkas 03 tidak andal (NPWP 80.025..., hash Detik/Radar, Sprin tanggal); Berkas 05 + disk + repo yang benar.
-- Harga Doc 05 untuk taman-safari-prigen (3.450.000) basi; EKO 3.700.000 dan halaman live 3.700.000 (8x). `package-pricing.json` di web tidak dibaca kode mana pun.
-- Doc 04 `eeatProductionEngine.ts` menulis ulang Organization dengan literal (telepon, alamat, hash): ditolak (melanggar web-renders-never-authors). `proofFirstParser`/Injector tidak dipasang.
-- Lead time: 17/17 paket EKO = 24 jam; web `tourPackageDetail.ts:203` punya default 24 diam-diam (nilai sama, tetap fallback). `buildVerifySchemas.ts` punya `FALLBACK_POLICE_SAFETY_FACTS` (kelas masalah sama dengan D1).
-
-### Belum
-- AHU-PTJVR.pdf dan NPWP.pdf belum ada di `verify-jvto-ssot.json`: tidak ada pratinjau gambar (.webp) di web/public/legal, jadi kartu tidak bisa dirender; butuh pratinjau dulu.
-- Organisasi di PageJsonLdCombined tetap stub di luar `/` (keputusan pemilik: tautkan ke #organization).
-- Keluaran hasil render (378 berkas hanya cap waktu) tidak di-stage.
+## Koreksi atas temuan auditor (tetap berlaku)
+- Enam KTA kru tanpa pindaian sudah punya slot terbuka (`crewCredentialSlots`, `awaiting_scan_from_owner`) dan tes menghitungnya.
+- Doc Drive 03 tidak andal (NPWP, hash Detik/Radar, tanggal Sprin); Doc 04 `eeatProductionEngine.ts` ditolak (menulis literal di web); harga Doc 05 basi (taman-safari-prigen EKO 3.700.000 = live).
+- Doc 01 "bbksdajatim.org mati": curl 200, URL inventaris tidak diganti.

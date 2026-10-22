@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.908Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/why-jvto/reviews/305",
   "domain": "why-jvto",
   "slug": "reviews/305",
@@ -35,18 +35,27 @@
         "reviewBody": "Let me tell you about my amazing journey, something I'll remember forever. The places we visited were incredible, with beautiful nature and cultural experiences. The travel agency's service was great, always helping us and making sure everything went smoothly. But the best part was our guides. They knew so much and were really friendly, making the trip even better. This experience will stay with me forever. I totally recommend this travel agency if you want a fantastic adventure. Thanks a lot for this awesome journey!",
         "datePublished": "2023-08-21",
         "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+          "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour"
         },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/305#platform-tripadvisor",
           "@type": "Organization",
           "name": "TripAdvisor"
         }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
+        "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:50.908Z",
+    "generated_at": "2026-10-22T05:45:51.009Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

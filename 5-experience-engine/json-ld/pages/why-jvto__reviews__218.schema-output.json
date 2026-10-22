@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.908Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/why-jvto/reviews/218",
   "domain": "why-jvto",
   "slug": "reviews/218",
@@ -35,18 +35,27 @@
         "reviewBody": "We had a great experience! The tour agency was prompt in replying our queries. Our tour guide/driver, Yusuf, was also friendly and helpful.\\n\\nAs there was some volcanic activity on Ijen, the tour agency was prompt in updating us and suggesting an alternative itinerary for the affected portion, which ended being great as well!\\n\\nMt bromo was spectacular!",
         "datePublished": "2024-08-10",
         "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+          "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour"
         },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/218#platform-google",
           "@type": "Organization",
           "name": "Google"
         }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
+        "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:50.908Z",
+    "generated_at": "2026-10-22T05:45:51.009Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

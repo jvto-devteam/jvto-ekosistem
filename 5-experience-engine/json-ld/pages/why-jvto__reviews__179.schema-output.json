@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.908Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/why-jvto/reviews/179",
   "domain": "why-jvto",
   "slug": "reviews/179",
@@ -35,18 +35,27 @@
         "reviewBody": "We took the 3D 2N Bromo + Ljen Tour and everything was absolutely perfect. Our guide, Johan, was very knowledgeable and professional. He was perfectly timed with every move and activity on the tour. Special thanks also go to the guide who accompanied us to the Ljen volcano. The tour format was also very convenient: we were picked up at the Surabaya station and taken to the ferry to Bali. We didn't have to worry about a thing! We'll do it again a thousand times over!!!",
         "datePublished": "2025-08-16",
         "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+          "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-4d3n#tour"
         },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/179#platform-google",
           "@type": "Organization",
           "name": "Google"
         }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-4d3n#tour",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
+        "name": "4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya",
+        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-4d3n"
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:50.908Z",
+    "generated_at": "2026-10-22T05:45:51.009Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

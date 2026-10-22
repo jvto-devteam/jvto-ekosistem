@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.908Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/why-jvto/reviews/303",
   "domain": "why-jvto",
   "slug": "reviews/303",
@@ -35,18 +35,27 @@
         "reviewBody": "This 3-day adventure package was an absolute highlight of my travels. It was flawlessly organized, and each day brought new and breathtaking experiences. Ijen's blue flames were mesmerizing. Bromo's sunrise was out of this world. Madakaripura waterfall was a hidden gem. Our guides were fantastic, and the food and accommodations were excellent. If you're in Indonesia, don't miss this unforgettable journey. Highly recommended!",
         "datePublished": "2023-10-12",
         "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+          "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour"
         },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/303#platform-tripadvisor",
           "@type": "Organization",
           "name": "TripAdvisor"
         }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
+        "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:50.908Z",
+    "generated_at": "2026-10-22T05:45:51.009Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

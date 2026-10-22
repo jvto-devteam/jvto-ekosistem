@@ -60,6 +60,11 @@ for (const file of files) {
     assert.ok(ALLOWED_GLOBAL_REFS.has(ref["@id"]), `${source.route}: ${ref["@id"]} is not defined in jvto-web and would dangle on the live page`);
   }
   for (const cit of page.citation ?? []) {
+    if (cit["@type"] === "DigitalDocument") {
+      // A cited document is identified by its own hash; its issuer is stated where credentials.json records one.
+      assert.ok(cit.identifier?.value, `${source.route}: cited document ${cit.url} carries its SHA-256`);
+      continue;
+    }
     assert.ok(cit.publisher?.name, `${source.route}: citation ${cit.url} needs a named publisher`);
   }
 }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildPersonNode } from "../lib/build-person.mjs";
+import { buildPersonNode, crewReviewNodes } from "../lib/build-person.mjs";
 import { entityFullNode } from "../lib/external-entities.mjs";
 import { crewReviewCount, crewReviewPlatforms, resolveCrewTokens } from "../lib/crew-review-tokens.mjs";
 
@@ -40,8 +40,12 @@ const REVIEWS = [
   const driver = buildPersonNode({ ...ANJAS, role: "driver" }, "https://x/y", { byAlias: new Map(), byKey: new Map(), emitted: new Map() }, "/r", []);
   assert.equal(driver.jobTitle, "Tour Driver");
   // The count in the sentence must equal the Review nodes in the graph.
-  assert.equal(node.review.length, crewReviewCount("anjas", REVIEWS));
-  assert.equal(node.review.length, 3);
+  assert.equal(node.review, undefined, "Person has no review property in schema.org: the Reviews name the Person instead");
+  const reviews = crewReviewNodes("anjas", REVIEWS, "https://javavolcano-touroperator.com", node["@id"]);
+  assert.equal(reviews.length, crewReviewCount("anjas", REVIEWS));
+  assert.equal(reviews.length, 3);
+  assert.ok(reviews.every((review) => review.itemReviewed["@id"] === node["@id"]), "each review is about this person");
+  assert.equal(node.interactionStatistic.userInteractionCount, 3);
 }
 
 // Missing languages/specialties omit the property instead of emitting [].

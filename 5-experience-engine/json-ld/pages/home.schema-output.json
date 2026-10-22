@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T04:03:44.563Z",
+  "generated_at": "2026-10-22T05:45:50.570Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -194,7 +194,21 @@
           {
             "@type": "NewsArticle",
             "headline": "Polpar Dibentuk untuk Mendukung Ijen Geopark",
+            "datePublished": "2021-03-24",
             "url": "https://radarjember.jawapos.com/bondowoso/791102263/polpar-dibentuk-untuk-mendukung-ijen-geopark",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
+              "@type": "Organization",
+              "name": "Radar Jember / Jawa Pos",
+              "sameAs": [
+                "https://radarjember.jawapos.com/"
+              ]
+            }
+          },
+          {
+            "@type": "NewsArticle",
+            "headline": "Tak Seharusnya Bau Menyengat Itu Ada",
+            "datePublished": "2021-05-27",
             "publisher": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
               "@type": "Organization",
@@ -225,6 +239,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "Business Identification Number (NIB)",
             "credentialCategory": "Indonesian Business Registration",
+            "datePublished": "2023-02-11",
             "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-bkpm",
@@ -294,6 +309,11 @@
                 "https://www.wikidata.org/wiki/Q12507528",
                 "https://ahu.go.id"
               ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "HPWKI",
+              "value": "AHU-0001072.AH.01.07.TAHUN 2024"
             },
             "isBasedOn": {
               "@type": "DigitalDocument",
@@ -393,6 +413,36 @@
                 "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
               }
             }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Corporate tax registration (NPWP)",
+            "credentialCategory": "Indonesian corporate taxpayer registration (KPP Pratama Situbondo)",
+            "datePublished": "2023-02-11",
+            "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+            "recognizedBy": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-djp",
+              "@type": "GovernmentOrganization",
+              "name": "Direktorat Jenderal Pajak (Directorate General of Taxes)",
+              "sameAs": [
+                "https://www.pajak.go.id"
+              ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "NPWP",
+              "value": "62.802.938.1-656.000"
+            },
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "9c00d04a1e16802fbb9ec4a29f8181d7e20980c6bcfd94242df5bc42805f3232"
+              }
+            }
           }
         ],
         "hasOfferCatalog": {
@@ -412,6 +462,7 @@
             "en"
           ]
         },
+        "taxID": "62.802.938.1-656.000",
         "identifier": [
           {
             "@type": "PropertyValue",
@@ -437,6 +488,11 @@
             "@type": "PropertyValue",
             "propertyID": "SABH Registration Number",
             "value": "4023020635102174"
+          },
+          {
+            "@type": "PropertyValue",
+            "propertyID": "NPWP",
+            "value": "62.802.938.1-656.000"
           }
         ],
         "knowsAbout": [
@@ -499,10 +555,19 @@
             "position": 1,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-bali/bromo-ijen-3d2n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "3 Day Bromo & Ijen Volcano Discovery from Bali",
               "url": "https://javavolcano-touroperator.com/tours/from-bali/bromo-ijen-3d2n",
-              "duration": "P3D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P3D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Bali"
@@ -520,10 +585,19 @@
             "position": 2,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-bromo-madakaripura-3d2n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Journey from Bali to Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-bali/ijen-bromo-madakaripura-3d2n",
-              "duration": "P3D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P3D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Bali"
@@ -541,10 +615,19 @@
             "position": 3,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
-              "duration": "P4D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P4D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Bali"
@@ -562,10 +645,19 @@
             "position": 4,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n",
-              "duration": "P5D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P5D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Bali"
@@ -583,10 +675,19 @@
             "position": 5,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "1 Day Bromo Midnight Experience from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n",
-              "duration": "P1D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P1D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -604,10 +705,19 @@
             "position": 6,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "2 Day Bromo Sunrise Adventure from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n",
-              "duration": "P2D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P2D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -625,10 +735,19 @@
             "position": 7,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-madakaripura-ijen-3d2n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
-              "duration": "P3D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P3D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -646,10 +765,19 @@
             "position": 8,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-2d1n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "2 Day Kawah Ijen Expedition from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-2d1n",
-              "duration": "P2D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P2D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -667,10 +795,19 @@
             "position": 9,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
-              "duration": "P3D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P3D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -688,10 +825,19 @@
             "position": 10,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-4d3n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
-              "duration": "P4D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P4D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -709,10 +855,19 @@
             "position": 11,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "5 Day Ijen, Bromo, Madakaripura & Malang City Adventure from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n",
-              "duration": "P5D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P5D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -730,10 +885,19 @@
             "position": 12,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
-              "duration": "P4D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P4D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -751,10 +915,19 @@
             "position": 13,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n",
-              "duration": "P5D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P5D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -772,10 +945,19 @@
             "position": 14,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "6 Day Ijen, Papuma Beach, Tumpak Sewu, Bromo & Malang City Discovery from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n",
-              "duration": "P6D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P6D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -793,10 +975,19 @@
             "position": 15,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "3 Day Taman Safari Prigen, Bromo & Madakaripura Family Tour from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
-              "duration": "P3D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P3D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -814,10 +1005,19 @@
             "position": 16,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/tumpak-sewu-bromo-3d2n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/tumpak-sewu-bromo-3d2n",
-              "duration": "P3D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P3D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"
@@ -835,10 +1035,19 @@
             "position": 17,
             "item": {
               "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n#tour",
-              "@type": "TouristTrip",
+              "@type": [
+                "TouristTrip",
+                "Product"
+              ],
               "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
               "url": "https://javavolcano-touroperator.com/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
-              "duration": "P4D",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Duration",
+                  "value": "P4D"
+                }
+              ],
               "tripOrigin": {
                 "@type": "Place",
                 "name": "Surabaya"

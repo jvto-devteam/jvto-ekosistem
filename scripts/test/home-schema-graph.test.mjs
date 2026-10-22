@@ -68,7 +68,8 @@ const destinationNames = readdirSync(path.join(root, destinationDir))
   const nib = identifiers.find((i) => i.propertyID === "NIB");
   assert.equal(nib?.value, readJson("1-knowledge-and-evidence-core/organization-identity/organization.json").identifiers.find((i) => i.type === "NIB").value, "NIB identifier");
   for (const entry of readJson("1-knowledge-and-evidence-core/organization-identity/organization.json").identifiers) {
-    assert.ok(identifiers.some((i) => i.value === entry.value && i.propertyID === entry.type), `identifier ${entry.type} is not emitted`);
+    const value = entry.value ?? readJson("1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json").credentials.find((c) => c.key === entry.credentialKey)?.value;
+    assert.ok(identifiers.some((i) => i.value === value && i.propertyID === entry.type), `identifier ${entry.type} is not emitted`);
   }
   assert.deepEqual(org.knowsAbout, destinationNames, "knowsAbout lists the destinations that have a page, no invented topics");
 }

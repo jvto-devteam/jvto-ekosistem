@@ -16,12 +16,14 @@ const SITE = "https://javavolcano-touroperator.com";
 const DESTINATION_GLOB_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
 const TOUR_PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
 const OUTPUT_PATH = "public/llms.txt";
+// Slugs of inventory assets already cited inline (named people), so the evidence index lists only what is left.
+const citedSlugs = new Set();
 // v1.2.0 (2026-08-20): llms.txt was an index — seven links whose payload
 // (Rijik's 100-150 kg, press publishers/dates, crew names, destination
 // numbers) stayed behind the door for any crawler that doesn't fetch all 73
 // pages. It now carries those facts inline. Every value below is read from an
 // ekosistem source; nothing here is hand-written prose.
-const COMPILER_VERSION = "1.2.0";
+const COMPILER_VERSION = "1.3.0";
 // Matches jvto-web's robots.ts, which allows every AI-training crawler
 // (GPTBot, CCBot, ClaudeBot, Google-Extended, Bytespider, etc.) — ai-train=yes
 // so the header doesn't contradict what the site actually permits. Owner
@@ -104,6 +106,7 @@ async function readDestinationFacts() {
 function assetRef(inventory, slug) {
   const asset = inventory.find((a) => a.slug === slug);
   if (!asset) throw new Error(`render-llms-txt: unknown asset slug ${slug}`);
+  citedSlugs.add(slug);
   return { url: `${SITE}${asset.preview}`, sha: requireSha256(asset.sha256, `render-llms-txt: asset ${slug}`) };
 }
 
@@ -319,6 +322,13 @@ async function main() {
   }
 
   lines.push("");
+  lines.push("## Blog");
+  lines.push("Articles carry their own answer-first summary; each is quoted here so it can be cited without a fetch.");
+  for (const record of records.filter((r) => r.route.startsWith("/blog/"))) {
+    lines.push(`- [${record.title}](${SITE}${record.route}): ${record.answerFirst || truncateWords(record.summary, 30)}`);
+  }
+
+  lines.push("");
   lines.push("## Live Safety Status and Ijen Health Screening");
   // The status numbers live in jvto-web's daily feed; only the pointer and its staleness rule are stated here.
   lines.push(
@@ -344,6 +354,16 @@ async function main() {
         : null,
     ].filter(Boolean);
     lines.push(`- **${destination.name}**: ${bits.join("; ")}.`);
+  }
+
+  // Every other file in the proof inventory, by its public URL and SHA-256, so no asset exists only on a page.
+  const remaining = inventoryRaw.assets_inventory.filter((a) => !citedSlugs.has(a.slug));
+  lines.push("");
+  lines.push(`## Evidence Index (${remaining.length} further files)`);
+  lines.push("Each file is listed with its public URL and SHA-256; the proof library at /verify-jvto shows them with context.");
+  for (const asset of remaining) {
+    const { url, sha } = assetRef(inventoryRaw.assets_inventory, asset.slug);
+    lines.push(`- ${asset.caption} [${asset.category}] ${asset.file_url || url}; SHA-256 ${sha}`);
   }
 
   lines.push("");

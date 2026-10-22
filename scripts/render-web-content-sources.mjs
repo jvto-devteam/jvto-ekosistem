@@ -1,11 +1,11 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { composeGraph } from "./lib/schema-contract.mjs";
-import { buildOrganizationNode, ORG_ID, WEBSITE_ID } from "./lib/build-organization.mjs";
+import { buildOrganizationNode, loadCredentialsByKey, ORG_ID, WEBSITE_ID } from "./lib/build-organization.mjs";
 import { crewPersonSummary, loadCrewSocialLinks } from "./lib/build-crew-graph.mjs";
 import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
 import { buildContactPoint, buildHomeOrganizationExtras, buildHomeWebPageExtras, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
-import { buildPersonNode } from "./lib/build-person.mjs";
+import { buildPersonNode, crewReviewNodes } from "./lib/build-person.mjs";
 import { emitEntity, loadExternalEntities } from "./lib/external-entities.mjs";
 import { loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
 import { buildGuideWebPageExtras } from "./lib/build-guide-schema.mjs";
@@ -264,6 +264,31 @@ async function buildSchemaOutput(source) {
     Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildArticleEeatExtras(source, { ledger, orgNode }));
   }
 
+  // Evidence documents a page talks about, cited in its own graph with the document's own hash. A slug the ledger
+  // cannot resolve is an error, never a silent omission.
+  if (source.meta?.evidenceDocumentSlugs?.length) {
+    const credentialsByUrl = new Map([...(await loadCredentialsByKey(ROOT)).values()].filter((c) => c.documentUrl).map((c) => [c.documentUrl, c]));
+    const documents = source.meta.evidenceDocumentSlugs.map((slug) => {
+      const found = ledger.digitalDocument(slug);
+      if (!found) throw new Error(`${source.route}: meta.evidenceDocumentSlugs names ${slug}, which the evidence ledger does not hold as a document`);
+      // The issuer, where credentials.json records one for this very file.
+      const issuerName = credentialsByUrl.get(found.url)?.recognizedBy;
+      const issuer = issuerName ? emitEntity(externalEntities, issuerName, source.route) : null;
+      return { ...found, ...(issuer ? { publisher: issuer } : {}) };
+    });
+    const page = nodes.find((n) => n["@id"] === `${pageUrl}#webpage`);
+    // A long caption already stated elsewhere in this graph (e.g. on the photo of the same document) is not repeated:
+    // the document is then named by its file, which says the same thing in fewer words.
+    const others = JSON.stringify(nodes.filter((n) => n !== page));
+    for (const document of documents) {
+      if (document.name && document.name.length >= 60 && others.includes(JSON.stringify(document.name).slice(1, -1))) {
+        document.name = decodeURIComponent(document.url.split("/").pop());
+      }
+    }
+    const byId = new Map([...[].concat(page.citation ?? []), ...documents].map((c) => [c["@id"] ?? c.url, c]));
+    page.citation = [...byId.values()];
+  }
+
   if (source.route === "/contact") {
     // The contact page is where the contact facts belong: its Organization carries them too.
     const contactPoint = await buildContactPoint(ROOT);
@@ -307,16 +332,19 @@ async function buildSchemaOutput(source) {
       return candidateSlug === teamMatch[1];
     });
     const socialLinks = (await loadCrewSocialLinks(ROOT)).get(record?.code) ?? [];
+    const publishedReviews = await loadPublishedReviews();
     const personNode = buildPersonNode(
       record && socialLinks.length ? { ...record, sameAs: socialLinks } : record,
       pageUrl,
       externalEntities,
       source.route,
-      await loadPublishedReviews(),
+      publishedReviews,
       { ledger },
     );
     if (personNode) {
       nodes.push(personNode);
+      // The guests' reviews of this person: Review nodes that name the Person they are about.
+      nodes.push(...crewReviewNodes(record.code, publishedReviews, "https://javavolcano-touroperator.com", personNode["@id"]));
       // ProfilePage must say whose profile it is; without mainEntity the Person
       // sat in the graph unattached to the page that exists to describe them.
       const profilePage = nodes.find((n) => n["@id"] === `${pageUrl}#webpage`);

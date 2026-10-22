@@ -11,6 +11,7 @@
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { checkGraphVocab } from "./lib/schema-vocab.mjs";
 
 const ROOT = process.cwd();
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -88,6 +89,8 @@ function measure(html) {
     pageProps: present((t) => PAGE_TYPES.has(t)),
     orgProps: present((t) => ORG_TYPES.has(t)),
     dangling: danglingIds(nodes),
+    // schema.org vocabulary: a property no type of its node defines (see scripts/lib/schema-vocab.mjs)
+    vocab: [...new Set(checkGraphVocab(nodes).map((v) => `${v.type}.${v.property ?? ""}`))].sort(),
   };
 }
 
@@ -126,6 +129,9 @@ function summarise(result) {
   const count = (key) => rows.filter(([, p]) => (p.pageProps ?? []).includes(key)).length;
   console.log(`pages ${rows.length}; non-200 ${rows.filter(([, p]) => p.status !== 200).length}; dangling-ids ${rows.reduce((n, [, p]) => n + (p.dangling?.length ?? 0), 0)}`);
   console.log(`bytes total ${rows.reduce((n, [, p]) => n + (p.bytes ?? 0), 0)}`);
+  const vocab = new Map();
+  for (const [, p] of rows) for (const key of p.vocab ?? []) vocab.set(key, (vocab.get(key) ?? 0) + 1);
+  console.log(`schema.org vocabulary violations: ${vocab.size} kinds on ${rows.filter(([, p]) => p.vocab?.length).length} pages${vocab.size ? ` -> ${[...vocab].map(([k, n]) => `${k} x${n}`).join(", ")}` : ""}`);
   for (const key of ["dateModified", "inLanguage", "publisher", "speakable", "about", "mentions"]) console.log(`page nodes with ${key}: ${count(key)}`);
 }
 
@@ -142,10 +148,12 @@ async function compare(files) {
     }
     const added = [...(y.pageProps ?? []), ...(y.orgProps ?? [])].filter((p) => ![...(x.pageProps ?? []), ...(x.orgProps ?? [])].includes(p));
     const dangle = (y.dangling?.length ?? 0) - (x.dangling?.length ?? 0);
+    const vocabNow = (y.vocab ?? []).filter((k) => !(x.vocab ?? []).includes(k));
+    const vocabFixed = (x.vocab ?? []).filter((k) => !(y.vocab ?? []).includes(k));
     const bytes = (y.bytes ?? 0) - (x.bytes ?? 0);
-    if (added.length || dangle || Math.abs(bytes) > 50) {
+    if (added.length || dangle || vocabNow.length || vocabFixed.length || Math.abs(bytes) > 50) {
       changed += 1;
-      console.log(`${route}: +props [${added.join(",")}] dangling ${dangle >= 0 ? "+" : ""}${dangle} bytes ${bytes >= 0 ? "+" : ""}${bytes}`);
+      console.log(`${route}: +props [${added.join(",")}] dangling ${dangle >= 0 ? "+" : ""}${dangle} bytes ${bytes >= 0 ? "+" : ""}${bytes}${vocabFixed.length ? ` vocab fixed [${vocabFixed.join(",")}]` : ""}${vocabNow.length ? ` vocab NEW [${vocabNow.join(",")}]` : ""}`);
     }
   }
   console.log(`routes changed: ${changed} of ${routes.length}`);

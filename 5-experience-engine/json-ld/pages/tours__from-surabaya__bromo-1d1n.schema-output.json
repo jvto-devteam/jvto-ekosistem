@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T03:06:47.807Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/tours/from-surabaya/bromo-1d1n",
   "domain": "tours",
   "slug": "from-surabaya/bromo-1d1n",
@@ -20,15 +20,36 @@
       },
       {
         "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n#tour",
-        "@type": "TouristTrip",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
         "name": "1 Day Bromo Midnight Experience from Surabaya",
         "description": "Private 1-day Mount Bromo tour from Surabaya. Midnight departure, sunrise at Penanjakan, Sea of Sand. All-inclusive — transport, permits, guide. East Java.",
         "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n",
         "image": [
           "https://javavolcano-touroperator.com/uploads/1-day-bromo-midnight-experience-from-surabaya_0.jpg"
         ],
-        "inLanguage": "en",
-        "duration": "P1D",
+        "sku": "1D1N",
+        "brand": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Duration",
+            "value": "P1D"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Language",
+            "value": "en"
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n"
+        },
         "touristType": [
           "Time-constrained travelers",
           "Nature lovers",
@@ -80,10 +101,10 @@
         ],
         "aggregateRating": {
           "@type": "AggregateRating",
-          "ratingValue": "5",
+          "ratingValue": 5,
           "reviewCount": 1,
-          "bestRating": "5",
-          "worstRating": "1"
+          "bestRating": 5,
+          "worstRating": 1
         }
       },
       {
@@ -312,15 +333,12 @@
         },
         "reviewRating": {
           "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5",
-          "worstRating": "1"
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         },
         "reviewBody": "(Translated by Google) The tour was great! Even though Bromo was closed, we were taken to Semeru. Our guide, Gufron, was fantastic!\n\n(Original)\nLe tour était très bien! Même si Bromo était fermé, on nous a amené à Semeru. Notre guide Gufron était vraiment top!",
         "datePublished": "2026-06-04",
-        "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n#tour"
-        },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n#platform-google",
           "@type": "Organization",
@@ -330,7 +348,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-22T03:06:47.706Z",
+    "generated_at": "2026-10-22T05:45:50.911Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-1d1n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

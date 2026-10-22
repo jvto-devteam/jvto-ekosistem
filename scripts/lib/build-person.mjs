@@ -107,7 +107,8 @@ function subjectToSchema(subject) {
 }
 
 /**
- * Guest reviews that name this person, as Review nodes on the Person.
+ * Guest reviews that name this person, as top-level Review nodes whose itemReviewed is the Person (schema.org has no
+ * Person.review; the reviewed thing is named by the Review, which is how the review pages already state it).
  *
  * The crew pages render these quotes for readers, but the graph carried only
  * the Person — so the most-praised asset on the site was invisible to anything
@@ -116,7 +117,7 @@ function subjectToSchema(subject) {
  * ProfilePage on #webpage, and a second one is a duplicate singleton. They
  * belong on the Person node instead, which is the thing being reviewed.
  */
-function crewReviewNodes(code, reviews, baseUrl) {
+export function crewReviewNodes(code, reviews, baseUrl, itemReviewedId = null) {
   // The guest photo a review carries, stated as the review's image with the label the review page shows.
   const photoOf = (r) => {
     const photo = Array.isArray(r.photos?.items) ? r.photos.items.find((p) => p?.thumbnailUrl) : null;
@@ -133,15 +134,16 @@ function crewReviewNodes(code, reviews, baseUrl) {
       "@type": "Review",
       "@id": `${baseUrl}/why-jvto/reviews/${r.id}#crew-${code}`,
       url: `${baseUrl}/why-jvto/reviews/${r.id}`,
+      ...(itemReviewedId ? { itemReviewed: { "@id": itemReviewedId } } : {}),
       author: { "@type": "Person", name: r.customerName },
       datePublished: String(r.date).slice(0, 10),
       reviewBody: r.review,
       ...(photoOf(r) ? { image: photoOf(r) } : {}),
       reviewRating: {
         "@type": "Rating",
-        ratingValue: String(r.star ?? 5),
-        bestRating: "5",
-        worstRating: "1",
+        ratingValue: Number(r.star ?? 5),
+        bestRating: 5,
+        worstRating: 1,
       },
     }));
 }
@@ -200,7 +202,6 @@ export function buildPersonNode(record, pageUrl, registry, route, reviews, { led
     ...(credentials.length ? { hasCredential: credentials } : {}),
     ...(reviewNodes.length
       ? {
-          review: reviewNodes,
           // The same count as the Review nodes: a number, not a rating (no per-person aggregateRating).
           interactionStatistic: {
             "@type": "InteractionCounter",

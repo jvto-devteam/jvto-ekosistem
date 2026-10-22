@@ -32,10 +32,11 @@ export async function buildTourCatalogNode(root) {
     if (!contract.name || !contract.slug || aggregate?.lowPrice === undefined) continue;
     items.push({
       "@id": `${ORIGIN}/${contract.slug}#tour`,
-      "@type": "TouristTrip",
+      // Same type pair as the package's own page node (TouristTrip has no duration property; the Product it is does).
+      "@type": ["TouristTrip", "Product"],
       name: contract.name,
       url: `${ORIGIN}/${contract.slug}`,
-      duration: `P${contract.itineraryDays?.length ?? contract.duration?.days}D`,
+      additionalProperty: [{ "@type": "PropertyValue", name: "Duration", value: `P${contract.itineraryDays?.length ?? contract.duration?.days}D` }],
       ...(contract.originCity ? { tripOrigin: { "@type": "Place", name: contract.originCity } } : {}),
       offers: {
         "@type": "AggregateOffer",
@@ -55,6 +56,7 @@ export async function buildTourCatalogNode(root) {
 }
 
 /** Organization properties for the homepage, taken from data the repo already holds. */
+const CREDENTIALS_PATH = "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json";
 const CONTACT_PATH = "1-knowledge-and-evidence-core/contact/index.source.json";
 
 /**
@@ -83,6 +85,10 @@ export async function buildContactPoint(root, organization = null) {
 
 export async function buildHomeOrganizationExtras(root) {
   const organization = await readJson(root, ORGANIZATION_PATH);
+  const credentialsByKey = new Map(((await readJson(root, CREDENTIALS_PATH)).credentials ?? []).map((record) => [record.key, record]));
+  // An identifier may name its credential record instead of repeating the number.
+  const identifiers = (organization.identifiers ?? []).map((entry) => (entry.credentialKey ? { ...entry, value: credentialsByKey.get(entry.credentialKey)?.value } : entry)).filter((entry) => entry.value);
+  const taxId = credentialsByKey.get("npwp")?.value;
   const destinationFiles = await listFiles(root, DESTINATIONS_DIR, ".content.json");
   const destinationNames = [];
   for (const file of destinationFiles) {
@@ -93,9 +99,10 @@ export async function buildHomeOrganizationExtras(root) {
   return {
     hasOfferCatalog: { "@id": TOUR_LIST_ID },
     ...(contactPoint ? { contactPoint } : {}),
-    ...(organization.identifiers?.length
+    ...(taxId ? { taxID: taxId } : {}),
+    ...(identifiers.length
       ? {
-          identifier: organization.identifiers.map((entry) => ({
+          identifier: identifiers.map((entry) => ({
             "@type": "PropertyValue",
             propertyID: entry.type,
             value: entry.value,

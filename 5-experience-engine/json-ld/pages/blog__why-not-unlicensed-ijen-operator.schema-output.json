@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T04:03:44.563Z",
+  "generated_at": "2026-10-22T05:45:50.570Z",
   "route": "/blog/why-not-unlicensed-ijen-operator",
   "domain": "blog",
   "slug": "why-not-unlicensed-ijen-operator",
@@ -194,7 +194,21 @@
           {
             "@type": "NewsArticle",
             "headline": "Polpar Dibentuk untuk Mendukung Ijen Geopark",
+            "datePublished": "2021-03-24",
             "url": "https://radarjember.jawapos.com/bondowoso/791102263/polpar-dibentuk-untuk-mendukung-ijen-geopark",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
+              "@type": "Organization",
+              "name": "Radar Jember / Jawa Pos",
+              "sameAs": [
+                "https://radarjember.jawapos.com/"
+              ]
+            }
+          },
+          {
+            "@type": "NewsArticle",
+            "headline": "Tak Seharusnya Bau Menyengat Itu Ada",
+            "datePublished": "2021-05-27",
             "publisher": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
               "@type": "Organization",
@@ -225,6 +239,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "Business Identification Number (NIB)",
             "credentialCategory": "Indonesian Business Registration",
+            "datePublished": "2023-02-11",
             "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-bkpm",
@@ -294,6 +309,11 @@
                 "https://www.wikidata.org/wiki/Q12507528",
                 "https://ahu.go.id"
               ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "HPWKI",
+              "value": "AHU-0001072.AH.01.07.TAHUN 2024"
             },
             "isBasedOn": {
               "@type": "DigitalDocument",
@@ -393,13 +413,44 @@
                 "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
               }
             }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Corporate tax registration (NPWP)",
+            "credentialCategory": "Indonesian corporate taxpayer registration (KPP Pratama Situbondo)",
+            "datePublished": "2023-02-11",
+            "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+            "recognizedBy": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-djp",
+              "@type": "GovernmentOrganization",
+              "name": "Direktorat Jenderal Pajak (Directorate General of Taxes)",
+              "sameAs": [
+                "https://www.pajak.go.id"
+              ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "NPWP",
+              "value": "62.802.938.1-656.000"
+            },
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "9c00d04a1e16802fbb9ec4a29f8181d7e20980c6bcfd94242df5bc42805f3232"
+              }
+            }
           }
         ]
       },
       {
         "@id": "https://javavolcano-touroperator.com/blog/why-not-unlicensed-ijen-operator#webpage",
         "@type": [
-          "Article"
+          "WebPage",
+          "BlogPosting"
         ],
         "name": "Why not an unlicensed Ijen operator.",
         "description": "Same volcano, different protection: legal recourse, the safety chain and regulation. The four risks of booking an unlicensed East Java operator.",
@@ -412,6 +463,10 @@
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
         "lastReviewed": "2026-05-27",
+        "headline": "Why not an unlicensed Ijen operator.",
+        "datePublished": "2026-05-27",
+        "dateModified": "2026-05-27",
+        "keywords": "Ijen operator, licensed tour operator, Kawah Ijen safety, East Java volcano tour",
         "author": {
           "@id": "https://javavolcano-touroperator.com/#agung-sambuko"
         },
@@ -467,6 +522,95 @@
               "value": "26f166c571c25b3d89d91bb41409ec1d0ddc670ee1b1b813f5037909731efc6d"
             },
             "uploadDate": "2026-10-19"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-nib-1102230032918",
+            "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Business Identification Number (NIB) 1102230032918 official registration.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7"
+            },
+            "dateModified": "2026-10-19",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-bkpm",
+              "@type": "GovernmentOrganization",
+              "name": "Kementerian Investasi / BKPM Indonesia",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q106616407",
+                "https://www.bkpm.go.id/"
+              ]
+            }
+          },
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-tdup-1102230032918",
+            "url": "https://javavolcano-touroperator.com/legal/TDUP-1102230032918.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Tourism Business Licence (TDUP) official registration document.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3"
+            },
+            "dateModified": "2026-10-19",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-oss-indonesia",
+              "@type": "GovernmentOrganization",
+              "name": "OSS Indonesia (Online Single Submission)",
+              "sameAs": [
+                "https://oss.go.id"
+              ]
+            }
+          },
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-hpwki-approval",
+            "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "HPWKI association decree (official PDF).",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "dbb57389b62b1554e4d66ccd82c6888dd4c31cb0f85619601a9befb786ac32c3"
+            },
+            "dateModified": "2026-10-19",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
+              "@type": "GovernmentOrganization",
+              "name": "Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q12507528",
+                "https://ahu.go.id"
+              ]
+            }
+          },
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-ahu-ptjvr-2023",
+            "url": "https://javavolcano-touroperator.com/legal/AHU-PTJVR.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Menkumham decree AHU-0010187.AH.01.01.TAHUN 2023 approving the legal entity PT Java Volcano Rendezvous (8 Feb 2023), official PDF.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "957312ca258206b36cd2594546964029f1d5ffc442e855976a125ca0f3a659bd"
+            },
+            "dateModified": "2026-10-22",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
+              "@type": "GovernmentOrganization",
+              "name": "Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q12507528",
+                "https://ahu.go.id"
+              ]
+            }
           }
         ]
       }

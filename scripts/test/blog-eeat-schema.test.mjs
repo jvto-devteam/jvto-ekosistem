@@ -41,6 +41,12 @@ for (const file of sourceFiles) {
   const graph = (await readJson(rel))?.json_ld?.["@graph"] ?? [];
   const article = graph.find((n) => n["@id"] === `https://javavolcano-touroperator.com${source.route}#webpage`);
   assert.ok(article, `${rel}: no #webpage node`);
+  // One node carries the page and the post (jvto-web adds no second BlogPosting): owner's publication date, dateModified = last review.
+  assert.deepEqual([].concat(article["@type"]).sort(), ["BlogPosting", "WebPage"], `${source.route}: the post is one WebPage+BlogPosting node`);
+  assert.equal(article.datePublished, source.meta.datePublished, `${source.route}: datePublished is the owner's date`);
+  assert.match(String(article.datePublished ?? ""), /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
+  assert.equal(article.dateModified, source.meta.lastReviewed);
+  assert.ok(article.headline, `${source.route}: headline`);
   checked += 1;
 
   assert.deepEqual(article.author, { "@id": FOUNDER_ID }, `${source.route}: Article.author must be ${FOUNDER_ID}`);
@@ -59,6 +65,11 @@ for (const file of sourceFiles) {
     assert.ok(ALLOWED_GLOBAL_REFS.has(ref["@id"]), `${source.route}: ${ref["@id"]} is not defined in jvto-web and would dangle on the live page`);
   }
   for (const cit of article.citation ?? []) {
+    if (cit["@type"] === "DigitalDocument") {
+      // A cited document is identified by its own hash; its issuer is stated where credentials.json records one.
+      assert.ok(cit.identifier?.value, `${source.route}: cited document ${cit.url} carries its SHA-256`);
+      continue;
+    }
     assert.ok(cit.publisher?.name, `${source.route}: citation ${cit.url} needs a named publisher`);
   }
 }
@@ -87,7 +98,9 @@ const guide = (await readJson("5-experience-engine/json-ld/pages/blog__2026-06-1
   (n) => n["@id"] === "https://javavolcano-touroperator.com/blog/2026-06-11-kawah-ijen-guide#webpage"
 );
 const incidents = (await readJson("1-knowledge-and-evidence-core/destination-knowledge/ijen-incidents.json")).cases;
-assert.equal(guide.citation?.length, incidents.length, `kawah-ijen-guide must cite all ${incidents.length} incident reports, got ${guide.citation?.length}`);
+// (the guide also cites the hashed documents it talks about; those are DigitalDocuments, not incident reports)
+const reports = (guide.citation ?? []).filter((c) => c["@type"] !== "DigitalDocument");
+assert.equal(reports.length, incidents.length, `kawah-ijen-guide must cite all ${incidents.length} incident reports, got ${reports.length}`);
 assert.ok((guide.associatedMedia?.length ?? 0) >= 2, "kawah-ijen-guide must carry its evidence images");
 
 console.log("blog-eeat-schema.test.mjs: all assertions passed");

@@ -57,7 +57,23 @@ export function resolveItemReviewed(review, { baseUrl = BASE_URL, crewRoster } =
       (Array.isArray(review?.crewCodes) ? review.crewCodes : []).filter((code) => roster.has(code)),
     ),
   ];
-  return named.length === 1 ? { "@id": `${baseUrl}/why-jvto/our-team/${named[0]}#person` } : { "@id": ORG_ID };
+  if (named.length === 1) return { "@id": `${baseUrl}/why-jvto/our-team/${named[0]}#person` };
+  // A review that names the route it was left for is about that tour (owner decision 2026-10-22); a general one is about JVTO.
+  const tripId = reviewTripId(review, baseUrl);
+  return tripId ? { "@id": tripId } : { "@id": ORG_ID };
+}
+
+/** The @id of the package a review was left for (its page's #tour node), or null when it names no package. */
+export function reviewTripId(review, baseUrl = BASE_URL) {
+  const slug = String(review?.packageSlug ?? "").replace(/^[/]+/, "");
+  return slug ? `${baseUrl}/${slug}#tour` : null;
+}
+
+/** A self-contained trip node for the review page's graph, so the reference to the package never dangles. */
+export function buildReviewTripStub(review, baseUrl = BASE_URL) {
+  const tripId = reviewTripId(review, baseUrl);
+  if (!tripId || !review.packageName) return null;
+  return { "@id": tripId, "@type": ["TouristTrip", "Product"], name: review.packageName, url: tripId.slice(0, -"#tour".length) };
 }
 
 export function isHubEligible(review) {
@@ -203,14 +219,15 @@ export function buildPdpReviewNodes(reviews, route, { baseUrl = BASE_URL } = {})
       author: { "@type": "Person", name: review.customerName },
       reviewRating: {
         "@type": "Rating",
-        ratingValue: String(review.star),
-        bestRating: "5",
-        worstRating: "1",
+        ratingValue: review.star,
+        bestRating: 5,
+        worstRating: 1,
       },
       reviewBody: review.review,
       datePublished: review.date,
       ...(publicReviewUrl(review) ? { url: publicReviewUrl(review) } : {}),
-      itemReviewed: { "@id": `${pageUrl}#tour` },
+      // No itemReviewed: the package's #tour node lists these in its own `review`, and a Review that points back at the
+      // parent that nests it is the directional conflict Google Search Console reports.
       publisher: platformPublisherNode(review.platform, pageUrl),
     }));
 }
@@ -254,6 +271,8 @@ function publicReviewUrl(review) {
  */
 export function buildReviewDetailReviewNode(review, { baseUrl = BASE_URL, crewRoster } = {}) {
   const detailUrl = `${baseUrl}${HUB_ROUTE}/${review.id}`;
+  const reviewed = resolveItemReviewed(review, { baseUrl, crewRoster });
+  const tripId = reviewTripId(review, baseUrl);
   return {
     "@type": "Review",
     "@id": `${detailUrl}#review`,
@@ -267,7 +286,9 @@ export function buildReviewDetailReviewNode(review, { baseUrl = BASE_URL, crewRo
     author: { "@type": "Person", name: review.customerName },
     ...(review.review ? { reviewBody: review.review } : {}),
     datePublished: review.date,
-    itemReviewed: resolveItemReviewed(review, { baseUrl, crewRoster }),
+    itemReviewed: reviewed,
+    // A review that names a guide is about the guide; if it also names the tour, the tour is what it is about too.
+    ...(tripId && reviewed["@id"] !== tripId && buildReviewTripStub(review, baseUrl) ? { about: { "@id": tripId } } : {}),
     publisher: platformPublisherNodeFull(review.platform, detailUrl),
   };
 }
@@ -304,9 +325,9 @@ export function buildAggregateRating(nodes) {
     "@type": "AggregateRating",
     // One decimal, and no trailing ".0" — a clean 5 publishes as "5", matching
     // how the individual ratingValues above are written.
-    ratingValue: String(Number(mean.toFixed(1))),
+    ratingValue: Number(mean.toFixed(1)),
     reviewCount: stars.length,
-    bestRating: "5",
-    worstRating: "1",
+    bestRating: 5,
+    worstRating: 1,
   };
 }

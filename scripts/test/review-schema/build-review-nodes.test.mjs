@@ -3,6 +3,7 @@ import {
   buildAggregateRating,
   buildHubReviewItemList,
   buildPdpReviewNodes,
+  buildReviewTripStub,
   buildReviewDetailReviewNode,
   isHubEligible,
   isValidStar,
@@ -214,7 +215,8 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   const roster = new Set(["yandi", "boy", "taufik"]);
   const crew = (id) => ({ "@id": `${BASE_URL}/why-jvto/our-team/${id}#person` });
   const org = { "@id": ORG_ID };
-  const base = { ...trustpilotReview, crewCodes: [] };
+  // A review that names no route: the general case (one that names a route is about that tour, tested below).
+  const base = { ...trustpilotReview, packageSlug: undefined, packageName: undefined, crewCodes: [] };
   const of = (crewCodes) => resolveItemReviewed({ ...base, crewCodes }, { crewRoster: roster });
 
   assert.deepEqual(of(["yandi"]), crew("yandi"), "exactly one roster code -> that Person");
@@ -231,11 +233,19 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   const single = { ...googleReview, crewCodes: ["taufik"] };
   assert.deepEqual(buildReviewDetailReviewNode(single, { crewRoster: roster }).itemReviewed, crew("taufik"));
 
-  // googleReview names two crew (taufik + fauzi) -> stays on the Organization.
-  assert.deepEqual(
-    buildReviewDetailReviewNode(googleReview, { crewRoster: new Set(["taufik", "fauzi"]) }).itemReviewed,
-    org,
-  );
+  // googleReview names two crew (taufik + fauzi) and no route: not one person, no tour -> the Organization.
+  assert.deepEqual(buildReviewDetailReviewNode(googleReview, { crewRoster: new Set(["taufik", "fauzi"]) }).itemReviewed, org);
+
+  // A review that names a route is about that tour (owner decision 2026-10-22) when it names no single guide.
+  const tripId = `${BASE_URL}/${trustpilotReview.packageSlug}#tour`;
+  assert.deepEqual(buildReviewDetailReviewNode(trustpilotReview, { crewRoster: roster }).itemReviewed, { "@id": tripId }, "guide + driver together, named route -> the tour");
+  // One named guide AND a named route: about the guide, and the tour too.
+  const both = buildReviewDetailReviewNode({ ...trustpilotReview, crewCodes: ["taufik"] }, { crewRoster: roster });
+  assert.deepEqual(both.itemReviewed, crew("taufik"));
+  assert.deepEqual(both.about, { "@id": tripId });
+  // The page's graph defines the trip it points at (self-contained, never dangling).
+  assert.deepEqual(buildReviewTripStub(trustpilotReview)["@type"], ["TouristTrip", "Product"]);
+  assert.equal(buildReviewTripStub(googleReview), null, "no route named -> no trip node");
 }
 
 // --- isValidStar: exported so the generator can decide when a present-but-invalid
@@ -256,16 +266,16 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   const rated = (star) => ({ reviewRating: { "@type": "Rating", ratingValue: String(star) } });
 
   const mixed = buildAggregateRating([rated(5), rated(5), rated(4)]);
-  assert.equal(mixed.ratingValue, "4.7", "mean of 5,5,4 rounds to one decimal");
+  assert.equal(mixed.ratingValue, 4.7, "mean of 5,5,4 rounds to one decimal");
   assert.equal(mixed.reviewCount, 3);
-  assert.equal(mixed.bestRating, "5");
-  assert.equal(mixed.worstRating, "1");
+  assert.equal(mixed.bestRating, 5);
+  assert.equal(mixed.worstRating, 1);
   assert.equal(mixed["@type"], "AggregateRating");
 
   assert.equal(
     buildAggregateRating([rated(5), rated(5)]).ratingValue,
-    "5",
-    "a clean 5 must not publish as '5.0' — the individual ratingValues are written '5'",
+    5,
+    "a clean 5 must not publish as 5.0 — the individual ratingValues are written 5",
   );
 
   assert.equal(

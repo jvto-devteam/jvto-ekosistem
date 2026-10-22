@@ -392,6 +392,27 @@
       "definedOn": "/verify-jvto/legal",
       "evidenceStatus": "verified",
       "sourceNote": "Issuer of both the NIB and the TDUP, 1102230032918. Read from the documents: the TDUP states \"untuk dan atas nama Menteri, Pimpinan Lembaga, Gubernur, Bupati/Walikota, Lembaga OSS menerbitkan Izin Usaha Tanda Daftar Usaha Pariwisata\" under PP 24/2018, and its annex names the authorising official (Pejabat Berwenang) as the Bupati of Kabupaten Bondowoso. The NIB states \"Pemerintah Republik Indonesia menerbitkan Nomor Induk Berusaha\" under Perppu 2/2022. sameAs https://oss.go.id verified 2026-08-27: HTTP 200, title \"OSS RBA - Sistem Perizinan Berusaha Terintegrasi Secara Elektronik\", the same system PP 24/2018 names on the licence. No Wikidata id — none was verified, so none is asserted."
+    },
+    {
+      "key": "djp",
+      "canonicalName": "Direktorat Jenderal Pajak (Directorate General of Taxes)",
+      "aliases": [
+        "Direktorat Jenderal Pajak",
+        "DJP",
+        "Directorate General of Taxes"
+      ],
+      "schemaType": "GovernmentOrganization",
+      "id": "https://javavolcano-touroperator.com/entity/#org-djp",
+      "sameAs": [
+        "https://www.pajak.go.id"
+      ],
+      "role": [
+        "credentialIssuer"
+      ],
+      "definedOn": "/verify-jvto/legal",
+      "evidenceStatus": "verified",
+      "sourceNote": "Issuer named on the published NPWP card (legal/NPWP.pdf, hashed in credentials.json key npwp). Official site pajak.go.id. No Wikidata id recorded: the owner asked that none be guessed (2026-10-22).",
+      "description": "Indonesian tax authority of the Ministry of Finance; registers taxpayers and issues the NPWP taxpayer number."
     }
   ]
 }

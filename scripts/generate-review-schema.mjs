@@ -9,6 +9,7 @@ import {
   HUB_ROUTE,
   buildHubReviewItemList,
   buildReviewDetailReviewNode,
+  buildReviewTripStub,
   isValidStar,
   promoteFirstPlatformPublisher,
 } from "./lib/review-schema/build-review-nodes.mjs";
@@ -136,7 +137,7 @@ async function writeDetailFile(review, crewRoster) {
     route,
     domain: "why-jvto",
     slug: `reviews/${review.id}`,
-    json_ld: composeGraph([orgNode, reviewNode]),
+    json_ld: composeGraph([orgNode, reviewNode, ...[buildReviewTripStub(review, BASE_URL)].filter(Boolean)]),
     source_trace: {
       generated_at: GENERATED_AT,
       source_files: [REVIEWS_SOURCE_PATH],

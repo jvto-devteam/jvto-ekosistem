@@ -47,12 +47,21 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
 
   // TouristTrip required fields
   assert.equal(touristTripNode["@id"], `${PAGE_URL}#tour`);
-  assert.equal(touristTripNode["@type"], "TouristTrip");
+  assert.deepEqual(touristTripNode["@type"], ["TouristTrip", "Product"], "the package is a trip and the product sold");
   assert.equal(touristTripNode.name, FULL_PKG.name);
   assert.equal(touristTripNode.url, PAGE_URL);
   assert.equal(touristTripNode.description, "Cross-island volcano route.", "description must be HTML-stripped");
   assert.deepEqual(touristTripNode.image, [`https://javavolcano-touroperator.com${FULL_PKG.imageUrl}`]);
-  assert.equal(touristTripNode.duration, "P2D");
+  // duration and inLanguage are not TouristTrip properties; they live on the Product the node is.
+  assert.equal(touristTripNode.duration, undefined);
+  assert.equal(touristTripNode.inLanguage, undefined);
+  assert.deepEqual(touristTripNode.additionalProperty, [
+    { "@type": "PropertyValue", name: "Duration", value: "P2D" },
+    { "@type": "PropertyValue", name: "Language", value: "en" },
+  ]);
+  assert.equal(touristTripNode.sku, FULL_PKG.packageId);
+  assert.deepEqual(touristTripNode.brand, { "@id": "https://javavolcano-touroperator.com/#organization" });
+  assert.deepEqual(touristTripNode.potentialAction, { "@type": "ReserveAction", target: PAGE_URL });
   assert.deepEqual(touristTripNode.touristType, FULL_PKG.marketing.perfectFor);
   assert.deepEqual(touristTripNode.tripOrigin, { "@type": "Place", name: "Bali" });
   assert.deepEqual(touristTripNode.mainEntityOfPage, { "@id": `${PAGE_URL}#webpage` });

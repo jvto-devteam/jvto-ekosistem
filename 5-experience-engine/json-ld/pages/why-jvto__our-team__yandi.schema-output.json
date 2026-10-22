@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T04:03:44.563Z",
+  "generated_at": "2026-10-22T05:45:50.570Z",
   "route": "/why-jvto/our-team/yandi",
   "domain": "why-jvto",
   "slug": "our-team/yandi",
@@ -194,7 +194,21 @@
           {
             "@type": "NewsArticle",
             "headline": "Polpar Dibentuk untuk Mendukung Ijen Geopark",
+            "datePublished": "2021-03-24",
             "url": "https://radarjember.jawapos.com/bondowoso/791102263/polpar-dibentuk-untuk-mendukung-ijen-geopark",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
+              "@type": "Organization",
+              "name": "Radar Jember / Jawa Pos",
+              "sameAs": [
+                "https://radarjember.jawapos.com/"
+              ]
+            }
+          },
+          {
+            "@type": "NewsArticle",
+            "headline": "Tak Seharusnya Bau Menyengat Itu Ada",
+            "datePublished": "2021-05-27",
             "publisher": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
               "@type": "Organization",
@@ -225,6 +239,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "Business Identification Number (NIB)",
             "credentialCategory": "Indonesian Business Registration",
+            "datePublished": "2023-02-11",
             "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-bkpm",
@@ -294,6 +309,11 @@
                 "https://www.wikidata.org/wiki/Q12507528",
                 "https://ahu.go.id"
               ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "HPWKI",
+              "value": "AHU-0001072.AH.01.07.TAHUN 2024"
             },
             "isBasedOn": {
               "@type": "DigitalDocument",
@@ -393,6 +413,36 @@
                 "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
               }
             }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Corporate tax registration (NPWP)",
+            "credentialCategory": "Indonesian corporate taxpayer registration (KPP Pratama Situbondo)",
+            "datePublished": "2023-02-11",
+            "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+            "recognizedBy": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-djp",
+              "@type": "GovernmentOrganization",
+              "name": "Direktorat Jenderal Pajak (Directorate General of Taxes)",
+              "sameAs": [
+                "https://www.pajak.go.id"
+              ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "NPWP",
+              "value": "62.802.938.1-656.000"
+            },
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "9c00d04a1e16802fbb9ec4a29f8181d7e20980c6bcfd94242df5bc42805f3232"
+              }
+            }
           }
         ]
       },
@@ -471,365 +521,423 @@
             }
           }
         ],
-        "review": [
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/357#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/357",
-            "author": {
-              "@type": "Person",
-              "name": "Colin Ranck"
-            },
-            "datePublished": "2026-10-14",
-            "reviewBody": "We booked the 3D2N tour from Surabaya to Bali and it was truly an unforgettable experience. Madakaripura waterfall was stunning, the sunrise over Mt. Bromo felt unreal, and the trek to Ijen was such an adventure. The accommodation was comfortable and everyone along the was very friendly.\n\nKiki was an amazing guide; he took us to spots where there were fewer crowds, snapped some awesome pictures for us, and gave us tips for the rest of our time in Indonesia and Southeast Asia. And we had a great driver in Yandi, we felt very comfortable the whole time with him behind the wheel. We also booked a transfer to Ubud which was nice and convenient, a porter took us across the ferry to bali and our driver was there waiting for us on the other side. Didn’t catch his name but he was very friendly and gave us advice on what to do near our hotel in Ubud.\n\nThis was a very well organized tour and I would absolutely recommend JVTO to anyone considering coming to East Java.",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc4bRzeNc-oyFeCQE5l59pfGTazW0Dkih6c92gjFv2dIPI0IPXZwPxtFCZF2NKcZTF79MYjxSWirwB-b-2xo5ZoKSOcLs2ZJp3oh8XyZTfnPJBnbaE6e7p0LX_KdYZY0DSRbSXeItlJoOg=k-no",
-              "caption": "Blue fire at Ijen"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/350#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/350",
-            "author": {
-              "@type": "Person",
-              "name": "Victoria Pirker"
-            },
-            "datePublished": "2026-09-30",
-            "reviewBody": "We had a wonderful experience with this organization. The tour was really beautiful, and we especially appreciated how flexible they were and how well they adapted to our individual wishes and preferences.\n\nOur taxi driver, Yandi, was absolutely kind. He was very flexible, friendly and accommodating throughout the whole experience. He was also a very pleasant and comfortable driver, which made the tour even more enjoyable.\n\nThe organization was always easy to reach and kept us updated about any changes or adjustments that had to be made due to the forest fire. We really appreciated their excellent communication and how well they handled everything.\n\nOverall, we had a great time and would definitely recommend this organization and the driver Yandi.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/91#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/91",
-            "author": {
-              "@type": "Person",
-              "name": "Clemenzia Tortomano"
-            },
-            "datePublished": "2026-05-30",
-            "reviewBody": "(Translated by Google) We had a wonderful experience! Our driver, Yendi, was always super responsive to our requests and is reliable. It's a challenging tour, but definitely recommended. Water was always available, and we would have appreciated some snacks/fruit or a second breakfast upon returning from the Ijen trek (especially since the takeaway breakfast was very meager: just a toast and a bottle of water). Dinner could also have been more filling, especially since it was delicious.\nThank you for everything!\n\n(Original)\nAbbiamo avuto una bellissima esperienza! Il nostro autista Yendi è stato sempre super disponibile alla nostre richieste ed è un autista affidabile. È un tour impegnativo ma indubbiamente raccomandabile. L' acqua era sempre disponibile e avremmo gradito anche qualche snak/frutta o una seconda colazione al rientro dal trekking Ijen (anche perchè la colazione take away era molto misera: solo un tost e una bittiglietta d'acqua) così come la cena potrebbe essere più abbondante, anche perchè era buonissima.\nGrazie di tutto!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/68#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/68",
-            "author": {
-              "@type": "Person",
-              "name": "JzB Bro"
-            },
-            "datePublished": "2026-02-26",
-            "reviewBody": "We have such a wonderful moments\r\nEven in the bad weather ,anyway we can enjoy the trip. All The guides are very kindness, friendly and sincerely especially Yandi and Rendi , two thumbs up!!!!!!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/69#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/69",
-            "author": {
-              "@type": "Person",
-              "name": "Chaiwut"
-            },
-            "datePublished": "2026-02-26",
-            "reviewBody": "Rendi&yandi good guide\r\nRendi&yandi good guide",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/70#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/70",
-            "author": {
-              "@type": "Person",
-              "name": "Pat"
-            },
-            "datePublished": "2026-02-26",
-            "reviewBody": "It was a very fun trip\r\nIt was a very fun trip. The driver, Yandi, took great care of us the whole time and brought us everywhere we wanted to go. The guides, Rendi and Yandi, communicated well in English and helped take really great photos. If you’re planning to travel to Surabaya, I highly recommend this place.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/65#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/65",
-            "author": {
-              "@type": "Person",
-              "name": "Patarachai Sereerat"
-            },
-            "datePublished": "2026-01-18",
-            "reviewBody": "Amazing trip\r\nHad an amazing trip visiting Bromo, Ijen Crater, and Tumpak Sewu Waterfall! Everything was well organized and the price was really good. The staff were super kind and helpful — special thanks to Yandi (our driver who’s been staying with us the whole trip) and Boy (our guide to Ijen crater). They were so friendly and shared lots of useful info. Even though we had to wake up in the middle of the night, it was totally worth it! Highly recommended",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/109#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/109",
-            "author": {
-              "@type": "Person",
-              "name": "Patarachai Sereerat"
-            },
-            "datePublished": "2026-01-18",
-            "reviewBody": "Had an amazing trip visiting Bromo, Ijen Crater, and Tumpak Sewu Waterfall! Everything was well organized and the price was really good. The staff were super kind and helpful — special thanks to Yandi (our driver who’s been staying with us the whole trip) and Boy (our guide to Ijen crater). They were so friendly and shared lots of useful info. Even though we had to wake up in the middle of the night, it was totally worth it! Highly recommended",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/270#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/270",
-            "author": {
-              "@type": "Person",
-              "name": "Sisca"
-            },
-            "datePublished": "2025-12-26",
-            "reviewBody": "JVTO takes pride in assuring their customers by giving them prompt prior information and were quick to answer any questions we had. The driver Yandi and guide Boy, who were assigned to us, were great.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/269#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/269",
-            "author": {
-              "@type": "Person",
-              "name": "Andrés"
-            },
-            "datePublished": "2025-10-15",
-            "reviewBody": "Incredible experience! We did 4D3N and they delivered on everything that was promised. We found this tour company very honest compared to others because you know the hotels that you'll go to (which are great btw).\\nOur driver, Yandi, was always very kind and attentive. He never rushed us, letting us take our time to rest, while always staying on schedule. He also brought us to have lunch and dinner in very nice restaurants with very reasonable prices. And he even secured us some great spots to see the sunrise in Bromo. Most importantly, mainly thanks to him, we were literally one of the first to reach Tumpak Sewu, Bromo and Ijen, so we could enjoy them without big crowds. Big thanks to Anjas too for being a super nice guide and helping us a lot in Ijen!\\nYou should really consider this tour company if you wanna visit these amazing natural treasures in East Java!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/173#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/173",
-            "author": {
-              "@type": "Person",
-              "name": "Divya_ Stri"
-            },
-            "datePublished": "2025-09-15",
-            "reviewBody": "Our driver Yandi was really reliable and friendly. He briefed us on what to expect for the day and was really helpful throughout our trip. Our guide for Mount Ijen was Gufron and he was really encouraging throughout the hike and helpful. He guided us well and was really friendly too. would recommend this tour to family and friends in the future!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/277#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/277",
-            "author": {
-              "@type": "Person",
-              "name": "Divya_ Stri"
-            },
-            "datePublished": "2025-09-14",
-            "reviewBody": "Our driver Yandi was really reliable and friendly. He briefed us on what to expect for the day and was really helpful throughout our trip.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/186#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/186",
-            "author": {
-              "@type": "Person",
-              "name": "Alicia"
-            },
-            "datePublished": "2025-07-24",
-            "reviewBody": "We really loved and were very satisfied with this trip. Throughout the journey, we were well taken care of by Yandi and Kiki, who gave us many helpful suggestions for our itinerary. At Madakaripura, our guide Alim helped us take lots of great photos and videos, which made us really happy.\\n\\nAlthough the weather at Mount Ijen wasn't ideal, the views at Bromo were absolutely stunning, and the waterfall was also incredibly impressive.\\n\\nWe're truly grateful to JVTO for arranging and preparing this trip for us. It was a wonderful and fun experience, and one we'll remember for a long time.",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPLa_pVdAgTEDREWtnzwi55E91nmWJzyqPJY1WlSaKRheezs13aSu9jIcGkEkVSxC0K6aCkMmZ35btvn33VDtmyzGS49RGNPDgZg2NH7fOO2QvvCbzFTGEIw_5nKKkjiPdwsBZ061o6Bvva=k-no"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/282#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/282",
-            "author": {
-              "@type": "Person",
-              "name": "Alicia"
-            },
-            "datePublished": "2025-07-24",
-            "reviewBody": "We really loved and were very satisfied with this trip. Throughout the journey, we were well taken care of by Yandi and Kiki, who gave us many helpful suggestions.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/192#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/192",
-            "author": {
-              "@type": "Person",
-              "name": "nicole ng"
-            },
-            "datePublished": "2025-07-05",
-            "reviewBody": "The tour was perfect!! Yandi is very caring and helpful, he always keep us informed so that we won't get lost on the schedule and basically he arranged things perfectly for us! For the ijen tour, that was marvellous! Fauzi took good cares of me n my friend throughout the whole trip. The route was not easy but Fauzi kept cheering us up and eventually we got to see the blue fire!! Highly appreciated both their hardwork and also the team, that's a really great experience 👍 highly recommended",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/207#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/207",
-            "author": {
-              "@type": "Person",
-              "name": "Noelia Carrasco"
-            },
-            "datePublished": "2025-04-29",
-            "reviewBody": "We did 4D3N from Bali to Surabaya visiting Mount Ijen, Bromo, Tumpak Sewu and Madakaripura Waterfall and we cannot be so grateful!\\n\\nEverything went perfect, and our driver Yandi help us with everything! The local guides were also amazing! And the hotels perfect!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/222#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/222",
-            "author": {
-              "@type": "Person",
-              "name": "Jun Yuan T"
-            },
-            "datePublished": "2024-08-03",
-            "reviewBody": "Yandi has been super friendly and ensuring our safety during our entire trip. Took great care of us and always being on time for all the activities listed in the itinerary 👍🏻👍🏻👍🏻\\n\\nThank you so much to the team for making the experience a memorable one\\n\\nWe will definitely recommend to our friends and families!!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/247#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/247",
-            "author": {
-              "@type": "Person",
-              "name": "Amanda Oktaviani"
-            },
-            "datePublished": "2024-01-16",
-            "reviewBody": "\"Recently did the 3-day tour to Ijen and Bromo. Yandi, our guide, was fantastic. He made sure we didn't miss any highlights and shared interesting facts. The sunrise at Bromo was breathtaking!\"",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/250#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/250",
-            "author": {
-              "@type": "Person",
-              "name": "brylee catline"
-            },
-            "datePublished": "2023-12-29",
-            "reviewBody": "Yandi and Dosi made our 5 Days 4 Nights tour to Ijen, Papuma, Tumpak Sewu, Bromo, and Surabaya truly enjoyable. Highly recommend their services!",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNCZQoENfzNQeFnrsMzZQw-qzyXPU71727ORCS41sRXWYtBAu9IFmdGSd52-TW5FypdIxdjzFq6Vm9mQi7axb0Qpt9GGEG0Tgesu1gXclXyZ2Qiuw1E9id49G4wbc48SlUIylxLpg=k-no"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/309#crew-yandi",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/309",
-            "author": {
-              "@type": "Person",
-              "name": "Frank Zhang"
-            },
-            "datePublished": "2022-11-10",
-            "reviewBody": "One of the best tours I have been on so far, the itinerary was very well planned - the hikes paced out perfectly to ensure enough rest, time allocated in each attraction is also sufficient to really explore, the hotels & food are amazing, way beyond our expectations. Besides the great itinerary, the guides (Juan & Yandi) are amazing at bringing us around, extremely friendly and fun to be around. Lastly, Sam who helped to organise the tour is extremely helpful at solving all our needs pre, during and after the entire tour. Would highly recommend this tour package - 10/10!!!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          }
-        ],
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
           "userInteractionCount": 20
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/357#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/357",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Colin Ranck"
+        },
+        "datePublished": "2026-10-14",
+        "reviewBody": "We booked the 3D2N tour from Surabaya to Bali and it was truly an unforgettable experience. Madakaripura waterfall was stunning, the sunrise over Mt. Bromo felt unreal, and the trek to Ijen was such an adventure. The accommodation was comfortable and everyone along the was very friendly.\n\nKiki was an amazing guide; he took us to spots where there were fewer crowds, snapped some awesome pictures for us, and gave us tips for the rest of our time in Indonesia and Southeast Asia. And we had a great driver in Yandi, we felt very comfortable the whole time with him behind the wheel. We also booked a transfer to Ubud which was nice and convenient, a porter took us across the ferry to bali and our driver was there waiting for us on the other side. Didn’t catch his name but he was very friendly and gave us advice on what to do near our hotel in Ubud.\n\nThis was a very well organized tour and I would absolutely recommend JVTO to anyone considering coming to East Java.",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc4bRzeNc-oyFeCQE5l59pfGTazW0Dkih6c92gjFv2dIPI0IPXZwPxtFCZF2NKcZTF79MYjxSWirwB-b-2xo5ZoKSOcLs2ZJp3oh8XyZTfnPJBnbaE6e7p0LX_KdYZY0DSRbSXeItlJoOg=k-no",
+          "caption": "Blue fire at Ijen"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/350#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/350",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Victoria Pirker"
+        },
+        "datePublished": "2026-09-30",
+        "reviewBody": "We had a wonderful experience with this organization. The tour was really beautiful, and we especially appreciated how flexible they were and how well they adapted to our individual wishes and preferences.\n\nOur taxi driver, Yandi, was absolutely kind. He was very flexible, friendly and accommodating throughout the whole experience. He was also a very pleasant and comfortable driver, which made the tour even more enjoyable.\n\nThe organization was always easy to reach and kept us updated about any changes or adjustments that had to be made due to the forest fire. We really appreciated their excellent communication and how well they handled everything.\n\nOverall, we had a great time and would definitely recommend this organization and the driver Yandi.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/91#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/91",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Clemenzia Tortomano"
+        },
+        "datePublished": "2026-05-30",
+        "reviewBody": "(Translated by Google) We had a wonderful experience! Our driver, Yendi, was always super responsive to our requests and is reliable. It's a challenging tour, but definitely recommended. Water was always available, and we would have appreciated some snacks/fruit or a second breakfast upon returning from the Ijen trek (especially since the takeaway breakfast was very meager: just a toast and a bottle of water). Dinner could also have been more filling, especially since it was delicious.\nThank you for everything!\n\n(Original)\nAbbiamo avuto una bellissima esperienza! Il nostro autista Yendi è stato sempre super disponibile alla nostre richieste ed è un autista affidabile. È un tour impegnativo ma indubbiamente raccomandabile. L' acqua era sempre disponibile e avremmo gradito anche qualche snak/frutta o una seconda colazione al rientro dal trekking Ijen (anche perchè la colazione take away era molto misera: solo un tost e una bittiglietta d'acqua) così come la cena potrebbe essere più abbondante, anche perchè era buonissima.\nGrazie di tutto!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/68#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/68",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "JzB Bro"
+        },
+        "datePublished": "2026-02-26",
+        "reviewBody": "We have such a wonderful moments\r\nEven in the bad weather ,anyway we can enjoy the trip. All The guides are very kindness, friendly and sincerely especially Yandi and Rendi , two thumbs up!!!!!!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/69#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/69",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Chaiwut"
+        },
+        "datePublished": "2026-02-26",
+        "reviewBody": "Rendi&yandi good guide\r\nRendi&yandi good guide",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/70#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/70",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Pat"
+        },
+        "datePublished": "2026-02-26",
+        "reviewBody": "It was a very fun trip\r\nIt was a very fun trip. The driver, Yandi, took great care of us the whole time and brought us everywhere we wanted to go. The guides, Rendi and Yandi, communicated well in English and helped take really great photos. If you’re planning to travel to Surabaya, I highly recommend this place.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/65#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/65",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Patarachai Sereerat"
+        },
+        "datePublished": "2026-01-18",
+        "reviewBody": "Amazing trip\r\nHad an amazing trip visiting Bromo, Ijen Crater, and Tumpak Sewu Waterfall! Everything was well organized and the price was really good. The staff were super kind and helpful — special thanks to Yandi (our driver who’s been staying with us the whole trip) and Boy (our guide to Ijen crater). They were so friendly and shared lots of useful info. Even though we had to wake up in the middle of the night, it was totally worth it! Highly recommended",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/109#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/109",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Patarachai Sereerat"
+        },
+        "datePublished": "2026-01-18",
+        "reviewBody": "Had an amazing trip visiting Bromo, Ijen Crater, and Tumpak Sewu Waterfall! Everything was well organized and the price was really good. The staff were super kind and helpful — special thanks to Yandi (our driver who’s been staying with us the whole trip) and Boy (our guide to Ijen crater). They were so friendly and shared lots of useful info. Even though we had to wake up in the middle of the night, it was totally worth it! Highly recommended",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/270#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/270",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Sisca"
+        },
+        "datePublished": "2025-12-26",
+        "reviewBody": "JVTO takes pride in assuring their customers by giving them prompt prior information and were quick to answer any questions we had. The driver Yandi and guide Boy, who were assigned to us, were great.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/269#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/269",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Andrés"
+        },
+        "datePublished": "2025-10-15",
+        "reviewBody": "Incredible experience! We did 4D3N and they delivered on everything that was promised. We found this tour company very honest compared to others because you know the hotels that you'll go to (which are great btw).\\nOur driver, Yandi, was always very kind and attentive. He never rushed us, letting us take our time to rest, while always staying on schedule. He also brought us to have lunch and dinner in very nice restaurants with very reasonable prices. And he even secured us some great spots to see the sunrise in Bromo. Most importantly, mainly thanks to him, we were literally one of the first to reach Tumpak Sewu, Bromo and Ijen, so we could enjoy them without big crowds. Big thanks to Anjas too for being a super nice guide and helping us a lot in Ijen!\\nYou should really consider this tour company if you wanna visit these amazing natural treasures in East Java!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/173#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/173",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Divya_ Stri"
+        },
+        "datePublished": "2025-09-15",
+        "reviewBody": "Our driver Yandi was really reliable and friendly. He briefed us on what to expect for the day and was really helpful throughout our trip. Our guide for Mount Ijen was Gufron and he was really encouraging throughout the hike and helpful. He guided us well and was really friendly too. would recommend this tour to family and friends in the future!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/277#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/277",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Divya_ Stri"
+        },
+        "datePublished": "2025-09-14",
+        "reviewBody": "Our driver Yandi was really reliable and friendly. He briefed us on what to expect for the day and was really helpful throughout our trip.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/186#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/186",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Alicia"
+        },
+        "datePublished": "2025-07-24",
+        "reviewBody": "We really loved and were very satisfied with this trip. Throughout the journey, we were well taken care of by Yandi and Kiki, who gave us many helpful suggestions for our itinerary. At Madakaripura, our guide Alim helped us take lots of great photos and videos, which made us really happy.\\n\\nAlthough the weather at Mount Ijen wasn't ideal, the views at Bromo were absolutely stunning, and the waterfall was also incredibly impressive.\\n\\nWe're truly grateful to JVTO for arranging and preparing this trip for us. It was a wonderful and fun experience, and one we'll remember for a long time.",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPLa_pVdAgTEDREWtnzwi55E91nmWJzyqPJY1WlSaKRheezs13aSu9jIcGkEkVSxC0K6aCkMmZ35btvn33VDtmyzGS49RGNPDgZg2NH7fOO2QvvCbzFTGEIw_5nKKkjiPdwsBZ061o6Bvva=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/282#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/282",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Alicia"
+        },
+        "datePublished": "2025-07-24",
+        "reviewBody": "We really loved and were very satisfied with this trip. Throughout the journey, we were well taken care of by Yandi and Kiki, who gave us many helpful suggestions.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/192#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/192",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "nicole ng"
+        },
+        "datePublished": "2025-07-05",
+        "reviewBody": "The tour was perfect!! Yandi is very caring and helpful, he always keep us informed so that we won't get lost on the schedule and basically he arranged things perfectly for us! For the ijen tour, that was marvellous! Fauzi took good cares of me n my friend throughout the whole trip. The route was not easy but Fauzi kept cheering us up and eventually we got to see the blue fire!! Highly appreciated both their hardwork and also the team, that's a really great experience 👍 highly recommended",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/207#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/207",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Noelia Carrasco"
+        },
+        "datePublished": "2025-04-29",
+        "reviewBody": "We did 4D3N from Bali to Surabaya visiting Mount Ijen, Bromo, Tumpak Sewu and Madakaripura Waterfall and we cannot be so grateful!\\n\\nEverything went perfect, and our driver Yandi help us with everything! The local guides were also amazing! And the hotels perfect!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/222#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/222",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Jun Yuan T"
+        },
+        "datePublished": "2024-08-03",
+        "reviewBody": "Yandi has been super friendly and ensuring our safety during our entire trip. Took great care of us and always being on time for all the activities listed in the itinerary 👍🏻👍🏻👍🏻\\n\\nThank you so much to the team for making the experience a memorable one\\n\\nWe will definitely recommend to our friends and families!!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/247#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/247",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Amanda Oktaviani"
+        },
+        "datePublished": "2024-01-16",
+        "reviewBody": "\"Recently did the 3-day tour to Ijen and Bromo. Yandi, our guide, was fantastic. He made sure we didn't miss any highlights and shared interesting facts. The sunrise at Bromo was breathtaking!\"",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/250#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/250",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "brylee catline"
+        },
+        "datePublished": "2023-12-29",
+        "reviewBody": "Yandi and Dosi made our 5 Days 4 Nights tour to Ijen, Papuma, Tumpak Sewu, Bromo, and Surabaya truly enjoyable. Highly recommend their services!",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNCZQoENfzNQeFnrsMzZQw-qzyXPU71727ORCS41sRXWYtBAu9IFmdGSd52-TW5FypdIxdjzFq6Vm9mQi7axb0Qpt9GGEG0Tgesu1gXclXyZ2Qiuw1E9id49G4wbc48SlUIylxLpg=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/309#crew-yandi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/309",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/yandi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Frank Zhang"
+        },
+        "datePublished": "2022-11-10",
+        "reviewBody": "One of the best tours I have been on so far, the itinerary was very well planned - the hikes paced out perfectly to ensure enough rest, time allocated in each attraction is also sufficient to really explore, the hotels & food are amazing, way beyond our expectations. Besides the great itinerary, the guides (Juan & Yandi) are amazing at bringing us around, extremely friendly and fun to be around. Lastly, Sam who helped to organise the tour is extremely helpful at solving all our needs pre, during and after the entire tour. Would highly recommend this tour package - 10/10!!!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         }
       }
     ]

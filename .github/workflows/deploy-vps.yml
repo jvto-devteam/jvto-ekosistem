@@ -131,6 +131,10 @@ jobs:
       - name: Run schema generator tests
         run: npm run test:review-schema && npm run test:schema
 
+      # File-only gates that need no jvto-web checkout; the cross-repo ones run in npm run verify:jvto.
+      - name: Single-home and fact-reconcile gates
+        run: npm run check:single-home && npm run reconcile:facts
+
       - name: Render website outputs
         run: npm run render:web-content
 
@@ -386,6 +390,9 @@ jobs:
           // when it changes. Read the same directory jvto-web's own detail page reads
           // (getEcosystemDestinationDetail -> destination-knowledge/<slug>.content.json)
           // rather than hardcoding the 5 slugs, so a future destination just works.
+          // /entity is built by jvto-web from the registry (external-entities.json), also not in the index.
+          routes.add('/entity');
+
           const DEST_DIR = '1-knowledge-and-evidence-core/destination-knowledge';
           for (const file of fs.readdirSync(DEST_DIR)) {
             if (file.endsWith('.content.json')) {

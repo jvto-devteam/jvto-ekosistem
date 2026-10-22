@@ -1,14 +1,6 @@
 {
   "_comment": "Violations of the schema.org vocabulary measured 2026-10-22 (schema.org 29.2). Counts may only go down; the goal is empty. Each entry is evidence that still needs a valid carrier, not evidence to drop (see the stitching plan). 'eko' = the ekosistem json-ld outputs (enforced by schema-vocab.test.mjs); 'live' = the pages jvto-web serves (crawl-live-jsonld.mjs reports against it).",
-  "eko": {
-    "TouristTrip.duration": 34,
-    "TouristTrip.inLanguage": 17,
-    "Person.review": 11,
-    "TouristTrip.review": 10,
-    "TouristTrip.aggregateRating": 10,
-    "Article.lastReviewed": 3,
-    "Article.reviewedBy": 2
-  },
+  "eko": {},
   "live": {
     "TouristTrip.duration": 34,
     "TouristTrip.inLanguage": 17,

@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.908Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/why-jvto/reviews/304",
   "domain": "why-jvto",
   "slug": "reviews/304",
@@ -35,18 +35,27 @@
         "reviewBody": "We had an amazing time. We did the 3D/2N Bromo Ijen tour and our guide Juan was amazing. He was very friendly, his English was perfect, well organized and very knowledgeable. The process was also reasonable. I highly recommend this company.",
         "datePublished": "2023-08-29",
         "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+          "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour"
         },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/304#platform-tripadvisor",
           "@type": "Organization",
           "name": "TripAdvisor"
         }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
+        "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:50.908Z",
+    "generated_at": "2026-10-22T05:45:51.009Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

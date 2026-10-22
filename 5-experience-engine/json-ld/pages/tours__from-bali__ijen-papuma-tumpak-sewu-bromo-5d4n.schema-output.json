@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T03:06:47.807Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n",
   "domain": "tours",
   "slug": "from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n",
@@ -20,15 +20,36 @@
       },
       {
         "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n#tour",
-        "@type": "TouristTrip",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
         "name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya",
         "description": "This longer Bali-origin overland route is for travelers who want East Java to unfold as a broad regional journey rather than as a compressed volcano trip. It keeps Ijen, Papuma, Tumpak Sewu, and Bromo inside one forward sequence before the Surabaya finish.",
         "url": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n",
         "image": [
           "https://javavolcano-touroperator.com/uploads/5-day-ijen-papuma-beach-tumpak-sewu-bromo-discovery-from-bali-to-surabaya_0.jpg"
         ],
-        "inLanguage": "en",
-        "duration": "P5D",
+        "sku": "package-BALI-5D4N-001",
+        "brand": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Duration",
+            "value": "P5D"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Language",
+            "value": "en"
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n"
+        },
         "touristType": [
           "Adventure seekers",
           "Nature lovers",
@@ -628,7 +649,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-22T03:06:47.706Z",
+    "generated_at": "2026-10-22T05:45:50.911Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-bali__ijen-papuma-tumpak-sewu-bromo-5d4n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

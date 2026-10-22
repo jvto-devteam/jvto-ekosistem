@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T04:03:44.563Z",
+  "generated_at": "2026-10-22T05:45:50.570Z",
   "route": "/why-jvto/our-team/anjas",
   "domain": "why-jvto",
   "slug": "our-team/anjas",
@@ -194,7 +194,21 @@
           {
             "@type": "NewsArticle",
             "headline": "Polpar Dibentuk untuk Mendukung Ijen Geopark",
+            "datePublished": "2021-03-24",
             "url": "https://radarjember.jawapos.com/bondowoso/791102263/polpar-dibentuk-untuk-mendukung-ijen-geopark",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
+              "@type": "Organization",
+              "name": "Radar Jember / Jawa Pos",
+              "sameAs": [
+                "https://radarjember.jawapos.com/"
+              ]
+            }
+          },
+          {
+            "@type": "NewsArticle",
+            "headline": "Tak Seharusnya Bau Menyengat Itu Ada",
+            "datePublished": "2021-05-27",
             "publisher": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
               "@type": "Organization",
@@ -225,6 +239,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "Business Identification Number (NIB)",
             "credentialCategory": "Indonesian Business Registration",
+            "datePublished": "2023-02-11",
             "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-bkpm",
@@ -294,6 +309,11 @@
                 "https://www.wikidata.org/wiki/Q12507528",
                 "https://ahu.go.id"
               ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "HPWKI",
+              "value": "AHU-0001072.AH.01.07.TAHUN 2024"
             },
             "isBasedOn": {
               "@type": "DigitalDocument",
@@ -393,6 +413,36 @@
                 "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
               }
             }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Corporate tax registration (NPWP)",
+            "credentialCategory": "Indonesian corporate taxpayer registration (KPP Pratama Situbondo)",
+            "datePublished": "2023-02-11",
+            "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+            "recognizedBy": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-djp",
+              "@type": "GovernmentOrganization",
+              "name": "Direktorat Jenderal Pajak (Directorate General of Taxes)",
+              "sameAs": [
+                "https://www.pajak.go.id"
+              ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "NPWP",
+              "value": "62.802.938.1-656.000"
+            },
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "9c00d04a1e16802fbb9ec4a29f8181d7e20980c6bcfd94242df5bc42805f3232"
+              }
+            }
           }
         ]
       },
@@ -488,240 +538,274 @@
             }
           }
         ],
-        "review": [
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/324#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/324",
-            "author": {
-              "@type": "Person",
-              "name": "Mario Aibino"
-            },
-            "datePublished": "2026-08-24",
-            "reviewBody": "(Translated by Google) Excellent tour, perfectly organized. Very attentive to customer requests. We were a group of four; they picked us up at the Surabaya airport and dropped us off at a smaller airport at the end of the tour, as per our request. Anjas guided us and explained everything. The only downside is the overcrowding of tourists, which is obviously not the agency's fault; in fact, Anjas recommended different times to avoid the chaos.\n\n(Original)\nOttimo tour, organizzato alla perfezione. Molto attenti alle richieste dei clienti. Noi eravamo un gruppo di 4 persone, ci hanno prelevato all’aeroporto di Surabaya e lasciato alla fine del tour in un aeroporto minore, come da nostra richiesta. Siamo stati seguiti da Anjas che ci guidava e illustrava il tutto. Unica nota dolente è il sovraffollamento di turisti, naturalmente non dipende dall’agenzia, anzi Anjas consigliava orari differenti per evitare il caos.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/133#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/133",
-            "author": {
-              "@type": "Person",
-              "name": "antoine panier"
-            },
-            "datePublished": "2026-08-05",
-            "reviewBody": "(Translated by Google) We booked our three-day trip through the agency: a visit to Temack Sewu, Bromo, and then Ijen. Everything went perfectly. I highly recommend requesting Anjas as your guide. He's fantastic. He did everything he could to make our trip as unforgettable as possible.\n\n(Original)\nNous sommes passé par l’agence pour organiser 3 jours : visite de temack sewu, Bromo puis Ijen. Tous s’est très bien passé. Je vous recommande de demander Anjas comme guide. Il est formidable. Il a tout fait pour que notre voyage soit le plus inoubliable possible.",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOQ0D-D35RhhQ2sw3busdGq0ypxbYjv-tC18Te49ZQuiJ04uN20iTtt6PrVDsIkdW0d9KHKu8EKnPiDN3ren89Djzea-eEWJt3rfcJf8MBN_PDqzZa6HRvkgUhkTmYFFnMcGCd5Dyf0-IMv=k-no"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/87#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/87",
-            "author": {
-              "@type": "Person",
-              "name": "maritha koo"
-            },
-            "datePublished": "2026-06-05",
-            "reviewBody": "It was truly amazing to experience the majestic beauty of Mount Bromo, Mount Ijen, and Madakaripura Waterfall. Despite waking up very early for two consecutive days, it was absolutely worth it. From hiking and sunrise viewing to jeep rides, pony rides, photography, and even hearing the rumbling of Mount Bromo, every moment was unforgettable.\n\nA big thank you to Java Volcano Tour Operator for the excellent arrangements. Special thanks to Anjas, Izu, Andy, and the entire team for their professionalism and hospitality. Thank you for creating such wonderful memories. Highly recommended!👍",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPBuRVEM7j7xC8-YDArjQKyr_Rsu0tn4GdtTVrZWpqXXpEkOfLcxEMc-ccu670l8mmuL85D43MF2oabQ4aeuagtrCTtIYCujX1b0De-Z18aZ8Ad7nuJi0klLYLIufSLdtoGVd0HR5q42Fw=k-no"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/93#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/93",
-            "author": {
-              "@type": "Person",
-              "name": "Milo Parrott"
-            },
-            "datePublished": "2026-05-22",
-            "reviewBody": "Best tour of my life. Stunningly beautiful nature and super well coordinated by our tour guide Anjas. Also helped that he was really funny!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/64#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/64",
-            "author": {
-              "@type": "Person",
-              "name": "John Joyce"
-            },
-            "datePublished": "2025-12-30",
-            "reviewBody": "What an unbelievable experience I don't think there is a better tour guide anywhere than Anjas the personal touch he provides and the knowledge he as over everywhere we went will put this company head and shoulders above the rest.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/269#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/269",
-            "author": {
-              "@type": "Person",
-              "name": "Andrés"
-            },
-            "datePublished": "2025-10-15",
-            "reviewBody": "Incredible experience! We did 4D3N and they delivered on everything that was promised. We found this tour company very honest compared to others because you know the hotels that you'll go to (which are great btw).\\nOur driver, Yandi, was always very kind and attentive. He never rushed us, letting us take our time to rest, while always staying on schedule. He also brought us to have lunch and dinner in very nice restaurants with very reasonable prices. And he even secured us some great spots to see the sunrise in Bromo. Most importantly, mainly thanks to him, we were literally one of the first to reach Tumpak Sewu, Bromo and Ijen, so we could enjoy them without big crowds. Big thanks to Anjas too for being a super nice guide and helping us a lot in Ijen!\\nYou should really consider this tour company if you wanna visit these amazing natural treasures in East Java!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/115#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/115",
-            "author": {
-              "@type": "Person",
-              "name": "bin"
-            },
-            "datePublished": "2025-08-02",
-            "reviewBody": "We joined the Bromo–Ijen–Sewu trip with JVTO, and we were lucky to have Rendi and Anjas as our tour guides. They were absolutely amazing! Both of them were clear with their instructions, helpful throughout the journey, and brought such good vibes to the whole experience.\n\nThey provided strong emotional support and knew exactly how to connect with our young team. Always friendly, patient, and cheerful, they made a physically demanding trip feel a lot more enjoyable.\n\nIf we get the chance to travel with JVTO again, we truly hope Renji and Anjas will be our guides once more. Highly recommended!",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPHiNeGgsEZVE-7-aSHQ5A9PC7P6pp6aqG4ovHDcZaUb0B9paPKMmLi2qbR4Sjd1o7v3aQgC8XVdy_ifg98XxlM3bGu6h0G-2rCV6rf0-yh6YeJnjQEpG5YK67GKFkU7AqlVAGxgq-uSAVI=k-no"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/185#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/185",
-            "author": {
-              "@type": "Person",
-              "name": "Huier Ng"
-            },
-            "datePublished": "2025-07-27",
-            "reviewBody": "One of my best trip ever! Everything was so good, the stays are nice even tho just slept for few hours\\n\\nThank you so much for Anjas and Rendi for taking good care of us , they are professional and knowledgeable. we had so much fun during this trip!\\n\\none disappointed things about the hotel we stay at Bromo, don't have water heater :(",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNKjhX-QSUVPGaFVN-_fZcTU81nC8jg5G_kstoiMZ0IqiTISoRnd3hunAXf9_54a8HFh9efm-DzlsNHUFQ2vIB6f5ie93Tzo6KqUggLA3bwLMmyC6YUIAcTCxrkrK2h2fFfUj2r23f8_nEc=k-no"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/193#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/193",
-            "author": {
-              "@type": "Person",
-              "name": "Jeffrey Man"
-            },
-            "datePublished": "2025-07-04",
-            "reviewBody": "We joined the volcano tour and had an amazing experience! Our guide, Anjas, was incredibly professional, knowledgeable, and made the whole trip smooth and enjoyable. He also has a great eye for photography and helped us capture some truly stunning photos along the way. Highly recommended for anyone looking for an unforgettable and well-organized adventure!",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMG_xsz4BwvBd062Ka_i2E_FHb5oNVrjVacwIE1yzO-Lyxl5PnU0X_Z3IDn2T4bW3ULVsGWLsp93HKDH3f2wNYLm1tbg4DBZ8pXby8AWvCWYuIrAuKcMYF47RGE6eRNONex9cET6UThN1jq=k-no"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/228#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/228",
-            "author": {
-              "@type": "Person",
-              "name": "Xinyi Lim"
-            },
-            "datePublished": "2024-07-03",
-            "reviewBody": "We did the 4d3n East Java tour for 11pax! The founder, Sam, was professional and understanding as we had last minute changes due to emergency situation. Communication from pre-trip to actual trip itself was very smooth. Our tour guide Anjas, and our driver Johan were professional, fun and took great care of us :) It was a hassle-free trip for such a big group and definitely value for money. Highly recommend Java Volcano Tour Operator!",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPnGxITM5iZo2q2wq7XO5I713Sb8w_kjRfPkYaM0QKPHzMccVH1lNDdoOvPLnIOixXZCAX4hl6heqK-lKrzbQfjQxxNNPLpNppcgTjLBURh94oJjhwonyYeq_--2RuXsGbynd15=k-no"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/238#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/238",
-            "author": {
-              "@type": "Person",
-              "name": "wang zhe"
-            },
-            "datePublished": "2024-02-24",
-            "reviewBody": "Had an excellent 4D3N ijen-sewu-bromo trip with tour guide Anjas. He spoke decent English and we could understand each others' jokes, he was also creative at taking fun photos, all these created a lot of fun for the journey.\\n\\nThe trip was indeed tiring as there were lots of night activities but he took great care of us and recommended genuinely decent restaurants (not those kind of fake recommendation and taking commission) along the way. We managed to have a whole roast duck after 2 days of ayam goreng haha.\\n\\nAnjas was the highlight for the trip and it was certainly worth meeting this handsome young man",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/239#crew-anjas",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/239",
-            "author": {
-              "@type": "Person",
-              "name": "Zohar Kritzer"
-            },
-            "datePublished": "2024-02-24",
-            "reviewBody": "Everything was very good for this tour and we had wonderful sunrises. Our driver/tour guide Fredi was attentive but spoke very little English and drove a little too fast. Anjas was a fantastic guide for the Ijen hike and spoke great english. The jeep tour for Mt Bromi was great.\\nWe gave it a 4 because the Grand Whiz hotel  room needs renovation and our bathroom leaked water all night. We would suggest checking the room first because many people complain on the reviews.\\n\\nWe booked on Klook. Would recommend this tour operater.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "4",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          }
-        ],
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
           "userInteractionCount": 12
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/324#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/324",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Mario Aibino"
+        },
+        "datePublished": "2026-08-24",
+        "reviewBody": "(Translated by Google) Excellent tour, perfectly organized. Very attentive to customer requests. We were a group of four; they picked us up at the Surabaya airport and dropped us off at a smaller airport at the end of the tour, as per our request. Anjas guided us and explained everything. The only downside is the overcrowding of tourists, which is obviously not the agency's fault; in fact, Anjas recommended different times to avoid the chaos.\n\n(Original)\nOttimo tour, organizzato alla perfezione. Molto attenti alle richieste dei clienti. Noi eravamo un gruppo di 4 persone, ci hanno prelevato all’aeroporto di Surabaya e lasciato alla fine del tour in un aeroporto minore, come da nostra richiesta. Siamo stati seguiti da Anjas che ci guidava e illustrava il tutto. Unica nota dolente è il sovraffollamento di turisti, naturalmente non dipende dall’agenzia, anzi Anjas consigliava orari differenti per evitare il caos.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/133#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/133",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "antoine panier"
+        },
+        "datePublished": "2026-08-05",
+        "reviewBody": "(Translated by Google) We booked our three-day trip through the agency: a visit to Temack Sewu, Bromo, and then Ijen. Everything went perfectly. I highly recommend requesting Anjas as your guide. He's fantastic. He did everything he could to make our trip as unforgettable as possible.\n\n(Original)\nNous sommes passé par l’agence pour organiser 3 jours : visite de temack sewu, Bromo puis Ijen. Tous s’est très bien passé. Je vous recommande de demander Anjas comme guide. Il est formidable. Il a tout fait pour que notre voyage soit le plus inoubliable possible.",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOQ0D-D35RhhQ2sw3busdGq0ypxbYjv-tC18Te49ZQuiJ04uN20iTtt6PrVDsIkdW0d9KHKu8EKnPiDN3ren89Djzea-eEWJt3rfcJf8MBN_PDqzZa6HRvkgUhkTmYFFnMcGCd5Dyf0-IMv=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/87#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/87",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "maritha koo"
+        },
+        "datePublished": "2026-06-05",
+        "reviewBody": "It was truly amazing to experience the majestic beauty of Mount Bromo, Mount Ijen, and Madakaripura Waterfall. Despite waking up very early for two consecutive days, it was absolutely worth it. From hiking and sunrise viewing to jeep rides, pony rides, photography, and even hearing the rumbling of Mount Bromo, every moment was unforgettable.\n\nA big thank you to Java Volcano Tour Operator for the excellent arrangements. Special thanks to Anjas, Izu, Andy, and the entire team for their professionalism and hospitality. Thank you for creating such wonderful memories. Highly recommended!👍",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPBuRVEM7j7xC8-YDArjQKyr_Rsu0tn4GdtTVrZWpqXXpEkOfLcxEMc-ccu670l8mmuL85D43MF2oabQ4aeuagtrCTtIYCujX1b0De-Z18aZ8Ad7nuJi0klLYLIufSLdtoGVd0HR5q42Fw=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/93#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/93",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Milo Parrott"
+        },
+        "datePublished": "2026-05-22",
+        "reviewBody": "Best tour of my life. Stunningly beautiful nature and super well coordinated by our tour guide Anjas. Also helped that he was really funny!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/64#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/64",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "John Joyce"
+        },
+        "datePublished": "2025-12-30",
+        "reviewBody": "What an unbelievable experience I don't think there is a better tour guide anywhere than Anjas the personal touch he provides and the knowledge he as over everywhere we went will put this company head and shoulders above the rest.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/269#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/269",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Andrés"
+        },
+        "datePublished": "2025-10-15",
+        "reviewBody": "Incredible experience! We did 4D3N and they delivered on everything that was promised. We found this tour company very honest compared to others because you know the hotels that you'll go to (which are great btw).\\nOur driver, Yandi, was always very kind and attentive. He never rushed us, letting us take our time to rest, while always staying on schedule. He also brought us to have lunch and dinner in very nice restaurants with very reasonable prices. And he even secured us some great spots to see the sunrise in Bromo. Most importantly, mainly thanks to him, we were literally one of the first to reach Tumpak Sewu, Bromo and Ijen, so we could enjoy them without big crowds. Big thanks to Anjas too for being a super nice guide and helping us a lot in Ijen!\\nYou should really consider this tour company if you wanna visit these amazing natural treasures in East Java!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/115#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/115",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "bin"
+        },
+        "datePublished": "2025-08-02",
+        "reviewBody": "We joined the Bromo–Ijen–Sewu trip with JVTO, and we were lucky to have Rendi and Anjas as our tour guides. They were absolutely amazing! Both of them were clear with their instructions, helpful throughout the journey, and brought such good vibes to the whole experience.\n\nThey provided strong emotional support and knew exactly how to connect with our young team. Always friendly, patient, and cheerful, they made a physically demanding trip feel a lot more enjoyable.\n\nIf we get the chance to travel with JVTO again, we truly hope Renji and Anjas will be our guides once more. Highly recommended!",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPHiNeGgsEZVE-7-aSHQ5A9PC7P6pp6aqG4ovHDcZaUb0B9paPKMmLi2qbR4Sjd1o7v3aQgC8XVdy_ifg98XxlM3bGu6h0G-2rCV6rf0-yh6YeJnjQEpG5YK67GKFkU7AqlVAGxgq-uSAVI=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/185#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/185",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Huier Ng"
+        },
+        "datePublished": "2025-07-27",
+        "reviewBody": "One of my best trip ever! Everything was so good, the stays are nice even tho just slept for few hours\\n\\nThank you so much for Anjas and Rendi for taking good care of us , they are professional and knowledgeable. we had so much fun during this trip!\\n\\none disappointed things about the hotel we stay at Bromo, don't have water heater :(",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNKjhX-QSUVPGaFVN-_fZcTU81nC8jg5G_kstoiMZ0IqiTISoRnd3hunAXf9_54a8HFh9efm-DzlsNHUFQ2vIB6f5ie93Tzo6KqUggLA3bwLMmyC6YUIAcTCxrkrK2h2fFfUj2r23f8_nEc=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/193#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/193",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Jeffrey Man"
+        },
+        "datePublished": "2025-07-04",
+        "reviewBody": "We joined the volcano tour and had an amazing experience! Our guide, Anjas, was incredibly professional, knowledgeable, and made the whole trip smooth and enjoyable. He also has a great eye for photography and helped us capture some truly stunning photos along the way. Highly recommended for anyone looking for an unforgettable and well-organized adventure!",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmMG_xsz4BwvBd062Ka_i2E_FHb5oNVrjVacwIE1yzO-Lyxl5PnU0X_Z3IDn2T4bW3ULVsGWLsp93HKDH3f2wNYLm1tbg4DBZ8pXby8AWvCWYuIrAuKcMYF47RGE6eRNONex9cET6UThN1jq=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/228#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/228",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Xinyi Lim"
+        },
+        "datePublished": "2024-07-03",
+        "reviewBody": "We did the 4d3n East Java tour for 11pax! The founder, Sam, was professional and understanding as we had last minute changes due to emergency situation. Communication from pre-trip to actual trip itself was very smooth. Our tour guide Anjas, and our driver Johan were professional, fun and took great care of us :) It was a hassle-free trip for such a big group and definitely value for money. Highly recommend Java Volcano Tour Operator!",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmPnGxITM5iZo2q2wq7XO5I713Sb8w_kjRfPkYaM0QKPHzMccVH1lNDdoOvPLnIOixXZCAX4hl6heqK-lKrzbQfjQxxNNPLpNppcgTjLBURh94oJjhwonyYeq_--2RuXsGbynd15=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/238#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/238",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "wang zhe"
+        },
+        "datePublished": "2024-02-24",
+        "reviewBody": "Had an excellent 4D3N ijen-sewu-bromo trip with tour guide Anjas. He spoke decent English and we could understand each others' jokes, he was also creative at taking fun photos, all these created a lot of fun for the journey.\\n\\nThe trip was indeed tiring as there were lots of night activities but he took great care of us and recommended genuinely decent restaurants (not those kind of fake recommendation and taking commission) along the way. We managed to have a whole roast duck after 2 days of ayam goreng haha.\\n\\nAnjas was the highlight for the trip and it was certainly worth meeting this handsome young man",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/239#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/239",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Zohar Kritzer"
+        },
+        "datePublished": "2024-02-24",
+        "reviewBody": "Everything was very good for this tour and we had wonderful sunrises. Our driver/tour guide Fredi was attentive but spoke very little English and drove a little too fast. Anjas was a fantastic guide for the Ijen hike and spoke great english. The jeep tour for Mt Bromi was great.\\nWe gave it a 4 because the Grand Whiz hotel  room needs renovation and our bathroom leaked water all night. We would suggest checking the room first because many people complain on the reviews.\\n\\nWe booked on Klook. Would recommend this tour operater.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 4,
+          "bestRating": 5,
+          "worstRating": 1
         }
       }
     ]

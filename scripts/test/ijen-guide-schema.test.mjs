@@ -19,9 +19,12 @@ const page = graph.find((n) => n["@id"] === `${ORIGIN}/travel-guide/ijen-health-
   const body = source.content.payload.sections.map((section) => section.body_md ?? "").join(" ");
   const articleHosts = /times\.co\.id|kompas\.com|detik\.com|kumparan\.com|liputan6\.com|kabarbanyuwangi\.co\.id|bwi24jam\.co\.id/;
   const linked = new Set([...body.matchAll(/https?:\/\/[^\s)"'<>\]|\\]+/g)].map((m) => m[0]).filter((u) => articleHosts.test(u)));
-  assert.equal(page.citation.length, linked.size, "one citation per linked article");
-  for (const url of linked) assert.ok(page.citation.some((c) => c.url === url), `${url} is cited`);
-  for (const c of page.citation) assert.ok(c.publisher?.name, `${c.url} has a publisher`);
+  // The page also cites the hashed documents it talks about (meta.evidenceDocumentSlugs); those are not articles.
+  const articles = page.citation.filter((c) => c["@type"] !== "DigitalDocument");
+  assert.equal(articles.length, linked.size, "one citation per linked article");
+  for (const url of linked) assert.ok(articles.some((c) => c.url === url), `${url} is cited`);
+  for (const c of articles) assert.ok(c.publisher?.name, `${c.url} has a publisher`);
+  assert.equal(page.citation.length - articles.length, source.meta.evidenceDocumentSlugs.length, "one cited document per declared evidence slug");
 }
 
 // Every screening photo the guide links is an ImageObject with the inventory's caption and hash.

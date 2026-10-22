@@ -109,15 +109,15 @@
       "enforcement": "ekosistem-artifact",
       "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 3,
-      "requiredTypes": ["Article", "Organization", "TravelAgency", "LocalBusiness"],
-      "optionalTypes": [],
-      "singletonTypes": ["Article", "Organization", "TravelAgency", "LocalBusiness"],
+      "requiredTypes": ["BlogPosting", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": ["WebPage"],
+      "singletonTypes": ["BlogPosting", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
       "requiredIdFragments": ["#webpage", "#organization"],
       "note": "The Article node carries the #webpage fragment, not an #article one. Recorded as measured rather than normalised: renaming a published @id is a live-output change and is out of T03's scope.",
       "webAssembledTypes": {
         "sampledRoute": "/blog/2026-06-11-ijen-medical-checkup-requirement",
-        "types": ["BlogPosting", "BreadcrumbList", "WebSite"]
+        "types": ["BreadcrumbList", "WebSite"]
       }
     },
     "destinations": {
@@ -280,7 +280,7 @@
       "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 11,
       "requiredTypes": ["ProfilePage", "Person", "Organization", "TravelAgency", "LocalBusiness"],
-      "optionalTypes": [],
+      "optionalTypes": ["Review"],
       "singletonTypes": ["ProfilePage", "Person", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
       "requiredIdFragments": ["#webpage", "#person", "#organization"],
@@ -292,7 +292,7 @@
       "routeCount": 231,
       "countRule": "floor",
       "requiredTypes": ["Review", "Organization", "TravelAgency", "LocalBusiness"],
-      "optionalTypes": [],
+      "optionalTypes": ["TouristTrip", "Product"],
       "singletonTypes": ["Review", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList", "FAQPage"],
       "requiredIdFragments": ["#review", "#organization"],

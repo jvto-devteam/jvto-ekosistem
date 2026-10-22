@@ -144,7 +144,21 @@ export function buildArticleEeatExtras(source, { ledger, orgNode } = {}) {
 
   const citation = [...citationByUrl.values()];
   const associatedMedia = [...mediaById.values()];
+  // A blog post is one node: the page and the post it carries. Its publication facts come from the source (the
+  // owner's dates), its headline and keywords from the page content, so jvto-web adds no second BlogPosting.
+  const facts = source?.content?.payload?.pageContent?.schemaFacts ?? {};
+  const banner = source?.meta?.bannerImage;
+  const post = source?.domain === "blog" && source.slug !== "index"
+    ? {
+        headline: facts.headline ?? source.meta.title,
+        ...(source.meta.datePublished ? { datePublished: source.meta.datePublished } : {}),
+        ...(source.meta.lastReviewed ? { dateModified: source.meta.lastReviewed } : {}),
+        ...(facts.keywords || tags.length ? { keywords: facts.keywords ?? tags.join(", ") } : {}),
+        ...(banner ? { image: banner.startsWith("http") ? banner : `${ORIGIN}${banner}` } : {}),
+      }
+    : {};
   return {
+    ...post,
     ...(authorId ? { author: { "@id": authorId } } : {}),
     ...(reviewerId ? { reviewedBy: { "@id": reviewerId } } : {}),
     ...(source?.meta?.lastReviewed ? { lastReviewed: source.meta.lastReviewed } : {}),

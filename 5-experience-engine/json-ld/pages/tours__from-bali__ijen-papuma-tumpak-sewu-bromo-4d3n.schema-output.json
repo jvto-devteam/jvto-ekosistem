@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T03:06:47.807Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
   "domain": "tours",
   "slug": "from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
@@ -20,15 +20,36 @@
       },
       {
         "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n#tour",
-        "@type": "TouristTrip",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
         "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
         "description": "This Bali-origin route is a compact overland version of East Java contrast: Ijen first, then Papuma, Tumpak Sewu, and Bromo before finishing in Surabaya. It is for travelers who want a richer regional sequence without extending into a full five-day expedition.",
         "url": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
         "image": [
           "https://javavolcano-touroperator.com/uploads/4-day-ijen-papuma-beach-tumpak-sewu-bromo-expedition-from-bali-to-surabaya_0.jpg"
         ],
-        "inLanguage": "en",
-        "duration": "P4D",
+        "sku": "package-BALI-4D3N-001",
+        "brand": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Duration",
+            "value": "P4D"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Language",
+            "value": "en"
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n"
+        },
         "touristType": [
           "Adventure seekers",
           "Nature lovers",
@@ -110,10 +131,10 @@
         ],
         "aggregateRating": {
           "@type": "AggregateRating",
-          "ratingValue": "5",
+          "ratingValue": 5,
           "reviewCount": 1,
-          "bestRating": "5",
-          "worstRating": "1"
+          "bestRating": 5,
+          "worstRating": 1
         }
       },
       {
@@ -600,15 +621,12 @@
         },
         "reviewRating": {
           "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5",
-          "worstRating": "1"
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         },
         "reviewBody": "We had a wonderful 4D3N trip and visited spectacular places in East Java. Ijen, Tumpak Sewu, Papuma Beach and Bromo offered improbable views and impressions.\nIt is definitely worth making this trip. A special thanks goes to our guide Boy and our driver Joyo who took care of us so attentively and patiently the whole time and to the office wich made a really spontaneous change of plans possible. Very flexible, uncomplicated and friendly.\nWe felt well looked after all the time, Boy answered all our questions and took great care of everything. Joyo took us safely from A to B managing the crazy traffic all over Java with ease and herby allowing us to catch up on some sleep.\nThe office responded to questions within a few minutes. There was complete around-the-clock care. From the pick-up in Bali to the ferry ride to Java, through all hikes up to the drop off in Surabaya at our hotel, there was always someone at our side.\nSpontaneous stops on the journey were always possible. We had a good and safe feeling all the time.\nThe whole trip was described in a completely transparent way in advance. You know the timing and the accommodations - like promised on the website no surprises or hidden costs.\nWe can recommend Java Volcano Tour Operator to everyone looking for a great trip seeing what Java has got to offer.",
         "datePublished": "2026-08-18",
-        "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n#tour"
-        },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n#platform-google",
           "@type": "Organization",
@@ -618,7 +636,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-22T03:06:47.706Z",
+    "generated_at": "2026-10-22T05:45:50.911Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-bali__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

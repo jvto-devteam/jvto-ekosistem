@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.908Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/why-jvto/reviews/176",
   "domain": "why-jvto",
   "slug": "reviews/176",
@@ -35,18 +35,27 @@
         "reviewBody": "Our trip with Java Volcano Tour was amazing! Big thanks to our guide Pras—friendly, funny, and speaking great English. He quickly helped me find my lost backpack and even took beautiful photos for us. With his help, we could just relax and enjoy Ijen's blue lake, Papuma's sunset, Tumpak Sewu's power, and Bromo's sunrise. Truly unforgettable!",
         "datePublished": "2025-08-31",
         "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+          "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n#tour"
         },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/176#platform-google",
           "@type": "Organization",
           "name": "Google"
         }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n#tour",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
+        "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n"
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:50.908Z",
+    "generated_at": "2026-10-22T05:45:51.009Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

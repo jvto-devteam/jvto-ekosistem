@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T04:03:44.563Z",
+  "generated_at": "2026-10-22T05:45:50.570Z",
   "route": "/why-jvto/our-team/joyo",
   "domain": "why-jvto",
   "slug": "our-team/joyo",
@@ -194,7 +194,21 @@
           {
             "@type": "NewsArticle",
             "headline": "Polpar Dibentuk untuk Mendukung Ijen Geopark",
+            "datePublished": "2021-03-24",
             "url": "https://radarjember.jawapos.com/bondowoso/791102263/polpar-dibentuk-untuk-mendukung-ijen-geopark",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
+              "@type": "Organization",
+              "name": "Radar Jember / Jawa Pos",
+              "sameAs": [
+                "https://radarjember.jawapos.com/"
+              ]
+            }
+          },
+          {
+            "@type": "NewsArticle",
+            "headline": "Tak Seharusnya Bau Menyengat Itu Ada",
+            "datePublished": "2021-05-27",
             "publisher": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
               "@type": "Organization",
@@ -225,6 +239,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "Business Identification Number (NIB)",
             "credentialCategory": "Indonesian Business Registration",
+            "datePublished": "2023-02-11",
             "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-bkpm",
@@ -294,6 +309,11 @@
                 "https://www.wikidata.org/wiki/Q12507528",
                 "https://ahu.go.id"
               ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "HPWKI",
+              "value": "AHU-0001072.AH.01.07.TAHUN 2024"
             },
             "isBasedOn": {
               "@type": "DigitalDocument",
@@ -393,6 +413,36 @@
                 "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
               }
             }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Corporate tax registration (NPWP)",
+            "credentialCategory": "Indonesian corporate taxpayer registration (KPP Pratama Situbondo)",
+            "datePublished": "2023-02-11",
+            "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+            "recognizedBy": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-djp",
+              "@type": "GovernmentOrganization",
+              "name": "Direktorat Jenderal Pajak (Directorate General of Taxes)",
+              "sameAs": [
+                "https://www.pajak.go.id"
+              ]
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "NPWP",
+              "value": "62.802.938.1-656.000"
+            },
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/NPWP.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "9c00d04a1e16802fbb9ec4a29f8181d7e20980c6bcfd94242df5bc42805f3232"
+              }
+            }
           }
         ]
       },
@@ -470,218 +520,249 @@
             }
           }
         ],
-        "review": [
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/360#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/360",
-            "author": {
-              "@type": "Person",
-              "name": "Jonathan Meier"
-            },
-            "datePublished": "2026-10-16",
-            "reviewBody": "We had an amazing time with Fauzi and our Driver Joyo. Fauzi knew the best spots to be away from the crowd and have an amazing view. Will never forget this experience.\n\nIt was also possible to customise the tour with the helpful and patient customer service on WhatsApp.\n\nWould definitely recommend this to everyone.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/345#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/345",
-            "author": {
-              "@type": "Person",
-              "name": "Cherry"
-            },
-            "datePublished": "2026-09-26",
-            "reviewBody": "⭐⭐⭐⭐⭐ Excellent East Java Tour with JVTO\n\nWe had a wonderful experience with JVTO on our 3N4D East Java tour. Everything was well organized, and we felt very well taken care of throughout the trip.\n\nA special thank you to our guide, Boy, who was friendly, helpful, knowledgeable, and always made sure we were comfortable and enjoying the experience. Boy was very attentive and made the whole trip smooth and enjoyable.\n\nWe also really appreciated our driver,Joyo,, who was safe, reliable, and professional throughout the journey.\n\nOverall, we had a fantastic experience with JVTO and would definitely recommend them to anyone planning a trip to East Java. Thank you, Boy, Joyo and JVTO, for a memorable trip! 🌟",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOHmb0P2AYRg9BzlR-gFTDIjHG5yKhEFfi9L6Uxd1K4pY2I_g3JO7wh6Ohc97XUtCbUVQXzvbvhzKWtwQ53PlQrP08oy0EGvwj-ijhuZilSVWYEVjGKLMfglZ3iR5KNFk8MHsVuF3sZmtI=k-no",
-              "caption": "Stargazing at mountain lookout"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/336#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/336",
-            "author": {
-              "@type": "Person",
-              "name": "Suvin Binusha"
-            },
-            "datePublished": "2026-09-07",
-            "reviewBody": "We had our best time in Indonesia with the JVTO team. We booked the package covering Mount Bromo, Mount Ijen , Tumpak Sewu Waterfall and Madakaripura Waterfall. Our guide Fauzi was the drive Joyo made sure we had the perfect tour. They were really helpful from the start to the end of the tour. Tour was well organized and hotel choices are also very good. We highly recommend them for the East Java expeditions.",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmN83l8np7C2oUxC7mV7h5dFUxKGWjXDkGZhA4QAs28JGvGnPIfC7--ThzVPj_m_ow0cToORaFp76IA08nHed4TYbgx8K_LwCDU4k10rZL_g9veOw2Oi4h9nH3o0E1hplsDUyEPh0ualltHy=k-no",
-              "caption": "Hiking trip with safety respirators"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/140#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/140",
-            "author": {
-              "@type": "Person",
-              "name": "Noah"
-            },
-            "datePublished": "2026-08-18",
-            "reviewBody": "We had a wonderful 4D3N trip and visited spectacular places in East Java. Ijen, Tumpak Sewu, Papuma Beach and Bromo offered improbable views and impressions.\nIt is definitely worth making this trip. A special thanks goes to our guide Boy and our driver Joyo who took care of us so attentively and patiently the whole time and to the office wich made a really spontaneous change of plans possible. Very flexible, uncomplicated and friendly.\nWe felt well looked after all the time, Boy answered all our questions and took great care of everything. Joyo took us safely from A to B managing the crazy traffic all over Java with ease and herby allowing us to catch up on some sleep.\nThe office responded to questions within a few minutes. There was complete around-the-clock care. From the pick-up in Bali to the ferry ride to Java, through all hikes up to the drop off in Surabaya at our hotel, there was always someone at our side.\nSpontaneous stops on the journey were always possible. We had a good and safe feeling all the time.\nThe whole trip was described in a completely transparent way in advance. You know the timing and the accommodations - like promised on the website no surprises or hidden costs.\nWe can recommend Java Volcano Tour Operator to everyone looking for a great trip seeing what Java has got to offer.",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNx095wnUNEFR01gVPvmw1exbFoyl81crW028gnwec39XNSL2Z6evLAZCbQ25ljXT89d6W5SPgBOUoW5mRwCZfZCddAfNgx9I9jR4w9AaXHy6m41AxvB37nhaYher4MGfTKNkmgUDfo71wp=k-no",
-              "caption": "Sunrise on Ijen"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/88#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/88",
-            "author": {
-              "@type": "Person",
-              "name": "Logan Shay"
-            },
-            "datePublished": "2026-06-05",
-            "reviewBody": "It was a safe and fun trip all around! Gufron and Joyo were both amazing and helpful. They were both great people to commit with. I also like that Gufron explained each trek before we did it, which helped us be prepared. Great for foreigners and people wanting a safe trip!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/111#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/111",
-            "author": {
-              "@type": "Person",
-              "name": "senthan balachandiran"
-            },
-            "datePublished": "2025-12-31",
-            "reviewBody": "We had a very professional organised tour with the team at JV. Our tour guide Gufron - was super friendly and made sure all our needs were taken care off...his knowledge of the area was also great. Our drive Joyo knows how to get from A to B in the fastest time possible! We did the 5/6 night tour but in hindsight the 4/5 night tour would have given us all the highlights of the region. I would use this company again - they are very professional and their online dashboard gives you all the information you need.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/276#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/276",
-            "author": {
-              "@type": "Person",
-              "name": "Tobias W."
-            },
-            "datePublished": "2025-09-16",
-            "reviewBody": "We can only praise the JVTO team, and above all our guide Rendi and our driver Joyo, in the highest terms. We came across JVTO by chance, and looking back, we are incredibly grateful.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/278#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/278",
-            "author": {
-              "@type": "Person",
-              "name": "Olivia McGhie"
-            },
-            "datePublished": "2025-08-15",
-            "reviewBody": "Our driver Goyo and Guide Ehboy were fantastic! We had such an incredible experience on the tour around East Java.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/279#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/279",
-            "author": {
-              "@type": "Person",
-              "name": "Luke Chatwin"
-            },
-            "datePublished": "2025-08-15",
-            "reviewBody": "Guide Ehboy and driver Goyo were great! Had an amazing tour and enjoyed each bit of it. Would definitely recommend for anyone considering a trip.",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/195#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/195",
-            "author": {
-              "@type": "Person",
-              "name": "Adrián Martínez"
-            },
-            "datePublished": "2025-06-20",
-            "reviewBody": "(Translated by Google) The Madakaripura-Bromo-Ijen tour was excellent. It was very well organized, and you were accompanied from the time you were picked up at the airport until you were dropped off at your next destination three days later. Our guide, Gufron, was excellent—very respectful, friendly, and always willing to help you get your best photo. Our driver, Mr. Joyo, is a great driver; always with a smile on his face, he'll ensure you arrive first at your destination. It's said he was a former Formula 1 driver. In short, if you visit Indonesia, I recommend contacting him.\\n\\n(Original)\\nEl tour de Madakaripura-Bromo-Ijen fue excelente. Está muy bien organizado y estás acompañado desde que te recogen en el aeropuerto hasta que 3 días más tarde te dejan en tu siguiente destino. Nuestro guía Gufron fue excelente, muy respetuoso, simpático y siempre dispuesto a que consigas tu mejor fotografía. El chófer Mr Joyo es un gran conductor, siempre con una sonrisa en la cara hará que llegues el primero a tu destino, se comenta que anteriormente fue piloto de fórmula 1. En definitiva, si visitas Indonesia te recomiendo que les contactes.",
-            "image": {
-              "@type": "ImageObject",
-              "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmN76h1qgcA9fd3LcUOmicbzG1DMrlm58RV_cbCIEldpsM72zGBrey--6yHk4NipoEL9AaXujk7R-TC6z563CHwB98HJzh3QcWRv5wjB6AQbshYVWnETAwc2VNGZrIaWTzkqWJZpUvUBBys=k-no"
-            },
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/201#crew-joyo",
-            "url": "https://javavolcano-touroperator.com/why-jvto/reviews/201",
-            "author": {
-              "@type": "Person",
-              "name": "Regina Wong"
-            },
-            "datePublished": "2025-05-15",
-            "reviewBody": "We had a fantastic tour experience with Gufron as our guide and Joyo as our driver. Gufron was incredibly knowledgeable and friendly throughout the entire trip, making every stop more meaningful with his insights and stories. Very accommodating to our hiking pace, allowing us to enjoy the journey without feeling rushed. He also gave us excellent food recommendations that allowed us to enjoy authentic local flavors!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1"
-            }
-          }
-        ],
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
           "userInteractionCount": 11
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/360#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/360",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Jonathan Meier"
+        },
+        "datePublished": "2026-10-16",
+        "reviewBody": "We had an amazing time with Fauzi and our Driver Joyo. Fauzi knew the best spots to be away from the crowd and have an amazing view. Will never forget this experience.\n\nIt was also possible to customise the tour with the helpful and patient customer service on WhatsApp.\n\nWould definitely recommend this to everyone.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/345#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/345",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Cherry"
+        },
+        "datePublished": "2026-09-26",
+        "reviewBody": "⭐⭐⭐⭐⭐ Excellent East Java Tour with JVTO\n\nWe had a wonderful experience with JVTO on our 3N4D East Java tour. Everything was well organized, and we felt very well taken care of throughout the trip.\n\nA special thank you to our guide, Boy, who was friendly, helpful, knowledgeable, and always made sure we were comfortable and enjoying the experience. Boy was very attentive and made the whole trip smooth and enjoyable.\n\nWe also really appreciated our driver,Joyo,, who was safe, reliable, and professional throughout the journey.\n\nOverall, we had a fantastic experience with JVTO and would definitely recommend them to anyone planning a trip to East Java. Thank you, Boy, Joyo and JVTO, for a memorable trip! 🌟",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmOHmb0P2AYRg9BzlR-gFTDIjHG5yKhEFfi9L6Uxd1K4pY2I_g3JO7wh6Ohc97XUtCbUVQXzvbvhzKWtwQ53PlQrP08oy0EGvwj-ijhuZilSVWYEVjGKLMfglZ3iR5KNFk8MHsVuF3sZmtI=k-no",
+          "caption": "Stargazing at mountain lookout"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/336#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/336",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Suvin Binusha"
+        },
+        "datePublished": "2026-09-07",
+        "reviewBody": "We had our best time in Indonesia with the JVTO team. We booked the package covering Mount Bromo, Mount Ijen , Tumpak Sewu Waterfall and Madakaripura Waterfall. Our guide Fauzi was the drive Joyo made sure we had the perfect tour. They were really helpful from the start to the end of the tour. Tour was well organized and hotel choices are also very good. We highly recommend them for the East Java expeditions.",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmN83l8np7C2oUxC7mV7h5dFUxKGWjXDkGZhA4QAs28JGvGnPIfC7--ThzVPj_m_ow0cToORaFp76IA08nHed4TYbgx8K_LwCDU4k10rZL_g9veOw2Oi4h9nH3o0E1hplsDUyEPh0ualltHy=k-no",
+          "caption": "Hiking trip with safety respirators"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/140#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/140",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Noah"
+        },
+        "datePublished": "2026-08-18",
+        "reviewBody": "We had a wonderful 4D3N trip and visited spectacular places in East Java. Ijen, Tumpak Sewu, Papuma Beach and Bromo offered improbable views and impressions.\nIt is definitely worth making this trip. A special thanks goes to our guide Boy and our driver Joyo who took care of us so attentively and patiently the whole time and to the office wich made a really spontaneous change of plans possible. Very flexible, uncomplicated and friendly.\nWe felt well looked after all the time, Boy answered all our questions and took great care of everything. Joyo took us safely from A to B managing the crazy traffic all over Java with ease and herby allowing us to catch up on some sleep.\nThe office responded to questions within a few minutes. There was complete around-the-clock care. From the pick-up in Bali to the ferry ride to Java, through all hikes up to the drop off in Surabaya at our hotel, there was always someone at our side.\nSpontaneous stops on the journey were always possible. We had a good and safe feeling all the time.\nThe whole trip was described in a completely transparent way in advance. You know the timing and the accommodations - like promised on the website no surprises or hidden costs.\nWe can recommend Java Volcano Tour Operator to everyone looking for a great trip seeing what Java has got to offer.",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmNx095wnUNEFR01gVPvmw1exbFoyl81crW028gnwec39XNSL2Z6evLAZCbQ25ljXT89d6W5SPgBOUoW5mRwCZfZCddAfNgx9I9jR4w9AaXHy6m41AxvB37nhaYher4MGfTKNkmgUDfo71wp=k-no",
+          "caption": "Sunrise on Ijen"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/88#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/88",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Logan Shay"
+        },
+        "datePublished": "2026-06-05",
+        "reviewBody": "It was a safe and fun trip all around! Gufron and Joyo were both amazing and helpful. They were both great people to commit with. I also like that Gufron explained each trek before we did it, which helped us be prepared. Great for foreigners and people wanting a safe trip!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/111#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/111",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "senthan balachandiran"
+        },
+        "datePublished": "2025-12-31",
+        "reviewBody": "We had a very professional organised tour with the team at JV. Our tour guide Gufron - was super friendly and made sure all our needs were taken care off...his knowledge of the area was also great. Our drive Joyo knows how to get from A to B in the fastest time possible! We did the 5/6 night tour but in hindsight the 4/5 night tour would have given us all the highlights of the region. I would use this company again - they are very professional and their online dashboard gives you all the information you need.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/276#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/276",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Tobias W."
+        },
+        "datePublished": "2025-09-16",
+        "reviewBody": "We can only praise the JVTO team, and above all our guide Rendi and our driver Joyo, in the highest terms. We came across JVTO by chance, and looking back, we are incredibly grateful.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/278#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/278",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Olivia McGhie"
+        },
+        "datePublished": "2025-08-15",
+        "reviewBody": "Our driver Goyo and Guide Ehboy were fantastic! We had such an incredible experience on the tour around East Java.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/279#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/279",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Luke Chatwin"
+        },
+        "datePublished": "2025-08-15",
+        "reviewBody": "Guide Ehboy and driver Goyo were great! Had an amazing tour and enjoyed each bit of it. Would definitely recommend for anyone considering a trip.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/195#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/195",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Adrián Martínez"
+        },
+        "datePublished": "2025-06-20",
+        "reviewBody": "(Translated by Google) The Madakaripura-Bromo-Ijen tour was excellent. It was very well organized, and you were accompanied from the time you were picked up at the airport until you were dropped off at your next destination three days later. Our guide, Gufron, was excellent—very respectful, friendly, and always willing to help you get your best photo. Our driver, Mr. Joyo, is a great driver; always with a smile on his face, he'll ensure you arrive first at your destination. It's said he was a former Formula 1 driver. In short, if you visit Indonesia, I recommend contacting him.\\n\\n(Original)\\nEl tour de Madakaripura-Bromo-Ijen fue excelente. Está muy bien organizado y estás acompañado desde que te recogen en el aeropuerto hasta que 3 días más tarde te dejan en tu siguiente destino. Nuestro guía Gufron fue excelente, muy respetuoso, simpático y siempre dispuesto a que consigas tu mejor fotografía. El chófer Mr Joyo es un gran conductor, siempre con una sonrisa en la cara hará que llegues el primero a tu destino, se comenta que anteriormente fue piloto de fórmula 1. En definitiva, si visitas Indonesia te recomiendo que les contactes.",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/ACvplmN76h1qgcA9fd3LcUOmicbzG1DMrlm58RV_cbCIEldpsM72zGBrey--6yHk4NipoEL9AaXujk7R-TC6z563CHwB98HJzh3QcWRv5wjB6AQbshYVWnETAwc2VNGZrIaWTzkqWJZpUvUBBys=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/201#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/201",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Regina Wong"
+        },
+        "datePublished": "2025-05-15",
+        "reviewBody": "We had a fantastic tour experience with Gufron as our guide and Joyo as our driver. Gufron was incredibly knowledgeable and friendly throughout the entire trip, making every stop more meaningful with his insights and stories. Very accommodating to our hiking pace, allowing us to enjoy the journey without feeling rushed. He also gave us excellent food recommendations that allowed us to enjoy authentic local flavors!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         }
       }
     ]

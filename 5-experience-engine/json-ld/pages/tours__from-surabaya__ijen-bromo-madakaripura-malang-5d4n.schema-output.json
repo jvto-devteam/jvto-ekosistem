@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T03:06:47.807Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n",
   "domain": "tours",
   "slug": "from-surabaya/ijen-bromo-madakaripura-malang-5d4n",
@@ -20,15 +20,36 @@
       },
       {
         "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n#tour",
-        "@type": "TouristTrip",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
         "name": "5 Day Ijen, Bromo, Madakaripura & Malang City Adventure from Surabaya",
         "description": "Private 5-day tour from Surabaya: Ijen crater, Bromo sunrise, Madakaripura Waterfall, Malang city. East Java's best volcanic and cultural highlights.",
         "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n",
         "image": [
           "https://javavolcano-touroperator.com/uploads/5-day-ijen-bromo-madakaripura-malang-city-adventure-from-surabaya_0.webp"
         ],
-        "inLanguage": "en",
-        "duration": "P5D",
+        "sku": "package-SUB-5D4N-002",
+        "brand": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Duration",
+            "value": "P5D"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Language",
+            "value": "en"
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n"
+        },
         "touristType": [
           "Active travelers",
           "First-time Java visitors",
@@ -596,7 +617,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-22T03:06:47.706Z",
+    "generated_at": "2026-10-22T05:45:50.911Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-malang-5d4n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

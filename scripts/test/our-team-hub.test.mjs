@@ -70,7 +70,9 @@ const linksFor = (code) => {
     assert.ok(person.memberOf, `${m.code}: memberOf HPWKI comes from the KTA record`);
     for (const image of person.image ?? []) assert.match(image.url, /^https:\/\//, `${m.code}: image url is absolute`);
     const counted = reviews.filter((r) => Array.isArray(r.crewCodes) && r.crewCodes.includes(m.code) && typeof r.review === "string" && r.review.trim()).length;
-    assert.equal(person.review?.length ?? 0, counted, `${m.code}: Review nodes = reviews with text that name them`);
+    const aboutPerson = graph.filter((n) => n["@type"] === "Review" && n.itemReviewed?.["@id"] === person["@id"]);
+    assert.equal(person.review, undefined, `${m.code}: Person has no review property (schema.org)`);
+    assert.equal(aboutPerson.length, counted, `${m.code}: Review nodes = reviews with text that name them`);
     assert.equal(person.interactionStatistic?.userInteractionCount, counted, `${m.code}: interactionStatistic is the same count`);
     assert.equal(person.aggregateRating, undefined, "no per-person aggregateRating (decision reviewCorrelation.note)");
   }

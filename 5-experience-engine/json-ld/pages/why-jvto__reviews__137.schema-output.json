@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.908Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/why-jvto/reviews/137",
   "domain": "why-jvto",
   "slug": "reviews/137",
@@ -35,18 +35,27 @@
         "reviewBody": "Hello,\n\nI just wanted to thank you for organizing these three days at Bromo and Ijen. It was an unforgettable experience that truly felt like a dream, thanks to Fauzy and Fredy. It was absolutely incredible.\n\nA huge thank you to both of them—they already know how grateful we are—and to you as well.\n\nThanks again!",
         "datePublished": "2026-08-12",
         "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+          "@id": "https://javavolcano-touroperator.com/tours/from-bali/bromo-ijen-3d2n#tour"
         },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/137#platform-google",
           "@type": "Organization",
           "name": "Google"
         }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/tours/from-bali/bromo-ijen-3d2n#tour",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
+        "name": "3 Day Bromo & Ijen Volcano Discovery from Bali",
+        "url": "https://javavolcano-touroperator.com/tours/from-bali/bromo-ijen-3d2n"
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:50.908Z",
+    "generated_at": "2026-10-22T05:45:51.009Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

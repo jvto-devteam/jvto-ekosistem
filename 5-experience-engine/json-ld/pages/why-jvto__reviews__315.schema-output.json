@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.908Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/why-jvto/reviews/315",
   "domain": "why-jvto",
   "slug": "reviews/315",
@@ -35,18 +35,27 @@
         "reviewBody": "Special thanks to Sam, our guide and our driver were absolutely best. Had reservations about the dangers of rhe trip among volcanoes, but these guys were 12/10 experienced. Plus they paced it out very well with good sense to avoid crowds,and find the best spots for photography. Overall, extremely fun filled and carefree trip. Had a trip on Bromo Crater, Ijen Crater, and Tumpaksewu waterfall is obviously beautiful. Do visit!!",
         "datePublished": "2019-01-19",
         "itemReviewed": {
-          "@id": "https://javavolcano-touroperator.com/#organization"
+          "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n#tour"
         },
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/315#platform-tripadvisor",
           "@type": "Organization",
           "name": "TripAdvisor"
         }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n#tour",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
+        "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n"
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:50.908Z",
+    "generated_at": "2026-10-22T05:45:51.009Z",
     "source_files": [
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],

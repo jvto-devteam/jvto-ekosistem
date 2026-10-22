@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T03:06:47.807Z",
+  "generated_at": "2026-10-22T05:45:51.009Z",
   "route": "/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
   "domain": "tours",
   "slug": "from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
@@ -20,15 +20,36 @@
       },
       {
         "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n#tour",
-        "@type": "TouristTrip",
+        "@type": [
+          "TouristTrip",
+          "Product"
+        ],
         "name": "3 Day Taman Safari Prigen, Bromo & Madakaripura Family Tour from Surabaya",
         "description": "Private 3-day family tour from Surabaya: Taman Safari Prigen, Mount Bromo sunrise, Madakaripura Waterfall. All-inclusive. Best for families with children.",
         "url": "https://javavolcano-touroperator.com/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
         "image": [
           "https://javavolcano-touroperator.com/uploads/3-day-taman-safari-prigen-bromo-madakaripura-family-adventure-from-surabaya_5.png"
         ],
-        "inLanguage": "en",
-        "duration": "P3D",
+        "sku": "package-SUB-3D2N-006",
+        "brand": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Duration",
+            "value": "P3D"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Language",
+            "value": "en"
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": "https://javavolcano-touroperator.com/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n"
+        },
         "touristType": [
           "Families with children",
           "Wildlife enthusiasts",
@@ -440,7 +461,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-22T03:06:47.706Z",
+    "generated_at": "2026-10-22T05:45:50.911Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__taman-safari-prigen-bromo-madakaripura-3d2n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

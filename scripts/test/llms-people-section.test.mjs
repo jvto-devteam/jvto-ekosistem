@@ -56,4 +56,17 @@ const doc = people.medicalPartner;
   assert.ok(section.includes(sha("ijen-screening-hotel-03")), "screening photo hash missing");
 }
 
+// Every file in the proof inventory is in llms.txt (inline in a named-people line or in the Evidence Index), with its hash;
+// every blog route of the feed has a line; the Radar Jember article carries the owner-recorded date.
+{
+  for (const asset of inv) {
+    assert.ok(llms.includes(asset.sha256.toLowerCase()), `llms.txt must carry the SHA-256 of ${asset.slug}`);
+  }
+  const feed = JSON.parse(await readFile("5-experience-engine/knowledge-feed/public-web-content.feed-output.json", "utf8"));
+  for (const r of (feed.records ?? feed).filter((x) => x.route.startsWith("/blog/"))) {
+    assert.ok(llms.includes(`(https://javavolcano-touroperator.com${r.route})`), `llms.txt must list blog ${r.route}`);
+  }
+  assert.ok(llms.includes("Polpar Dibentuk untuk Mendukung Ijen Geopark — Radar Jember / Jawa Pos — 2021-03-24"), "Radar date");
+}
+
 console.log("llms-people-section.test.mjs: all assertions passed");

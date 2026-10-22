@@ -95,7 +95,7 @@ async function writeSchemaTypesIndexFixture(root, fixture) {
       const graph = doc.json_ld["@graph"];
       const types = graph.map((n) => n["@type"]);
       assert.ok(types.some((t) => Array.isArray(t) ? t.includes("Organization") : t === "Organization"));
-      const trip = graph.find((n) => n["@type"] === "TouristTrip" && n["@id"] === `https://javavolcano-touroperator.com${doc.route}#tour`);
+      const trip = graph.find((n) => [].concat(n["@type"]).includes("TouristTrip") && n["@id"] === `https://javavolcano-touroperator.com${doc.route}#tour`);
       assert.ok(trip, `TouristTrip node with @id ${doc.route}#tour must exist`);
       const aggregateOffer = graph.find((n) => n["@type"] === "AggregateOffer");
       assert.ok(aggregateOffer);

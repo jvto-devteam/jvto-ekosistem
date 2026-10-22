@@ -157,13 +157,20 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
 
   const touristTripNode = {
     "@id": `${pageUrl}#tour`,
-    "@type": "TouristTrip",
+    // The package is a trip and the product sold: one node, so its rating, reviews and sku sit on the Product it is.
+    // (TouristTrip itself has no duration, inLanguage, review or aggregateRating in schema.org.)
+    "@type": ["TouristTrip", "Product"],
     name: pkg.name,
     description: stripHtml(pkg.description),
     url: pageUrl,
     image: [schemaImageUrl],
-    inLanguage: "en",
-    duration: `P${pkg.itineraryDays.length}D`,
+    sku: pkg.packageId,
+    brand: { "@id": ORG_ID },
+    additionalProperty: [
+      { "@type": "PropertyValue", name: "Duration", value: `P${pkg.itineraryDays.length}D` },
+      { "@type": "PropertyValue", name: "Language", value: "en" },
+    ],
+    potentialAction: { "@type": "ReserveAction", target: pageUrl },
     // No invented audience: the property is omitted when the contract has no perfectFor.
     ...(pkg.marketing?.perfectFor?.length ? { touristType: pkg.marketing.perfectFor } : {}),
     tripOrigin: { "@type": "Place", name: pkg.originCity },

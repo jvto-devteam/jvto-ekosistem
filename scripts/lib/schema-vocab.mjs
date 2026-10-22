@@ -32,6 +32,17 @@ export function propertiesOf(type) {
 
 const typesOf = (node) => [].concat(node?.["@type"] ?? []).filter((t) => typeof t === "string");
 
+/** True when `type` is `ancestor` or descends from it. */
+export function isA(type, ancestor) {
+  const seen = new Set();
+  return (function walk(name) {
+    if (name === ancestor) return true;
+    if (!TYPES[name] || seen.has(name)) return false;
+    seen.add(name);
+    return TYPES[name].parents.some(walk);
+  })(type);
+}
+
 /** One violation per (type-set, property): a property no type of the node defines, or a type schema.org does not have. */
 export function checkNodeVocab(node, where = "") {
   const violations = [];
@@ -40,6 +51,9 @@ export function checkNodeVocab(node, where = "") {
   for (const type of types) if (!knownType(type)) violations.push({ where, kind: "UNKNOWN_TYPE", type, property: null });
   const known = types.filter(knownType);
   if (known.length === 0) return violations;
+  // A Role carries the property it qualifies (member -> OrganizationRole.member) as well as its own: schema.org's
+  // documented Role pattern, so its properties are not checked against the vocabulary.
+  if (known.some((type) => isA(type, "Role"))) return violations;
   for (const property of Object.keys(node)) {
     if (property.startsWith("@")) continue;
     if (!known.some((type) => propertiesOf(type).has(property))) violations.push({ where, kind: "UNKNOWN_PROPERTY", type: known.join("+"), property });
