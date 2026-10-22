@@ -55,6 +55,32 @@ export async function buildTourCatalogNode(root) {
 }
 
 /** Organization properties for the homepage, taken from data the repo already holds. */
+const CONTACT_PATH = "1-knowledge-and-evidence-core/contact/index.source.json";
+
+/**
+ * How to reach JVTO, from records that already exist: phone and email from organization.json, the hours from the
+ * contact page's structured schemaFacts (a test pins them to the times the page prints), the language from the
+ * languages every package is offered in. No day of week: the page states none, so none is invented.
+ */
+export async function buildContactPoint(root, organization = null) {
+  organization ??= await readJson(root, ORGANIZATION_PATH);
+  const hours = (await readJson(root, CONTACT_PATH)).content?.payload?.schemaFacts?.openingHours;
+  const languages = new Set();
+  for (const file of await listFiles(root, PRODUCTS_DIR, ".product-contract.json")) {
+    const contract = await readJson(root, `${PRODUCTS_DIR}/${file}`);
+    for (const language of contract.channelMetadata?.languageOffered ?? []) languages.add(language);
+  }
+  if (!organization.telephone && !organization.email) return null;
+  return {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    ...(organization.telephone ? { telephone: organization.telephone } : {}),
+    ...(organization.email ? { email: organization.email } : {}),
+    ...(hours ? { hoursAvailable: { "@type": "OpeningHoursSpecification", opens: hours.opens, closes: hours.closes } } : {}),
+    ...(languages.size ? { availableLanguage: [...languages].sort() } : {}),
+  };
+}
+
 export async function buildHomeOrganizationExtras(root) {
   const organization = await readJson(root, ORGANIZATION_PATH);
   const destinationFiles = await listFiles(root, DESTINATIONS_DIR, ".content.json");
@@ -63,8 +89,10 @@ export async function buildHomeOrganizationExtras(root) {
     const destination = await readJson(root, `${DESTINATIONS_DIR}/${file}`);
     if (destination.name) destinationNames.push(destination.name);
   }
+  const contactPoint = await buildContactPoint(root, organization);
   return {
     hasOfferCatalog: { "@id": TOUR_LIST_ID },
+    ...(contactPoint ? { contactPoint } : {}),
     ...(organization.identifiers?.length
       ? {
           identifier: organization.identifiers.map((entry) => ({

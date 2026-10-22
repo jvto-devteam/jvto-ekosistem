@@ -4,12 +4,13 @@ import { composeGraph } from "./lib/schema-contract.mjs";
 import { buildOrganizationNode, ORG_ID, WEBSITE_ID } from "./lib/build-organization.mjs";
 import { crewPersonSummary, loadCrewSocialLinks } from "./lib/build-crew-graph.mjs";
 import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
-import { buildHomeOrganizationExtras, buildHomeWebPageExtras, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
+import { buildContactPoint, buildHomeOrganizationExtras, buildHomeWebPageExtras, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
 import { buildPersonNode } from "./lib/build-person.mjs";
 import { emitEntity, loadExternalEntities } from "./lib/external-entities.mjs";
 import { loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
 import { buildGuideWebPageExtras } from "./lib/build-guide-schema.mjs";
 import { buildArticleEeatExtras } from "./lib/build-article-eeat-schema.mjs";
+import { buildOurStoryExtras } from "./lib/build-brand-schema.mjs";
 import { buildPoliceAuthorityNode, policeAuthorityReference } from "./lib/build-police-authority.mjs";
 import { generateTouristTripSchemaOutputs } from "./generate-tourist-trip-schema.mjs";
 import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
@@ -199,6 +200,12 @@ async function buildSchemaOutput(source) {
     url: pageUrl,
     // isPartOf takes a CreativeWork: the WebSite node (added by jvto-web), not the Organization.
     isPartOf: { "@id": WEBSITE_ID },
+    // The shared page layer: every page says its language, who publishes it and when it was last checked.
+    // All three are derived (the site is English, the publisher is the one Organization, lastReviewed is the
+    // page source's own field); a page with no lastReviewed gets none rather than an invented date.
+    inLanguage: "en",
+    publisher: { "@id": ORG_ID },
+    ...(source.meta?.lastReviewed ? { lastReviewed: source.meta.lastReviewed } : {}),
   });
 
   if (source.route === "/why-jvto/our-team") {
@@ -255,6 +262,19 @@ async function buildSchemaOutput(source) {
   } else if ((source.domain === "blog" && source.slug !== "index") || source.domain === "travel-guide") {
     // travel-guide includes its index hub: a collection page, but the founder still authors it.
     Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildArticleEeatExtras(source, { ledger, orgNode }));
+  }
+
+  if (source.route === "/contact") {
+    // The contact page is where the contact facts belong: its Organization carries them too.
+    const contactPoint = await buildContactPoint(ROOT);
+    if (contactPoint) orgNode.contactPoint = contactPoint;
+  }
+
+  if (source.route === "/why-jvto/our-story") {
+    Object.assign(
+      nodes.find((n) => n["@id"] === `${pageUrl}#webpage`),
+      await buildOurStoryExtras(ROOT, { source, registry: externalEntities, route: source.route }),
+    );
   }
 
   if (source.route === "/") {

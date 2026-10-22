@@ -92,4 +92,26 @@ const destinationNames = readdirSync(path.join(root, destinationDir))
   assert.match(photo.contentUrl, /^https:\/\/javavolcano-touroperator\.com\/screening\/.+\.jpg$/);
 }
 
+// The Organization states how to reach JVTO: a ContactPoint whose phone and email are the organization record's, whose hours
+// are the contact page's structured hours (and the page text prints the same times), and whose language is the one every
+// package is offered in. Nothing here is typed in the builder.
+{
+  const org = byId(ORIGIN + "/#organization");
+  const organization = readJson("1-knowledge-and-evidence-core/organization-identity/organization.json");
+  const contact = readJson("1-knowledge-and-evidence-core/contact/index.source.json").content.payload;
+  const hours = contact.schemaFacts.openingHours;
+  assert.ok(contact.pageContent.officeHours.includes(hours.opens) && contact.pageContent.officeHours.includes(hours.closes), "structured hours match the printed office hours");
+  assert.ok(contact.pageContent.phoneHours.includes(hours.opens) && contact.pageContent.phoneHours.includes(hours.closes), "structured hours match the printed phone hours");
+  const point = [].concat(org.contactPoint ?? [])[0];
+  assert.ok(point, "Organization has a contactPoint");
+  assert.equal(point["@type"], "ContactPoint");
+  assert.equal(point.telephone, organization.telephone);
+  assert.equal(point.email, organization.email);
+  assert.equal(point.hoursAvailable.opens, hours.opens);
+  assert.equal(point.hoursAvailable.closes, hours.closes);
+  const languages = new Set(contracts.flatMap((c) => c.channelMetadata?.languageOffered ?? []));
+  assert.deepEqual([].concat(point.availableLanguage).sort(), [...languages].sort());
+  assert.equal(point.hoursAvailable.dayOfWeek, undefined, "no day of week: the page states none, so none is invented");
+}
+
 console.log("home-schema-graph.test.mjs: all assertions passed");

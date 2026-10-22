@@ -187,6 +187,23 @@ export function checkGroupContract({ route, group, spec, nodes }) {
     }
   }
 
+  // The page node (@id ending #webpage) must carry every property the group lists. No page node at all is a miss too.
+  const pageNode = nodes.find((node) => fragmentOf(node) === "#webpage");
+  for (const property of spec.requiredPageProperties ?? []) {
+    const value = pageNode?.[property];
+    if (value === undefined || value === null || value === "") {
+      violations.push(
+        violation({
+          route,
+          group,
+          rule: "MISSING_REQUIRED_PROPERTY",
+          expected: `#webpage node with ${property}`,
+          actual: pageNode ? "property absent" : "no #webpage node",
+        }),
+      );
+    }
+  }
+
   const declared = new Set([...required, ...optional, ...forbidden, ...singleton]);
   for (const type of counts.keys()) {
     if (!declared.has(type)) {

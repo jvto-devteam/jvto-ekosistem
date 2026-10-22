@@ -109,6 +109,13 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
     price: 2850000,
     priceCurrency: "IDR",
     eligibleQuantity: { "@type": "QuantitativeValue", minValue: 11 },
+    // The price is per person: stated as a unit price so a reader that skips the page text still knows the unit.
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: 2850000,
+      priceCurrency: "IDR",
+      referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "person" },
+    },
     availability: "https://schema.org/InStock",
     url: PAGE_URL,
   });

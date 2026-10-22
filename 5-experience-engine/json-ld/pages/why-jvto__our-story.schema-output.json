@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.676Z",
+  "generated_at": "2026-10-22T03:06:47.387Z",
   "route": "/why-jvto/our-story",
   "domain": "why-jvto",
   "slug": "our-story",
@@ -354,7 +354,26 @@
         "url": "https://javavolcano-touroperator.com/why-jvto/our-story",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#website"
-        }
+        },
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "lastReviewed": "2026-08-04",
+        "citation": [
+          {
+            "@type": "Book",
+            "name": "Stefan Loose Reiseführer Indonesien",
+            "isbn": "978-3-7701-7881-0",
+            "datePublished": "2018-07-05",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-dumont"
+            }
+          }
+        ],
+        "significantLink": [
+          "https://javavolcano-touroperator.com/verify-jvto/history-artifacts"
+        ]
       },
       {
         "@id": "https://javavolcano-touroperator.com/why-jvto/our-story#faq",

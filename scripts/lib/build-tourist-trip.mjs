@@ -142,6 +142,13 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
       minValue: tier.paxMin,
       ...(tier.paxMax > 0 ? { maxValue: tier.paxMax } : {}),
     },
+    // The price is per person (pricing-rules tier.pricePerPerson); say the unit in the graph, not only in the page text.
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: tier.pricePerPerson,
+      priceCurrency: "IDR",
+      referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "person" },
+    },
     availability: "https://schema.org/InStock",
     url: pageUrl,
   }));

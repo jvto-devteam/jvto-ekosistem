@@ -396,4 +396,17 @@ const miniContract = {
   assert.ok(violations.some((v) => v.includes("AMBIGUOUS_CLASSIFICATION")));
 }
 
+// requiredPageProperties: the #webpage node of a page must carry the listed properties. A page that drops one
+// (measured 2026-10-22: dateModified/inLanguage/publisher on a handful of 325 pages) fails the artifact check.
+{
+  const spec = { ...reviewDetailSpec, requiredPageProperties: ["inLanguage", "lastReviewed"] };
+  const page = (extra) => ({ "@id": "https://javavolcano-touroperator.com/x#webpage", "@type": "WebPage", ...extra });
+  const missing = checkGroupContract({ route: "/x", group: "g", spec, nodes: [ORG, PRODUCT, page({ inLanguage: "en" })] });
+  assert.ok(missing.violations.some((v) => v.includes("MISSING_REQUIRED_PROPERTY") && v.includes("lastReviewed")));
+  const ok = checkGroupContract({ route: "/x", group: "g", spec, nodes: [ORG, PRODUCT, page({ inLanguage: "en", lastReviewed: "2026-08-21" })] });
+  assert.ok(!ok.violations.some((v) => v.includes("MISSING_REQUIRED_PROPERTY")));
+  const noPage = checkGroupContract({ route: "/x", group: "g", spec, nodes: [ORG, PRODUCT] });
+  assert.ok(noPage.violations.some((v) => v.includes("MISSING_REQUIRED_PROPERTY")), "no #webpage node at all is also a miss");
+}
+
 console.log("route-schema-contract.test.mjs: all assertions passed");

@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.908Z",
+  "generated_at": "2026-10-22T03:06:47.807Z",
   "route": "/tours/from-surabaya/bromo-2d1n",
   "domain": "tours",
   "slug": "from-surabaya/bromo-2d1n",
@@ -251,6 +251,16 @@
               "@type": "QuantitativeValue",
               "minValue": 11
             },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 1750000,
+              "priceCurrency": "IDR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitText": "person"
+              }
+            },
             "availability": "https://schema.org/InStock",
             "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n"
           },
@@ -263,6 +273,16 @@
               "@type": "QuantitativeValue",
               "minValue": 8,
               "maxValue": 10
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 1950000,
+              "priceCurrency": "IDR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitText": "person"
+              }
             },
             "availability": "https://schema.org/InStock",
             "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n"
@@ -277,6 +297,16 @@
               "minValue": 6,
               "maxValue": 7
             },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 2150000,
+              "priceCurrency": "IDR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitText": "person"
+              }
+            },
             "availability": "https://schema.org/InStock",
             "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n"
           },
@@ -289,6 +319,16 @@
               "@type": "QuantitativeValue",
               "minValue": 4,
               "maxValue": 5
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 2350000,
+              "priceCurrency": "IDR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitText": "person"
+              }
             },
             "availability": "https://schema.org/InStock",
             "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n"
@@ -303,6 +343,16 @@
               "minValue": 3,
               "maxValue": 3
             },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 2550000,
+              "priceCurrency": "IDR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitText": "person"
+              }
+            },
             "availability": "https://schema.org/InStock",
             "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n"
           },
@@ -315,6 +365,16 @@
               "@type": "QuantitativeValue",
               "minValue": 2,
               "maxValue": 2
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 2800000,
+              "priceCurrency": "IDR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitText": "person"
+              }
             },
             "availability": "https://schema.org/InStock",
             "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n"
@@ -329,6 +389,16 @@
               "minValue": 1,
               "maxValue": 1
             },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 4500000,
+              "priceCurrency": "IDR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitText": "person"
+              }
+            },
             "availability": "https://schema.org/InStock",
             "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n"
           }
@@ -337,7 +407,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:50.848Z",
+    "generated_at": "2026-10-22T03:06:47.706Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

@@ -16,7 +16,24 @@ const BUDGETS = {
   "why-jvto__our-team__anjas.schema-output.json": 14500,
   "why-jvto__our-team__fredi.schema-output.json": 36400,
   "travel-guide__ijen-health-screening.schema-output.json": 11500, // raised from 10900 on purpose: each of the nine citations names its publisher with a stable @id
-  "tours__from-bali__bromo-ijen-3d2n.schema-output.json": 18300,
+  // Tour pages: measured 2026-10-22 after the per-person unit price joined every Offer (+~1.3 KB), +5% headroom, rounded up to 100 B.
+  "tours__from-bali__bromo-ijen-3d2n.schema-output.json": 19600,
+  "tours__from-bali__ijen-bromo-madakaripura-3d2n.schema-output.json": 14200,
+  "tours__from-bali__ijen-papuma-tumpak-sewu-bromo-4d3n.schema-output.json": 18900,
+  "tours__from-bali__ijen-papuma-tumpak-sewu-bromo-5d4n.schema-output.json": 18200,
+  "tours__from-surabaya__bromo-1d1n.schema-output.json": 8600,
+  "tours__from-surabaya__bromo-2d1n.schema-output.json": 10300,
+  "tours__from-surabaya__bromo-madakaripura-ijen-3d2n.schema-output.json": 33900,
+  "tours__from-surabaya__ijen-2d1n.schema-output.json": 11500,
+  "tours__from-surabaya__ijen-bromo-madakaripura-3d2n.schema-output.json": 37900,
+  "tours__from-surabaya__ijen-bromo-madakaripura-4d3n.schema-output.json": 32600,
+  "tours__from-surabaya__ijen-bromo-madakaripura-malang-5d4n.schema-output.json": 18100,
+  "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.schema-output.json": 40300,
+  "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-5d4n.schema-output.json": 25200,
+  "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-malang-6d5n.schema-output.json": 21600,
+  "tours__from-surabaya__taman-safari-prigen-bromo-madakaripura-3d2n.schema-output.json": 12700,
+  "tours__from-surabaya__tumpak-sewu-bromo-3d2n.schema-output.json": 11700,
+  "tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.schema-output.json": 29900,
   "verify-jvto__police-safety.schema-output.json": 3100,
 };
 const isOrganization = (node) => [].concat(node["@type"]).some((t) => /^(Organization|TravelAgency|LocalBusiness)$/.test(t));

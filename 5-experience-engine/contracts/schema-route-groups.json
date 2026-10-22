@@ -38,6 +38,7 @@
   "groups": {
     "home": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["WebPage", "FAQPage", "ItemList", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -51,6 +52,7 @@
     },
     "contact": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -61,6 +63,7 @@
     },
     "isic": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -71,6 +74,7 @@
     },
     "markets/detail": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 2,
       "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -92,6 +96,7 @@
     },
     "blog": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -102,6 +107,7 @@
     },
     "blog/detail": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 3,
       "requiredTypes": ["Article", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -116,6 +122,7 @@
     },
     "destinations": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -141,6 +148,7 @@
     },
     "tours": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 3,
       "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -180,6 +188,7 @@
     },
     "travel-guide": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["CollectionPage", "ItemList", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -190,6 +199,7 @@
     },
     "travel-guide/detail": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 11,
       "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": ["Article", "FAQPage"],
@@ -201,6 +211,7 @@
     },
     "policy": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["CollectionPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -211,6 +222,7 @@
     },
     "policy/detail": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 3,
       "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -224,6 +236,7 @@
     },
     "verify-jvto": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],
@@ -237,6 +250,7 @@
     },
     "verify-jvto/detail": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 4,
       "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": ["GovernmentService"],
@@ -251,6 +265,7 @@
     },
     "why-jvto": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 6,
       "requiredTypes": ["WebPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": ["ItemList", "CollectionPage"],
@@ -262,6 +277,7 @@
     },
     "why-jvto/crew-detail": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 11,
       "requiredTypes": ["ProfilePage", "Person", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": [],

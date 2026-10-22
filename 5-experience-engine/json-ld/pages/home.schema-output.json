@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-20T05:48:50.676Z",
+  "generated_at": "2026-10-22T03:06:47.387Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -346,6 +346,20 @@
         "hasOfferCatalog": {
           "@id": "https://javavolcano-touroperator.com/#tour-list"
         },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+6282244788833",
+          "email": "hello@javavolcano-touroperator.com",
+          "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "opens": "08:00",
+            "closes": "22:00"
+          },
+          "availableLanguage": [
+            "en"
+          ]
+        },
         "identifier": [
           {
             "@type": "PropertyValue",
@@ -393,6 +407,9 @@
           "@id": "https://javavolcano-touroperator.com/#website"
         },
         "inLanguage": "en",
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
         "lastReviewed": "2026-10-14",
         "associatedMedia": [
           {
