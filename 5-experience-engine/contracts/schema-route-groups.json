@@ -160,30 +160,32 @@
     },
     "tours/from-bali-detail": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher"],
       "routeCount": 4,
-      "requiredTypes": ["TouristTrip", "AggregateOffer", "Organization", "TravelAgency", "LocalBusiness"],
-      "optionalTypes": ["Review"],
-      "singletonTypes": ["AggregateOffer", "Organization", "TravelAgency", "LocalBusiness"],
+      "requiredTypes": ["TouristTrip", "AggregateOffer", "WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": ["Review", "DigitalDocument"],
+      "singletonTypes": ["AggregateOffer", "WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
-      "requiredIdFragments": ["#tour", "#aggregateOffer", "#organization"],
+      "requiredIdFragments": ["#tour", "#aggregateOffer", "#webpage", "#organization"],
       "note": "TouristTrip is deliberately NOT a singleton: measured 4..6 nodes across the four routes (one #tour plus one #day-N per itinerary day). Pinning an exact count would fail the moment a package gains a day.",
       "webAssembledTypes": {
         "sampledRoute": "/tours/from-bali/bromo-ijen-3d2n",
-        "types": ["BreadcrumbList", "FAQPage", "Product", "Review", "WebPage", "WebSite"]
+        "types": ["BreadcrumbList", "FAQPage", "Product", "Review", "WebSite"]
       }
     },
     "tours/from-surabaya-detail": {
       "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher"],
       "routeCount": 13,
-      "requiredTypes": ["TouristTrip", "AggregateOffer", "Organization", "TravelAgency", "LocalBusiness"],
-      "optionalTypes": ["Review"],
-      "singletonTypes": ["AggregateOffer", "Organization", "TravelAgency", "LocalBusiness"],
+      "requiredTypes": ["TouristTrip", "AggregateOffer", "WebPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": ["Review", "DigitalDocument"],
+      "singletonTypes": ["AggregateOffer", "WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
-      "requiredIdFragments": ["#tour", "#aggregateOffer", "#organization"],
+      "requiredIdFragments": ["#tour", "#aggregateOffer", "#webpage", "#organization"],
       "note": "TouristTrip measured 2..7 nodes across the thirteen routes. Same reasoning as from-bali.",
       "webAssembledTypes": {
         "sampledRoute": "/tours/from-surabaya/bromo-2d1n",
-        "types": ["BreadcrumbList", "FAQPage", "Product", "WebPage", "WebSite"]
+        "types": ["BreadcrumbList", "FAQPage", "Product", "WebSite"]
       }
     },
     "travel-guide": {

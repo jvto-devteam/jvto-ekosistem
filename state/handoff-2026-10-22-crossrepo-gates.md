@@ -29,3 +29,11 @@ Verifikasi: `npm run verify:jvto` (14 gerbang di dua repo) hijau; web `npx tsc -
 - Enam KTA kru tanpa pindaian sudah punya slot terbuka (`crewCredentialSlots`, `awaiting_scan_from_owner`) dan tes menghitungnya.
 - Doc Drive 03 tidak andal (NPWP, hash Detik/Radar, tanggal Sprin); Doc 04 `eeatProductionEngine.ts` ditolak (menulis literal di web); harga Doc 05 basi (taman-safari-prigen EKO 3.700.000 = live).
 - Doc 01 "bbksdajatim.org mati": curl 200, URL inventaris tidak diganti.
+
+## Tahap 1 jahitan (2026-10-23): tur + WHY JVTO [belum di-commit]
+- Tur (17): EKO kini menerbitkan `#webpage` per tur (`buildTourWebPageNode`): `inLanguage`, `publisher`, `dateModified` = `effective_date` kontrak (tanggal data diekstrak, bukan tinjauan pemilik, jadi bukan `lastReviewed`), `citation` NIB + TDUP (+ SIP dokter + SE.1658 untuk tur Ijen) ber-hash. Web menggabungkannya; daftar id dokumen yang diketik di web dan `dateModified: new Date()` (waktu render, palsu) dihapus.
+- Hub tur (from-bali, from-surabaya): `meta.evidenceDocumentSlugs` NIB+TDUP di sumber; web mengambil lapisan lewat `getEcosystemWebPageLayer`.
+- WHY JVTO: `/why-jvto` (NIB, TDUP, AHU, SPRIN-WAL), `community-standards` dan `our-team` (HPWKI, SPRIN-POLPAR). Profil kru sudah memuat KTA (5 pindaian), 6 sisanya tetap slot terbuka.
+- 257 halaman ulasan: WebPage kini punya `inLanguage`, `publisher`, `datePublished` (`buildReviewPageNode.ts`).
+- `speakable`: tidak ditambah; web tidak merender blok answerFirst terlihat di halaman ini (menyatakannya = menyatakan teks yang tidak tampil).
+- Anggaran ukuran halaman tur/our-team dinaikkan sadar (diukur +5%).

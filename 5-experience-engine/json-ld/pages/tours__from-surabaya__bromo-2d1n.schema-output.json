@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T05:45:51.009Z",
+  "generated_at": "2026-10-22T23:05:45.711Z",
   "route": "/tours/from-surabaya/bromo-2d1n",
   "domain": "tours",
   "slug": "from-surabaya/bromo-2d1n",
@@ -17,6 +17,44 @@
         ],
         "name": "Java Volcano Tour Operator",
         "url": "https://javavolcano-touroperator.com"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n#webpage",
+        "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "dateModified": "2026-08-07",
+        "citation": [
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-nib-1102230032918",
+            "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Business Identification Number (NIB) 1102230032918 official registration.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7"
+            },
+            "dateModified": "2026-10-19"
+          },
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-tdup-1102230032918",
+            "url": "https://javavolcano-touroperator.com/legal/TDUP-1102230032918.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Tourism Business Licence (TDUP) official registration document.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3"
+            },
+            "dateModified": "2026-10-19"
+          }
+        ]
       },
       {
         "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n#tour",
@@ -428,12 +466,12 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-10-22T05:45:50.911Z",
+    "generated_at": "2026-10-22T23:05:45.602Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
     ],
     "confidence": "verified",
-    "migration_note": "TouristTrip + Offer/AggregateOffer relocated from jvto-web's inline per-page builder (tours/from-bali/[slug]/page.tsx and tours/from-surabaya/[slug]/page.tsx) to ekosistem, consistent with every other JSON-LD node in this pipeline (design spec 2026-08-20-ekosistem-schema-rendering-consolidation-design.md, Bagian 3). WebPage, BreadcrumbList, Product, and the DefinedTerm mentions/subjectOf augmentation stay local to jvto-web — out of scope for this generator."
+    "migration_note": "TouristTrip + Offer/AggregateOffer relocated from jvto-web's inline per-page builder (tours/from-bali/[slug]/page.tsx and tours/from-surabaya/[slug]/page.tsx) to ekosistem, consistent with every other JSON-LD node in this pipeline (design spec 2026-08-20-ekosistem-schema-rendering-consolidation-design.md, Bagian 3). WebPage, BreadcrumbList, Product and the DefinedTerm mentions stay local to jvto-web; the WebPage layer (language, publisher, dateModified, hashed document citations) is built here and merged by the page."
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T22:27:47.269Z",
+  "generated_at": "2026-10-22T23:05:45.200Z",
   "route": "/why-jvto/community-standards",
   "domain": "why-jvto",
   "slug": "community-standards",
@@ -496,7 +496,53 @@
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "lastReviewed": "2026-09-27"
+        "lastReviewed": "2026-09-27",
+        "citation": [
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-hpwki-approval",
+            "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "HPWKI association decree (official PDF).",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "dbb57389b62b1554e4d66ccd82c6888dd4c31cb0f85619601a9befb786ac32c3"
+            },
+            "dateModified": "2026-10-19",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
+              "@type": "GovernmentOrganization",
+              "name": "Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q12507528",
+                "https://ahu.go.id"
+              ]
+            }
+          },
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-sprin-polpar",
+            "url": "https://javavolcano-touroperator.com/legal/SPRIN-POLPAR.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Tourist Police assignment letter (SPRIN POLPAR) official PDF.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "03c8578dc22956faa366d957badecfe38868d4760359cd8059fb2d6b145dfeab"
+            },
+            "dateModified": "2026-10-19",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-polri",
+              "@type": "GovernmentOrganization",
+              "name": "Indonesian National Police (POLRI)",
+              "sameAs": [
+                "https://polri.go.id",
+                "https://www.wikidata.org/wiki/Q3270919"
+              ]
+            }
+          }
+        ]
       },
       {
         "@id": "https://javavolcano-touroperator.com/why-jvto/community-standards#faq",

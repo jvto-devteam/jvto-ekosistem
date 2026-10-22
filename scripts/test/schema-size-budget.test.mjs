@@ -12,28 +12,28 @@ const graphOf = (file) => JSON.parse(readFileSync(path.join(PAGES, file), "utf8"
 // must either pay for itself (define once and reference by @id) or have its budget raised here, on purpose.
 const BUDGETS = {
   "home.schema-output.json": 13600, // raised 2026-10-22 from 12200 on purpose: contactPoint, and each of the 17 catalogue items carries its duration as a Product property (measured 12946, +5%)
-  "why-jvto__our-team.schema-output.json": 8700,
+  "why-jvto__our-team.schema-output.json": 10400, // 8700 -> 10400 on purpose 2026-10-23: page layer + hashed document citations (measured 9903, +5%)
   "why-jvto__our-team__anjas.schema-output.json": 16400, // 15400 -> 16400 on purpose 2026-10-22: each guest review is a Review node that names the Person (itemReviewed) instead of nesting under Person.review (measured 15625, +5%)
   "why-jvto__our-team__fredi.schema-output.json": 40800, // raised 2026-10-22: reviews name their Person (itemReviewed) instead of nesting under Person.review
   "travel-guide__ijen-health-screening.schema-output.json": 13300, // raised 2026-10-22: the page cites the hashed documents it talks about (SIP, SE.1658, printed health certificate)
   // Tour pages: measured 2026-10-22 after the per-person unit price joined every Offer (+~1.3 KB), +5% headroom, rounded up to 100 B.
-  "tours__from-bali__bromo-ijen-3d2n.schema-output.json": 19600,
-  "tours__from-bali__ijen-bromo-madakaripura-3d2n.schema-output.json": 14200,
-  "tours__from-bali__ijen-papuma-tumpak-sewu-bromo-4d3n.schema-output.json": 18900,
-  "tours__from-bali__ijen-papuma-tumpak-sewu-bromo-5d4n.schema-output.json": 18200,
-  "tours__from-surabaya__bromo-1d1n.schema-output.json": 8600,
-  "tours__from-surabaya__bromo-2d1n.schema-output.json": 10300,
+  "tours__from-bali__bromo-ijen-3d2n.schema-output.json": 21800, // 19600 -> 21800 on purpose 2026-10-23: page layer + hashed document citations (measured 20718, +5%)
+  "tours__from-bali__ijen-bromo-madakaripura-3d2n.schema-output.json": 17000, // 14200 -> 17000 on purpose 2026-10-23: page layer + hashed document citations (measured 16117, +5%)
+  "tours__from-bali__ijen-papuma-tumpak-sewu-bromo-4d3n.schema-output.json": 21500, // 18900 -> 21500 on purpose 2026-10-23: page layer + hashed document citations (measured 20468, +5%)
+  "tours__from-bali__ijen-papuma-tumpak-sewu-bromo-5d4n.schema-output.json": 21000, // 18200 -> 21000 on purpose 2026-10-23: page layer + hashed document citations (measured 19932, +5%)
+  "tours__from-surabaya__bromo-1d1n.schema-output.json": 10100, // 8600 -> 10100 on purpose 2026-10-23: page layer + hashed document citations (measured 9571, +5%)
+  "tours__from-surabaya__bromo-2d1n.schema-output.json": 11900, // 10300 -> 11900 on purpose 2026-10-23: page layer + hashed document citations (measured 11278, +5%)
   "tours__from-surabaya__bromo-madakaripura-ijen-3d2n.schema-output.json": 33900,
-  "tours__from-surabaya__ijen-2d1n.schema-output.json": 11500,
+  "tours__from-surabaya__ijen-2d1n.schema-output.json": 14100, // 11500 -> 14100 on purpose 2026-10-23: page layer + hashed document citations (measured 13387, +5%)
   "tours__from-surabaya__ijen-bromo-madakaripura-3d2n.schema-output.json": 37900,
   "tours__from-surabaya__ijen-bromo-madakaripura-4d3n.schema-output.json": 32600,
-  "tours__from-surabaya__ijen-bromo-madakaripura-malang-5d4n.schema-output.json": 18100,
+  "tours__from-surabaya__ijen-bromo-madakaripura-malang-5d4n.schema-output.json": 20900, // 18100 -> 20900 on purpose 2026-10-23: page layer + hashed document citations (measured 19835, +5%)
   "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.schema-output.json": 40300,
-  "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-5d4n.schema-output.json": 25200,
-  "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-malang-6d5n.schema-output.json": 21600,
-  "tours__from-surabaya__taman-safari-prigen-bromo-madakaripura-3d2n.schema-output.json": 12700,
-  "tours__from-surabaya__tumpak-sewu-bromo-3d2n.schema-output.json": 11700,
-  "tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.schema-output.json": 29900,
+  "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-5d4n.schema-output.json": 27200, // 25200 -> 27200 on purpose 2026-10-23: page layer + hashed document citations (measured 25896, +5%)
+  "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-malang-6d5n.schema-output.json": 24400, // 21600 -> 24400 on purpose 2026-10-23: page layer + hashed document citations (measured 23153, +5%)
+  "tours__from-surabaya__taman-safari-prigen-bromo-madakaripura-3d2n.schema-output.json": 14400, // 12700 -> 14400 on purpose 2026-10-23: page layer + hashed document citations (measured 13680, +5%)
+  "tours__from-surabaya__tumpak-sewu-bromo-3d2n.schema-output.json": 13400, // 11700 -> 13400 on purpose 2026-10-23: page layer + hashed document citations (measured 12686, +5%)
+  "tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.schema-output.json": 31500, // 29900 -> 31500 on purpose 2026-10-23: page layer + hashed document citations (measured 29980, +5%)
   "verify-jvto__police-safety.schema-output.json": 3100,
 };
 const REGISTRY_NAMES = new Set(JSON.parse(readFileSync(path.join(root, "1-knowledge-and-evidence-core/organization-identity/external-entities.json"), "utf8")).records.map((record) => record.canonicalName));

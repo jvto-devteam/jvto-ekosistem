@@ -35,6 +35,14 @@ async function seedRealSources(root) {
     path.join(REAL_ROOT, "1-knowledge-and-evidence-core/organization-identity/external-entities.json"),
     path.join(root, "1-knowledge-and-evidence-core/organization-identity/external-entities.json")
   );
+  // The evidence ledger the page layer cites documents from.
+  await mkdir(path.join(root, "1-knowledge-and-evidence-core/credentials-and-public-evidence"), { recursive: true });
+  for (const name of ["verify-jvto-assets-inventory.json", "credentials.json"]) {
+    await cp(
+      path.join(REAL_ROOT, "1-knowledge-and-evidence-core/credentials-and-public-evidence", name),
+      path.join(root, "1-knowledge-and-evidence-core/credentials-and-public-evidence", name)
+    );
+  }
 }
 
 // Minimal realistic shape mirroring the real
@@ -97,6 +105,16 @@ async function writeSchemaTypesIndexFixture(root, fixture) {
       assert.ok(types.some((t) => Array.isArray(t) ? t.includes("Organization") : t === "Organization"));
       const trip = graph.find((n) => [].concat(n["@type"]).includes("TouristTrip") && n["@id"] === `https://javavolcano-touroperator.com${doc.route}#tour`);
       assert.ok(trip, `TouristTrip node with @id ${doc.route}#tour must exist`);
+      // The page layer: language, publisher, the contract's own date, and hashed company documents (Ijen tours add two).
+      const page = graph.find((n) => n["@id"] === `https://javavolcano-touroperator.com${doc.route}#webpage`);
+      assert.ok(page, `${doc.route} has its #webpage layer`);
+      assert.equal(page.inLanguage, "en");
+      assert.deepEqual(page.publisher, { "@id": "https://javavolcano-touroperator.com/#organization" });
+      assert.match(page.dateModified, /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
+      const cited = page.citation.map((d) => d["@id"].split("#document-")[1]);
+      assert.deepEqual(cited.slice(0, 2), ["nib-1102230032918", "tdup-1102230032918"]);
+      assert.ok(page.citation.every((d) => /^[0-9a-f]{64}$/.test(d.identifier.value)), "every cited document carries its SHA-256");
+      assert.equal(cited.length, /ijen/i.test(JSON.stringify([trip.name, doc.route])) ? 4 : 2, `${doc.route}: Ijen tours cite SIP and SE.1658 too`);
       const aggregateOffer = graph.find((n) => n["@type"] === "AggregateOffer");
       assert.ok(aggregateOffer);
       assert.equal(aggregateOffer["@id"], `${trip.url}#aggregateOffer`);

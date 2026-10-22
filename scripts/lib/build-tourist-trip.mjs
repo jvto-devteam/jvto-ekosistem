@@ -211,3 +211,32 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
 
   return { touristTripNode, dayNodes, aggregateOfferNode };
 }
+
+/** Evidence documents (evidence-ledger slugs) every tour page cites: the company's own licences. */
+const COMPANY_DOCUMENT_SLUGS = ["nib-1102230032918", "tdup-1102230032918"];
+/** Added when the tour enters the Kawah Ijen crater area: the screening physician's licence and the access circular. */
+const IJEN_DOCUMENT_SLUGS = ["sip-dr-ahmad-irwandanu-2026", "bbksda-surat-edaran-se-1658-ksa-9-2024"];
+
+export const isIjenTour = (pkg) => [pkg.route, pkg.name, pkg.slug].flat().some((value) => /ijen/i.test(String(value ?? "")));
+export const tourDocumentSlugs = (pkg) => [...COMPANY_DOCUMENT_SLUGS, ...(isIjenTour(pkg) ? IJEN_DOCUMENT_SLUGS : [])];
+
+/**
+ * The tour page's own layer: language, publisher, the date its data applies from (the contract's effective_date, not
+ * the render time) and the hashed documents it rests on. The page adds what only it knows (name, image, breadcrumb).
+ */
+export function buildTourWebPageNode(pkg, route, ledger, origin = "https://javavolcano-touroperator.com") {
+  const documents = tourDocumentSlugs(pkg).map((slug) => {
+    const node = ledger.digitalDocument(slug);
+    if (!node) throw new Error(`${route}: evidence ledger holds no document for ${slug}`);
+    return node;
+  });
+  return {
+    "@type": "WebPage",
+    "@id": `${origin}${route}#webpage`,
+    url: `${origin}${route}`,
+    inLanguage: "en",
+    publisher: { "@id": `${origin}/#organization` },
+    ...(pkg.effective_date ? { dateModified: pkg.effective_date } : {}),
+    citation: documents,
+  };
+}

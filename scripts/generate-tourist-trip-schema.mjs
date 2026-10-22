@@ -3,7 +3,8 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { composeGraph } from "./lib/schema-contract.mjs";
 import { buildLeanOrganizationReference } from "./lib/build-organization.mjs";
-import { buildTouristTripOfferNodes } from "./lib/build-tourist-trip.mjs";
+import { buildTouristTripOfferNodes, buildTourWebPageNode } from "./lib/build-tourist-trip.mjs";
+import { loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
 
 const PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
 const DESTINATIONS_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
@@ -66,6 +67,7 @@ export async function generateTouristTripSchemaOutputs({ archiveRoot = process.c
   const generatedAt = new Date().toISOString();
   const files = await listProductContracts(archiveRoot);
   const destinationSlugs = await listDestinationSlugs(archiveRoot);
+  const ledger = await loadEvidenceLedger(archiveRoot);
 
   const written = [];
   const pdpRouteEntries = [];
@@ -88,7 +90,7 @@ export async function generateTouristTripSchemaOutputs({ archiveRoot = process.c
     // PDP files. Matches the precedent generate-review-schema.mjs already
     // established for the same reason (build-organization.mjs:127).
     const orgNode = await buildLeanOrganizationReference(archiveRoot);
-    const nodes = [orgNode, touristTripNode, ...dayNodes, aggregateOfferNode];
+    const nodes = [orgNode, buildTourWebPageNode(pkg, route, ledger), touristTripNode, ...dayNodes, aggregateOfferNode];
 
     const base = routeToOutputBase(route);
     const outputPath = `${PAGES_DIR}/${base}.schema-output.json`;
@@ -113,8 +115,8 @@ export async function generateTouristTripSchemaOutputs({ archiveRoot = process.c
           "(tours/from-bali/[slug]/page.tsx and tours/from-surabaya/[slug]/page.tsx) to ekosistem, " +
           "consistent with every other JSON-LD node in this pipeline (design spec " +
           "2026-08-20-ekosistem-schema-rendering-consolidation-design.md, Bagian 3). WebPage, " +
-          "BreadcrumbList, Product, and the DefinedTerm mentions/subjectOf augmentation stay local " +
-          "to jvto-web — out of scope for this generator.",
+          "BreadcrumbList, Product and the DefinedTerm mentions stay local to jvto-web; the WebPage layer " +
+          "(language, publisher, dateModified, hashed document citations) is built here and merged by the page.",
       },
     };
 
