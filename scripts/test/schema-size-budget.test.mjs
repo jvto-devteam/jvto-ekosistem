@@ -13,7 +13,7 @@ const graphOf = (file) => JSON.parse(readFileSync(path.join(PAGES, file), "utf8"
 const BUDGETS = {
   "home.schema-output.json": 12200,
   "why-jvto__our-team.schema-output.json": 8700,
-  "why-jvto__our-team__anjas.schema-output.json": 14500,
+  "why-jvto__our-team__anjas.schema-output.json": 15400,
   "why-jvto__our-team__fredi.schema-output.json": 36400,
   "travel-guide__ijen-health-screening.schema-output.json": 11500, // raised from 10900 on purpose: each of the nine citations names its publisher with a stable @id
   // Tour pages: measured 2026-10-22 after the per-person unit price joined every Offer (+~1.3 KB), +5% headroom, rounded up to 100 B.

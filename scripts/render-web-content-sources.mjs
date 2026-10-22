@@ -230,7 +230,7 @@ async function buildSchemaOutput(source) {
     // The page says crew licences are verified at the guide association; the association is a node here, and the page points at it.
     const association = emitEntity(externalEntities, "HPWKI", source.route);
     if (association?.["@id"]) {
-      hubPage.about = [{ "@id": association["@id"] }];
+      hubPage.about = [association];
     }
     if (source.meta?.lastReviewed) hubPage.lastReviewed = source.meta.lastReviewed;
   }

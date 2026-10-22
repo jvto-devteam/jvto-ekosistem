@@ -147,7 +147,9 @@ const linksFor = (code) => {
     assert.ok(entry.item.image.caption, `${entry.item.name}: portrait has a caption`);
   }
   const page = graph.find((n) => n["@id"] === `${ORIGIN}/why-jvto/our-team#webpage`);
-  assert.deepEqual(page.about, [{ "@id": `${ORIGIN}/entity/#org-hpwki` }], "the page is about the guide association it cites");
+  assert.equal(page.about.length, 1);
+  assert.equal(page.about[0]["@id"], `${ORIGIN}/entity/#org-hpwki`, "the page is about the guide association it cites");
+  assert.ok(page.about[0].name, "and the reference names it: no bare pointer");
   assert.equal(page.lastReviewed, hubSource.meta.lastReviewed);
 }
 

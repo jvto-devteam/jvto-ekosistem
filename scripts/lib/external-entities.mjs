@@ -53,9 +53,18 @@ export function resolveEntity(registry, name) {
   return registry.byAlias.get(normalize(name)) ?? null;
 }
 
-/** A bare `{"@id": …}` pointer — what every page other than `definedOn` emits. */
+/**
+ * What every page other than `definedOn` emits: the entity's @id with its type, name and sameAs. Never a bare
+ * `{"@id"}`: a page's graph must say who the organisation is without depending on /entity or on the renderer to
+ * inject a stub (measured 2026-10-22: 21 per-page dangling ids came from bare pointers).
+ */
 export function entityReference(record) {
-  return { "@id": record.id };
+  return {
+    "@id": record.id,
+    "@type": record.schemaType || "Organization",
+    name: record.canonicalName,
+    ...(record.sameAs?.length ? { sameAs: record.sameAs } : {}),
+  };
 }
 
 /**
@@ -73,6 +82,14 @@ export function entityFullNode(record, registry, route) {
     name: record.canonicalName,
   };
   if (record.sameAs?.length) node.sameAs = record.sameAs;
+  if (record.description) node.description = record.description;
+  if (record.logo?.path) {
+    node.logo = {
+      "@type": "ImageObject",
+      url: `https://javavolcano-touroperator.com${record.logo.path}`,
+      ...(record.logo.sha256 ? { identifier: { "@type": "PropertyValue", propertyID: "SHA-256", value: record.logo.sha256 } } : {}),
+    };
+  }
   // The decree number is already printed on every crew profile and on
   // /verify-jvto/legal; the node that those pages point to carried only a
   // sameAs link, so a machine could not read the registration it vouches for.
@@ -83,6 +100,23 @@ export function entityFullNode(record, registry, route) {
       propertyID: "Kemenkumham decree",
       value: record.legalRegistration.decreeNumber,
     };
+    const registration = record.legalRegistration;
+    // The decree as the hashed document it is, and the founding deed it rests on; the seat is where the body sits.
+    const documents = [];
+    if (registration.documentUrl) {
+      documents.push({
+        "@type": "DigitalDocument",
+        name: `Menkumham decree ${registration.decreeNumber}`,
+        url: registration.documentUrl,
+        encodingFormat: "application/pdf",
+        ...(registration.decisionDate ? { datePublished: registration.decisionDate } : {}),
+        ...(registration.decisionPlace ? { locationCreated: { "@type": "Place", name: registration.decisionPlace } } : {}),
+        ...(registration.sha256 ? { identifier: { "@type": "PropertyValue", propertyID: "SHA-256", value: registration.sha256 } } : {}),
+      });
+    }
+    if (registration.foundingDeed) documents.push({ "@type": "CreativeWork", name: registration.foundingDeed });
+    if (documents.length) node.subjectOf = documents;
+    if (registration.seat?.trim()) node.location = { "@type": "Place", name: registration.seat.trim() };
   }
   // "supervised by X" was previously baked into the name string. It is a
   // relation, so it renders as one.

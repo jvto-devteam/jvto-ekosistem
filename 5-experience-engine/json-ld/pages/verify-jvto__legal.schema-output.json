@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T03:06:47.387Z",
+  "generated_at": "2026-10-22T04:03:44.563Z",
   "route": "/verify-jvto/legal",
   "domain": "verify-jvto",
   "slug": "legal",
@@ -68,7 +68,17 @@
             "name": "Indonesian Ecotourism Network (INDECON)",
             "sameAs": [
               "https://www.indecon.id/spotlight-networks/java-volcano-tour-operator/"
-            ]
+            ],
+            "description": "Indonesian Ecotourism Network (INDECON), an ecotourism network of operators and communities in Indonesia. JVTO is listed in INDECON spotlight networks.",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://javavolcano-touroperator.com/assets/img/icons/indecon-logo.png",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "0c276b1e1392a4dcc226f7d65a4a8a5b6e1ccbb7e7e4c9a5b5b38d4ca06f8332"
+              }
+            }
           }
         ],
         "founder": {
@@ -182,7 +192,13 @@
             "datePublished": "2021-03-14",
             "url": "https://news.detik.com/berita-jawa-timur/d-5492690/suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin",
             "publisher": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-detikcom"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-detikcom",
+              "@type": "Organization",
+              "name": "Detik.com",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q12481355",
+                "https://www.detik.com/"
+              ]
             }
           },
           {
@@ -190,7 +206,12 @@
             "headline": "Polpar Dibentuk untuk Mendukung Ijen Geopark",
             "url": "https://radarjember.jawapos.com/bondowoso/791102263/polpar-dibentuk-untuk-mendukung-ijen-geopark",
             "publisher": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
+              "@type": "Organization",
+              "name": "Radar Jember / Jawa Pos",
+              "sameAs": [
+                "https://radarjember.jawapos.com/"
+              ]
             }
           },
           {
@@ -199,7 +220,13 @@
             "isbn": "978-3-7701-7881-0",
             "datePublished": "2018-07-05",
             "publisher": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-dumont"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-dumont",
+              "@type": "Organization",
+              "name": "DuMont Reiseverlag",
+              "sameAs": [
+                "https://www.dumontreise.de/",
+                "https://www.mairdumont.com"
+              ]
             }
           }
         ],
@@ -276,7 +303,8 @@
               "sameAs": [
                 "https://www.wikidata.org/wiki/Q12507528",
                 "https://ahu.go.id"
-              ]
+              ],
+              "description": "Indonesian ministry whose Directorate General of General Legal Administration (AHU) approves the establishment of legal entities."
             },
             "isBasedOn": {
               "@type": "DigitalDocument",
@@ -296,7 +324,13 @@
             "datePublished": "2023-02-08",
             "url": "https://javavolcano-touroperator.com/legal/AHU-PTJVR.pdf",
             "recognizedBy": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
+              "@type": "GovernmentOrganization",
+              "name": "Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q12507528",
+                "https://ahu.go.id"
+              ]
             },
             "identifier": {
               "@type": "PropertyValue",
@@ -323,7 +357,8 @@
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-dpmptsp-bondowoso",
               "@type": "GovernmentOrganization",
-              "name": "Dinas Penanaman Modal, PTSP dan Tenaga Kerja Kabupaten Bondowoso"
+              "name": "Dinas Penanaman Modal, PTSP dan Tenaga Kerja Kabupaten Bondowoso",
+              "description": "District government agency of Bondowoso Regency for investment, one-stop licensing services, and labour."
             },
             "identifier": {
               "@type": "PropertyValue",
@@ -353,7 +388,8 @@
               "name": "Balai Besar KSDA Jawa Timur (BBKSDA Jawa Timur)",
               "sameAs": [
                 "https://ayoketamannasional.kehutanan.go.id/en/taman-wisata-alam/kawah-ijen"
-              ]
+              ],
+              "description": "Indonesian Ministry of Environment body responsible for Ijen Crater nature reserve management."
             },
             "identifier": {
               "@type": "PropertyValue",

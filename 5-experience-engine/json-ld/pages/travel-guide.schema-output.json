@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T03:06:47.387Z",
+  "generated_at": "2026-10-22T04:03:44.563Z",
   "route": "/travel-guide",
   "domain": "travel-guide",
   "slug": "index",
@@ -63,7 +63,12 @@
         ],
         "memberOf": [
           {
-            "@id": "https://javavolcano-touroperator.com/entity/#org-indecon"
+            "@id": "https://javavolcano-touroperator.com/entity/#org-indecon",
+            "@type": "Organization",
+            "name": "Indonesian Ecotourism Network (INDECON)",
+            "sameAs": [
+              "https://www.indecon.id/spotlight-networks/java-volcano-tour-operator/"
+            ]
           }
         ],
         "founder": {
@@ -177,7 +182,13 @@
             "datePublished": "2021-03-14",
             "url": "https://news.detik.com/berita-jawa-timur/d-5492690/suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin",
             "publisher": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-detikcom"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-detikcom",
+              "@type": "Organization",
+              "name": "Detik.com",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q12481355",
+                "https://www.detik.com/"
+              ]
             }
           },
           {
@@ -185,7 +196,12 @@
             "headline": "Polpar Dibentuk untuk Mendukung Ijen Geopark",
             "url": "https://radarjember.jawapos.com/bondowoso/791102263/polpar-dibentuk-untuk-mendukung-ijen-geopark",
             "publisher": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-radar-jember",
+              "@type": "Organization",
+              "name": "Radar Jember / Jawa Pos",
+              "sameAs": [
+                "https://radarjember.jawapos.com/"
+              ]
             }
           },
           {
@@ -194,7 +210,13 @@
             "isbn": "978-3-7701-7881-0",
             "datePublished": "2018-07-05",
             "publisher": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-dumont"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-dumont",
+              "@type": "Organization",
+              "name": "DuMont Reiseverlag",
+              "sameAs": [
+                "https://www.dumontreise.de/",
+                "https://www.mairdumont.com"
+              ]
             }
           }
         ],
@@ -205,7 +227,13 @@
             "credentialCategory": "Indonesian Business Registration",
             "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
             "recognizedBy": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-bkpm"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-bkpm",
+              "@type": "GovernmentOrganization",
+              "name": "Kementerian Investasi / BKPM Indonesia",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q106616407",
+                "https://www.bkpm.go.id/"
+              ]
             },
             "identifier": {
               "@type": "PropertyValue",
@@ -230,7 +258,12 @@
             "datePublished": "2023-02-11",
             "url": "https://javavolcano-touroperator.com/legal/TDUP-1102230032918.pdf",
             "recognizedBy": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-oss-indonesia"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-oss-indonesia",
+              "@type": "GovernmentOrganization",
+              "name": "OSS Indonesia (Online Single Submission)",
+              "sameAs": [
+                "https://oss.go.id"
+              ]
             },
             "identifier": {
               "@type": "PropertyValue",
@@ -254,7 +287,13 @@
             "credentialCategory": "Himpunan Pelaku Wisata Khusus Ijen — Ijen special-tourism association, supervised by BBKSDA Jawa Timur",
             "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
             "recognizedBy": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
+              "@type": "GovernmentOrganization",
+              "name": "Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q12507528",
+                "https://ahu.go.id"
+              ]
             },
             "isBasedOn": {
               "@type": "DigitalDocument",
@@ -274,7 +313,13 @@
             "datePublished": "2023-02-08",
             "url": "https://javavolcano-touroperator.com/legal/AHU-PTJVR.pdf",
             "recognizedBy": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
+              "@type": "GovernmentOrganization",
+              "name": "Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q12507528",
+                "https://ahu.go.id"
+              ]
             },
             "identifier": {
               "@type": "PropertyValue",
@@ -299,7 +344,9 @@
             "datePublished": "2026-01-06",
             "url": "https://javavolcano-touroperator.com/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf",
             "recognizedBy": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-dpmptsp-bondowoso"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-dpmptsp-bondowoso",
+              "@type": "GovernmentOrganization",
+              "name": "Dinas Penanaman Modal, PTSP dan Tenaga Kerja Kabupaten Bondowoso"
             },
             "identifier": {
               "@type": "PropertyValue",
@@ -324,7 +371,12 @@
             "datePublished": "2024-09-06",
             "url": "https://javavolcano-touroperator.com/screening/bbksda/05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf",
             "recognizedBy": {
-              "@id": "https://javavolcano-touroperator.com/entity/#org-bbksda-jatim"
+              "@id": "https://javavolcano-touroperator.com/entity/#org-bbksda-jatim",
+              "@type": "GovernmentOrganization",
+              "name": "Balai Besar KSDA Jawa Timur (BBKSDA Jawa Timur)",
+              "sameAs": [
+                "https://ayoketamannasional.kehutanan.go.id/en/taman-wisata-alam/kawah-ijen"
+              ]
             },
             "identifier": {
               "@type": "PropertyValue",
