@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T05:45:50.570Z",
+  "generated_at": "2026-10-22T22:27:47.269Z",
   "route": "/travel-guide/faq",
   "domain": "travel-guide",
   "slug": "faq",
@@ -69,6 +69,15 @@
             "sameAs": [
               "https://www.indecon.id/spotlight-networks/java-volcano-tour-operator/"
             ]
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/entity/#org-isic",
+            "@type": "Organization",
+            "name": "International Student Identity Card (ISIC)",
+            "sameAs": [
+              "https://www.isic.org/discounts/?providerId=259268"
+            ],
+            "description": "JVTO is listed as provider ID 259268 in the ISIC discount directory (a listing, not a verified partnership)."
           }
         ],
         "founder": {
@@ -441,6 +450,32 @@
                 "@type": "PropertyValue",
                 "propertyID": "SHA-256",
                 "value": "9c00d04a1e16802fbb9ec4a29f8181d7e20980c6bcfd94242df5bc42805f3232"
+              }
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Traffic-escort order for PT Java Volcano Rendezvous (Sprin/70/II/HUK.6.6./2024)",
+            "credentialCategory": "Law enforcement — single-route traffic escort order that names the company, issued by Satlantas Polres Bondowoso",
+            "datePublished": "2024-02-12",
+            "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
+            "recognizedBy": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-polri",
+              "@type": "GovernmentOrganization",
+              "name": "Indonesian National Police (POLRI)",
+              "sameAs": [
+                "https://polri.go.id",
+                "https://www.wikidata.org/wiki/Q3270919"
+              ]
+            },
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "179b061eae558943fdccc51d2ea3c8233a704b61f03ca3d212433f3e8d6f3bd3"
               }
             }
           }

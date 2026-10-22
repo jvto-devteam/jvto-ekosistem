@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T05:45:50.570Z",
+  "generated_at": "2026-10-22T22:27:47.269Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -69,6 +69,15 @@
             "sameAs": [
               "https://www.indecon.id/spotlight-networks/java-volcano-tour-operator/"
             ]
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/entity/#org-isic",
+            "@type": "Organization",
+            "name": "International Student Identity Card (ISIC)",
+            "sameAs": [
+              "https://www.isic.org/discounts/?providerId=259268"
+            ],
+            "description": "JVTO is listed as provider ID 259268 in the ISIC discount directory (a listing, not a verified partnership)."
           }
         ],
         "founder": {
@@ -232,6 +241,508 @@
                 "https://www.mairdumont.com"
               ]
             }
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-jvto-hero-image",
+            "contentUrl": "https://javavolcano-touroperator.com/assets/img/hero/home.webp",
+            "url": "https://javavolcano-touroperator.com/assets/img/hero/home.webp",
+            "encodingFormat": "image/webp",
+            "caption": "Website Hero Image.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "2dc90147fd9d35a1ac134865d5c2743c89a2cf13abf2917eda327c962d45cde0"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-jvto-logo-main",
+            "contentUrl": "https://javavolcano-touroperator.com/assets/img/jvto-logo.png",
+            "url": "https://javavolcano-touroperator.com/assets/img/jvto-logo.png",
+            "encodingFormat": "image/png",
+            "caption": "JVTO Official Logo.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "1c3e5814297215bc35651f00034ab299f73cdfa593732ce865f6714070727b5b"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-mr-sam-tourist-police-portrait-png",
+            "contentUrl": "https://javavolcano-touroperator.com/founder/mr-sam-tourist-police-portrait.png",
+            "url": "https://javavolcano-touroperator.com/founder/mr-sam-tourist-police-portrait.png",
+            "encodingFormat": "image/png",
+            "caption": "Active Tourist Police leadership behind every JVTO trip.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "2093a1cc04ed9de6bd78f4de6711a679839f548869b61ac14656eac5d6e36cb8"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-agung-sambuko-portrait-jpg",
+            "contentUrl": "https://javavolcano-touroperator.com/founder/agung_sambuko.jpg",
+            "url": "https://javavolcano-touroperator.com/founder/agung_sambuko.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Agung Sambuko (Mr. Sam), founder, in Tourist Police uniform - studio portrait.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "ff59cf343fe8725533fb912cf4322326a07bbc211a2d478ec6307319a22ab421"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-stefan-loose-ijen-bondowoso-page",
+            "contentUrl": "https://javavolcano-touroperator.com/history/stefan-loose-ijen-bondowoso-page.png",
+            "url": "https://javavolcano-touroperator.com/history/stefan-loose-ijen-bondowoso-page.png",
+            "encodingFormat": "image/png",
+            "caption": "Early third-party mention in a European travel guide.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "ecd5b591d3ba1b01341dcf75925a8e072dff53c1097111e99033bb1ac4f71e22"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-baratha-hotel-departure-team",
+            "contentUrl": "https://javavolcano-touroperator.com/ops/baratha-hotel-departure-team.jpg",
+            "url": "https://javavolcano-touroperator.com/ops/baratha-hotel-departure-team.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Pre-ascent lineup at Baratha Hotel with Tourist Police support.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "e06195ba5d396adb1a66191f9f677b4f954b9bcfcbe5d114c27192852d0acd2e"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-group-at-jvto-office",
+            "contentUrl": "https://javavolcano-touroperator.com/ops/group-at-jvto-office.jpg",
+            "url": "https://javavolcano-touroperator.com/ops/group-at-jvto-office.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "International group visiting JVTO Bondowoso operations office.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "e0cca429bda5e4f49b17878800c0328828c4bac74c039044bbe2c6d4a7a4d838"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-guest-welcome-evening",
+            "contentUrl": "https://javavolcano-touroperator.com/ops/guest-welcome-evening.png",
+            "url": "https://javavolcano-touroperator.com/ops/guest-welcome-evening.png",
+            "encodingFormat": "image/png",
+            "caption": "Evening welcome with guests at JVTO office.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "5b3e7eed6dc2e2334fbb9f0bc112bbf9b30b8e6c3ac41a13836881d82c829925"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-ijen-geopark-briefing",
+            "contentUrl": "https://javavolcano-touroperator.com/ops/ijen-geopark-briefing.png",
+            "url": "https://javavolcano-touroperator.com/ops/ijen-geopark-briefing.png",
+            "encodingFormat": "image/png",
+            "caption": "Tourist Police briefing at Ijen Geopark Information Center with local miners present.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "72eb0d8f1629f2b97cbb8dc77535396ea15a260033df52cb93bd96e33e2e86c3"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-office-photo",
+            "contentUrl": "https://javavolcano-touroperator.com/legal/office-photo.jpg",
+            "url": "https://javavolcano-touroperator.com/legal/office-photo.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "JVTO Bondowoso operations office.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "7850e39f80a5a42243982a33fc027e1d38f33bd28f7cda56fc2e243790340a0f"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-police-escort-arrival-day",
+            "contentUrl": "https://javavolcano-touroperator.com/ops/jvto-police-escort-arrival-hotel-bondowoso-day.jpg",
+            "url": "https://javavolcano-touroperator.com/ops/jvto-police-escort-arrival-hotel-bondowoso-day.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Traffic Police escorted arrival at the hotel in Bondowoso group photo with the patrol car.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "54cfc8c8d144ea7fd7ece5301a2e51b584bce237a6f4d5523cb5242c0c0cecf5"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-police-escort-arrival-night",
+            "contentUrl": "https://javavolcano-touroperator.com/ops/jvto-police-escort-arrival-hotel-bondowoso-night.jpg",
+            "url": "https://javavolcano-touroperator.com/ops/jvto-police-escort-arrival-hotel-bondowoso-night.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Arriving in Bondowoso with a Traffic Police escort group photo at the hotel after the journey.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "5068da0cc718b43880c54077819c72bf6bce1c8e024a7e4b34b89e6a287bfa89"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-police-vehicle-support",
+            "contentUrl": "https://javavolcano-touroperator.com/ops/police-vehicle-support.jpg",
+            "url": "https://javavolcano-touroperator.com/ops/police-vehicle-support.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Police support vehicle and group prior to departure.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "475ddae5f4c646f8200491df7c67e17a6a14c28a67842f91e831512c98d62b30"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-sprin-polpar",
+            "url": "https://javavolcano-touroperator.com/legal/SPRIN-POLPAR.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Tourist Police assignment letter (SPRIN POLPAR) official PDF.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "03c8578dc22956faa366d957badecfe38868d4760359cd8059fb2d6b145dfeab"
+            },
+            "dateModified": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-press-bbksda-ijen-guide-training",
+            "contentUrl": "https://javavolcano-touroperator.com/press/screenshot-bbksda-pelatihan-pemandu-kawah-ijen.png",
+            "url": "https://javavolcano-touroperator.com/press/screenshot-bbksda-pelatihan-pemandu-kawah-ijen.png",
+            "encodingFormat": "image/png",
+            "caption": "BBKSDA (East Java Nature Conservation Agency) official training article: HPWKI members participate in Ijen guide safety training (SAR & emergency first aid).",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "d1329283c3e0b48df0e4773b33354e42aa8888a0ec0a159ddcc872b335724216"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-press-detik-polisi-pariwisata-2021-03-14",
+            "contentUrl": "https://javavolcano-touroperator.com/press/screencapture-news-detik-berita-jawa-timur-d-5492690-suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin-2026-01-14-02_48_41.png",
+            "url": "https://javavolcano-touroperator.com/press/screencapture-news-detik-berita-jawa-timur-d-5492690-suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin-2026-01-14-02_48_41.png",
+            "encodingFormat": "image/png",
+            "caption": "Press mention screenshot (Detik.com) with founder name variant in Tourist Police context.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "a68a0ac0ef30d7d9fc14557832ede29098faf08570f768034fa44d6e38a48490"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-press-radarjember-polpar-ijen-geopark-2021-03-24",
+            "contentUrl": "https://javavolcano-touroperator.com/press/screenshot-radarjember.jawapos.com-polpar-dibentuk-untuk-mendukung-ijen-geopark.png",
+            "url": "https://javavolcano-touroperator.com/press/screenshot-radarjember.jawapos.com-polpar-dibentuk-untuk-mendukung-ijen-geopark.png",
+            "encodingFormat": "image/png",
+            "caption": "Press mention screenshot (Radar Jember) about Tourist Police formation for Ijen Geopark.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "034be340ccd4354374e1f8cad009f501f975df5c5b08f2e75e7a399a3f1f5bba"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-ijen-screening-hotel-01",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-01.jpeg",
+            "url": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-01.jpeg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Pre-ascent health screening at partner hotel.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "c52194bb0db9c5ada6f22660a954acb03071925ea364b5e5b0c5e8eb919ebb77"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-ijen-screening-hotel-02",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-02.jpg",
+            "url": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-02.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Vitals taken and logged before night ascent.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "e86a1e7d9d3e797f1d2d2ea0b2732103c9d980356bfb474bf16584772580eeec"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-ijen-screening-hotel-04",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-04.jpg",
+            "url": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-04.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Dr. Ahmad Irwandanu listens to a guest's chest with a stethoscope during the Ijen pre-ascent health screening at Baratha Hotel, Bondowoso.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "24c77d1a0f9fdf60588dabeab282aec3d3af450e8c5c854c14e8a9ee8455267f"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-ijen-screening-hotel-05",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-05.jpg",
+            "url": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-05.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Dr. Ahmad Irwandanu and two assistants prepare the pulse oximeter and blood-pressure cuff before a guest's Ijen pre-ascent screening at Baratha Hotel, Bondowoso.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "758559b6584dd98dcb2d86075e802f7d109cff4f36688945e0b5132fe373a454"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-ijen-screening-hotel-06",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-06.jpg",
+            "url": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-06.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Dr. Ahmad Irwandanu examines a second guest's chest with a stethoscope during the Ijen pre-ascent health screening at Baratha Hotel, Bondowoso.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "5b3d5a8a4347d704fdc46402d08cf1a4a1a2c5b545972a3cbec125e3d84d80ad"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-jvto-office-screening-1",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/jvto-office-screening-1.JPG",
+            "url": "https://javavolcano-touroperator.com/screening/jvto-office-screening-1.JPG",
+            "encodingFormat": "image/jpeg",
+            "caption": "Digitally recorded, signed clearance issuance.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "70370b0d85e0b5d0d92e317fd0f4d6880da6acbdf4a04efb5c20c4e2eac05e18"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-jvto-office-screening-2",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/jvto-office-screening-2.jpg",
+            "url": "https://javavolcano-touroperator.com/screening/jvto-office-screening-2.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Screening can be done at hotel or office.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "5f298bd424b765e96a424be5f6aa016f59a82c2e675afacc547f2ec692d33bd9"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-print-surat-sehat",
+            "url": "https://javavolcano-touroperator.com/screening/Print_Surat_Sehat_2026.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Health clearance (surat sehat) printable PDF.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "837246d569bd3dced780b9392b768109191f92a07267ab1b0edd72b5360b8351"
+            },
+            "dateModified": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-kta-anjas",
+            "contentUrl": "https://javavolcano-touroperator.com/uploads/1771428583288-513992233-kta_anjas.jpg",
+            "url": "https://javavolcano-touroperator.com/uploads/1771428583288-513992233-kta_anjas.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "HPWKI licence (KTA) of Anjas.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "8f34a7ad62425dfa0e591d7cfcddcafae9e444dbc80ac3f3518247203837df72"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-kta-gufron",
+            "contentUrl": "https://javavolcano-touroperator.com/uploads/1771428741674-842615436-kta_gufron.jpg",
+            "url": "https://javavolcano-touroperator.com/uploads/1771428741674-842615436-kta_gufron.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "HPWKI licence (KTA) of Gufron.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "27216033236df1302abf9765ab080d0280f3dff9e96dd301e3f486aa38bb20ab"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-kta-kiki",
+            "contentUrl": "https://javavolcano-touroperator.com/uploads/1771428489070-55145932-kta_kiki.jpg",
+            "url": "https://javavolcano-touroperator.com/uploads/1771428489070-55145932-kta_kiki.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "HPWKI licence (KTA) of Kiki.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "bd11ae0f0d15257bae7334496396fb69f5401c80d4fd7fc5139e4992c4df44cb"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-kta-rendi",
+            "contentUrl": "https://javavolcano-touroperator.com/uploads/1771428760524-516116110-kta_rendi.jpg",
+            "url": "https://javavolcano-touroperator.com/uploads/1771428760524-516116110-kta_rendi.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "HPWKI licence (KTA) of Rendi.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "1f96683542bc9929e88dfc693c5f27597f18058b657cdfa482a4a91b5cf5cbb7"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-kta-taufik",
+            "contentUrl": "https://javavolcano-touroperator.com/uploads/1771428704448-911506028-kta_taufik.jpg",
+            "url": "https://javavolcano-touroperator.com/uploads/1771428704448-911506028-kta_taufik.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "HPWKI licence (KTA) of Taufik.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "90d5fc704e68421ef63fe278346702a796985af72fc3a5804976a0f0f66f1290"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-founder-with-guests-stefan-loose",
+            "contentUrl": "https://javavolcano-touroperator.com/history/guest-visit-ijen-bondowoso-homestay-stefan-loose-inspired.jpg",
+            "url": "https://javavolcano-touroperator.com/history/guest-visit-ijen-bondowoso-homestay-stefan-loose-inspired.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Founder with Guests Holding Stefan Loose Guidebook (Homestad Era)",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "41dcdcd2e08778b0212c1b7006455b5b1b2d66282defcde813f0a3ea96407fbc"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-booking-2015-shipping-label",
+            "contentUrl": "https://javavolcano-touroperator.com/history/booking-2015-shipping-label.jpg",
+            "url": "https://javavolcano-touroperator.com/history/booking-2015-shipping-label.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Booking.com Guest Review Award 2015 — Shipping Label (box)",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "4eec3756b0f4afef8ea799ad08d1b2f098f75eba2eba45e8519ced3b64594549"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-booking-2015-plaque",
+            "contentUrl": "https://javavolcano-touroperator.com/history/booking-2015-plaque.jpg",
+            "url": "https://javavolcano-touroperator.com/history/booking-2015-plaque.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Booking.com Guest Review Award 2015 — Plaque + Award Letter",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "08ce8e519b936df53d8dc2b4b98df06604eca9d8d633a6f5e1b8709022a13c9b"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-stefan-loose-guidebook-page-287",
+            "contentUrl": "https://javavolcano-touroperator.com/history/stefan_loose_crop_enh.jpg",
+            "url": "https://javavolcano-touroperator.com/history/stefan_loose_crop_enh.jpg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Stefan Loose Reiseführer Indonesien, Ost-JAVA | Ijen-Massiv, page 287.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "42752f1e9850864173f059a7a3e0205f29289e363a2ddcb010b2d604a6d6e31a"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-bbksda-ticket-terms-screenshot",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/bbksda/bbksda-ticket-terms-screenshot.jpeg",
+            "url": "https://javavolcano-touroperator.com/screening/bbksda/bbksda-ticket-terms-screenshot.jpeg",
+            "encodingFormat": "image/jpeg",
+            "caption": "Crater access terms (screenshot, tiket.bbksdajatim.org): health requirements and doctor certificate. That portal is retired; the current authority is ayoketamannasional.kehutanan.go.id",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "8b029e067bea225223040654ce18f3d35c6b6cceedc4f8653b814a4287889653"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-screenshot-sip-dr-ahmad-irwandanu-2026",
+            "contentUrl": "https://javavolcano-touroperator.com/screening/SCREENSHOT_SIP_DOKTER_AHMAD_IRWANDANU_2026.png",
+            "url": "https://javavolcano-touroperator.com/screening/SCREENSHOT_SIP_DOKTER_AHMAD_IRWANDANU_2026.png",
+            "encodingFormat": "image/png",
+            "caption": "Medical Practice Licence (SIP) — dr. Ahmad Irwandanu (Bondowoso)",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "492ab5b8b6a9ac709132723c900e4bcf1e904038a8bec9fc3b97e8eb3ef02533"
+            },
+            "uploadDate": "2026-10-19"
           }
         ],
         "hasCredential": [
@@ -441,6 +952,32 @@
                 "@type": "PropertyValue",
                 "propertyID": "SHA-256",
                 "value": "9c00d04a1e16802fbb9ec4a29f8181d7e20980c6bcfd94242df5bc42805f3232"
+              }
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Traffic-escort order for PT Java Volcano Rendezvous (Sprin/70/II/HUK.6.6./2024)",
+            "credentialCategory": "Law enforcement — single-route traffic escort order that names the company, issued by Satlantas Polres Bondowoso",
+            "datePublished": "2024-02-12",
+            "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
+            "recognizedBy": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-polri",
+              "@type": "GovernmentOrganization",
+              "name": "Indonesian National Police (POLRI)",
+              "sameAs": [
+                "https://polri.go.id",
+                "https://www.wikidata.org/wiki/Q3270919"
+              ]
+            },
+            "isBasedOn": {
+              "@type": "DigitalDocument",
+              "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
+              "encodingFormat": "application/pdf",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SHA-256",
+                "value": "179b061eae558943fdccc51d2ea3c8233a704b61f03ca3d212433f3e8d6f3bd3"
               }
             }
           }

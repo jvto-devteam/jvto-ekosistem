@@ -128,3 +128,21 @@ export function buildHomeWebPageExtras(pageUrl, { source, ledger } = {}) {
     hasPart: [{ "@id": TOUR_LIST_ID }, { "@id": `${pageUrl}#faq` }],
   };
 }
+
+/**
+ * The proof library as the Organization's own evidence: every file of the verify-jvto inventory, stated once with its
+ * SHA-256 (documents as DigitalDocument, photographs and scans as ImageObject). Derivative previews of a document
+ * (`-webp`, `-preview`) are left out because their original is stated. An asset a node in `existing` already states
+ * by hash is not repeated.
+ */
+export function buildProofLibrary(ledger, existing = []) {
+  const stated = new Set(JSON.stringify(existing).match(/[0-9a-f]{64}/g) ?? []);
+  const nodes = [];
+  for (const [slug, entry] of ledger.bySlug) {
+    if (/-(webp|preview|preview-webp)$/.test(slug)) continue;
+    if (stated.has(entry.sha256) || (entry.documentSha256 && stated.has(entry.documentSha256))) continue;
+    const node = entry.documentUrl ? ledger.digitalDocument(slug) : ledger.imageObject(slug);
+    if (node) nodes.push(node);
+  }
+  return nodes;
+}

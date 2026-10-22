@@ -4,7 +4,7 @@ import { composeGraph } from "./lib/schema-contract.mjs";
 import { buildOrganizationNode, loadCredentialsByKey, ORG_ID, WEBSITE_ID } from "./lib/build-organization.mjs";
 import { crewPersonSummary, loadCrewSocialLinks } from "./lib/build-crew-graph.mjs";
 import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
-import { buildContactPoint, buildHomeOrganizationExtras, buildHomeWebPageExtras, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
+import { buildContactPoint, buildHomeOrganizationExtras, buildHomeWebPageExtras, buildProofLibrary, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
 import { buildPersonNode, crewReviewNodes } from "./lib/build-person.mjs";
 import { emitEntity, loadExternalEntities } from "./lib/external-entities.mjs";
 import { loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
@@ -305,6 +305,9 @@ async function buildSchemaOutput(source) {
   if (source.route === "/") {
     Object.assign(orgNode, await buildHomeOrganizationExtras(ROOT));
     Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildHomeWebPageExtras(pageUrl, { source, ledger }));
+    // The page states the photo beside the doctor section (webpage.associatedMedia) and the credential documents
+    // (hasCredential): the library adds what the graph does not yet state.
+    orgNode.subjectOf = [...(orgNode.subjectOf ?? []), ...buildProofLibrary(ledger, [orgNode, nodes.find((n) => n["@id"] === `${pageUrl}#webpage`)])];
     nodes.push(await buildTourCatalogNode(ROOT));
   }
 
