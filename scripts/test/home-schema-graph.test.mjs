@@ -79,7 +79,11 @@ const destinationNames = readdirSync(path.join(root, destinationDir))
   const page = byId(`${ORIGIN}/#webpage`);
   assert.equal(page.inLanguage, "en", "WebPage.inLanguage");
   const parts = (page.hasPart ?? []).map((p) => p["@id"]);
-  assert.ok(parts.includes(`${ORIGIN}/#tour-list`), "WebPage.hasPart lists the tour list");
+  // hasPart takes CreativeWork: an ItemList is not one (validator.schema.org), so the tour list is the page's mainEntity.
+  assert.ok(!parts.includes(`${ORIGIN}/#tour-list`), "an ItemList is not a valid hasPart target");
+  assert.equal(page.mainEntity?.["@id"], `${ORIGIN}/#tour-list`, "WebPage.mainEntity is the tour list");
+  const tourList = byId(`${ORIGIN}/#tour-list`);
+  assert.ok([].concat(tourList["@type"]).includes("OfferCatalog"), "Organization.hasOfferCatalog points at an OfferCatalog");
   assert.ok(parts.includes(`${ORIGIN}/#faq`), "WebPage.hasPart lists the FAQ");
   // The page states the date its owner last reviewed it, and the doctor photo it shows, as the inventory records them.
   const homeSource = readJson("1-knowledge-and-evidence-core/home/index.source.json");

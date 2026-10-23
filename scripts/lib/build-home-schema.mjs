@@ -48,7 +48,8 @@ export async function buildTourCatalogNode(root) {
   }
   return {
     "@id": TOUR_LIST_ID,
-    "@type": "ItemList",
+    // OfferCatalog is the ItemList that Organization.hasOfferCatalog accepts (validator.schema.org rejects a bare ItemList).
+    "@type": ["ItemList", "OfferCatalog"],
     name: "JVTO private tour packages",
     numberOfItems: items.length,
     itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, item })),
@@ -125,7 +126,9 @@ export function buildHomeWebPageExtras(pageUrl, { source, ledger } = {}) {
     inLanguage: "en",
     ...(source?.meta?.lastReviewed ? { lastReviewed: source.meta.lastReviewed } : {}),
     ...(photos.length ? { associatedMedia: photos } : {}),
-    hasPart: [{ "@id": TOUR_LIST_ID }, { "@id": `${pageUrl}#faq` }],
+    // hasPart takes CreativeWork (the FAQ page is one); the tour list, an ItemList, is the page's main entity.
+    mainEntity: { "@id": TOUR_LIST_ID },
+    hasPart: [{ "@id": `${pageUrl}#faq` }],
   };
 }
 

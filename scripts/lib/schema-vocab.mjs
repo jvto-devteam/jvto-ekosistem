@@ -12,6 +12,15 @@ const VOCAB = JSON.parse(readFileSync(new URL("../data/schema-org-vocab.json", i
 const TYPES = VOCAB.types;
 const cache = new Map();
 
+// Enumeration-valued properties: the value must be a member of the enumeration, spelled as a schema.org URL. Members are
+// those of schema.org 29.2 (the pinned release), MedicalSpecialty. validator.schema.org rejects free text here.
+const MEDICAL_SPECIALTY = new Set(
+  "Anesthesia Audiology Cardiovascular CommunityHealth Dentistry Dermatologic Dermatology DietNutrition Emergency Endocrine Gastroenterologic Genetic Geriatric Gynecologic Hematologic Infectious LaboratoryScience Midwifery Musculoskeletal Neurologic Nursing Obstetric Oncologic Ophthalmology Optometric Otolaryngologic Pathology Pediatric PharmacySpecialty Physiotherapy PlasticSurgery Podiatric PrimaryCare Psychiatric PublicHealth Pulmonary Radiography Renal RespiratoryTherapy Rheumatologic SpeechPathology Surgical Toxicologic Urologic"
+    .split(" ")
+    .map((name) => `https://schema.org/${name}`),
+);
+const validEnumValue = (property, value) => property !== "medicalSpecialty" || [].concat(value).every((v) => MEDICAL_SPECIALTY.has(String(v?.["@id"] ?? v).replace("http://", "https://")));
+
 export const vocabVersion = VOCAB.version;
 export const knownType = (type) => Object.hasOwn(TYPES, type);
 
@@ -57,6 +66,7 @@ export function checkNodeVocab(node, where = "") {
   for (const property of Object.keys(node)) {
     if (property.startsWith("@")) continue;
     if (!known.some((type) => propertiesOf(type).has(property))) violations.push({ where, kind: "UNKNOWN_PROPERTY", type: known.join("+"), property });
+    else if (!validEnumValue(property, node[property])) violations.push({ where, kind: "INVALID_ENUM_VALUE", type: known.join("+"), property });
   }
   return violations;
 }

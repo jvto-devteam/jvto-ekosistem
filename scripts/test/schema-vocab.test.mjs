@@ -19,6 +19,9 @@ const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"))
   assert.deepEqual(keys({ "@type": ["Organization", "TravelAgency", "LocalBusiness"], contactPoint: {}, hasCredential: [], memberOf: [] }), []);
   assert.deepEqual(keys({ "@type": "MediaObject", sha256: "x" }), [], "sha256 is valid on MediaObject");
   assert.deepEqual(keys({ "@type": "OrganizationRole", memberOf: {}, roleName: "x" }), [], "a Role carries the property it qualifies");
+  // Enumeration-valued properties: free text is not a MedicalSpecialty (validator.schema.org flagged "General Practice").
+  assert.deepEqual(keys({ "@type": "Physician", medicalSpecialty: "General Practice" }), ["Physician.medicalSpecialty"]);
+  assert.deepEqual(keys({ "@type": "Physician", medicalSpecialty: "https://schema.org/PrimaryCare" }), []);
   assert.ok(propertiesOf("Permit").has("validFrom"), "Permit carries validFrom");
   assert.ok(propertiesOf("WebPage").has("lastReviewed") && propertiesOf("WebPage").has("reviewedBy"));
   assert.ok(checkGraphVocab([{ "@type": "WebPage", inLanguage: "en", about: { "@type": "Person", review: {} } }]).length === 1, "nested typed nodes are checked");

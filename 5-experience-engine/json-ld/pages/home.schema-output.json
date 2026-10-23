@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T22:27:47.269Z",
+  "generated_at": "2026-10-23T03:25:22.828Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -1072,10 +1072,10 @@
             "uploadDate": "2026-10-19"
           }
         ],
+        "mainEntity": {
+          "@id": "https://javavolcano-touroperator.com/#tour-list"
+        },
         "hasPart": [
-          {
-            "@id": "https://javavolcano-touroperator.com/#tour-list"
-          },
           {
             "@id": "https://javavolcano-touroperator.com/#faq"
           }
@@ -1083,7 +1083,10 @@
       },
       {
         "@id": "https://javavolcano-touroperator.com/#tour-list",
-        "@type": "ItemList",
+        "@type": [
+          "ItemList",
+          "OfferCatalog"
+        ],
         "name": "JVTO private tour packages",
         "numberOfItems": 17,
         "itemListElement": [
