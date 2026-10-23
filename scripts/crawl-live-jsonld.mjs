@@ -5,11 +5,11 @@
  *   node scripts/crawl-live-jsonld.mjs --out=state/crawl/before.json [--base=https://...] [--only=/,/contact]
  *   node scripts/crawl-live-jsonld.mjs --compare=before.json,after.json
  *
- * One row per route in route-output-index.json (plus /entity): node types, bytes, which watched properties
+ * One row per route in route-output-index.json (plus /entity and the destination detail pages): node types, bytes, which watched properties
  * the page-level and Organization nodes carry, and every @id referenced but defined nowhere on that page.
  * It is the before/after instrument for schema work: a property is "added" only when this matrix says so.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { checkGraphVocab } from "./lib/schema-vocab.mjs";
 
@@ -96,7 +96,10 @@ function measure(html) {
 
 async function crawl() {
   const index = JSON.parse(await readFile(path.join(ROOT, "5-experience-engine/manifests/route-output-index.json"), "utf8"));
-  let routes = [...new Set([...index.routes.map((r) => r.route), "/entity"])];
+  // The five destination detail pages are not in the route index (their source is hand-authored); name them here.
+  const destinationDir = path.join(ROOT, "1-knowledge-and-evidence-core/destination-knowledge");
+  const destinations = (await readdir(destinationDir)).filter((f) => f.endsWith(".content.json")).map((f) => `/destinations/${f.slice(0, -".content.json".length)}`);
+  let routes = [...new Set([...index.routes.map((r) => r.route), "/entity", ...destinations])];
   const only = arg("only");
   if (only) routes = routes.filter((r) => only.split(",").includes(r));
   const pages = {};

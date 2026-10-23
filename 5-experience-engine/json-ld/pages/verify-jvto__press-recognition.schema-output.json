@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T22:27:47.269Z",
+  "generated_at": "2026-10-23T01:18:18.103Z",
   "route": "/verify-jvto/press-recognition",
   "domain": "verify-jvto",
   "slug": "press-recognition",
@@ -496,7 +496,51 @@
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "lastReviewed": "2026-08-06"
+        "lastReviewed": "2026-08-06",
+        "associatedMedia": [
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-press-bbksda-ijen-guide-training",
+            "contentUrl": "https://javavolcano-touroperator.com/press/screenshot-bbksda-pelatihan-pemandu-kawah-ijen.png",
+            "url": "https://javavolcano-touroperator.com/press/screenshot-bbksda-pelatihan-pemandu-kawah-ijen.png",
+            "encodingFormat": "image/png",
+            "caption": "BBKSDA (East Java Nature Conservation Agency) official training article: HPWKI members participate in Ijen guide safety training (SAR & emergency first aid).",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "d1329283c3e0b48df0e4773b33354e42aa8888a0ec0a159ddcc872b335724216"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-press-detik-polisi-pariwisata-2021-03-14",
+            "contentUrl": "https://javavolcano-touroperator.com/press/screencapture-news-detik-berita-jawa-timur-d-5492690-suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin-2026-01-14-02_48_41.png",
+            "url": "https://javavolcano-touroperator.com/press/screencapture-news-detik-berita-jawa-timur-d-5492690-suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin-2026-01-14-02_48_41.png",
+            "encodingFormat": "image/png",
+            "caption": "Press mention screenshot (Detik.com) with founder name variant in Tourist Police context.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "a68a0ac0ef30d7d9fc14557832ede29098faf08570f768034fa44d6e38a48490"
+            },
+            "uploadDate": "2026-10-19"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://javavolcano-touroperator.com/#image-press-radarjember-polpar-ijen-geopark-2021-03-24",
+            "contentUrl": "https://javavolcano-touroperator.com/press/screenshot-radarjember.jawapos.com-polpar-dibentuk-untuk-mendukung-ijen-geopark.png",
+            "url": "https://javavolcano-touroperator.com/press/screenshot-radarjember.jawapos.com-polpar-dibentuk-untuk-mendukung-ijen-geopark.png",
+            "encodingFormat": "image/png",
+            "caption": "Press mention screenshot (Radar Jember) about Tourist Police formation for Ijen Geopark.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "034be340ccd4354374e1f8cad009f501f975df5c5b08f2e75e7a399a3f1f5bba"
+            },
+            "uploadDate": "2026-10-19"
+          }
+        ]
       },
       {
         "@id": "https://javavolcano-touroperator.com/verify-jvto/press-recognition#faq",

@@ -7,7 +7,7 @@ import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
 import { buildContactPoint, buildHomeOrganizationExtras, buildHomeWebPageExtras, buildProofLibrary, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
 import { buildPersonNode, crewReviewNodes } from "./lib/build-person.mjs";
 import { emitEntity, loadExternalEntities } from "./lib/external-entities.mjs";
-import { loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
+import { buildVerifyPageEvidence, loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
 import { buildGuideWebPageExtras } from "./lib/build-guide-schema.mjs";
 import { buildArticleEeatExtras } from "./lib/build-article-eeat-schema.mjs";
 import { buildOurStoryExtras } from "./lib/build-brand-schema.mjs";
@@ -287,6 +287,16 @@ async function buildSchemaOutput(source) {
     }
     const byId = new Map([...[].concat(page.citation ?? []), ...documents].map((c) => [c["@id"] ?? c.url, c]));
     page.citation = [...byId.values()];
+  }
+
+  // A /verify-jvto subpage states every file it shows (category group of verify-jvto-ssot.json), once, with its hash.
+  {
+    const page = nodes.find((n) => n["@id"] === `${pageUrl}#webpage`);
+    const shown = await buildVerifyPageEvidence(ROOT, ledger, source.route, JSON.stringify(nodes));
+    if (shown && page) {
+      if (shown.documents.length) page.citation = [...[].concat(page.citation ?? []), ...shown.documents];
+      if (shown.images.length) page.associatedMedia = [...[].concat(page.associatedMedia ?? []), ...shown.images];
+    }
   }
 
   if (source.route === "/contact") {

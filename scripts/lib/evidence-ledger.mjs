@@ -111,3 +111,36 @@ export async function loadEvidenceLedger(root) {
 
   return { bySlug, get, imageObject, digitalDocument, size: bySlug.size };
 }
+
+const SSOT = "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-ssot.json";
+/** /verify-jvto/<segment> -> key of verify-jvto-ssot.json category_groups (the same grouping the web page uses to show files). */
+const VERIFY_GROUP_BY_ROUTE = {
+  "/verify-jvto/legal": "legal",
+  "/verify-jvto/police-safety": "policeSafety",
+  "/verify-jvto/press-recognition": "pressRecognition",
+  "/verify-jvto/history-artifacts": "historyArtifacts",
+};
+
+/**
+ * The files a /verify-jvto subpage shows, as graph nodes: every shown inventory file whose category belongs to the
+ * page's group in verify-jvto-ssot.json. Derivative previews of a document (-webp, -preview) are skipped (their
+ * original is stated), and a file whose SHA-256 is already in \`statedText\` is not repeated. Documents come back as
+ * DigitalDocument, photographs and scans as ImageObject. null when the route is not a verify subpage.
+ */
+export async function buildVerifyPageEvidence(root, ledger, route, statedText = "") {
+  const group = VERIFY_GROUP_BY_ROUTE[route];
+  if (!group) return null;
+  const groups = JSON.parse(await readFile(path.join(root, SSOT), "utf8")).category_groups ?? {};
+  const categories = new Set(groups[group] ?? []);
+  const stated = statedText.toLowerCase();
+  const documents = [];
+  const images = [];
+  for (const [slug, entry] of ledger.bySlug) {
+    if (!categories.has(entry.category) || !entry.shown) continue;
+    if (/-(webp|preview|preview-webp)$/.test(slug)) continue;
+    if (stated.includes(entry.sha256) || (entry.documentSha256 && stated.includes(entry.documentSha256))) continue;
+    if (entry.documentUrl) documents.push(ledger.digitalDocument(slug));
+    else if (entry.imageUrl) images.push(ledger.imageObject(slug));
+  }
+  return { documents: documents.filter(Boolean), images: images.filter(Boolean) };
+}

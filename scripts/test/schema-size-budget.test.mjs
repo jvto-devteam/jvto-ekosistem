@@ -34,7 +34,7 @@ const BUDGETS = {
   "tours__from-surabaya__taman-safari-prigen-bromo-madakaripura-3d2n.schema-output.json": 14400, // 12700 -> 14400 on purpose 2026-10-23: page layer + hashed document citations (measured 13680, +5%)
   "tours__from-surabaya__tumpak-sewu-bromo-3d2n.schema-output.json": 13400, // 11700 -> 13400 on purpose 2026-10-23: page layer + hashed document citations (measured 12686, +5%)
   "tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.schema-output.json": 31500, // 29900 -> 31500 on purpose 2026-10-23: page layer + hashed document citations (measured 29980, +5%)
-  "verify-jvto__police-safety.schema-output.json": 3100,
+  "verify-jvto__police-safety.schema-output.json": 17200, // 3100 -> 17200 on purpose 2026-10-23: page layer + hashed document citations (measured 16338, +5%)
 };
 const REGISTRY_NAMES = new Set(JSON.parse(readFileSync(path.join(root, "1-knowledge-and-evidence-core/organization-identity/external-entities.json"), "utf8")).records.map((record) => record.canonicalName));
 const isOrganization = (node) => [].concat(node["@type"]).some((t) => /^(Organization|TravelAgency|LocalBusiness)$/.test(t));
