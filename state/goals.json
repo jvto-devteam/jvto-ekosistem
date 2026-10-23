@@ -1,6 +1,6 @@
 {
   "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker.",
-  "updated": "2026-10-22",
+  "updated": "2026-10-23",
   "baseline": {
     "measuredAt": "2026-08-27",
     "tool": "jvto-web/scripts/audit-answer-structure.py",
@@ -408,9 +408,9 @@
     },
     {
       "id": "web-fallback-constants",
-      "title": "16 typed FALLBACK_* constants remain in jvto-web",
-      "status": "open, locked by jvto-web scripts/no-new-fallback.test.ts (may only shrink)",
-      "evidence": "Read each value from ekosistem and render empty when absent; entityGraph.ts uses them in about 40 places. Also the minLeadTimeHours default 24 in tourPackageDetail.ts."
+      "title": "FALLBACK_* constants in jvto-web",
+      "status": "closed 2026-10-23 - all 14 removed (web commit bd475c85, EKO 2b48f1e2); no-new-fallback.test.ts baseline is empty and guards it",
+      "evidence": "Builders read ekosistem only and omit absent fields. Found while closing: ekosistem authors tourist_attraction_facts in snake_case and the web read camelCase, hidden by the fallback; fixed. geo.elevation is now emitted for all 5 destinations. Still open and not FALLBACK_*: minLeadTimeHours default 24 in tourPackageDetail.ts; ORGANIZATION_HAS_CREDENTIAL and hand-typed founder photo captions in entityGraph.ts."
     },
     {
       "id": "volcano-status-sentence-in-contracts",
