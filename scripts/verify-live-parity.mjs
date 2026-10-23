@@ -76,7 +76,33 @@ function tourExpectations() {
     for (const day of c.itineraryDays ?? []) list.push({ label: `day ${day.day} title`, needle: squash(day.title) });
     const low = c.pricing?.low_price;
     if (low) list.push({ label: "from price", needle: squash(String(low).replace(/(\d)(?=(\d{3})+$)/g, "$1.")) });
+    // Booking terms (data-exposure-registry: shown fields of the contract) must reach the page too.
+    for (const req of c.travelerRequirements ?? []) list.push({ label: "traveler requirement", needle: squash(req) });
+    if (c.operationalComplexityNote) list.push({ label: "route coordination note", needle: squash(c.operationalComplexityNote) });
+    if (c.health_requirements?.requirement_summary) list.push({ label: "health requirement", needle: squash(c.health_requirements.requirement_summary) });
+    const pickup = c.pickup_coverage;
+    if (pickup?.supported_pickup_cities?.length) list.push({ label: "pickup cities", needle: squash(pickup.supported_pickup_cities.join(", ")) });
+    if (pickup?.min_lead_time_hours) list.push({ label: "lead time", needle: squash(`${pickup.min_lead_time_hours} hours before departure`) });
     map.set(`/${c.slug}`, list);
+  }
+  return map;
+}
+
+// Destination pages must print the practical and safety facts the destination record stores.
+function destinationExpectations() {
+  const dir = path.join(root, "1-knowledge-and-evidence-core/destination-knowledge");
+  const map = new Map();
+  for (const name of readdirSync(dir).filter((n) => n.endsWith(".content.json"))) {
+    const d = JSON.parse(readFileSync(path.join(dir, name), "utf8"));
+    const list = [];
+    for (const r of d.risk_factors ?? []) {
+      list.push({ label: `risk ${r.type}`, needle: squash(r.description) });
+      if (r.mitigation) list.push({ label: `mitigation ${r.type}`, needle: squash(r.mitigation) });
+    }
+    if (d.weather_by_season) list.push({ label: "weather by season", needle: squash(d.weather_by_season) });
+    if (d.rainfall_intensity) list.push({ label: "rainfall", needle: squash(d.rainfall_intensity) });
+    if (d.local_tribes?.length) list.push({ label: "local communities", needle: squash(d.local_tribes.join(", ")) });
+    if (list.length) map.set(`/destinations/${d.slug}`, list);
   }
   return map;
 }
@@ -89,14 +115,21 @@ async function fetchText(route) {
 
 const index = readJson("5-experience-engine/manifests/route-output-index.json").routes;
 const tours = tourExpectations();
+const destinations = destinationExpectations();
+// One extra page-level fact: the time-zone section of the booking guide (authored from timezone-rules.json).
+const extras = new Map([
+  ["/travel-guide/booking-information", [{ label: "time zones Java and Bali", needle: squash("Bali keeps Bali time (WITA, UTC+8), one hour ahead of Java") }]],
+]);
 const jobs = [];
 for (const entry of index) {
   const isReviewOrCrew = /^[/]why-jvto[/](?:reviews|our-team)[/]./.test(entry.route);
   if (isReviewOrCrew) continue;
-  const expected = [...expectationsFor(entry), ...(tours.get(entry.route) ?? [])];
+  const expected = [...expectationsFor(entry), ...(tours.get(entry.route) ?? []), ...(destinations.get(entry.route) ?? []), ...(extras.get(entry.route) ?? [])];
   if (expected.length) jobs.push({ route: entry.route, expected });
 }
-for (const [route, expected] of tours) if (!jobs.some((j) => j.route === route)) jobs.push({ route, expected });
+for (const group of [tours, destinations, extras]) {
+  for (const [route, expected] of group) if (!jobs.some((j) => j.route === route)) jobs.push({ route, expected });
+}
 
 const failures = [];
 let passed = 0;

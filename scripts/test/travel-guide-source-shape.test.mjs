@@ -75,7 +75,7 @@ assert.deepEqual(shapeProblems({ content: { payload: { sections: [{ id: "lead", 
 // all twelve pages meet it. A title outside 35-60 characters is only a warning.
 const REFERENCE = {
   "best-time-to-visit": { sections: ["intro","season-verdict","month-reference","per-destination","operating-notes"], faqItems: 8 },
-  "booking-information": { sections: ["lead","how-to-book","payment-steps-and-details","foc-group-discount-scheme","my-booking-portal","your-e-voucher--the-booking-reference","amendments-and-reschedules","cancellation-and-package-credit"], faqItems: 7 },
+  "booking-information": { sections: ["lead","how-to-book","payment-steps-and-details","foc-group-discount-scheme","my-booking-portal","your-e-voucher--the-booking-reference","time-zones-java-and-bali","amendments-and-reschedules","cancellation-and-package-credit"], faqItems: 7 },
   "faq": { sections: ["tours-booking-basics","safety-health-insurance","weather-volcano-closures","luggage-packing-practicalities","students-groups-police-escort","communication-support"], faqItems: 0 },
   "ijen-health-screening": { sections: ["what-the-access-rule-is-","why-the-screening-is-real--and-why-that-matters","what-the-screening-checks","the-process--how-jvto-coordinates-it","the-doctor--verifiable-credentials","what-happens-if-you-are-not-cleared-to-hike","screening-does-not-guarantee-a-safe-hike","screening-photos","reference-values-the-screening-doctor-reads-against","what-you-should-do-before-the-trip","related-destination"], faqItems: 5 },
   "index": { sections: ["lead","before-you-book","health-and-safety","conditions-and-access","preparing-to-travel","if-two-documents-disagree","common-questions"], faqItems: 1 },

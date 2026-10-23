@@ -407,6 +407,12 @@
       "evidence": "Live JSON-LD on /verify-jvto, measured 2026-10-06 after deploy 37449630565, carries propertyID \"registry_url\" (8 times) and \"value\" (1 time) next to the real ones (KTA, SIP, STR, Kemenkumham decree). Suspected: a field name leaking in as the value, from a code path other than scripts/lib/build-organization.mjs. Unverified."
     },
     {
+      "id": "data-exposure-to-show",
+      "title": "Stored but not shown: registry backlog (npm run report:exposure)",
+      "status": "open, guarded by scripts/test/data-exposure-registry.test.mjs (every file and key has a status; the to-show list may only shrink)",
+      "evidence": "5-experience-engine/contracts/data-exposure-registry.json. Waves in order of reader impact: exposure-tours (booking terms from the contract: lead time, pickup cities, health requirements, compliance, shortLabel/endCity/travelerRequirements), exposure-destinations (risk_factors, guide_required, weather_by_season, local_tribes, rainfall_intensity, ijen-incidents totals without victim names, route indexes), exposure-ops (ijen-health-screening-workflow to the screening page, closure-and-plan-b, screeningLocations, guest-meeting-protocol, timezone-rules, meal and activity logic), exposure-people (crewCredentialSlots, openItems as visible pending-document lines, google-review-evidence, country-pax-summary wording needs owner approval), exposure-fields and exposure-backlog (narrative-claims). Internal by design and guarded against leaking: money, personal data, channel maps, process rules, the unsigned SOP draft."
+    },
+    {
       "id": "web-fallback-constants",
       "title": "FALLBACK_* constants in jvto-web",
       "status": "closed 2026-10-23 - all 14 removed (web commit bd475c85, EKO 2b48f1e2); no-new-fallback.test.ts baseline is empty and guards it",

@@ -8,15 +8,66 @@
     "other": "Suitable for most travelers. Involves light walking on relatively flat terrain with minimal physical exertion."
   },
   "authorityBadges": {
-    "police": { "label": "Verified Police Led", "sub": "Active POLPAR officer" },
-    "registered": { "label": "NIB Registered", "sub": "PT Java Volcano Rendezvous" },
-    "medicalScreening": { "label": "Medical Screening Included", "sub": "BBKSDA SE.35 compliant" },
-    "guides": { "label": "HPWKI Certified Guides", "sub": "BBKSDA-supervised training" }
+    "police": {
+      "label": "Verified Police Led",
+      "sub": "Active POLPAR officer"
+    },
+    "registered": {
+      "label": "NIB Registered",
+      "sub": "PT Java Volcano Rendezvous"
+    },
+    "medicalScreening": {
+      "label": "Medical Screening Included",
+      "sub": "BBKSDA SE.35 compliant"
+    },
+    "guides": {
+      "label": "HPWKI Certified Guides",
+      "sub": "BBKSDA-supervised training"
+    }
   },
   "partnerBadges": {
     "heading": "Certified & Partnered With",
-    "hpwki": { "name": "Ijen Guide Association", "sub": "BBKSDA supervised" },
-    "isic": { "name": "Student Discount Listing", "sub": "Provider ID 259268" },
-    "indecon": { "name": "Ecotourism Network", "sub": "Spotlight listing" }
+    "hpwki": {
+      "name": "Ijen Guide Association",
+      "sub": "BBKSDA supervised"
+    },
+    "isic": {
+      "name": "Student Discount Listing",
+      "sub": "Provider ID 259268"
+    },
+    "indecon": {
+      "name": "Ecotourism Network",
+      "sub": "Spotlight listing"
+    }
+  },
+  "bookingTerms": {
+    "heading": "Booking terms for this tour",
+    "route": {
+      "start": "Starts in",
+      "end": "Ends in"
+    },
+    "pickup": "Pick-up cities",
+    "dropoff": "Drop-off cities",
+    "leadTime": {
+      "label": "Minimum booking lead time",
+      "unit": "hours before departure"
+    },
+    "deposit": {
+      "label": "Deposit",
+      "units": {
+        "percent_of_total_booking_value": "% of the total booking value"
+      }
+    },
+    "cancellation": {
+      "label": "Cancellation and credit",
+      "linkLabel": "Read the cancellation and credit policy",
+      "href": "/policy/booking-payment-cancellation"
+    },
+    "health": {
+      "label": "Health screening",
+      "included": "Included in the package"
+    },
+    "requirements": "What you need to bring or meet",
+    "coordination": "Route coordination"
   }
 }

@@ -1,0 +1,1077 @@
+{
+  "_comment": "Data exposure registry: every JSON file in cores 1-4 and every key of the three big record types has exactly one status. shown = a renderer or builder reads it (proof says which); internal = must NOT reach public output (money, personal, channel, process, owner-draft, business-metric); derived-of = a copy of data shown from another source; to-show = stored, public by nature, not yet displayed (slot = wave in state/goals.json). Guarded by scripts/test/data-exposure-registry.test.mjs. Add a new file or key here when you add it to a core; the test fails otherwise.",
+  "statuses": [
+    "shown",
+    "internal",
+    "derived-of",
+    "to-show"
+  ],
+  "files": [
+    {
+      "pattern": "^1-knowledge-and-evidence-core/.*[.]source[.]json$",
+      "status": "shown",
+      "proof": "render-web-content-sources -> public-website; verify-live-parity"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/tours/tour-detail-copy[.]json$",
+      "status": "shown",
+      "proof": "web tourDetailCopy.ts -> tour pages"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/credentials-and-public-evidence/(credentials|partners|police-authority|reviews|review-platforms|trust-claims|verify-jvto-ssot|verify-jvto-assets-inventory|ijen-crater-tour-requirements)[.]json$",
+      "status": "shown",
+      "proof": "build-organization / build-police-authority / web verifyEvidence + TourRequirements"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/credentials-and-public-evidence/google-review-evidence[.]json$",
+      "status": "to-show",
+      "slot": "exposure-people",
+      "note": "no reader; leaves partly duplicate reviews.json"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/[a-z-]+[.]content[.]json$",
+      "status": "shown",
+      "proof": "web destinationDetail.ts -> DestinationDetailView (fields below)"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/(destinations-master|destination-activity-profiles)[.]json$",
+      "status": "to-show",
+      "slot": "exposure-destinations",
+      "note": "no builder or renderer reads it"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/ijen-incidents[.]json$",
+      "status": "to-show",
+      "slot": "exposure-destinations",
+      "note": "owner decision 2026-10-02: publish incident totals only (7 reported, 5 verified), no victim names"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/organization-identity/",
+      "status": "shown",
+      "proof": "build-organization; web entityGraph facts"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/people-and-crew/(people|crew-reviews)[.]json$",
+      "status": "shown",
+      "proof": "web canonicalPeople / peopleEvidenceProfiles / crewReviews (fields below)"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/fact-review-and-ownership/",
+      "status": "internal",
+      "reason": "process",
+      "note": "fact ownership registry"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/narrative-claims/",
+      "status": "to-show",
+      "slot": "exposure-backlog",
+      "note": "hand-authored, rendered by nothing (CLAUDE.md)"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop[.]json$",
+      "status": "shown",
+      "proof": "travel-guide/ijen-health-screening: public_points (ranges, procedure, symptoms, governance) in English",
+      "note": "route_profile and medical_zoning stay unpublished by the file's own publish_rule; signed_document slot still open"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/stable-operational-guidance/timezone-rules[.]json$",
+      "status": "shown",
+      "proof": "travel-guide/booking-information: time-zones-java-and-bali (2026-10-23)"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/stable-operational-guidance/guest-meeting-protocol[.]json$",
+      "status": "to-show",
+      "slot": "exposure-ops",
+      "note": "pickup sign is in the FAQ; protocols_by_location and communication standards are not"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/tour-products/[a-z0-9_-]+[.]product-contract[.]json$",
+      "status": "shown",
+      "proof": "web tourPackageDetail.ts -> TourDetail (fields below)"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/tour-products/package-(catalog-)?index[.]json$",
+      "status": "derived-of",
+      "of": "tour-products/*.product-contract.json"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/pricing-rules/cost-components[.]json$",
+      "status": "internal",
+      "reason": "money",
+      "note": "internal opex; customer_visible means included_in_package, never a price"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/pricing-rules/group-discount-foc[.]json$",
+      "status": "to-show",
+      "slot": "exposure-tours",
+      "note": "public FOC scheme is typed as DefinedTerm prose in entity-graph-schema-facts; compare and link"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/pricing-rules/(package-pricing-matrix|[a-z0-9_-]+[.]pricing)[.]json$",
+      "status": "derived-of",
+      "of": "product-contract offers"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/routes-and-itineraries/[a-z0-9_-]+[.]itinerary[.]json$",
+      "status": "derived-of",
+      "of": "product-contract itineraryDays"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/routes-and-itineraries/customer-portal-itinerary-records[.]json$",
+      "status": "internal",
+      "reason": "personal",
+      "note": "booking-derived guest portal records"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/routes-and-itineraries/",
+      "status": "to-show",
+      "slot": "exposure-destinations",
+      "note": "route graph and geotag indexes have no reader"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/channel-availability/(channel-product-map|booking-channel-policy)[.]json$",
+      "status": "internal",
+      "reason": "channel",
+      "note": "OTA mappings"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/channel-availability/[a-z0-9_-]+[.]channel-availability[.]json$",
+      "status": "derived-of",
+      "of": "product-contract channelMetadata"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/deposit-rules/",
+      "status": "shown",
+      "proof": "generate-tour-spine-faq -> tour FAQ on every tour"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/(add-ons|cancellation-and-credit-rules|health-requirements|inclusions-and-exclusions|luggage-and-pax-rules)/",
+      "status": "to-show",
+      "slot": "exposure-tours",
+      "note": "rule folder with no reader; contract carries its own copy or a pointer"
+    },
+    {
+      "pattern": "^3-booking-and-journey-core/travelers/country-pax-summary[.]json$",
+      "status": "to-show",
+      "slot": "exposure-people",
+      "note": "aggregate guest-origin counts; candidate social proof, owner to approve wording"
+    },
+    {
+      "pattern": "^3-booking-and-journey-core/booking/(booking-summary|package-usage-summary|product-reconciliation)[.]json$",
+      "status": "internal",
+      "reason": "business-metric",
+      "note": "aggregate booking counts"
+    },
+    {
+      "pattern": "^3-booking-and-journey-core/payments/",
+      "status": "internal",
+      "reason": "money"
+    },
+    {
+      "pattern": "^3-booking-and-journey-core/(booking/(booking-records|customer-portal-booking-details)|documents/|health-requirements/|pickup-and-dropoff/(customer-portal-logistics|pickup-dropoff-records))",
+      "status": "internal",
+      "reason": "personal"
+    },
+    {
+      "pattern": "^3-booking-and-journey-core/(inquiry/website-tour-to-checkout-flow|lifecycle-status/(booking-flow|status-flow)|pickup-and-dropoff/(dropoff-contexts|my-booking-portal-fields|pickup-contexts|time-window-rules))[.]json$",
+      "status": "internal",
+      "reason": "process",
+      "note": "booking flow, lifecycle and contexts"
+    },
+    {
+      "pattern": "^4-operations-core/volcanic-status/advisory-notes[.]json$",
+      "status": "shown",
+      "proof": "jvto-web scripts/update-volcanic-status.mjs -> public/ops/volcanic-status.json -> status badge"
+    },
+    {
+      "pattern": "^4-operations-core/vehicle-assignment/vehicle-plans[.]json$",
+      "status": "shown",
+      "proof": "web tourPackageDetail.ts -> TourDetail vehicle block"
+    },
+    {
+      "pattern": "^4-operations-core/vehicle-assignment/customer-portal-vehicle-records[.]json$",
+      "status": "internal",
+      "reason": "personal"
+    },
+    {
+      "pattern": "^4-operations-core/vehicle-assignment/transport-master[.]json$",
+      "status": "internal",
+      "reason": "process"
+    },
+    {
+      "pattern": "^4-operations-core/health-certificate-status/",
+      "status": "shown",
+      "proof": "travel-guide/ijen-health-screening: workflow, BSrE certificate, hotel and office screening locations, not-cleared outcome"
+    },
+    {
+      "pattern": "^4-operations-core/closure-and-plan-b/closure-plan-b-rules[.]json$",
+      "status": "shown",
+      "proof": "travel-guide/weather-and-closures + policy: watched conditions, no bypass of official restrictions, Package Credit"
+    },
+    {
+      "pattern": "^4-operations-core/closure-and-plan-b/road-situation-profiles[.]json$",
+      "status": "to-show",
+      "slot": "exposure-ops",
+      "note": "night mountain drive and waterfall access road risks have no page"
+    },
+    {
+      "pattern": "^4-operations-core/(expense-management)/",
+      "status": "internal",
+      "reason": "money"
+    },
+    {
+      "pattern": "^4-operations-core/hotel-and-partner-confirmation/hotels-master[.]json$",
+      "status": "internal",
+      "reason": "money",
+      "note": "contains per-hotel meal and room rates"
+    },
+    {
+      "pattern": "^4-operations-core/(crew-assignment/(crew-assignment-records|crew-roster-from-bookings|customer-portal-crew-records)|hotel-and-partner-confirmation/(customer-portal-accommodation-records|hotel-confirmation-records)|trip-readiness/(booking-readiness-gap-report|booking-readiness-records))[.]json$",
+      "status": "internal",
+      "reason": "personal"
+    },
+    {
+      "pattern": "^4-operations-core/operational-events/(activities-master|meal-logic|meal-stops)[.]json$",
+      "status": "to-show",
+      "slot": "exposure-ops",
+      "note": "meal and activity logic has no reader"
+    },
+    {
+      "pattern": "^4-operations-core/(crew-assignment/transport-crew-rules|hotel-and-partner-confirmation/(accommodation-logic|hotel-partner-summary)|operational-events/operational-events|trip-readiness/(operational-context-index|readiness-signals|recommendation-rules|staging-area-contexts))[.]json$",
+      "status": "internal",
+      "reason": "process",
+      "note": "ops rules and indexes; booking-level, not visitor content"
+    }
+  ],
+  "fields": {
+    "tour-contract": {
+      "glob": "^2-product-and-commercial-core/tour-products/[a-z0-9_-]+[.]product-contract[.]json$",
+      "keys": {
+        "accommodationPlan": {
+          "status": "shown",
+          "proof": "web:TourDetail.tsx"
+        },
+        "addOns": {
+          "status": "shown",
+          "proof": "web:TourDetail.tsx+pricing.ts"
+        },
+        "add_ons": {
+          "status": "derived-of",
+          "of": "addOns"
+        },
+        "aggregateRating": {
+          "status": "shown",
+          "proof": "web:page.tsx+PageJsonLdCombined.tsx; eko:build-organization.mjs+build-tourist-trip.mjs"
+        },
+        "answerFirst": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx; eko:render-llms-txt.mjs"
+        },
+        "cancellation_policy": {
+          "status": "derived-of",
+          "of": "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json",
+          "note": "pointer to the public policy page; generate-tour-spine-faq also reads it"
+        },
+        "canonical_id": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "category": {
+          "status": "shown",
+          "proof": "web:page.tsx+BookingInformation.tsx; eko:build-organization.mjs+render-llms-txt.mjs"
+        },
+        "channelMetadata": {
+          "status": "shown",
+          "proof": "web TourDetail (pax limits)",
+          "note": "pickup/dropoff cities, lead time, language, availability check are loaded but not rendered: see pickup_coverage"
+        },
+        "channel_availability": {
+          "status": "derived-of",
+          "of": "channelMetadata"
+        },
+        "closure_plan_b": {
+          "status": "derived-of",
+          "of": "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json",
+          "note": "pointer; the rules are shown on weather-and-closures"
+        },
+        "compliance": {
+          "status": "internal",
+          "reason": "process",
+          "note": "healthScreeningIncluded and touristPoliceSupport restate health_requirements and the authority badges; destinationsWhitelist and itineraryTablesGenerated are generator flags"
+        },
+        "contract_refs": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "deposit": {
+          "status": "shown",
+          "proof": "generate-tour-spine-faq -> deposit FAQ on every tour"
+        },
+        "description": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx; eko:build-organization.mjs+build-tourist-trip.mjs"
+        },
+        "duration": {
+          "status": "shown",
+          "proof": "web:CheckoutInner.tsx+page.tsx; eko:build-home-schema.mjs+build-tourist-trip.mjs"
+        },
+        "effectiveFrom": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "effective_date": {
+          "status": "shown",
+          "proof": "build-tourist-trip -> TouristTrip validFrom"
+        },
+        "effective_date_basis": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "endCity": {
+          "status": "shown",
+          "proof": "web TourBookingTerms: Ends in"
+        },
+        "exclusions": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx"
+        },
+        "faqs": {
+          "status": "shown",
+          "proof": "web:page.tsx+MarketPageSections.tsx"
+        },
+        "gallery": {
+          "status": "shown",
+          "proof": "web:page.tsx+TourDetail.tsx; eko:build-tourist-trip.mjs"
+        },
+        "gear": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx+TourDetail.tsx"
+        },
+        "health_requirements": {
+          "status": "shown",
+          "proof": "web TourBookingTerms: requirement_summary + health_screening_included"
+        },
+        "id": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "imageUrl": {
+          "status": "shown",
+          "proof": "web:page.tsx+CheckoutInner.tsx; eko:build-tourist-trip.mjs"
+        },
+        "inclusions": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx"
+        },
+        "itineraryDays": {
+          "status": "shown",
+          "proof": "web:page.tsx+TourDetail.tsx; eko:build-home-schema.mjs+build-tourist-trip.mjs"
+        },
+        "keyExperiences": {
+          "status": "shown",
+          "proof": "web:TourDetail.tsx"
+        },
+        "luggage_constraints": {
+          "status": "derived-of",
+          "of": "channelMetadata",
+          "note": "max/min pax duplicate channelMetadata; rule_ref points at luggage-and-pax-rules"
+        },
+        "marketing": {
+          "status": "shown",
+          "proof": "web:page.tsx+Hero.tsx; eko:build-tourist-trip.mjs"
+        },
+        "name": {
+          "status": "shown",
+          "proof": "web:page.tsx+CheckoutInner.tsx; eko:generate-tour-spine-faq.mjs+build-home-schema.mjs"
+        },
+        "offers": {
+          "status": "shown",
+          "proof": "web:page.tsx+TourDetail.tsx; eko:build-home-schema.mjs+build-tourist-trip.mjs"
+        },
+        "operationalComplexityNote": {
+          "status": "shown",
+          "proof": "web TourBookingTerms: route coordination note"
+        },
+        "originCity": {
+          "status": "shown",
+          "proof": "web:page.tsx+TourDetail.tsx; eko:build-home-schema.mjs+build-tourist-trip.mjs"
+        },
+        "packageId": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "physicalDifficulty": {
+          "status": "shown",
+          "proof": "web:TourDetail.tsx"
+        },
+        "pickup_coverage": {
+          "status": "shown",
+          "proof": "web TourBookingTerms: pickup/drop-off cities and minimum lead time (2026-10-23)",
+          "note": "requires_availability_check is not shown: false on all 17, shown only if a tour sets it true"
+        },
+        "pricing": {
+          "status": "derived-of",
+          "of": "offers"
+        },
+        "provider": {
+          "status": "shown",
+          "proof": "web:page.tsx+TourDetail.tsx; eko:build-tourist-trip.mjs"
+        },
+        "route": {
+          "status": "shown",
+          "proof": "web:page.tsx+sitemap.data.ts; eko:generate-tour-spine-faq.mjs+build-organization.mjs"
+        },
+        "seoDescription": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx"
+        },
+        "seoTitle": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx"
+        },
+        "shortLabel": {
+          "status": "shown",
+          "proof": "web TourBookingTerms heading kicker"
+        },
+        "slug": {
+          "status": "shown",
+          "proof": "web:page.tsx+sitemap.data.ts; eko:build-home-schema.mjs+build-tourist-trip.mjs"
+        },
+        "source_trace": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "status": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "tags": {
+          "status": "shown",
+          "proof": "web tour pages / JSON-LD keywords"
+        },
+        "travelerRequirements": {
+          "status": "shown",
+          "proof": "web TourBookingTerms: what you need to bring or meet"
+        },
+        "version": {
+          "status": "internal",
+          "reason": "process"
+        }
+      }
+    },
+    "destination-content": {
+      "glob": "^1-knowledge-and-evidence-core/destination-knowledge/[a-z-]+[.]content[.]json$",
+      "keys": {
+        "altitude": {
+          "status": "shown",
+          "proof": "web:page.tsx+DestinationDetailView.tsx; eko:render-llms-txt.mjs"
+        },
+        "answerFirst": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx; eko:render-llms-txt.mjs"
+        },
+        "best_time_to_visit": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx+builders.ts"
+        },
+        "category": {
+          "status": "shown",
+          "proof": "web:page.tsx+BookingInformation.tsx; eko:build-organization.mjs+render-llms-txt.mjs"
+        },
+        "code": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "country": {
+          "status": "shown",
+          "proof": "web:blog.ts+markets.ts"
+        },
+        "cultural_context": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "description": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx; eko:build-organization.mjs+build-tourist-trip.mjs"
+        },
+        "difficulty_level": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx+DestinationsHub.tsx"
+        },
+        "display_height_m": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "duration": {
+          "status": "shown",
+          "proof": "web:CheckoutInner.tsx+page.tsx; eko:build-home-schema.mjs+build-tourist-trip.mjs"
+        },
+        "environmental_factors": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "featured": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "featured_image": {
+          "status": "shown",
+          "proof": "web:page.tsx+DestinationDetailView.tsx"
+        },
+        "guide_required": {
+          "status": "shown",
+          "proof": "web DestinationPractical: guide required"
+        },
+        "health_certificate_coordination": {
+          "status": "shown",
+          "proof": "web:page.tsx"
+        },
+        "hero_image_url": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx+organizationSnapshot.ts"
+        },
+        "hero_meta_line": {
+          "status": "shown",
+          "proof": "web:HomeDestinations.tsx"
+        },
+        "hero_meta_override": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "highlight": {
+          "status": "shown",
+          "proof": "web:page.tsx+HomeCTA.tsx"
+        },
+        "hub_chips": {
+          "status": "shown",
+          "proof": "web:DestinationsHub.tsx"
+        },
+        "hub_difficulty_label": {
+          "status": "shown",
+          "proof": "web:DestinationsHub.tsx"
+        },
+        "hub_elevation_label": {
+          "status": "shown",
+          "proof": "web:page.tsx+DestinationsHub.tsx"
+        },
+        "hub_region": {
+          "status": "shown",
+          "proof": "web:page.tsx+DestinationsHub.tsx; eko:render-llms-txt.mjs"
+        },
+        "id": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "inclusions": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx"
+        },
+        "key_highlights": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx+builders.ts"
+        },
+        "lastReviewed": {
+          "status": "shown",
+          "proof": "sitemap lastmod"
+        },
+        "local_tribes": {
+          "status": "shown",
+          "proof": "web DestinationPractical: local communities"
+        },
+        "meta_description_override": {
+          "status": "shown",
+          "proof": "web:page.tsx"
+        },
+        "meta_title_override": {
+          "status": "shown",
+          "proof": "web:page.tsx"
+        },
+        "name": {
+          "status": "shown",
+          "proof": "web:page.tsx+CheckoutInner.tsx; eko:generate-tour-spine-faq.mjs+build-home-schema.mjs"
+        },
+        "nickname": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "owner": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "permit_details": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx+builders.ts"
+        },
+        "permit_required": {
+          "status": "shown",
+          "proof": "web:builders.ts"
+        },
+        "physical_demand": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "physical_requirements": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx+builders.ts"
+        },
+        "province": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "rainfall_intensity": {
+          "status": "shown",
+          "proof": "web DestinationPractical: rainfall"
+        },
+        "region": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx+DestinationsHub.tsx"
+        },
+        "related_destinations": {
+          "status": "shown",
+          "proof": "web:page.tsx"
+        },
+        "required_gear": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "reviewStatus": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "risk_factors": {
+          "status": "shown",
+          "proof": "web DestinationPractical: risks, level, mitigation"
+        },
+        "route": {
+          "status": "shown",
+          "proof": "web:page.tsx+sitemap.data.ts; eko:generate-tour-spine-faq.mjs+build-organization.mjs"
+        },
+        "route_bbox": {
+          "status": "shown",
+          "proof": "web:page.tsx+buildDestinationsSchemas.ts"
+        },
+        "route_elev_gain_m": {
+          "status": "shown",
+          "proof": "web:page.tsx"
+        },
+        "route_elev_min_m": {
+          "status": "shown",
+          "proof": "web:page.tsx"
+        },
+        "route_geojson": {
+          "status": "shown",
+          "proof": "web:page.tsx+DestinationDetailView.tsx"
+        },
+        "route_length_m": {
+          "status": "shown",
+          "proof": "web:page.tsx"
+        },
+        "route_max_alt_m": {
+          "status": "shown",
+          "proof": "web:page.tsx"
+        },
+        "route_start_point": {
+          "status": "shown",
+          "proof": "web DestinationPractical: trail start point"
+        },
+        "safety_notes": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "schema_json": {
+          "status": "shown",
+          "proof": "buildTouristAttractionSchema type + sameAs"
+        },
+        "schema_version": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "sections": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx; eko:build-home-schema.mjs"
+        },
+        "seo_description": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx"
+        },
+        "seo_title": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx"
+        },
+        "short_slug": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "slug": {
+          "status": "shown",
+          "proof": "web:page.tsx+sitemap.data.ts; eko:build-home-schema.mjs+build-tourist-trip.mjs"
+        },
+        "source_trace": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "source_type": {
+          "status": "internal",
+          "reason": "process"
+        },
+        "summary": {
+          "status": "shown",
+          "proof": "web:page.tsx+PolicyEcosystemPage.tsx; eko:generate-tour-spine-faq.mjs+build-tourist-trip.mjs"
+        },
+        "tags": {
+          "status": "shown",
+          "proof": "web:page.tsx+AttributionCapture.tsx"
+        },
+        "temperature_range": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx+builders.ts"
+        },
+        "terrain": {
+          "status": "shown",
+          "proof": "web:page.tsx+Route3DViewer.tsx"
+        },
+        "tips_for_visitors": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "tourist_attraction_facts": {
+          "status": "shown",
+          "proof": "web:page.tsx+buildDestinationsSchemas.ts; eko:render-llms-txt.mjs"
+        },
+        "trail_details": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "trailhead": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "travel_guide_link": {
+          "status": "shown",
+          "proof": "web:page.tsx"
+        },
+        "types": {
+          "status": "shown",
+          "proof": "JSON-LD type"
+        },
+        "volcanic_vantage": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        },
+        "weather_by_season": {
+          "status": "shown",
+          "proof": "web DestinationPractical: weather by season"
+        },
+        "why_jvto_tiles": {
+          "status": "shown",
+          "proof": "web:DestinationDetailView.tsx"
+        }
+      }
+    },
+    "people": {
+      "glob": "^1-knowledge-and-evidence-core/people-and-crew/people[.]json$",
+      "groups": {
+        "top": {
+          "_comment": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "lastReviewed": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "owner": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "reviewStatus": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "reviewCorrelation": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "publicFieldAllowlist": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "disclaimer": {
+            "status": "shown",
+            "proof": "web canonicalPeople / peopleEvidenceProfiles"
+          },
+          "leadership": {
+            "status": "shown",
+            "proof": "web canonicalPeople / peopleEvidenceProfiles"
+          },
+          "medicalPartner": {
+            "status": "shown",
+            "proof": "web canonicalPeople / peopleEvidenceProfiles"
+          },
+          "crew": {
+            "status": "shown",
+            "proof": "web canonicalPeople / peopleEvidenceProfiles"
+          },
+          "crewCredentialSlots": {
+            "status": "to-show",
+            "slot": "exposure-people",
+            "note": "open credential slots (KTA scans): no reader"
+          }
+        },
+        "leadership": {
+          "id": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "name": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "alternateNames": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "relationship": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "roles": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "jobTitle": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "background": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "memberOf": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "image": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "sameAs": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "knowsAbout": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "hasCredential": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "subjectOf": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "byline": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "recognition": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "evidence": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "policeAssignment": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "hpwkiPosition": {
+            "status": "shown",
+            "proof": "founder page / JSON-LD / llms.txt"
+          },
+          "namingRule": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "claimBoundary": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "countsAsCrew": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "profileLastReviewed": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "doNotPublish": {
+            "status": "internal",
+            "reason": "personal",
+            "note": "phone, home address, personal Instagram"
+          },
+          "openItems": {
+            "status": "to-show",
+            "slot": "exposure-people",
+            "note": "open evidence slots: render as visible 'pending document' lines or keep in goals.json"
+          }
+        },
+        "medicalPartner": {
+          "id": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "name": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "alternateNames": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "byline": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "relationship": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "jobTitle": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "role": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "credentials": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "hasCredential": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "knowsAbout": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "sameAs": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "image": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "evidence": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "clinic": {
+            "status": "shown",
+            "proof": "doctor page / JSON-LD"
+          },
+          "namingRule": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "claimBoundary": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "countsAsCrew": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "profileLastReviewed": {
+            "status": "internal",
+            "reason": "process"
+          },
+          "relationshipNote": {
+            "status": "to-show",
+            "slot": "exposure-people",
+            "note": "llms.txt only"
+          },
+          "screeningLocations": {
+            "status": "shown",
+            "proof": "travel-guide/ijen-health-screening: hotel the evening before, partner properties, JVTO office exception"
+          },
+          "openItems": {
+            "status": "to-show",
+            "slot": "exposure-people",
+            "note": "open evidence slots"
+          }
+        },
+        "crewRoster": {
+          "code": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "name": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "role": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "languages": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "specialties": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "kta": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "image": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "googleReviewMentions": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "featuredGoogleReviewEvidence": {
+            "status": "to-show",
+            "slot": "exposure-people",
+            "note": "no reader"
+          }
+        },
+        "crew": {
+          "total": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "guides": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "drivers": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "note": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "unpublished": {
+            "status": "shown",
+            "proof": "our-team pages"
+          },
+          "roster": {
+            "status": "shown",
+            "proof": "our-team pages"
+          }
+        }
+      }
+    }
+  }
+}
