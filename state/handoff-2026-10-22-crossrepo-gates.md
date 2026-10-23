@@ -37,3 +37,7 @@ Verifikasi: `npm run verify:jvto` (14 gerbang di dua repo) hijau; web `npx tsc -
 - 257 halaman ulasan: WebPage kini punya `inLanguage`, `publisher`, `datePublished` (`buildReviewPageNode.ts`).
 - `speakable`: tidak ditambah; web tidak merender blok answerFirst terlihat di halaman ini (menyatakannya = menyatakan teks yang tidak tampil).
 - Anggaran ukuran halaman tur/our-team dinaikkan sadar (diukur +5%).
+
+## Tahap 2 (2026-10-23): travel-guide, policy, kalimat status gunung [belum di-commit]
+- travel-guide 12/12 dan policy 4/4 kini mengutip dokumen ber-hash lewat `meta.evidenceDocumentSlugs`: halaman Ijen (rijik, weather-and-closures) -> SE.1658; logistik/waktu/perlengkapan -> NIB+TDUP; booking-information/faq/index -> NIB+TDUP+AHU; policy -> NIB+TDUP. Tes: `document-citations.test.mjs` (merah di keluaran lama, hijau).
+- 16 kontrak tur memuat kalimat "As of 2026-05-16, PVMBG elevated Mount Bromo to Level II ...": diganti jawaban tahan lama yang menunjuk `/ops/volcanic-status.json` (level Bromo di feed per 2026-10-22: II Waspada, jadi kalimat lama hampir benar tetapi bertanggal dan memuat larangan tangga kawah yang tidak ada di feed). Penjaga: `no-dated-volcano-status.test.mjs`.

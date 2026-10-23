@@ -20,6 +20,19 @@ const EXPECTED = {
   "/travel-guide/safety-on-tours": ["sprin-polpar", "hpwki-approval"],
   "/why-jvto/the-jvto-difference": ["sip-dr-ahmad-irwandanu-2026", "sprin-polpar", "hpwki-approval"],
   "/verify-jvto/legal": ["ahu-ptjvr-2023", "npwp-ptjvr"],
+  "/travel-guide/rijik-monthly-closure": ["bbksda-surat-edaran-se-1658-ksa-9-2024"],
+  "/travel-guide/weather-and-closures": ["bbksda-surat-edaran-se-1658-ksa-9-2024"],
+  "/travel-guide/mount-bromo-logistics": ["nib-1102230032918", "tdup-1102230032918"],
+  "/travel-guide/tumpak-sewu-logistics": ["nib-1102230032918", "tdup-1102230032918"],
+  "/travel-guide/best-time-to-visit": ["nib-1102230032918", "tdup-1102230032918"],
+  "/travel-guide/packing-and-fitness": ["nib-1102230032918", "tdup-1102230032918"],
+  "/travel-guide/booking-information": ["nib-1102230032918", "tdup-1102230032918", "ahu-ptjvr-2023"],
+  "/travel-guide/faq": ["nib-1102230032918", "tdup-1102230032918", "ahu-ptjvr-2023"],
+  "/travel-guide": ["nib-1102230032918", "tdup-1102230032918", "ahu-ptjvr-2023"],
+  "/policy/booking-payment-cancellation": ["nib-1102230032918", "tdup-1102230032918"],
+  "/policy/inclusions-exclusions": ["nib-1102230032918", "tdup-1102230032918"],
+  "/policy": ["nib-1102230032918", "tdup-1102230032918"],
+  "/policy/privacy": ["nib-1102230032918", "tdup-1102230032918"],
 };
 
 for (const [route, slugs] of Object.entries(EXPECTED)) {

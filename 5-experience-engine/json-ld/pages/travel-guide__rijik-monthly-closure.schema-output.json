@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T22:27:47.269Z",
+  "generated_at": "2026-10-23T01:02:30.859Z",
   "route": "/travel-guide/rijik-monthly-closure",
   "domain": "travel-guide",
   "slug": "rijik-monthly-closure",
@@ -499,7 +499,30 @@
         "lastReviewed": "2026-08-15",
         "author": {
           "@id": "https://javavolcano-touroperator.com/#agung-sambuko"
-        }
+        },
+        "citation": [
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-bbksda-surat-edaran-se-1658-ksa-9-2024",
+            "url": "https://javavolcano-touroperator.com/screening/bbksda/05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "BBKSDA East Java Circular Letter — Opening of TWA Kawah Ijen (SE.1658/K2/BIDTEK.1/KSA/9/2024)",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
+            },
+            "dateModified": "2026-10-19",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-bbksda-jatim",
+              "@type": "GovernmentOrganization",
+              "name": "Balai Besar KSDA Jawa Timur (BBKSDA Jawa Timur)",
+              "sameAs": [
+                "https://ayoketamannasional.kehutanan.go.id/en/taman-wisata-alam/kawah-ijen"
+              ]
+            }
+          }
+        ]
       },
       {
         "@id": "https://javavolcano-touroperator.com/travel-guide/rijik-monthly-closure#faq",

@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-22T22:27:47.269Z",
+  "generated_at": "2026-10-23T01:02:30.859Z",
   "route": "/policy/privacy",
   "domain": "policy",
   "slug": "privacy",
@@ -496,7 +496,52 @@
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "lastReviewed": "2026-08-04"
+        "lastReviewed": "2026-08-04",
+        "citation": [
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-nib-1102230032918",
+            "url": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Business Identification Number (NIB) 1102230032918 official registration.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7"
+            },
+            "dateModified": "2026-10-19",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-bkpm",
+              "@type": "GovernmentOrganization",
+              "name": "Kementerian Investasi / BKPM Indonesia",
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q106616407",
+                "https://www.bkpm.go.id/"
+              ]
+            }
+          },
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-tdup-1102230032918",
+            "url": "https://javavolcano-touroperator.com/legal/TDUP-1102230032918.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Tourism Business Licence (TDUP) official registration document.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3"
+            },
+            "dateModified": "2026-10-19",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-oss-indonesia",
+              "@type": "GovernmentOrganization",
+              "name": "OSS Indonesia (Online Single Submission)",
+              "sameAs": [
+                "https://oss.go.id"
+              ]
+            }
+          }
+        ]
       }
     ]
   },
