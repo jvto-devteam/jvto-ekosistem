@@ -53,6 +53,8 @@ const CANONICAL_INPUTS = {
     "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
   cancellationPolicy:
     "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json",
+  depositRules:
+    "2-product-and-commercial-core/deposit-rules/deposit-and-balance-rules.json",
 };
 
 const APPLIES_WHEN = new Set(["always", "ijen_only"]);
@@ -98,7 +100,49 @@ function googleProfile(canonical) {
 // Google Maps only, never a combined average - is enforced structurally here:
 // a source author cannot write a blended rating because no token addresses one.
 // Do not add such a token without reopening that decision.
+const depositRule = (c, id) => c.depositRules?.rules?.find((r) => r.id === id);
+const percentGuard = (v, key) => {
+  if (typeof v !== "number" || !(v > 0) || v > 100) fail(`${key} must be a percentage in (0, 100], got ${JSON.stringify(v)}`);
+};
+const daysGuard = (v, key) => {
+  if (!Number.isInteger(v) || v < 1 || v > 60) fail(`${key} must be a whole number of days in [1, 60], got ${JSON.stringify(v)}`);
+};
+
 const FACTS = {
+  // Deposit and balance rules: one file (deposit-and-balance-rules.json) is the home of every number below.
+  "booking.deposit_percent": {
+    input: "depositRules",
+    pointer: "deposit-and-balance-rules.json#rules[id=standard-deposit].value",
+    resolve: (c) => depositRule(c, "standard-deposit")?.value,
+    guard: percentGuard,
+  },
+  "booking.close_departure_days": {
+    input: "depositRules",
+    pointer: "deposit-and-balance-rules.json#rules[id=close-departure-full-payment].condition",
+    resolve: (c) => {
+      const m = /within ([0-9]+) days/.exec(depositRule(c, "close-departure-full-payment")?.condition ?? "");
+      return m ? Number(m[1]) : undefined;
+    },
+    guard: daysGuard,
+  },
+  "booking.close_departure_max_percent": {
+    input: "depositRules",
+    pointer: "deposit-and-balance-rules.json#rules[id=close-departure-full-payment].maximumRequiredPayment",
+    resolve: (c) => depositRule(c, "close-departure-full-payment")?.maximumRequiredPayment,
+    guard: percentGuard,
+  },
+  "booking.card_balance_days": {
+    input: "depositRules",
+    pointer: "deposit-and-balance-rules.json#rules[id=card-qris-balance-deadline].deadlineDaysBeforeDay1",
+    resolve: (c) => depositRule(c, "card-qris-balance-deadline")?.deadlineDaysBeforeDay1,
+    guard: daysGuard,
+  },
+  "booking.bank_balance_days": {
+    input: "depositRules",
+    pointer: "deposit-and-balance-rules.json#rules[id=bank-wise-balance-deadline].deadlineDaysBeforeDay1",
+    resolve: (c) => depositRule(c, "bank-wise-balance-deadline")?.deadlineDaysBeforeDay1,
+    guard: daysGuard,
+  },
   "organization.legal_name": {
     input: "organization",
     pointer: "organization.json#legalName",

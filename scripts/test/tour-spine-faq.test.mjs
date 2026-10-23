@@ -27,6 +27,8 @@ const CANONICAL_INPUTS = {
     "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
   cancellationPolicy:
     "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json",
+  depositRules:
+    "2-product-and-commercial-core/deposit-rules/deposit-and-balance-rules.json",
 };
 
 function canonicalFixture(overrides = {}) {
@@ -45,6 +47,14 @@ function canonicalFixture(overrides = {}) {
       ],
     },
     partners: { partners: [{ key: "isic", providerId: "259268" }] },
+    depositRules: {
+      rules: [
+        { id: "standard-deposit", value: 20 },
+        { id: "close-departure-full-payment", condition: "Day 1 is within 14 days", maximumRequiredPayment: 100 },
+        { id: "card-qris-balance-deadline", deadlineDaysBeforeDay1: 5 },
+        { id: "bank-wise-balance-deadline", deadlineDaysBeforeDay1: 3 },
+      ],
+    },
     reviewPlatforms: {
       profiles: [
         { platform: "Trustpilot", rating: 4.8, reviewCount: 51, verifiedAt: "2026-05-09" },
@@ -115,7 +125,7 @@ const compile = (items, canonical = canonicalFixture()) =>
   }
   const out = compileTourSpineFaq({ source, canonical, generatedAt: GENERATED_AT });
 
-  assert.equal(out.item_count, 9);
+  assert.equal(out.item_count, 10);
   assert.deepEqual(
     out.items.map((i) => i.id),
     [
@@ -125,6 +135,7 @@ const compile = (items, canonical = canonicalFixture()) =>
       "tour-who-runs-my-tour",
       "tour-eco-responsible",
       "tour-ijen-health-screening",
+      "tour-booking-deposit",
       "tour-cancellation",
       "tour-volcano-closure",
       "tour-review-summary",
@@ -467,7 +478,7 @@ const compile = (items, canonical = canonicalFixture()) =>
   // source-output-map.json - a route row would break the 51-route assertion.
   assert.deepEqual([...written.keys()], [OUTPUT_PATH]);
   assert.deepEqual(result.written, [OUTPUT_PATH]);
-  assert.equal(result.itemCount, 9);
+  assert.equal(result.itemCount, 10);
 
   // Fails loudly the day someone flattens the source into the routed directory,
   // where render-web-content-sources.mjs would pick it up as a page.
@@ -481,3 +492,15 @@ const compile = (items, canonical = canonicalFixture()) =>
 }
 
 console.log("tour-spine-faq.test.mjs: all assertions passed");
+
+// The booking answer states the deposit and balance deadlines from deposit-and-balance-rules.json and from nowhere else.
+{
+  const rules = JSON.parse(await readFile(path.join(ROOT, "2-product-and-commercial-core/deposit-rules/deposit-and-balance-rules.json"), "utf8")).rules;
+  const out = JSON.parse(await readFile(path.join(ROOT, "5-experience-engine/knowledge-feed/tour-spine-faq.feed-output.json"), "utf8"));
+  const answer = out.items.find((i) => i.id === "tour-booking-deposit").answer;
+  const deposit = rules.find((r) => r.id === "standard-deposit").value;
+  const card = rules.find((r) => r.id === "card-qris-balance-deadline").deadlineDaysBeforeDay1;
+  const bank = rules.find((r) => r.id === "bank-wise-balance-deadline").deadlineDaysBeforeDay1;
+  assert.ok(answer.includes(`A ${deposit}% deposit`) && answer.includes(`${card} days before Day 1 when paying by card`) && answer.includes(`${bank} days before Day 1 by bank wire`), answer);
+  assert.ok(!/[{][{]/.test(answer), "no unresolved token");
+}

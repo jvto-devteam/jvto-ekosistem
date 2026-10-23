@@ -1,9 +1,9 @@
 {
   "schema_version": "jvto/output/tour-spine-faq/v1",
   "output_type": "tour_spine_faq_feed",
-  "generated_at": "2026-10-20T05:48:51.111Z",
+  "generated_at": "2026-10-23T01:58:01.795Z",
   "route_family": "tour-detail",
-  "item_count": 9,
+  "item_count": 10,
   "items": [
     {
       "id": "tour-all-inclusive-price",
@@ -18,7 +18,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-20T05:48:51.111Z",
+        "generated_at": "2026-10-23T01:58:01.795Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
@@ -53,7 +53,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-20T05:48:51.111Z",
+        "generated_at": "2026-10-23T01:58:01.795Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/organization-identity/organization.json"
@@ -80,7 +80,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-20T05:48:51.111Z",
+        "generated_at": "2026-10-23T01:58:01.795Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json"
@@ -99,7 +99,7 @@
       "applies_when": "always",
       "facts": [],
       "source_trace": {
-        "generated_at": "2026-10-20T05:48:51.111Z",
+        "generated_at": "2026-10-23T01:58:01.795Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
         ],
@@ -115,7 +115,7 @@
       "applies_when": "always",
       "facts": [],
       "source_trace": {
-        "generated_at": "2026-10-20T05:48:51.111Z",
+        "generated_at": "2026-10-23T01:58:01.795Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
         ],
@@ -136,7 +136,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-20T05:48:51.111Z",
+        "generated_at": "2026-10-23T01:58:01.795Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
@@ -147,6 +147,55 @@
       },
       "ui_meta": "See health screening guide",
       "ui_link": "/travel-guide/ijen-health-screening"
+    },
+    {
+      "id": "tour-booking-deposit",
+      "question": "How do I book, and what do I pay up front?",
+      "answer": "Bookings are made only on javavolcano-touroperator.com. A 20% deposit confirms the booking; if Day 1 is within 14 days, JVTO may require up to 100% at booking. The balance is due 5 days before Day 1 when paying by card or QRIS, and 3 days before Day 1 by bank wire or Wise.",
+      "applies_when": "always",
+      "facts": [
+        {
+          "key": "booking.deposit_percent",
+          "value": 20,
+          "source_pointer": "deposit-and-balance-rules.json#rules[id=standard-deposit].value"
+        },
+        {
+          "key": "booking.close_departure_days",
+          "value": 14,
+          "source_pointer": "deposit-and-balance-rules.json#rules[id=close-departure-full-payment].condition"
+        },
+        {
+          "key": "booking.close_departure_max_percent",
+          "value": 100,
+          "source_pointer": "deposit-and-balance-rules.json#rules[id=close-departure-full-payment].maximumRequiredPayment"
+        },
+        {
+          "key": "booking.card_balance_days",
+          "value": 5,
+          "source_pointer": "deposit-and-balance-rules.json#rules[id=card-qris-balance-deadline].deadlineDaysBeforeDay1"
+        },
+        {
+          "key": "booking.bank_balance_days",
+          "value": 3,
+          "source_pointer": "deposit-and-balance-rules.json#rules[id=bank-wise-balance-deadline].deadlineDaysBeforeDay1"
+        }
+      ],
+      "source_trace": {
+        "generated_at": "2026-10-23T01:58:01.795Z",
+        "source_files": [
+          "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
+          "2-product-and-commercial-core/deposit-rules/deposit-and-balance-rules.json"
+        ],
+        "fact_keys": [
+          "booking.deposit_percent",
+          "booking.close_departure_days",
+          "booking.close_departure_max_percent",
+          "booking.card_balance_days",
+          "booking.bank_balance_days"
+        ]
+      },
+      "ui_meta": "See booking & payment policy",
+      "ui_link": "/policy/booking-payment-cancellation"
     },
     {
       "id": "tour-cancellation",
@@ -161,7 +210,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-20T05:48:51.111Z",
+        "generated_at": "2026-10-23T01:58:01.795Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json"
@@ -186,7 +235,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-20T05:48:51.111Z",
+        "generated_at": "2026-10-23T01:58:01.795Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json"
@@ -221,7 +270,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-20T05:48:51.111Z",
+        "generated_at": "2026-10-23T01:58:01.795Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json"
@@ -237,13 +286,14 @@
     }
   ],
   "source_trace": {
-    "generated_at": "2026-10-20T05:48:51.111Z",
+    "generated_at": "2026-10-23T01:58:01.795Z",
     "generator": "scripts/generate-tour-spine-faq.mjs",
     "source_files": [
       "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json",
       "1-knowledge-and-evidence-core/organization-identity/organization.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json",
+      "2-product-and-commercial-core/deposit-rules/deposit-and-balance-rules.json",
       "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json"
     ]
