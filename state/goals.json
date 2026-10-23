@@ -410,7 +410,7 @@
       "id": "web-fallback-constants",
       "title": "FALLBACK_* constants in jvto-web",
       "status": "closed 2026-10-23 - all 14 removed (web commit bd475c85, EKO 2b48f1e2); no-new-fallback.test.ts baseline is empty and guards it",
-      "evidence": "Builders read ekosistem only and omit absent fields. Found while closing: ekosistem authors tourist_attraction_facts in snake_case and the web read camelCase, hidden by the fallback; fixed. geo.elevation is now emitted for all 5 destinations. Still open and not FALLBACK_*: minLeadTimeHours default 24 in tourPackageDetail.ts; ORGANIZATION_HAS_CREDENTIAL and hand-typed founder photo captions in entityGraph.ts."
+      "evidence": "Builders read ekosistem only and omit absent fields. Found while closing: ekosistem authors tourist_attraction_facts in snake_case and the web read camelCase, hidden by the fallback; fixed. geo.elevation is now emitted for all 5 destinations. Also closed in the same push: minLeadTimeHours/channelMetadata/offers/gear/marketing/compliance defaults in tourPackageDetail.ts (all 17 contracts carry them), ORGANIZATION_HAS_CREDENTIAL (organization.json already authors 8 credentials), founder credentials/hashes/press items/photo captions (now entity-graph-schema-facts.json founder.credentials and founder.subjectOf), the dead buildOrganizationReferenceSchema, and the entityGraph literal comparisons in check-fact-drift.mjs."
     },
     {
       "id": "volcano-status-sentence-in-contracts",

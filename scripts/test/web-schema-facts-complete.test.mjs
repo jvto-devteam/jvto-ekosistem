@@ -52,12 +52,23 @@ function requireFields(label, obj, fields) {
 
 {
   const facts = readJson(`${core}/organization-identity/entity-graph-schema-facts.json`);
-  requireFields("entityGraph.organizationReference", facts.organizationReference, ["slogan", "description"]);
-  assert.ok(facts.organizationReference.award.length > 0, "organizationReference.award");
   requireFields("entityGraph.founder", facts.founder, ["worksForGovDescription", "subjectOfNewsDescription", "subjectOfBookDescription"]);
   requireFields("entityGraph.founder.imageCaptions", facts.founder.imageCaptions, ["portrait", "uniform"]);
   assert.ok(facts.founder.knowsAbout.length > 0, "founder.knowsAbout");
-  for (const k of ["sprinPolpar", "sprinWalTravel", "hpwkiGuide"]) requireFields(`founder.hasCredential.${k}`, facts.founder.hasCredential[k], ["name", "credentialCategory"]);
+  requireFields("entityGraph.founder identity", facts.founder, ["name", "portraitUrl", "memberOfRoleName"]);
+  assert.ok(facts.founder.alternateName.length > 0 && facts.founder.jobTitle.length > 0 && facts.founder.sameAs.length > 0, "founder alternateName/jobTitle/sameAs");
+  assert.deepEqual(facts.founder.credentials.map((c) => c.key), ["sprinPolpar", "sprinWalTravel", "hpwkiGuide", "hpwkiDecree"]);
+  for (const c of facts.founder.credentials) {
+    requireFields(`founder.credentials.${c.key}`, c, c.key === "hpwkiDecree" ? ["name", "datePublished", "url"] : ["name", "credentialCategory"]);
+    assert.ok(filled(c.recognizedBy), `founder.credentials.${c.key}.recognizedBy`);
+    for (const i of c.identifiers ?? []) {
+      if (i.propertyID === "SHA-256") assert.match(i.value, /^[0-9a-f]{64}$/, `founder.credentials.${c.key} hash`);
+    }
+  }
+  requireFields("founder.subjectOf.news", facts.founder.subjectOf.news, ["headline", "datePublished", "url", "publisher"]);
+  requireFields("founder.subjectOf.book", facts.founder.subjectOf.book, ["name", "isbn", "datePublished", "publisher", "image"]);
+  assert.equal(facts.founder.subjectOf.images.length, 3, "founder.subjectOf.images");
+  for (const img of facts.founder.subjectOf.images) { requireFields("founder.subjectOf.image", img, ["contentUrl", "caption"]); assert.match(img.sha256, /^[0-9a-f]{64}$/); }
   requireFields("entityGraph.doctor", facts.doctor, ["jobTitle"]);
   requireFields("entityGraph.doctor.clinic", facts.doctor.clinic, ["name", "medicalSpecialty", "description"]);
   for (const k of ["sip", "kki"]) requireFields(`doctor.hasCredential.${k}`, facts.doctor.hasCredential[k], ["name", "credentialCategory", "description"]);

@@ -3,15 +3,6 @@
   "lastReviewed": "2026-08-20",
   "owner": "organization-identity",
   "reviewStatus": "migrated-from-jvto-web-entityGraph",
-  "organizationReference": {
-    "_comment": "ORGANIZATION_SCHEMA in entityGraph.ts is reference-only — zero live consumers (live's real Organization node is DB-driven via getOrganizationProfile/buildOrganizationJsonLd). Migrated for parity anyway since it's an explicit entityGraph.ts export. slogan/award already match organization-identity/organization.json verbatim; description is new (not present in organization.json).",
-    "slogan": "Private volcano tours with police-led safety. Ijen, Bromo, Tumpak Sewu.",
-    "description": "Registered Indonesian tour operator (PT Java Volcano Rendezvous, NIB 1102230032918) offering private volcano tours in East Java. Founded by an active Tourist Police officer. Its guides hold HPWKI licences (KTA), issued through BBKSDA Jawa Timur after BBKSDA-run safety training.",
-    "award": [
-      "Booking.com Guest Review Award 2015 — Ijen Bondowoso Homestay (Score 9.4/10)",
-      "Stefan Loose Reiseführer Indonesien — Editorial Feature (4th Edition, 2018)"
-    ]
-  },
   "founder": {
     "honorificSuffix": "S.IP",
     "imageCaptions": {
@@ -29,19 +20,115 @@
     ],
     "subjectOfNewsDescription": "National press article naming \"Bripka Agung Sambuko\" as Tourist Police, Bondowoso — third-party identity confirmation.",
     "subjectOfBookDescription": "German travel guide independently referencing tours arranged by Agung at Ijen Bondowoso Homestay (non-paid editorial).",
-    "hasCredential": {
-      "sprinPolpar": {
+    "name": "Agung Sambuko",
+    "alternateName": [
+      "Mr. Sam",
+      "Bripka Agung Sambuko"
+    ],
+    "jobTitle": [
+      "Founder",
+      "Active Tourist Police Officer"
+    ],
+    "portraitUrl": "https://javavolcano-touroperator.com/founder/agung_sambuko.jpg",
+    "memberOfRoleName": "Anggota Pengawas (Supervisory organ member)",
+    "sameAs": [
+      "https://news.detik.com/berita-jawa-timur/d-5492690/suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin"
+    ],
+    "credentials": [
+      {
+        "key": "sprinPolpar",
         "name": "SPRIN POLPAR (Tourist Police Assignment Letter)",
-        "credentialCategory": "Law Enforcement — Tourist Police Assignment"
+        "credentialCategory": "Law Enforcement — Tourist Police Assignment",
+        "datePublished": "2020-11-13",
+        "identifiers": [
+          {
+            "propertyID": "SHA-256",
+            "name": "SPRIN POLPAR document SHA-256",
+            "value": "03c8578dc22956faa366d957badecfe38868d4760359cd8059fb2d6b145dfeab"
+          },
+          {
+            "propertyID": "Sprin",
+            "name": "SPRIN POLPAR assignment order number",
+            "value": "Sprin/4954/XI/2020"
+          }
+        ],
+        "url": "https://javavolcano-touroperator.com/legal/SPRIN-POLPAR.pdf",
+        "image": "https://javavolcano-touroperator.com/legal/SPRIN-POLPAR.webp",
+        "recognizedBy": "polri",
+        "profileDescription": true,
+        "recognizedByInline": true
       },
-      "sprinWalTravel": {
+      {
+        "key": "sprinWalTravel",
         "name": "SPRIN WAL-TRAVEL — traffic-escort order Sprin/70/II/HUK.6.6./2024, 12 February 2024",
-        "credentialCategory": "Law Enforcement — single-route traffic escort, Satlantas Polres Bondowoso"
+        "description": "Traffic-escort order for PT Java Volcano Rendezvous (names the escort officers, not the founder); kept as company-level evidence.",
+        "datePublished": "2024-02-12",
+        "credentialCategory": "Law Enforcement — single-route traffic escort, Satlantas Polres Bondowoso",
+        "identifiers": [
+          {
+            "propertyID": "SHA-256",
+            "name": "SPRIN WAL-TRAVEL 2024-02-12 document SHA-256",
+            "value": "179b061eae558943fdccc51d2ea3c8233a704b61f03ca3d212433f3e8d6f3bd3"
+          }
+        ],
+        "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
+        "recognizedBy": "polri"
       },
-      "hpwkiGuide": {
+      {
+        "key": "hpwkiGuide",
         "name": "HPWKI Certified Volcano Guide (Himpunan Pelaku Wisata Khusus Ijen)",
-        "credentialCategory": "Professional Mountain Guiding Certification"
+        "credentialCategory": "Professional Mountain Guiding Certification",
+        "recognizedBy": "hpwki"
+      },
+      {
+        "key": "hpwkiDecree",
+        "name": "HPWKI supervisory organ membership - Menkumham decree AHU-0001072.AH.01.07.TAHUN 2024",
+        "datePublished": "2024-01-27",
+        "identifiers": [
+          {
+            "propertyID": "SHA-256",
+            "name": "HPWKI approval decree document SHA-256",
+            "value": "dbb57389b62b1554e4d66ccd82c6888dd4c31cb0f85619601a9befb786ac32c3"
+          }
+        ],
+        "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
+        "recognizedBy": "hpwki"
       }
+    ],
+    "subjectOf": {
+      "news": {
+        "headline": "Suka Duka Polisi Pariwisata Bondowoso: Tegakkan Prokes Sambil Lawan Dingin",
+        "datePublished": "2021-03-14",
+        "url": "https://news.detik.com/berita-jawa-timur/d-5492690/suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin",
+        "publisher": "detikcom"
+      },
+      "book": {
+        "name": "Stefan Loose Reiseführer Indonesien",
+        "isbn": "978-3-7701-7881-0",
+        "datePublished": "2018-07-05",
+        "inLanguage": "de",
+        "numberOfPages": 772,
+        "bookEdition": "4",
+        "publisher": "dumontReiseverlag",
+        "image": "https://javavolcano-touroperator.com/history/guest-visit-ijen-bondowoso-homestay-stefan-loose-inspired.jpg"
+      },
+      "images": [
+        {
+          "contentUrl": "https://javavolcano-touroperator.com/history/booking-2015-plaque.jpg",
+          "caption": "Booking.com Guest Review Award 2015, 9.4/10, issued to Ijen Bondowoso Home Stay (predecessor business at the same Bondowoso address)",
+          "sha256": "08ce8e519b936df53d8dc2b4b98df06604eca9d8d633a6f5e1b8709022a13c9b"
+        },
+        {
+          "contentUrl": "https://javavolcano-touroperator.com/ops/group-at-jvto-office.jpg",
+          "caption": "International group visiting the JVTO Bondowoso operations office; Agung Sambuko (Mr. Sam) is visible in the photo.",
+          "sha256": "e0cca429bda5e4f49b17878800c0328828c4bac74c039044bbe2c6d4a7a4d838"
+        },
+        {
+          "contentUrl": "https://javavolcano-touroperator.com/ops/guest-welcome-evening.png",
+          "caption": "Evening welcome with guests at the JVTO office; Agung Sambuko (Mr. Sam) is visible in the photo.",
+          "sha256": "5b3e7eed6dc2e2334fbb9f0bc112bbf9b30b8e6c3ac41a13836881d82c829925"
+        }
+      ]
     }
   },
   "doctor": {

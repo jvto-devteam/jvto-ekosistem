@@ -13,10 +13,14 @@ Result: all 14 FALLBACK_* constants are gone (WEB bd475c85 on `live`, EKO 2b48f1
 - EKO authors `tourist_attraction_facts` in snake_case; the web read camelCase and the fallback hid it. Fixed to snake_case.
 - Old fallbacks held stale text EKO had already overridden (TDUP "Kementerian Pariwisata", older SE35 wording); gone now.
 
-## Next (in order)
-1. Lead time 24 h on tour pages: `pickup_coverage.min_lead_time_hours` per contract; web still types 24 at `tourPackageDetail.ts:203`.
-2. Hand-typed text left in `entityGraph.ts` (not FALLBACK_*): `ORGANIZATION_HAS_CREDENTIAL`, founder photo captions/hashes in `subjectOf`. Move to EKO the same way.
-3. Re-measure (`state/ai-visibility/README.md`) 4-8 weeks after the last deploy.
+## Also closed in the follow-up commit (same task)
+- Lead time and the other typed tour defaults: web reads channelMetadata/offers/gear/marketing/compliance from the contract (all 17 complete). Nothing typed at tourPackageDetail.ts.
+- Organization hasCredential: web copy and attachOrgCredentials deleted; organization.json is the only author.
+- Founder: credentials, SHA-256 hashes, press items, photo captions, name/jobTitle/role now in entity-graph-schema-facts.json (founder.credentials, founder.subjectOf). New builder output equals the old one with key order ignored.
+- Dead buildOrganizationReferenceSchema deleted; check-fact-drift.mjs no longer compares literals that no longer exist.
+
+## Next
+Re-measure (state/ai-visibility/README.md) 4-8 weeks after the last deploy.
 
 ## Owner
 Unchanged from handoff-2026-10-23-next-session.md (third-party profile mismatch, SE.35 links, Radar link, crew KTA scans, Wikidata Papuma, delete TINA secrets).
