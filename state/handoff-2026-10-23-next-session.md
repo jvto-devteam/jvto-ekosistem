@@ -1,21 +1,22 @@
 # Handoff 2026-10-23: mulai sesi baru dari sini
 
-Baca file ini dulu, lalu `state/handoff-2026-10-22-crossrepo-gates.md` (riwayat) dan `state/ai-visibility/README.md` (cara mengukur). Kedua repo sinkron dengan remote pada akhir sesi (EKO `c81cbfd8`, WEB `79ddc4a4`); satu-satunya yang belum di-commit adalah berkas ini.
+Baca file ini dulu, lalu `state/handoff-2026-10-22-crossrepo-gates.md` (riwayat) dan `state/ai-visibility/README.md` (cara mengukur). Semua pekerjaan kode sudah di-push (EKO `55ed2dfe`, WEB `830e09ad`); satu-satunya commit lokal yang belum di-push adalah catatan serah terima ini. Berkas keluaran render yang hanya berubah cap waktu sengaja tidak di-commit.
 
 ## Sudah live dan terukur
 Crawl 331 halaman: 0 `@id` menggantung, 0 pelanggaran schema.org. Homepage 45/51 hash bukti; tur 17/17 `publisher` + dokumen ber-hash; travel-guide 12/12 dan policy 4/4 mengutip dokumen; halaman /verify-jvto/* menyatakan semua berkas yang mereka tampilkan; destinasi memuat tipe + `sameAs`; FAQ deposit di semua tur. Keterjangkauan bukti live 30/30 pertanyaan (`node scripts/ai-visibility.mjs --live`).
 
-## Pekerjaan pertama sesi baru (satu tugas, selesaikan sampai live)
-**Fakta basi di FAQ tur yang dibaca pengunjung** (ditemukan di HTML live `/tours/from-bali/bromo-ijen-3d2n`; tes penjaga `no-dated-volcano-status.test.mjs` hanya mencari "As of 20xx", jadi lolos):
-1. FAQ "Is it still safe to visit Mount Bromo at Level II Waspada?" dan "Can I approach the Bromo crater rim?" (memuat "Level II Waspada ... in effect from 2026-05-16", zona 1 km). Ganti dengan jawaban tahan lama yang menunjuk `/ops/volcanic-status.json`, seperti yang sudah dilakukan pada FAQ "current volcanic activity status".
-2. FAQ "Where is Kawah Ijen located?": koordinat 8.058° S, 114.242° E, padahal sumber destinasi sudah -8.0635, 114.2362.
-3. FAQ "What is the altitude of Kawah Ijen?": "summit 2,799 m, rim ~2,386 m": cocokkan dengan `destination-knowledge/ijen-crater.content.json` (rim 2386).
-Langkah: `grep -rn` kalimat itu di `1-knowledge-and-evidence-core` dan `2-product-and-commercial-core` (cari sumbernya dulu: kontrak `faqs[]` atau `destination-knowledge/*.content.json`/faq destinasi, bukan menebak) -> ganti di SATU sumber -> perluas tes penjaga (pola "Level I/II/III/IV" bertanggal; koordinat/elevasi FAQ harus sama dengan sumber destinasi; merah dulu) -> `npm run render:web-content && npm run render:llms` -> `node scripts/verify-jvto.mjs` -> web `npx tsc --noEmit -p .`.
+## Selesai di akhir sesi 2026-10-23 (jangan diulang)
+- Fakta basi di FAQ tur (level Bromo bertanggal, koordinat Ijen lama, tinggi puncak tanpa sumber) sudah diganti di 17 kontrak dan live; penjaga `no-volatile-facts.test.mjs` ada di rantai tes CI.
+- Homepage lolos validator.schema.org (0 kesalahan, 0 peringatan): daftar tur `["ItemList","OfferCatalog"]` di `mainEntity`, `medicalSpecialty` = `https://schema.org/PrimaryCare`, `usageInfo` = CreativeWork. Gerbang kosakata menolak teks bebas di properti enumerasi/CreativeWork; `npm run check:live-jsonld` (crawl --strict) dijalankan oleh `verify:jvto --live`.
+- Cara cek ulang validator: validator.schema.org -> "Jalankan pengujian baru" -> isi URL -> tombol Jalankan, lalu tombol play (hash di URL saja tidak menjalankan ulang).
+- Deploy VPS kadang gagal "SSH timeout :22" atau 502 sesaat saat restart: ulangi dengan `gh run rerun <id>`, bukan masalah kode.
+
+## Pekerjaan pertama sesi baru (satu tugas, sampai live)
+**Hapus `FALLBACK_*` di jvto-web** (16 konstanta, daftar di `jvto-web/scripts/no-new-fallback.test.ts`; ~40 titik di `src/lib/schemas/entityGraph.ts`, `buildVerifySchemas.ts`, `buildDestinationsSchemas.ts`, halaman destinasi/tur). Permintaan pemilik: tampilan live tidak boleh punya hardcode atau data ganda; semua mengacu ke EKO. Cara: per konstanta, cek apakah EKO sudah memuat nilainya (`entity-graph-schema-facts.json`, `destination-knowledge/*.content.json`, `organization.json`); bila belum, tambahkan dulu ke EKO; web membaca dari EKO dan merender kosong bila hilang (`web-renders-never-authors`); hapus barisnya dari BASELINE tes; tes merah dulu; verifikasi di HTML live dan `npm run check:live-jsonld`.
 
 ## Sesudah itu (urut)
 1. Lead time minimum 24 jam di halaman tur: nilainya `pickup_coverage.min_lead_time_hours` per kontrak (sama di 17 tur); web masih mengetik default 24 di `tourPackageDetail.ts:203`.
-2. `FALLBACK_*` di web (16 konstanta, daftar di `jvto-web/scripts/no-new-fallback.test.ts`, hanya boleh menyusut).
-3. Ulangi pengukuran (`state/ai-visibility/README.md`) 4-8 minggu setelah deploy terakhir.
+2. Ulangi pengukuran (`state/ai-visibility/README.md`) 4-8 minggu setelah deploy terakhir.
 
 ## Butuh pemilik
 - Samakan profil pihak ketiga: TripAdvisor / Trustpilot / listing pariwisata menyebut "didirikan 2016", "berbasis di Surabaya", dan NIB 0220001393513 (situs: 2015, Bondowoso, NIB 1102230032918).
