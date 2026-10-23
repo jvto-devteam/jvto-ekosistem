@@ -1,0 +1,29 @@
+{
+  "_comment": "Web-search baseline, 2026-10-23, WebSearch tool (standard mode, US-only), the 30 prompts of prompts.json, collected by three read-only agents; two queries (java volcano tour operator; Kawah Ijen health certificate) were re-run by hand and matched. Shows where JVTO's own domain appears for the questions, before the stitched evidence could have been re-crawled by anyone. Repeat with the same tool in 4-8 weeks.",
+  "summary": {
+    "queries": 30,
+    "ownDomainInResults": 0,
+    "queriesWhereTrustpilotPageAboutJvtoLeads": [4, 6, 20, 23, 24, 26],
+    "queriesWhereTripadvisorListingOfJvtoAppears": [1, 2, 6, 8, 24, 25],
+    "queriesAnsweredByThirdPartyGuides": [9, 11, 12, 14, 15, 16, 17, 18, 19, 27, 28, 29],
+    "queriesWhereOfficialSourcesLead": { "5": "polri.go.id / polije.ac.id", "10": "kemkes / jatimtimes", "13": "jatimtimes, antaranews, timesindonesia", "30": "inp.polri.go.id, rri.co.id" }
+  },
+  "topResultsPerQuery": {
+    "1": ["theguide.tab.travel", "tripadvisor.com", "tripadvisor.com.ar"], "2": ["theguide.tab.travel", "tripadvisor.com", "dataset.jogjakota.go.id"],
+    "3": ["ttgasia.com", "expedia.com.au", "theabroadguide.com"], "4": ["de.trustpilot.com", "jp.trustpilot.com", "nl-be.trustpilot.com"],
+    "5": ["tribratanews.respacitan.jatim.polri.go.id", "sipora.polije.ac.id", "tribratanews.resbondowoso.jatim.polri.go.id"], "6": ["au.trustpilot.com", "nz.trustpilot.com", "ie.trustpilot.com"],
+    "7": ["jdih.sukoharjokab.go.id", "ybcase.com", "ejournal.unesa.ac.id"], "8": ["tripadvisor.com.ar", "theguide.tab.travel", "tripadvisor.com"],
+    "9": ["backindo.com", "voyageforum.com", "backpackmoments.com"], "10": ["bbkkmakassar.kemkes.go.id", "balady.gov.sa", "jatimtimes.com"],
+    "11": ["expedia.com", "tripadvisor.in", "tripadvisor.co.uk"], "12": ["ttgasia.com", "ayoketamannasional.kehutanan.go.id", "theabroadguide.com"],
+    "13": ["jatimtimes.com", "jatim.antaranews.com", "suarasurabaya.net"], "14": ["en.wikipedia.org", "peakvisor.com", "juanda-airport.com"],
+    "15": ["expedia.co.uk", "bali-travel-life.com", "agoda.com"], "16": ["travelocity.com", "expedia.com", "bali-travel-life.com"],
+    "17": ["travelocity.com", "seeksophie.com", "civitatis.com"], "18": ["travelocity.com", "expedia.com", "pelago.com"],
+    "19": ["expedia.com", "seeksophie.com", "mybalitrips.com"], "20": ["nl-be.trustpilot.com", "se.trustpilot.com", "ie.trustpilot.com"],
+    "21": ["gide.com", "10adventures.com", "livinglegends.org.au"], "22": ["faq.spaceshipsrentals.com.au", "authentikcanada.com", "yoboclothing.youcan.store"],
+    "23": ["at.trustpilot.com", "ch.trustpilot.com", "it.trustpilot.com"], "24": ["ie.trustpilot.com", "nz.trustpilot.com", "au.trustpilot.com"],
+    "25": ["it.trustpilot.com", "tripadvisor.com", "tripadvisor.in"], "26": ["nz.trustpilot.com", "ie.trustpilot.com", "nl-be.trustpilot.com"],
+    "27": ["travelocity.com", "travelocity.ca", "expedia.com.my"], "28": ["expedia.com", "au.trip.com", "guides.travel.sygic.com"],
+    "29": ["tourradar.com", "mybalitrips.com", "novo-monde.com"], "30": ["rri.co.id", "inp.polri.go.id", "thejakartapost.com"]
+  },
+  "externalInconsistencyFoundByHand": "Query 'java volcano tour operator' returned an AI summary built from third-party profiles: 'founded in 2016', 'based in Surabaya', and two business numbers, NIB 0220001393513 (a tourism listing) vs 1102230032918 (Trustpilot profile), with the advice 'verify the licence before booking'. The site states foundingDate 2015, office in Bondowoso, NIB 1102230032918. The third-party profiles (TripAdvisor / tourism listing / Trustpilot business text) disagree with the site and are not controlled by this repo: owner action."
+}

@@ -6,7 +6,7 @@ import { crewPersonSummary, loadCrewSocialLinks } from "./lib/build-crew-graph.m
 import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
 import { buildContactPoint, buildHomeOrganizationExtras, buildHomeWebPageExtras, buildProofLibrary, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
 import { buildPersonNode, crewReviewNodes } from "./lib/build-person.mjs";
-import { emitEntity, loadExternalEntities } from "./lib/external-entities.mjs";
+import { emitEntity, entityReference, loadExternalEntities, resolveEntity } from "./lib/external-entities.mjs";
 import { buildVerifyPageEvidence, loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
 import { buildGuideWebPageExtras } from "./lib/build-guide-schema.mjs";
 import { buildArticleEeatExtras } from "./lib/build-article-eeat-schema.mjs";
@@ -297,6 +297,18 @@ async function buildSchemaOutput(source) {
       if (shown.documents.length) page.citation = [...[].concat(page.citation ?? []), ...shown.documents];
       if (shown.images.length) page.associatedMedia = [...[].concat(page.associatedMedia ?? []), ...shown.images];
     }
+  }
+
+  // Organisations a page is about, named in meta.aboutEntities and resolved from the registry (self-contained reference:
+  // id, type, name, sameAs). A name the registry does not hold is an error, never a silent omission.
+  if (source.meta?.aboutEntities?.length) {
+    const page = nodes.find((n) => n["@id"] === `${pageUrl}#webpage`);
+    const about = source.meta.aboutEntities.map((name) => {
+      const record = resolveEntity(externalEntities, name);
+      if (!record) throw new Error(`${source.route}: meta.aboutEntities names ${name}, which the entity registry does not hold`);
+      return entityReference(record);
+    });
+    page.about = [...[].concat(page.about ?? []), ...about];
   }
 
   if (source.route === "/contact") {

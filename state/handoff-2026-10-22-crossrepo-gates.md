@@ -48,3 +48,8 @@ Verifikasi: `npm run verify:jvto` (14 gerbang di dua repo) hijau; web `npx tsc -
 - Destinasi: `schema_json.@type` dan `sameAs` yang sudah ditulis di sumber destinasi tidak pernah sampai ke halaman (web hanya membaca `@graph`). Kini node TouristAttraction memuat tipe spesifik (Volcano/Park/Beach) dan Wikidata/Wikipedia dari sumber (`destination-identity.test.ts`). Papuma hanya Wikipedia (tanpa Wikidata: slot terbuka).
 - Hub `/destinations` memakai lapisan EKO (`getEcosystemWebPageLayer`); `/entity` mendapat `inLanguage` dan `publisher` (konstanta struktur, bukan teks). Crawler kini mencakup 5 halaman detail destinasi.
 - Tetap tahap 4: `FALLBACK_*` (FALLBACK_TOURIST_ATTRACTION_FACTS/GEO masih ada: sumbernya belum memuat semua fakta yang dikandungnya), `speakable`, ItemList hub, bidang ops, feed Things-to-do.
+
+## Pengukuran dampak (2026-10-23) [belum di-commit]
+- `state/ai-visibility/`: 30 pertanyaan (`prompts.json`), keterjangkauan bukti (`scripts/ai-visibility.mjs`), baseline pencarian web, baseline Search Console, README cara mengulang. Ulangi pengukuran yang sama 4-8 minggu setelah deploy.
+- Temuan: domain JVTO tidak muncul di 0 dari 30 hasil pencarian web; Trustpilot/TripAdvisor yang menjawab. Ringkasan AI memakai profil pihak ketiga yang salah: "didirikan 2016", "berbasis di Surabaya", NIB 0220001393513 (daftar pariwisata) berbeda dari NIB 1102230032918. Tindakan pemilik: koreksi profil TripAdvisor/Trustpilot/listing pariwisata.
+- Perbaikan kecil dari pengukuran: halaman `/isic/student-package` kini menyatakan ISIC (meta.aboutEntities, rujukan registri dengan provider ID 259268).
