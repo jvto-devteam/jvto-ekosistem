@@ -34,6 +34,7 @@ export const STEPS = [
   { repo: "web", script: "test:crew-graph", live: false },
   { repo: "web", script: "test:checkout-pricing", live: false },
   { repo: "eko", script: "verify:live-parity", live: true },
+  { repo: "eko", script: "check:live-jsonld", live: true },
 ];
 
 function run(step) {

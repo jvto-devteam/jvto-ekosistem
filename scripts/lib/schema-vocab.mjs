@@ -19,6 +19,10 @@ const MEDICAL_SPECIALTY = new Set(
     .split(" ")
     .map((name) => `https://schema.org/${name}`),
 );
+// Properties whose range is CreativeWork (or a URL): a plain sentence is not a valid value.
+const OBJECT_OR_URL_ONLY = new Set(["usageInfo"]);
+const validValueType = (property, value) =>
+  !OBJECT_OR_URL_ONLY.has(property) || [].concat(value).every((v) => typeof v !== "string" || /^https?:[/][/]/.test(v));
 const validEnumValue = (property, value) => property !== "medicalSpecialty" || [].concat(value).every((v) => MEDICAL_SPECIALTY.has(String(v?.["@id"] ?? v).replace("http://", "https://")));
 
 export const vocabVersion = VOCAB.version;
@@ -66,6 +70,7 @@ export function checkNodeVocab(node, where = "") {
   for (const property of Object.keys(node)) {
     if (property.startsWith("@")) continue;
     if (!known.some((type) => propertiesOf(type).has(property))) violations.push({ where, kind: "UNKNOWN_PROPERTY", type: known.join("+"), property });
+    else if (!validValueType(property, node[property])) violations.push({ where, kind: "INVALID_VALUE_TYPE", type: known.join("+"), property });
     else if (!validEnumValue(property, node[property])) violations.push({ where, kind: "INVALID_ENUM_VALUE", type: known.join("+"), property });
   }
   return violations;

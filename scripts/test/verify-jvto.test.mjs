@@ -22,7 +22,7 @@ if (!webScripts) console.log("verify-jvto.test.mjs: jvto-web not found, web step
 {
   const offline = STEPS.filter((s) => !s.live);
   assert.ok(offline.some((s) => s.repo === "eko") && offline.some((s) => s.repo === "web"), "offline set spans both repos");
-  assert.deepEqual(STEPS.filter((s) => s.live).map((s) => s.script), ["verify:live-parity"]);
+  assert.deepEqual(STEPS.filter((s) => s.live).map((s) => s.script), ["verify:live-parity", "check:live-jsonld"]);
 }
 
 console.log("verify-jvto.test.mjs: all assertions passed");

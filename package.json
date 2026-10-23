@@ -23,6 +23,7 @@
     "test:review-schema": "node scripts/test/review-schema/build-review-nodes.test.mjs",
     "watch:web-content": "node scripts/watch-web-content-sources.mjs",
     "verify:jvto": "node scripts/verify-jvto.mjs",
+    "check:live-jsonld": "node scripts/crawl-live-jsonld.mjs --strict",
     "verify:evidence-hashes": "node scripts/verify-evidence-hashes.mjs",
     "audit:website-live": "node scripts/live-html-audit.mjs",
     "check:single-home": "node scripts/check-single-home.mjs --family=all",

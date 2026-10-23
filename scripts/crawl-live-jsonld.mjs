@@ -4,6 +4,7 @@
  *
  *   node scripts/crawl-live-jsonld.mjs --out=state/crawl/before.json [--base=https://...] [--only=/,/contact]
  *   node scripts/crawl-live-jsonld.mjs --compare=before.json,after.json
+ *   node scripts/crawl-live-jsonld.mjs --strict             (exit 1 on any dangling @id, vocabulary violation or non-200)
  *
  * One row per route in route-output-index.json (plus /entity and the destination detail pages): node types, bytes, which watched properties
  * the page-level and Organization nodes carry, and every @id referenced but defined nowhere on that page.
@@ -124,6 +125,12 @@ async function crawl() {
     await writeFile(out, `${JSON.stringify(result, null, 1)}\n`, "utf8");
   }
   summarise(result);
+  // --strict: a live page with a dangling @id, a schema.org vocabulary violation or a non-200 status fails the run.
+  if (process.argv.includes("--strict")) {
+    const bad = Object.entries(result.pages).filter(([, p]) => p.status !== 200 || p.dangling?.length || p.vocab?.length);
+    for (const [route, p] of bad) console.log(`STRICT ${route}: status ${p.status}${p.dangling?.length ? ` dangling ${p.dangling.join(",")}` : ""}${p.vocab?.length ? ` vocab ${p.vocab.join(",")}` : ""}`);
+    if (bad.length) process.exitCode = 1;
+  }
   return result;
 }
 

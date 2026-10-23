@@ -22,6 +22,9 @@ const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"))
   // Enumeration-valued properties: free text is not a MedicalSpecialty (validator.schema.org flagged "General Practice").
   assert.deepEqual(keys({ "@type": "Physician", medicalSpecialty: "General Practice" }), ["Physician.medicalSpecialty"]);
   assert.deepEqual(keys({ "@type": "Physician", medicalSpecialty: "https://schema.org/PrimaryCare" }), []);
+  // Properties whose range is a CreativeWork or a URL: bare descriptive text is not convertible (validator.schema.org).
+  assert.deepEqual(keys({ "@type": "WebApplication", usageInfo: "Operational safety screening only." }), ["WebApplication.usageInfo"]);
+  assert.deepEqual(keys({ "@type": "WebApplication", usageInfo: { "@type": "CreativeWork", text: "Operational safety screening only." } }), []);
   assert.ok(propertiesOf("Permit").has("validFrom"), "Permit carries validFrom");
   assert.ok(propertiesOf("WebPage").has("lastReviewed") && propertiesOf("WebPage").has("reviewedBy"));
   assert.ok(checkGraphVocab([{ "@type": "WebPage", inLanguage: "en", about: { "@type": "Person", review: {} } }]).length === 1, "nested typed nodes are checked");
