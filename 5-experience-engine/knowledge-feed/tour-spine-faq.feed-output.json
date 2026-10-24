@@ -1,14 +1,14 @@
 {
   "schema_version": "jvto/output/tour-spine-faq/v1",
   "output_type": "tour_spine_faq_feed",
-  "generated_at": "2026-10-23T01:58:01.795Z",
+  "generated_at": "2026-10-24T21:03:29.988Z",
   "route_family": "tour-detail",
   "item_count": 10,
   "items": [
     {
       "id": "tour-all-inclusive-price",
       "question": "What exactly is covered in the all-inclusive price?",
-      "answer": "Every JVTO booking covers: private transport throughout, accommodation with breakfast, all park and crater entrance fees, a HPWKI-licensed guide, unlimited mineral water, and a JVTO travel T-shirt. Bromo packages additionally include the mandatory 4WD jeep for caldera access. Ijen packages include the professional gas mask required under BBKSDA SE.1658/K2/BIDTEK.1/KSA/9/2024, whose access conditions specify basic climbing safety equipment. There are no surprise \"local payments\" — every cost is itemised in your booking confirmation.",
+      "answer": "There are no surprise \"local payments\" — every cost is itemised in your booking confirmation. Ijen packages include the professional gas mask required under BBKSDA SE.1658/K2/BIDTEK.1/KSA/9/2024, whose access conditions specify basic climbing safety equipment.",
       "applies_when": "always",
       "facts": [
         {
@@ -18,7 +18,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
@@ -28,7 +28,7 @@
         ]
       },
       "ui_meta": "See inclusions & exclusions",
-      "ui_link": "/policy/booking-payment-cancellation"
+      "ui_link": "#whats-covered"
     },
     {
       "id": "tour-licensed-operator",
@@ -53,7 +53,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/organization-identity/organization.json"
@@ -80,7 +80,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/partners.json"
@@ -99,7 +99,7 @@
       "applies_when": "always",
       "facts": [],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
         ],
@@ -115,7 +115,7 @@
       "applies_when": "always",
       "facts": [],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json"
         ],
@@ -136,7 +136,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
@@ -151,7 +151,7 @@
     {
       "id": "tour-booking-deposit",
       "question": "How do I book, and what do I pay up front?",
-      "answer": "Bookings are made only on javavolcano-touroperator.com. A 20% deposit confirms the booking; if Day 1 is within 14 days, JVTO may require up to 100% at booking. The balance is due 5 days before Day 1 when paying by card or QRIS, and 3 days before Day 1 by bank wire or Wise.",
+      "answer": "Bookings are made only on javavolcano-touroperator.com. A 20% deposit confirms the booking; if Day 1 is within 14 days, JVTO may require up to 100% at booking.",
       "applies_when": "always",
       "facts": [
         {
@@ -168,20 +168,10 @@
           "key": "booking.close_departure_max_percent",
           "value": 100,
           "source_pointer": "deposit-and-balance-rules.json#rules[id=close-departure-full-payment].maximumRequiredPayment"
-        },
-        {
-          "key": "booking.card_balance_days",
-          "value": 5,
-          "source_pointer": "deposit-and-balance-rules.json#rules[id=card-qris-balance-deadline].deadlineDaysBeforeDay1"
-        },
-        {
-          "key": "booking.bank_balance_days",
-          "value": 3,
-          "source_pointer": "deposit-and-balance-rules.json#rules[id=bank-wise-balance-deadline].deadlineDaysBeforeDay1"
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "2-product-and-commercial-core/deposit-rules/deposit-and-balance-rules.json"
@@ -189,9 +179,7 @@
         "fact_keys": [
           "booking.deposit_percent",
           "booking.close_departure_days",
-          "booking.close_departure_max_percent",
-          "booking.card_balance_days",
-          "booking.bank_balance_days"
+          "booking.close_departure_max_percent"
         ]
       },
       "ui_meta": "See booking & payment policy",
@@ -200,7 +188,7 @@
     {
       "id": "tour-cancellation",
       "question": "What happens if I need to cancel?",
-      "answer": "Cancel the complete booking 48 hours or more before Day 1 and you receive Lifetime Package Credit: it never expires, preserves the same package, original pax entitlement and original confirmed price, and can be transferred once. It is not cash and cannot be exchanged for cash. Cancel less than 48 hours before Day 1 and the booking is forfeited, with no credit created. If one traveller cancels while the tour continues, that traveller is refunded 100% at 48 hours or more, 50% within 48 hours, and 0% after Day 1, provided at least 2 paying travellers remain.",
+      "answer": "Cancel the complete booking 48 hours or more before Day 1 and you receive Lifetime Package Credit. It is not cash and cannot be exchanged for cash. Cancel less than 48 hours before Day 1 and the booking is forfeited, with no credit created.",
       "applies_when": "always",
       "facts": [
         {
@@ -210,7 +198,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json"
@@ -235,7 +223,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json"
@@ -270,7 +258,7 @@
         }
       ],
       "source_trace": {
-        "generated_at": "2026-10-23T01:58:01.795Z",
+        "generated_at": "2026-10-24T21:03:29.988Z",
         "source_files": [
           "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",
           "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json"
@@ -286,7 +274,7 @@
     }
   ],
   "source_trace": {
-    "generated_at": "2026-10-23T01:58:01.795Z",
+    "generated_at": "2026-10-24T21:03:29.988Z",
     "generator": "scripts/generate-tour-spine-faq.mjs",
     "source_files": [
       "1-knowledge-and-evidence-core/tours/faq-spine/tour-spine-faq.source.json",

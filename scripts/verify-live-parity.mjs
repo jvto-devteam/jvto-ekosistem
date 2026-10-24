@@ -74,8 +74,10 @@ function tourExpectations() {
     const c = JSON.parse(readFileSync(path.join(dir, name), "utf8"));
     const list = [{ label: "package name", needle: squash(c.name) }];
     for (const day of c.itineraryDays ?? []) list.push({ label: `day ${day.day} title`, needle: squash(day.title) });
-    const low = c.pricing?.low_price;
-    if (low) list.push({ label: "from price", needle: squash(String(low).replace(/(\d)(?=(\d{3})+$)/g, "$1.")) });
+    // Owner instruction 2026-10-25: the page shows the 2-traveller tier per person, not low_price
+    // (low_price stays in the schema AggregateOffer only). paxMax 0 = open-ended.
+    const twoPax = (c.offers?.tiers ?? []).find((t) => 2 >= t.paxMin && (t.paxMax === 0 || 2 <= t.paxMax));
+    if (twoPax?.pricePerPerson) list.push({ label: "from price (2 travelers)", needle: squash(String(twoPax.pricePerPerson).replace(/(\d)(?=(\d{3})+$)/g, "$1.")) });
     // Booking terms (data-exposure-registry: shown fields of the contract) must reach the page too.
     for (const req of c.travelerRequirements ?? []) list.push({ label: "traveler requirement", needle: squash(req) });
     if (c.operationalComplexityNote) list.push({ label: "route coordination note", needle: squash(c.operationalComplexityNote) });

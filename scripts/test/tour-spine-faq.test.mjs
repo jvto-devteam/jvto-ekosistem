@@ -493,14 +493,16 @@ const compile = (items, canonical = canonicalFixture()) =>
 
 console.log("tour-spine-faq.test.mjs: all assertions passed");
 
-// The booking answer states the deposit and balance deadlines from deposit-and-balance-rules.json and from nowhere else.
+// The booking answer states the deposit from deposit-and-balance-rules.json and from nowhere else. The balance
+// deadlines are not repeated here (plan fase 2 decision 4): TourBookingTerms + the linked policy page carry them.
 {
   const rules = JSON.parse(await readFile(path.join(ROOT, "2-product-and-commercial-core/deposit-rules/deposit-and-balance-rules.json"), "utf8")).rules;
   const out = JSON.parse(await readFile(path.join(ROOT, "5-experience-engine/knowledge-feed/tour-spine-faq.feed-output.json"), "utf8"));
-  const answer = out.items.find((i) => i.id === "tour-booking-deposit").answer;
+  const item = out.items.find((i) => i.id === "tour-booking-deposit");
+  const answer = item.answer;
   const deposit = rules.find((r) => r.id === "standard-deposit").value;
-  const card = rules.find((r) => r.id === "card-qris-balance-deadline").deadlineDaysBeforeDay1;
-  const bank = rules.find((r) => r.id === "bank-wise-balance-deadline").deadlineDaysBeforeDay1;
-  assert.ok(answer.includes(`A ${deposit}% deposit`) && answer.includes(`${card} days before Day 1 when paying by card`) && answer.includes(`${bank} days before Day 1 by bank wire`), answer);
+  assert.ok(answer.includes(`A ${deposit}% deposit`), answer);
+  assert.ok(!/days before Day 1/.test(answer), `balance deadlines belong to the policy page: ${answer}`);
+  assert.equal(item.ui_link, "/policy/booking-payment-cancellation");
   assert.ok(!/[{][{]/.test(answer), "no unresolved token");
 }

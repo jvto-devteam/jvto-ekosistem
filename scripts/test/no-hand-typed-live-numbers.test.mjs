@@ -58,7 +58,9 @@ const load = (file) => {
 }
 
 {
-  // "From IDR 2.85M/pax" in a contract's seoDescription must be that contract's own lowest price.
+  // "From IDR 4.05M/pax (2 travelers)" in a contract's seoDescription must be that contract's
+  // own 2-traveller tier price (owner decision 2026-10-25: the displayed default is 2 pax;
+  // schema lowPrice is unchanged).
   const dir = path.join(root, "2-product-and-commercial-core/tour-products");
   let checked = 0;
   for (const name of readdirSync(dir).filter((n) => n.endsWith(".product-contract.json"))) {
@@ -66,13 +68,39 @@ const load = (file) => {
     const match = /From IDR ([\d.]+)M/.exec(contract.seoDescription ?? "");
     if (!match) continue;
     checked += 1;
+    const tier = (contract.offers?.tiers ?? []).find((t) => t.paxMin <= 2 && (t.paxMax === 0 || t.paxMax >= 2));
     assert.equal(
-      Number(match[1]) * 1_000_000,
-      contract.pricing.low_price,
-      `${name}: seoDescription says From IDR ${match[1]}M but pricing.low_price is ${contract.pricing.low_price}`,
+      Math.round(Number(match[1]) * 1_000_000),
+      tier?.pricePerPerson,
+      `${name}: seoDescription says From IDR ${match[1]}M but the 2-traveller tier is ${tier?.pricePerPerson}`,
     );
   }
   assert.ok(checked > 0, "no contract carries a 'From IDR' price: the check is vacuous");
+
+  // The same rule for the two hub pages: "From IDR …M/pax (2 travelers)" in tours/from-<hub>.source.json
+  // must be the lowest 2-traveller tier among that hub's contracts.
+  let hubsChecked = 0;
+  for (const hub of ["from-bali", "from-surabaya"]) {
+    const src = JSON.parse(readFileSync(path.join(root, `1-knowledge-and-evidence-core/tours/${hub}.source.json`), "utf8"));
+    const strings = [];
+    (function walk(v) {
+      if (typeof v === "string") strings.push(v);
+      else if (v && typeof v === "object") for (const k of Object.keys(v)) walk(v[k]);
+    })(src);
+    const prices = readdirSync(dir)
+      .filter((n) => n.startsWith(`tours__${hub}__`) && n.endsWith(".product-contract.json"))
+      .map((n) => JSON.parse(readFileSync(path.join(dir, n), "utf8")))
+      .map((c) => (c.offers?.tiers ?? []).find((t) => t.paxMin <= 2 && (t.paxMax === 0 || t.paxMax >= 2))?.pricePerPerson)
+      .filter((p) => typeof p === "number");
+    const low = Math.min(...prices);
+    for (const text of strings) {
+      for (const m of text.matchAll(/From IDR ([\d.]+)M/g)) {
+        hubsChecked += 1;
+        assert.equal(Math.round(Number(m[1]) * 1_000_000), low, `${hub}.source.json says From IDR ${m[1]}M but the lowest 2-traveller tier of the hub is ${low}`);
+      }
+    }
+  }
+  assert.ok(hubsChecked > 0, "no hub source carries a 'From IDR' price: the hub check is vacuous");
 }
 
 {

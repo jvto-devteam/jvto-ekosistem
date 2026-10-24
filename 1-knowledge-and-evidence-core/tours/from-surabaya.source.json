@@ -6,9 +6,10 @@
   "route": "/tours/from-surabaya",
   "meta": {
     "route": "/tours/from-surabaya",
+    "navLabel": "Tours From Surabaya",
     "title": "Private Volcano Tours from Surabaya",
     "browserTitle": "Bromo Ijen Tour from Surabaya — 13 Private Packages | JVTO",
-    "description": "Private 2D–6D Bromo, Ijen & Tumpak Sewu tours from Surabaya. Tourist Police-led, all-inclusive. From IDR 1.55M/pax.",
+    "description": "Private 1D–6D Bromo, Ijen & Tumpak Sewu tours from Surabaya. Tourist Police-led, all-inclusive. From IDR 1.55M/pax (2 travelers).",
     "section": "tours",
     "status": "published",
     "owner": "editorial",
@@ -27,12 +28,19 @@
     "format": "json",
     "payload": {
       "lede": [
-        "Private 2D–6D Bromo, Ijen & Tumpak Sewu tours from Surabaya. Tourist Police-led, all-inclusive."
+        "Private 1D–6D Bromo, Ijen & Tumpak Sewu tours from Surabaya. Tourist Police-led, all-inclusive."
       ],
       "lastReviewed": "2026-08-18",
       "owner": "editorial",
       "reviewStatus": "migrated-from-jvto-web-inline-fallback",
       "pageContent": {
+        "hero": {
+          "h1": {
+            "lead": "Private Volcano Tours from Surabaya —",
+            "emphasis": "Police-Led, All-Inclusive."
+          },
+          "lede": "{PACKAGE_COUNT_SURABAYA} private packages: Kawah Ijen, Mount Bromo, Tumpak Sewu & Madakaripura. Your own vehicle. Your own crew. Led by an active Tourist Police officer."
+        },
         "packagesIntro": "Dedicated vehicle, English-speaking crew, entrance fees, accommodation + breakfast, mineral water, JVTO T-shirt. Price per person — no hidden local payments.",
         "inclusions": [
           {

@@ -6,9 +6,10 @@
   "route": "/tours/from-bali",
   "meta": {
     "route": "/tours/from-bali",
+    "navLabel": "Tours From Bali",
     "title": "Private East Java Volcano Tours from Bali",
     "browserTitle": "Bromo Ijen Tour from Bali — 4 Private Packages | JVTO",
-    "description": "Private 3D–5D Bromo & Ijen tours from Bali, ferry crossing included. Tourist Police-led, all-inclusive. From IDR 2.85M/pax.",
+    "description": "Private 3D–5D Bromo & Ijen tours from Bali, ferry crossing included. Tourist Police-led, all-inclusive. From IDR 4.05M/pax (2 travelers).",
     "section": "tours",
     "status": "published",
     "owner": "editorial",
@@ -34,9 +35,18 @@
       "reviewStatus": "migrated-from-jvto-web-inline-fallback",
       "pageContent": {
         "packagesIntro": "Dedicated vehicle, English-speaking crew, ferry crossing (Gilimanuk–Ketapang), entrance fees, accommodation + breakfast, gas masks, mineral water, JVTO T-shirt. Price per person — no hidden local payments.",
-        "routeOverview": {
-          "title": "Bali to East Java — what the route looks like"
+        "hero": {
+          "h1": {
+            "lead": "Private East Java Volcano Tours from Bali —",
+            "emphasis": "Police-Led, Ferry Included."
+          },
+          "lede": "{PACKAGE_COUNT_BALI} private packages: Kawah Ijen, Mount Bromo, Tumpak Sewu & Papuma Beach. Cross from Bali to East Java with your own vehicle, your own crew, and no hidden costs."
         },
+        "routeOverview": {
+          "title": "Bali to East Java — what the route looks like",
+          "body": "All {PACKAGE_COUNT_BALI} Bali packages cross from Bali to East Java by ferry on Day 1. Three packages finish in Surabaya (one-way overland); one package returns you to Bali on Day 3. Pick-up is from your Bali hotel or address."
+        },
+        "endPointNote": "Three of {PACKAGE_COUNT_BALI} Bali packages finish in Surabaya — plan onward transport from Surabaya (flights, train, or bus) in advance.",
         "inclusions": [
           {
             "label": "Bali–Java ferry crossing",

@@ -10,13 +10,13 @@
     {
       "id": "tour-all-inclusive-price",
       "question": "What exactly is covered in the all-inclusive price?",
-      "answer_template": "Every JVTO booking covers: private transport throughout, accommodation with breakfast, all park and crater entrance fees, a HPWKI-licensed guide, unlimited mineral water, and a JVTO travel T-shirt. Bromo packages additionally include the mandatory 4WD jeep for caldera access. Ijen packages include the professional gas mask required under BBKSDA {{credential.bbksda_se_1658}}, whose access conditions specify basic climbing safety equipment. There are no surprise \"local payments\" — every cost is itemised in your booking confirmation.",
+      "answer_template": "There are no surprise \"local payments\" — every cost is itemised in your booking confirmation. Ijen packages include the professional gas mask required under BBKSDA {{credential.bbksda_se_1658}}, whose access conditions specify basic climbing safety equipment.",
       "facts": [
         "credential.bbksda_se_1658"
       ],
       "applies_when": "always",
       "ui_meta": "See inclusions & exclusions",
-      "ui_link": "/policy/booking-payment-cancellation",
+      "ui_link": "#whats-covered",
       "status": "published"
     },
     {
@@ -81,13 +81,11 @@
     {
       "id": "tour-booking-deposit",
       "question": "How do I book, and what do I pay up front?",
-      "answer_template": "Bookings are made only on javavolcano-touroperator.com. A {{booking.deposit_percent}}% deposit confirms the booking; if Day 1 is within {{booking.close_departure_days}} days, JVTO may require up to {{booking.close_departure_max_percent}}% at booking. The balance is due {{booking.card_balance_days}} days before Day 1 when paying by card or QRIS, and {{booking.bank_balance_days}} days before Day 1 by bank wire or Wise.",
+      "answer_template": "Bookings are made only on javavolcano-touroperator.com. A {{booking.deposit_percent}}% deposit confirms the booking; if Day 1 is within {{booking.close_departure_days}} days, JVTO may require up to {{booking.close_departure_max_percent}}% at booking.",
       "facts": [
         "booking.deposit_percent",
         "booking.close_departure_days",
-        "booking.close_departure_max_percent",
-        "booking.card_balance_days",
-        "booking.bank_balance_days"
+        "booking.close_departure_max_percent"
       ],
       "applies_when": "always",
       "ui_meta": "See booking & payment policy",
@@ -97,7 +95,7 @@
     {
       "id": "tour-cancellation",
       "question": "What happens if I need to cancel?",
-      "answer_template": "Cancel the complete booking 48 hours or more before Day 1 and you receive {{policy.credit_product}}: it never expires, preserves the same package, original pax entitlement and original confirmed price, and can be transferred once. It is not cash and cannot be exchanged for cash. Cancel less than 48 hours before Day 1 and the booking is forfeited, with no credit created. If one traveller cancels while the tour continues, that traveller is refunded 100% at 48 hours or more, 50% within 48 hours, and 0% after Day 1, provided at least 2 paying travellers remain.",
+      "answer_template": "Cancel the complete booking 48 hours or more before Day 1 and you receive {{policy.credit_product}}. It is not cash and cannot be exchanged for cash. Cancel less than 48 hours before Day 1 and the booking is forfeited, with no credit created.",
       "facts": [
         "policy.credit_product"
       ],

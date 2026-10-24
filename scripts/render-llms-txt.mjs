@@ -68,7 +68,11 @@ function formatReviewProfile(profile) {
   return `- **${profile.platform}**: ${rating}, ${count}${verified}. ${profile.profileUrl}`;
 }
 
-/** Catalogue floor: lowest low_price across every product contract. */
+/**
+ * Catalogue floor as displayed: the lowest 2-traveller tier price per person across
+ * active product contracts (owner decision 2026-10-25: the default displayed price is
+ * the 2-pax tier, labelled "(2 travelers)"; schema lowPrice stays the true minimum).
+ */
 async function readPriceFloor() {
   const files = (await readdir(path.join(ROOT, TOUR_PRODUCTS_DIR))).filter((f) =>
     f.endsWith(".product-contract.json")
@@ -76,8 +80,12 @@ async function readPriceFloor() {
   const prices = [];
   for (const file of files) {
     const contract = await readJson(path.join(TOUR_PRODUCTS_DIR, file));
-    const low = contract?.pricing?.low_price ?? contract?.low_price;
-    if (typeof low === "number" && low > 0) prices.push(low);
+    if (contract?.status && contract.status !== "active") continue;
+    const tier = (contract?.offers?.tiers ?? []).find(
+      (t) => t.paxMin <= 2 && (t.paxMax === 0 || t.paxMax >= 2)
+    );
+    const price = tier?.pricePerPerson;
+    if (typeof price === "number" && price > 0) prices.push(price);
   }
   return prices.length ? Math.min(...prices) : null;
 }
@@ -274,7 +282,7 @@ async function main() {
       ? `${aggregateProfile.rating}/5 from ${aggregateProfile.reviewCount} Google reviews.`
       : null,
     nib ? `NIB ${nib.value}.` : null,
-    priceFloor ? `From IDR ${(priceFloor / 1_000_000).toFixed(2).replace(/\.?0+$/, "")}M/pax.` : null,
+    priceFloor ? `From IDR ${(priceFloor / 1_000_000).toFixed(2).replace(/\.?0+$/, "")}M/pax (2 travelers).` : null,
   ]
     .filter(Boolean)
     .join(" ");
