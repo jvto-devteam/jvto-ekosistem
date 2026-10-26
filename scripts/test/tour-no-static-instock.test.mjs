@@ -18,10 +18,12 @@ const onRequest = new Set(
   readdirSync(path.join(root, TP))
     .filter((n) => n.endsWith(".product-contract.json"))
     .map((n) => JSON.parse(readFileSync(path.join(root, TP, n), "utf8")))
-    .filter((c) => (c.availability?.status ?? "on_request") === "on_request")
+    // on_request (no adapter) and calendar (ops closure calendar + lead time, plan fase 4) are both
+    // non-stock states: neither may surface as InStock/PreOrder.
+    .filter((c) => ["on_request", "calendar"].includes(c.availability?.status ?? "on_request"))
     .map((c) => c.slug.replaceAll("/", "__")),
 );
-assert.equal(onRequest.size, 17, "all 17 products are on_request");
+assert.equal(onRequest.size, 17, "all 17 products are on_request or calendar");
 
 const offenders = [];
 for (const name of readdirSync(path.join(root, PAGES)).filter((n) => /^tours__/.test(n))) {

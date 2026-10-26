@@ -589,8 +589,10 @@
     ]
   },
   "availability": {
-    "status": "on_request",
-    "instantConfirmationEligible": false,
+    "source": "ops_closure_calendar",
+    "status": "calendar",
+    "leadTimeHours": 24,
+    "instantConfirmationEligible": true,
     "availabilityResponseSla": null,
     "closuresRef": "4-operations-core/closure-and-plan-b/departure-closures.json"
   },
@@ -615,5 +617,8 @@
       "owner": "operations",
       "field": "availability.availabilityResponseSla"
     }
-  ]
+  ],
+  "beforeYouGo": null,
+  "pdpLayout": "v2",
+  "pdpLayoutEnabled": true
 }

@@ -614,8 +614,10 @@
     ]
   },
   "availability": {
-    "status": "on_request",
-    "instantConfirmationEligible": false,
+    "source": "ops_closure_calendar",
+    "status": "calendar",
+    "leadTimeHours": 24,
+    "instantConfirmationEligible": true,
     "availabilityResponseSla": null,
     "closuresRef": "4-operations-core/closure-and-plan-b/departure-closures.json"
   },
@@ -635,5 +637,45 @@
       "owner": "operations",
       "field": "availability.availabilityResponseSla"
     }
-  ]
+  ],
+  "beforeYouGo": {
+    "destinations": [
+      {
+        "destination": "dest:tumpak-sewu",
+        "fitness": "strenuous",
+        "requiredGear": [
+          "wet-grip footwear",
+          "quick-dry clothing"
+        ],
+        "operationalFlags": [
+          "steep_wet_terrain",
+          "fixed_ropes",
+          "river_crossing",
+          "rain_dependent"
+        ],
+        "source": "1-knowledge-and-evidence-core/destination-knowledge/tumpak-sewu-waterfall.content.json"
+      },
+      {
+        "destination": "dest:bromo",
+        "fitness": "moderate",
+        "requiredGear": [
+          "warm layers",
+          "closed shoes"
+        ],
+        "operationalFlags": [
+          "pre_dawn_start",
+          "jeep_handoff",
+          "weather_dependent_sunrise"
+        ],
+        "source": "1-knowledge-and-evidence-core/destination-knowledge/mount-bromo.content.json"
+      }
+    ],
+    "health": {
+      "summary": "No Ijen health screening requirement identified for this route",
+      "includesIjen": false,
+      "source": "health_requirements.requirement_summary"
+    }
+  },
+  "pdpLayout": "v2",
+  "pdpLayoutEnabled": true
 }

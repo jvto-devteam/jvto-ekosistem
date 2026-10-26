@@ -179,9 +179,37 @@ export function derivePublicationBlockers(contract, destinationModules) {
   return out;
 }
 
-// No availability adapter exists: every product is on request, never instant.
-export function deriveAvailability() {
-  return { status: "on_request", instantConfirmationEligible: false, availabilityResponseSla: null, closuresRef: CLOSURES };
+// Availability (owner decision via main session, plan fase 4, 2026-10-26): the source is the operations
+// closure calendar (closuresRef) plus the contract's own lead time (pickup_coverage.min_lead_time_hours, else
+// 24). status "calendar" means: a departure date that is not inside a closure range and is at least
+// leadTimeHours ahead may be booked now (instantConfirmationEligible applies ONLY to such a date); a closed
+// date is not bookable; no date chosen is not a stock statement. "calendar" is deliberately not an adapter
+// status, so build-tourist-trip offerAvailability() emits no schema.org availability (never static InStock).
+export const DEFAULT_LEAD_TIME_HOURS = 24;
+export function deriveAvailability(contract = {}) {
+  const lead = contract.pickup_coverage?.min_lead_time_hours;
+  return {
+    source: "ops_closure_calendar",
+    status: "calendar",
+    leadTimeHours: Number.isInteger(lead) && lead > 0 ? lead : DEFAULT_LEAD_TIME_HOURS,
+    instantConfirmationEligible: true,
+    availabilityResponseSla: null,
+    closuresRef: CLOSURES,
+  };
+}
+
+// beforeYouGo for tours without Ijen (Ijen tours carry the Ijen health-screening flow instead, so null):
+// a list of source data, no prose. Per visited destination its module fitness / requiredGear /
+// operationalFlags, plus the contract's health_requirements summary. Null when nothing is stored (G3).
+export function deriveBeforeYouGo(contract, modules, destinationModules) {
+  if (destinationModules.includes("dest:ijen")) return null;
+  const destinations = destinationModules
+    .filter((id) => modules[id])
+    .map((id) => ({ destination: id, fitness: modules[id].fitness ?? null, requiredGear: modules[id].requiredGear ?? [], operationalFlags: modules[id].operationalFlags ?? [], source: MODULE_HOMES[id].file }));
+  const hr = contract.health_requirements;
+  const health = hr?.requirement_summary ? { summary: hr.requirement_summary, includesIjen: hr.includes_ijen ?? false, source: "health_requirements.requirement_summary" } : null;
+  if (!destinations.length && !health) return null;
+  return { destinations, health };
 }
 
 export function deriveAll(contract, modules) {
@@ -191,7 +219,10 @@ export function deriveAll(contract, modules) {
     gearItems: deriveGearItems(contract, modules),
     difficulty: deriveDifficulty(contract, modules),
     ratings: deriveRatingsSpec(),
-    availability: deriveAvailability(),
+    availability: deriveAvailability(contract),
+    beforeYouGo: deriveBeforeYouGo(contract, modules, destinationModules),
+    pdpLayout: "v2",
+    pdpLayoutEnabled: true,
     publicationBlockers: derivePublicationBlockers(contract, destinationModules),
   };
 }

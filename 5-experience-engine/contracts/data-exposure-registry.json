@@ -460,6 +460,11 @@
           "slot": "tour-pdp-v2",
           "note": "derived from itineraryDays + destination pdpModule; web PDP v2 reads it"
         },
+        "beforeYouGo": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "non-Ijen tours: module fitness/requiredGear/operationalFlags + health_requirements summary, derived, no prose; null on Ijen tours"
+        },
         "gearItems": {
           "status": "to-show",
           "slot": "tour-pdp-v2",
@@ -478,7 +483,7 @@
         "availability": {
           "status": "to-show",
           "slot": "tour-pdp-v2",
-          "note": "on_request state for the PDP v2 availability flow; never rendered as InStock"
+          "note": "ops closure calendar + leadTimeHours (status calendar) for the PDP v2 availability flow; never rendered as InStock"
         },
         "publicationBlockers": {
           "status": "internal",

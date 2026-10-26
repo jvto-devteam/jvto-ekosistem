@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { offerAvailability } from "../lib/build-tourist-trip.mjs";
 import {
   CLOSURES,
   DK,
@@ -22,8 +23,8 @@ import {
 // - no sensitive field name in the product, destination or closure data;
 // - destinationModules, gearItems, difficulty, ratings, availability, publicationBlockers equal what
 //   scripts/derive-tour-pdp-fields.mjs derives (run it with --write after editing a module or a day);
-// - availability is on_request and never instant while no availability adapter exists;
-// - pdpLayout v2 is on the pilot only, and switched off until deploy step 6;
+// - availability is the ops closure calendar + lead time (status calendar, never schema.org availability);
+// - pdpLayout v2 on all 17, switched off until the web deploy; beforeYouGo (non-Ijen) is module data;
 // - the aggregateRating {0,0} placeholder is gone, and the route rating the PDP v2 shows resolves to the
 //   same numbers as the TouristTrip node in JSON-LD.
 // The "no static InStock in any tour output" check lives in tour-no-static-instock.test.mjs (red until the
@@ -109,14 +110,22 @@ for (const { file, c } of contracts) {
 
 // ---- 5. availability, layout flag, blockers ----
 for (const { file, c } of contracts) {
-  assert.equal(c.availability.status, "on_request", `${file}: no availability adapter, so on_request`);
-  assert.equal(c.availability.instantConfirmationEligible, false, `${file}: never instant without an adapter`);
+  // availability: ops closure calendar + contract lead time. "calendar" = a date outside every closure range
+  // and >= leadTimeHours ahead is bookable now (instantConfirmationEligible applies to such a date only); a
+  // closed date is not; no date is no stock statement. Never an adapter status, so no schema availability.
+  assert.equal(c.availability.source, "ops_closure_calendar", `${file}: availability source is the closure calendar`);
+  assert.equal(c.availability.status, "calendar", `${file}: availability status is calendar`);
+  assert.equal(c.availability.instantConfirmationEligible, true, `${file}: instant only through calendar semantics`);
+  assert.equal(c.availability.leadTimeHours, c.pickup_coverage?.min_lead_time_hours ?? 24, `${file}: lead time from the contract`);
+  assert.equal(c.availability.closuresRef, CLOSURES, `${file}: closures ref`);
   assert.equal(c.availability.availabilityResponseSla, null, `${file}: SLA is blocked until operations sets it`);
-  if (c.slug === PILOT) {
-    assert.equal(c.pdpLayout, "v2", "pilot carries pdpLayout v2");
-    assert.equal(typeof c.pdpLayoutEnabled, "boolean", "pilot carries the pdpLayoutEnabled switch");
-  } else {
-    assert.ok(!("pdpLayout" in c) && !("pdpLayoutEnabled" in c), `${file}: pdpLayout is on the pilot only`);
+  assert.equal(offerAvailability(c.availability), null, `${file}: calendar status never maps to schema.org availability`);
+  assert.equal(c.pdpLayout, "v2", `${file}: pdpLayout v2`);
+  assert.equal(c.pdpLayoutEnabled, true, `${file}: v2 is the template for every tour (web a56feb37 live)`);
+  if (c.destinationModules.includes("dest:ijen")) assert.equal(c.beforeYouGo, null, `${file}: Ijen tours carry no beforeYouGo`);
+  else {
+    assert.ok(c.beforeYouGo && c.beforeYouGo.destinations.length > 0, `${file}: non-Ijen tour has beforeYouGo sources`);
+    for (const d of c.beforeYouGo.destinations) assert.deepEqual(d.requiredGear, modules[d.destination].requiredGear, `${file}: beforeYouGo gear is module data`);
   }
   for (const b of c.publicationBlockers) assert.ok(b.id && b.owner && b.field, `${file}: blocker needs id, owner, field`);
   const ijen = c.destinationModules.includes("dest:ijen");
