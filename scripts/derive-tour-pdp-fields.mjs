@@ -11,18 +11,22 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { TP, deriveAll, loadModules, serializeLike } from "./lib/tour-pdp-fields.mjs";
+import { REVIEWS, TP, deriveAll, deriveFeaturedReviews, loadDeriveContext, loadModules, readJson, serializeLike } from "./lib/tour-pdp-fields.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const write = process.argv.includes("--write");
 const modules = loadModules(root);
+const ctx = loadDeriveContext(root);
+// featuredReviews is picked from reviews.json at derive time (ids only); the test checks validity, not the pick,
+// so a newly synced review never fails a deploy. Re-run this script to refresh the pick.
+const reviewsDoc = readJson(root, REVIEWS);
 
 let changed = 0;
 for (const name of readdirSync(path.join(root, TP)).filter((n) => n.endsWith(".product-contract.json")).sort()) {
   const file = path.join(root, TP, name);
   const original = readFileSync(file, "utf8");
   const contract = JSON.parse(original);
-  const derived = deriveAll(contract, modules);
+  const derived = { ...deriveAll(contract, modules, ctx), featuredReviews: deriveFeaturedReviews(contract, reviewsDoc) };
   const next = { ...contract };
   const isPlaceholderRating = (r) => r && Number(r.ratingValue) === 0 && Number(r.reviewCount) === 0;
   if (isPlaceholderRating(next.aggregateRating)) delete next.aggregateRating;

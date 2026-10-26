@@ -11,10 +11,16 @@ import {
   REVIEWS,
   ROUTE_NAMES,
   TP,
+  VEHICLE_PLANS,
+  VEHICLE_RULES,
   deriveAll,
+  loadDeriveContext,
   loadModules,
+  resolveRef,
+  resolveReviewDistribution,
   resolveTourRatings,
 } from "../lib/tour-pdp-fields.mjs";
+import { isHubEligible } from "../lib/review-schema/build-review-nodes.mjs";
 
 // Tour PDP v2 data (plan fase 3A, 2026-10-26). Ports the owner pack's validate.mjs checks onto the real
 // contracts and holds the derived v2 blocks to their derivation:
@@ -39,6 +45,7 @@ const contracts = readdirSync(path.join(root, TP))
   .sort()
   .map((file) => ({ file, c: read(`${TP}/${file}`) }));
 const modules = loadModules(root);
+const ctx = loadDeriveContext(root);
 
 // ---- 1. catalog identity ----
 {
@@ -99,7 +106,7 @@ for (const { file, c } of contracts) {
 
 // ---- 4. derived blocks equal their derivation ----
 for (const { file, c } of contracts) {
-  const d = deriveAll(c, modules);
+  const d = deriveAll(c, modules, ctx);
   for (const key of Object.keys(d)) assert.deepEqual(c[key], d[key], `${file}: ${key} drifted from its derivation (node scripts/derive-tour-pdp-fields.mjs --write)`);
   for (const g of c.gearItems) {
     assert.ok(["required", "recommended", "provided"].includes(g.kind), `${file}: gear kind ${g.kind}`);
@@ -171,6 +178,72 @@ assert.equal(contracts.filter(({ c }) => c.destinationModules.includes("dest:ije
   // BLOCKED_RANGES on 2026-10-26), and a count lock would fail test:schema in the deploy on the first one.
   assert.ok(doc.ranges.length >= 1, "at least one closure range");
   assert.equal(new Set(doc.ranges.map((r) => `${r.start}|${r.end}`)).size, doc.ranges.length, "no duplicate closure range");
+}
+
+// ---- 9. redesign visuals and featured content (plan fase 5, 2026-10-26) ----
+// Every field is derived (deriveAll) or validated against its source; nothing here is typed text. Text the
+// page prints is reached through `ref` (a path inside the contract) and resolved verbatim by resolveRef.
+{
+  const reviewsDoc = read(REVIEWS);
+  const byId = new Map((reviewsDoc.reviews ?? []).map((r) => [r.id, r]));
+  const plans = read(VEHICLE_PLANS);
+  const rules = read(VEHICLE_RULES).vehicleRules;
+  const isUrl = (s) => typeof s === "string" && /^(https:\/\/|\/)[^\s]+\.(webp|jpe?g|jfif|png|avif)$/i.test(s);
+  for (const { file, c } of contracts) {
+    // day images: one per itinerary day, each traced to the contract field it came from
+    assert.ok(Array.isArray(c.dayImages), `${file}: dayImages`);
+    assert.deepEqual(c.dayImages.map((d) => d.dayNumber), c.itineraryDays.map((d) => d.day), `${file}: one dayImages entry per day`);
+    for (const d of c.dayImages) {
+      if (d.image === null) { assert.equal(d.source, null, `${file}: day ${d.dayNumber} null image has no source`); continue; }
+      assert.ok(isUrl(d.image), `${file}: day ${d.dayNumber} image ${d.image}`);
+      assert.equal(resolveRef(c, d.source), d.image, `${file}: day ${d.dayNumber} image is the value at ${d.source}`);
+    }
+    // hotel images (v1 slider data, accommodationPlan[].image): present for every night that names a hotel
+    for (const a of c.accommodationPlan ?? []) assert.ok(isUrl(a.image), `${file}: night ${a.night} hotel image`);
+    // vehicle images per ladder row, from vehicle-plans.json; a jeep only on tours that visit Bromo
+    assert.equal(c.vehicleImages.rows.length, rules.length, `${file}: one vehicle image row per ladder row`);
+    c.vehicleImages.rows.forEach((row, i) => {
+      assert.equal(row.groupSize, rules[i].groupSize, `${file}: ladder row ${i} groupSize`);
+      assert.ok(row.images.length >= 1, `${file}: ladder row ${i} (${rules[i].vehicle}) has an image`);
+      for (const im of row.images) assert.equal(resolveRef(plans, im.ref), im.src, `${file}: ladder row ${i} image at ${im.ref}`);
+    });
+    assert.equal(Boolean(c.vehicleImages.jeep), c.destinationModules.includes("dest:bromo"), `${file}: jeep image on Bromo tours only`);
+    // pickup: start time and map link from the itinerary
+    assert.equal(c.pickup.startTime, resolveRef(c, c.pickup.startTimeRef), `${file}: pickup.startTime is the value at ${c.pickup.startTimeRef}`);
+    assert.ok(/^\d{2}:\d{2}$/.test(c.pickup.startTime), `${file}: start time ${c.pickup.startTime}`);
+    for (const end of ["origin", "destination"]) {
+      const geo = resolveRef(c, c.pickup[end].ref);
+      assert.deepEqual([c.pickup[end].lat, c.pickup[end].lng], [geo.lat, geo.lng], `${file}: pickup ${end} geo`);
+    }
+    assert.ok(c.pickup.mapsUrl.startsWith("https://www.google.com/maps/dir/?api=1&"), `${file}: maps dir URL`);
+    // good to know: refs that resolve to a non-empty string, or a value equal to the field it names
+    assert.ok(c.goodToKnow.length >= 1, `${file}: goodToKnow has items`);
+    assert.equal(new Set(c.goodToKnow.map((g) => g.id)).size, c.goodToKnow.length, `${file}: goodToKnow ids unique`);
+    for (const g of c.goodToKnow) {
+      const v = resolveRef(c, g.ref);
+      if ("value" in g) assert.equal(v, g.value, `${file}: goodToKnow ${g.id} value`);
+      else assert.ok(typeof v === "string" && v.trim(), `${file}: goodToKnow ${g.id} ref ${g.ref} resolves to text`);
+      if (c.destinationModules.includes("dest:ijen")) assert.ok(!/\bage\b|\byears?\b|\d+\s*\+/i.test(String(v)), `${file}: no age statement on an Ijen tour (${g.ref})`);
+    }
+    assert.ok(!JSON.stringify(c.goodToKnow).includes('"text"'), `${file}: goodToKnow copies no text (one home)`);
+    assert.equal(c.packageCode, String(c.packageId).replace(/^package-/, ""), `${file}: packageCode from packageId`);
+    // featured reviews: ids only, each a hub-eligible review of THIS tour (validity, not re-derivation, so a
+    // new synced review does not fail the deploy; re-run the derive script to refresh the pick)
+    assert.ok(Array.isArray(c.featuredReviews.ids) && c.featuredReviews.ids.length <= 3, `${file}: at most 3 featured reviews`);
+    assert.equal(c.featuredReviews.source, REVIEWS, `${file}: featured reviews source`);
+    for (const id of c.featuredReviews.ids) {
+      const r = byId.get(id);
+      assert.ok(r, `${file}: featured review ${id} exists`);
+      assert.equal(String(r.packageSlug ?? "").replace(/^\/+/, ""), c.slug, `${file}: featured review ${id} is of this tour`);
+      assert.ok(isHubEligible(r), `${file}: featured review ${id} is hub-eligible`);
+    }
+    assert.ok(!/"(ratingValue|reviewCount|rating|count)"\s*:\s*\d/.test(JSON.stringify(c.reviewDistribution)), `${file}: no typed review count`);
+    // distribution: resolved at read time, sums to the JSON-LD route reviewCount, null below 5 reviews
+    const dist = resolveReviewDistribution(c, reviewsDoc);
+    const route = resolveTourRatings(c, reviewsDoc, read(PLATFORMS)).route;
+    if (!route || route.reviewCount < 5) assert.equal(dist, null, `${file}: no distribution below 5 reviews`);
+    else assert.equal(Object.values(dist.counts).reduce((a, b) => a + b, 0), route.reviewCount, `${file}: distribution sums to the route reviewCount`);
+  }
 }
 
 // ---- 8. no sensitive field names ----

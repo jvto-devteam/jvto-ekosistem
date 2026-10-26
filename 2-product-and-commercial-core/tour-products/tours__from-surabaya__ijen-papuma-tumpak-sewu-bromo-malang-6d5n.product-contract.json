@@ -1120,5 +1120,165 @@
   ],
   "beforeYouGo": null,
   "pdpLayout": "v2",
-  "pdpLayoutEnabled": true
+  "pdpLayoutEnabled": true,
+  "dayImages": [
+    {
+      "dayNumber": 1,
+      "image": "https://javavolcano-touroperator.com/uploads/location_rm_handayani.webp",
+      "source": "itineraryDays[0].activities[1].locationImage"
+    },
+    {
+      "dayNumber": 2,
+      "image": "https://javavolcano-touroperator.com/uploads/1764649921055-338810628-1687447803_whatsapp_image_2019-05-12_at_4.46.53_pm.jpeg",
+      "source": "itineraryDays[1].activities[0].locationImage"
+    },
+    {
+      "dayNumber": 3,
+      "image": "https://javavolcano-touroperator.com/uploads/1764650032945-926940542-tumpak-sewu1.jpg",
+      "source": "itineraryDays[2].activities[2].locationImage"
+    },
+    {
+      "dayNumber": 4,
+      "image": "https://javavolcano-touroperator.com/uploads/1764649856442-820608003-bromo-new.jpg",
+      "source": "itineraryDays[3].activities[0].locationImage"
+    },
+    {
+      "dayNumber": 5,
+      "image": "https://javavolcano-touroperator.com/uploads/location_jodipan_colorful_village.webp",
+      "source": "itineraryDays[4].activities[2].locationImage"
+    },
+    {
+      "dayNumber": 6,
+      "image": "/uploads/6-day-ijen-papuma-beach-tumpak-sewu-bromo-malang-city-discovery-from-surabaya_5.webp",
+      "source": "gallery[5]"
+    }
+  ],
+  "pickup": {
+    "startTime": "11:00",
+    "startTimeRef": "itineraryDays[0].activities[0].timeWindow",
+    "origin": {
+      "ref": "itineraryDays[0].activities[0].locationGeo",
+      "lat": -7.718039,
+      "lng": 113.537009
+    },
+    "destination": {
+      "ref": "itineraryDays[5].activities[1].locationGeo",
+      "lat": -7.3798,
+      "lng": 112.7869
+    },
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.718039,113.537009&destination=-7.3798,112.7869&travelmode=driving"
+  },
+  "vehicleImages": {
+    "plansSource": "4-operations-core/vehicle-assignment/vehicle-plans.json",
+    "rulesSource": "2-product-and-commercial-core/luggage-and-pax-rules/vehicle-rooming-pax-rules.json",
+    "rows": [
+      {
+        "ruleIndex": 0,
+        "groupSize": "1-3 guests",
+        "images": [
+          {
+            "type": "MPV",
+            "src": "https://legacy.javavolcano-touroperator.com/assets/img/cars/avanza.png",
+            "ref": "vehiclePlans[0].vehiclePlan.primary[0].banner"
+          }
+        ]
+      },
+      {
+        "ruleIndex": 1,
+        "groupSize": "1-3 guests",
+        "images": [
+          {
+            "type": "MPV",
+            "src": "https://legacy.javavolcano-touroperator.com/assets/img/cars/avanza.png",
+            "ref": "vehiclePlans[0].vehiclePlan.primary[0].banner"
+          }
+        ]
+      },
+      {
+        "ruleIndex": 2,
+        "groupSize": "4-9 guests",
+        "images": [
+          {
+            "type": "Hiace",
+            "src": "https://legacy.javavolcano-touroperator.com/assets/img/cars/hiace.png",
+            "ref": "vehiclePlans[0].vehiclePlan.primary[1].banner"
+          }
+        ]
+      },
+      {
+        "ruleIndex": 3,
+        "groupSize": "10-11 guests",
+        "images": [
+          {
+            "type": "Hiace",
+            "src": "https://legacy.javavolcano-touroperator.com/assets/img/cars/hiace.png",
+            "ref": "vehiclePlans[0].vehiclePlan.primary[1].banner"
+          },
+          {
+            "type": "MPV",
+            "src": "https://legacy.javavolcano-touroperator.com/assets/img/cars/avanza.png",
+            "ref": "vehiclePlans[0].vehiclePlan.primary[0].banner"
+          }
+        ]
+      },
+      {
+        "ruleIndex": 4,
+        "groupSize": "12-18 guests",
+        "images": [
+          {
+            "type": "Hiace",
+            "src": "https://legacy.javavolcano-touroperator.com/assets/img/cars/hiace.png",
+            "ref": "vehiclePlans[0].vehiclePlan.primary[1].banner"
+          }
+        ]
+      },
+      {
+        "ruleIndex": 5,
+        "groupSize": "19 guests and above",
+        "images": [
+          {
+            "type": "Hiace",
+            "src": "https://legacy.javavolcano-touroperator.com/assets/img/cars/hiace.png",
+            "ref": "vehiclePlans[0].vehiclePlan.primary[1].banner"
+          }
+        ]
+      }
+    ],
+    "jeep": {
+      "src": "/assets/img/cars/jeep.webp",
+      "source": "jvto-web public/assets/img/cars/jeep.webp (v1 TourDetail.tsx jeep slide)",
+      "specsRef": "vehiclePlans[0].vehiclePlan.jeepSpecs"
+    }
+  },
+  "goodToKnow": [
+    {
+      "id": "ijen-health-screening",
+      "kind": "health",
+      "ref": "health_requirements.requirement_summary"
+    },
+    {
+      "id": "effort",
+      "kind": "effort",
+      "ref": "difficulty.overall",
+      "value": "strenuous"
+    }
+  ],
+  "reviewDistribution": {
+    "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+    "select": "hub-eligible reviews where packageSlug == contract.slug",
+    "minReviews": 5,
+    "scale": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "packageCode": "SUB-6D5N-001",
+  "featuredReviews": {
+    "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+    "rule": "hub-eligible reviews of this tour; star desc, crewCodes first, text >= 200 chars first, date desc, length desc",
+    "ids": []
+  }
 }

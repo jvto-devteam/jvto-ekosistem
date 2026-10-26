@@ -9,7 +9,7 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { buildAggregateRating, buildPdpReviewNodes } from "./review-schema/build-review-nodes.mjs";
+import { buildAggregateRating, buildPdpReviewNodes, isHubEligible } from "./review-schema/build-review-nodes.mjs";
 
 export const DK = "1-knowledge-and-evidence-core/destination-knowledge";
 export const TP = "2-product-and-commercial-core/tour-products";
@@ -212,18 +212,165 @@ export function deriveBeforeYouGo(contract, modules, destinationModules) {
   return { destinations, health };
 }
 
-export function deriveAll(contract, modules) {
+// ---- Redesign visuals and featured content (plan fase 5, 2026-10-26) ----
+// Additive. No visitor text is copied: an image is a URL already in the contract (or in vehicle-plans.json),
+// and each entry names the field it came from (`source` / `ref`, a path that resolveRef reads verbatim).
+
+export const VEHICLE_PLANS = "4-operations-core/vehicle-assignment/vehicle-plans.json";
+export const VEHICLE_RULES = "2-product-and-commercial-core/luggage-and-pax-rules/vehicle-rooming-pax-rules.json";
+// v1 TourDetail.tsx printed this jeep picture as a fixed path (jvto-web public/assets/img/cars/jeep.webp);
+// vehicle-plans.json jeepSpecs carries no banner, so the path is recorded here with that origin.
+export const JEEP_IMAGE = { src: "/assets/img/cars/jeep.webp", source: "jvto-web public/assets/img/cars/jeep.webp (v1 TourDetail.tsx jeep slide)" };
+export const REVIEW_DISTRIBUTION_MIN = 5;
+
+export function loadDeriveContext(root) {
+  return { vehiclePlans: readJson(root, VEHICLE_PLANS), vehicleRules: readJson(root, VEHICLE_RULES).vehicleRules ?? [] };
+}
+
+// "a.b[2].c" -> value (undefined when the path does not exist).
+export function resolveRef(obj, ref) {
+  if (typeof ref !== "string" || !ref) return undefined;
+  let cur = obj;
+  for (const part of ref.match(/[^.[\]]+/g) ?? []) {
+    if (cur == null) return undefined;
+    cur = cur[/^\d+$/.test(part) ? Number(part) : part];
+  }
+  return cur;
+}
+
+const isHotelPlace = (a) => /hotel|accommodation|homestay|check-?in/i.test(`${a.location ?? ""} ${a.name ?? ""}`) || a.type === "CheckInAction";
+
+// One image per itinerary day. Order: the day's sightseeing stop (an activity that is not a transfer and not
+// the hotel) -> a transfer's destination picture -> v1 getDayImage (gallery[day-1]) -> the hotel activity ->
+// the tour imageUrl. An image already used by an earlier day is skipped while another candidate exists.
+export function deriveDayImages(contract) {
+  const used = new Set();
+  const gallery = contract.gallery ?? [];
+  return (contract.itineraryDays ?? []).map((day, di) => {
+    const acts = (day.activities ?? []).map((a, ai) => ({ a, ref: `itineraryDays[${di}].activities[${ai}].locationImage` })).filter(({ a }) => a.locationImage);
+    const tiers = [
+      acts.filter(({ a }) => a.type !== "TravelAction" && !isHotelPlace(a)),
+      acts.filter(({ a }) => a.type === "TravelAction"),
+      gallery[day.day - 1] ? [{ a: { locationImage: gallery[day.day - 1] }, ref: `gallery[${day.day - 1}]` }] : [],
+      acts.filter(({ a }) => a.type !== "TravelAction" && isHotelPlace(a)),
+      contract.imageUrl ? [{ a: { locationImage: contract.imageUrl }, ref: "imageUrl" }] : [],
+    ].flat();
+    const pick = tiers.find(({ a }) => !used.has(a.locationImage)) ?? tiers[0] ?? null;
+    if (pick) used.add(pick.a.locationImage);
+    return { dayNumber: day.day, image: pick?.a.locationImage ?? null, source: pick?.ref ?? null };
+  });
+}
+
+// Pickup: the start time is day 1's first activity timeWindow; the map link is a Google Maps directions URL
+// from the first located activity of day 1 to the last located activity of the last day. A TravelAction's
+// locationGeo is where that transfer goes, so `origin` is the first stop, not the guest's pickup address.
+export function derivePickup(contract) {
+  const days = contract.itineraryDays ?? [];
+  const located = (di) => (days[di]?.activities ?? []).map((a, ai) => ({ a, ref: `itineraryDays[${di}].activities[${ai}].locationGeo` })).filter(({ a }) => Number.isFinite(a.locationGeo?.lat) && Number.isFinite(a.locationGeo?.lng));
+  const first = located(0)[0] ?? null;
+  const last = located(days.length - 1).at(-1) ?? null;
+  const time = days[0]?.activities?.[0]?.timeWindow ?? null;
+  const pt = (x) => (x ? { ref: x.ref, lat: x.a.locationGeo.lat, lng: x.a.locationGeo.lng } : null);
+  const mapsUrl = first && last ? `https://www.google.com/maps/dir/?api=1&origin=${first.a.locationGeo.lat},${first.a.locationGeo.lng}&destination=${last.a.locationGeo.lat},${last.a.locationGeo.lng}&travelmode=driving` : null;
+  return { startTime: time, startTimeRef: time ? "itineraryDays[0].activities[0].timeWindow" : null, origin: pt(first), destination: pt(last), mapsUrl };
+}
+
+// Vehicle pictures per row of the owner's vehicle-capacity ladder: a row naming a Hiace gets the plan's Hiace
+// banner, a row naming an MPV / Avanza the MPV banner (a mixed row gets both). The jeep picture is added when
+// the tour visits a destination the plan lists in jeepRequiredAt (Bromo).
+export function deriveVehicleImages(contract, ctx, destinationModules) {
+  const entries = ctx?.vehiclePlans?.vehiclePlans ?? [];
+  const pi = entries.findIndex((v) => v.packageSlugs?.includes(contract.slug));
+  if (pi < 0) return null;
+  const plan = entries[pi].vehiclePlan ?? {};
+  const banner = (type) => {
+    const i = (plan.primary ?? []).findIndex((p) => p.type === type && p.banner);
+    return i < 0 ? null : { type, src: plan.primary[i].banner, ref: `vehiclePlans[${pi}].vehiclePlan.primary[${i}].banner` };
+  };
+  const rows = (ctx.vehicleRules ?? []).map((r, ruleIndex) => {
+    const v = String(r.vehicle ?? "");
+    const images = [/hiace/i.test(v) ? banner("Hiace") : null, /\bmpv\b|avanza/i.test(v) ? banner("MPV") : null].filter(Boolean);
+    return { ruleIndex, groupSize: r.groupSize, images };
+  });
+  const jeepAt = plan.jeepRequiredAt ?? [];
+  const jeep = plan.jeepSpecs && jeepAt.includes("mount-bromo") && destinationModules.includes("dest:bromo") ? { ...JEEP_IMAGE, specsRef: `vehiclePlans[${pi}].vehiclePlan.jeepSpecs` } : null;
+  return { plansSource: VEHICLE_PLANS, rulesSource: VEHICLE_RULES, rows, jeep };
+}
+
+// "Good to know": refs only (the page resolves the text verbatim; nothing is copied, one fact one home).
+// Ijen health screening first on Ijen tours, then travelerRequirements (a requirement that restates the
+// screening, or any age statement on an Ijen tour, is left out), the overall effort level, and the module
+// operationalFlags of non-Ijen tours (ids; the page labels them).
+const AGE = /\bage\b|\byears?\b|\d+\s*\+/i;
+export function deriveGoodToKnow(contract, difficulty, beforeYouGo, destinationModules) {
+  const ijen = destinationModules.includes("dest:ijen");
+  const out = [];
+  const hr = contract.health_requirements;
+  if (hr?.includes_ijen && hr.requirement_summary) out.push({ id: "ijen-health-screening", kind: "health", ref: "health_requirements.requirement_summary" });
+  (contract.travelerRequirements ?? []).forEach((t, i) => {
+    if (typeof t !== "string" || !t.trim()) return;
+    if (ijen && (AGE.test(t) || /health screening/i.test(t))) return;
+    out.push({ id: `requirement-${i + 1}`, kind: "requirement", ref: `travelerRequirements[${i}]` });
+  });
+  if (difficulty?.overall) out.push({ id: "effort", kind: "effort", ref: "difficulty.overall", value: difficulty.overall });
+  (beforeYouGo?.destinations ?? []).forEach((d, di) =>
+    (d.operationalFlags ?? []).forEach((f, fi) => out.push({ id: `flag-${d.destination.replace(/^dest:/, "")}-${f}`, kind: "operationalFlag", destination: d.destination, ref: `beforeYouGo.destinations[${di}].operationalFlags[${fi}]`, value: f })),
+  );
+  return out;
+}
+
+// Spec only; the counts are resolved at read time (resolveReviewDistribution), never stored, as for ratings.
+export function deriveReviewDistributionSpec() {
+  return { source: REVIEWS, select: "hub-eligible reviews where packageSlug == contract.slug", minReviews: REVIEW_DISTRIBUTION_MIN, scale: [5, 4, 3, 2, 1] };
+}
+
+export function resolveReviewDistribution(contract, reviewsDoc) {
+  const spec = contract.reviewDistribution;
+  if (!spec) return null;
+  const mine = (reviewsDoc.reviews ?? []).filter((r) => String(r.packageSlug ?? "").replace(/^\/+/, "") === contract.slug).filter(isHubEligible);
+  if (mine.length < spec.minReviews) return null;
+  const counts = Object.fromEntries(spec.scale.map((s) => [s, 0]));
+  for (const r of mine) counts[Math.round(Number(r.star))] += 1;
+  return { counts, total: mine.length, source: REVIEWS, checkedAt: reviewsDoc.lastSynced ?? null };
+}
+
+// Top 3 hub-eligible reviews of this tour, ids only: highest star, then naming a crew member (crewCodes), then
+// a longer text (>= 200 characters), then the most recent, then the longer, then the lower id.
+export function deriveFeaturedReviews(contract, reviewsDoc) {
+  const mine = (reviewsDoc.reviews ?? []).filter((r) => String(r.packageSlug ?? "").replace(/^\/+/, "") === contract.slug).filter(isHubEligible);
+  const key = (r) => [Number(r.star), (r.crewCodes ?? []).length ? 1 : 0, r.review.length >= 200 ? 1 : 0, String(r.date ?? ""), r.review.length, -Number(r.id)];
+  const cmp = (a, b) => {
+    const ka = key(a), kb = key(b);
+    for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return ka[i] > kb[i] ? -1 : 1;
+    return 0;
+  };
+  return {
+    source: REVIEWS,
+    rule: "hub-eligible reviews of this tour; star desc, crewCodes first, text >= 200 chars first, date desc, length desc",
+    ids: mine.sort(cmp).slice(0, 3).map((r) => r.id),
+  };
+}
+
+export function deriveAll(contract, modules, ctx) {
   const destinationModules = deriveDestinationModules(contract);
+  const difficulty = deriveDifficulty(contract, modules);
+  const beforeYouGo = deriveBeforeYouGo(contract, modules, destinationModules);
   return {
     destinationModules,
     gearItems: deriveGearItems(contract, modules),
-    difficulty: deriveDifficulty(contract, modules),
+    difficulty,
     ratings: deriveRatingsSpec(),
     availability: deriveAvailability(contract),
-    beforeYouGo: deriveBeforeYouGo(contract, modules, destinationModules),
+    beforeYouGo,
     pdpLayout: "v2",
     pdpLayoutEnabled: true,
     publicationBlockers: derivePublicationBlockers(contract, destinationModules),
+    dayImages: deriveDayImages(contract),
+    pickup: derivePickup(contract),
+    vehicleImages: deriveVehicleImages(contract, ctx, destinationModules),
+    goodToKnow: deriveGoodToKnow(contract, difficulty, beforeYouGo, destinationModules),
+    reviewDistribution: deriveReviewDistributionSpec(),
+    packageCode: String(contract.packageId ?? "").replace(/^package-/, "") || null,
   };
 }
 

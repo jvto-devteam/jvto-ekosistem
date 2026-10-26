@@ -380,7 +380,7 @@
         },
         "marketing": {
           "status": "shown",
-          "proof": "web:page.tsx+Hero.tsx; eko:build-tourist-trip.mjs"
+          "proof": "web:tour-v2 TourPdpV2 act 3 (uniqueSellingPoints, 'Why This Trip is Unique', deduped against answerFirst/keyExperiences); eko:build-tourist-trip.mjs"
         },
         "name": {
           "status": "shown",
@@ -428,8 +428,9 @@
           "proof": "web:page.tsx+PolicyEcosystemPage.tsx"
         },
         "shortLabel": {
-          "status": "shown",
-          "proof": "web TourBookingTerms heading kicker"
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "not printed on any PDP since v2 became the template for all 17 (2026-10-26; v1 TourBookingTerms kicker retired with v1). Values carry ops route codes ('(BALI-SUB)', 'TumpakSewu'), so a visitor wording is needed before it returns"
         },
         "slug": {
           "status": "shown",
@@ -459,6 +460,41 @@
           "status": "to-show",
           "slot": "tour-pdp-v2",
           "note": "derived from itineraryDays + destination pdpModule; web PDP v2 reads it"
+        },
+        "dayImages": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "one image per itinerary day {dayNumber, image, source}; image is a URL already in the contract (activity locationImage, gallery, imageUrl), source names the field; PDP v2 day panel (plan fase 5)"
+        },
+        "pickup": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "startTime = day 1 first activity timeWindow (startTimeRef); mapsUrl = Google Maps directions from the first located activity of day 1 to the last of the last day (origin/destination refs + geo); plan fase 5"
+        },
+        "vehicleImages": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "vehicle-plans.json banners per vehicle-rooming-pax-rules ladder row (refs), plus the v1 jeep picture on Bromo tours; PDP v2 transport slider"
+        },
+        "goodToKnow": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "refs into the contract (health_requirements summary on Ijen tours, travelerRequirements, difficulty.overall, beforeYouGo operationalFlags); no copied text; no age statement on Ijen tours"
+        },
+        "reviewDistribution": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "spec only (source, select, minReviews 5, scale); counts resolved at read time from reviews.json (resolveReviewDistribution), null below 5 reviews"
+        },
+        "featuredReviews": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "up to 3 reviews.json ids of this tour (star, crewCodes, length, date); ids only, text read from reviews.json"
+        },
+        "packageCode": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "packageId without the package- prefix; PDP v2 support line"
         },
         "beforeYouGo": {
           "status": "to-show",
