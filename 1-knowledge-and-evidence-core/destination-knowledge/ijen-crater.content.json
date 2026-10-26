@@ -3795,5 +3795,29 @@
       "question": "What should you bring to Kawah Ijen?",
       "answer": "Gas mask, headlamp, warm clothing, gloves, and at least 1L of drinking water."
     }
-  ]
+  ],
+  "pdpModule": {
+    "id": "dest:ijen",
+    "name": "Kawah Ijen",
+    "fitness": "moderate_to_strenuous",
+    "minimumAge": 10,
+    "requiredGear": [
+      "gas mask",
+      "headlamp",
+      "warm layers",
+      "trekking shoes"
+    ],
+    "requiredDocuments": [
+      "ijen_health_certificate"
+    ],
+    "operationalFlags": [
+      "medical_screening",
+      "midnight_start",
+      "official_access_dependent"
+    ],
+    "source": "owner pack jvto-unified-pack/data/destination-modules.json v1.0.0 (Google Drive 1ttlz3H9zJCxWG5UTP4H1h2OIE3daEnay), stored verbatim 2026-10-26",
+    "publicationBlockers": [
+      "CONFLICT-MINIMUM-AGE"
+    ]
+  }
 }

@@ -4469,5 +4469,20 @@
       "question": "What’s the recommended post-sunrise activity?",
       "answer": "Visit Pura Luhur Poten temple and hike the crater rim before returning to Sukapura."
     }
-  ]
+  ],
+  "pdpModule": {
+    "id": "dest:bromo",
+    "name": "Mount Bromo",
+    "fitness": "moderate",
+    "requiredGear": [
+      "warm layers",
+      "closed shoes"
+    ],
+    "operationalFlags": [
+      "pre_dawn_start",
+      "jeep_handoff",
+      "weather_dependent_sunrise"
+    ],
+    "source": "owner pack jvto-unified-pack/data/destination-modules.json v1.0.0 (Google Drive 1ttlz3H9zJCxWG5UTP4H1h2OIE3daEnay), stored verbatim 2026-10-26"
+  }
 }

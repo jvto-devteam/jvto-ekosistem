@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildTouristTripOfferNodes } from "../lib/build-tourist-trip.mjs";
+import { AVAILABILITY_MAX_AGE_MS, buildTouristTripOfferNodes, offerAvailability } from "../lib/build-tourist-trip.mjs";
 
 const FULL_PKG = {
   name: "3 Day Bromo & Ijen Volcano Discovery from Bali",
@@ -109,7 +109,8 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
   assert.equal(aggregateOfferNode.lowPrice, 2850000);
   assert.equal(aggregateOfferNode.highPrice, 7500000);
   assert.equal(aggregateOfferNode.offerCount, 2);
-  assert.equal(aggregateOfferNode.availability, "https://schema.org/InStock");
+  // FULL_PKG carries no availability state: no InStock, no PreOrder, no property at all (plan 3A-6b).
+  assert.ok(!("availability" in aggregateOfferNode), "AggregateOffer must omit availability without an authoritative reading");
   assert.equal(aggregateOfferNode.url, PAGE_URL);
   assert.equal(aggregateOfferNode.offers.length, 2);
   assert.deepEqual(aggregateOfferNode.offers[0], {
@@ -125,7 +126,6 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
       priceCurrency: "IDR",
       referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "person" },
     },
-    availability: "https://schema.org/InStock",
     url: PAGE_URL,
   });
   assert.deepEqual(aggregateOfferNode.offers[1].eligibleQuantity, { "@type": "QuantitativeValue", minValue: 2, maxValue: 2 });
@@ -184,6 +184,31 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
   assert.ok(noPages.dayNodes[0].itinerary.itemListElement.every((e) => !("url" in e.item)), "no known destinations means no attraction url");
   // The audience is never invented: an empty perfectFor leaves touristType out.
   assert.ok(!("touristType" in withPages.touristTripNode), "touristType must be omitted when perfectFor is empty");
+}
+
+{
+  // Availability projection (plan 3A-6b): on_request, missing, unknown, stale, undated or future readings omit the
+  // property; only a fresh adapter reading maps to schema.org. PreOrder is never produced.
+  const now = Date.parse("2026-10-26T00:00:00Z");
+  const fresh = new Date(now - 60 * 60 * 1000).toISOString();
+  assert.equal(offerAvailability({ status: "on_request", instantConfirmationEligible: false }, now), null);
+  assert.equal(offerAvailability({ status: "on_request", checkedAt: fresh }, now), null);
+  assert.equal(offerAvailability(undefined, now), null);
+  assert.equal(offerAvailability({ status: "preorder", checkedAt: fresh }, now), null);
+  assert.equal(offerAvailability({ status: "available" }, now), null, "undated reading is not authoritative");
+  assert.equal(offerAvailability({ status: "available", checkedAt: new Date(now - AVAILABILITY_MAX_AGE_MS - 1).toISOString() }, now), null);
+  assert.equal(offerAvailability({ status: "available", checkedAt: new Date(now + 60_000).toISOString() }, now), null);
+  assert.equal(offerAvailability({ status: "available", checkedAt: fresh }, now), "https://schema.org/InStock");
+  assert.equal(offerAvailability({ status: "sold_out", checkedAt: fresh }, now), "https://schema.org/SoldOut");
+
+  const onRequest = buildTouristTripOfferNodes({ ...FULL_PKG, availability: { status: "on_request" } }, ROUTE);
+  assert.ok(!("availability" in onRequest.aggregateOfferNode));
+  assert.ok(onRequest.aggregateOfferNode.offers.every((offer) => !("availability" in offer)));
+  assert.doesNotMatch(JSON.stringify(onRequest), /InStock|PreOrder/);
+
+  const live = buildTouristTripOfferNodes({ ...FULL_PKG, availability: { status: "available", checkedAt: new Date().toISOString() } }, ROUTE);
+  assert.equal(live.aggregateOfferNode.availability, "https://schema.org/InStock");
+  assert.ok(live.aggregateOfferNode.offers.every((offer) => offer.availability === "https://schema.org/InStock"));
 }
 
 console.log("build-tourist-trip.test.mjs: all assertions passed");

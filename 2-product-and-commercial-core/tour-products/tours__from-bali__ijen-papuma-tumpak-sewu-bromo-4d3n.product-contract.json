@@ -127,10 +127,6 @@
       "Cross-island Bali to Java adventure"
     ]
   },
-  "aggregateRating": {
-    "ratingValue": 0,
-    "reviewCount": 0
-  },
   "provider": {
     "brand": "Java Volcano Tour Operator (JVTO)",
     "legalEntity": "PT Java Volcano Rendezvous",
@@ -731,6 +727,220 @@
     {
       "question": "Is Papuma Beach suitable for families with children?",
       "answer": "Yes. The beach is relatively flat and accessible, and the cape headland walk is a gentle ascent without technical sections. Families have joined multi-destination JVTO packages that include Papuma. Key consideration: other legs on the same package (Kawah Ijen night hike, Tumpak Sewu canyon) require moderate to high fitness — assess the full itinerary against your group's abilities."
+    }
+  ],
+  "destinationModules": [
+    "dest:ijen",
+    "dest:papuma",
+    "dest:tumpak-sewu",
+    "dest:bromo"
+  ],
+  "gearItems": [
+    {
+      "item": "gas mask",
+      "kind": "provided",
+      "dayNumbers": [
+        2
+      ],
+      "destination": "dest:ijen"
+    },
+    {
+      "item": "headlamp",
+      "kind": "provided",
+      "dayNumbers": [
+        2
+      ],
+      "destination": "dest:ijen"
+    },
+    {
+      "item": "warm layers",
+      "kind": "required",
+      "dayNumbers": [
+        2
+      ],
+      "destination": "dest:ijen"
+    },
+    {
+      "item": "trekking shoes",
+      "kind": "required",
+      "dayNumbers": [
+        2
+      ],
+      "destination": "dest:ijen"
+    },
+    {
+      "item": "sun protection",
+      "kind": "required",
+      "dayNumbers": [
+        2
+      ],
+      "destination": "dest:papuma"
+    },
+    {
+      "item": "wet-grip footwear",
+      "kind": "required",
+      "dayNumbers": [
+        3
+      ],
+      "destination": "dest:tumpak-sewu"
+    },
+    {
+      "item": "quick-dry clothing",
+      "kind": "required",
+      "dayNumbers": [
+        3
+      ],
+      "destination": "dest:tumpak-sewu"
+    },
+    {
+      "item": "warm layers",
+      "kind": "required",
+      "dayNumbers": [
+        4
+      ],
+      "destination": "dest:bromo"
+    },
+    {
+      "item": "closed shoes",
+      "kind": "required",
+      "dayNumbers": [
+        4
+      ],
+      "destination": "dest:bromo"
+    },
+    {
+      "item": "Trekking poles",
+      "kind": "provided",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Warm layers (5–15°C)",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Sturdy hiking shoes & water shoes",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Waterproof bag",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Rain jacket",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Beachwear",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Sunscreen",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Personal medications",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    }
+  ],
+  "difficulty": {
+    "overall": "strenuous",
+    "scale": [
+      "easy",
+      "moderate",
+      "moderate_to_strenuous",
+      "strenuous"
+    ],
+    "source": "destination pdpModule.fitness",
+    "days": [
+      {
+        "dayNumber": 1,
+        "effort": null,
+        "destinations": []
+      },
+      {
+        "dayNumber": 2,
+        "effort": "moderate_to_strenuous",
+        "destinations": [
+          "dest:ijen",
+          "dest:papuma"
+        ]
+      },
+      {
+        "dayNumber": 3,
+        "effort": "strenuous",
+        "destinations": [
+          "dest:tumpak-sewu"
+        ]
+      },
+      {
+        "dayNumber": 4,
+        "effort": "moderate",
+        "destinations": [
+          "dest:bromo"
+        ]
+      }
+    ]
+  },
+  "ratings": {
+    "route": {
+      "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+      "select": "reviews where packageSlug == contract.slug (hub-eligible)",
+      "checkedAt": "lastSynced"
+    },
+    "operator": {
+      "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+      "platform": "Google Maps",
+      "checkedAt": "verifiedAt"
+    },
+    "channel": [
+      {
+        "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+        "platform": "Trustpilot",
+        "checkedAt": "verifiedAt"
+      },
+      {
+        "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+        "platform": "TripAdvisor",
+        "checkedAt": "verifiedAt"
+      }
+    ]
+  },
+  "availability": {
+    "status": "on_request",
+    "instantConfirmationEligible": false,
+    "availabilityResponseSla": null,
+    "closuresRef": "4-operations-core/closure-and-plan-b/departure-closures.json"
+  },
+  "publicationBlockers": [
+    {
+      "id": "CONFLICT-MINIMUM-AGE",
+      "owner": "operations",
+      "field": "travelerRequirements.minimumAge"
+    },
+    {
+      "id": "HOTEL-EXAMPLE-VS-CONFIRMED",
+      "owner": "operations",
+      "field": "accommodationPlan"
+    },
+    {
+      "id": "AVAILABILITY-RESPONSE-SLA",
+      "owner": "operations",
+      "field": "availability.availabilityResponseSla"
     }
   ]
 }

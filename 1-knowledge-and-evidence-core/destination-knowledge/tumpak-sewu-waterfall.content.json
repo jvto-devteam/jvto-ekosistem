@@ -979,5 +979,21 @@
       "question": "What’s the main risk?",
       "answer": "Slippery terrain and sudden water surges during rain."
     }
-  ]
+  ],
+  "pdpModule": {
+    "id": "dest:tumpak-sewu",
+    "name": "Tumpak Sewu",
+    "fitness": "strenuous",
+    "requiredGear": [
+      "wet-grip footwear",
+      "quick-dry clothing"
+    ],
+    "operationalFlags": [
+      "steep_wet_terrain",
+      "fixed_ropes",
+      "river_crossing",
+      "rain_dependent"
+    ],
+    "source": "owner pack jvto-unified-pack/data/destination-modules.json v1.0.0 (Google Drive 1ttlz3H9zJCxWG5UTP4H1h2OIE3daEnay), stored verbatim 2026-10-26"
+  }
 }

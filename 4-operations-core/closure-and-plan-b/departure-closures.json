@@ -1,0 +1,26 @@
+{
+  "id": "departure-closures",
+  "_comment": "Departure dates JVTO does not take (state `closed` for the PDP availability flow, plan fase 3B). Moved 2026-10-26 from the BLOCKED_RANGES constant typed in jvto-web src/components/website/TourDetail.tsx (lines 421-433 at web fe89dd0d), dates unchanged, sorted by start. Inclusive YYYY-MM-DD ranges, Asia/Jakarta. The constant applied to every product, so scope is all-products. No reason was recorded with any range: reason stays null until operations states one. jvto-web v1 still reads its own constant until 17/17 PDPs are on v2 (plan: deploy order, removal last).",
+  "timezone": "Asia/Jakarta",
+  "scope": "all-products",
+  "ranges": [
+    { "start": "2026-03-16", "end": "2026-03-20", "reason": null },
+    { "start": "2026-04-05", "end": "2026-04-11", "reason": null },
+    { "start": "2026-05-01", "end": "2026-05-01", "reason": null },
+    { "start": "2026-05-02", "end": "2026-05-02", "reason": null },
+    { "start": "2026-05-29", "end": "2026-06-01", "reason": null },
+    { "start": "2026-05-30", "end": "2026-05-30", "reason": null },
+    { "start": "2026-07-25", "end": "2026-07-25", "reason": null },
+    { "start": "2026-08-11", "end": "2026-08-12", "reason": null },
+    { "start": "2026-08-14", "end": "2026-08-15", "reason": null },
+    { "start": "2026-09-12", "end": "2026-09-18", "reason": null },
+    { "start": "2026-09-20", "end": "2026-09-21", "reason": null }
+  ],
+  "source_trace": {
+    "moved_from": "jvto-web src/components/website/TourDetail.tsx BLOCKED_RANGES",
+    "moved_at": "2026-10-26",
+    "note": "2026-05-30 sits inside 2026-05-29..2026-06-01; kept as it was typed."
+  },
+  "owner": "operations",
+  "reviewStatus": "needs_owner_review"
+}

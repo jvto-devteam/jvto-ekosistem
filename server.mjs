@@ -93,6 +93,7 @@ const PUBLIC_FILE_ALLOWLIST = [
   /^1-knowledge-and-evidence-core\/people-and-crew\/(people|crew-reviews)\.json$/,
   /^1-knowledge-and-evidence-core\/tours\/tour-detail-copy\.json$/,
   /^4-operations-core\/volcanic-status\/advisory-notes\.json$/,
+  /^4-operations-core\/closure-and-plan-b\/departure-closures\.json$/,
   /^2-product-and-commercial-core\/tour-products\/[A-Za-z0-9._-]+\.product-contract\.json$/,
   /^5-experience-engine\/json-ld\/pages\/[A-Za-z0-9._-]+\.schema-output\.json$/,
   /^5-experience-engine\/knowledge-feed\/tour-spine-faq\.feed-output\.json$/

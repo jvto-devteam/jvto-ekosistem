@@ -118,10 +118,6 @@
       "Ijen turquoise crater lake"
     ]
   },
-  "aggregateRating": {
-    "ratingValue": 0,
-    "reviewCount": 0
-  },
   "provider": {
     "brand": "Java Volcano Tour Operator (JVTO)",
     "legalEntity": "PT Java Volcano Rendezvous",
@@ -1637,5 +1633,210 @@
     "maxPaxRecommended": 100,
     "minPaxOperational": 1
   },
-  "faqs": []
+  "faqs": [],
+  "destinationModules": [
+    "dest:tumpak-sewu",
+    "dest:bromo",
+    "dest:ijen"
+  ],
+  "gearItems": [
+    {
+      "item": "wet-grip footwear",
+      "kind": "required",
+      "dayNumbers": [
+        2
+      ],
+      "destination": "dest:tumpak-sewu"
+    },
+    {
+      "item": "quick-dry clothing",
+      "kind": "required",
+      "dayNumbers": [
+        2
+      ],
+      "destination": "dest:tumpak-sewu"
+    },
+    {
+      "item": "warm layers",
+      "kind": "required",
+      "dayNumbers": [
+        3
+      ],
+      "destination": "dest:bromo"
+    },
+    {
+      "item": "closed shoes",
+      "kind": "required",
+      "dayNumbers": [
+        3
+      ],
+      "destination": "dest:bromo"
+    },
+    {
+      "item": "gas mask",
+      "kind": "provided",
+      "dayNumbers": [
+        4
+      ],
+      "destination": "dest:ijen"
+    },
+    {
+      "item": "headlamp",
+      "kind": "provided",
+      "dayNumbers": [
+        4
+      ],
+      "destination": "dest:ijen"
+    },
+    {
+      "item": "warm layers",
+      "kind": "required",
+      "dayNumbers": [
+        4
+      ],
+      "destination": "dest:ijen"
+    },
+    {
+      "item": "trekking shoes",
+      "kind": "required",
+      "dayNumbers": [
+        4
+      ],
+      "destination": "dest:ijen"
+    },
+    {
+      "item": "Trekking poles",
+      "kind": "provided",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Warm layers (5–15°C)",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Sturdy hiking shoes & water shoes",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Waterproof bag",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Rain jacket",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Sunscreen",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    },
+    {
+      "item": "Personal medications",
+      "kind": "recommended",
+      "dayNumbers": [],
+      "destination": null
+    }
+  ],
+  "difficulty": {
+    "overall": "strenuous",
+    "scale": [
+      "easy",
+      "moderate",
+      "moderate_to_strenuous",
+      "strenuous"
+    ],
+    "source": "destination pdpModule.fitness",
+    "days": [
+      {
+        "dayNumber": 1,
+        "effort": null,
+        "destinations": []
+      },
+      {
+        "dayNumber": 2,
+        "effort": "strenuous",
+        "destinations": [
+          "dest:tumpak-sewu"
+        ]
+      },
+      {
+        "dayNumber": 3,
+        "effort": "moderate",
+        "destinations": [
+          "dest:bromo"
+        ]
+      },
+      {
+        "dayNumber": 4,
+        "effort": "moderate_to_strenuous",
+        "destinations": [
+          "dest:ijen"
+        ]
+      }
+    ]
+  },
+  "ratings": {
+    "route": {
+      "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+      "select": "reviews where packageSlug == contract.slug (hub-eligible)",
+      "checkedAt": "lastSynced"
+    },
+    "operator": {
+      "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+      "platform": "Google Maps",
+      "checkedAt": "verifiedAt"
+    },
+    "channel": [
+      {
+        "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+        "platform": "Trustpilot",
+        "checkedAt": "verifiedAt"
+      },
+      {
+        "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+        "platform": "TripAdvisor",
+        "checkedAt": "verifiedAt"
+      }
+    ]
+  },
+  "availability": {
+    "status": "on_request",
+    "instantConfirmationEligible": false,
+    "availabilityResponseSla": null,
+    "closuresRef": "4-operations-core/closure-and-plan-b/departure-closures.json"
+  },
+  "publicationBlockers": [
+    {
+      "id": "CONFLICT-ALL-INCLUSIVE",
+      "owner": "commercial",
+      "field": "presentation.claims"
+    },
+    {
+      "id": "CONFLICT-MINIMUM-AGE",
+      "owner": "operations",
+      "field": "travelerRequirements.minimumAge"
+    },
+    {
+      "id": "HOTEL-EXAMPLE-VS-CONFIRMED",
+      "owner": "operations",
+      "field": "accommodationPlan"
+    },
+    {
+      "id": "AVAILABILITY-RESPONSE-SLA",
+      "owner": "operations",
+      "field": "availability.availabilityResponseSla"
+    }
+  ],
+  "pdpLayout": "v2",
+  "pdpLayoutEnabled": false
 }

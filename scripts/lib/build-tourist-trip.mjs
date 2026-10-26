@@ -94,6 +94,26 @@ function buildDayNode(dayItem, pageUrl, destinationSlugs) {
   };
 }
 
+// Statuses an availability adapter may report, mapped to schema.org ItemAvailability. on_request is deliberately absent:
+// it is a request to ask, not a stock level, so it maps to no property (and never to PreOrder).
+const AUTHORITATIVE_AVAILABILITY = { available: "https://schema.org/InStock", sold_out: "https://schema.org/SoldOut" };
+/** How old an adapter reading may be before it stops counting as authoritative. */
+export const AVAILABILITY_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The schema.org availability a contract's `availability` state allows, or null to omit the property. Only an adapter
+ * reading (a status in AUTHORITATIVE_AVAILABILITY with a `checkedAt` no older than AVAILABILITY_MAX_AGE_MS and not in
+ * the future) yields a value. on_request, a missing state, an unknown status and a stale or undated reading yield null.
+ * No contract carries such a reading today (no adapter exists), so every PDP omits availability.
+ */
+export function offerAvailability(availability, now = Date.now()) {
+  const mapped = AUTHORITATIVE_AVAILABILITY[availability?.status];
+  if (!mapped) return null;
+  const checkedAt = Date.parse(availability.checkedAt ?? "");
+  if (!Number.isFinite(checkedAt) || checkedAt > now || now - checkedAt > AVAILABILITY_MAX_AGE_MS) return null;
+  return mapped;
+}
+
 /**
  * Builds the TouristTrip (+ nested day TouristTrip nodes) + AggregateOffer
  * nodes for one tour-package PDP, from a parsed <slug>.product-contract.json.
@@ -132,6 +152,11 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
       ? absoluteImage(pkg.gallery[0])
       : fallbackImage(route, pkg.originCity);
 
+  // Plan 3A-6b: no static InStock and no synthetic PreOrder. on_request (every product's state while there is no
+  // availability adapter) emits no availability at all; only a fresh authoritative reading may.
+  const schemaAvailability = offerAvailability(pkg.availability);
+  const availabilityProperty = schemaAvailability ? { availability: schemaAvailability } : {};
+
   const dynamicOffers = (pkg.offers?.tiers ?? []).map((tier) => ({
     "@type": "Offer",
     sku: tier.sku,
@@ -149,7 +174,7 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
       priceCurrency: "IDR",
       referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "person" },
     },
-    availability: "https://schema.org/InStock",
+    ...availabilityProperty,
     url: pageUrl,
   }));
 
@@ -204,7 +229,7 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
     lowPrice: pkg.offers?.aggregateOffer?.lowPrice,
     highPrice: pkg.offers?.aggregateOffer?.highPrice,
     offerCount: pkg.offers?.tiers?.length ?? 0,
-    availability: "https://schema.org/InStock",
+    ...availabilityProperty,
     url: pageUrl,
     offers: dynamicOffers,
   };

@@ -209,6 +209,12 @@
       "proof": "travel-guide/weather-and-closures + policy: watched conditions, no bypass of official restrictions, Package Credit"
     },
     {
+      "pattern": "^4-operations-core/closure-and-plan-b/departure-closures[.]json$",
+      "status": "to-show",
+      "slot": "tour-pdp-v2",
+      "note": "departure dates not taken (moved from jvto-web BLOCKED_RANGES); state closed for the PDP v2 availability flow"
+    },
+    {
       "pattern": "^4-operations-core/closure-and-plan-b/road-situation-profiles[.]json$",
       "status": "to-show",
       "slot": "exposure-ops",
@@ -258,10 +264,6 @@
         "add_ons": {
           "status": "derived-of",
           "of": "addOns"
-        },
-        "aggregateRating": {
-          "status": "shown",
-          "proof": "web:page.tsx+PageJsonLdCombined.tsx; eko:build-organization.mjs+build-tourist-trip.mjs"
         },
         "answerFirst": {
           "status": "shown",
@@ -452,6 +454,46 @@
         "version": {
           "status": "internal",
           "reason": "process"
+        },
+        "destinationModules": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "derived from itineraryDays + destination pdpModule; web PDP v2 reads it"
+        },
+        "gearItems": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "structured gear {item, kind, dayNumbers, destination}; web PDP v2 section 12"
+        },
+        "difficulty": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "overall + per-day effort from destination pdpModule.fitness; web PDP v2 quick facts and itinerary"
+        },
+        "ratings": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "names the rating sources (route reviews.json, operator Google Maps, channel Trustpilot/TripAdvisor); numbers resolved at read time"
+        },
+        "availability": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "on_request state for the PDP v2 availability flow; never rendered as InStock"
+        },
+        "publicationBlockers": {
+          "status": "internal",
+          "reason": "process",
+          "note": "Phase 0 owner sign-off list: blocked fields keep their current value and are not published as new facts"
+        },
+        "pdpLayout": {
+          "status": "internal",
+          "reason": "process",
+          "note": "layout flag read by jvto-web pdpPage.tsx (pilot only)"
+        },
+        "pdpLayoutEnabled": {
+          "status": "internal",
+          "reason": "process",
+          "note": "switch for pdpLayout; false until deploy step 6"
         }
       }
     },
@@ -765,6 +807,11 @@
         "why_jvto_tiles": {
           "status": "shown",
           "proof": "web:DestinationDetailView.tsx"
+        },
+        "pdpModule": {
+          "status": "to-show",
+          "slot": "tour-pdp-v2",
+          "note": "owner pack destination module (fitness, requiredGear, operationalFlags, minimumAge); minimumAge is blocked by CONFLICT-MINIMUM-AGE"
         }
       }
     },

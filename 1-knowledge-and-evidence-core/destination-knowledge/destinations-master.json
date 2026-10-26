@@ -134,7 +134,17 @@
       "hotels_at_destination": [
         13,
         37
-      ]
+      ],
+      "pdpModule": {
+        "id": "dest:malang",
+        "name": "Malang",
+        "fitness": "easy",
+        "requiredGear": [],
+        "operationalFlags": [
+          "traffic_window"
+        ],
+        "source": "owner pack jvto-unified-pack/data/destination-modules.json v1.0.0 (Google Drive 1ttlz3H9zJCxWG5UTP4H1h2OIE3daEnay), stored verbatim 2026-10-26"
+      }
     },
     {
       "id": 6,
@@ -250,7 +260,20 @@
       "standard_tour_start_time": "09:00",
       "hotels_at_destination": [
         42
-      ]
+      ],
+      "pdpModule": {
+        "id": "dest:taman-safari-prigen",
+        "name": "Taman Safari Prigen",
+        "fitness": "easy",
+        "requiredGear": [
+          "sun protection"
+        ],
+        "operationalFlags": [
+          "opening_hours",
+          "family_route"
+        ],
+        "source": "owner pack jvto-unified-pack/data/destination-modules.json v1.0.0 (Google Drive 1ttlz3H9zJCxWG5UTP4H1h2OIE3daEnay), stored verbatim 2026-10-26"
+      }
     }
   ],
   "lastReviewed": "2026-08-07",

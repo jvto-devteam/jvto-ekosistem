@@ -1,0 +1,37 @@
+// Writes the tour PDP v2 blocks into the 17 product contracts (plan fase 3A). Additive: no field that
+// jvto-web v1 reads is changed; the one removal is the aggregateRating {0,0} placeholder, which no reader
+// in either repo consumes (the PDP rating comes from the TouristTrip node built from reviews.json).
+//
+//   node scripts/derive-tour-pdp-fields.mjs            # dry run: prints what would change
+//   node scripts/derive-tour-pdp-fields.mjs --write    # writes the contracts
+//
+// Re-run after a destination pdpModule or an itinerary day changes; tour-pdp-v2-contract.test.mjs fails
+// until the contracts match their derivation again.
+
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { TP, deriveAll, loadModules, serializeLike } from "./lib/tour-pdp-fields.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const write = process.argv.includes("--write");
+const modules = loadModules(root);
+
+let changed = 0;
+for (const name of readdirSync(path.join(root, TP)).filter((n) => n.endsWith(".product-contract.json")).sort()) {
+  const file = path.join(root, TP, name);
+  const original = readFileSync(file, "utf8");
+  const contract = JSON.parse(original);
+  const derived = deriveAll(contract, modules);
+  const next = { ...contract };
+  const isPlaceholderRating = (r) => r && Number(r.ratingValue) === 0 && Number(r.reviewCount) === 0;
+  if (isPlaceholderRating(next.aggregateRating)) delete next.aggregateRating;
+  Object.assign(next, derived);
+  const out = serializeLike(original, next);
+  if (out !== original) {
+    changed++;
+    console.log(`${write ? "wrote" : "would write"} ${name}: destinations ${derived.destinationModules.join(",")} overall ${derived.difficulty.overall} gear ${derived.gearItems.length} blockers ${derived.publicationBlockers.map((b) => b.id).join(",")}`);
+    if (write) writeFileSync(file, out);
+  }
+}
+console.log(`${changed} contract(s) ${write ? "written" : "differ"}`);
