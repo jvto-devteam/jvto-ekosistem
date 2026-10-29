@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-10-28T06:45:08.342Z",
+  "generated_at": "2026-10-29T06:53:21.175Z",
   "route": "/why-jvto/our-team/rendi",
   "domain": "why-jvto",
   "slug": "our-team/rendi",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 193,
+          "reviewCount": 195,
           "bestRating": 5
         },
         "sameAs": [
@@ -577,7 +577,27 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 23
+          "userInteractionCount": 24
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/363#crew-rendi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/363",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/rendi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Xiaochan Zhou"
+        },
+        "datePublished": "2026-10-29",
+        "reviewBody": "We thoroughly enjoyed our Ijen volcano tour! Guide Rendi and driver Holili were incredibly responsible, attentive and caring every step of the way. The hike up the volcano was challenging, and it meant the world to us that our guide kept cheering us on and motivating us throughout the climb. We really appreciate all their thoughtfulness and support. Absolutely a five-star experience, highly recommend! ⭐⭐⭐⭐⭐",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         }
       },
       {
