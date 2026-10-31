@@ -37,6 +37,7 @@ try {
       "1-knowledge-and-evidence-core/people-and-crew/people.json",
       "1-knowledge-and-evidence-core/destination-knowledge/ijen-crater.content.json",
       "5-experience-engine/knowledge-feed/tour-spine-faq.feed-output.json",
+      "5-experience-engine/partner-feed/google-things-to-do.feed-output.json",
       "5-experience-engine/json-ld/pages/travel-guide__ijen-health-screening.schema-output.json",
       "2-product-and-commercial-core/tour-products/tours__from-bali__bromo-ijen-3d2n.product-contract.json",
     ];
@@ -47,6 +48,7 @@ try {
   {
     const internal = [
       "3-booking-and-journey-core/booking/booking-records.json",
+      "5-experience-engine/partner-feed/channel-booking-summary.json",
       "4-operations-core/expense-management/booking-expense-records.json",
       "4-operations-core/operational-events/activities-master.json",
       "2-product-and-commercial-core/pricing-rules/cost-components.json",
