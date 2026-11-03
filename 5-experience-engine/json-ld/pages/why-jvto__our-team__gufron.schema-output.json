@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-01T07:16:38.349Z",
+  "generated_at": "2026-11-03T07:45:35.357Z",
   "route": "/why-jvto/our-team/gufron",
   "domain": "why-jvto",
   "slug": "our-team/gufron",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 197,
+          "reviewCount": 198,
           "bestRating": 5
         },
         "sameAs": [
@@ -554,7 +554,7 @@
                 "propertyID": "SHA-256",
                 "value": "27216033236df1302abf9765ab080d0280f3dff9e96dd301e3f486aa38bb20ab"
               },
-              "uploadDate": "2026-10-26"
+              "uploadDate": "2026-11-02"
             },
             "@type": "EducationalOccupationalCredential",
             "name": "HPWKI licence KTA-G-2024-001",
@@ -577,7 +577,32 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 22
+          "userInteractionCount": 23
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/367#crew-gufron",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/367",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Jon Malumbres Jiménez"
+        },
+        "datePublished": "2026-11-03",
+        "reviewBody": "(Translated by Google) We booked the Ijen - Bromo - Madakaripura tour for 20 Spaniards, and it was a fantastic experience.\n\nThe tour is intense, with many early mornings and accommodation changes... but it's COMPLETELY WORTH IT. The scenery is absolutely breathtaking, the waterfall is stunning, and the company provides everything you need during the trip. Your only goal is to enjoy the experience.\n\nI want to give a special mention to the guides G (Gufron) and Fik (Taufik). They accompanied us throughout the entire trip, were always incredibly attentive to our needs, and were very patient with a group of 20 people. One night, one of us even got sick, and one of the guides took him to the hospital in the early hours of the morning.\nHelpful, attentive, and incredibly friendly guys. They were like one of the group.\n\nIf you're thinking of doing the Bromo tour, we recommend doing it with Gufrom and Fik. 10/10 trip.\n\n(Original)\nReservamos el tour de Ijen - Bromo - Madakaripura para 20 españoles, y ha sido una experiencia de 10.\n\nEl tour es intenso, con muchos madrugones, cambios de alojamiento.... pero merece COMPLETAMENTE LA PENA. Los paisajes son una autentica pasada y la cascada es brutal y la empresa te proporciona todo lo que necesitas durante el viaje. Tu único objetivo es disfrutar de la experiencia.\n\nQuiero hacer una mencion especial a los guias G (Gufron) y Fik (Taufik). Nos han acompañado durante todo el viaje, han estado en todo momento super atentos a todo lo que necesitabamos, han tenido mucha paciencia siendo un grupo de 20 personas....\nInlcuso durante una de las noches, uno de nosotros se puso emfermo y uno de los guias le llevo al hospital a la madrugada.\nChicos serviciales, atentos y super simpaticos. Eran uno más del grupo.\n\nSi estais pensando en hacer el tour de Bromo, nuestra recomendacion es que lo hagais con Gufrom y Fik. Viaje 10/10.",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc0T3jSQ-RQWsSFIg8Nh_PF7Rs4A2t54jYlUTYhsErYHBv_7-crOG9y_grG4dH3Wx5kpPIlhOQOzdVH2Rflfcc96dRGtowqSsHIM5ShxT-ZD1yNJlGZ-CVgWHjanbKarQPsnci0XaHnOl0=k-no",
+          "caption": "Cascada alta entre rocas musgosas"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         }
       },
       {

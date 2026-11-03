@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 367,
-  "lastSynced": "2026-11-01",
+  "nextId": 368,
+  "lastSynced": "2026-11-03",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -7555,6 +7555,77 @@
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
+    },
+    {
+      "id": 367,
+      "platform": "Google",
+      "customerName": "Jon Malumbres Jiménez",
+      "date": "2026-11-03",
+      "star": 5,
+      "review": "(Translated by Google) We booked the Ijen - Bromo - Madakaripura tour for 20 Spaniards, and it was a fantastic experience.\n\nThe tour is intense, with many early mornings and accommodation changes... but it's COMPLETELY WORTH IT. The scenery is absolutely breathtaking, the waterfall is stunning, and the company provides everything you need during the trip. Your only goal is to enjoy the experience.\n\nI want to give a special mention to the guides G (Gufron) and Fik (Taufik). They accompanied us throughout the entire trip, were always incredibly attentive to our needs, and were very patient with a group of 20 people. One night, one of us even got sick, and one of the guides took him to the hospital in the early hours of the morning.\nHelpful, attentive, and incredibly friendly guys. They were like one of the group.\n\nIf you're thinking of doing the Bromo tour, we recommend doing it with Gufrom and Fik. 10/10 trip.\n\n(Original)\nReservamos el tour de Ijen - Bromo - Madakaripura para 20 españoles, y ha sido una experiencia de 10.\n\nEl tour es intenso, con muchos madrugones, cambios de alojamiento.... pero merece COMPLETAMENTE LA PENA. Los paisajes son una autentica pasada y la cascada es brutal y la empresa te proporciona todo lo que necesitas durante el viaje. Tu único objetivo es disfrutar de la experiencia.\n\nQuiero hacer una mencion especial a los guias G (Gufron) y Fik (Taufik). Nos han acompañado durante todo el viaje, han estado en todo momento super atentos a todo lo que necesitabamos, han tenido mucha paciencia siendo un grupo de 20 personas....\nInlcuso durante una de las noches, uno de nosotros se puso emfermo y uno de los guias le llevo al hospital a la madrugada.\nChicos serviciales, atentos y super simpaticos. Eran uno más del grupo.\n\nSi estais pensando en hacer el tour de Bromo, nuestra recomendacion es que lo hagais con Gufrom y Fik. Viaje 10/10.",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-11-03T07:45:34.966Z",
+        "count": 6,
+        "items": [
+          {
+            "id": "AbFvOqnb2hseUG7p83FjULRIYJlRb5diKdsi_i1slTpCkK-X-BthP29j17d_Zd0AsSHFXPifjRMecw-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc0T3jSQ-RQWsSFIg8Nh_PF7Rs4A2t54jYlUTYhsErYHBv_7-crOG9y_grG4dH3Wx5kpPIlhOQOzdVH2Rflfcc96dRGtowqSsHIM5ShxT-ZD1yNJlGZ-CVgWHjanbKarQPsnci0XaHnOl0=k-no",
+            "thumbnailLabel": "Cascada alta entre rocas musgosas",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnb2hseUG7p83FjULRIYJlRb5diKdsi_i1slTpCkK-X-BthP29j17d_Zd0AsSHFXPifjRMecw-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcMPdCD4qAsRAM0wLX2gRR7Da5-V28WKcFjmfHN80WVKtFyxi-PjEw7e0nqzC-56kEjFSQKfYBGx1Fi-9H8q5NufqMeeM8_3LehKgBeSlh1YN5BFOK0kau893KT56WFq-A0mOA1PeA_MH0=k-no",
+            "thumbnailLabel": "Cráter volcánico con fumarolas activas",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnb2hseUG7p83FjULRIYJlRb5diKdsi_i1slTpCkK-X-BthP29j17d_Zd0AsSHFXPifjRMecw-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfz3I1_M_Y0qhx_n4TJXKhiPJLSkZ3vtV_PE-i5jiTokWEVcFzdFYH9i8KZBrAdR-FrpBhlDJDNWbPGkE5dRkTuEbkMQOUscPXcl6ftpdLG8xnfupfkUdflVN55JzZbTCh0fe969Bk35a-N=k-no",
+            "thumbnailLabel": "Paisaje volcánico durante excursión",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnb2hseUG7p83FjULRIYJlRb5diKdsi_i1slTpCkK-X-BthP29j17d_Zd0AsSHFXPifjRMecw-4",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLddVXfZSjZ_vYthwOCtR_kTmO-gLeisyMO6LQ18AH3bzLzUjSCHG9BReJrOQCX1a6yY2qKFgJwl-c4ktUONI-Nw4vGGDPU0HwUxwZcPnD-um9HTh-mAyY_8Ln_Eg55oF1qHRH-SDzdfRVbX=k-no",
+            "thumbnailLabel": "Amanecer sobre montañas con nubes",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnb2hseUG7p83FjULRIYJlRb5diKdsi_i1slTpCkK-X-BthP29j17d_Zd0AsSHFXPifjRMecw-5",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLd9VgRQJOzO9BPQ1Wk7RZlMDCcwKbdIuceIpP4OR4n9z7yMKWZGQlQktbxDhgbh7nYqs5wmr6_GeLnih1C60yq5z4qhnBkXKXjJTJmf7rzv0rc3rsQLPz4VinKfSM9a2LgxcqERR81mBzko=k-no",
+            "thumbnailLabel": "Cráter del volcán Ijen",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnb2hseUG7p83FjULRIYJlRb5diKdsi_i1slTpCkK-X-BthP29j17d_Zd0AsSHFXPifjRMecw-6",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfh3kqKVAd6aqGePJ_6z4A61A6QqH59A_HiOIKjbfOtAhiLVlDlzZqHyAaTlzXVQsfDkw7lNd55PFXLfLOLw4PFeVCvqidCqDHe_aWDLghNXEdwMicCVt33MJNYl0EWNogWHWmV-SslgPo=k-no",
+            "thumbnailLabel": "Cráter del Ijen y lago",
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2pSNk5uSlNNbDlqTkRBeVJuUlNkbUp0T1ZSaWJrRRAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnb2hseUG7p83FjULRIYJlRb5diKdsi_i1slTpCkK-X-BthP29j17d_Zd0AsSHFXPifjRMecw",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "gufron",
+        "taufik"
+      ]
     }
   ]
 }
