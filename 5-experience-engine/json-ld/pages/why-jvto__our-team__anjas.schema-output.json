@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-03T07:45:35.357Z",
+  "generated_at": "2026-11-06T07:49:29.141Z",
   "route": "/why-jvto/our-team/anjas",
   "domain": "why-jvto",
   "slug": "our-team/anjas",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 198,
+          "reviewCount": 199,
           "bestRating": 5
         },
         "sameAs": [
@@ -576,7 +576,31 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 12
+          "userInteractionCount": 13
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/368#crew-anjas",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/368",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Joshua Böer"
+        },
+        "datePublished": "2026-11-04",
+        "reviewBody": "Once in a lifetime experience! Absolutely seamlessly organized trip to some astonishing places.\n\nAnjas was so fun & professional, he matched our vibe perfectly - we had the best experience we could ask for!",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfctI4KMgdrKUn2U49PH_ymX4slfj4yj1hwjiK6aQBn_irbQT6rf3wAXYvynzT5IfmVv_adsJjAY0jNJ5CeolkGYftjeNdPzLf1AH30k3w4WPIGfzN5NSh3tBYwPmKYx_1SCthihvCHWpw=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         }
       },
       {
