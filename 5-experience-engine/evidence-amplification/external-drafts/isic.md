@@ -6,8 +6,8 @@
 
 ## Provider description
 
-398 / 600 characters (conservative target; the platform's own limit was not verified)
+521 / 600 characters (conservative target; the platform's own limit was not verified)
 
 ```text
-Java Volcano Tour Operator (JVTO) (PT Java Volcano Rendezvous, NIB 1102230032918) runs private Ijen and Bromo trips in East Java, Indonesia. ISIC cardholders: the student package and how to use your card are at https://javavolcano-touroperator.com/isic/student-package. Every Ijen guest is health-screened before the ascent under IHS-SOP-001. Proof: https://javavolcano-touroperator.com/verify-jvto
+Java Volcano Tour Operator (JVTO) (PT Java Volcano Rendezvous, NIB 1102230032918) runs private Ijen and Bromo trips in East Java, Indonesia. Tourist Police-Led: founder Agung Sambuko is assigned to Tourist Police (POLPAR Bondowoso) under order Sprin/4954/XI/2020. ISIC cardholders: the student package and how to use your card are at https://javavolcano-touroperator.com/isic/student-package. Every Ijen guest is health-screened before the ascent under IHS-SOP-001. Proof: https://javavolcano-touroperator.com/verify-jvto
 ```

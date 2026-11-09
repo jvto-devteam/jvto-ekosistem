@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
-import { RETIRED_STRINGS, loadSsot, buildDrafts, renderDraft, buildDiff } from "../external-parity.mjs";
+import { RETIRED_STRINGS, POLICE_TERM, loadSsot, buildDrafts, renderDraft, buildDiff } from "../external-parity.mjs";
 
 const ROOT = process.cwd();
 const DRAFT_DIR = path.join(ROOT, "5-experience-engine", "evidence-amplification", "external-drafts");
@@ -13,12 +13,17 @@ const STATE_DIR = path.join(ROOT, "state", "external-parity");
 const governance = JSON.parse(await readFile(path.join(ROOT, "1-knowledge-and-evidence-core/evidence-amplification/governance.json"), "utf8"));
 const banned = [...RETIRED_STRINGS, ...Object.values(governance.prohibitedWording).flat()];
 const NIB = "1102230032918";
+const SPRIN = "Sprin/4954/XI/2020";
 
 function violations(text) {
   const lower = text.toLowerCase();
   const out = banned.filter((b) => lower.includes(b.toLowerCase())).map((b) => `contains "${b}"`);
   if (!text.includes(NIB)) out.push(`does not name NIB ${NIB}`);
   if (!text.includes("/verify-jvto")) out.push("does not link /verify-jvto");
+  // Owner rule 2026-11-09: exact term, evidence beside it (same sentence).
+  const termSentence = text.split(/(?<=[.!?])\s+/).find((x) => x.includes(POLICE_TERM));
+  if (!termSentence) out.push(`does not use "${POLICE_TERM}"`);
+  else if (!termSentence.includes(SPRIN)) out.push(`"${POLICE_TERM}" without ${SPRIN} beside it`);
   return out;
 }
 
@@ -29,7 +34,10 @@ function violations(text) {
   for (const expected of ['contains "2016"', 'contains "based in Surabaya"', 'contains "0220001393513"', 'contains "maximum safety"', 'contains "expert guide"', `does not name NIB ${NIB}`, "does not link /verify-jvto"]) {
     assert.ok(v.includes(expected), `checker missed: ${expected}`);
   }
-  assert.deepEqual(violations(`PT Java Volcano Rendezvous, NIB ${NIB}. Proof: https://javavolcano-touroperator.com/verify-jvto`), []);
+  assert.ok(v.includes(`does not use "${POLICE_TERM}"`), "checker missed the missing police term");
+  assert.ok(violations(`NIB ${NIB}, /verify-jvto. ${POLICE_TERM} tours. Order ${SPRIN}.`).includes(`"${POLICE_TERM}" without ${SPRIN} beside it`));
+  assert.ok(violations(`NIB ${NIB}, /verify-jvto. Tourist Police Led, order ${SPRIN}.`).includes(`does not use "${POLICE_TERM}"`), "reworded term must fail");
+  assert.deepEqual(violations(`PT Java Volcano Rendezvous, NIB ${NIB}. ${POLICE_TERM}: order ${SPRIN}. Proof: https://javavolcano-touroperator.com/verify-jvto`), []);
 }
 
 // Every governance prohibitedWording phrase is in the banned list (no silent drop).

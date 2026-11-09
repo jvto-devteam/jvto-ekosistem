@@ -6,22 +6,22 @@
 
 ## Business description
 
-549 / 750 characters (platform-documented limit)
+611 / 750 characters (platform-documented limit)
 
 ```text
-Java Volcano Tour Operator (JVTO) is operated by PT Java Volcano Rendezvous, NIB/TDUP 1102230032918, from Jl. Khairil Anwar No.102 A, Bondowoso. We run private East Java trips to Ijen, Bromo, Tumpak Sewu and Madakaripura from Surabaya or Bali, with one team responsible from pickup to drop-off. Every Ijen guest is health-screened before the ascent under IHS-SOP-001, overseen by Dr. Ahmad Irwandanu. Founder Agung Sambuko is an active POLPAR Bondowoso officer. Check our licences and police order at https://javavolcano-touroperator.com/verify-jvto
+Java Volcano Tour Operator (JVTO) is operated by PT Java Volcano Rendezvous, NIB/TDUP 1102230032918, from Jl. Khairil Anwar No.102 A, Bondowoso. We run private East Java trips to Ijen, Bromo, Tumpak Sewu and Madakaripura from Surabaya or Bali, with one team responsible from pickup to drop-off. Every Ijen guest is health-screened before the ascent under IHS-SOP-001, overseen by Dr. Ahmad Irwandanu. Tourist Police-Led: founder Agung Sambuko is assigned to Tourist Police (POLPAR Bondowoso) under order Sprin/4954/XI/2020. Check our licences and police order at https://javavolcano-touroperator.com/verify-jvto
 ```
 
 ## Update post (replaces the 2026-10-19 founder post)
 
-966 / 1500 characters (platform-documented limit)
+970 / 1500 characters (platform-documented limit)
 
 ```text
 Who is responsible for your East Java trip?
 
 Java Volcano Tour Operator (JVTO) is operated by PT Java Volcano Rendezvous (NIB/TDUP 1102230032918; Menkumham decree AHU-0010187.AH.01.01.TAHUN 2023), office at Jl. Khairil Anwar No.102 A, Bondowoso 68214, East Java, Indonesia.
 
-Who is accountable? Founder Agung Sambuko is an active Tourist Police officer with POLPAR Bondowoso (assignment order Sprin/4954/XI/2020); the order is published at https://javavolcano-touroperator.com/verify-jvto/police-safety.
+Who is accountable? Tourist Police-Led: founder Agung Sambuko is assigned to Tourist Police (POLPAR Bondowoso) under order Sprin/4954/XI/2020; the order is published at https://javavolcano-touroperator.com/verify-jvto/police-safety.
 
 Are you fit for the Ijen climb? Every guest on an Ijen route is health-screened before the ascent under JVTO's IHS-SOP-001 procedure, overseen by Dr. Ahmad Irwandanu. It is a screening step, not a diagnosis, and the method is public at https://javavolcano-touroperator.com/travel-guide/ijen-health-screening.
 

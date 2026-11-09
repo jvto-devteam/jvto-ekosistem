@@ -30,6 +30,9 @@ const readJson = async (rel) => JSON.parse(await readFile(path.join(ROOT, rel), 
 // external-profile-copy prohibited are added at load time.
 export const RETIRED_STRINGS = ["2016", "2019", "based in Surabaya", "0220001393513"];
 
+// Locked positioning term (owner 2026-11-09): never reworded, always next to its evidence.
+export const POLICE_TERM = "Tourist Police-Led";
+
 // Wording that is not prohibited by governance.json but contradicts the plan's
 // "no superlatives, mechanism instead of adjectives" rule (plan §0, BP L95).
 const SUPERLATIVE_MARKERS = [
@@ -64,6 +67,12 @@ export async function loadSsot() {
   for (const needle of ["20% deposit", "48 hours", "Lifetime Package Credit"]) {
     if (!policy.includes(needle)) throw new Error(`booking-payment-cancellation.source.json no longer contains "${needle}"`);
   }
+
+  // Owner rule 2026-11-09: the positioning term is used exactly as the website shows it
+  // (organization.json siteTrustTiles[id=police].label), with the Sprin order beside it.
+  const policeTile = (org.siteTrustTiles ?? []).find((t) => t.id === "police");
+  if (policeTile?.label !== POLICE_TERM) throw new Error(`organization.json siteTrustTiles[police].label is not "${POLICE_TERM}"`);
+  if (!policeTile.text.includes(sprin)) throw new Error("siteTrustTiles[police].text no longer names the Sprin order");
 
   const leader = people.leadership[0];
   const site = copy.criticalFacts.website.replace(/\/$/, "");
@@ -270,7 +279,8 @@ export function buildDrafts(s) {
   const who = `${s.brand} is operated by ${s.legalName} (NIB/TDUP ${s.nib}; Menkumham decree ${s.ahu}), office at ${s.address}.`;
   const crew = `Who will be with you? Every trip is private, and one JVTO team handles pickup, transport, guides, destination timing and the final drop-off. The guides and drivers are named with their roles at ${s.routes.team}, so you know who runs your route.`;
   const ijen = `Are you fit for the Ijen climb? Every guest on an Ijen route is health-screened before the ascent under JVTO's ${s.sopId} procedure, overseen by ${s.physician}. It is a screening step, not a diagnosis, and the method is public at ${s.routes.screening}.`;
-  const police = `Who is accountable? Founder ${s.leaderName} is an active Tourist Police officer with ${s.policeUnit} (assignment order ${s.sprin}); the order is published at ${s.routes.police}.`;
+  const term = `${POLICE_TERM}: founder ${s.leaderName} is assigned to Tourist Police (${s.policeUnit}) under order ${s.sprin}`;
+  const police = `Who is accountable? ${term}; the order is published at ${s.routes.police}.`;
   const change = `What if a crater closes? When weather or volcanic activity closes a site, JVTO's operations team adjusts the itinerary and tells you what changes; how those calls are made is at ${s.routes.closures}, so a closure does not leave your day unplanned.`;
   const money = `Booking happens only on ${s.site.replace(/^https:\/\//, "")} with a 20% deposit. Cancel the whole booking 48 hours or more before Day 1 and 100% of your payment becomes Lifetime Package Credit (${s.routes.policy}).`;
   const proof = `Licences, police orders and policies are public at ${s.proof}, so you can check who you book with before you pay.`;
@@ -279,7 +289,7 @@ export function buildDrafts(s) {
     `${s.brand} is operated by ${s.legalName}, NIB/TDUP ${s.nib}, from ${s.street}, ${s.addressLocality}.`,
     `We run private East Java trips to Ijen, Bromo, Tumpak Sewu and Madakaripura from Surabaya or Bali, with one team responsible from pickup to drop-off.`,
     `Every Ijen guest is health-screened before the ascent under ${s.sopId}, overseen by ${s.physician}.`,
-    `Founder ${s.leaderName} is an active ${s.policeUnit} officer.`,
+    `${term}.`,
     `Check our licences and police order at ${s.proof}`,
   ].join(" ");
 
@@ -334,6 +344,7 @@ export function buildDrafts(s) {
         { field: "Provider description", limit: 600, limitKind: "target",
           text: [
             `${s.brand} (${s.legalName}, NIB ${s.nib}) runs private Ijen and Bromo trips in ${s.serviceArea}.`,
+            `${term}.`,
             `ISIC cardholders: the student package and how to use your card are at ${s.routes.isic}.`,
             `Every Ijen guest is health-screened before the ascent under ${s.sopId}. Proof: ${s.proof}`,
           ].join(" ") },

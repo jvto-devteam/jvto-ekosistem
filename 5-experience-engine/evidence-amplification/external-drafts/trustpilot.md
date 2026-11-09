@@ -6,7 +6,7 @@
 
 ## Company description (Written by the company)
 
-1896 / 2000 characters (conservative target; the platform's own limit was not verified)
+1900 / 2000 characters (conservative target; the platform's own limit was not verified)
 
 ```text
 Java Volcano Tour Operator (JVTO) is operated by PT Java Volcano Rendezvous (NIB/TDUP 1102230032918; Menkumham decree AHU-0010187.AH.01.01.TAHUN 2023), office at Jl. Khairil Anwar No.102 A, Bondowoso 68214, East Java, Indonesia. We plan private journeys across East Java, Indonesia: Ijen, Bromo, Tumpak Sewu and Madakaripura, departing from Surabaya or Bali.
@@ -15,7 +15,7 @@ Who will be with you? Every trip is private, and one JVTO team handles pickup, t
 
 Are you fit for the Ijen climb? Every guest on an Ijen route is health-screened before the ascent under JVTO's IHS-SOP-001 procedure, overseen by Dr. Ahmad Irwandanu. It is a screening step, not a diagnosis, and the method is public at https://javavolcano-touroperator.com/travel-guide/ijen-health-screening.
 
-Who is accountable? Founder Agung Sambuko is an active Tourist Police officer with POLPAR Bondowoso (assignment order Sprin/4954/XI/2020); the order is published at https://javavolcano-touroperator.com/verify-jvto/police-safety.
+Who is accountable? Tourist Police-Led: founder Agung Sambuko is assigned to Tourist Police (POLPAR Bondowoso) under order Sprin/4954/XI/2020; the order is published at https://javavolcano-touroperator.com/verify-jvto/police-safety.
 
 What if a crater closes? When weather or volcanic activity closes a site, JVTO's operations team adjusts the itinerary and tells you what changes; how those calls are made is at https://javavolcano-touroperator.com/travel-guide/weather-and-closures, so a closure does not leave your day unplanned.
 
