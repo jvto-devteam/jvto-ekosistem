@@ -27,5 +27,11 @@ assert.ok(external.prohibited.includes("incorporated in 2016"));
 assert.equal(search.filter((record) => record.type === "tour").length, 17);
 assert.ok(search.some((record) => record.type === "policy"));
 assert.ok(search.some((record) => record.type === "trust"));
+// Every record must be findable by words, not by its URL: a bare-route title or empty summary
+// is what made "Ijen screening" return nothing (2026-11-09).
+for (const record of search) {
+  assert.ok(!record.title.startsWith("/"), `${record.id}: title is a bare route`);
+  assert.ok(record.summary.trim().length > 0, `${record.id}: summary is empty`);
+}
 
 console.log(`evidence-amplification tests passed (${evidence.length} evidence records, ${claims.length} claims, ${search.length} search records)`);

@@ -141,15 +141,18 @@ for (const route of routeIndex.routes ?? []) {
   if (!websitePath) continue;
   try {
     const page = JSON.parse(await readFile(websitePath, "utf8"));
+    // website-output carries the visible title/summary under `page` and the SEO copy under `seo`;
+    // the earlier `meta` read matched nothing, so every page was indexed as its bare route.
     const payload = page.content?.payload ?? page.payload ?? {};
-    const meta = page.meta ?? payload.meta ?? {};
+    const meta = page.page ?? page.meta ?? payload.meta ?? {};
+    const seo = page.seo ?? {};
     searchRecords.push({
       id: `page:${route.route}`,
-      type: route.domain === "policy" ? "policy" : route.domain === "destinations" ? "destination" : route.domain === "why-jvto" ? "trust" : "page",
-      title: meta.title || meta.browserTitle || route.route,
-      summary: meta.answerFirst || meta.summary || meta.description || "",
+      type: route.domain === "policy" ? "policy" : route.domain === "destinations" ? "destination" : ["why-jvto", "verify-jvto"].includes(route.domain) ? "trust" : "page",
+      title: meta.navLabel || meta.title || seo.title || route.route,
+      summary: meta.answerFirst || meta.summary || seo.description || meta.description || "",
       route: route.route,
-      keywords: [route.domain, route.slug, meta.section].filter(Boolean),
+      keywords: [route.domain, route.slug, meta.section, meta.title, seo.title].filter(Boolean),
     });
   } catch {}
 }

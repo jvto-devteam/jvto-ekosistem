@@ -169,7 +169,9 @@ function buildJourneyResponsibility(pkg, sourceRef) {
   ];
   return {
     summary: "JVTO manages the booked journey as one operating sequence—people, timing, transport, destination coordination, required preparation, changed conditions and final handover.",
-    responsibleTeam: "JVTO operations team, assigned drivers and guides, with the responsible physician for clinical assessment where Ijen screening applies.",
+    responsibleTeam: includesIjen
+      ? "JVTO operations team, assigned drivers and guides, with the responsible physician for clinical assessment before the Ijen climb."
+      : "JVTO operations team with the assigned drivers and guides, who run the private vehicle, destination timing, accommodation handovers and the documented Plan B for this itinerary through the final handover.",
     stages,
     proofLinks: [
       { label: "Verify JVTO", href: "/verify-jvto" },
