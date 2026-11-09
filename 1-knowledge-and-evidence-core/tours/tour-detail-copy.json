@@ -3,10 +3,25 @@
   "allInclusiveNote": "Meals, gear and medical checkup covered.",
   "allInclusiveNoteNonIjen": "Private transport, guides, entrance fees and the meals listed in the itinerary covered.",
   "accommodationNote": "Relax in a curated accommodation selected for comfort and proximity to nature.",
-  "fleetIntro": "Travel in comfort and safety with our private fleet.",
+  "fleetIntro": "The vehicle is set by group size, as listed in the inclusions, and stays with your group for the whole trip.",
   "fitness": {
+    "_note": "Keyed by the contract's physicalDifficulty, which equals difficulty.overall: the hardest destination module on the route (owner pack destination-modules.json fitness). Each sentence states that module's terrain flags; 2026-11-09 the card was keyed to a hand label that called 13 Ijen/Tumpak Sewu trips 'moderate' and a Bromo trip 'light walking on flat terrain'.",
+    "easy": "Light walking on short paths, with the early starts and road transfers shown in the itinerary.",
     "moderate": "Requires good physical condition. Expect hiking on uneven terrain for 2-4 hours, including steep sections.",
-    "other": "Suitable for most travelers. Involves light walking on relatively flat terrain with minimal physical exertion."
+    "moderate_to_strenuous": "Requires good physical condition. The Ijen climb starts around midnight on a steep, loose trail, and a physician screens every guest beforehand.",
+    "strenuous": "Requires good physical condition. Tumpak Sewu's canyon floor is reached on steep, wet steps with fixed ropes and river crossings."
+  },
+  "audienceFit": {
+    "_note": "Section on every PDP that prints the contract's audienceFit[] (label, fitReason, preparationNeeded). Intro moved verbatim from jvto-web TourDetail.tsx 2026-11-09.",
+    "kicker": "Trip fit & preparation",
+    "heading": "Who this journey fits—and what it requires",
+    "intro": "These are not generic traveler personas. Each fit is derived from this itinerary's origin, pace, terrain, operating requirements and final handover.",
+    "prepareFor": "Prepare for"
+  },
+  "ijenSafetyEvidence": {
+    "_note": "Documents shown beside the Health & safety statement on PDPs whose route includes Ijen. evidenceIds are evidence-registry ids; a record that cannot be shown is skipped (G3).",
+    "heading": "Documents behind the Ijen screening and access rules",
+    "evidenceIds": ["sip-dr-ahmad-irwandanu-2026", "print-surat-sehat", "bbksda-surat-edaran-se-1658-ksa-9-2024"]
   },
   "authorityBadges": {
     "police": {
