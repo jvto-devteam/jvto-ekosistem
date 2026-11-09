@@ -96,6 +96,25 @@ function ktaToCredential(record, registry, route, ledger) {
   };
 }
 
+/**
+ * A training a crew member took part in (people.json training[], S-CREW 2026-11-09), as the credential the page
+ * shows. The BBKSDA guide training has no certificate of its own: the KTA licence is its proof, so the node names the
+ * training and links the BBKSDA report, and the licence stays its own credential beside it.
+ */
+function trainingToCredential(training, registry, route) {
+  if (!training?.name) return null;
+  const report = (training.sourceRefs ?? []).find((r) => typeof r?.url === "string" && /^https:\/\//.test(r.url));
+  return {
+    "@type": "EducationalOccupationalCredential",
+    name: training.name,
+    credentialCategory: "training",
+    ...(report ? { url: report.url } : {}),
+    ...(training.provider
+      ? { recognizedBy: emitEntity(registry, training.provider, route) ?? { "@type": "Organization", name: training.provider } }
+      : {}),
+  };
+}
+
 function subjectToSchema(subject) {
   return {
     "@type": subject.type,
@@ -161,7 +180,10 @@ export function buildPersonNode(record, pageUrl, registry, route, reviews, { led
 
   const explicitCredentials = (record.hasCredential ?? []).map((c) => credentialToSchema(c, registry, route));
   const ktaCredential = ktaToCredential(record, registry, route, ledger);
-  const credentials = ktaCredential ? explicitCredentials.concat(ktaCredential) : explicitCredentials;
+  const trainingCredentials = (Array.isArray(record.training) ? record.training : [])
+    .map((t) => trainingToCredential(t, registry, route))
+    .filter(Boolean);
+  const credentials = (ktaCredential ? explicitCredentials.concat(ktaCredential) : explicitCredentials).concat(trainingCredentials);
   const images = normalizeImage(record.image);
   const aliases = record.alternateNames || record.aliases || [];
   const jobTitle = record.jobTitle || record.roles || displayRole(record.role);
