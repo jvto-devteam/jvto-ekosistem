@@ -492,7 +492,160 @@
             "mediaCount": 8
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 6,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [87, 115, 133, 185, 238, 269]
+            }
+          },
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 6,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [87, 115, 133, 238, 239, 269]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [87]
+            }
+          },
+          {
+            "destination": "Tumpak Sewu Waterfall",
+            "destinationId": "7",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [269]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+            "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
+              "reviewIds": [238, 239, 269]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [64, 193]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+            "name": "4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-4d3n.product-contract.json",
+              "reviewIds": [185, 228]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+            "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.product-contract.json",
+              "reviewIds": [115, 133]
+            }
+          }
+        ],
+        "training": [
+          {
+            "id": "bbksda-guide-training-2024-05",
+            "name": "BBKSDA-supervised search-and-rescue and emergency first-aid (PPGD) training for HPWKI guides",
+            "provider": "BBKSDA Jawa Timur",
+            "location": "Paltuding, Ijen",
+            "startDate": "2024-05-20",
+            "endDate": "2024-05-22",
+            "evidence": "HPWKI guide licence KTA-G-2024-006",
+            "sourceRefs": [
+              {
+                "decision": "all-guides-attended-bbksda-training",
+                "file": "state/goals.json"
+              },
+              {
+                "url": "https://ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen-Bpo1lmYE/",
+                "label": "BBKSDA report, 24 May 2024"
+              },
+              {
+                "file": "1-knowledge-and-evidence-core/organization-identity/entity-graph-schema-facts.json"
+              }
+            ]
+          }
+        ],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Escort guide for groups of 4+ guests (briefings, translation, pace, logistics), and licensed (KTA) site guide on the trail where the route requires one.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Gives the pre-hike safety briefing and sets the pace; on canyon and waterfall trails the guide decides on the day whether the route is safe.",
+          "escalatesTo": "JVTO operations, led by founder Agung Sambuko (active Tourist Police officer, POLPAR Bondowoso), for route and safety calls; the responsible physician, Dr. Ahmad Irwandanu, for the clinical assessment before the Ijen climb.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/safety-on-tours.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/weather-and-closures.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "pageContent.leadershipCard"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility.responsibleTeam"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "gufron",
@@ -545,7 +698,181 @@
             "mediaCount": 4
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 11,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [169, 172, 173, 177, 189, 190, 195, 217, 242, 268, 352]
+            }
+          },
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 10,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [90, 169, 172, 177, 189, 190, 195, 217, 242, 268]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [190, 195, 268]
+            }
+          },
+          {
+            "destination": "Tumpak Sewu Waterfall",
+            "destinationId": "7",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [190, 217, 242]
+            }
+          },
+          {
+            "destination": "Papuma Beach",
+            "destinationId": "9",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [190, 242]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 8,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [177, 189, 195, 199, 201, 268, 274, 289]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+            "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
+              "reviewIds": [169, 172, 173]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+            "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
+              "reviewIds": [190, 217, 242]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+            "name": "4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-4d3n.product-contract.json",
+              "reviewIds": [205, 301]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-1d1n",
+            "name": "1 Day Bromo Midnight Experience from Surabaya",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-1d1n.product-contract.json",
+              "reviewIds": [90]
+            }
+          }
+        ],
+        "training": [
+          {
+            "id": "bbksda-guide-training-2024-05",
+            "name": "BBKSDA-supervised search-and-rescue and emergency first-aid (PPGD) training for HPWKI guides",
+            "provider": "BBKSDA Jawa Timur",
+            "location": "Paltuding, Ijen",
+            "startDate": "2024-05-20",
+            "endDate": "2024-05-22",
+            "evidence": "HPWKI guide licence KTA-G-2024-001",
+            "sourceRefs": [
+              {
+                "decision": "all-guides-attended-bbksda-training",
+                "file": "state/goals.json"
+              },
+              {
+                "url": "https://ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen-Bpo1lmYE/",
+                "label": "BBKSDA report, 24 May 2024"
+              },
+              {
+                "file": "1-knowledge-and-evidence-core/organization-identity/entity-graph-schema-facts.json"
+              }
+            ]
+          }
+        ],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Escort guide for groups of 4+ guests (briefings, translation, pace, logistics), and licensed (KTA) site guide on the trail where the route requires one.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Gives the pre-hike safety briefing and sets the pace; on canyon and waterfall trails the guide decides on the day whether the route is safe.",
+          "escalatesTo": "JVTO operations, led by founder Agung Sambuko (active Tourist Police officer, POLPAR Bondowoso), for route and safety calls; the responsible physician, Dr. Ahmad Irwandanu, for the clinical assessment before the Ijen climb.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/safety-on-tours.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/weather-and-closures.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "pageContent.leadershipCard"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility.responsibleTeam"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "rendi",
@@ -598,7 +925,172 @@
             "mediaCount": 4
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 11,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [75, 115, 135, 178, 181, 209, 223, 229, 353, 354, 363]
+            }
+          },
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 10,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [75, 115, 135, 178, 182, 185, 223, 229, 353, 354]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [135, 353]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 7,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [135, 166, 198, 209, 229, 271, 276]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+            "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+            "reviewCount": 5,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
+              "reviewIds": [68, 69, 70, 181, 223]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+            "name": "4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya",
+            "reviewCount": 4,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-4d3n.product-contract.json",
+              "reviewIds": [178, 182, 185, 219]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+            "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
+              "reviewIds": [202, 214]
+            }
+          },
+          {
+            "route": "/tours/from-bali/bromo-ijen-3d2n",
+            "name": "3 Day Bromo & Ijen Volcano Discovery from Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-bali__bromo-ijen-3d2n.product-contract.json",
+              "reviewIds": [75]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+            "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.product-contract.json",
+              "reviewIds": [115]
+            }
+          }
+        ],
+        "training": [
+          {
+            "id": "bbksda-guide-training-2024-05",
+            "name": "BBKSDA-supervised search-and-rescue and emergency first-aid (PPGD) training for HPWKI guides",
+            "provider": "BBKSDA Jawa Timur",
+            "location": "Paltuding, Ijen",
+            "startDate": "2024-05-20",
+            "endDate": "2024-05-22",
+            "evidence": "HPWKI guide licence KTA-G-2024-002",
+            "sourceRefs": [
+              {
+                "decision": "all-guides-attended-bbksda-training",
+                "file": "state/goals.json"
+              },
+              {
+                "url": "https://ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen-Bpo1lmYE/",
+                "label": "BBKSDA report, 24 May 2024"
+              },
+              {
+                "file": "1-knowledge-and-evidence-core/organization-identity/entity-graph-schema-facts.json"
+              }
+            ]
+          }
+        ],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Escort guide for groups of 4+ guests (briefings, translation, pace, logistics), and licensed (KTA) site guide on the trail where the route requires one.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Gives the pre-hike safety briefing and sets the pace; on canyon and waterfall trails the guide decides on the day whether the route is safe.",
+          "escalatesTo": "JVTO operations, led by founder Agung Sambuko (active Tourist Police officer, POLPAR Bondowoso), for route and safety calls; the responsible physician, Dr. Ahmad Irwandanu, for the clinical assessment before the Ijen climb.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/safety-on-tours.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/weather-and-closures.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "pageContent.leadershipCard"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility.responsibleTeam"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "boy",
@@ -654,7 +1146,192 @@
             "mediaCount": 14
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 10,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [65, 109, 140, 168, 171, 191, 272, 273, 328, 329]
+            }
+          },
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 8,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [65, 109, 140, 168, 171, 328, 329, 339]
+            }
+          },
+          {
+            "destination": "Tumpak Sewu Waterfall",
+            "destinationId": "7",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [65, 109, 140]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [168, 171]
+            }
+          },
+          {
+            "destination": "Papuma Beach",
+            "destinationId": "9",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [140]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 10,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [168, 188, 191, 212, 270, 272, 273, 278, 279, 287]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+            "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
+              "reviewIds": [62, 65, 66]
+            }
+          },
+          {
+            "route": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
+            "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-bali__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
+              "reviewIds": [140]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+            "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
+              "reviewIds": [171]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+            "name": "4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-4d3n.product-contract.json",
+              "reviewIds": [220]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+            "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.product-contract.json",
+              "reviewIds": [109]
+            }
+          }
+        ],
+        "training": [
+          {
+            "id": "bbksda-guide-training-2024-05",
+            "name": "BBKSDA-supervised search-and-rescue and emergency first-aid (PPGD) training for HPWKI guides",
+            "provider": "BBKSDA Jawa Timur",
+            "location": "Paltuding, Ijen",
+            "startDate": "2024-05-20",
+            "endDate": "2024-05-22",
+            "evidence": "HPWKI guide licence KTA-G-2024-004",
+            "sourceRefs": [
+              {
+                "decision": "all-guides-attended-bbksda-training",
+                "file": "state/goals.json"
+              },
+              {
+                "url": "https://ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen-Bpo1lmYE/",
+                "label": "BBKSDA report, 24 May 2024"
+              },
+              {
+                "file": "1-knowledge-and-evidence-core/organization-identity/entity-graph-schema-facts.json"
+              }
+            ]
+          }
+        ],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Escort guide for groups of 4+ guests (briefings, translation, pace, logistics), and licensed (KTA) site guide on the trail where the route requires one.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Gives the pre-hike safety briefing and sets the pace; on canyon and waterfall trails the guide decides on the day whether the route is safe.",
+          "escalatesTo": "JVTO operations, led by founder Agung Sambuko (active Tourist Police officer, POLPAR Bondowoso), for route and safety calls; the responsible physician, Dr. Ahmad Irwandanu, for the clinical assessment before the Ijen climb.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/safety-on-tours.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/weather-and-closures.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "pageContent.leadershipCard"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility.responsibleTeam"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "kiki",
@@ -706,7 +1383,160 @@
             "mediaCount": 8
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 6,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [81, 97, 104, 186, 246, 357]
+            }
+          },
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 5,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [81, 97, 104, 186, 357]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [81, 186, 357]
+            }
+          },
+          {
+            "destination": "Tumpak Sewu Waterfall",
+            "destinationId": "7",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [97, 101]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 7,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [81, 186, 203, 227, 246, 282, 307]
+            }
+          },
+          {
+            "route": "/tours/from-bali/bromo-ijen-3d2n",
+            "name": "3 Day Bromo & Ijen Volcano Discovery from Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-bali__bromo-ijen-3d2n.product-contract.json",
+              "reviewIds": [104]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+            "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
+              "reviewIds": [174]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+            "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.product-contract.json",
+              "reviewIds": [97]
+            }
+          }
+        ],
+        "training": [
+          {
+            "id": "bbksda-guide-training-2024-05",
+            "name": "BBKSDA-supervised search-and-rescue and emergency first-aid (PPGD) training for HPWKI guides",
+            "provider": "BBKSDA Jawa Timur",
+            "location": "Paltuding, Ijen",
+            "startDate": "2024-05-20",
+            "endDate": "2024-05-22",
+            "evidence": "HPWKI guide licence KTA-G-2024-008",
+            "sourceRefs": [
+              {
+                "decision": "all-guides-attended-bbksda-training",
+                "file": "state/goals.json"
+              },
+              {
+                "url": "https://ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen-Bpo1lmYE/",
+                "label": "BBKSDA report, 24 May 2024"
+              },
+              {
+                "file": "1-knowledge-and-evidence-core/organization-identity/entity-graph-schema-facts.json"
+              }
+            ]
+          }
+        ],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Escort guide for groups of 4+ guests (briefings, translation, pace, logistics), and licensed (KTA) site guide on the trail where the route requires one.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Gives the pre-hike safety briefing and sets the pace; on canyon and waterfall trails the guide decides on the day whether the route is safe.",
+          "escalatesTo": "JVTO operations, led by founder Agung Sambuko (active Tourist Police officer, POLPAR Bondowoso), for route and safety calls; the responsible physician, Dr. Ahmad Irwandanu, for the clinical assessment before the Ijen climb.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/safety-on-tours.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/weather-and-closures.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "pageContent.leadershipCard"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility.responsibleTeam"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "taufik",
@@ -761,7 +1591,181 @@
             "mediaCount": 7
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 6,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [78, 213, 215, 236, 243, 252]
+            }
+          },
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 6,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [78, 213, 215, 236, 243, 252]
+            }
+          },
+          {
+            "destination": "Tumpak Sewu Waterfall",
+            "destinationId": "7",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [78, 243]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [213]
+            }
+          },
+          {
+            "destination": "Papuma Beach",
+            "destinationId": "9",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [243]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [213, 236, 240]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+            "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
+              "reviewIds": [71, 252]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+            "name": "4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-4d3n.product-contract.json",
+              "reviewIds": [215]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+            "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
+              "reviewIds": [243]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+            "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.product-contract.json",
+              "reviewIds": [78]
+            }
+          }
+        ],
+        "training": [
+          {
+            "id": "bbksda-guide-training-2024-05",
+            "name": "BBKSDA-supervised search-and-rescue and emergency first-aid (PPGD) training for HPWKI guides",
+            "provider": "BBKSDA Jawa Timur",
+            "location": "Paltuding, Ijen",
+            "startDate": "2024-05-20",
+            "endDate": "2024-05-22",
+            "evidence": "HPWKI guide licence KTA-G-2024-007",
+            "sourceRefs": [
+              {
+                "decision": "all-guides-attended-bbksda-training",
+                "file": "state/goals.json"
+              },
+              {
+                "url": "https://ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen-Bpo1lmYE/",
+                "label": "BBKSDA report, 24 May 2024"
+              },
+              {
+                "file": "1-knowledge-and-evidence-core/organization-identity/entity-graph-schema-facts.json"
+              }
+            ]
+          }
+        ],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Escort guide for groups of 4+ guests (briefings, translation, pace, logistics), and licensed (KTA) site guide on the trail where the route requires one.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Gives the pre-hike safety briefing and sets the pace; on canyon and waterfall trails the guide decides on the day whether the route is safe.",
+          "escalatesTo": "JVTO operations, led by founder Agung Sambuko (active Tourist Police officer, POLPAR Bondowoso), for route and safety calls; the responsible physician, Dr. Ahmad Irwandanu, for the clinical assessment before the Ijen climb.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/safety-on-tours.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/weather-and-closures.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "pageContent.leadershipCard"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility.responsibleTeam"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "fauzi",
@@ -813,7 +1817,160 @@
             "mediaCount": 7
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 11,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [78, 110, 137, 138, 172, 192, 302, 336, 351, 358, 364]
+            }
+          },
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 7,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [78, 110, 137, 138, 172, 336, 364]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [138, 336]
+            }
+          },
+          {
+            "destination": "Tumpak Sewu Waterfall",
+            "destinationId": "7",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [78, 336]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-bali/bromo-ijen-3d2n",
+            "name": "3 Day Bromo & Ijen Volcano Discovery from Bali",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-bali__bromo-ijen-3d2n.product-contract.json",
+              "reviewIds": [110, 137]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [192, 302]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+            "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
+              "reviewIds": [172]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+            "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.product-contract.json",
+              "reviewIds": [78]
+            }
+          }
+        ],
+        "training": [
+          {
+            "id": "bbksda-guide-training-2024-05",
+            "name": "BBKSDA-supervised search-and-rescue and emergency first-aid (PPGD) training for HPWKI guides",
+            "provider": "BBKSDA Jawa Timur",
+            "location": "Paltuding, Ijen",
+            "startDate": "2024-05-20",
+            "endDate": "2024-05-22",
+            "evidence": "HPWKI guide licence KTA-G-2024-010",
+            "sourceRefs": [
+              {
+                "decision": "all-guides-attended-bbksda-training",
+                "file": "state/goals.json"
+              },
+              {
+                "url": "https://ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen-Bpo1lmYE/",
+                "label": "BBKSDA report, 24 May 2024"
+              },
+              {
+                "file": "1-knowledge-and-evidence-core/organization-identity/entity-graph-schema-facts.json"
+              }
+            ]
+          }
+        ],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Licensed (KTA) site guide on the trail where the route requires one; working language Indonesian.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Gives the pre-hike safety briefing and sets the pace; on canyon and waterfall trails the guide decides on the day whether the route is safe.",
+          "escalatesTo": "JVTO operations, led by founder Agung Sambuko (active Tourist Police officer, POLPAR Bondowoso), for route and safety calls; the responsible physician, Dr. Ahmad Irwandanu, for the clinical assessment before the Ijen climb.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/safety-on-tours.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/travel-guide/weather-and-closures.source.json"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "pageContent.leadershipCard"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility.responsibleTeam"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "fredi",
@@ -866,7 +2023,174 @@
             "mediaCount": 20
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 18,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [78, 95, 132, 137, 171, 178, 189, 209, 226, 239, 244, 245, 246, 267, 268, 327, 351, 364]
+            }
+          },
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 14,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [78, 95, 132, 137, 171, 178, 189, 226, 244, 245, 267, 268, 327, 364]
+            }
+          },
+          {
+            "destination": "Tumpak Sewu Waterfall",
+            "destinationId": "7",
+            "reviewCount": 6,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [78, 95, 132, 226, 245, 327]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [171, 268, 327]
+            }
+          },
+          {
+            "destination": "Papuma Beach",
+            "destinationId": "9",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [245]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 10,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [189, 203, 209, 212, 244, 246, 267, 268, 271, 284]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+            "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.product-contract.json",
+              "reviewIds": [78, 95, 132]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+            "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
+              "reviewIds": [171, 285]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+            "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
+              "reviewIds": [239, 245]
+            }
+          },
+          {
+            "route": "/tours/from-bali/bromo-ijen-3d2n",
+            "name": "3 Day Bromo & Ijen Volcano Discovery from Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-bali__bromo-ijen-3d2n.product-contract.json",
+              "reviewIds": [137]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+            "name": "4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-4d3n.product-contract.json",
+              "reviewIds": [178]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n",
+            "name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-5d4n.product-contract.json",
+              "reviewIds": [226]
+            }
+          }
+        ],
+        "training": [],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Driver-guide for groups of 1–3 guests: drives and guides. Driver for groups of 4+, paired with a separate escort guide.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Drives the private vehicle and owns timing, road conditions and vehicle readiness.",
+          "escalatesTo": "JVTO operations, which applies the documented closure and Plan B process when access or road conditions change.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "dream-team-pairing-how-it-works"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility"
+            },
+            {
+              "file": "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "joyo",
@@ -915,7 +2239,119 @@
             "mediaCount": 1
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [140, 195, 336]
+            }
+          },
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [140, 195, 336]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [195, 336]
+            }
+          },
+          {
+            "destination": "Tumpak Sewu Waterfall",
+            "destinationId": "7",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [140, 336]
+            }
+          },
+          {
+            "destination": "Papuma Beach",
+            "destinationId": "9",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [140]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 5,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [195, 201, 276, 278, 279]
+            }
+          },
+          {
+            "route": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
+            "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-bali__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
+              "reviewIds": [140]
+            }
+          }
+        ],
+        "training": [],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Driver, paired with an English-speaking escort guide; the contracts give the guiding role on 1–3 guest trips to an English-speaking driver.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Drives the private vehicle and owns timing, road conditions and vehicle readiness.",
+          "escalatesTo": "JVTO operations, which applies the documented closure and Plan B process when access or road conditions change.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "dream-team-pairing-how-it-works"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility"
+            },
+            {
+              "file": "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "yandi",
@@ -967,7 +2403,163 @@
             "mediaCount": 8
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 11,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [65, 91, 109, 173, 186, 192, 207, 247, 250, 269, 357]
+            }
+          },
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 8,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [65, 109, 186, 207, 247, 250, 269, 357]
+            }
+          },
+          {
+            "destination": "Tumpak Sewu Waterfall",
+            "destinationId": "7",
+            "reviewCount": 5,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [65, 109, 207, 250, 269]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [186, 207, 357]
+            }
+          },
+          {
+            "destination": "Papuma Beach",
+            "destinationId": "9",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [250]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 7,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [186, 192, 222, 247, 270, 277, 282]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+            "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+            "reviewCount": 6,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.product-contract.json",
+              "reviewIds": [65, 68, 69, 70, 207, 269]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n",
+            "name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-5d4n.product-contract.json",
+              "reviewIds": [250, 309]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+            "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
+              "reviewIds": [173]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/ijen-2d1n",
+            "name": "2 Day Kawah Ijen Expedition from Surabaya",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-2d1n.product-contract.json",
+              "reviewIds": [91]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+            "name": "4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.product-contract.json",
+              "reviewIds": [109]
+            }
+          }
+        ],
+        "training": [],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Driver-guide for groups of 1–3 guests: drives and guides. Driver for groups of 4+, paired with a separate escort guide.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Drives the private vehicle and owns timing, road conditions and vehicle readiness.",
+          "escalatesTo": "JVTO operations, which applies the documented closure and Plan B process when access or road conditions change.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "dream-team-pairing-how-it-works"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility"
+            },
+            {
+              "file": "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       },
       {
         "code": "holili",
@@ -1018,7 +2610,110 @@
             "mediaCount": 14
           },
           "lastReviewed": "2026-08-07"
-        }
+        },
+        "destinationCoverage": [
+          {
+            "destination": "Mount Ijen",
+            "destinationId": "2",
+            "reviewCount": 5,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [75, 81, 168, 352, 363]
+            }
+          },
+          {
+            "destination": "Mount Bromo",
+            "destinationId": "1",
+            "reviewCount": 3,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [75, 81, 168]
+            }
+          },
+          {
+            "destination": "Madakaripura Waterfall",
+            "destinationId": "6",
+            "reviewCount": 2,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review text names the destination",
+              "reviewIds": [81, 168]
+            }
+          }
+        ],
+        "routeFamiliarity": [
+          {
+            "route": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+            "reviewCount": 5,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "reviewIds": [81, 168, 188, 199, 274]
+            }
+          },
+          {
+            "route": "/tours/from-bali/bromo-ijen-3d2n",
+            "name": "3 Day Bromo & Ijen Volcano Discovery from Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-bali__bromo-ijen-3d2n.product-contract.json",
+              "reviewIds": [75]
+            }
+          },
+          {
+            "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+            "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+            "reviewCount": 1,
+            "sourceRefs": {
+              "file": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+              "basis": "review linked to this tour product",
+              "contract": "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
+              "reviewIds": [71]
+            }
+          }
+        ],
+        "training": [],
+        "assignmentModel": {
+          "groupSizeRule": "1–3 guests: one English-speaking driver-guide, plus licensed local site guides where required. 4+ guests: a professional driver and a separate escort guide, plus licensed local site guides at key locations.",
+          "personRole": "Driver, paired with an English-speaking escort guide; the contracts give the guiding role on 1–3 guest trips to an English-speaking driver.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "inclusions (Tour Guides)"
+            },
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "faq: Do guides speak English?"
+            }
+          ]
+        },
+        "escalationRole": {
+          "onTrip": "Drives the private vehicle and owns timing, road conditions and vehicle readiness.",
+          "escalatesTo": "JVTO operations, which applies the documented closure and Plan B process when access or road conditions change.",
+          "sourceRefs": [
+            {
+              "file": "1-knowledge-and-evidence-core/why-jvto/our-team.source.json",
+              "field": "dream-team-pairing-how-it-works"
+            },
+            {
+              "file": "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-bromo-madakaripura-3d2n.product-contract.json",
+              "field": "journeyResponsibility"
+            },
+            {
+              "file": "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json"
+            }
+          ]
+        },
+        "profileReviewedAt": "2026-11-09"
       }
     ]
   },
@@ -1172,7 +2867,13 @@
       "kta.issuer",
       "kta.credentialState",
       "image.src",
-      "image.alt"
+      "image.alt",
+      "destinationCoverage",
+      "routeFamiliarity",
+      "training",
+      "assignmentModel",
+      "escalationRole",
+      "profileReviewedAt"
     ],
     "leadership": [
       "id",

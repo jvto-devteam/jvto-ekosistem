@@ -4,6 +4,7 @@ import { composeGraph } from "./lib/schema-contract.mjs";
 import { buildOrganizationNode, loadCredentialsByKey, ORG_ID, WEBSITE_ID } from "./lib/build-organization.mjs";
 import { crewPersonSummary, loadCrewSocialLinks } from "./lib/build-crew-graph.mjs";
 import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
+import { resolveCrewOperations } from "./lib/build-crew-operations.mjs";
 import { buildContactPoint, buildHomeOrganizationExtras, buildHomeWebPageExtras, buildProofLibrary, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
 import { buildPersonNode, crewReviewNodes } from "./lib/build-person.mjs";
 import { emitEntity, entityReference, loadExternalEntities, resolveEntity } from "./lib/external-entities.mjs";
@@ -425,7 +426,10 @@ async function main() {
   for (const sourceFile of sourceFiles) {
     const publishedReviews = await loadPublishedReviews();
     const publishedCrew = ((await loadPeople()).crew?.roster ?? []).filter((m) => m.public !== false && m.rendered !== false);
-    const source = resolveCrewEvidence(resolveCrewTokens(await readJson(sourceFile), publishedReviews), publishedReviews, publishedCrew);
+    const source = resolveCrewOperations(
+      resolveCrewEvidence(resolveCrewTokens(await readJson(sourceFile), publishedReviews), publishedReviews, publishedCrew),
+      publishedCrew,
+    );
     sources.push(source);
     const base = routeToOutputBase(source.route);
     const websiteOutputPath = `5-experience-engine/public-website/pages/${base}.website-output.json`;
