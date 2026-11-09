@@ -13,8 +13,16 @@
     "status": "published",
     "owner": "editorial",
     "lastReviewed": "2026-08-18",
-    "evidenceDocumentSlugs": ["nib-1102230032918", "tdup-1102230032918", "ahu-ptjvr-2023"],
-    "answerFirst": "JVTO (PT Java Volcano Rendezvous, NIB 1102230032918, TDUP issued 2023-02-11) has its office at Jalan Khairil Anwar No.102 A, Bondowoso, Jawa Timur 68214, Indonesia, open 08:00–22:00 WIB. Reach the team on +6282244788833 or hello@javavolcano-touroperator.com. Bookings are created, confirmed, modified and cancelled only on javavolcano-touroperator.com; WhatsApp and email are support channels, not booking channels."
+    "evidenceDocumentSlugs": [
+      "nib-1102230032918",
+      "tdup-1102230032918",
+      "ahu-ptjvr-2023"
+    ],
+    "answerFirst": "JVTO (PT Java Volcano Rendezvous, NIB 1102230032918, TDUP issued 2023-02-11) has its office at Jalan Khairil Anwar No.102 A, Bondowoso, Jawa Timur 68214, Indonesia, open 08:00–22:00 WIB. Reach the team on +6282244788833 or hello@javavolcano-touroperator.com. Bookings are created, confirmed, modified and cancelled only on javavolcano-touroperator.com; WhatsApp and email are support channels, not booking channels.",
+    "claimIds": [
+      "OPS-IDENTITY",
+      "OPS-CONTACT"
+    ]
   },
   "seo": {
     "title": "Contact JVTO Tours | Plan Your East Java Adventure",
@@ -27,17 +35,21 @@
     "format": "json",
     "payload": {
       "lede": [
-        "Get in touch with our expert team to plan your private, all-inclusive tour of Mount Bromo, Ijen, and more."
+        "Plan a private, all-inclusive tour of Mount Bromo, Ijen and East Java with the Bondowoso office team that also supports you during the trip."
       ],
       "lastReviewed": "2026-08-18",
       "owner": "editorial",
       "reviewStatus": "migrated-from-jvto-web-inline-snapshot",
       "schemaFacts": {
-        "openingHours": { "opens": "08:00", "closes": "22:00", "timeZone": "Asia/Jakarta" }
+        "openingHours": {
+          "opens": "08:00",
+          "closes": "22:00",
+          "timeZone": "Asia/Jakarta"
+        }
       },
       "pageContent": {
         "getInTouchHeading": "Get in Touch",
-        "getInTouchIntro": "Have questions about our packages or need a custom itinerary? We are ready to assist you.",
+        "getInTouchIntro": "The same Bondowoso office answers before you book, while you travel and after you return. Ask about a package or a custom itinerary here; once you travel, the emergency numbers are printed on your E-Voucher.",
         "officeLabel": "Our Office",
         "officeAddress": "Jl. Khairil Anwar No.102 A, Badean, Kec. Bondowoso, Kabupaten Bondowoso, Jawa Timur 68214, Indonesia",
         "officeHours": "Hours: 08:00 - 22:00 WIB (GMT+7)",
@@ -61,8 +73,18 @@
           "tripTypeLabel": "Trip Type",
           "tripTypeNote": "Exclusively for your group.",
           "submitLabel": "Request to Book"
-        }
-      }
+        },
+        "claimIds": [
+          "OPS-CONTACT",
+          "OPS-IDENTITY"
+        ]
+      },
+      "ledeClaimIds": [
+        "OPS-CONTACT"
+      ],
+      "schemaFactsClaimIds": [
+        "OPS-CONTACT"
+      ]
     }
   },
   "output_targets": [

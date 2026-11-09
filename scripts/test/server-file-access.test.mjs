@@ -38,6 +38,8 @@ try {
       "1-knowledge-and-evidence-core/destination-knowledge/ijen-crater.content.json",
       "5-experience-engine/knowledge-feed/tour-spine-faq.feed-output.json",
       "5-experience-engine/partner-feed/google-things-to-do.feed-output.json",
+      "5-experience-engine/evidence-amplification/evidence-registry.public.output.json",
+      "5-experience-engine/evidence-amplification/claim-registry.public.output.json",
       "5-experience-engine/json-ld/pages/travel-guide__ijen-health-screening.schema-output.json",
       "2-product-and-commercial-core/tour-products/tours__from-bali__bromo-ijen-3d2n.product-contract.json",
     ];
@@ -57,6 +59,9 @@ try {
       "server.mjs",
       ".git/config",
       "state/goals.json",
+      // Full registries: internal-only records and wiki/raw source paths (public projections are allowlisted instead).
+      "5-experience-engine/evidence-amplification/evidence-registry.output.json",
+      "5-experience-engine/evidence-amplification/claim-registry.output.json",
     ];
     for (const p of internal) assert.equal((await file(p)).status, 403, `internal path must be blocked: ${p}`);
     assert.equal((await fetch(`${base}/api/tree`)).status, 403, "/api/tree must be admin-only");
@@ -94,6 +99,11 @@ try {
     assert.equal((await fetch(`${base}/api/website/routes`)).status, 200);
     assert.equal((await fetch(`${base}/api/website/page?route=/travel-guide/ijen-health-screening`)).status, 200);
     assert.equal((await fetch(`${base}/api/schema/page?route=/travel-guide/ijen-health-screening`)).status, 200);
+    const searchIndex = await fetch(`${base}/api/search-index`);
+    assert.equal(searchIndex.status, 200);
+    const searchBody = await searchIndex.json();
+    assert.ok(searchBody.payload.records.some((record) => record.type === "tour"));
+    assert.ok(searchBody.payload.records.some((record) => record.type === "trust"));
   }
 
   // 6. guard against drift: literal paths jvto-web fetches (sibling checkout, when present) all match the allowlist

@@ -13,7 +13,7 @@ const graphOf = (file) => JSON.parse(readFileSync(path.join(PAGES, file), "utf8"
 const BUDGETS = {
   "home.schema-output.json": 13600, // raised 2026-10-22 from 12200 on purpose: contactPoint, and each of the 17 catalogue items carries its duration as a Product property (measured 12946, +5%)
   "why-jvto__our-team.schema-output.json": 10400, // 8700 -> 10400 on purpose 2026-10-23: page layer + hashed document citations (measured 9903, +5%)
-  "why-jvto__our-team__anjas.schema-output.json": 16400, // 15400 -> 16400 on purpose 2026-10-22: each guest review is a Review node that names the Person (itemReviewed) instead of nesting under Person.review (measured 15625, +5%)
+  "why-jvto__our-team__anjas.schema-output.json": 17900, // 16400 -> 17900 on purpose 2026-11-09: new synced guest reviews naming Anjas plus the operational profile (measured 17046, +5%); 15400 -> 16400 on purpose 2026-10-22: each guest review is a Review node that names the Person (itemReviewed) instead of nesting under Person.review (measured 15625, +5%)
   "why-jvto__our-team__fredi.schema-output.json": 40800, // raised 2026-10-22: reviews name their Person (itemReviewed) instead of nesting under Person.review
   "travel-guide__ijen-health-screening.schema-output.json": 13300, // raised 2026-10-22: the page cites the hashed documents it talks about (SIP, SE.1658, printed health certificate)
   // Tour pages: measured 2026-10-22 after the per-person unit price joined every Offer (+~1.3 KB), +5% headroom, rounded up to 100 B.

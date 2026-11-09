@@ -1,0 +1,792 @@
+{
+  "schema_version": "jvto/output/claim-registry/v1",
+  "travelerQuestions": {
+    "heading": "Six questions to ask any operator, answered with evidence",
+    "readLabel": "Where this is answered",
+    "hereLabel": "On this page",
+    "routes": [
+      "/entity",
+      "/why-jvto",
+      "/why-jvto/the-jvto-difference",
+      "/verify-jvto",
+      "/verify-jvto/legal",
+      "/verify-jvto/police-safety",
+      "/verify-jvto/press-recognition",
+      "/verify-jvto/history-artifacts",
+      "/travel-guide/ijen-health-screening",
+      "/travel-guide/safety-on-tours",
+      "/travel-guide/weather-and-closures",
+      "/policy/booking-payment-cancellation",
+      "/policy/inclusions-exclusions",
+      "/contact"
+    ],
+    "questions": [
+      {
+        "id": "Q1",
+        "question": "Who am I trusting?",
+        "claimIds": [
+          "OPS-IDENTITY",
+          "OPS-CONTACT",
+          "OPS-HISTORY",
+          "C5"
+        ],
+        "homeRoute": "/verify-jvto/legal"
+      },
+      {
+        "id": "Q2",
+        "question": "Who will manage me on the ground?",
+        "claimIds": [
+          "OPS-CREW",
+          "C7",
+          "C2",
+          "C8"
+        ],
+        "homeRoute": "/why-jvto/our-team"
+      },
+      {
+        "id": "Q3",
+        "question": "What happens across several days?",
+        "claimIds": [
+          "OPS-JOURNEY",
+          "C3",
+          "POL-IE-01",
+          "POL-IE-02",
+          "POL-IE-03",
+          "POL-IE-06",
+          "POL-BPC-01",
+          "POL-BPC-06"
+        ],
+        "homeRoute": "/why-jvto/the-jvto-difference"
+      },
+      {
+        "id": "Q4",
+        "question": "What happens when conditions change?",
+        "claimIds": [
+          "OPS-CONDITIONS",
+          "POL-BPC-07",
+          "POL-BPC-10",
+          "POL-BPC-11"
+        ],
+        "homeRoute": "/travel-guide/weather-and-closures"
+      },
+      {
+        "id": "Q5",
+        "question": "How are health and destination risks governed?",
+        "claimIds": [
+          "OPS-SCREENING",
+          "OPS-POLICE",
+          "C4",
+          "C1",
+          "POL-IE-04"
+        ],
+        "homeRoute": "/travel-guide/ijen-health-screening"
+      },
+      {
+        "id": "Q6",
+        "question": "What can I independently verify?",
+        "claimIds": [
+          "OPS-VERIFY",
+          "C5",
+          "C6",
+          "C9",
+          "POL-BPC-02",
+          "POL-BPC-03",
+          "POL-BPC-08",
+          "POL-BPC-09"
+        ],
+        "homeRoute": "/verify-jvto"
+      }
+    ]
+  },
+  "records": [
+    {
+      "claimId": "C1",
+      "claimText": "Volcano travel is unpredictable, so JVTO focuses on operational certainty: disciplined decisions, clear safety boundaries, and realistic expectations.",
+      "claimCategory": "trust-signal",
+      "riskLevel": "critical",
+      "evidenceIds": [
+        "sprin-polpar",
+        "sprin-wal-travel-2024-02-12",
+        "press-detik-polisi-pariwisata-2021-03-14",
+        "police-vehicle-support",
+        "police-escort-arrival-day",
+        "press-ksdae-ijen-rijik",
+        "press-bbksda-jatim-closure"
+      ],
+      "approvedWording": "Volcano travel is unpredictable, so JVTO focuses on operational certainty: disciplined decisions, clear safety boundaries, and realistic expectations.",
+      "prohibitedWording": [
+        "guaranteed safe",
+        "zero risk",
+        "government guaranteed",
+        "maximum safety"
+      ],
+      "applicablePages": [
+        "/",
+        "/why-jvto/the-jvto-difference",
+        "/travel-guide/safety-on-tours"
+      ],
+      "reviewOwner": "credentials",
+      "lastVerifiedAt": "2026-05-26"
+    },
+    {
+      "claimId": "C2",
+      "claimText": "JVTO runs private tours by default so timing, pacing, and safety decisions stay consistent for your group.",
+      "claimCategory": "tour-package",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "nib-1102230032918",
+        "tdup-1102230032918"
+      ],
+      "approvedWording": "JVTO runs private tours by default so timing, pacing, and safety decisions stay consistent for your group.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/",
+        "/tours"
+      ],
+      "reviewOwner": "products",
+      "lastVerifiedAt": "2026-08-22"
+    },
+    {
+      "claimId": "C3",
+      "claimText": "JVTO uses an all-inclusive structure by default to reduce surprise costs and mid-trip negotiation.",
+      "claimCategory": "tour-package",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "nib-1102230032918"
+      ],
+      "approvedWording": "JVTO uses an all-inclusive structure by default to reduce surprise costs and mid-trip negotiation.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/tours",
+        "/policy/inclusions-exclusions"
+      ],
+      "reviewOwner": "products",
+      "lastVerifiedAt": "2026-08-22"
+    },
+    {
+      "claimId": "C4",
+      "claimText": "On routes that include Mount Ijen, JVTO integrates health screening as a practical safety step, not a formality.",
+      "claimCategory": "medical-protocol",
+      "riskLevel": "critical",
+      "evidenceIds": [
+        "press-times-ijen-suket-wajib-2024-01-05",
+        "press-detikjatim-ijen-6-syarat-2024-01-05",
+        "press-liputan6-ijen-dibuka-6-syarat-2024-01-06",
+        "bbksda-surat-edaran-se-1658-ksa-9-2024",
+        "bbksda-ticket-terms-screenshot",
+        "sip-dr-ahmad-irwandanu-2026",
+        "press-kabar-banyuwangi-bksda-signage",
+        "press-travel-weekly-asia-ijen-death",
+        "press-cnn-indonesia-hutan-mati",
+        "press-tirto-pendaki-hilang",
+        "surat-sehat-sample"
+      ],
+      "approvedWording": "On routes that include Mount Ijen, JVTO integrates health screening as a practical safety step, not a formality.",
+      "prohibitedWording": [
+        "medical clearance guaranteed",
+        "automatically fit to climb",
+        "website diagnosis"
+      ],
+      "applicablePages": [
+        "/travel-guide/ijen-health-screening"
+      ],
+      "reviewOwner": "credentials",
+      "lastVerifiedAt": "2026-08-01"
+    },
+    {
+      "claimId": "C5",
+      "claimText": "JVTO organizes trust signals as a verification layer: clear claims, context, and evidence links — not just marketing statements.",
+      "claimCategory": "trust-signal",
+      "riskLevel": "critical",
+      "evidenceIds": [
+        "nib-1102230032918",
+        "tdup-1102230032918",
+        "hpwki-approval",
+        "ahu-0010187-ptjvr",
+        "sip-dr-ahmad-irwandanu-2026",
+        "bbksda-surat-edaran-se-1658-ksa-9-2024"
+      ],
+      "approvedWording": "JVTO organizes trust signals as a verification layer: clear claims, context, and evidence links — not just marketing statements.",
+      "prohibitedWording": [
+        "Google verified operator",
+        "Google compliant"
+      ],
+      "applicablePages": [
+        "/verify-jvto"
+      ],
+      "reviewOwner": "credentials",
+      "lastVerifiedAt": "2026-08-22"
+    },
+    {
+      "claimId": "C6",
+      "claimText": "JVTO treats reviews as a registry: grouped by platform and theme, so guests can validate patterns instead of reading random quotes.",
+      "claimCategory": "review-compilation",
+      "riskLevel": "standard",
+      "evidenceIds": [
+        "trustpilot-live-profile",
+        "google-maps-live-cid",
+        "tripadvisor-live-profile"
+      ],
+      "approvedWording": "JVTO treats reviews as a registry: grouped by platform and theme, so guests can validate patterns instead of reading random quotes.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/why-jvto/reviews"
+      ],
+      "reviewOwner": "reviews",
+      "lastVerifiedAt": "2026-08-22"
+    },
+    {
+      "claimId": "C7",
+      "claimText": "JVTO's product is executed by real people. The Team Registry shows roles, routes, and proof from review mentions — not generic bios.",
+      "claimCategory": "crew-profile",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "kta-anjas",
+        "kta-taufik",
+        "kta-rendi",
+        "kta-kiki",
+        "kta-gufron"
+      ],
+      "approvedWording": "JVTO's product is executed by real people. The Team Registry shows roles, routes, and proof from review mentions — not generic bios.",
+      "prohibitedWording": [
+        "expert guide"
+      ],
+      "applicablePages": [
+        "/why-jvto/our-team"
+      ],
+      "reviewOwner": "people",
+      "lastVerifiedAt": "2026-05-25"
+    },
+    {
+      "claimId": "C8",
+      "claimText": "JVTO partnerships are explained by function: competence context (HPWKI), sustainability context (INDECON), and verification logic (ISIC).",
+      "claimCategory": "trust-signal",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "hpwki-approval",
+        "indecon-live-member",
+        "isic-live-provider",
+        "press-bbksda-ijen-guide-training"
+      ],
+      "approvedWording": "JVTO partnerships are explained by function: competence context (HPWKI), sustainability context (INDECON), and verification logic (ISIC).",
+      "prohibitedWording": [
+        "corporate HPWKI member",
+        "official INDECON member"
+      ],
+      "applicablePages": [
+        "/verify-jvto"
+      ],
+      "reviewOwner": "credentials",
+      "lastVerifiedAt": "2026-08-22"
+    },
+    {
+      "claimId": "C9",
+      "claimText": "JVTO lists press and recognition with context so guests can evaluate third-party references, not just branding claims.",
+      "claimCategory": "trust-signal",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "press-detik-polisi-pariwisata-2021-03-14",
+        "press-radarjember-polpar-ijen-geopark-2021-03-24"
+      ],
+      "approvedWording": "JVTO lists press and recognition with context so guests can evaluate third-party references, not just branding claims.",
+      "prohibitedWording": [
+        "endorsed by the media"
+      ],
+      "applicablePages": [
+        "/verify-jvto/press-recognition"
+      ],
+      "reviewOwner": "credentials",
+      "lastVerifiedAt": "2026-08-22"
+    },
+    {
+      "claimId": "POL-BPC-01",
+      "claimText": "A JVTO booking is confirmed only when three conditions are all met: a specific official JVTO package is selected, the required deposit payment is successfully processed, and JVTO issues your Official E-Voucher / Invoice (PDF). Enquiries and quotations are not binding until this confirmation.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "A JVTO booking is confirmed only when three conditions are all met: a specific official JVTO package is selected, the required deposit payment is successfully processed, and JVTO issues your Official E-Voucher / Invoice (PDF). Enquiries and quotations are not binding until this confirmation.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-02",
+      "claimText": "The standard deposit is 20% of the total booking value, paid by card via JVTO's secure checkout. If your tour starts within 14 days, JVTO may require up to 100% full payment at the time of booking.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "The standard deposit is 20% of the total booking value, paid by card via JVTO's secure checkout. If your tour starts within 14 days, JVTO may require up to 100% full payment at the time of booking.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-03",
+      "claimText": "Balance payments are due no later than 5 days before Day 1 by card, or 3 days before Day 1 by bank transfer or Wise. Cash at the JVTO office (IDR only) is allowed only if approved in writing in advance.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "Balance payments are due no later than 5 days before Day 1 by card, or 3 days before Day 1 by bank transfer or Wise. Cash at the JVTO office (IDR only) is allowed only if approved in writing in advance.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-04",
+      "claimText": "JVTO's checkout is SSL-encrypted and processed via a PCI DSS-compliant payment gateway. JVTO does not store full card numbers, CVV codes, or online banking passwords, and will never request these via chat or email.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "JVTO's checkout is SSL-encrypted and processed via a PCI DSS-compliant payment gateway. JVTO does not store full card numbers, CVV codes, or online banking passwords, and will never request these via chat or email.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-05",
+      "claimText": "Balance payments may be made to Bank BRI (PT Java Volcano Rendezvous — 001301001779564 — SWIFT: BRINIDJAXXX) or Bank BCA (PT Java Volcano Rendezvous — 1200944352 — SWIFT: CENAIDJAXXX). Use only when instructed via official channels.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "Balance payments may be made to Bank BRI (PT Java Volcano Rendezvous — 001301001779564 — SWIFT: BRINIDJAXXX) or Bank BCA (PT Java Volcano Rendezvous — 1200944352 — SWIFT: CENAIDJAXXX). Use only when instructed via official channels.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-06",
+      "claimText": "In any discrepancy: (1) Official E-Voucher / Invoice PDF, (2) Booking, Payment & Cancellation Policy, (3) Inclusions & Exclusions Policy, (4) Privacy Policy, (5) Travel Guide — Booking Information. The issued E-Voucher always governs confirmed bookings.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "In any discrepancy: (1) Official E-Voucher / Invoice PDF, (2) Booking, Payment & Cancellation Policy, (3) Inclusions & Exclusions Policy, (4) Privacy Policy, (5) Travel Guide — Booking Information. The issued E-Voucher always governs confirmed bookings.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-07",
+      "claimText": "JVTO applies a 48-hour cut-off (local Indonesia time). Cancel 48 hours or more before Day 1: 100% of eligible payment converts to JVTO Lifetime Package Credit. Cancel less than 48 hours before Day 1: booking may be forfeited up to 100%, with no Lifetime Package Credit issued.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "JVTO applies a 48-hour cut-off (local Indonesia time). Cancel 48 hours or more before Day 1: 100% of eligible payment converts to JVTO Lifetime Package Credit. Cancel less than 48 hours before Day 1: booking may be forfeited up to 100%, with no Lifetime Package Credit issued.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-08",
+      "claimText": "JVTO does not offer cash refunds for guest-initiated cancellations. Eligible amounts are converted to JVTO Lifetime Package Credit — issued in IDR, non-expiring, and transferable with written confirmation from the original guest.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "JVTO does not offer cash refunds for guest-initiated cancellations. Eligible amounts are converted to JVTO Lifetime Package Credit — issued in IDR, non-expiring, and transferable with written confirmation from the original guest.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-09",
+      "claimText": "JVTO Lifetime Package Credit is a non-cash credit issued in IDR that can be used toward future private tours with JVTO. It has no expiry date and can be transferred to another traveler with written authorization from the original guest.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "JVTO Lifetime Package Credit is a non-cash credit issued in IDR that can be used toward future private tours with JVTO. It has no expiry date and can be transferred to another traveler with written authorization from the original guest.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-10",
+      "claimText": "One reschedule is available for the same package if requested 48 hours or more before Day 1, subject to availability and any seasonal cost differences. Requests made less than 48 hours before Day 1 are generally treated as a late cancellation.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "One reschedule is available for the same package if requested 48 hours or more before Day 1, subject to availability and any seasonal cost differences. Requests made less than 48 hours before Day 1 are generally treated as a late cancellation.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-BPC-11",
+      "claimText": "For JVTO-initiated cancellations due to force majeure — volcanic activity, government closures, severe weather — JVTO may offer: equivalent alternative arrangements, Lifetime Package Credit for the unused portion, or a partial/full cash refund net of non-recoverable third-party costs.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-booking-payment-cancellation"
+      ],
+      "approvedWording": "For JVTO-initiated cancellations due to force majeure — volcanic activity, government closures, severe weather — JVTO may offer: equivalent alternative arrangements, Lifetime Package Credit for the unused portion, or a partial/full cash refund net of non-recoverable third-party costs.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-11"
+    },
+    {
+      "claimId": "POL-IE-01",
+      "claimText": "Standard inclusions: private air-conditioned vehicle, licensed crew, entrance fees and park permits, accommodation with breakfast (where listed), bottled water, and a JVTO travel T-shirt. Ijen packages add gas mask, trekking poles, and mandatory health-screening coordination under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-inclusions-exclusions"
+      ],
+      "approvedWording": "Standard inclusions: private air-conditioned vehicle, licensed crew, entrance fees and park permits, accommodation with breakfast (where listed), bottled water, and a JVTO travel T-shirt. Ijen packages add gas mask, trekking poles, and mandatory health-screening coordination under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/inclusions-exclusions"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-04"
+    },
+    {
+      "claimId": "POL-IE-02",
+      "claimText": "JVTO allocates vehicles by group size: 1–3 guests receive a private MPV (e.g., Toyota Avanza); 4–9 guests receive a Toyota Hiace; 10–11 guests receive a Hiace plus an additional MPV. All vehicles are air-conditioned and private — not shared with other travelers.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-inclusions-exclusions"
+      ],
+      "approvedWording": "JVTO allocates vehicles by group size: 1–3 guests receive a private MPV (e.g., Toyota Avanza); 4–9 guests receive a Toyota Hiace; 10–11 guests receive a Hiace plus an additional MPV. All vehicles are air-conditioned and private — not shared with other travelers.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/inclusions-exclusions"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-04"
+    },
+    {
+      "claimId": "POL-IE-03",
+      "claimText": "JVTO allocates private 4WD jeeps at Mount Bromo with a maximum of approximately 4 guests per jeep, for comfort and safety. When Bromo is included, private jeep access to sunrise and crater viewpoints is standard.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-inclusions-exclusions"
+      ],
+      "approvedWording": "JVTO allocates private 4WD jeeps at Mount Bromo with a maximum of approximately 4 guests per jeep, for comfort and safety. When Bromo is included, private jeep access to sunrise and crater viewpoints is standard.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/inclusions-exclusions"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-04"
+    },
+    {
+      "claimId": "POL-IE-04",
+      "claimText": "Yes. JVTO provides a professional gas mask rated for sulfur environments for each participating guest on Ijen-inclusive tours. Trekking poles are also included. These are standard inclusions on all JVTO itineraries that include an Ijen crater visit.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-inclusions-exclusions"
+      ],
+      "approvedWording": "Yes. JVTO provides a professional gas mask rated for sulfur environments for each participating guest on Ijen-inclusive tours. Trekking poles are also included. These are standard inclusions on all JVTO itineraries that include an Ijen crater visit.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/inclusions-exclusions"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-04"
+    },
+    {
+      "claimId": "POL-IE-05",
+      "claimText": "JVTO offers FOC (Free of Charge) places for large direct bookings: 18 paying guests → 1 FOC; 35 paying guests → 2 FOC; 50 paying guests → 3 FOC + 5% discount for the entire group. Only paying guests count toward the threshold. Direct bookings only — not applicable to GetYourGuide, Booking.com, or other third-party platforms.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-inclusions-exclusions"
+      ],
+      "approvedWording": "JVTO offers FOC (Free of Charge) places for large direct bookings: 18 paying guests → 1 FOC; 35 paying guests → 2 FOC; 50 paying guests → 3 FOC + 5% discount for the entire group. Only paying guests count toward the threshold. Direct bookings only — not applicable to GetYourGuide, Booking.com, or other third-party platforms.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/inclusions-exclusions"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-04"
+    },
+    {
+      "claimId": "POL-IE-06",
+      "claimText": "Excluded by default: international/domestic flights, visas, travel insurance, personal expenses (snacks, drinks, souvenirs), tips or gratuities for guides and drivers, and Madakaripura helmets — which are provided by local site management at the canyon entrance and are not a JVTO inclusion. If it is not written on your E-Voucher, it is not included.",
+      "claimCategory": "commercial-policy",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-inclusions-exclusions"
+      ],
+      "approvedWording": "Excluded by default: international/domestic flights, visas, travel insurance, personal expenses (snacks, drinks, souvenirs), tips or gratuities for guides and drivers, and Madakaripura helmets — which are provided by local site management at the canyon entrance and are not a JVTO inclusion. If it is not written on your E-Voucher, it is not included.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/policy/inclusions-exclusions"
+      ],
+      "reviewOwner": "policy",
+      "lastVerifiedAt": "2026-08-04"
+    },
+    {
+      "claimId": "OPS-IDENTITY",
+      "claimText": "Java Volcano Tour Operator (JVTO) is run by PT Java Volcano Rendezvous from its operations office at Jl. Khairil Anwar No.102 A, Bondowoso, under NIB (Business Identification Number) and TDUP (Tourism Business Registration) 1102230032918 and Menkumham decree AHU-0010187.AH.01.01.TAHUN 2023.",
+      "claimCategory": "legal-identity",
+      "riskLevel": "critical",
+      "evidenceIds": [
+        "nib-1102230032918",
+        "tdup-1102230032918",
+        "ahu-ptjvr-2023",
+        "npwp-ptjvr",
+        "office-photo"
+      ],
+      "approvedWording": "Java Volcano Tour Operator (JVTO) is run by PT Java Volcano Rendezvous from its operations office at Jl. Khairil Anwar No.102 A, Bondowoso, under NIB (Business Identification Number) and TDUP (Tourism Business Registration) 1102230032918 and Menkumham decree AHU-0010187.AH.01.01.TAHUN 2023.",
+      "prohibitedWording": [
+        "incorporated in 2016",
+        "surabaya-based operator"
+      ],
+      "applicablePages": [
+        "/",
+        "/entity",
+        "/why-jvto",
+        "/verify-jvto/legal",
+        "/contact"
+      ],
+      "reviewOwner": "credentials",
+      "lastVerifiedAt": "2026-11-09"
+    },
+    {
+      "claimId": "OPS-CONTACT",
+      "claimText": "The same Bondowoso office answers before, during and after the trip: WhatsApp +62 822 4478 8833 and hello@javavolcano-touroperator.com from 08:00 to 22:00 WIB, with the emergency numbers printed on the E-Voucher for the days on tour.",
+      "claimCategory": "contact-continuity",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "google-maps-live-cid",
+        "office-photo",
+        "policy-inclusions-exclusions"
+      ],
+      "approvedWording": "The same Bondowoso office answers before, during and after the trip: WhatsApp +62 822 4478 8833 and hello@javavolcano-touroperator.com from 08:00 to 22:00 WIB, with the emergency numbers printed on the E-Voucher for the days on tour.",
+      "prohibitedWording": [
+        "our expert team"
+      ],
+      "applicablePages": [
+        "/contact"
+      ],
+      "reviewOwner": "operations",
+      "lastVerifiedAt": "2026-11-09"
+    },
+    {
+      "claimId": "OPS-HISTORY",
+      "claimText": "The brand has operated from the same Bondowoso address under the same founder since the 2015 guesthouse era; the 2015 Booking.com award shipped to that address and a Stefan Loose guidebook page are kept as historical records.",
+      "claimCategory": "historical-continuity",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "booking-2015-plaque",
+        "booking-2015-shipping-label",
+        "stefan-loose-guidebook-page-287",
+        "founder-with-guests-stefan-loose"
+      ],
+      "approvedWording": "The brand has operated from the same Bondowoso address under the same founder since the 2015 guesthouse era; the 2015 Booking.com award shipped to that address and a Stefan Loose guidebook page are kept as historical records.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/why-jvto",
+        "/verify-jvto/history-artifacts"
+      ],
+      "reviewOwner": "credentials",
+      "lastVerifiedAt": "2026-11-09"
+    },
+    {
+      "claimId": "OPS-CREW",
+      "claimText": "Groups of 1–3 guests travel with one English-speaking driver-guide; groups of 4–11 have a driver plus a separate escort guide, and licensed local site guides join where a site requires them. JVTO's Ijen guides carry member cards (KTA) from HPWKI (Himpunan Pelaku Wisata Khusus Ijen, the Ijen guide association) and attended the guide training run by BBKSDA (Balai Besar Konservasi Sumber Daya Alam, the East Java conservation agency) on 20–22 May 2024.",
+      "claimCategory": "crew-assignment",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "kta-anjas",
+        "kta-gufron",
+        "kta-kiki",
+        "kta-rendi",
+        "kta-taufik",
+        "hpwki-approval",
+        "press-bbksda-ijen-guide-training",
+        "policy-inclusions-exclusions"
+      ],
+      "approvedWording": "Groups of 1–3 guests travel with one English-speaking driver-guide; groups of 4–11 have a driver plus a separate escort guide, and licensed local site guides join where a site requires them. JVTO's Ijen guides carry member cards (KTA) from HPWKI (Himpunan Pelaku Wisata Khusus Ijen, the Ijen guide association) and attended the guide training run by BBKSDA (Balai Besar Konservasi Sumber Daya Alam, the East Java conservation agency) on 20–22 May 2024.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/",
+        "/why-jvto",
+        "/why-jvto/the-jvto-difference",
+        "/travel-guide/safety-on-tours",
+        "/policy/inclusions-exclusions"
+      ],
+      "reviewOwner": "operations",
+      "lastVerifiedAt": "2026-11-09"
+    },
+    {
+      "claimId": "OPS-JOURNEY",
+      "claimText": "One booking covers the whole sequence — pickup, private vehicle, hotels with breakfast, entrance tickets and permits, the Ijen screening where Ijen is on the route, and the final drop-off — and every inclusion is written on the E-Voucher, the binding document.",
+      "claimCategory": "journey-ownership",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "policy-inclusions-exclusions",
+        "policy-booking-payment-cancellation",
+        "guest-welcome-evening",
+        "baratha-hotel-departure-team"
+      ],
+      "approvedWording": "One booking covers the whole sequence — pickup, private vehicle, hotels with breakfast, entrance tickets and permits, the Ijen screening where Ijen is on the route, and the final drop-off — and every inclusion is written on the E-Voucher, the binding document.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/",
+        "/why-jvto/the-jvto-difference",
+        "/policy/inclusions-exclusions"
+      ],
+      "reviewOwner": "operations",
+      "lastVerifiedAt": "2026-11-09"
+    },
+    {
+      "claimId": "OPS-CONDITIONS",
+      "claimText": "When BBKSDA, the Bromo national park or BNPB closes a site, JVTO follows the closure, contacts guests before the day, offers the written Plan-B alternatives for that route, and applies the policy remedies when an element cannot run.",
+      "claimCategory": "contingency",
+      "riskLevel": "critical",
+      "evidenceIds": [
+        "bbksda-surat-edaran-se-1658-ksa-9-2024",
+        "bbksda-ticket-terms-screenshot",
+        "policy-booking-payment-cancellation",
+        "ijen-geopark-briefing"
+      ],
+      "approvedWording": "When BBKSDA, the Bromo national park or BNPB closes a site, JVTO follows the closure, contacts guests before the day, offers the written Plan-B alternatives for that route, and applies the policy remedies when an element cannot run.",
+      "prohibitedWording": [
+        "never cancelled",
+        "blue fire guaranteed"
+      ],
+      "applicablePages": [
+        "/travel-guide/weather-and-closures",
+        "/travel-guide/safety-on-tours",
+        "/policy/booking-payment-cancellation"
+      ],
+      "reviewOwner": "operations",
+      "lastVerifiedAt": "2026-11-09"
+    },
+    {
+      "claimId": "OPS-SCREENING",
+      "claimText": "Every guest on an Ijen itinerary is screened before the ascent, at the hotel or the JVTO office, under SOP IHS-SOP-001 with dr. Ahmad Irwandanu as responsible physician; the screening result decides whether the guest climbs, and website content is not a diagnosis.",
+      "claimCategory": "medical-protocol",
+      "riskLevel": "critical",
+      "evidenceIds": [
+        "sip-dr-ahmad-irwandanu-2026",
+        "ijen-screening-hotel-03",
+        "ijen-screening-hotel-04",
+        "jvto-office-screening-1",
+        "print-surat-sehat",
+        "bbksda-ticket-terms-screenshot"
+      ],
+      "approvedWording": "Every guest on an Ijen itinerary is screened before the ascent, at the hotel or the JVTO office, under SOP IHS-SOP-001 with dr. Ahmad Irwandanu as responsible physician; the screening result decides whether the guest climbs, and website content is not a diagnosis.",
+      "prohibitedWording": [
+        "screening guarantees",
+        "online health check",
+        "self-declaration is enough"
+      ],
+      "applicablePages": [
+        "/",
+        "/travel-guide/ijen-health-screening",
+        "/why-jvto/the-jvto-difference"
+      ],
+      "reviewOwner": "medical",
+      "lastVerifiedAt": "2026-11-09"
+    },
+    {
+      "claimId": "OPS-POLICE",
+      "claimText": "JVTO's founder, Bripka Agung Sambuko, is a serving Tourist Police (POLPAR) officer at Polres Bondowoso under Sprin/4954/XI/2020; police escort for a group is requested through official channels, is not automatic, and the police do not operate or guarantee JVTO tours.",
+      "claimCategory": "police-coordination",
+      "riskLevel": "critical",
+      "evidenceIds": [
+        "sprin-polpar",
+        "sprin-wal-travel-2024-02-12",
+        "press-detik-polisi-pariwisata-2021-03-14",
+        "press-radarjember-polpar-ijen-geopark-2021-03-24",
+        "ijen-geopark-briefing",
+        "police-escort-arrival-day"
+      ],
+      "approvedWording": "JVTO's founder, Bripka Agung Sambuko, is a serving Tourist Police (POLPAR) officer at Polres Bondowoso under Sprin/4954/XI/2020; police escort for a group is requested through official channels, is not automatic, and the police do not operate or guarantee JVTO tours.",
+      "prohibitedWording": [
+        "no other east java volcano tour operator",
+        "police-standard discipline",
+        "police-operated tours"
+      ],
+      "applicablePages": [
+        "/",
+        "/why-jvto",
+        "/why-jvto/the-jvto-difference",
+        "/verify-jvto/police-safety",
+        "/travel-guide/safety-on-tours"
+      ],
+      "reviewOwner": "credentials",
+      "lastVerifiedAt": "2026-11-09"
+    },
+    {
+      "claimId": "OPS-VERIFY",
+      "claimText": "Each licence, decree and assignment letter JVTO cites is published with its issuer, number and SHA-256 hash, and the company registration can be checked independently in the OSS and AHU registries.",
+      "claimCategory": "verification",
+      "riskLevel": "high",
+      "evidenceIds": [
+        "nib-1102230032918",
+        "ahu-ptjvr-2023",
+        "hpwki-approval",
+        "sip-dr-ahmad-irwandanu-2026",
+        "sprin-polpar",
+        "bbksda-surat-edaran-se-1658-ksa-9-2024"
+      ],
+      "approvedWording": "Each licence, decree and assignment letter JVTO cites is published with its issuer, number and SHA-256 hash, and the company registration can be checked independently in the OSS and AHU registries.",
+      "prohibitedWording": [],
+      "applicablePages": [
+        "/verify-jvto",
+        "/verify-jvto/legal",
+        "/entity"
+      ],
+      "reviewOwner": "credentials",
+      "lastVerifiedAt": "2026-11-09"
+    }
+  ]
+}

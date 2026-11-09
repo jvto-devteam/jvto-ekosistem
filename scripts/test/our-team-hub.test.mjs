@@ -99,7 +99,6 @@ const linksFor = (code) => {
     "Precision Professional",
     "Senior Touring Specialist",
     "Reliability Anchor",
-    "(DB 73)",
     "KTA-D-2024-011",
     // Owner decision 2026-10-17: the per-crew claim of SAR training had no per-crew record, so the sentence now states
     // the association-level fact (BBKSDA trained 250 HPWKI guides at Paltuding, 20-22 May 2024), which has a source.
@@ -117,6 +116,17 @@ const linksFor = (code) => {
   assert.ok(output.includes("ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen"), "the BBKSDA report is linked beside the training sentence");
   assert.ok(output.includes("| Crew | Named in | In a guest's words |"), "the generated evidence table is on the page");
   assert.ok(!output.includes("CREW_EVIDENCE_TABLE"), "the table token is resolved");
+  // S-CREW 2026-11-09: internal database ids are not visitor text (publicFieldAllowlist.doNotPublish internalDbId);
+  // the KTA numbers they sat beside stay. The operations table (who does what, on which route) is generated.
+  assert.ok(!/\(DB \d+\)/.test(output), "no internal (DB nn) id in the visible text");
+  assert.ok(output.includes("| Crew | Destinations guests name them at (reviews) | Licence and training |"), "the operations table is on the page");
+  assert.ok(!output.includes("CREW_OPERATIONS_TABLE"), "the operations token is resolved");
+  // Grouped by role: each role sentence printed exactly once, every crew member has a row.
+  for (const role of new Set(roster.map((m) => m.assignmentModel.personRole))) {
+    const printed = output.split(`**Role on a trip:** ${role.replace(/"/g, '\\"')}`).length - 1;
+    assert.equal(printed, 1, `role printed once: ${role.slice(0, 60)}`);
+  }
+  for (const m of roster) assert.ok(output.includes(`[${m.name}](/why-jvto/our-team/${m.code}) | ${m.destinationCoverage[0].destination}`), `${m.code}: operations row`);
   // One row per published crew member, each with a count that equals the corpus.
   for (const m of roster) {
     const counted = reviews.filter((r) => Array.isArray(r.crewCodes) && r.crewCodes.includes(m.code) && typeof r.review === "string" && r.review.trim()).length;

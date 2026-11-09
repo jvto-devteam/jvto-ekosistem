@@ -97,7 +97,9 @@ const PUBLIC_FILE_ALLOWLIST = [
   /^2-product-and-commercial-core\/tour-products\/[A-Za-z0-9._-]+\.product-contract\.json$/,
   /^5-experience-engine\/json-ld\/pages\/[A-Za-z0-9._-]+\.schema-output\.json$/,
   /^5-experience-engine\/knowledge-feed\/tour-spine-faq\.feed-output\.json$/,
-  /^5-experience-engine\/partner-feed\/google-things-to-do\.feed-output\.json$/
+  /^5-experience-engine\/partner-feed\/google-things-to-do\.feed-output\.json$/,
+  // Public projections only: the full registries keep internal-only records and source paths.
+  /^5-experience-engine\/evidence-amplification\/(evidence-registry|claim-registry)\.public\.output\.json$/
 ];
 
 function isPublicFile(relativePath) {
@@ -295,6 +297,24 @@ async function handleWebsiteRoutes(res) {
   } catch (error) {
     if (error.code === "ENOENT") {
       sendJson(res, 404, { error: "Route output index not found." });
+      return;
+    }
+    throw error;
+  }
+}
+
+async function handleSearchIndex(res) {
+  const indexPath = path.join("5-experience-engine", "evidence-amplification", "search-index.output.json");
+  const { absolute, relative } = safeResolve(indexPath);
+  try {
+    const content = await readFile(absolute, "utf8");
+    sendJson(res, 200, {
+      outputPath: relative,
+      payload: JSON.parse(content)
+    });
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      sendJson(res, 404, { error: "Search index output not found." });
       return;
     }
     throw error;
@@ -791,6 +811,10 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === "/api/website/routes") {
       await handleWebsiteRoutes(res);
+      return;
+    }
+    if (url.pathname === "/api/search-index") {
+      await handleSearchIndex(res);
       return;
     }
     if (url.pathname === "/api/schema/page") {

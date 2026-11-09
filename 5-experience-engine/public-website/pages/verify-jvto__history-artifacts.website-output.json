@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-11-08T07:04:55.857Z",
+  "generated_at": "2026-11-09T16:00:01.377Z",
   "route": "/verify-jvto/history-artifacts",
   "domain": "verify-jvto",
   "slug": "history-artifacts",
@@ -35,6 +35,10 @@
                 "type": "markdown",
                 "body_md": "- **2015 — Booking.com Guest Review Award.** Score 9.4/10, independently calculated by Booking.com. Issued to the guesthouse at Jl. Khairil Anwar 102A, Bondowoso. Physical plaque and award letter retained on-site.\n- **Guesthouse era — Stefan Loose Travel Guide, first mention.** The earliest European travel-guide editorial citation naming the founder as operator for Ijen crater tours — pre-digital corroboration from an independent editorial source. Publication year and edition are not asserted.\n- **2021 — Detik.com press article.** \"Suka Duka Polisi Pariwisata Bondowoso\" — national-reach press coverage identifying the founder (Bripka Agung Sambuko) in his Tourist Police role, independently confirming the police-led model. [Read article on Detik.com](https://news.detik.com/berita-jawa-timur/d-5492690/suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin)\n- **2023 — PT Java Volcano Rendezvous formalized.** NIB 1102230032918 registered via OSS (Online Single Submission) Indonesia; TDUP tourism licence issued 2023-02-11 by the Ministry of Tourism. All registrations publicly verifiable. [Verify PT on the AHU registry](/verify-jvto/legal)\n- **Today — Active licensed operator.** [See full credential verification](/verify-jvto/legal)\n\n---"
               }
+            ],
+            "claimIds": [
+              "OPS-HISTORY",
+              "OPS-IDENTITY"
             ]
           },
           {
@@ -45,6 +49,10 @@
                 "type": "markdown",
                 "body_md": "**Same address. Same founder. Same operation.**\n\nThe Booking.com award (2015), the Stefan Loose travel-guide mention (guesthouse era), the Detik.com press article (2021), and the PT registration (2023) all reference the same location — Jl. Khairil Anwar 102A, Bondowoso — and the same person, Agung Sambuko. Continuity is observable, not just claimed."
               }
+            ],
+            "claimIds": [
+              "OPS-HISTORY",
+              "OPS-IDENTITY"
             ]
           }
         ],
@@ -82,17 +90,28 @@
             {
               "year": "'21",
               "h4": "2021",
-              "p": "Independent press: Detik.com (2021-03-14) and Radar Jember (2021-03-24) name Bripka Agung Sambuko in Tourist Police duties."
+              "p": "Independent press: Detik.com (2021-03-14) and Radar Jember (2021-03-24) name Bripka Agung Sambuko in Tourist Police duties.",
+              "claimIds": [
+                "OPS-POLICE",
+                "C9"
+              ]
             },
             {
               "year": "'23",
               "h4": "2023",
-              "p": "TDUP formalized 2023-02-11. NIB (Indonesian Business Identification Number) 1102230032918 OSS-verifiable."
+              "p": "TDUP formalized 2023-02-11. NIB (Indonesian Business Identification Number) 1102230032918 OSS-verifiable.",
+              "claimIds": [
+                "OPS-IDENTITY"
+              ]
             },
             {
               "year": "'26",
               "h4": "2026",
-              "p": "{PACKAGE_COUNT} private itineraries; {CREW_ROSTER_COUNT} published crew, each holding an HPWKI licence (KTA); coordinated Ijen health screening with a licensed physician."
+              "p": "{PACKAGE_COUNT} private itineraries; {CREW_ROSTER_COUNT} published crew, each holding an HPWKI licence (KTA); coordinated Ijen health screening with a licensed physician.",
+              "claimIds": [
+                "OPS-CREW",
+                "OPS-SCREENING"
+              ]
             }
           ],
           "recognitionIntro": "Two pieces of dated, third-party recognition bracket the guesthouse-to-PT transition — both tied to the same Bondowoso address.",
@@ -185,8 +204,44 @@
             "hRecognition": "Recognition artifacts",
             "hArchive": "Independent web archive",
             "hRulesOut": "What this rules out"
-          }
-        }
+          },
+          "heroStatsClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "articleIntroClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "timelineClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "recognitionIntroClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "recognitionDataBoxClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "recognitionAfterSegmentsClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "recognitionImagesClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "archiveIntroSegmentsClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "archiveListClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "rulesOutTextClaimIds": [
+            "OPS-HISTORY"
+          ],
+          "labelsClaimIds": [
+            "OPS-HISTORY"
+          ]
+        },
+        "ledeClaimIds": [
+          "OPS-HISTORY"
+        ]
       }
     },
     "faq": {

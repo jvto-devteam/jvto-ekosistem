@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jvto.local/schemas/evidence-record.schema.json",
+  "title": "JVTO Evidence Amplification Record",
+  "type": "object",
+  "required": ["evidenceId", "claimIds", "title", "sourceType", "sourceRef", "issuerOrOwner", "status", "publicDisposition", "publicSummary", "supersedes", "privacyClass", "approvedForPublicUse", "contentHash"],
+  "properties": {
+    "evidenceId": { "type": "string", "minLength": 1 },
+    "claimIds": { "type": "array", "items": { "type": "string" } },
+    "title": { "type": "string", "minLength": 1 },
+    "sourceType": { "enum": ["government_legal", "professional_medical", "operational_sop", "first_party_field_record", "person_experience", "guest_review", "commercial_policy", "historical_artifact", "open_unreconciled"] },
+    "sourceRef": { "type": "string", "minLength": 1 },
+    "issuerOrOwner": { "type": "string", "minLength": 1 },
+    "issuedAt": { "type": ["string", "null"], "format": "date" },
+    "reviewedAt": { "type": ["string", "null"], "format": "date" },
+    "validFrom": { "type": ["string", "null"], "format": "date" },
+    "validUntil": { "type": ["string", "null"], "format": "date" },
+    "status": { "enum": ["verified", "published", "historical", "open", "superseded"] },
+    "publicDisposition": { "enum": ["publish_directly", "publish_with_context", "derive_and_show", "link_to_proof", "cite_as_historical", "internal_only_privacy", "superseded"] },
+    "publicSummary": { "type": "string" },
+    "supersedes": { "type": "array", "items": { "type": "string" } },
+    "privacyClass": { "enum": ["public", "public_with_context", "internal", "contains_personal_data"] },
+    "approvedForPublicUse": { "type": "boolean" },
+    "contentHash": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" }
+  },
+  "additionalProperties": false
+}

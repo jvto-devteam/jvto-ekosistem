@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-08T07:04:56.116Z",
+  "generated_at": "2026-11-09T16:00:01.846Z",
   "route": "/tours/from-surabaya/bromo-1d1n",
   "domain": "tours",
   "slug": "from-surabaya/bromo-1d1n",
@@ -39,7 +39,7 @@
               "propertyID": "SHA-256",
               "value": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7"
             },
-            "dateModified": "2026-11-02"
+            "dateModified": "2026-11-09"
           },
           {
             "@type": "DigitalDocument",
@@ -52,7 +52,7 @@
               "propertyID": "SHA-256",
               "value": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3"
             },
-            "dateModified": "2026-11-02"
+            "dateModified": "2026-11-09"
           }
         ]
       },
@@ -82,6 +82,16 @@
             "@type": "PropertyValue",
             "name": "Language",
             "value": "en"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Journey responsibility",
+            "value": "JVTO manages the booked journey as one operating sequence—people, timing, transport, destination coordination, required preparation, changed conditions and final handover."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Responsible operating roles",
+            "value": "JVTO operations team with the assigned drivers and guides, who run the private vehicle, destination timing, accommodation handovers and the documented Plan B for this itinerary through the final handover."
           }
         ],
         "potentialAction": {
@@ -89,11 +99,10 @@
           "target": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-1d1n"
         },
         "touristType": [
-          "Time-constrained travelers",
-          "Nature lovers",
-          "Adventure seekers",
-          "Photography enthusiasts",
-          "Weekend explorers"
+          "Travelers starting in Surabaya",
+          "Travelers with a short East Java window",
+          "Travelers focused on East Java's volcano landscapes",
+          "Private groups wanting one accountable operator from pickup to handover"
         ],
         "tripOrigin": {
           "@type": "Place",
@@ -380,7 +389,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-11-08T07:04:56.044Z",
+    "generated_at": "2026-11-09T16:00:01.739Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-1d1n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

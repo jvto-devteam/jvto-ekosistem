@@ -8,7 +8,18 @@ const FULL_PKG = {
   originCity: "Bali",
   imageUrl: "/uploads/3-day-bromo-ijen-volcano-discovery-from-bali_1.webp",
   gallery: ["/uploads/3-day-bromo-ijen-volcano-discovery-from-bali_0.webp"],
-  marketing: { perfectFor: ["Adventure seekers", "Photography enthusiasts"] },
+  audienceFit: [
+    {
+      audienceId: "volcano-focused-route",
+      label: "Travelers focused on East Java's volcano landscapes",
+      dimension: "interest",
+      fitReason: "The route is centered on volcano landscapes.",
+      tripEvidence: ["Bromo and Ijen"],
+      preparationNeeded: ["Prepare for early starts."],
+      evidenceRefs: ["test-product-contract.json"],
+    },
+  ],
+  marketing: { perfectFor: ["Legacy label that must not drive schema"] },
   offers: {
     aggregateOffer: { lowPrice: 2850000, highPrice: 7500000 },
     tiers: [
@@ -62,7 +73,7 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
   assert.equal(touristTripNode.sku, FULL_PKG.packageId);
   assert.deepEqual(touristTripNode.brand, { "@id": "https://javavolcano-touroperator.com/#organization" });
   assert.deepEqual(touristTripNode.potentialAction, { "@type": "ReserveAction", target: PAGE_URL });
-  assert.deepEqual(touristTripNode.touristType, FULL_PKG.marketing.perfectFor);
+  assert.deepEqual(touristTripNode.touristType, FULL_PKG.audienceFit.map((entry) => entry.label));
   assert.deepEqual(touristTripNode.tripOrigin, { "@type": "Place", name: "Bali" });
   assert.deepEqual(touristTripNode.mainEntityOfPage, { "@id": `${PAGE_URL}#webpage` });
   assert.deepEqual(touristTripNode.provider, { "@id": "https://javavolcano-touroperator.com/#organization" });
@@ -163,7 +174,8 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
   const pkg = {
     name: "x",
     originCity: "Bali",
-    marketing: { perfectFor: [] },
+    audienceFit: [],
+    marketing: { perfectFor: ["Invented legacy fallback"] },
     itineraryDays: [
       {
         day: 1,
@@ -182,7 +194,7 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
   assert.ok(!("url" in unlinked), "an activity with no destination page must not carry a url");
   const noPages = buildTouristTripOfferNodes(pkg, ROUTE);
   assert.ok(noPages.dayNodes[0].itinerary.itemListElement.every((e) => !("url" in e.item)), "no known destinations means no attraction url");
-  // The audience is never invented: an empty perfectFor leaves touristType out.
+  // The audience is never inherited from legacy marketing: an empty audienceFit leaves touristType out.
   assert.ok(!("touristType" in withPages.touristTripNode), "touristType must be omitted when perfectFor is empty");
 }
 

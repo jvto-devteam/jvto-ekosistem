@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-11-08T07:04:55.857Z",
+  "generated_at": "2026-11-09T16:00:01.377Z",
   "route": "/contact",
   "domain": "contact",
   "slug": "index",
@@ -24,7 +24,7 @@
       "format": "json",
       "payload": {
         "lede": [
-          "Get in touch with our expert team to plan your private, all-inclusive tour of Mount Bromo, Ijen, and more."
+          "Plan a private, all-inclusive tour of Mount Bromo, Ijen and East Java with the Bondowoso office team that also supports you during the trip."
         ],
         "lastReviewed": "2026-08-18",
         "owner": "editorial",
@@ -38,7 +38,7 @@
         },
         "pageContent": {
           "getInTouchHeading": "Get in Touch",
-          "getInTouchIntro": "Have questions about our packages or need a custom itinerary? We are ready to assist you.",
+          "getInTouchIntro": "The same Bondowoso office answers before you book, while you travel and after you return. Ask about a package or a custom itinerary here; once you travel, the emergency numbers are printed on your E-Voucher.",
           "officeLabel": "Our Office",
           "officeAddress": "Jl. Khairil Anwar No.102 A, Badean, Kec. Bondowoso, Kabupaten Bondowoso, Jawa Timur 68214, Indonesia",
           "officeHours": "Hours: 08:00 - 22:00 WIB (GMT+7)",
@@ -62,8 +62,18 @@
             "tripTypeLabel": "Trip Type",
             "tripTypeNote": "Exclusively for your group.",
             "submitLabel": "Request to Book"
-          }
-        }
+          },
+          "claimIds": [
+            "OPS-CONTACT",
+            "OPS-IDENTITY"
+          ]
+        },
+        "ledeClaimIds": [
+          "OPS-CONTACT"
+        ],
+        "schemaFactsClaimIds": [
+          "OPS-CONTACT"
+        ]
       }
     },
     "faq": null

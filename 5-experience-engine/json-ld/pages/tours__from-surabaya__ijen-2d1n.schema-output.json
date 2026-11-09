@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-08T07:04:56.116Z",
+  "generated_at": "2026-11-09T16:00:01.846Z",
   "route": "/tours/from-surabaya/ijen-2d1n",
   "domain": "tours",
   "slug": "from-surabaya/ijen-2d1n",
@@ -39,7 +39,7 @@
               "propertyID": "SHA-256",
               "value": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7"
             },
-            "dateModified": "2026-11-02"
+            "dateModified": "2026-11-09"
           },
           {
             "@type": "DigitalDocument",
@@ -52,7 +52,7 @@
               "propertyID": "SHA-256",
               "value": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3"
             },
-            "dateModified": "2026-11-02"
+            "dateModified": "2026-11-09"
           },
           {
             "@type": "DigitalDocument",
@@ -65,7 +65,7 @@
               "propertyID": "SHA-256",
               "value": "82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa"
             },
-            "dateModified": "2026-11-02"
+            "dateModified": "2026-11-09"
           },
           {
             "@type": "DigitalDocument",
@@ -78,7 +78,7 @@
               "propertyID": "SHA-256",
               "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
             },
-            "dateModified": "2026-11-02"
+            "dateModified": "2026-11-09"
           }
         ]
       },
@@ -108,6 +108,16 @@
             "@type": "PropertyValue",
             "name": "Language",
             "value": "en"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Journey responsibility",
+            "value": "JVTO manages the booked journey as one operating sequence—people, timing, transport, destination coordination, required preparation, changed conditions and final handover."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Responsible operating roles",
+            "value": "JVTO operations team, assigned drivers and guides, with the responsible physician for clinical assessment before the Ijen climb."
           }
         ],
         "potentialAction": {
@@ -115,11 +125,11 @@
           "target": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-2d1n"
         },
         "touristType": [
-          "Adventure seekers",
-          "Nature lovers",
-          "Photography enthusiasts",
-          "Geology enthusiasts",
-          "Active travelers"
+          "Travelers starting in Surabaya",
+          "Travelers with a short East Java window",
+          "Travelers focused on East Java's volcano landscapes",
+          "Travelers prepared for Ijen's required health-screening process",
+          "Private groups wanting one accountable operator from pickup to handover"
         ],
         "tripOrigin": {
           "@type": "Place",
@@ -258,8 +268,8 @@
         "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-2d1n#day-2",
         "@type": "TouristTrip",
         "name": "Day 2: Ijen Climb and Return to Surabaya",
-        "description": "After the Ijen segment is completed, the route returns across East Java to Surabaya. This final day works best when guests treat the return as part of a serious two-day Ijen sequence, not as an afterthought.",
-        "departureTime": "08:00",
+        "description": "After the Ijen segment is completed, the route returns across East Java to Surabaya. This final day works when guests treat the return as part of a serious two-day Ijen sequence, not as an afterthought.",
+        "departureTime": "00:00",
         "arrivalTime": "16:30",
         "itinerary": {
           "@type": "ItemList",
@@ -269,8 +279,8 @@
               "position": 1,
               "item": {
                 "@type": "TouristAttraction",
-                "name": "Short break after the hike",
-                "description": "Short break after Ijen Hike. Take a short recovery break in the Ijen area after the hike, allowing time to rest briefly and prepare for the return logistics."
+                "name": "Ijen Tour Experience",
+                "description": "Follow the entire Ijen tour series. This block represents the full scheduled Ijen program as arranged for the day, completed in sequence before the return transfer to Surabaya later."
               }
             },
             {
@@ -278,13 +288,22 @@
               "position": 2,
               "item": {
                 "@type": "TouristAttraction",
-                "name": "Check-out and Transfer to Surabaya",
-                "description": "Return to the hotel in Bondowoso. Depart from the Ijen area and proceed with the transfer back to the Bondowoso hotel, closing the Ijen-area segment for the day."
+                "name": "Short break after the hike",
+                "description": "Short break after Ijen Hike. Take a short recovery break in the Ijen area after the hike, allowing time to rest briefly and prepare for the return logistics."
               }
             },
             {
               "@type": "ListItem",
               "position": 3,
+              "item": {
+                "@type": "TouristAttraction",
+                "name": "Return to Bondowoso Hotel",
+                "description": "Return to the hotel in Bondowoso. Depart from the Ijen area and proceed with the transfer back to the Bondowoso hotel, closing the Ijen-area segment for the day."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
               "item": {
                 "@type": "TouristAttraction",
                 "name": "Having lunch at the hotel",
@@ -293,7 +312,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 4,
+              "position": 5,
               "item": {
                 "@type": "TouristAttraction",
                 "name": "Bondowoso to Surabaya Transfer",
@@ -302,7 +321,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 5,
+              "position": 6,
               "item": {
                 "@type": "TouristAttraction",
                 "name": "Arrival and Transfer in Surabaya",
@@ -484,7 +503,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-11-08T07:04:56.044Z",
+    "generated_at": "2026-11-09T16:00:01.739Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-2d1n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
