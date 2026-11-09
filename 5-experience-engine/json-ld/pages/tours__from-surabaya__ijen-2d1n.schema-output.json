@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-09T13:51:56.218Z",
+  "generated_at": "2026-11-09T15:20:43.004Z",
   "route": "/tours/from-surabaya/ijen-2d1n",
   "domain": "tours",
   "slug": "from-surabaya/ijen-2d1n",
@@ -268,8 +268,8 @@
         "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-2d1n#day-2",
         "@type": "TouristTrip",
         "name": "Day 2: Ijen Climb and Return to Surabaya",
-        "description": "After the Ijen segment is completed, the route returns across East Java to Surabaya. This final day works best when guests treat the return as part of a serious two-day Ijen sequence, not as an afterthought.",
-        "departureTime": "08:00",
+        "description": "After the Ijen segment is completed, the route returns across East Java to Surabaya. This final day works when guests treat the return as part of a serious two-day Ijen sequence, not as an afterthought.",
+        "departureTime": "00:00",
         "arrivalTime": "16:30",
         "itinerary": {
           "@type": "ItemList",
@@ -279,8 +279,8 @@
               "position": 1,
               "item": {
                 "@type": "TouristAttraction",
-                "name": "Short break after the hike",
-                "description": "Short break after Ijen Hike. Take a short recovery break in the Ijen area after the hike, allowing time to rest briefly and prepare for the return logistics."
+                "name": "Ijen Tour Experience",
+                "description": "Follow the entire Ijen tour series. This block represents the full scheduled Ijen program as arranged for the day, completed in sequence before the return transfer to Surabaya later."
               }
             },
             {
@@ -288,13 +288,22 @@
               "position": 2,
               "item": {
                 "@type": "TouristAttraction",
-                "name": "Check-out and Transfer to Surabaya",
-                "description": "Return to the hotel in Bondowoso. Depart from the Ijen area and proceed with the transfer back to the Bondowoso hotel, closing the Ijen-area segment for the day."
+                "name": "Short break after the hike",
+                "description": "Short break after Ijen Hike. Take a short recovery break in the Ijen area after the hike, allowing time to rest briefly and prepare for the return logistics."
               }
             },
             {
               "@type": "ListItem",
               "position": 3,
+              "item": {
+                "@type": "TouristAttraction",
+                "name": "Return to Bondowoso Hotel",
+                "description": "Return to the hotel in Bondowoso. Depart from the Ijen area and proceed with the transfer back to the Bondowoso hotel, closing the Ijen-area segment for the day."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
               "item": {
                 "@type": "TouristAttraction",
                 "name": "Having lunch at the hotel",
@@ -303,7 +312,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 4,
+              "position": 5,
               "item": {
                 "@type": "TouristAttraction",
                 "name": "Bondowoso to Surabaya Transfer",
@@ -312,7 +321,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 5,
+              "position": 6,
               "item": {
                 "@type": "TouristAttraction",
                 "name": "Arrival and Transfer in Surabaya",
@@ -494,7 +503,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-11-09T13:51:56.119Z",
+    "generated_at": "2026-11-09T15:20:42.889Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-2d1n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

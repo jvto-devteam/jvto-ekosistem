@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-11-01T07:16:38.349Z",
+  "generated_at": "2026-11-09T15:20:42.504Z",
   "route": "/verify-jvto",
   "domain": "verify-jvto",
   "slug": "verify-jvto",
@@ -17,7 +17,7 @@
   "page": {
     "title": "Verify JVTO: A Proof Library You Can Check",
     "summary": "The evidence locker for PT Java Volcano Rendezvous — legal, police-authority, press, and history documents, each checkable against an independent source.",
-    "answerFirst": "JVTO publishes 12 official authority documents, 5 independent press references and 17 operational records, each anchored to a SHA-256 hash that is re-verified weekly. The legal entity is PT Java Volcano Rendezvous, NIB (Indonesian Business Identification Number) 1102230032918, with TDUP (Tourism Business Registration) issued 2023-02-11. Every claim here can be checked against an Indonesian government registry before you book.",
+    "answerFirst": "JVTO's proof library publishes the official documents, independent press references and operational records behind its claims, each anchored to a SHA-256 hash that is re-verified weekly. The legal entity is PT Java Volcano Rendezvous, NIB (Indonesian Business Identification Number) 1102230032918, with TDUP (Tourism Business Registration) issued 2023-02-11, and both can be checked in an Indonesian government registry before you book.",
     "owner": "legal",
     "lastReviewed": "2026-08-06",
     "content": {
@@ -25,7 +25,7 @@
       "payload": {
         "lede": [
           "This is JVTO's proof library: a locker of legal, Tourist Police authority, safety, and historical documents for PT Java Volcano Rendezvous (NIB 1102230032918), each one checkable against an independent government or third-party source.",
-          "Most operators ask you to take licensing on trust. JVTO publishes the actual registry IDs and signed document scans so you can confirm every claim yourself — before you pay a deposit."
+          "Licensing claims are easy to make and hard to check from abroad. JVTO publishes the registry IDs and signed document scans so you can confirm each one yourself before you pay a deposit."
         ],
         "sections": [
           {
@@ -36,6 +36,10 @@
                 "type": "markdown",
                 "body_md": "The locker is organised into four proof layers. Each has its own page with the underlying documents and independent verification links:\n\n- **Legal & Licenses** (/verify-jvto/legal)\n- **Police & Safety** (/verify-jvto/police-safety)\n- **Press & Recognition** (/verify-jvto/press-recognition)\n- **History & Artifacts** (/verify-jvto/history-artifacts)\n\n---"
               }
+            ],
+            "claimIds": [
+              "C5",
+              "OPS-VERIFY"
             ]
           },
           {
@@ -46,6 +50,9 @@
                 "type": "markdown",
                 "body_md": "- **Open the evidence locker** — browse the document grid on this page and select any item.\n- **Read the metadata** — each card shows the official title, context, verified date, and its SHA-256 signature.\n- **Verify integrity** — download the original file, compute its SHA-256 locally, and compare it to the published value. A match proves the file is unaltered.\n- **Cross-reference the source** — where a registry link is provided (for example oss.go.id, ahu.go.id, or satusehat.kemkes.go.id), follow it to confirm the details on the official government portal.\n\n---"
               }
+            ],
+            "claimIds": [
+              "OPS-VERIFY"
             ]
           },
           {
@@ -64,31 +71,48 @@
             {
               "year": "'15",
               "h4": "2015 · Guesthouse",
-              "p": "Mr. Sam opens the Ijen Bondowoso Homestay on Jl. Khairil Anwar No.102. Booking.com guests rate it 9.4/10."
+              "p": "Mr. Sam opens the Ijen Bondowoso Homestay on Jl. Khairil Anwar No.102. Booking.com guests rate it 9.4/10.",
+              "claimIds": [
+                "OPS-HISTORY"
+              ]
             },
             {
               "year": "'18",
               "h4": "2018 · Stefan Loose listing",
-              "p": "Stefan Loose Reiseführer Indonesien (4th ed., p. 287) names \"Agung\" as operator — an independent German guidebook."
+              "p": "Stefan Loose Reiseführer Indonesien (4th ed., p. 287) names \"Agung\" as operator — an independent German guidebook.",
+              "claimIds": [
+                "OPS-HISTORY"
+              ]
             },
             {
               "year": "'21",
               "h4": "2021 · Independent press",
-              "p": "Detik.com and Radar Jember name Bripka Agung Sambuko in Tourist Police duties at Ijen Geopark."
+              "p": "Detik.com and Radar Jember name Bripka Agung Sambuko in Tourist Police duties at Ijen Geopark.",
+              "claimIds": [
+                "OPS-POLICE",
+                "C9"
+              ]
             },
             {
               "year": "'23",
               "h4": "2023 · TDUP formalized",
-              "p": "Tourism Business Permit formalized 2023-02-11. NIB 1102230032918 OSS-verifiable."
+              "p": "Tourism Business Permit formalized 2023-02-11. NIB 1102230032918 OSS-verifiable.",
+              "claimIds": [
+                "OPS-IDENTITY"
+              ]
             },
             {
               "year": "'26",
               "h4": "2026 · Today",
-              "p": "{PACKAGE_COUNT} private itineraries; {CREW_ROSTER_COUNT} published crew, each holding an HPWKI licence (KTA); coordinated Ijen health screening with a licensed physician."
+              "p": "{PACKAGE_COUNT} private itineraries; {CREW_ROSTER_COUNT} published crew, each holding an HPWKI licence (KTA); coordinated Ijen health screening with a licensed physician.",
+              "claimIds": [
+                "OPS-CREW",
+                "OPS-SCREENING"
+              ]
             }
           ],
           "schemaFacts": {
-            "organizationDescription": "Tourist Police-led private tour operator in East Java, evolved from Ijen Miner Family Homestay (2015). Known for operational certainty, safety standards, and transparent pricing.",
+            "organizationDescription": "Tourist Police-led private tour operator in East Java run by PT Java Volcano Rendezvous from Bondowoso, continuing the Ijen Bondowoso Homestay operation of 2015. It publishes its registrations, the founder's police assignment and its Ijen screening protocol with document hashes.",
             "ijenMedicalUnit": {
               "description": "Mandatory pre-climb medical assessment unit.",
               "actionDescription": "Mandatory screening prior to ascent (SpO2 & blood pressure) recorded digitally."
@@ -96,14 +120,14 @@
             "crew": {
               "gufron": {
                 "jobTitle": "Senior Guide & Photography Specialist",
-                "description": "Specialist in volcanic photography and risk management. Known for capturing 'Blue Fire' imagery while maintaining strict safety protocols.",
+                "description": "Guide who photographs volcanic scenes, including Blue Fire, within the crater safety briefing he gives his group.",
                 "knowsAbout": [
                   "Volcanic Photography",
                   "Astrophotography",
                   "Risk Management",
                   "English"
                 ],
-                "credentialName": "Official Ijen Climbing License"
+                "credentialName": "HPWKI membership card (KTA)"
               },
               "rendi": {
                 "jobTitle": "Expedition Safety Lead",
@@ -114,24 +138,29 @@
                   "First Aid",
                   "Volcanology"
                 ],
-                "credentialName": "Official Ijen Climbing License"
+                "credentialName": "HPWKI membership card (KTA)"
               },
               "anjas": {
                 "jobTitle": "Visual Storyteller & Guide",
-                "description": "Youth culture specialist and photographer. Expert in low-light crater photography.",
+                "description": "Youth culture specialist and photographer of low-light crater scenes.",
                 "knowsAbout": [
                   "Social Media Content",
                   "Night Photography",
                   "Cultural Interpretation"
                 ],
-                "credentialName": "Official Ijen Climbing License"
+                "credentialName": "HPWKI membership card (KTA)"
               }
-            }
+            },
+            "claimIds": [
+              "OPS-IDENTITY",
+              "OPS-SCREENING",
+              "OPS-CREW"
+            ]
           },
           "hub": {
             "eyebrow": "Operational Transparency",
             "fileLabel": "FILE 006 / PROOF LIBRARY",
-            "lede": "Audit JVTO's legal identity, historical continuity, and safety authority through our verifiable proof library.",
+            "lede": "Check JVTO's legal identity, historical continuity and the founder's police assignment in the proof library.",
             "statLabels": {
               "database": "Database",
               "official": "Official documents",
@@ -158,8 +187,12 @@
               "History": "History · Archive"
             },
             "history": {
-              "intro": "JVTO is not a new startup. We have a documented history of operational excellence and the same legal entity since day one.",
-              "archiveLink": "Full artifact archive"
+              "intro": "The operation began as Ijen Bondowoso Homestay in 2015 at the same Bondowoso address, under the same founder. PT Java Volcano Rendezvous holds it today, with its Ministry of Law decree and TDUP registration of 2023.",
+              "archiveLink": "Full artifact archive",
+              "claimIds": [
+                "OPS-HISTORY",
+                "OPS-IDENTITY"
+              ]
             },
             "police": {
               "caption": "Active Tourist Police · POLPAR Bondowoso, POLRI",
@@ -168,18 +201,23 @@
               "items": [
                 {
                   "title": "Tourist Police Leadership",
-                  "text": "Founder Agung Sambuko is an active member of the Indonesian Tourist Police (POLRI). Official assignment orders (SPRIN) are published in the proof library — independently verifiable."
+                  "text": "Founder Agung Sambuko is a serving Tourist Police (POLPAR) officer at Polres Bondowoso under Sprin/4954/XI/2020. The assignment letter is published in the proof library with its SHA-256 hash."
                 },
                 {
                   "title": "Ijen Health Screening",
-                  "text": "Mandatory for every Ijen guest under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024, JVTO coordinates the health certificate process with licensed physician Dr. Ahmad Irwandanu — every screening is documented and real."
+                  "text": "Mandatory for every Ijen guest under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024: JVTO screens each guest before the ascent under SOP IHS-SOP-001, with licensed physician dr. Ahmad Irwandanu responsible, and records every result."
                 },
                 {
-                  "title": "HPWKI-Certified Guides",
-                  "text": "All JVTO Ijen guides hold KTA cards from HPWKI — the state-recognized Ijen specialist association. BBKSDA Jawa Timur ran a 3-day search-and-rescue and emergency-medical (PPGD) training for 250 HPWKI guides at Paltuding on 20–22 May 2024."
+                  "title": "Guides with HPWKI cards",
+                  "text": "JVTO's Ijen guides hold KTA cards from HPWKI, the Ijen guide association registered under AHU-0001072.AH.01.07.TAHUN 2024. BBKSDA Jawa Timur ran a three-day search-and-rescue and emergency-medical (PPGD) training for 250 HPWKI guides at Paltuding on 20–22 May 2024."
                 }
               ],
-              "link": "View police credentials"
+              "link": "View police credentials",
+              "claimIds": [
+                "OPS-POLICE",
+                "OPS-SCREENING",
+                "OPS-CREW"
+              ]
             },
             "ratings": {
               "headingLead": "Independent",
@@ -190,15 +228,26 @@
                 "Google Maps": "{count} reviews · verified location",
                 "TripAdvisor": "{count} reviews"
               },
-              "footer": "{total} independent reviews across three platforms · Google Maps is the schema-primary AggregateRating source"
+              "footer": "{total} independent reviews across three platforms · Google Maps is the schema-primary AggregateRating source",
+              "claimIds": [
+                "C6"
+              ]
             },
             "evidenceClassLabels": {
               "official_authority": "Official authority",
               "reputable_media": "Independent media",
               "operational_record": "Operational record"
-            }
+            },
+            "ledeClaimIds": [
+              "OPS-VERIFY",
+              "OPS-IDENTITY"
+            ]
           }
-        }
+        },
+        "ledeClaimIds": [
+          "OPS-VERIFY",
+          "OPS-IDENTITY"
+        ]
       }
     },
     "faq": {
@@ -219,11 +268,11 @@
           },
           {
             "question": "Why publish proof at all instead of just describing the tours?",
-            "answer": "Tour operators in Indonesia operate in a landscape where licensing claims are easy to make and hard to verify. JVTO publishes the actual government registry IDs and document scans so travellers can independently confirm every claim through third-party Indonesian data sources before paying any deposit."
+            "answer": "Publishing the government registry IDs and document scans lets travellers confirm each claim through Indonesian data sources, from abroad and before paying any deposit, instead of relying on an operator's description of itself."
           },
           {
             "question": "What safety standards does JVTO follow for Ijen Crater tours?",
-            "answer": "Every climber undergoes a formal health screening, mandatory under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024, with licensed physician Dr. Ahmad Irwandanu. HPWKI-certified guides lead all crater descents."
+            "answer": "Every climber is screened before the ascent, which BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024 makes mandatory, under SOP IHS-SOP-001 with licensed physician dr. Ahmad Irwandanu responsible. Guides holding HPWKI cards (KTA) lead the crater descent."
           }
         ]
       }

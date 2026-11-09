@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-11-09T05:40:38.493Z",
+  "generated_at": "2026-11-09T15:20:42.504Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -92,7 +92,11 @@
             "id": "hero",
             "h1Emphasis": "Private East Java Journeys",
             "proofGoogleLabel": "Google Maps · {GOOGLE_REVIEW_COUNT} reviews",
-            "proofItinerariesLabel": "{PACKAGE_COUNT} private itineraries"
+            "proofItinerariesLabel": "{PACKAGE_COUNT} private itineraries",
+            "claimIds": [
+              "OPS-IDENTITY",
+              "OPS-POLICE"
+            ]
           },
           {
             "id": "tours",
@@ -106,13 +110,21 @@
             "chipBali": "From Bali",
             "rowTitleSurabaya": "Tours From Surabaya",
             "rowTitleBali": "Tours From Bali",
-            "rowCountSuffix": "private itineraries available"
+            "rowCountSuffix": "private itineraries available",
+            "claimIds": [
+              "C2",
+              "C3",
+              "OPS-JOURNEY"
+            ]
           },
           {
             "id": "destinations",
             "eyebrow": "Destinations",
             "heading": "Mount Bromo, Kawah Ijen, Tumpak Sewu and more across East Java.",
-            "description": "Every destination is served by dedicated private transport, with full logistics covered from start to end."
+            "description": "Each destination is reached in your private vehicle, with tickets, permits and timing arranged from pickup to drop-off.",
+            "claimIds": [
+              "OPS-JOURNEY"
+            ]
           },
           {
             "id": "volcano-status",
@@ -129,6 +141,9 @@
             "volcanoes": [
               "mount-bromo",
               "ijen-crater"
+            ],
+            "claimIds": [
+              "OPS-CONDITIONS"
             ]
           },
           {
@@ -167,7 +182,11 @@
               "ijen-screening-hotel-03"
             ],
             "photoPlacement": "beside-answer",
-            "sideNote": "The doctor comes to you: a mobile session at your hotel, with no clinic visit."
+            "sideNote": "The doctor comes to you: a mobile session at your hotel, with no clinic visit.",
+            "claimIds": [
+              "OPS-SCREENING",
+              "C4"
+            ]
           },
           {
             "id": "crew",
@@ -183,7 +202,11 @@
             "reviewsLink": {
               "label": "Read all guest reviews",
               "href": "/why-jvto/reviews"
-            }
+            },
+            "claimIds": [
+              "OPS-CREW",
+              "C7"
+            ]
           },
           {
             "id": "differentiators",
@@ -193,13 +216,20 @@
                 "icon": "ShieldCheck",
                 "headline": "Police-Led",
                 "body": "Founder Agung Sambuko is an active Tourist Police officer, Sprin/4954/XI/2020 of 2020-11-13, in force until a newer Sprin replaces it.",
-                "href": "/verify-jvto/police-safety"
+                "href": "/verify-jvto/police-safety",
+                "claimIds": [
+                  "OPS-POLICE"
+                ]
               },
               {
                 "icon": "Users",
-                "headline": "100% Private",
-                "body": "Your own vehicle and driver, never a shared group.",
-                "href": "/tours"
+                "headline": "Private Only",
+                "body": "Your own vehicle and crew, never a shared group.",
+                "href": "/tours",
+                "claimIds": [
+                  "C2",
+                  "OPS-CREW"
+                ]
               }
             ],
             "smallCards": [
@@ -208,29 +238,47 @@
                 "headline": "All-Inclusive — No Surprises",
                 "body": "Inclusions are written out before you pay.",
                 "href": "/policy/inclusions-exclusions",
-                "variant": "lime"
+                "variant": "lime",
+                "claimIds": [
+                  "POL-IE-01",
+                  "C3"
+                ]
               },
               {
                 "icon": "Activity",
                 "headline": "Ijen Health Screening",
                 "body": "A doctor screens every Ijen guest the evening before, as BBKSDA requires.",
                 "href": "/travel-guide/ijen-health-screening",
-                "variant": "white"
+                "variant": "white",
+                "claimIds": [
+                  "OPS-SCREENING"
+                ]
               },
               {
                 "icon": "BadgeCheck",
                 "headline": "Verifiable Licenses",
                 "body": "Business license, guide association and park clearance, each publicly checkable.",
                 "href": "/verify-jvto/legal",
-                "variant": "white"
+                "variant": "white",
+                "claimIds": [
+                  "OPS-VERIFY",
+                  "OPS-IDENTITY"
+                ]
               },
               {
                 "icon": "Compass",
                 "headline": "Written Plan B",
                 "body": "If a site closes, the written policy sets the options: an alternative, Lifetime Package Credit or a refund net of third-party costs.",
                 "href": "/travel-guide/weather-and-closures",
-                "variant": "white"
+                "variant": "white",
+                "claimIds": [
+                  "OPS-CONDITIONS",
+                  "POL-BPC-11"
+                ]
               }
+            ],
+            "claimIds": [
+              "OPS-VERIFY"
             ]
           },
           {
@@ -265,7 +313,12 @@
               }
             ],
             "ctaLabel": "See all 10 credentials",
-            "ctaSubLabel": "Medical officer · ISIC provider · press recognition · history artifacts"
+            "ctaSubLabel": "Medical officer · ISIC provider · press recognition · history artifacts",
+            "claimIds": [
+              "OPS-IDENTITY",
+              "OPS-POLICE",
+              "OPS-VERIFY"
+            ]
           },
           {
             "id": "reviews",
@@ -274,7 +327,10 @@
             "description": "Ratings verified across two independent platforms. Every review links to the original profile — browse by guide, by destination, or by trip length to find what matters to you.",
             "ctaLabel": "See all Google reviews",
             "maxItems": 10,
-            "ctaPlatform": "Google Maps"
+            "ctaPlatform": "Google Maps",
+            "claimIds": [
+              "C6"
+            ]
           },
           {
             "id": "story-teaser",
@@ -286,7 +342,12 @@
             "founderName": "Agung \"Mr. Sam\" Sambuko",
             "founderTitle": "Founder · Active Tourist Police Officer",
             "storyLinkLabel": "Read the Full Story",
-            "verifyLinkLabel": "How to Verify Us"
+            "verifyLinkLabel": "How to Verify Us",
+            "claimIds": [
+              "OPS-POLICE",
+              "OPS-CREW",
+              "OPS-SCREENING"
+            ]
           },
           {
             "id": "faq",
@@ -299,13 +360,18 @@
             "heading": "Private tours, documented legitimacy, written policies.",
             "description": "Read the Rulebook Before You Book — cancellation rules, inclusions, and screening protocols are published in full before payment.",
             "itinerariesLabel": "{PACKAGE_COUNT} private itineraries from Surabaya and Bali",
-            "subLabel2": "Check licenses, press coverage, and founder credentials"
+            "subLabel2": "Check licenses, press coverage, and founder credentials",
+            "claimIds": [
+              "OPS-VERIFY",
+              "C3",
+              "POL-BPC-07"
+            ]
           }
         ],
         "pageContent": {
           "schemaFacts": {
             "serviceNode": {
-              "description": "Standardized private operations for active-volcano environments, with disciplined risk protocols, own crew execution (not outsourced), and mandatory pre-ascent health screening for Mount Ijen."
+              "description": "Private East Java journeys run by JVTO's own crew, with vehicle, guide, timing and handovers managed by one operations office, and mandatory pre-ascent health screening for every Mount Ijen guest."
             },
             "healthApp": {
               "name": "Mount Ijen Digital Health Screening",
@@ -318,7 +384,11 @@
               ],
               "usageInfo": "Operational safety screening only. Does not replace medical diagnosis or treatment."
             }
-          }
+          },
+          "claimIds": [
+            "OPS-JOURNEY",
+            "OPS-SCREENING"
+          ]
         }
       }
     },
@@ -328,15 +398,15 @@
         "items": [
           {
             "question": "Is JVTO a legitimate company I can trust with a deposit?",
-            "answer": "JVTO is operated by PT Java Volcano Rendezvous under NIB 1102230032918. Its legal documents, responsible people, written policies and supporting records are organized in the Proof Library so you can check the operator before paying a deposit."
+            "answer": "JVTO is operated by PT Java Volcano Rendezvous under NIB 1102230032918. Its legal documents, responsible people and written policies are in the Proof Library, to check before paying a deposit."
           },
           {
             "question": "Are all your tours private?",
-            "answer": "Yes. Every booking gets its own vehicle, driver, and guide or team, with no shared groups. Private execution is what lets us hold our safety standards."
+            "answer": "Yes. Every booking gets its own vehicle, driver, and guide or team. With nobody else on board, start time and pace are set for your group alone."
           },
           {
             "question": "What happens if weather or volcanic conditions change the plan?",
-            "answer": "Safety comes first. If access conditions change, JVTO offers an alternative route and tells you clearly. Force-majeure closures are handled under our written policy with 100% Lifetime Package Credit (terms in the cancellation answer below)."
+            "answer": "If access conditions change, JVTO tells you and offers an alternative route. Force-majeure closures follow the written policy: 100% Lifetime Package Credit (terms in the cancellation answer below)."
           },
           {
             "question": "How can I verify JVTO before booking?",
@@ -344,7 +414,7 @@
           },
           {
             "question": "What happens if my trip is cancelled?",
-            "answer": "Cancellations made ≥48 hours before Day 1 receive 100% Lifetime Package Credit: non-expiring, transferable to any traveler, in IDR, with no rebooking fee. Our legal registration ensures you have recourse that 'freelance' guides cannot offer."
+            "answer": "Cancellations made ≥48 hours before Day 1 receive 100% Lifetime Package Credit: non-expiring, transferable to any traveler, in IDR, with no rebooking fee, issued by the registered company PT Java Volcano Rendezvous."
           }
         ]
       }
