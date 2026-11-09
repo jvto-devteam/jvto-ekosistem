@@ -13,13 +13,25 @@
     "status": "published",
     "owner": "company",
     "lastReviewed": "2026-08-04",
-    "evidenceDocumentSlugs": ["nib-1102230032918", "tdup-1102230032918", "ahu-ptjvr-2023", "sprin-wal-travel-2024-02-12"],
+    "evidenceDocumentSlugs": [
+      "nib-1102230032918",
+      "tdup-1102230032918",
+      "ahu-ptjvr-2023",
+      "sprin-wal-travel-2024-02-12"
+    ],
     "schemaTypes": [
       "WebPage"
     ],
     "faqKey": "why-jvto-hub",
     "summary": "Why travelers choose JVTO: police-led safety, verifiable credentials, private-only tours, and documented history.",
-    "answerFirst": "JVTO is PT Java Volcano Rendezvous, a registered Indonesian tour operator running private Bromo, Ijen, Tumpak Sewu and Papuma routes from Surabaya or Bali since 2015. NIB (Indonesian Business Identification Number) 1102230032918, TDUP (Tourism Business Registration) issued 2023-02-11. Every tour is 100% private with no shared groups, led by 7 guides and 4 drivers who are directly employed, and the founder is a serving Tourist Police officer. Ijen routes include a mandatory health-screening step (BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024)."
+    "answerFirst": "JVTO is PT Java Volcano Rendezvous, a registered Indonesian tour operator running private Bromo, Ijen, Tumpak Sewu and Papuma routes from Surabaya or Bali since 2015. NIB (Indonesian Business Identification Number) 1102230032918, TDUP (Tourism Business Registration) issued 2023-02-11. Every tour is private with no shared groups, run by directly employed guides and drivers named on the team page, and the founder is a serving Tourist Police officer. Ijen routes include a mandatory health-screening step (BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024).",
+    "claimIds": [
+      "OPS-IDENTITY",
+      "C2",
+      "OPS-CREW",
+      "OPS-POLICE",
+      "OPS-SCREENING"
+    ]
   },
   "seo": {
     "title": "Why Travel with Java Volcano Tour Operator (JVTO)",
@@ -45,7 +57,7 @@
         "faqKey": "why-jvto-hub"
       },
       "lede": [
-        "Java Volcano Tour Operator (JVTO) is a registered Indonesian tour operator based in Bondowoso, East Java. We specialize in private volcano trips—Bromo, Ijen, and selected extensions.",
+        "JVTO is run by PT Java Volcano Rendezvous from its office in Bondowoso: private trips to Bromo, Ijen and selected extensions, operated by its own crew.",
         "Every tour is private with no shared groups, backed by a documented Plan-B framework for volcanic closures and credentials you can check before you book."
       ],
       "sections": [
@@ -77,7 +89,7 @@
                 {
                   "key": "tour-format",
                   "label": "Tour format",
-                  "value": "100% private"
+                  "value": "Private only"
                 }
               ]
             },
@@ -95,6 +107,12 @@
                 }
               ]
             }
+          ],
+          "claimIds": [
+            "OPS-IDENTITY",
+            "OPS-POLICE",
+            "C2",
+            "C8"
           ]
         },
         {
@@ -104,10 +122,10 @@
           "eyebrow_label": "The JVTO Difference",
           "heading": "Differentiators,",
           "heading_accent": "each verifiable.",
-          "lede_text": "Not marketing language — every one is backed by a credential you can check.",
+          "lede_text": "Each one names what JVTO does and links the document that shows it.",
           "media_tag": "POLPAR Bondowoso · operational authority",
-          "badge_title": "Official Safety Authority",
-          "badge_sub": "Active Tourist Police officer",
+          "badge_title": "Tourist Police assignment",
+          "badge_sub": "Sprin/4954/XI/2020 · Polres Bondowoso",
           "blocks": [
             {
               "type": "image",
@@ -129,11 +147,17 @@
                   "key": "licenses",
                   "label": "Licenses",
                   "title": "Verifiable Licenses",
-                  "text": "NIB, TDUP, HPWKI-credentialed guides, BBKSDA clearance, listed ISIC provider and INDECON network listing — a proof library, not a logo wall.",
+                  "text": "NIB, TDUP, the Ministry of Law decree, guides with HPWKI cards, a listed ISIC provider and an INDECON network listing — each with its number and document.",
                   "cred": "Proof · /verify-jvto/legal"
                 }
               ]
             }
+          ],
+          "claimIds": [
+            "OPS-JOURNEY",
+            "C3",
+            "OPS-VERIFY",
+            "OPS-POLICE"
           ]
         },
         {
@@ -164,6 +188,10 @@
                 }
               ]
             }
+          ],
+          "claimIds": [
+            "OPS-HISTORY",
+            "OPS-IDENTITY"
           ]
         },
         {
@@ -194,7 +222,11 @@
               ]
             }
           ],
-          "caption": "Scroll sideways · individually photographed & license-linked · recruited from Bondowoso & Banyuwangi"
+          "caption": "Scroll sideways · individually photographed & license-linked · recruited from Bondowoso & Banyuwangi",
+          "claimIds": [
+            "OPS-CREW",
+            "C7"
+          ]
         },
         {
           "id": "reviews-signal",
@@ -229,7 +261,10 @@
               ]
             }
           ],
-          "footer": "Verified across 3 platforms · Trustpilot {TRUSTPILOT_RATING} ★ · {TRUSTPILOT_COUNT} verified reviews"
+          "footer": "Verified across 3 platforms · Trustpilot {TRUSTPILOT_RATING} ★ · {TRUSTPILOT_COUNT} verified reviews",
+          "claimIds": [
+            "C6"
+          ]
         },
         {
           "id": "standards-accordion",
@@ -248,6 +283,10 @@
               "role": "standards",
               "items": []
             }
+          ],
+          "claimIds": [
+            "C8",
+            "POL-BPC-07"
           ]
         },
         {
@@ -255,7 +294,7 @@
           "title": "National Media Verification",
           "eyebrow": "National Media Verification",
           "heading": "Duty first, business second.",
-          "body_text": "Our founder, Bripka Agung Sambuko, was covered by national media (Detik.com) for his dedication as a Tourist Police officer keeping visitors safe in the extreme conditions of Kawah Ijen.",
+          "body_text": "Detik.com reported on 14 Mar 2021 on our founder, Bripka Agung Sambuko, on overnight Tourist Police duty at Kawah Wurung, enforcing COVID-19 health protocols in the cold.",
           "quote": "The important thing is that the people who travel are safe.",
           "quote_attribution": "— Bripka Agung Sambuko (Detik News, translated)",
           "article_url": "https://news.detik.com/berita-jawa-timur/d-5492690/suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin",
@@ -267,13 +306,17 @@
               "src": "https://javavolcano-touroperator.com/press/screencapture-news-detik-berita-jawa-timur-d-5492690-suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin-2026-01-14-02_48_41.webp",
               "alt": "Detik.com article screenshot"
             }
+          ],
+          "claimIds": [
+            "OPS-POLICE",
+            "C9"
           ]
         },
         {
           "id": "trust-stack",
           "title": "The JVTO Trust Stack",
           "eyebrow": "◆ Verification Registry",
-          "sub": "Navigate our proof library. Marketing promises are cheap; operational discipline is verifiable.",
+          "sub": "Each page below holds the documents behind one part of the operation, with its source.",
           "blocks": [
             {
               "type": "grid",
@@ -285,7 +328,7 @@
                   "href": "/why-jvto/the-jvto-difference",
                   "type": "card",
                   "title": "The JVTO Difference",
-                  "summary": "Police-led safety mindset, documented operational discipline, and proof you can verify."
+                  "summary": "One booking, one operating sequence: who is responsible at each handover, and the document behind it."
                 },
                 {
                   "key": "story",
@@ -299,7 +342,7 @@
                   "href": "/why-jvto/our-team",
                   "type": "card",
                   "title": "Our Team: Local Crew",
-                  "summary": "A local operations team trained for real East Java logistics."
+                  "summary": "Named guides and drivers with their routes, languages and HPWKI cards."
                 },
                 {
                   "key": "reviews",
@@ -324,13 +367,17 @@
                 }
               ]
             }
+          ],
+          "claimIds": [
+            "C5",
+            "OPS-VERIFY"
           ]
         },
         {
           "id": "proof-locker",
           "title": "Proof Locker",
           "heading": "Don't guess. Verify.",
-          "sub": "In an industry of ghost operators, we publish credentials with cryptographic proofs.",
+          "sub": "Each document is published with its SHA-256 fingerprint, so a copy you download can be matched to the file JVTO published.",
           "blocks": [
             {
               "type": "grid",
@@ -362,6 +409,9 @@
                 }
               ]
             }
+          ],
+          "claimIds": [
+            "OPS-VERIFY"
           ]
         },
         {
@@ -390,12 +440,21 @@
               ]
             }
           ],
-          "footer_rating": "Trustpilot {TRUSTPILOT_RATING} / 5 ({TRUSTPILOT_COUNT} reviews, verified {TRUSTPILOT_VERIFIED_AT})"
+          "footer_rating": "Trustpilot {TRUSTPILOT_RATING} / 5 ({TRUSTPILOT_COUNT} reviews, verified {TRUSTPILOT_VERIFIED_AT})",
+          "claimIds": [
+            "OPS-IDENTITY",
+            "C6"
+          ]
         }
       ],
       "lastReviewed": "2026-08-07",
       "owner": "narrative-claims",
-      "reviewStatus": "domain-owner-assigned-by-audit"
+      "reviewStatus": "domain-owner-assigned-by-audit",
+      "ledeClaimIds": [
+        "OPS-IDENTITY",
+        "C2",
+        "OPS-CONDITIONS"
+      ]
     }
   },
   "faq": {
@@ -405,23 +464,39 @@
       "items": [
         {
           "question": "Do you mix strangers into one car?",
-          "answer": "No. JVTO runs private tours only. Details: /travel-guide/booking-information"
+          "answer": "No. JVTO runs private tours only. Details: /travel-guide/booking-information",
+          "claimIds": [
+            "C2"
+          ]
         },
         {
           "question": "What if weather or closures change the plan?",
-          "answer": "We adapt early and communicate clearly. Safety approach: /why-jvto/the-jvto-difference • Practical rules: /travel-guide"
+          "answer": "JVTO follows official closures, tells you before the day and offers the written alternatives for your route. Safety approach: /why-jvto/the-jvto-difference • Closures and Plan B: /travel-guide/weather-and-closures",
+          "claimIds": [
+            "OPS-CONDITIONS"
+          ]
         },
         {
           "question": "Where can I verify legality and proof?",
-          "answer": "Proof Library: /why-jvto/the-jvto-difference"
+          "answer": "Proof Library: /verify-jvto",
+          "claimIds": [
+            "OPS-VERIFY",
+            "OPS-IDENTITY"
+          ]
         },
         {
           "question": "Where are your booking/payment terms?",
-          "answer": "Booking & payment policy: /policy/booking-payment-cancellation"
+          "answer": "Booking & payment policy: /policy/booking-payment-cancellation",
+          "claimIds": [
+            "POL-BPC-01"
+          ]
         },
         {
           "question": "How do you handle personal data?",
-          "answer": "Privacy policy: /policy/privacy"
+          "answer": "Privacy policy: /policy/privacy",
+          "claimIds": [
+            "OPS-IDENTITY"
+          ]
         }
       ],
       "lastReviewed": "2026-08-07",
