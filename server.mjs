@@ -97,7 +97,8 @@ const PUBLIC_FILE_ALLOWLIST = [
   /^2-product-and-commercial-core\/tour-products\/[A-Za-z0-9._-]+\.product-contract\.json$/,
   /^5-experience-engine\/json-ld\/pages\/[A-Za-z0-9._-]+\.schema-output\.json$/,
   /^5-experience-engine\/knowledge-feed\/tour-spine-faq\.feed-output\.json$/,
-  /^5-experience-engine\/partner-feed\/google-things-to-do\.feed-output\.json$/
+  /^5-experience-engine\/partner-feed\/google-things-to-do\.feed-output\.json$/,
+  /^5-experience-engine\/evidence-amplification\/(evidence-registry|claim-registry)\.output\.json$/
 ];
 
 function isPublicFile(relativePath) {

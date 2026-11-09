@@ -112,6 +112,29 @@ for (const claim of trust.claims ?? []) {
   }
 }
 
+// Document cards need the issuer, number and issue date of each document.
+// credentials.json carries them per file hash, and the inventory's
+// verification_credentials carry the public registry a reader can check
+// independently. Join both into the record; a field with no source stays null.
+const credentials = await readJson("1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json");
+const credentialByHash = new Map(
+  (credentials.credentials ?? []).filter((c) => c.sha256).map((c) => [String(c.sha256).toLowerCase(), c]),
+);
+const verifyUrlBySlug = new Map();
+for (const group of inventory.verification_credentials ?? []) {
+  const url = group.identifiers?.registry_url;
+  if (!url) continue;
+  for (const slug of group.evidence_asset_slugs ?? []) verifyUrlBySlug.set(slug, url);
+}
+for (const record of evidenceRecords) {
+  const credential = credentialByHash.get(record.contentHash);
+  record.issuer = credential?.recognizedBy ?? null;
+  record.issuedAt = credential?.dateIssued ?? record.issuedAt;
+  record.documentNumber = credential?.value ?? null;
+  record.documentUrl = /^(https?:\/\/|\/)/.test(record.sourceRef) ? record.sourceRef : null;
+  record.verifyUrl = verifyUrlBySlug.get(record.evidenceId) ?? null;
+}
+
 const narrativeById = new Map((narrative.claims ?? []).map((claim) => [claim.id, claim]));
 const claimRecords = (trust.claims ?? []).map((claim) => {
   const evidenceIds = [...new Set((claim.evidence ?? []).flatMap((e) => e.proof_ids ?? []))];
@@ -216,7 +239,7 @@ const baseline = {
 
 await mkdir(OUT, { recursive: true });
 const outputs = {
-  "evidence-registry.output.json": { schema_version: "jvto/output/evidence-registry/v1", records: evidenceRecords },
+  "evidence-registry.output.json": { schema_version: "jvto/output/evidence-registry/v1", labels: governance.documentCardLabels ?? null, records: evidenceRecords },
   "claim-registry.output.json": { schema_version: "jvto/output/claim-registry/v1", records: claimRecords },
   "search-index.output.json": { schema_version: "jvto/output/search-index/v1", records: searchRecords },
   "external-profile-copy.output.json": externalProfiles,
