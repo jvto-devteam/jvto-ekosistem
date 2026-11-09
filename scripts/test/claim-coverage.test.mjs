@@ -33,8 +33,12 @@ const claimById = new Map(claims.records.map((c) => [c.claimId, c]));
 // Every core route: zero superlatives, zero trust-critical paragraphs without a resolving claim.
 const audits = await auditCoreRoutes();
 assert.equal(audits.length, CORE_ROUTES.length);
+// Owner wording kept on purpose (owner rule 2026-11-09: the Tourist Police context is never reworded).
+// Only these exact sentences are excused; any other uniqueness claim still fails.
+const OWNER_KEPT = ["No other East Java volcano tour operator is led by an active Tourist Police officer."];
 for (const a of audits) {
-  assert.deepEqual(a.superlatives, [], `${a.route}: superlative or uniqueness claim`);
+  const superlatives = a.superlatives.filter((s) => !OWNER_KEPT.some((kept) => s.includes(kept)));
+  assert.deepEqual(superlatives, [], `${a.route}: superlative or uniqueness claim`);
   assert.deepEqual(a.uncovered, [], `${a.route}: trust-critical paragraph without claimIds`);
   assert.deepEqual(a.unresolved, [], `${a.route}: claimId without a ClaimRecord that has evidence`);
   assert.ok(a.trustCritical > 0, `${a.route}: no trust-critical paragraph found, the walker read nothing`);
