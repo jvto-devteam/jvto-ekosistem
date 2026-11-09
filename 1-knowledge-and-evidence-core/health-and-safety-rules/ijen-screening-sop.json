@@ -4,10 +4,25 @@
   "title": "Ijen Health Screening — Standar Prosedur Operasional dan Dasar Ilmiah Skrining Kesehatan Pra Pendakian Kawah Ijen",
   "language": "id",
   "version": "0.3",
-  "version_label": "Draf ilmiah 0.3",
+  "version_label": "Operationally valid v0.3; signed archival copy pending",
   "document_date": "2026-10-02",
-  "status": "confirmed_by_physician_signed_copy_pending",
+  "status": "owner_confirmed_physician_validated",
   "publish": true,
+  "validity": {
+    "operational_status": "valid",
+    "confirmed_by_owner": true,
+    "owner_confirmation_date": "2026-11-09",
+    "physician_review_status": "approved",
+    "physician_review_date": "2026-10-03",
+    "signed_copy_archival_status": "pending",
+    "signed_copy_is_publication_blocker": false
+  },
+  "publication": {
+    "public_points_status": "approved_for_public_projection",
+    "medical_diagnosis_boundary": "Public content explains JVTO's screening process and governance. It does not diagnose a guest or replace the responsible physician's assessment.",
+    "route_profile_status": "withheld_pending_canonical_route_reconciliation",
+    "medical_zoning_status": "withheld_pending_canonical_route_reconciliation"
+  },
   "publish_rule": "Only the points listed in public_points may be rendered publicly (measurement ranges, measurement procedure, priority symptoms, clinical governance). The GPX route profile and medical zoning stay unpublished until reconciled with JVTO canonical route data. No pass/fail or go/no-go rule is added beyond what the SOP states; final assessment is the physician's.",
   "approval": {
     "approved_by": "dr. Ahmad Irwandanu",

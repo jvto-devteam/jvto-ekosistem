@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-01T07:16:38.692Z",
+  "generated_at": "2026-11-09T05:40:38.959Z",
   "route": "/tours/from-bali/ijen-bromo-madakaripura-3d2n",
   "domain": "tours",
   "slug": "from-bali/ijen-bromo-madakaripura-3d2n",
@@ -39,7 +39,7 @@
               "propertyID": "SHA-256",
               "value": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7"
             },
-            "dateModified": "2026-10-26"
+            "dateModified": "2026-11-02"
           },
           {
             "@type": "DigitalDocument",
@@ -52,7 +52,7 @@
               "propertyID": "SHA-256",
               "value": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3"
             },
-            "dateModified": "2026-10-26"
+            "dateModified": "2026-11-02"
           },
           {
             "@type": "DigitalDocument",
@@ -65,7 +65,7 @@
               "propertyID": "SHA-256",
               "value": "82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa"
             },
-            "dateModified": "2026-10-26"
+            "dateModified": "2026-11-02"
           },
           {
             "@type": "DigitalDocument",
@@ -78,7 +78,7 @@
               "propertyID": "SHA-256",
               "value": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
             },
-            "dateModified": "2026-10-26"
+            "dateModified": "2026-11-02"
           }
         ]
       },
@@ -108,6 +108,16 @@
             "@type": "PropertyValue",
             "name": "Language",
             "value": "en"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Journey responsibility",
+            "value": "JVTO manages the booked journey as one operating sequence—people, timing, transport, destination coordination, required preparation, changed conditions and final handover."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Responsible operating roles",
+            "value": "JVTO operations team, assigned drivers and guides, with the responsible physician for clinical assessment where Ijen screening applies."
           }
         ],
         "potentialAction": {
@@ -115,10 +125,11 @@
           "target": "https://javavolcano-touroperator.com/tours/from-bali/ijen-bromo-madakaripura-3d2n"
         },
         "touristType": [
-          "Couples seeking adventure",
-          "Bali-based travelers",
-          "Cross-island explorers",
-          "Romantic getaway seekers"
+          "Travelers starting in Bali",
+          "Travelers who want one operator across a multi-stop route",
+          "Travelers combining waterfall terrain and volcano landscapes",
+          "Travelers prepared for Ijen's required health-screening process",
+          "Private groups wanting one accountable operator from pickup to handover"
         ],
         "tripOrigin": {
           "@type": "Place",
@@ -584,7 +595,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-11-01T07:16:38.620Z",
+    "generated_at": "2026-11-09T05:40:38.847Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-bali__ijen-bromo-madakaripura-3d2n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

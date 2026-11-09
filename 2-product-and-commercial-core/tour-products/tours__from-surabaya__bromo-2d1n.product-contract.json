@@ -78,11 +78,10 @@
   },
   "marketing": {
     "perfectFor": [
-      "Adventure seekers",
-      "Nature lovers",
-      "Time-constrained travelers",
-      "First-time Java visitors",
-      "Photography enthusiasts"
+      "Travelers starting in Surabaya",
+      "Travelers with a short East Java window",
+      "Travelers combining waterfall terrain and volcano landscapes",
+      "Private groups wanting one accountable operator from pickup to handover"
     ],
     "highlightsBullets": [
       "Iconic Bromo sunrise with Milky Way stargazing",
@@ -94,7 +93,8 @@
       "Iconic Bromo sunrise with Milky Way stargazing",
       "4WD Jeep adventure across the volcanic sand sea",
       "Visit Java's highest waterfall at Madakaripura"
-    ]
+    ],
+    "safetyPositioning": "JVTO coordinates the private vehicle, destination timing and local access required by this itinerary, and applies the documented Plan B process when official access or operating conditions change."
   },
   "provider": {
     "brand": "Java Volcano Tour Operator (JVTO)",
@@ -837,5 +837,122 @@
     "source": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
     "rule": "hub-eligible reviews of this tour; star desc, crewCodes first, text >= 200 chars first, date desc, length desc",
     "ids": []
+  },
+  "audienceFit": [
+    {
+      "audienceId": "origin-surabaya",
+      "label": "Travelers starting in Surabaya",
+      "dimension": "origin",
+      "fitReason": "The private itinerary begins in Surabaya and manages the route through to Surabaya.",
+      "tripEvidence": [
+        "Start: Surabaya",
+        "Final handover: Surabaya"
+      ],
+      "preparationNeeded": [
+        "Confirm the exact pickup and final drop-off details before travel."
+      ],
+      "evidenceRefs": [
+        "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json"
+      ]
+    },
+    {
+      "audienceId": "short-east-java-window",
+      "label": "Travelers with a short East Java window",
+      "dimension": "duration",
+      "fitReason": "The itinerary concentrates the listed activities into 2 days.",
+      "tripEvidence": [
+        "2-day itinerary",
+        "Pre-dawn mountain timing, jeep logistics, and waterfall footing still require discipline, but this route is easier to absorb than the overnight-return variant."
+      ],
+      "preparationNeeded": [
+        "Be ready for the early starts and transfer windows shown in the itinerary."
+      ],
+      "evidenceRefs": [
+        "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json"
+      ]
+    },
+    {
+      "audienceId": "waterfall-volcano-route",
+      "label": "Travelers combining waterfall terrain and volcano landscapes",
+      "dimension": "interest",
+      "fitReason": "The itinerary includes both mountain and wet-terrain stages, each with different timing and footwear needs.",
+      "tripEvidence": [
+        "Route: Mount Bromo · Madakaripura Waterfall"
+      ],
+      "preparationNeeded": [
+        "Bring footwear and clothing suitable for both mountain temperatures and wet waterfall access."
+      ],
+      "evidenceRefs": [
+        "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json"
+      ]
+    },
+    {
+      "audienceId": "private-accountable-operator",
+      "label": "Private groups wanting one accountable operator from pickup to handover",
+      "dimension": "group",
+      "fitReason": "A dedicated private vehicle and operating team coordinate the booked journey rather than combining unrelated guests.",
+      "tripEvidence": [
+        "Private Transport: Air-conditioned private vehicles (MPV for 1-3 guests, Toyota Hiace for 4-9 guests, Toyota Hiace plus MPV for 10-11 guests, and one Toyota Hiace for every 9 guests above that) with a dedicated driver. This includes fuel, tolls, and parking fees.",
+        "Final handover: Surabaya"
+      ],
+      "preparationNeeded": [
+        "Provide complete pickup, luggage and onward-connection details before the tour."
+      ],
+      "evidenceRefs": [
+        "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json",
+        "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json",
+        "1-knowledge-and-evidence-core/people-and-crew/people.json"
+      ]
+    }
+  ],
+  "journeyResponsibility": {
+    "summary": "JVTO manages the booked journey as one operating sequence—people, timing, transport, destination coordination, required preparation, changed conditions and final handover.",
+    "responsibleTeam": "JVTO operations team, assigned drivers and guides, with the responsible physician for clinical assessment where Ijen screening applies.",
+    "stages": [
+      {
+        "stage": "Pickup and trip start",
+        "commitment": "JVTO confirms the pickup details in Surabaya and assigns the private transport stated in this product contract.",
+        "sourceRefs": [
+          "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json"
+        ]
+      },
+      {
+        "stage": "Daily execution",
+        "commitment": "The JVTO operations team coordinates the booked vehicle, destination sequence, accommodation handovers and the inclusions stated for each day.",
+        "sourceRefs": [
+          "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json",
+          "1-knowledge-and-evidence-core/people-and-crew/people.json"
+        ]
+      },
+      {
+        "stage": "Changed conditions and Plan B",
+        "commitment": "When official access or operating conditions change, JVTO applies the documented closure and Plan B process and explains the available route or commercial options.",
+        "sourceRefs": [
+          "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json",
+          "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json"
+        ]
+      },
+      {
+        "stage": "Final handover",
+        "commitment": "The operating responsibility continues through the confirmed final handover in Surabaya.",
+        "sourceRefs": [
+          "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-2d1n.product-contract.json"
+        ]
+      }
+    ],
+    "proofLinks": [
+      {
+        "label": "Verify JVTO",
+        "href": "/verify-jvto"
+      },
+      {
+        "label": "Meet the operating team",
+        "href": "/why-jvto/our-team"
+      },
+      {
+        "label": "Booking, payment and cancellation policy",
+        "href": "/policy/booking-payment-cancellation"
+      }
+    ]
   }
 }

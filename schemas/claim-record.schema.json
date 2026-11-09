@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jvto.local/schemas/claim-record.schema.json",
+  "title": "JVTO Public Claim Record",
+  "type": "object",
+  "required": ["claimId", "claimText", "claimCategory", "riskLevel", "evidenceIds", "approvedWording", "prohibitedWording", "applicablePages", "reviewOwner", "lastVerifiedAt"],
+  "properties": {
+    "claimId": { "type": "string", "minLength": 1 },
+    "claimText": { "type": "string", "minLength": 1 },
+    "claimCategory": { "type": "string", "minLength": 1 },
+    "riskLevel": { "enum": ["critical", "high", "standard"] },
+    "evidenceIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "approvedWording": { "type": "string", "minLength": 1 },
+    "prohibitedWording": { "type": "array", "items": { "type": "string" } },
+    "applicablePages": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "reviewOwner": { "type": "string", "minLength": 1 },
+    "lastVerifiedAt": { "type": "string", "format": "date" }
+  },
+  "additionalProperties": false
+}

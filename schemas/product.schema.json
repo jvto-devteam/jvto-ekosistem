@@ -32,6 +32,85 @@
       "type": "string",
       "description": "Visible answer block for the product page (read by jvto-web, measured by validate-geo-ci Fact Density). Plain text, no tokens. Must agree with duration, the stops in itineraryDays and compliance.healthScreeningIncluded; scripts/test/pdp-answer-first.test.mjs enforces that."
     },
+    "audienceFit": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "audienceId",
+          "label",
+          "dimension",
+          "fitReason",
+          "tripEvidence",
+          "preparationNeeded",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "audienceId": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "dimension": {
+            "enum": ["origin", "pace", "duration", "interest", "group", "experience", "accessibility"]
+          },
+          "fitReason": { "type": "string", "minLength": 1 },
+          "tripEvidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "preparationNeeded": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "journeyResponsibility": {
+      "type": "object",
+      "required": ["summary", "responsibleTeam", "stages", "proofLinks"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "responsibleTeam": { "type": "string", "minLength": 1 },
+        "stages": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["stage", "commitment", "sourceRefs"],
+            "properties": {
+              "stage": { "type": "string", "minLength": 1 },
+              "commitment": { "type": "string", "minLength": 1 },
+              "sourceRefs": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "proofLinks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["label", "href"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "href": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "version": { "type": "string" },
     "status": { "enum": ["draft", "active", "paused", "retired"] },
     "route": {

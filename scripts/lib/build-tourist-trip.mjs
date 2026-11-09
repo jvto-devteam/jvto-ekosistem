@@ -194,10 +194,18 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
     additionalProperty: [
       { "@type": "PropertyValue", name: "Duration", value: `P${pkg.itineraryDays.length}D` },
       { "@type": "PropertyValue", name: "Language", value: "en" },
+      ...(pkg.journeyResponsibility?.summary
+        ? [{ "@type": "PropertyValue", name: "Journey responsibility", value: pkg.journeyResponsibility.summary }]
+        : []),
+      ...(pkg.journeyResponsibility?.responsibleTeam
+        ? [{ "@type": "PropertyValue", name: "Responsible operating roles", value: pkg.journeyResponsibility.responsibleTeam }]
+        : []),
     ],
     potentialAction: { "@type": "ReserveAction", target: pageUrl },
-    // No invented audience: the property is omitted when the contract has no perfectFor.
-    ...(pkg.marketing?.perfectFor?.length ? { touristType: pkg.marketing.perfectFor } : {}),
+    // The visible PDP and JSON-LD share one source. audienceFit carries the
+    // reasons/preparation shown to travelers; touristType projects only its labels.
+    // No fallback is allowed because an invisible or invented audience would violate parity.
+    ...(pkg.audienceFit?.length ? { touristType: pkg.audienceFit.map((entry) => entry.label) } : {}),
     tripOrigin: { "@type": "Place", name: pkg.originCity },
     mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
     itinerary: {

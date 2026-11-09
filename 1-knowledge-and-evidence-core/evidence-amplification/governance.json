@@ -1,0 +1,36 @@
+{
+  "schema_version": "jvto/evidence-amplification-governance/v1",
+  "owner": "JVTO founder",
+  "lastReviewed": "2026-11-09",
+  "principle": "Preserve and expose evidence with provenance and boundaries. Never delete or suppress a source merely because it is not ready for direct publication.",
+  "dispositions": [
+    "publish_directly",
+    "publish_with_context",
+    "derive_and_show",
+    "link_to_proof",
+    "cite_as_historical",
+    "internal_only_privacy",
+    "superseded"
+  ],
+  "criticalClaimIds": ["C1", "C4", "C5"],
+  "highRiskClaimIds": ["C2", "C3", "C7", "C8", "C9"],
+  "prohibitedWording": {
+    "C1": ["guaranteed safe", "zero risk", "government guaranteed"],
+    "C4": ["medical clearance guaranteed", "automatically fit to climb", "website diagnosis"],
+    "C5": ["Google verified operator", "Google compliant"],
+    "C7": ["expert guide"],
+    "C8": ["corporate HPWKI member", "official INDECON member"],
+    "C9": ["endorsed by the media"]
+  },
+  "defaultApplicablePages": {
+    "C1": ["/", "/why-jvto/the-jvto-difference", "/travel-guide/safety-on-tours"],
+    "C2": ["/", "/tours"],
+    "C3": ["/tours", "/policy/inclusions-exclusions"],
+    "C4": ["/travel-guide/ijen-health-screening"],
+    "C5": ["/verify-jvto"],
+    "C6": ["/why-jvto/reviews"],
+    "C7": ["/why-jvto/our-team"],
+    "C8": ["/verify-jvto"],
+    "C9": ["/verify-jvto/press-recognition"]
+  }
+}

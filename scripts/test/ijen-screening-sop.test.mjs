@@ -18,6 +18,11 @@ const sop = JSON.parse(
   assert.equal(crypto.createHash("sha256").update(doc).digest("hex"), sop.source_document.sha256, "docx hash must match the stored file");
   assert.equal(doc.length, sop.source_document.bytes);
   assert.equal(sop.responsible_physician.str, "QN00001073380217");
+  assert.equal(sop.status, "owner_confirmed_physician_validated");
+  assert.equal(sop.validity.operational_status, "valid");
+  assert.equal(sop.validity.physician_review_status, "approved");
+  assert.equal(sop.validity.signed_copy_is_publication_blocker, false);
+  assert.equal(sop.publication.route_profile_status, "withheld_pending_canonical_route_reconciliation");
 }
 
 // content completeness (mirrors SOP section 6 / 12 / reference list)

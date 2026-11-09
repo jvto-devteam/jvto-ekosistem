@@ -94,6 +94,11 @@ try {
     assert.equal((await fetch(`${base}/api/website/routes`)).status, 200);
     assert.equal((await fetch(`${base}/api/website/page?route=/travel-guide/ijen-health-screening`)).status, 200);
     assert.equal((await fetch(`${base}/api/schema/page?route=/travel-guide/ijen-health-screening`)).status, 200);
+    const searchIndex = await fetch(`${base}/api/search-index`);
+    assert.equal(searchIndex.status, 200);
+    const searchBody = await searchIndex.json();
+    assert.ok(searchBody.payload.records.some((record) => record.type === "tour"));
+    assert.ok(searchBody.payload.records.some((record) => record.type === "trust"));
   }
 
   // 6. guard against drift: literal paths jvto-web fetches (sibling checkout, when present) all match the allowlist

@@ -301,6 +301,24 @@ async function handleWebsiteRoutes(res) {
   }
 }
 
+async function handleSearchIndex(res) {
+  const indexPath = path.join("5-experience-engine", "evidence-amplification", "search-index.output.json");
+  const { absolute, relative } = safeResolve(indexPath);
+  try {
+    const content = await readFile(absolute, "utf8");
+    sendJson(res, 200, {
+      outputPath: relative,
+      payload: JSON.parse(content)
+    });
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      sendJson(res, 404, { error: "Search index output not found." });
+      return;
+    }
+    throw error;
+  }
+}
+
 async function handleLlmsTxt(res) {
   const { absolute } = safeResolve("public/llms.txt");
   try {
@@ -791,6 +809,10 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === "/api/website/routes") {
       await handleWebsiteRoutes(res);
+      return;
+    }
+    if (url.pathname === "/api/search-index") {
+      await handleSearchIndex(res);
       return;
     }
     if (url.pathname === "/api/schema/page") {
