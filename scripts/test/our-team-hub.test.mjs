@@ -119,9 +119,14 @@ const linksFor = (code) => {
   // S-CREW 2026-11-09: internal database ids are not visitor text (publicFieldAllowlist.doNotPublish internalDbId);
   // the KTA numbers they sat beside stay. The operations table (who does what, on which route) is generated.
   assert.ok(!/\(DB \d+\)/.test(output), "no internal (DB nn) id in the visible text");
-  assert.ok(output.includes("| Crew | Role on a trip | Destinations guests name them at (reviews) | Licence and training |"), "the operations table is on the page");
+  assert.ok(output.includes("| Crew | Destinations guests name them at (reviews) | Licence and training |"), "the operations table is on the page");
   assert.ok(!output.includes("CREW_OPERATIONS_TABLE"), "the operations token is resolved");
-  for (const m of roster) assert.ok(output.includes(`[${m.name}](/why-jvto/our-team/${m.code}) | ${m.assignmentModel.personRole.replace(/"/g, '\\"')}`), `${m.code}: operations row`);
+  // Grouped by role: each role sentence printed exactly once, every crew member has a row.
+  for (const role of new Set(roster.map((m) => m.assignmentModel.personRole))) {
+    const printed = output.split(`**Role on a trip:** ${role.replace(/"/g, '\\"')}`).length - 1;
+    assert.equal(printed, 1, `role printed once: ${role.slice(0, 60)}`);
+  }
+  for (const m of roster) assert.ok(output.includes(`[${m.name}](/why-jvto/our-team/${m.code}) | ${m.destinationCoverage[0].destination}`), `${m.code}: operations row`);
   // One row per published crew member, each with a count that equals the corpus.
   for (const m of roster) {
     const counted = reviews.filter((r) => Array.isArray(r.crewCodes) && r.crewCodes.includes(m.code) && typeof r.review === "string" && r.review.trim()).length;

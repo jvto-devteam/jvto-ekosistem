@@ -16,20 +16,30 @@ function trainingLabel(t) {
 }
 
 function row(member) {
-  const role = member.assignmentModel?.personRole ?? "";
   const coverage = (member.destinationCoverage ?? []).map((d) => `${d.destination} (${d.reviewCount})`).join(", ");
   const licence = [member.kta?.id, ...(member.training ?? []).map(trainingLabel)].filter(Boolean).join("; ");
-  return `| [${member.name}](/why-jvto/our-team/${member.code}) | ${role} | ${coverage} | ${licence} |`;
+  return `| [${member.name}](/why-jvto/our-team/${member.code}) | ${coverage} | ${licence} |`;
 }
 
+// Rows are grouped by role so each role sentence is printed once: a Role column repeated the
+// same sentence on 6 guide rows (audit:render-quality DUP-EXACT x6, 2026-11-09).
 export function buildCrewOperationsTable(roster) {
   for (const m of roster) {
     if (!m.assignmentModel?.personRole) throw new Error(`crew operations: ${m.code} has no assignmentModel.personRole`);
     if (!m.destinationCoverage?.length) throw new Error(`crew operations: ${m.code} has no destinationCoverage`);
   }
   const order = (m) => (m.role === "guide" ? 0 : 1);
-  const rows = [...roster].sort((a, b) => order(a) - order(b)).map(row);
-  return ["| Crew | Role on a trip | Destinations guests name them at (reviews) | Licence and training |", "|---|---|---|---|", ...rows].join("\n");
+  const groups = new Map();
+  for (const m of [...roster].sort((a, b) => order(a) - order(b))) {
+    const role = m.assignmentModel.personRole;
+    if (!groups.has(role)) groups.set(role, []);
+    groups.get(role).push(m);
+  }
+  return [...groups]
+    .map(([role, members]) =>
+      [`**Role on a trip:** ${role}`, "", "| Crew | Destinations guests name them at (reviews) | Licence and training |", "|---|---|---|", ...members.map(row)].join("\n"),
+    )
+    .join("\n\n");
 }
 
 /** Replaces CREW_OPERATIONS_TOKEN in the page's markdown blocks. Pages without the token are returned untouched. */
