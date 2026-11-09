@@ -1,0 +1,1012 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/audit-pdp-matrix.mjs",
+  "summary": {
+    "products": 17,
+    "pass": 0,
+    "failingCells": {
+      "paceEarlyStart": 17,
+      "transfers": 2,
+      "inclusionsMatchItinerary": 5,
+      "ijenScope": 0,
+      "planB": 1,
+      "guideVehicleModel": 7,
+      "finalHandover": 0,
+      "audienceFitTouristType": 0,
+      "routeScope": 7,
+      "noSuperlatives": 17
+    },
+    "webParityChecked": false
+  },
+  "products": [
+    {
+      "slug": "tours/from-bali/bromo-ijen-3d2n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 02:00; Day 3 starts at 00:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.uniqueSellingPoints[0]: \"legendary\" … Two legendary volcanoes in one compact itinerary",
+            "itineraryDays[2].summary: \"best\" … ses back toward Bali. This return works best for guests who actively value the round-trip "
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-bali/ijen-bromo-madakaripura-3d2n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 00:00; Day 3 starts at 02:30\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[2]: \"Best\" … Best for Bali-based travelers who want East Java h",
+            "itineraryDays[1].summary: \"best\" … t toward the Bromo side. This day works best when guests understand it as a real connectio"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 00:00; Day 3 starts at 03:30; Day 4 starts at 02:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": false,
+          "detail": [
+            "itinerary visits Tumpak Sewu Waterfall but route omits it"
+          ]
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": false,
+          "detail": [
+            "guide destinations Ijen Crater,Mount Bromo,Madakaripura Waterfall != route Ijen Crater,Mount Bromo,Papuma Beach"
+          ]
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": false,
+          "detail": [
+            "inclusions names Madakaripura Waterfall, not on route",
+            "highlights names Tumpak Sewu Waterfall, not on route"
+          ]
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[2]: \"Best\" … Best for travelers who want East Java variety and ",
+            "itineraryDays[2].summary: \"best\" … . This is a terrain-heavy day and works best when guests are prepared for real footing and"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 00:00; Day 3 starts at 03:30; Day 4 starts at 02:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": false,
+          "detail": [
+            "itinerary visits Tumpak Sewu Waterfall but route omits it"
+          ]
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": false,
+          "detail": [
+            "guide destinations Ijen Crater,Mount Bromo,Madakaripura Waterfall != route Ijen Crater,Mount Bromo,Papuma Beach"
+          ]
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": false,
+          "detail": [
+            "inclusions names Madakaripura Waterfall, not on route",
+            "highlights names Tumpak Sewu Waterfall, not on route"
+          ]
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[2]: \"Best\" … Best for guests who want more than a short volcano"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/bromo-1d1n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 1 starts at 00:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/bromo-2d1n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 02:30\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[0]: \"Iconic\" … Iconic Bromo sunrise with Milky Way stargazing",
+            "marketing.highlightsBullets[2]: \"highest\" … Visit Java's highest waterfall at Madakaripura",
+            "marketing.highlightsBullets[3]: \"Perfect\" … Perfect short escape from Surabaya with maximum im",
+            "marketing.highlightsBullets[3]: \"maximum\" … Perfect short escape from Surabaya with maximum impact",
+            "marketing.uniqueSellingPoints[0]: \"Iconic\" … Iconic Bromo sunrise with Milky Way stargazing",
+            "marketing.uniqueSellingPoints[2]: \"highest\" … Visit Java's highest waterfall at Madakaripura"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 02:00; Day 3 starts at 00:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[0]: \"Iconic\" … Iconic sunrise and crater hike at Bromo",
+            "marketing.highlightsBullets[3]: \"Seamless\" … Seamless Java to Bali via ferry",
+            "marketing.uniqueSellingPoints[0]: \"Iconic\" … Iconic sunrise and crater hike at Bromo",
+            "itineraryDays[1].summary: \"best\" … nection days in the itinerary and works best when guests expect real movement across East "
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/ijen-2d1n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "Ijen climb has no pre-dawn start in the itinerary"
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": false,
+          "detail": [
+            "guide destinations Ijen Crater,Mount Bromo,Madakaripura Waterfall != route Ijen Crater"
+          ]
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": false,
+          "detail": [
+            "inclusions names Mount Bromo, not on route",
+            "inclusions names Madakaripura Waterfall, not on route"
+          ]
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[9]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[0]: \"stunning\" … Witness the stunning Kawah Ijen crater lake before sunrise",
+            "marketing.highlightsBullets[1]: \"stunning\" … See the stunning turquoise sulfuric crater lake at dawn",
+            "marketing.uniqueSellingPoints[0]: \"stunning\" … Witness the stunning Kawah Ijen crater lake before sunrise",
+            "marketing.uniqueSellingPoints[1]: \"stunning\" … See the stunning turquoise sulfuric crater lake at dawn",
+            "itineraryDays[1].summary: \"best\" …  Java to Surabaya. This final day works best when guests treat the return as part of a ser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 00:00; Day 3 starts at 02:30\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[4]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[3]: \"expert\" … Private transport and expert local guides",
+            "itineraryDays[1].summary: \"best\" … ational bridge of the package and works best when guests understand it as a serious transf"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 00:00; Day 3 starts at 02:30\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 00:00; Day 3 starts at 02:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": false,
+          "detail": [
+            "closure_plan_b Ijen Crater,Mount Bromo,Madakaripura Waterfall != route Ijen Crater,Mount Bromo,Madakaripura Waterfall,Malang City"
+          ]
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "description: \"best\" … ura Waterfall, Malang city. East Java's best volcanic and cultural highlights.",
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "itineraryDays[1].summary: \"best\" … ransfer days in the itinerary and works best when treated as part of the route logic, not ",
+            "itineraryDays[3].summary: \"best\" … ore returning toward Surabaya. It works best for guests who value a softer closing segment"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 00:00; Day 3 starts at 03:30; Day 4 starts at 02:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": false,
+          "detail": [
+            "itinerary visits Tumpak Sewu Waterfall but route omits it"
+          ]
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": false,
+          "detail": [
+            "guide destinations Ijen Crater,Mount Bromo,Madakaripura Waterfall != route Ijen Crater,Mount Bromo,Papuma Beach"
+          ]
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": false,
+          "detail": [
+            "inclusions names Madakaripura Waterfall, not on route",
+            "audienceFit names Tumpak Sewu Waterfall, not on route",
+            "highlights names Tumpak Sewu Waterfall, not on route"
+          ]
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[3]: \"Iconic\" … Iconic Bromo sunrise over volcanic caldera",
+            "itineraryDays[3].summary: \"best\" …  is a productive closing day that works best for travelers who accept a compact but seriou"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 00:00; Day 3 starts at 03:30; Day 4 starts at 02:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": false,
+          "detail": [
+            "itinerary visits Tumpak Sewu Waterfall but route omits it"
+          ]
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": false,
+          "detail": [
+            "guide destinations Ijen Crater,Mount Bromo,Madakaripura Waterfall != route Ijen Crater,Mount Bromo,Papuma Beach"
+          ]
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": false,
+          "detail": [
+            "inclusions names Madakaripura Waterfall, not on route",
+            "highlights names Tumpak Sewu Waterfall, not on route"
+          ]
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[4]: \"Iconic\" … Iconic Bromo sunrise",
+            "itineraryDays[2].summary: \"best\" … rd the Tumpak Sewu side. This day works best when guests understand it as overland progres",
+            "itineraryDays[4].summary: \"best\" …  returns for the last handoff. It works best for guests who want the full East Java story "
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 2 starts at 00:00; Day 3 starts at 03:30; Day 4 starts at 02:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": false,
+          "detail": [
+            "itinerary visits Tumpak Sewu Waterfall but route omits it"
+          ]
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": false,
+          "detail": [
+            "guide destinations Ijen Crater,Mount Bromo,Madakaripura Waterfall != route Ijen Crater,Mount Bromo,Papuma Beach"
+          ]
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": false,
+          "detail": [
+            "inclusions names Madakaripura Waterfall, not on route",
+            "highlights names Tumpak Sewu Waterfall, not on route"
+          ]
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "description: \"most\" … ewu, Bromo sunrise, Malang city. JVTO's most comprehensive itinerary.",
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "itineraryDays[2].summary: \"best\" … g toward the Tumpak Sewu side. It works best when guests understand it as purposeful overl"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 3 starts at 02:30\""
+          ]
+        },
+        "transfers": {
+          "pass": false,
+          "detail": [
+            "day 1 does not open with the pickup transfer"
+          ]
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "description: \"Best\" …  Madakaripura Waterfall. All-inclusive. Best for families with children.",
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[1]: \"Iconic\" … Iconic Bromo sunrise with Milky Way stargazing",
+            "marketing.highlightsBullets[2]: \"highest\" … Madakaripura waterfall — Java's highest — in mystical canyon",
+            "marketing.uniqueSellingPoints[1]: \"Iconic\" … Iconic Bromo sunrise with Milky Way stargazing",
+            "marketing.uniqueSellingPoints[2]: \"highest\" … Madakaripura waterfall — Java's highest — in mystical canyon"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/tumpak-sewu-bromo-3d2n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 3 starts at 02:00\""
+          ]
+        },
+        "transfers": {
+          "pass": false,
+          "detail": [
+            "ferry inclusion on a trip with no Bali leg"
+          ]
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": true,
+          "detail": []
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": true,
+          "detail": []
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+      "pass": false,
+      "cells": {
+        "paceEarlyStart": {
+          "pass": false,
+          "detail": [
+            "audienceFit lacks \"Day 3 starts at 02:00; Day 4 starts at 00:00\""
+          ]
+        },
+        "transfers": {
+          "pass": true,
+          "detail": []
+        },
+        "inclusionsMatchItinerary": {
+          "pass": true,
+          "detail": []
+        },
+        "ijenScope": {
+          "pass": true,
+          "detail": []
+        },
+        "planB": {
+          "pass": true,
+          "detail": []
+        },
+        "guideVehicleModel": {
+          "pass": false,
+          "detail": [
+            "guide destinations Ijen Crater,Mount Bromo,Madakaripura Waterfall != route Mount Bromo,Tumpak Sewu Waterfall,Ijen Crater"
+          ]
+        },
+        "finalHandover": {
+          "pass": true,
+          "detail": []
+        },
+        "audienceFitTouristType": {
+          "pass": true,
+          "detail": []
+        },
+        "routeScope": {
+          "pass": false,
+          "detail": [
+            "inclusions names Madakaripura Waterfall, not on route"
+          ]
+        },
+        "noSuperlatives": {
+          "pass": false,
+          "detail": [
+            "inclusions[1]: \"Experienced\" … Tour Guides: Experienced English-speaking guides. For 1-3 guest",
+            "inclusions[5]: \"Quality\" … Quality Hotel Accommodation: including daily break",
+            "inclusions[10]: \"Professional\" … Gas Mask: Professional volcanic-grade gas mask, owned and pr",
+            "exclusions[2]: \"highly recommended\" … Travel Insurance: Optional but highly recommended for peace of mind, covering tri",
+            "marketing.highlightsBullets[1]: \"iconic\" … Bromo iconic sunrise across volcanic sand sea",
+            "marketing.uniqueSellingPoints[1]: \"iconic\" … Bromo iconic sunrise across volcanic sand sea",
+            "itineraryDays[2].summary: \"best\" …  one of the key transfer days and works best when treated as part of the full route logic."
+          ]
+        }
+      }
+    }
+  ]
+}

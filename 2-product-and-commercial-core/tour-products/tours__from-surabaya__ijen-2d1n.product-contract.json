@@ -27,25 +27,25 @@
       "highlight": "Acidic crater lake"
     }
   ],
-  "physicalDifficulty": "moderate",
+  "physicalDifficulty": "moderate_to_strenuous",
   "description": "Private 2-day Kawah Ijen tour from Surabaya. Midnight trek, crater lake, sulfur miners. All-inclusive. Tourist Police-led operator.",
   "answerFirst": "Private tour of 2 days and 1 night from Surabaya, covering Kawah Ijen (2,386 m) and ending in Surabaya. Included are a private vehicle with a dedicated driver, gas masks for Ijen, entrance fees, permits and hotel accommodation with breakfast. The Ijen climb is a 3 km ascent with 750 m of elevation gain from the Paltuding trailhead at 1,800 m. Ijen requires a doctor's health certificate under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024, and JVTO includes the screening for every guest, done the evening before the climb.",
   "inclusions": [
     "Private Transport: Air-conditioned private vehicles (MPV for 1-3 guests, Toyota Hiace for 4-9 guests, Toyota Hiace plus MPV for 10-11 guests, and one Toyota Hiace for every 9 guests above that) with a dedicated driver. This includes fuel, tolls, and parking fees.",
-    "Tour Guides: Experienced English-speaking guides. For 1-3 guests, a driver-guide. For 4+ guests, a separate local guide will be provided at each main destination (Bromo, Ijen, Madakaripura).",
+    "Tour Guides: English-speaking guides. For 1-3 guests, a driver-guide. For 4+ guests, a separate local guide will be provided at each main destination (Ijen).",
     "Mineral Water: Daily supply.",
     "Health Screening: Ijen authorities require a doctor's health certificate. Included in your JVTO package, done at your hotel the evening before the climb. You only need your passport.",
     "Full Assistance: From your arrival to your final drop-off.",
-    "Quality Hotel Accommodation: including daily breakfast.",
+    "Hotel Accommodation: including daily breakfast.",
     "All Entrance Fees & Permits: to attractions",
     "Meals: As mentioned in the itinerary",
     "JVTO Travel T-Shirt: One complimentary JVTO branded T-shirt per person on every confirmed booking. Available in sizes XXS–XXL. Groups of 10+ pax receive a custom-designed group T-shirt.",
-    "Gas Mask: Professional volcanic-grade gas mask, owned and provided by JVTO for each guest on Ijen Crater routes at no extra charge. Mandatory during descent to crater floor due to H₂S/SO₂ gas."
+    "Gas Mask: Volcanic-grade gas mask, owned and provided by JVTO for each guest on Ijen Crater routes at no extra charge. Mandatory during descent to crater floor due to H₂S/SO₂ gas."
   ],
   "exclusions": [
     "International/Domestic Air Tickets: To and from your tour's starting and ending points.",
     "Indonesian VISA: (If applicable).",
-    "Travel Insurance: Optional but highly recommended for peace of mind, covering trip interruptions, medical emergencies, and lost luggage.",
+    "Travel Insurance: JVTO recommends a policy covering trip interruptions, medical emergencies, and lost luggage.",
     "Meals Not Stated in Itinerary: Specific lunches and additional dinners are at your own expense.",
     "Personal Expenses: Such as snacks, souvenirs, beverages, laundry, etc. It is recommended to carry at least IDR 500,000 per person for these.",
     "Tips: For drivers and guides (at your discretion)."
@@ -83,14 +83,14 @@
       "Private groups wanting one accountable operator from pickup to handover"
     ],
     "highlightsBullets": [
-      "Witness the stunning Kawah Ijen crater lake before sunrise",
-      "See the stunning turquoise sulfuric crater lake at dawn",
+      "See the Kawah Ijen crater lake before sunrise",
+      "See the turquoise sulfuric crater lake at dawn",
       "Observe local sulfur miners at work in extreme conditions",
       "Visit Malabar Coffee Plantation for authentic Arabica coffee"
     ],
     "uniqueSellingPoints": [
-      "Witness the stunning Kawah Ijen crater lake before sunrise",
-      "See the stunning turquoise sulfuric crater lake at dawn",
+      "See the Kawah Ijen crater lake before sunrise",
+      "See the turquoise sulfuric crater lake at dawn",
       "Observe local sulfur miners at work in extreme conditions"
     ],
     "safetyPositioning": "JVTO coordinates the required Ijen health screening before the climb, provides the route equipment listed in this contract, and follows official access or closure instructions. The physician makes the clinical assessment; this page does not."
@@ -303,8 +303,21 @@
     {
       "day": 2,
       "title": "Ijen Climb and Return to Surabaya",
-      "summary": "After the Ijen segment is completed, the route returns across East Java to Surabaya. This final day works best when guests treat the return as part of a serious two-day Ijen sequence, not as an afterthought.",
+      "summary": "After the Ijen segment is completed, the route returns across East Java to Surabaya. This final day works when guests treat the return as part of a serious two-day Ijen sequence, not as an afterthought.",
       "activities": [
+        {
+          "type": "TouristAttractionVisit",
+          "name": "Ijen Tour Experience",
+          "description": "Follow the entire Ijen tour series. This block represents the full scheduled Ijen program as arranged for the day, completed in sequence before the return transfer to Surabaya later.",
+          "location": "Ijen Area",
+          "timeWindow": "00:00",
+          "durationMinutes": 480,
+          "locationImage": "https://javavolcano-touroperator.com/uploads/1764649921055-338810628-1687447803_whatsapp_image_2019-05-12_at_4.46.53_pm.jpeg",
+          "locationGeo": {
+            "lat": -8.058,
+            "lng": 114.242
+          }
+        },
         {
           "type": "TouristAttractionVisit",
           "name": "Short break after the hike",
@@ -320,7 +333,7 @@
         },
         {
           "type": "TravelAction",
-          "name": "Check-out and Transfer to Surabaya",
+          "name": "Return to Bondowoso Hotel",
           "description": "Return to the hotel in Bondowoso. Depart from the Ijen area and proceed with the transfer back to the Bondowoso hotel, closing the Ijen-area segment for the day.",
           "fromLocation": "Ijen Area",
           "toLocation": "Bondowoso Hotel",
@@ -645,7 +658,7 @@
       "lng": 113.537009
     },
     "destination": {
-      "ref": "itineraryDays[1].activities[4].locationGeo",
+      "ref": "itineraryDays[1].activities[5].locationGeo",
       "lat": -7.262669,
       "lng": 112.740746
     },
@@ -789,7 +802,9 @@
         "Long Surabaya-to-Bondowoso transfer, mandatory screening, and night-ascent timing make Ijen the defining constraint of this route."
       ],
       "preparationNeeded": [
-        "Be ready for the early starts and transfer windows shown in the itinerary."
+        "Effort level: moderate to strenuous.",
+        "Pre-dawn starts: Day 2 at 00:00.",
+        "Be ready for the transfer windows shown in the itinerary."
       ],
       "evidenceRefs": [
         "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-2d1n.product-contract.json"

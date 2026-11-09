@@ -1,5 +1,6 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { earlyStarts, earlyStartSentence } from "./lib/pdp-text-rules.mjs";
 
 const ROOT = process.cwd();
 const PRODUCTS_DIR = path.join(ROOT, "2-product-and-commercial-core", "tour-products");
@@ -22,6 +23,12 @@ function buildAudienceFit(pkg, sourceRef) {
   const lower = `${pkg.name} ${route}`.toLowerCase();
   const origin = pkg.originCity || pkg.startLocations?.[0] || "East Java";
   const end = pkg.endCity || pkg.endLocations?.[0] || "the listed final destination";
+  // Pace reality the guest plans around: the effort level and every pre-dawn start, both
+  // read from the contract so the fit card and the day plan cannot disagree.
+  const paceFacts = [
+    pkg.physicalDifficulty ? `Effort level: ${String(pkg.physicalDifficulty).replace(/_/g, " ")}.` : null,
+    earlyStartSentence(earlyStarts(pkg)) || null,
+  ].filter(Boolean);
   const fits = [
     item(
       `origin-${String(origin).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
@@ -41,7 +48,7 @@ function buildAudienceFit(pkg, sourceRef) {
       "duration",
       `The itinerary concentrates the listed activities into ${days} day${days === 1 ? "" : "s"}.`,
       [`${days}-day itinerary`, pkg.operationalComplexityNote].filter(Boolean),
-      ["Be ready for the early starts and transfer windows shown in the itinerary."],
+      [...paceFacts, "Be ready for the transfer windows shown in the itinerary."],
       [sourceRef],
     ));
   } else if ((pkg.route?.length ?? 0) >= 3 || days >= 4) {
@@ -51,7 +58,7 @@ function buildAudienceFit(pkg, sourceRef) {
       "pace",
       `JVTO coordinates ${days} days across ${pkg.route?.length ?? 0} principal stops instead of selling each transfer separately.`,
       [`Route: ${route}`, pkg.operationalComplexityNote].filter(Boolean),
-      ["Plan for repeated hotel departures, road transfers and destination-specific start times."],
+      [...paceFacts, "Plan for repeated hotel departures, road transfers and destination-specific start times."],
       [sourceRef, REF.closure],
     ));
   } else {
@@ -61,7 +68,7 @@ function buildAudienceFit(pkg, sourceRef) {
       "pace",
       `The ${days}-day sequence keeps transport, accommodation and destination timing under one operating plan.`,
       [`Route: ${route}`, pkg.operationalComplexityNote].filter(Boolean),
-      ["Review the daily departure times and recovery windows before booking."],
+      [...paceFacts, "Review the daily departure times and recovery windows before booking."],
       [sourceRef],
     ));
   }
@@ -187,6 +194,9 @@ for (const file of files) {
   const fullPath = path.join(PRODUCTS_DIR, file);
   const pkg = JSON.parse(await readFile(fullPath, "utf8"));
   const sourceRef = `2-product-and-commercial-core/tour-products/${file}`;
+  // One effort level: the hardest destination module on the route (derive-tour-pdp-fields.mjs),
+  // not a hand label. Found 2026-11-09: 13 Ijen/Tumpak Sewu trips said "moderate".
+  if (pkg.difficulty?.overall) pkg.physicalDifficulty = pkg.difficulty.overall;
   pkg.audienceFit = buildAudienceFit(pkg, sourceRef);
   pkg.journeyResponsibility = buildJourneyResponsibility(pkg, sourceRef);
   pkg.marketing ??= {};
