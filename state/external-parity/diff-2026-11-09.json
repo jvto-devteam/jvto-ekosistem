@@ -1,0 +1,416 @@
+{
+  "schema_version": "jvto/external-parity-diff/v1",
+  "snapshotDate": "2026-11-09",
+  "snapshotMethod": "Plain HTTP fetch first (curl, desktop UA). Trustpilot, TripAdvisor and GetYourGuide answer bots with HTTP 403, so their public pages were read in a real browser tab (page text only, no login, no form). Google Maps was read the same way; the browser happened to be signed in as the profile owner, so only fields any visitor sees are recorded here (owner-only counters such as profile views are left out). ISIC returned a page shell with no provider content in both curl and the browser.",
+  "sourceOfTruth": [
+    "5-experience-engine/evidence-amplification/external-profile-copy.output.json",
+    "1-knowledge-and-evidence-core/organization-identity/organization.json",
+    "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
+    "1-knowledge-and-evidence-core/evidence-amplification/governance.json",
+    "1-knowledge-and-evidence-core/people-and-crew/people.json"
+  ],
+  "posting": "Drafts only. Nothing was posted. Posting follows the push-to-main approval gate.",
+  "channels": {
+    "google-business-profile": {
+      "url": "https://www.google.com/maps?cid=1266403973589689021",
+      "status": "observed",
+      "httpProbe": {
+        "status": 200,
+        "at": "2026-11-09T14:16:28.898Z"
+      },
+      "inSameAs": true,
+      "notObserved": [
+        "business description (not shown on the public About tab)",
+        "email"
+      ],
+      "facts": [
+        {
+          "fact": "legalName",
+          "live": "PT Java Volcano Rendezvous",
+          "ssot": "PT Java Volcano Rendezvous",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "nib",
+          "live": "1102230032918",
+          "ssot": "1102230032918",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "address",
+          "live": "Jl. Khairil Anwar No.102 A, Badean, Kec. Bondowoso, Kabupaten Bondowoso, Jawa Timur 68214",
+          "ssot": "Jl. Khairil Anwar No.102 A, Bondowoso 68214, East Java, Indonesia",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "location",
+          "live": "Bondowoso",
+          "ssot": "Bondowoso (departures from Surabaya and Bali)",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "phone",
+          "live": "0822-4478-8833",
+          "ssot": "+6282244788833",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "website",
+          "live": "javavolcano-touroperator.com",
+          "ssot": "https://javavolcano-touroperator.com",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "hours",
+          "live": "Opens 8.00 am",
+          "ssot": "08:00–22:00 WIB office/WhatsApp; on-tour support 24/7",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "serviceArea",
+          "live": "East Java named",
+          "ssot": "East Java, Indonesia",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "positioning",
+          "live": "FOUNDED BY BONDOWOSO TOURIST POLICE OFFICER & HPWKI GUIDES PT Java Volcano Rendezvous (NIB/TDUP 1102230032918) was founded by Bripka Agung Sambuko (Mr. Sam), an…",
+          "ssot": "Java Volcano Tour Operator (JVTO), operated by PT Java Volcano Rendezvous in Bondowoso, coordinates private East Java journeys from pickup through final handover. Travelers can verify the company, operating team, Ijen health-screening governance, written policies and supporting documents in JVTO's public Proof Library.",
+          "status": "mismatch",
+          "action": "paste external-drafts/google-business-profile.md; removes: review total \"271+ reviews\" is not a single-platform count (public rating = Google Maps only); HPWKI expanded as \"Himpunan Pramuwisata Khusus Kawah Ijen\"; SSOT name is \"Himpunan Pelaku Wisata Khusus Ijen\""
+        },
+        {
+          "fact": "proofLinks",
+          "live": "https://javavolcano-touroperator.com/about?utm_source=google&utm_medium=gbp_post&utm_campaign=police_officer_founder_2026 https://javavolcano-touroperator.com/about?utm_source=google&utm_medium=gbp_post&utm_campaign=police_officer_founder_2026",
+          "ssot": "https://javavolcano-touroperator.com/verify-jvto",
+          "status": "missing",
+          "action": "paste external-drafts/google-business-profile.md (links https://javavolcano-touroperator.com/verify-jvto; /about only redirects to /why-jvto/our-story)"
+        },
+        {
+          "fact": "years",
+          "live": "none stated",
+          "ssot": "2015 brand era; 2023 TDUP/AHU; no incorporation year",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "rating",
+          "live": "4.9 / 200",
+          "ssot": "4.9 / 197 (verifiedAt 2026-11-01)",
+          "status": "stale_ssot",
+          "action": "refresh review-platforms.json Google Maps: 4.9 / 200, verifiedAt 2026-11-09 (or let the daily Google sync do it)"
+        }
+      ],
+      "counts": {
+        "match": 9,
+        "mismatch": 1,
+        "missing": 1,
+        "stale_ssot": 1
+      }
+    },
+    "trustpilot": {
+      "url": "https://www.trustpilot.com/review/javavolcano-touroperator.com",
+      "status": "observed",
+      "httpProbe": {
+        "status": 403,
+        "at": "2026-11-09T14:16:29.004Z"
+      },
+      "inSameAs": true,
+      "notObserved": [
+        "legal name field (Trustpilot has none)"
+      ],
+      "facts": [
+        {
+          "fact": "legalName",
+          "live": null,
+          "ssot": "PT Java Volcano Rendezvous",
+          "status": "missing",
+          "action": "paste external-drafts/trustpilot.md (names PT Java Volcano Rendezvous)"
+        },
+        {
+          "fact": "nib",
+          "live": "1102230032918",
+          "ssot": "1102230032918",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "address",
+          "live": "Jl. Khairil Anwar No.102 A, Badean, Kec. Bondowoso, 68214, Bondowoso, Indonesia",
+          "ssot": "Jl. Khairil Anwar No.102 A, Bondowoso 68214, East Java, Indonesia",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "location",
+          "live": "Bondowoso",
+          "ssot": "Bondowoso (departures from Surabaya and Bali)",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "phone",
+          "live": "+6282244788833",
+          "ssot": "+6282244788833",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "email",
+          "live": "hello@javavolcano-touroperator.com",
+          "ssot": "hello@javavolcano-touroperator.com",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "website",
+          "live": "javavolcano-touroperator.com",
+          "ssot": "https://javavolcano-touroperator.com",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "serviceArea",
+          "live": "East Java named",
+          "ssot": "East Java, Indonesia",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "positioning",
+          "live": "In the chaotic and often unregulated world of adventure tourism, Java Volcano Tour Operator (JVTO) stands as a singular anomaly in East Java. We are not just a …",
+          "ssot": "Java Volcano Tour Operator (JVTO), operated by PT Java Volcano Rendezvous in Bondowoso, coordinates private East Java journeys from pickup through final handover. Travelers can verify the company, operating team, Ijen health-screening governance, written policies and supporting documents in JVTO's public Proof Library.",
+          "status": "mismatch",
+          "action": "paste external-drafts/trustpilot.md; removes: wording \"only expedition\"; wording \"singular anomaly\"; wording \"local legends\"; wording \"impeccable\"; wording \"rigorous infrastructure\"; names unpublished crew member Pras (people.json rendered:false)"
+        },
+        {
+          "fact": "proofLinks",
+          "live": "none",
+          "ssot": "https://javavolcano-touroperator.com/verify-jvto",
+          "status": "missing",
+          "action": "paste external-drafts/trustpilot.md (links https://javavolcano-touroperator.com/verify-jvto)"
+        },
+        {
+          "fact": "years",
+          "live": "none stated",
+          "ssot": "2015 brand era; 2023 TDUP/AHU; no incorporation year",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "rating",
+          "live": "4.8 / 63",
+          "ssot": "4.7 / 61 (verifiedAt 2026-09-22)",
+          "status": "stale_ssot",
+          "action": "refresh review-platforms.json Trustpilot: 4.8 / 63, verifiedAt 2026-11-09"
+        }
+      ],
+      "counts": {
+        "missing": 2,
+        "match": 8,
+        "mismatch": 1,
+        "stale_ssot": 1
+      }
+    },
+    "tripadvisor": {
+      "url": "https://www.tripadvisor.com/Attraction_Review-g297715-d19983165-Reviews-Java_Volcano_Tour_Operator-Surabaya_East_Java_Java.html",
+      "status": "observed",
+      "httpProbe": {
+        "status": 403,
+        "at": "2026-11-09T14:16:29.385Z"
+      },
+      "inSameAs": true,
+      "notObserved": [
+        "legal name",
+        "NIB",
+        "street address",
+        "phone",
+        "email (behind the Contact button)"
+      ],
+      "facts": [
+        {
+          "fact": "legalName",
+          "live": null,
+          "ssot": "PT Java Volcano Rendezvous",
+          "status": "missing",
+          "action": "paste external-drafts/tripadvisor.md (names PT Java Volcano Rendezvous)"
+        },
+        {
+          "fact": "nib",
+          "live": null,
+          "ssot": "1102230032918",
+          "status": "missing",
+          "action": "paste external-drafts/tripadvisor.md (names NIB/TDUP 1102230032918)"
+        },
+        {
+          "fact": "address",
+          "live": null,
+          "ssot": "Jl. Khairil Anwar No.102 A, Bondowoso 68214, East Java, Indonesia",
+          "status": "missing",
+          "action": "add address Jl. Khairil Anwar No.102 A, Bondowoso 68214, East Java, Indonesia where the platform allows"
+        },
+        {
+          "fact": "location",
+          "live": "Surabaya, Indonesia | Things to Do in Surabaya (#21 of 146 Outdoor Activities in Surabaya)",
+          "ssot": "Bondowoso (departures from Surabaya and Bali)",
+          "status": "mismatch",
+          "action": "ask the platform to move the listing from Surabaya to Bondowoso; keep Surabaya only as a departure point"
+        },
+        {
+          "fact": "hours",
+          "live": "12:00 AM - 11:30 PM",
+          "ssot": "08:00–22:00 WIB office/WhatsApp; on-tour support 24/7",
+          "status": "mismatch",
+          "action": "set opening hours to 08:00–22:00 WIB"
+        },
+        {
+          "fact": "serviceArea",
+          "live": "not stated",
+          "ssot": "East Java, Indonesia",
+          "status": "missing",
+          "action": "paste external-drafts/tripadvisor.md (states East Java, Indonesia)"
+        },
+        {
+          "fact": "positioning",
+          "live": "We are Specializes In Custom Tour Packages. The Tour Itineraries And Activities That We Arrange Are As Unique As Our Guests. We Cater To Your Personal Needs And…",
+          "ssot": "Java Volcano Tour Operator (JVTO), operated by PT Java Volcano Rendezvous in Bondowoso, coordinates private East Java journeys from pickup through final handover. Travelers can verify the company, operating team, Ijen health-screening governance, written policies and supporting documents in JVTO's public Proof Library.",
+          "status": "mismatch",
+          "action": "paste external-drafts/tripadvisor.md; removes: generic copy: names no responsible company, registration number or proof link"
+        },
+        {
+          "fact": "proofLinks",
+          "live": "none",
+          "ssot": "https://javavolcano-touroperator.com/verify-jvto",
+          "status": "missing",
+          "action": "paste external-drafts/tripadvisor.md (links https://javavolcano-touroperator.com/verify-jvto)"
+        },
+        {
+          "fact": "years",
+          "live": "none stated",
+          "ssot": "2015 brand era; 2023 TDUP/AHU; no incorporation year",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "rating",
+          "live": "5 / 21",
+          "ssot": "4.95 / 21 (verifiedAt 2026-04-22)",
+          "status": "match",
+          "action": "none (platform rounds the display)"
+        }
+      ],
+      "counts": {
+        "missing": 5,
+        "mismatch": 3,
+        "match": 2
+      }
+    },
+    "getyourguide": {
+      "url": "https://www.getyourguide.com/java-volcano-tour-operator-s260697/",
+      "status": "observed",
+      "httpProbe": {
+        "status": 403,
+        "at": "2026-11-09T14:16:29.567Z"
+      },
+      "inSameAs": true,
+      "notObserved": [
+        "phone",
+        "email (GetYourGuide routes contact through its own Customer Care)",
+        "rating on the supplier page"
+      ],
+      "facts": [
+        {
+          "fact": "legalName",
+          "live": "PT. Java Volcano Rendezvous",
+          "ssot": "PT Java Volcano Rendezvous",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "nib",
+          "live": "1102230032918",
+          "ssot": "1102230032918",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "address",
+          "live": "Jl. Khairil Anwar No. 102 A, 68214 Bondowoso, Jawa Timur, Indonesia",
+          "ssot": "Jl. Khairil Anwar No.102 A, Bondowoso 68214, East Java, Indonesia",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "location",
+          "live": "Bondowoso",
+          "ssot": "Bondowoso (departures from Surabaya and Bali)",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "serviceArea",
+          "live": "East Java named",
+          "ssot": "East Java, Indonesia",
+          "status": "match",
+          "action": "none"
+        },
+        {
+          "fact": "positioning",
+          "live": "Java Volcano Tour Operator (JVTO), operated by PT Java Volcano Rendezvous, is a registered Indonesian tour operator based in Bondowoso, East Java, with roots in…",
+          "ssot": "Java Volcano Tour Operator (JVTO), operated by PT Java Volcano Rendezvous in Bondowoso, coordinates private East Java journeys from pickup through final handover. Travelers can verify the company, operating team, Ijen health-screening governance, written policies and supporting documents in JVTO's public Proof Library.",
+          "status": "mismatch",
+          "action": "paste external-drafts/getyourguide.md; removes: wording \"trustworthy way\""
+        },
+        {
+          "fact": "proofLinks",
+          "live": "none",
+          "ssot": "https://javavolcano-touroperator.com/verify-jvto",
+          "status": "missing",
+          "action": "paste external-drafts/getyourguide.md (links https://javavolcano-touroperator.com/verify-jvto)"
+        },
+        {
+          "fact": "years",
+          "live": "2015",
+          "ssot": "2015 brand era; 2023 TDUP/AHU; no incorporation year",
+          "status": "match",
+          "action": "none"
+        }
+      ],
+      "counts": {
+        "match": 6,
+        "mismatch": 1,
+        "missing": 1
+      }
+    },
+    "isic": {
+      "url": "https://www.isic.org/discounts/?providerId=259268",
+      "status": "not_observable",
+      "httpProbe": {
+        "status": 200,
+        "at": "2026-11-09T14:16:31.296Z"
+      },
+      "inSameAs": true,
+      "notObserved": [],
+      "facts": [
+        {
+          "fact": "all",
+          "live": null,
+          "ssot": null,
+          "status": "not_observable",
+          "action": "Snapshot unavailable: curl HTTP 200 and the browser both return the ISIC page shell with no provider content (248 characters of navigation text, no occurrence of 'Java Volcano'). The listing may be rendered only inside the ISIC app or for a selected country. Nothing to diff; the draft is still produced so the owner can paste it when the provider record is opened."
+        }
+      ],
+      "counts": {
+        "not_observable": 1
+      }
+    }
+  }
+}
