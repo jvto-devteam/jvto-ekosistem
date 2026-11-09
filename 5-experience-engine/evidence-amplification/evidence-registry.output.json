@@ -1,5 +1,15 @@
 {
   "schema_version": "jvto/output/evidence-registry/v1",
+  "labels": {
+    "issuer": "Issued by",
+    "number": "Number",
+    "issued": "Issued",
+    "hash": "SHA-256",
+    "openDocument": "Open document",
+    "verifyIndependently": "Verify independently",
+    "historical": "Historical record",
+    "reviewed": "Reviewed"
+  },
   "records": [
     {
       "evidenceId": "jvto-hero-image",
@@ -18,7 +28,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "2dc90147fd9d35a1ac134865d5c2743c89a2cf13abf2917eda327c962d45cde0"
+      "contentHash": "2dc90147fd9d35a1ac134865d5c2743c89a2cf13abf2917eda327c962d45cde0",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "/assets/img/hero/home.webp",
+      "verifyUrl": null
     },
     {
       "evidenceId": "jvto-logo-main",
@@ -37,7 +51,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "1c3e5814297215bc35651f00034ab299f73cdfa593732ce865f6714070727b5b"
+      "contentHash": "1c3e5814297215bc35651f00034ab299f73cdfa593732ce865f6714070727b5b",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "/assets/img/jvto-logo.png",
+      "verifyUrl": null
     },
     {
       "evidenceId": "nib-1102230032918",
@@ -50,7 +68,7 @@
       "sourceType": "government_legal",
       "sourceRef": "/legal/NIB-1102230032918.pdf",
       "issuerOrOwner": "Issuing authority named in the evidence record",
-      "issuedAt": null,
+      "issuedAt": "2023-02-11",
       "reviewedAt": "2026-11-02",
       "validFrom": null,
       "validUntil": null,
@@ -60,7 +78,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7"
+      "contentHash": "fa20dde31bb75e46b061ed14cc6d003f6960c02a9a82c20d8603b0cbf6f7b1b7",
+      "issuer": "Kementerian Investasi / BKPM Indonesia",
+      "documentNumber": "1102230032918",
+      "documentUrl": "/legal/NIB-1102230032918.pdf",
+      "verifyUrl": "https://ahu.go.id/sabh/perseroan/qrcode/?kode=NDAyMzAyMDYzNTEwMjE3NF8yXzA4IEZlYnJ1YXJpIDIwMjNfMDggRmVicnVhcmkgMjAyMw=="
     },
     {
       "evidenceId": "nib-1102230032918-preview-webp",
@@ -79,7 +101,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "f8403270a49b4529c5a366900062c07632461ac35416aed6e45fc1e950b43a5e"
+      "contentHash": "f8403270a49b4529c5a366900062c07632461ac35416aed6e45fc1e950b43a5e",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/legal/NIB-1102230032918.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "mr-sam-tourist-police-portrait-png",
@@ -98,7 +124,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "2093a1cc04ed9de6bd78f4de6711a679839f548869b61ac14656eac5d6e36cb8"
+      "contentHash": "2093a1cc04ed9de6bd78f4de6711a679839f548869b61ac14656eac5d6e36cb8",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/founder/mr-sam-tourist-police-portrait.png",
+      "verifyUrl": null
     },
     {
       "evidenceId": "agung-sambuko-portrait-jpg",
@@ -117,7 +147,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "ff59cf343fe8725533fb912cf4322326a07bbc211a2d478ec6307319a22ab421"
+      "contentHash": "ff59cf343fe8725533fb912cf4322326a07bbc211a2d478ec6307319a22ab421",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/founder/agung_sambuko.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "stefan-loose-ijen-bondowoso-page",
@@ -136,7 +170,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "ecd5b591d3ba1b01341dcf75925a8e072dff53c1097111e99033bb1ac4f71e22"
+      "contentHash": "ecd5b591d3ba1b01341dcf75925a8e072dff53c1097111e99033bb1ac4f71e22",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/history/stefan-loose-ijen-bondowoso-page.png",
+      "verifyUrl": "https://amzn.eu/d/08rBSWja"
     },
     {
       "evidenceId": "tdup-1102230032918",
@@ -148,7 +186,7 @@
       "sourceType": "government_legal",
       "sourceRef": "/legal/TDUP-1102230032918.pdf",
       "issuerOrOwner": "Issuing authority named in the evidence record",
-      "issuedAt": null,
+      "issuedAt": "2023-02-11",
       "reviewedAt": "2026-11-02",
       "validFrom": null,
       "validUntil": null,
@@ -158,7 +196,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3"
+      "contentHash": "27252d512ddfa74de22a3e3ec10aa3dd40ef88da3eb57349fcd2137411551ee3",
+      "issuer": "OSS Indonesia (Online Single Submission)",
+      "documentNumber": "1102230032918",
+      "documentUrl": "/legal/TDUP-1102230032918.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "tdup-1102230032918-preview-webp",
@@ -177,7 +219,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "fa13b599a3cb5f1d31819b5acc3ac670eca5f22c5b5dee719d45289d593178e6"
+      "contentHash": "fa13b599a3cb5f1d31819b5acc3ac670eca5f22c5b5dee719d45289d593178e6",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/legal/TDUP-1102230032918.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "hpwki-approval",
@@ -199,7 +245,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "dbb57389b62b1554e4d66ccd82c6888dd4c31cb0f85619601a9befb786ac32c3"
+      "contentHash": "dbb57389b62b1554e4d66ccd82c6888dd4c31cb0f85619601a9befb786ac32c3",
+      "issuer": "Kementerian Hukum dan HAM RI",
+      "documentNumber": "AHU-0001072.AH.01.07.TAHUN 2024",
+      "documentUrl": "/legal/HPWKI-approval.pdf",
+      "verifyUrl": "https://ahu.go.id/sabh/perkumpulan/qrcode/?kode=NjAyNDAxMjczNTEwMTM2MV8wXzA3IEZlYnJ1YXJpID2024_27_Januari_2024"
     },
     {
       "evidenceId": "hpwki-approval-preview-webp",
@@ -218,7 +268,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "26f166c571c25b3d89d91bb41409ec1d0ddc670ee1b1b813f5037909731efc6d"
+      "contentHash": "26f166c571c25b3d89d91bb41409ec1d0ddc670ee1b1b813f5037909731efc6d",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
+      "verifyUrl": "https://ahu.go.id/sabh/perkumpulan/qrcode/?kode=NjAyNDAxMjczNTEwMTM2MV8wXzA3IEZlYnJ1YXJpID2024_27_Januari_2024"
     },
     {
       "evidenceId": "baratha-hotel-departure-team",
@@ -237,7 +291,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "e06195ba5d396adb1a66191f9f677b4f954b9bcfcbe5d114c27192852d0acd2e"
+      "contentHash": "e06195ba5d396adb1a66191f9f677b4f954b9bcfcbe5d114c27192852d0acd2e",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/ops/baratha-hotel-departure-team.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "group-at-jvto-office",
@@ -256,7 +314,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "e0cca429bda5e4f49b17878800c0328828c4bac74c039044bbe2c6d4a7a4d838"
+      "contentHash": "e0cca429bda5e4f49b17878800c0328828c4bac74c039044bbe2c6d4a7a4d838",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/ops/group-at-jvto-office.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "guest-welcome-evening",
@@ -275,7 +337,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "5b3e7eed6dc2e2334fbb9f0bc112bbf9b30b8e6c3ac41a13836881d82c829925"
+      "contentHash": "5b3e7eed6dc2e2334fbb9f0bc112bbf9b30b8e6c3ac41a13836881d82c829925",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/ops/guest-welcome-evening.png",
+      "verifyUrl": null
     },
     {
       "evidenceId": "ijen-geopark-briefing",
@@ -294,7 +360,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "72eb0d8f1629f2b97cbb8dc77535396ea15a260033df52cb93bd96e33e2e86c3"
+      "contentHash": "72eb0d8f1629f2b97cbb8dc77535396ea15a260033df52cb93bd96e33e2e86c3",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/ops/ijen-geopark-briefing.png",
+      "verifyUrl": null
     },
     {
       "evidenceId": "office-photo",
@@ -313,7 +383,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "7850e39f80a5a42243982a33fc027e1d38f33bd28f7cda56fc2e243790340a0f"
+      "contentHash": "7850e39f80a5a42243982a33fc027e1d38f33bd28f7cda56fc2e243790340a0f",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/legal/office-photo.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "police-escort-arrival-day",
@@ -334,7 +408,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "54cfc8c8d144ea7fd7ece5301a2e51b584bce237a6f4d5523cb5242c0c0cecf5"
+      "contentHash": "54cfc8c8d144ea7fd7ece5301a2e51b584bce237a6f4d5523cb5242c0c0cecf5",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/ops/jvto-police-escort-arrival-hotel-bondowoso-day.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "police-escort-arrival-night",
@@ -353,7 +431,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "5068da0cc718b43880c54077819c72bf6bce1c8e024a7e4b34b89e6a287bfa89"
+      "contentHash": "5068da0cc718b43880c54077819c72bf6bce1c8e024a7e4b34b89e6a287bfa89",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/ops/jvto-police-escort-arrival-hotel-bondowoso-night.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "police-vehicle-support",
@@ -374,7 +456,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "475ddae5f4c646f8200491df7c67e17a6a14c28a67842f91e831512c98d62b30"
+      "contentHash": "475ddae5f4c646f8200491df7c67e17a6a14c28a67842f91e831512c98d62b30",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/ops/police-vehicle-support.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "sprin-polpar",
@@ -395,7 +481,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "03c8578dc22956faa366d957badecfe38868d4760359cd8059fb2d6b145dfeab"
+      "contentHash": "03c8578dc22956faa366d957badecfe38868d4760359cd8059fb2d6b145dfeab",
+      "issuer": "Indonesian National Police (POLRI)",
+      "documentNumber": null,
+      "documentUrl": "/legal/SPRIN-POLPAR.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "sprin-polpar-webp",
@@ -414,7 +504,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "c402afd91ee7e3ab61ed368b343d8921c716e759f6181ce7c91d2c9e739d61c0"
+      "contentHash": "c402afd91ee7e3ab61ed368b343d8921c716e759f6181ce7c91d2c9e739d61c0",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/legal/SPRIN-POLPAR.webp",
+      "verifyUrl": null
     },
     {
       "evidenceId": "sprin-wal-travel-2024-02-12",
@@ -425,7 +519,7 @@
       "sourceType": "government_legal",
       "sourceRef": "/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
       "issuerOrOwner": "Issuing authority named in the evidence record",
-      "issuedAt": null,
+      "issuedAt": "2024-02-12",
       "reviewedAt": "2026-11-02",
       "validFrom": null,
       "validUntil": null,
@@ -435,7 +529,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "179b061eae558943fdccc51d2ea3c8233a704b61f03ca3d212433f3e8d6f3bd3"
+      "contentHash": "179b061eae558943fdccc51d2ea3c8233a704b61f03ca3d212433f3e8d6f3bd3",
+      "issuer": "Indonesian National Police (POLRI)",
+      "documentNumber": null,
+      "documentUrl": "/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "sprin-wal-travel-2024-02-12-webp",
@@ -454,7 +552,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "8b65a41b4897e011a8f8623ad11fd2fca8d7ec46dcb34c5944aab7d747a792c7"
+      "contentHash": "8b65a41b4897e011a8f8623ad11fd2fca8d7ec46dcb34c5944aab7d747a792c7",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-bbksda-ijen-guide-training",
@@ -475,7 +577,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "d1329283c3e0b48df0e4773b33354e42aa8888a0ec0a159ddcc872b335724216"
+      "contentHash": "d1329283c3e0b48df0e4773b33354e42aa8888a0ec0a159ddcc872b335724216",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/press/screenshot-bbksda-pelatihan-pemandu-kawah-ijen.png",
+      "verifyUrl": "https://bbksdajatim.org/pelatihan-pemandu-kawah-ijen"
     },
     {
       "evidenceId": "press-detik-polisi-pariwisata-2021-03-14",
@@ -497,7 +603,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "a68a0ac0ef30d7d9fc14557832ede29098faf08570f768034fa44d6e38a48490"
+      "contentHash": "a68a0ac0ef30d7d9fc14557832ede29098faf08570f768034fa44d6e38a48490",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/press/screencapture-news-detik-berita-jawa-timur-d-5492690-suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin-2026-01-14-02_48_41.png",
+      "verifyUrl": "https://news.detik.com/berita-jawa-timur/d-5492690/suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin"
     },
     {
       "evidenceId": "press-radarjember-polpar-ijen-geopark-2021-03-24",
@@ -518,7 +628,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "034be340ccd4354374e1f8cad009f501f975df5c5b08f2e75e7a399a3f1f5bba"
+      "contentHash": "034be340ccd4354374e1f8cad009f501f975df5c5b08f2e75e7a399a3f1f5bba",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/press/screenshot-radarjember.jawapos.com-polpar-dibentuk-untuk-mendukung-ijen-geopark.png",
+      "verifyUrl": "https://radarjember.jawapos.com/bondowoso/791102263/polpar-dibentuk-untuk-mendukung-ijen-geopark"
     },
     {
       "evidenceId": "ijen-screening-hotel-01",
@@ -537,7 +651,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "c52194bb0db9c5ada6f22660a954acb03071925ea364b5e5b0c5e8eb919ebb77"
+      "contentHash": "c52194bb0db9c5ada6f22660a954acb03071925ea364b5e5b0c5e8eb919ebb77",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-01.jpeg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "ijen-screening-hotel-02",
@@ -556,7 +674,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "e86a1e7d9d3e797f1d2d2ea0b2732103c9d980356bfb474bf16584772580eeec"
+      "contentHash": "e86a1e7d9d3e797f1d2d2ea0b2732103c9d980356bfb474bf16584772580eeec",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-02.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "ijen-screening-hotel-03",
@@ -575,7 +697,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "bedf0ecd50dd395d1638e0689bb753da40a1766ae289a0e2f9bd93cb90166f98"
+      "contentHash": "bedf0ecd50dd395d1638e0689bb753da40a1766ae289a0e2f9bd93cb90166f98",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-03.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "ijen-screening-hotel-04",
@@ -594,7 +720,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "24c77d1a0f9fdf60588dabeab282aec3d3af450e8c5c854c14e8a9ee8455267f"
+      "contentHash": "24c77d1a0f9fdf60588dabeab282aec3d3af450e8c5c854c14e8a9ee8455267f",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-04.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "ijen-screening-hotel-05",
@@ -613,7 +743,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "758559b6584dd98dcb2d86075e802f7d109cff4f36688945e0b5132fe373a454"
+      "contentHash": "758559b6584dd98dcb2d86075e802f7d109cff4f36688945e0b5132fe373a454",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-05.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "ijen-screening-hotel-06",
@@ -632,7 +766,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "5b3d5a8a4347d704fdc46402d08cf1a4a1a2c5b545972a3cbec125e3d84d80ad"
+      "contentHash": "5b3d5a8a4347d704fdc46402d08cf1a4a1a2c5b545972a3cbec125e3d84d80ad",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/ijen-screening-hotel-06.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "jvto-office-screening-1",
@@ -651,7 +789,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "70370b0d85e0b5d0d92e317fd0f4d6880da6acbdf4a04efb5c20c4e2eac05e18"
+      "contentHash": "70370b0d85e0b5d0d92e317fd0f4d6880da6acbdf4a04efb5c20c4e2eac05e18",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/jvto-office-screening-1.JPG",
+      "verifyUrl": null
     },
     {
       "evidenceId": "jvto-office-screening-2",
@@ -670,7 +812,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "5f298bd424b765e96a424be5f6aa016f59a82c2e675afacc547f2ec692d33bd9"
+      "contentHash": "5f298bd424b765e96a424be5f6aa016f59a82c2e675afacc547f2ec692d33bd9",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/jvto-office-screening-2.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "print-surat-sehat",
@@ -689,7 +835,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "837246d569bd3dced780b9392b768109191f92a07267ab1b0edd72b5360b8351"
+      "contentHash": "837246d569bd3dced780b9392b768109191f92a07267ab1b0edd72b5360b8351",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "/screening/Print_Surat_Sehat_2026.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "print-surat-sehat-preview",
@@ -708,7 +858,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "2ef9d8a386c87852c7f1d06bcefe28f49f8fa6007da2d9964539d6bcdab0cd36"
+      "contentHash": "2ef9d8a386c87852c7f1d06bcefe28f49f8fa6007da2d9964539d6bcdab0cd36",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/Print_Surat_Sehat_2026.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "kta-anjas",
@@ -729,7 +883,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "8f34a7ad62425dfa0e591d7cfcddcafae9e444dbc80ac3f3518247203837df72"
+      "contentHash": "8f34a7ad62425dfa0e591d7cfcddcafae9e444dbc80ac3f3518247203837df72",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/uploads/1771428583288-513992233-kta_anjas.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "kta-gufron",
@@ -750,7 +908,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "27216033236df1302abf9765ab080d0280f3dff9e96dd301e3f486aa38bb20ab"
+      "contentHash": "27216033236df1302abf9765ab080d0280f3dff9e96dd301e3f486aa38bb20ab",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/uploads/1771428741674-842615436-kta_gufron.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "kta-kiki",
@@ -771,7 +933,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "bd11ae0f0d15257bae7334496396fb69f5401c80d4fd7fc5139e4992c4df44cb"
+      "contentHash": "bd11ae0f0d15257bae7334496396fb69f5401c80d4fd7fc5139e4992c4df44cb",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/uploads/1771428489070-55145932-kta_kiki.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "kta-rendi",
@@ -792,7 +958,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "1f96683542bc9929e88dfc693c5f27597f18058b657cdfa482a4a91b5cf5cbb7"
+      "contentHash": "1f96683542bc9929e88dfc693c5f27597f18058b657cdfa482a4a91b5cf5cbb7",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/uploads/1771428760524-516116110-kta_rendi.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "kta-taufik",
@@ -813,7 +983,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "90d5fc704e68421ef63fe278346702a796985af72fc3a5804976a0f0f66f1290"
+      "contentHash": "90d5fc704e68421ef63fe278346702a796985af72fc3a5804976a0f0f66f1290",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/uploads/1771428704448-911506028-kta_taufik.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "founder-with-guests-stefan-loose",
@@ -832,7 +1006,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "41dcdcd2e08778b0212c1b7006455b5b1b2d66282defcde813f0a3ea96407fbc"
+      "contentHash": "41dcdcd2e08778b0212c1b7006455b5b1b2d66282defcde813f0a3ea96407fbc",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/history/guest-visit-ijen-bondowoso-homestay-stefan-loose-inspired.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "booking-2015-shipping-label",
@@ -851,7 +1029,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "4eec3756b0f4afef8ea799ad08d1b2f098f75eba2eba45e8519ced3b64594549"
+      "contentHash": "4eec3756b0f4afef8ea799ad08d1b2f098f75eba2eba45e8519ced3b64594549",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/history/booking-2015-shipping-label.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "booking-2015-plaque",
@@ -870,7 +1052,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "08ce8e519b936df53d8dc2b4b98df06604eca9d8d633a6f5e1b8709022a13c9b"
+      "contentHash": "08ce8e519b936df53d8dc2b4b98df06604eca9d8d633a6f5e1b8709022a13c9b",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/history/booking-2015-plaque.jpg",
+      "verifyUrl": "https://amzn.eu/d/08rBSWja"
     },
     {
       "evidenceId": "stefan-loose-guidebook-page-287",
@@ -889,7 +1075,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "42752f1e9850864173f059a7a3e0205f29289e363a2ddcb010b2d604a6d6e31a"
+      "contentHash": "42752f1e9850864173f059a7a3e0205f29289e363a2ddcb010b2d604a6d6e31a",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/history/stefan_loose_crop_enh.jpg",
+      "verifyUrl": null
     },
     {
       "evidenceId": "bbksda-surat-edaran-se-1658-ksa-9-2024",
@@ -901,7 +1091,7 @@
       "sourceType": "professional_medical",
       "sourceRef": "/screening/bbksda/05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf",
       "issuerOrOwner": "JVTO evidence owner",
-      "issuedAt": null,
+      "issuedAt": "2024-09-06",
       "reviewedAt": "2026-11-02",
       "validFrom": null,
       "validUntil": null,
@@ -911,7 +1101,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
+      "contentHash": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a",
+      "issuer": "BBKSDA Jawa Timur",
+      "documentNumber": "SE.1658/K2/BIDTEK.1/KSA/9/2024",
+      "documentUrl": "/screening/bbksda/05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "bbksda-ticket-terms-screenshot",
@@ -932,7 +1126,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "8b029e067bea225223040654ce18f3d35c6b6cceedc4f8653b814a4287889653"
+      "contentHash": "8b029e067bea225223040654ce18f3d35c6b6cceedc4f8653b814a4287889653",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/bbksda/bbksda-ticket-terms-screenshot.jpeg",
+      "verifyUrl": "https://ayoketamannasional.kehutanan.go.id/en/pesan-tiket/kawah-ijen"
     },
     {
       "evidenceId": "sip-dr-ahmad-irwandanu-2026",
@@ -944,7 +1142,7 @@
       "sourceType": "professional_medical",
       "sourceRef": "/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf",
       "issuerOrOwner": "JVTO evidence owner",
-      "issuedAt": null,
+      "issuedAt": "2026-01-06",
       "reviewedAt": "2026-11-02",
       "validFrom": null,
       "validUntil": null,
@@ -954,7 +1152,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa"
+      "contentHash": "82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa",
+      "issuer": "DPMPTSP dan Tenaga Kerja Kabupaten Bondowoso",
+      "documentNumber": "503.446/664/DRU/4/430.9.13/2026",
+      "documentUrl": "/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "screenshot-sip-dr-ahmad-irwandanu-2026",
@@ -973,7 +1175,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "492ab5b8b6a9ac709132723c900e4bcf1e904038a8bec9fc3b97e8eb3ef02533"
+      "contentHash": "492ab5b8b6a9ac709132723c900e4bcf1e904038a8bec9fc3b97e8eb3ef02533",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": "https://javavolcano-touroperator.com/screening/SCREENSHOT_SIP_DOKTER_AHMAD_IRWANDANU_2026.png",
+      "verifyUrl": "https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217"
     },
     {
       "evidenceId": "ahu-ptjvr-2023",
@@ -982,7 +1188,7 @@
       "sourceType": "government_legal",
       "sourceRef": "/legal/AHU-PTJVR.pdf",
       "issuerOrOwner": "Issuing authority named in the evidence record",
-      "issuedAt": null,
+      "issuedAt": "2023-02-08",
       "reviewedAt": "2026-11-02",
       "validFrom": null,
       "validUntil": null,
@@ -992,7 +1198,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "957312ca258206b36cd2594546964029f1d5ffc442e855976a125ca0f3a659bd"
+      "contentHash": "957312ca258206b36cd2594546964029f1d5ffc442e855976a125ca0f3a659bd",
+      "issuer": "Kementerian Hukum dan HAM RI",
+      "documentNumber": "AHU-0010187.AH.01.01.TAHUN 2023",
+      "documentUrl": "/legal/AHU-PTJVR.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "npwp-ptjvr",
@@ -1001,7 +1211,7 @@
       "sourceType": "government_legal",
       "sourceRef": "/legal/NPWP.pdf",
       "issuerOrOwner": "Issuing authority named in the evidence record",
-      "issuedAt": null,
+      "issuedAt": "2023-02-11",
       "reviewedAt": "2026-11-02",
       "validFrom": null,
       "validUntil": null,
@@ -1011,7 +1221,11 @@
       "supersedes": [],
       "privacyClass": "public",
       "approvedForPublicUse": true,
-      "contentHash": "9c00d04a1e16802fbb9ec4a29f8181d7e20980c6bcfd94242df5bc42805f3232"
+      "contentHash": "9c00d04a1e16802fbb9ec4a29f8181d7e20980c6bcfd94242df5bc42805f3232",
+      "issuer": "Direktorat Jenderal Pajak",
+      "documentNumber": "62.802.938.1-656.000",
+      "documentUrl": "/legal/NPWP.pdf",
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-ksdae-ijen-rijik",
@@ -1032,7 +1246,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "1e4120093f4b08bbc569b98412bb797b74135237230d6ac54558f16bb99b38c9"
+      "contentHash": "1e4120093f4b08bbc569b98412bb797b74135237230d6ac54558f16bb99b38c9",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-bbksda-jatim-closure",
@@ -1053,7 +1271,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "1e4120093f4b08bbc569b98412bb797b74135237230d6ac54558f16bb99b38c9"
+      "contentHash": "1e4120093f4b08bbc569b98412bb797b74135237230d6ac54558f16bb99b38c9",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-times-ijen-suket-wajib-2024-01-05",
@@ -1074,7 +1296,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "e814e586f46c9b8c3385b7604a458ee4f1f8b36192bbc1850ab173c9e8e7365e"
+      "contentHash": "e814e586f46c9b8c3385b7604a458ee4f1f8b36192bbc1850ab173c9e8e7365e",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-detikjatim-ijen-6-syarat-2024-01-05",
@@ -1095,7 +1321,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "d64a30041485c4bd9f904cc6beccb36d14b1182130bd2f4a60cdf0cc85091810"
+      "contentHash": "d64a30041485c4bd9f904cc6beccb36d14b1182130bd2f4a60cdf0cc85091810",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-liputan6-ijen-dibuka-6-syarat-2024-01-06",
@@ -1116,7 +1346,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "5929fb5de8d0398e4b9f492e4630529c1629edb6fe5d70ab1bd145dd8aba0792"
+      "contentHash": "5929fb5de8d0398e4b9f492e4630529c1629edb6fe5d70ab1bd145dd8aba0792",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-kabar-banyuwangi-bksda-signage",
@@ -1137,7 +1371,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "db5a1bcb04199fbf62667093c6521f3a568ae809614f86361296d22ace5ccf5b"
+      "contentHash": "db5a1bcb04199fbf62667093c6521f3a568ae809614f86361296d22ace5ccf5b",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-travel-weekly-asia-ijen-death",
@@ -1158,7 +1396,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "db5a1bcb04199fbf62667093c6521f3a568ae809614f86361296d22ace5ccf5b"
+      "contentHash": "db5a1bcb04199fbf62667093c6521f3a568ae809614f86361296d22ace5ccf5b",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-cnn-indonesia-hutan-mati",
@@ -1179,7 +1421,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "db5a1bcb04199fbf62667093c6521f3a568ae809614f86361296d22ace5ccf5b"
+      "contentHash": "db5a1bcb04199fbf62667093c6521f3a568ae809614f86361296d22ace5ccf5b",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "press-tirto-pendaki-hilang",
@@ -1200,7 +1446,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "db5a1bcb04199fbf62667093c6521f3a568ae809614f86361296d22ace5ccf5b"
+      "contentHash": "db5a1bcb04199fbf62667093c6521f3a568ae809614f86361296d22ace5ccf5b",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "surat-sehat-sample",
@@ -1221,7 +1471,11 @@
       "supersedes": [],
       "privacyClass": "contains_personal_data",
       "approvedForPublicUse": false,
-      "contentHash": "cd60b696be76d586f7514b0ba412d3935daa3a8bc31b53922218428d3f9929b2"
+      "contentHash": "cd60b696be76d586f7514b0ba412d3935daa3a8bc31b53922218428d3f9929b2",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "ahu-0010187-ptjvr",
@@ -1242,7 +1496,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "e264f38251bc2cf230df502b6571025967d88807db41454e6f301b9a9b91b9e0"
+      "contentHash": "e264f38251bc2cf230df502b6571025967d88807db41454e6f301b9a9b91b9e0",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "trustpilot-live-profile",
@@ -1263,7 +1521,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "a137db1380d2645393266f587c67f9991ce0908e7e7ffdbdef196e07fcf72e49"
+      "contentHash": "a137db1380d2645393266f587c67f9991ce0908e7e7ffdbdef196e07fcf72e49",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "google-maps-live-cid",
@@ -1284,7 +1546,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "c0fbbd7a611b8caea13f3fd45a1076dc91edf849fe7164f8265af05ff5cea4a4"
+      "contentHash": "c0fbbd7a611b8caea13f3fd45a1076dc91edf849fe7164f8265af05ff5cea4a4",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "tripadvisor-live-profile",
@@ -1305,7 +1571,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "c0fbbd7a611b8caea13f3fd45a1076dc91edf849fe7164f8265af05ff5cea4a4"
+      "contentHash": "c0fbbd7a611b8caea13f3fd45a1076dc91edf849fe7164f8265af05ff5cea4a4",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "indecon-live-member",
@@ -1326,7 +1596,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "d2a73360561f15930e2b52bbb2d652c8c0d053938492a12f0691a9d98b41502e"
+      "contentHash": "d2a73360561f15930e2b52bbb2d652c8c0d053938492a12f0691a9d98b41502e",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     },
     {
       "evidenceId": "isic-live-provider",
@@ -1347,7 +1621,11 @@
       "supersedes": [],
       "privacyClass": "public_with_context",
       "approvedForPublicUse": true,
-      "contentHash": "d2a73360561f15930e2b52bbb2d652c8c0d053938492a12f0691a9d98b41502e"
+      "contentHash": "d2a73360561f15930e2b52bbb2d652c8c0d053938492a12f0691a9d98b41502e",
+      "issuer": null,
+      "documentNumber": null,
+      "documentUrl": null,
+      "verifyUrl": null
     }
   ]
 }

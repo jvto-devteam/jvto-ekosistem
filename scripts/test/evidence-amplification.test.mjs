@@ -34,4 +34,23 @@ for (const record of search) {
   assert.ok(record.summary.trim().length > 0, `${record.id}: summary is empty`);
 }
 
+// Document cards read issuer, number and issue date from the registry. They come from
+// credentials.json (joined by file hash) and must match it exactly, never a placeholder.
+{
+  const nib = evidence.find((record) => record.evidenceId === "nib-1102230032918");
+  assert.equal(nib.documentNumber, "1102230032918");
+  assert.equal(nib.issuedAt, "2023-02-11");
+  assert.equal(nib.issuer, "Kementerian Investasi / BKPM Indonesia");
+  const labels = (await read("evidence-registry.output.json")).labels;
+  for (const key of ["issuer", "number", "issued", "hash", "openDocument", "verifyIndependently", "historical", "reviewed"]) {
+    assert.ok(typeof labels?.[key] === "string" && labels[key].trim(), `card label ${key} must come from governance.json`);
+  }
+  assert.equal(nib.documentUrl, "/legal/NIB-1102230032918.pdf");
+  assert.ok(nib.verifyUrl.startsWith("https://ahu.go.id/"), "NIB verify link must be the AHU registry");
+  for (const record of evidence) {
+    for (const key of ["issuer", "documentNumber", "documentUrl", "verifyUrl"]) assert.ok(key in record, `${record.evidenceId}: ${key} missing`);
+    if (record.documentUrl) assert.ok(["https://", "http://", "/"].some((p) => record.documentUrl.startsWith(p)), `${record.evidenceId}: documentUrl is not a link`);
+  }
+}
+
 console.log(`evidence-amplification tests passed (${evidence.length} evidence records, ${claims.length} claims, ${search.length} search records)`);
