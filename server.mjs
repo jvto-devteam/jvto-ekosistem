@@ -98,7 +98,8 @@ const PUBLIC_FILE_ALLOWLIST = [
   /^5-experience-engine\/json-ld\/pages\/[A-Za-z0-9._-]+\.schema-output\.json$/,
   /^5-experience-engine\/knowledge-feed\/tour-spine-faq\.feed-output\.json$/,
   /^5-experience-engine\/partner-feed\/google-things-to-do\.feed-output\.json$/,
-  /^5-experience-engine\/evidence-amplification\/(evidence-registry|claim-registry)\.output\.json$/
+  // Public projections only: the full registries keep internal-only records and source paths.
+  /^5-experience-engine\/evidence-amplification\/(evidence-registry|claim-registry)\.public\.output\.json$/
 ];
 
 function isPublicFile(relativePath) {

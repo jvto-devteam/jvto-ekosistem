@@ -43,4 +43,28 @@ for (const file of files) {
   assert.deepEqual(built.touristTripNode.touristType, pkg.audienceFit.map((entry) => entry.label), `${file}: JSON-LD and visible source must match`);
 }
 
+// The Ijen permit needs a printed passport copy: every Ijen route says so in its preparation
+// (the product API reads travelerRequirements from here), and no non-Ijen route does.
+for (const file of files) {
+  const pkg = JSON.parse(await readFile(path.join(DIR, file), "utf8"));
+  const prep = JSON.stringify(pkg.audienceFit.map((entry) => entry.preparationNeeded));
+  assert.equal(/passport copy for the Ijen permit/.test(prep), pkg.health_requirements?.includes_ijen === true, `${file}: passport line iff Ijen`);
+}
+
+// The PDP fitness card is picked from tour-detail-copy.json by physicalDifficulty alone
+// (TourDetail.tsx). A level whose sentence names Ijen or the physician must never be the
+// level of a non-Ijen trip (review finding 2026-11-09).
+{
+  const copy = JSON.parse(await readFile("1-knowledge-and-evidence-core/tours/tour-detail-copy.json", "utf8"));
+  let checked = 0;
+  for (const file of files) {
+    const pkg = JSON.parse(await readFile(path.join(DIR, file), "utf8"));
+    if (pkg.health_requirements?.includes_ijen === true) continue;
+    const sentence = copy.fitness?.[String(pkg.physicalDifficulty ?? "").toLowerCase()] ?? "";
+    assert.doesNotMatch(sentence, /ijen|physician|screen/i, `${file}: non-Ijen trip would print an Ijen/medical fitness line`);
+    checked += 1;
+  }
+  assert.ok(checked >= 4, `expected >=4 non-Ijen products, got ${checked}`);
+}
+
 console.log(`audience-fit tests passed (${files.length} products)`);

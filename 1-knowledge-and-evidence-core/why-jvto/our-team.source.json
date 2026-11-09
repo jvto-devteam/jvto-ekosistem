@@ -13,7 +13,10 @@
     "status": "published",
     "owner": "company",
     "lastReviewed": "2026-11-09",
-    "evidenceDocumentSlugs": ["hpwki-approval", "sprin-polpar"],
+    "evidenceDocumentSlugs": [
+      "hpwki-approval",
+      "sprin-polpar"
+    ],
     "schemaTypes": [
       "WebPage"
     ],
@@ -381,6 +384,10 @@
           "kta": "KTA-holding",
           "ktaValueTemplate": "{count} registered",
           "lastReviewed": "Last reviewed"
+        },
+        "crewCard": {
+          "namedInReviewsAt": "Named in reviews at",
+          "trainingSuffix": "training"
         }
       }
     }

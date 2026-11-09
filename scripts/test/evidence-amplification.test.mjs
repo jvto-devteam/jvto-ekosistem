@@ -53,4 +53,19 @@ for (const record of search) {
   }
 }
 
+// Public projections served on /api/file: no record that is not approved for public use,
+// no sourceRef (internal wiki/raw paths), no prohibited-wording lists.
+{
+  const pub = await read("evidence-registry.public.output.json");
+  assert.ok(pub.records.length > 0 && pub.records.length < evidence.length, "public evidence projection filters records");
+  for (const r of pub.records) {
+    assert.equal(r.approvedForPublicUse, true, `${r.evidenceId}: not approved for public use`);
+    assert.notEqual(r.publicDisposition, "internal_only_privacy", `${r.evidenceId}: internal-only record`);
+    assert.ok(!("sourceRef" in r), `${r.evidenceId}: sourceRef leaks an internal path`);
+  }
+  assert.ok(!JSON.stringify(pub).includes("surat-sehat-sample"), "the personal-data sample stays internal");
+  const pubClaims = await read("claim-registry.public.output.json");
+  assert.ok(!JSON.stringify(pubClaims).includes("prohibitedWording"), "prohibited-wording lists stay internal");
+}
+
 console.log(`evidence-amplification tests passed (${evidence.length} evidence records, ${claims.length} claims, ${search.length} search records)`);

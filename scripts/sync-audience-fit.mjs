@@ -122,7 +122,12 @@ function buildAudienceFit(pkg, sourceRef) {
       "accessibility",
       "JVTO coordinates the screening before the climb; the physician makes the clinical assessment.",
       [pkg.health_requirements?.requirement_summary || "Ijen health screening is included before the climb."],
-      ["Share relevant health information with the medical professional and follow the resulting guidance."],
+      // Passport line: the Ijen permit requirement the Bali contracts' travelerRequirements already state;
+      // it applies to the Ijen permit, so every Ijen route carries it (review finding 2026-11-09).
+      [
+        "Share relevant health information with the medical professional and follow the resulting guidance.",
+        "Bring a printed passport copy for the Ijen permit.",
+      ],
       [sourceRef, REF.health],
     ));
   }

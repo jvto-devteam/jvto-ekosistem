@@ -336,5 +336,18 @@ const outputs = {
   "external-profile-copy.output.json": externalProfiles,
   "baseline-inventory.output.json": baseline,
 };
+// Public projections: the only registry files served on /api/file (server.mjs). The full
+// registries keep every record, including internal-only ones and their wiki/raw source paths;
+// the public files drop records not approved for public use, their sourceRef, and the
+// prohibited-wording lists (a machine reader could lift "incorporated in 2016" out of context).
+// Review finding 2026-11-09.
+const publicEvidence = evidenceRecords
+  .filter((record) => record.approvedForPublicUse === true && record.publicDisposition !== "internal_only_privacy")
+  .map(({ sourceRef, ...rest }) => rest);
+outputs["evidence-registry.public.output.json"] = { ...outputs["evidence-registry.output.json"], records: publicEvidence };
+outputs["claim-registry.public.output.json"] = {
+  ...outputs["claim-registry.output.json"],
+  records: claimRecords.map(({ prohibitedWording, ...rest }) => rest),
+};
 for (const [name, value] of Object.entries(outputs)) await writeFile(path.join(OUT, name), `${JSON.stringify(value, null, 2)}\n`);
 console.log(JSON.stringify({ outputDir: path.relative(ROOT, OUT), counts: baseline, outputHash: sha(JSON.stringify(outputs)) }, null, 2));
