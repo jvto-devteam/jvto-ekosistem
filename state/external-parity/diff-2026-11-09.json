@@ -14,10 +14,6 @@
     "google-business-profile": {
       "url": "https://www.google.com/maps?cid=1266403973589689021",
       "status": "observed",
-      "httpProbe": {
-        "status": 200,
-        "at": "2026-11-09T14:16:28.898Z"
-      },
       "inSameAs": true,
       "notObserved": [
         "business description (not shown on the public About tab)",
@@ -119,10 +115,6 @@
     "trustpilot": {
       "url": "https://www.trustpilot.com/review/javavolcano-touroperator.com",
       "status": "observed",
-      "httpProbe": {
-        "status": 403,
-        "at": "2026-11-09T14:16:29.004Z"
-      },
       "inSameAs": true,
       "notObserved": [
         "legal name field (Trustpilot has none)"
@@ -208,25 +200,20 @@
         {
           "fact": "rating",
           "live": "4.8 / 63",
-          "ssot": "4.7 / 61 (verifiedAt 2026-09-22)",
-          "status": "stale_ssot",
-          "action": "refresh review-platforms.json Trustpilot: 4.8 / 63, verifiedAt 2026-11-09"
+          "ssot": "4.8 / 63 (verifiedAt 2026-11-09)",
+          "status": "match",
+          "action": "none"
         }
       ],
       "counts": {
         "missing": 2,
-        "match": 8,
-        "mismatch": 1,
-        "stale_ssot": 1
+        "match": 9,
+        "mismatch": 1
       }
     },
     "tripadvisor": {
       "url": "https://www.tripadvisor.com/Attraction_Review-g297715-d19983165-Reviews-Java_Volcano_Tour_Operator-Surabaya_East_Java_Java.html",
       "status": "observed",
-      "httpProbe": {
-        "status": 403,
-        "at": "2026-11-09T14:16:29.385Z"
-      },
       "inSameAs": true,
       "notObserved": [
         "legal name",
@@ -316,10 +303,6 @@
     "getyourguide": {
       "url": "https://www.getyourguide.com/java-volcano-tour-operator-s260697/",
       "status": "observed",
-      "httpProbe": {
-        "status": 403,
-        "at": "2026-11-09T14:16:29.567Z"
-      },
       "inSameAs": true,
       "notObserved": [
         "phone",
@@ -393,10 +376,6 @@
     "isic": {
       "url": "https://www.isic.org/discounts/?providerId=259268",
       "status": "not_observable",
-      "httpProbe": {
-        "status": 200,
-        "at": "2026-11-09T14:16:31.296Z"
-      },
       "inSameAs": true,
       "notObserved": [],
       "facts": [
