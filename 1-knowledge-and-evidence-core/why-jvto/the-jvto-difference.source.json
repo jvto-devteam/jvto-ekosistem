@@ -13,13 +13,23 @@
     "status": "published",
     "owner": "company",
     "lastReviewed": "2026-11-09",
-    "evidenceDocumentSlugs": ["sip-dr-ahmad-irwandanu-2026", "sprin-polpar", "hpwki-approval"],
+    "evidenceDocumentSlugs": [
+      "sip-dr-ahmad-irwandanu-2026",
+      "sprin-polpar",
+      "hpwki-approval"
+    ],
     "schemaTypes": [
       "WebPage"
     ],
     "faqKey": "why-jvto-the-jvto-difference",
     "summary": "JVTO manages a private East Java journey as one accountable operating sequence—from pickup and daily handovers through required preparation, changed conditions and final drop-off.",
-    "answerFirst": "The JVTO difference is operational continuity. Instead of asking a foreign traveler to coordinate separate drivers, guides, hotels, permits and destination decisions, JVTO manages the booked journey as one sequence. The responsible company, crew roles, Ijen medical governance, written policies and supporting evidence are published so travelers can inspect who remains accountable at every handover."
+    "answerFirst": "The JVTO difference is operational continuity. Instead of asking a foreign traveler to coordinate separate drivers, guides, hotels, permits and destination decisions, JVTO manages the booked journey as one sequence. The responsible company, crew roles, Ijen medical governance, written policies and supporting evidence are published so travelers can inspect who remains accountable at every handover.",
+    "claimIds": [
+      "OPS-JOURNEY",
+      "OPS-CREW",
+      "OPS-SCREENING",
+      "OPS-VERIFY"
+    ]
   },
   "seo": {
     "title": "The JVTO Difference: End-to-End Journey Accountability",
@@ -51,23 +61,16 @@
       ],
       "sections": [
         {
-          "id": "overview-0",
-          "title": "Overview",
-          "blocks": [
-            {
-              "type": "markdown",
-              "body_md": "Six things that make JVTO operationally different from other East Java volcano tour operators. Each one is backed by a verifiable credential — not marketing language.\n\n---"
-            }
-          ]
-        },
-        {
           "id": "1-police-led-safety-authority-1",
-          "title": "1. Journey Ownership with Documented Operating Authority",
+          "title": "1. A Named Founder with a Documented Police Assignment",
           "blocks": [
             {
               "type": "markdown",
-              "body_md": "JVTO's founder, Bripka Agung Sambuko, is an active Tourist Police (POLPAR) officer for Bondowoso under Sprin/4954/XI/2020, covering the Ijen Crater area. Tourist safety at Ijen is his professional jurisdiction, not a personal interest.\n\nNo other East Java volcano tour operator is led by an active Tourist Police officer.\n\n**Verifiable credential**: SPRIN WAL TRAVEL 2024-02-12 (SHA256: 179b061a…) [image](https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.png) · SPRIN POLPAR (SHA256: 03c8578d…) [image](https://javavolcano-touroperator.com/legal/SPRIN-POLPAR.png) · Press archive + field photos at /verify-jvto/police-safety\n\n*(POLPAR is a police unit designation — it appears here under Police-Led rather than in the Licenses list below.)*\n\n---"
+              "body_md": "Travelers arriving in a country they do not know want to know who stands behind the operator. JVTO's founder, Bripka Agung Sambuko, is a serving Tourist Police (POLPAR) officer at Polres Bondowoso under Sprin/4954/XI/2020, with the Ijen Crater area in his assignment, and he leads JVTO's operations himself.\n\nIn practice that means the person who answers for JVTO also knows how closures, crowd control and escort requests work at Ijen. Police escort for a group is requested through official channels and is never automatic; the police do not operate or guarantee JVTO tours.\n\n**Evidence**: the founder's assignment letter SPRIN POLPAR (SHA-256 03c8578d…), and the Satlantas Polres Bondowoso escort order Sprin/70/II/HUK.6.6./2024 issued for a JVTO group on 12 Feb 2024 (SHA-256 179b061a…), with press coverage and field photos at [the Police & Safety proof page](/verify-jvto/police-safety)."
             }
+          ],
+          "claimIds": [
+            "OPS-POLICE"
           ]
         },
         {
@@ -76,8 +79,13 @@
           "blocks": [
             {
               "type": "markdown",
-              "body_md": "Every JVTO tour runs with a dedicated vehicle, driver, and guide assigned to your group only. No shared groups, no mixed itineraries, no timing compromises because another party needs to be somewhere.\n\nPrivate structure means your schedule runs on your group's pace (within safety limits), your early start is not coordinated around strangers, and safety decisions are made for your group alone. Vehicle allocation scales by group size: MPV for 1–3 guests, Toyota Hiace for 4–9, Hiace plus MPV for 10–11.\n\n---"
+              "body_md": "A shared group runs on the slowest member's timing and the next group's schedule. Every JVTO booking gets its own vehicle and crew: for 1–3 guests one English-speaking driver-guide, for 4–11 guests a driver plus a separate escort guide, with licensed local site guides where a site requires them.\n\nThe vehicle follows group size: an MPV for 1–3 guests, a Toyota Hiace for 4–9, a Hiace plus an MPV for 10–11. Because nobody outside your group is on board, the early start, the pace on the trail and a decision to turn back are made for your group alone.\n\n**Evidence**: crew and vehicle tables in the [Inclusions & Exclusions Policy](/policy/inclusions-exclusions); the guides' HPWKI cards on [/why-jvto/our-team](/why-jvto/our-team)."
             }
+          ],
+          "claimIds": [
+            "C2",
+            "OPS-CREW",
+            "POL-IE-02"
           ]
         },
         {
@@ -86,8 +94,14 @@
           "blocks": [
             {
               "type": "markdown",
-              "body_md": "The price includes private transport for all land sectors (fuel, tolls, parking), accommodation with breakfast for all overnight stays, all entrance tickets and park permits, daily bottled water, Ijen safety gear (gas mask, trekking poles) when Ijen is in the itinerary, a Bromo private 4WD jeep (max 4 guests for comfort and safety) when Bromo is in the itinerary, and a JVTO travel T-shirt.\n\nWhat is included is written on the official tour page and the E-Voucher PDF. What is not included is listed explicitly. The voucher is the binding document — if it is not on the voucher, it is not included.\n\n---"
+              "body_md": "Mid-trip surcharges are a common complaint about volcano tours. JVTO prices the whole sequence in advance: private transport for every land sector (fuel, tolls, parking), hotels with breakfast for each night, entrance tickets and park permits, daily bottled water, the Ijen gas mask, trekking poles and screening when Ijen is on the route, and a private 4WD jeep with up to four guests when Bromo is on the route.\n\nWhat is not included — flights, visas, travel insurance, unlisted meals, tips — is listed just as plainly. The E-Voucher PDF issued after payment is the binding document: if an item is not on it, it is not part of the package.\n\n**Evidence**: [Inclusions & Exclusions Policy, version 5](/policy/inclusions-exclusions)."
             }
+          ],
+          "claimIds": [
+            "C3",
+            "OPS-JOURNEY",
+            "POL-IE-01",
+            "POL-IE-06"
           ]
         },
         {
@@ -96,8 +110,12 @@
           "blocks": [
             {
               "type": "markdown",
-              "body_md": "On itineraries that include Mount Ijen, JVTO coordinates a mandatory health-screening step for every guest before crater entry. This is not a JVTO-imposed formality — it is a regulatory requirement under BBKSDA (East Java Nature Conservation Agency) Surat Edaran SE.35/K2/BIDTEK.1/KSA/1/2024.\n\nJVTO coordinates the health-screening workflow through Dr. Ahmad Irwandanu (SIP-licensed, Kemenkes RI, independently verifiable at satusehat.kemkes.go.id/sdmk). The process issues a BSrE-signed surat sehat (health certificate) required at the crater access gate. Oxygen saturation, blood pressure, heart rate, and respiratory history are recorded. No valid health certificate means no access to the crater zone — that rule is BBKSDA's, not ours.\n\n**Verifiable credential**: BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024 · Dr. Ahmad Irwandanu STR and SIP listing at satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217 · Full protocol at /travel-guide/ijen-health-screening\n\n---"
+              "body_md": "Ijen's crater rim sits at 2,386 m and the ascent starts after midnight, so a guest with an undetected heart or breathing problem is at real risk. On every itinerary that includes Ijen, each guest is screened before the ascent at the hotel or the JVTO office, under SOP IHS-SOP-001 with dr. Ahmad Irwandanu as responsible physician.\n\nOxygen saturation, blood pressure, pulse and respiratory history are recorded, and the result decides whether the guest climbs. The signed health certificate is the document the crater gate asks for under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024. The website explains the process; it does not diagnose anyone.\n\n**Evidence**: dr. Ahmad Irwandanu's practice licence (SIP 503.446/664/DRU/4/430.9.13/2026) and STR listing at [satusehat.kemkes.go.id](https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217); the full protocol at [/travel-guide/ijen-health-screening](/travel-guide/ijen-health-screening)."
             }
+          ],
+          "claimIds": [
+            "OPS-SCREENING",
+            "C4"
           ]
         },
         {
@@ -106,8 +124,13 @@
           "blocks": [
             {
               "type": "markdown",
-              "body_md": "JVTO holds and publishes the following credentials:\n\n- **NIB 1102230032918** — national business registration number (OSS-verifiable)\n- **BBKSDA clearance** — operator permit for Kawah Ijen access\n- **ISIC provider 259268** — UNESCO-endorsed student identity verification\n\nEach credential is listed with verification instructions at /verify-jvto. SHA-256 anchors are on file for key documents.\n\n**Verifiable credential**: /verify-jvto/legal — AHU (Ministry of Law company registry) link for HPWKI, OSS (Indonesia's online business-licensing system) link for NIB, ISIC provider page for student verification\n\n---"
+              "body_md": "A logo can be copied; a registration number can be checked. JVTO publishes each document it relies on — the business and tourism registrations, the Ministry of Law decree for the company, the decree for HPWKI, the Ijen guide association whose cards JVTO's guides carry, and the ISIC provider listing — with its issuer, number and SHA-256 fingerprint, so you can check each one in the OSS and AHU registries yourself.\n\n**Evidence**: the documents and registry links at [/verify-jvto/legal](/verify-jvto/legal)."
             }
+          ],
+          "claimIds": [
+            "OPS-VERIFY",
+            "OPS-IDENTITY",
+            "C5"
           ]
         },
         {
@@ -116,8 +139,12 @@
           "blocks": [
             {
               "type": "markdown",
-              "body_md": "Volcanic conditions, weather, and government closure decisions are outside any operator's control. What is within our control is having a written response plan before departure.\n\nJVTO operates a Plan B framework: documented alternative routes and itinerary substitutions activated when a site closes or conditions change. The closure response protocol is in the Travel Guide before you book — not invented on the day. Guests who review us note that briefings happen before each activity, not at the gate.\n\n**Verifiable credential**: Travel Guide at /travel-guide — Plan B and force-majeure procedures published pre-booking\n\n---"
+              "body_md": "Volcanic activity, weather and government closures decide whether Bromo, Ijen or a canyon is open on your dates. When BBKSDA, the Bromo national park or BNPB closes a site, JVTO follows the closure, contacts you before the day, and offers the written alternatives for that route: another viewpoint, adjusted timing or a replacement destination.\n\nIf an element cannot run at all, the remedy follows the published force-majeure rules rather than a negotiation on the day. Guests in reviews describe the briefing before each activity, not at the gate.\n\n**Evidence**: [/travel-guide/weather-and-closures](/travel-guide/weather-and-closures) and the [Booking, Payment & Cancellation Policy](/policy/booking-payment-cancellation)."
             }
+          ],
+          "claimIds": [
+            "OPS-CONDITIONS",
+            "POL-BPC-11"
           ]
         },
         {
@@ -147,7 +174,11 @@
             "label": "Explore private tours"
           }
         }
-      }
+      },
+      "ledeClaimIds": [
+        "OPS-JOURNEY",
+        "OPS-VERIFY"
+      ]
     }
   },
   "faq": {
@@ -157,20 +188,32 @@
       "items": [
         {
           "question": "Who leads JVTO operations?",
-          "answer": "JVTO is founded and led by Agung Sambuko (Mr. Sam), an active Tourist Police officer in East Java. This shapes the safety mindset across all tours."
+          "answer": "Agung Sambuko (Mr. Sam), the founder, leads operations. He is a serving Tourist Police officer at Polres Bondowoso under Sprin/4954/XI/2020; the assignment letter is published at /verify-jvto/police-safety.",
+          "claimIds": [
+            "OPS-POLICE"
+          ]
         },
         {
           "question": "What does tourist police-led actually mean for my trip?",
-          "answer": "It means safety decisions, timing, and coordination follow a disciplined protocol—not improvisation. Clear boundaries, early adjustments, and honest communication when conditions change."
+          "answer": "It means the founder who answers for your trip knows how Ijen closures, crowd control and escort requests are handled, and his police assignment is documented. It does not mean the police run the tour: escort is requested through official channels and is never automatic.",
+          "claimIds": [
+            "OPS-POLICE"
+          ]
         },
         {
           "question": "Does JVTO guarantee volcano phenomena like blue fire?",
           "answer": "No. Natural phenomena depend on conditions and cannot be guaranteed. What JVTO offers is disciplined planning and honest communication when the situation changes.",
-          "note": "drift-ok: canonical negation — quotes the forbidden phrase in question form; the answer is 'No' (facts-lock compliant)"
+          "note": "drift-ok: canonical negation — quotes the forbidden phrase in question form; the answer is 'No' (facts-lock compliant)",
+          "claimIds": [
+            "OPS-CONDITIONS"
+          ]
         },
         {
           "question": "Where are the binding terms for my booking?",
-          "answer": "Binding terms are in your Official E-Voucher / Invoice (PDF) and the policy pages at /policy. Website content is informational only."
+          "answer": "Binding terms are in your Official E-Voucher / Invoice (PDF) and the policy pages at /policy. Website content is informational only.",
+          "claimIds": [
+            "POL-BPC-06"
+          ]
         }
       ],
       "lastReviewed": "2026-08-07",

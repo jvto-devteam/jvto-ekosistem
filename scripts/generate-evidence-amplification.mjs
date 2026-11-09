@@ -135,6 +135,44 @@ for (const record of evidenceRecords) {
   record.verifyUrl = verifyUrlBySlug.get(record.evidenceId) ?? null;
 }
 
+// Published policy pages are evidence for the policy claims they state
+// (governance.json `policyEvidence`), and the live review profiles carry the
+// public URL a reader opens (governance.json `liveProfiles`, from the
+// organization's sameAs). Without these the records have no link and no card.
+for (const policy of governance.policyEvidence ?? []) {
+  if (recordedEvidenceIds.has(policy.evidenceId)) continue;
+  evidenceRecords.push({
+    evidenceId: policy.evidenceId,
+    claimIds: [],
+    title: policy.title,
+    sourceType: "commercial_policy",
+    sourceRef: policy.documentUrl,
+    issuerOrOwner: policy.issuer,
+    issuedAt: null,
+    reviewedAt: policy.reviewedAt ?? null,
+    validFrom: null,
+    validUntil: null,
+    status: "verified",
+    publicDisposition: "publish_directly",
+    publicSummary: policy.title,
+    supersedes: [],
+    privacyClass: "public",
+    approvedForPublicUse: true,
+    contentHash: sha(JSON.stringify(policy)),
+    issuer: policy.issuer,
+    documentNumber: policy.documentNumber ?? null,
+    documentUrl: policy.documentUrl,
+    verifyUrl: null,
+  });
+  recordedEvidenceIds.add(policy.evidenceId);
+}
+for (const record of evidenceRecords) {
+  const profile = (governance.liveProfiles ?? {})[record.evidenceId];
+  if (!profile) continue;
+  record.title = profile.title;
+  record.verifyUrl = profile.verifyUrl;
+}
+
 const narrativeById = new Map((narrative.claims ?? []).map((claim) => [claim.id, claim]));
 const claimRecords = (trust.claims ?? []).map((claim) => {
   const evidenceIds = [...new Set((claim.evidence ?? []).flatMap((e) => e.proof_ids ?? []))];
@@ -152,6 +190,49 @@ const claimRecords = (trust.claims ?? []).map((claim) => {
     lastVerifiedAt: claim.last_verified,
   };
 });
+
+// Policy claims (narrative-claims POL-*) cite the published policy page that
+// states them; operational claims are authored in governance.json with their
+// evidence. Both sit in the same registry so a page section can carry their ids.
+for (const policy of governance.policyEvidence ?? []) {
+  for (const claim of narrative.claims ?? []) {
+    if (!claim.id.startsWith(policy.narrativePrefix)) continue;
+    claimRecords.push({
+      claimId: claim.id,
+      claimText: claim.core_claim,
+      claimCategory: "commercial-policy",
+      riskLevel: "high",
+      evidenceIds: [policy.evidenceId],
+      approvedWording: claim.core_claim,
+      prohibitedWording: [],
+      applicablePages: [claim.primary_page].filter(Boolean),
+      reviewOwner: "policy",
+      lastVerifiedAt: policy.reviewedAt ?? null,
+    });
+  }
+}
+for (const claim of governance.operationalClaims ?? []) {
+  claimRecords.push({
+    claimId: claim.claimId,
+    claimText: claim.claimText,
+    claimCategory: claim.claimCategory,
+    riskLevel: governance.criticalClaimIds.includes(claim.claimId) ? "critical" : governance.highRiskClaimIds.includes(claim.claimId) ? "high" : "standard",
+    evidenceIds: claim.evidenceIds,
+    approvedWording: claim.claimText,
+    prohibitedWording: governance.prohibitedWording[claim.claimId] ?? [],
+    applicablePages: claim.applicablePages ?? [],
+    reviewOwner: claim.reviewOwner,
+    lastVerifiedAt: claim.lastVerifiedAt,
+  });
+}
+// Back-link: every evidence record lists every claim that cites it.
+const evidenceById = new Map(evidenceRecords.map((record) => [record.evidenceId, record]));
+for (const claim of claimRecords) {
+  for (const id of claim.evidenceIds) {
+    const record = evidenceById.get(id);
+    if (record && !record.claimIds.includes(claim.claimId)) record.claimIds = [...record.claimIds, claim.claimId].sort();
+  }
+}
 
 const productsDir = path.join(ROOT, "2-product-and-commercial-core", "tour-products");
 const productFiles = (await readdir(productsDir)).filter((name) => name.endsWith(".product-contract.json")).sort();
@@ -240,7 +321,17 @@ const baseline = {
 await mkdir(OUT, { recursive: true });
 const outputs = {
   "evidence-registry.output.json": { schema_version: "jvto/output/evidence-registry/v1", labels: governance.documentCardLabels ?? null, records: evidenceRecords },
-  "claim-registry.output.json": { schema_version: "jvto/output/claim-registry/v1", records: claimRecords },
+  "claim-registry.output.json": {
+    schema_version: "jvto/output/claim-registry/v1",
+    travelerQuestions: {
+      heading: governance.travelerQuestionsHeading ?? null,
+      readLabel: governance.travelerQuestionsReadLabel ?? null,
+      hereLabel: governance.travelerQuestionsHereLabel ?? null,
+      routes: governance.travelerQuestionsRoutes ?? [],
+      questions: governance.travelerQuestions ?? [],
+    },
+    records: claimRecords,
+  },
   "search-index.output.json": { schema_version: "jvto/output/search-index/v1", records: searchRecords },
   "external-profile-copy.output.json": externalProfiles,
   "baseline-inventory.output.json": baseline,

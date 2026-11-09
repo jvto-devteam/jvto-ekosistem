@@ -130,7 +130,7 @@ const faqItems = home.faq.payload.items;
 // 899 words in the active non-reviews sections plus FAQ; it must not grow back, and the legitimacy wording
 // (licen*/verif*) was 14 mentions and stays at or below 9.
 {
-  const skipKeys = new Set(["icon", "href", "id", "variant", "anchorId", "photoSlugs", "photoPlacement", "ctaPlatform", "ctaHref", "link", "tier"]);
+  const skipKeys = new Set(["icon", "href", "id", "variant", "anchorId", "photoSlugs", "photoPlacement", "ctaPlatform", "ctaHref", "link", "tier", "claimIds"]);
   const texts = [];
   const walk = (x, key) => {
     if (typeof x === "string") { if (!skipKeys.has(key)) texts.push(x); }
@@ -143,7 +143,8 @@ const faqItems = home.faq.payload.items;
   const all = texts.join(" ");
   const words = all.split(/\s+/).filter(Boolean).length;
   // 2026-10-20: budget 830 -> 850. The 20-word difference is existing section chips, row titles and link labels moved from web code into this source (no new copy).
-  assert.ok(words <= 850, `homepage source text is ${words} words; the budget is 850 (was 899 before the 2026-10-14 trim)`);
+  // 2026-11-09 (S-CORE, plan §3 homepage <= 830 words): back to 830 after the FAQ trim; claimIds are metadata, not counted.
+  assert.ok(words <= 830, `homepage source text is ${words} words; the budget is 830 (was 899 before the 2026-10-14 trim)`);
   const legitimacy = (all.match(/licen[sc]|verif/gi) ?? []).length;
   // 2026-10-20: 9 -> 10, the existing link label "How to Verify Us" moved from web code into this source.
   assert.ok(legitimacy <= 10, `legitimacy wording (licen*/verif*) appears ${legitimacy} times; the budget is 10 (was 14)`);
