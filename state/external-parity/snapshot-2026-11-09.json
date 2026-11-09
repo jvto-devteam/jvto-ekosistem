@@ -1,0 +1,88 @@
+{
+  "schema_version": "jvto/external-parity-snapshot/v1",
+  "capturedAt": "2026-11-09",
+  "capturedBy": "S-EXT session, read-only. Nothing was edited or posted on any platform.",
+  "method": "Plain HTTP fetch first (curl, desktop UA). Trustpilot, TripAdvisor and GetYourGuide answer bots with HTTP 403, so their public pages were read in a real browser tab (page text only, no login, no form). Google Maps was read the same way; the browser happened to be signed in as the profile owner, so only fields any visitor sees are recorded here (owner-only counters such as profile views are left out). ISIC returned a page shell with no provider content in both curl and the browser.",
+  "channels": {
+    "google-business-profile": {
+      "url": "https://www.google.com/maps?cid=1266403973589689021",
+      "status": "observed",
+      "fields": {
+        "displayName": "Java Volcano Tour Operator",
+        "category": "Tour operator",
+        "address": "Jl. Khairil Anwar No.102 A, Badean, Kec. Bondowoso, Kabupaten Bondowoso, Jawa Timur 68214",
+        "phone": "0822-4478-8833",
+        "website": "javavolcano-touroperator.com",
+        "hours": "Opens 8.00 am",
+        "rating": 4.9,
+        "reviewCount": 200,
+        "location": "Bondowoso"
+      },
+      "texts": {
+        "ownerPost_2026-10-19": "FOUNDED BY BONDOWOSO TOURIST POLICE OFFICER & HPWKI GUIDES PT Java Volcano Rendezvous (NIB/TDUP 1102230032918) was founded by Bripka Agung Sambuko (Mr. Sam), an active Bondowoso Tourist Police officer (Polisi Pariwisata Polres Bondowoso) and Supervisory Board member of HPWKI (Himpunan Pramuwisata Khusus Kawah Ijen). Enjoy verified local authority, ethical sulfur-miner engagement, and 4.9-star rated service across 271+ reviews.",
+        "ownerPostLink": "https://javavolcano-touroperator.com/about?utm_source=google&utm_medium=gbp_post&utm_campaign=police_officer_founder_2026"
+      },
+      "notObserved": ["business description (not shown on the public About tab)", "email"]
+    },
+    "trustpilot": {
+      "url": "https://www.trustpilot.com/review/javavolcano-touroperator.com",
+      "status": "observed",
+      "fields": {
+        "displayName": "Java Volcano Tour Operator",
+        "claimed": "Claimed profile, Nov 2023",
+        "categories": ["Tour Operator", "Transportation Escort Service", "Tour Agency", "Transportation Service"],
+        "address": "Jl. Khairil Anwar No.102 A, Badean, Kec. Bondowoso, 68214, Bondowoso, Indonesia",
+        "phone": "+6282244788833",
+        "email": "hello@javavolcano-touroperator.com",
+        "website": "javavolcano-touroperator.com",
+        "rating": 4.8,
+        "reviewCount": 63,
+        "location": "Bondowoso"
+      },
+      "texts": {
+        "companyDescription": "In the chaotic and often unregulated world of adventure tourism, Java Volcano Tour Operator (JVTO) stands as a singular anomaly in East Java. We are not just a travel agency; we are the region's only expedition specialist founded and led by an active Tourist Police officer, Mr. Agung (\"Mr. Sam\") Sambuko. This unique lineage defines everything we do. While other operators compete on rock-bottom prices, JVTO competes on peace of mind. Born from Mr. Sam's years of experience protecting tourists and witnessing the gaps in local safety standards, JVTO was built to bridge the divide between wild, raw adventure and professional, verified security. When you book with us, you aren't just hiring a driver; you are engaging a team that operates with the discipline and logistical oversight of a security operation, backed by official government licensing (NIB 1102230032918). But safety is just the foundation; connection is the experience. We believe that a tour is only as good as the person leading it. That is why we don't use random freelancers. Our team consists of local legends like Gufron, who doubles as a professional photographer for your memories; Rendi, our technical specialist for the arduous Ijen crater descent; and Pras, a driver whose safety record is as impeccable as his English. At JVTO, we trade in radical transparency. We will never promise you the \"Blue Fire\" if nature decides otherwise, nor will we hit you with hidden fees halfway up a mountain. We promise you a private, seamless, and deeply personal journey through the fires of Ijen and the mists of Bromo, knowing that behind every breathtaking moment is a rigorous infrastructure of safety watching your back. This is East Java, verified."
+      },
+      "notObserved": ["legal name field (Trustpilot has none)"]
+    },
+    "tripadvisor": {
+      "url": "https://www.tripadvisor.com/Attraction_Review-g297715-d19983165-Reviews-Java_Volcano_Tour_Operator-Surabaya_East_Java_Java.html",
+      "status": "observed",
+      "fields": {
+        "displayName": "Java Volcano Tour Operator",
+        "categories": ["Multi-day Tours", "4WD, ATV & Off-Road Tours", "Hiking & Camping Tours", "Private Tours", "Nature & Wildlife Tours", "Day Trips"],
+        "location": "Surabaya, Indonesia",
+        "listingGeo": "Things to Do in Surabaya (#21 of 146 Outdoor Activities in Surabaya)",
+        "hours": "12:00 AM - 11:30 PM",
+        "rating": 5.0,
+        "reviewCount": 21
+      },
+      "texts": {
+        "about": "We are Specializes In Custom Tour Packages. The Tour Itineraries And Activities That We Arrange Are As Unique As Our Guests. We Cater To Your Personal Needs And Strive To Provide An Individualized Experience To Each Destinations. we can put together a Mainstream Package and alternative tour to match your budget, lifestyle and personal interests."
+      },
+      "notObserved": ["legal name", "NIB", "street address", "phone", "email (behind the Contact button)"]
+    },
+    "getyourguide": {
+      "url": "https://www.getyourguide.com/java-volcano-tour-operator-s260697/",
+      "status": "observed",
+      "fields": {
+        "displayName": "Java Volcano Tour Operator",
+        "legalName": "PT. Java Volcano Rendezvous",
+        "address": "Jl. Khairil Anwar No. 102 A, 68214 Bondowoso, Jawa Timur, Indonesia",
+        "registrationNumber": "1102230032918",
+        "managingDirector": "Agung Sambuko",
+        "location": "Bondowoso"
+      },
+      "texts": {
+        "about": "Java Volcano Tour Operator (JVTO), operated by PT Java Volcano Rendezvous, is a registered Indonesian tour operator based in Bondowoso, East Java, with roots in local tourism dating back to 2015. We specialize in private, guided tours to East Java's most iconic destinations, including Mount Bromo, Kawah Ijen, Tumpak Sewu Waterfall, and Madakaripura Waterfall. Our tours depart from Surabaya or Bali, offering carefully organized journeys through the region's spectacular volcanic landscapes, waterfalls, and natural attractions. Founded by an active Indonesian Tourist Police officer, JVTO places strong emphasis on operational safety, responsible tourism, transparent booking conditions, and professional local service. We operate exclusively private tours with dedicated transportation, experienced drivers, and knowledgeable local guides. Our team coordinates accommodation, entrance arrangements, and applicable safety requirements, and itinerary adjustments when weather or volcanic conditions affect access. Combining years of local experience with structured operational procedures, JVTO is committed to delivering authentic, well-organized, and personalized travel experiences across East Java. We prioritize guest comfort, clear communication, reliable service, and respect for local communities, providing travelers with a professional and trustworthy way to explore Indonesia's extraordinary volcanic destinations."
+      },
+      "notObserved": ["phone", "email (GetYourGuide routes contact through its own Customer Care)", "rating on the supplier page"]
+    },
+    "isic": {
+      "url": "https://www.isic.org/discounts/?providerId=259268",
+      "status": "not_observable",
+      "reason": "curl HTTP 200 and the browser both return the ISIC page shell with no provider content (248 characters of navigation text, no occurrence of 'Java Volcano'). The listing may be rendered only inside the ISIC app or for a selected country. Nothing to diff; the draft is still produced so the owner can paste it when the provider record is opened.",
+      "fields": {},
+      "texts": {}
+    }
+  }
+}
