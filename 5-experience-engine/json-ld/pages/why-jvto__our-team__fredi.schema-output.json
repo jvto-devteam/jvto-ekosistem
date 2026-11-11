@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-09T16:00:01.377Z",
+  "generated_at": "2026-11-11T07:38:34.266Z",
   "route": "/why-jvto/our-team/fredi",
   "domain": "why-jvto",
   "slug": "our-team/fredi",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 200,
+          "reviewCount": 201,
           "bestRating": 5
         },
         "sameAs": [
@@ -560,7 +560,27 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 31
+          "userInteractionCount": 32
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/370#crew-fredi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/370",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Syaira Azira Binti Che Rus"
+        },
+        "datePublished": "2026-11-11",
+        "reviewBody": "EPIC! SPECTACULAR! MAGNIFICENT!\n\nWe truly cannot say enough good things about our spectacular experience with the JVTO team! From start to finish, the weather was completely on our side, making the trip even more unforgettable.\n\nJuan & Fredi are incredibly kind and thoughtful people, they prioritize our safety above everything else. Fredi is a superb driver with top-notch skills behind the wheel! Juan was the perfect guide - he gave us the space to create our own memories while always keeping a watchful eye on our well-being. He speaks excellent English, and we truly hope to see his career as a tour guide flourish.\n\nThey are simply the best!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         }
       },
       {

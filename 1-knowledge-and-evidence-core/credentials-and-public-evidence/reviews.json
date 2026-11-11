@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 370,
-  "lastSynced": "2026-11-08",
+  "nextId": 371,
+  "lastSynced": "2026-11-11",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -7686,6 +7686,22 @@
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
+    },
+    {
+      "id": 370,
+      "platform": "Google",
+      "customerName": "Syaira Azira Binti Che Rus",
+      "date": "2026-11-11",
+      "star": 5,
+      "review": "EPIC! SPECTACULAR! MAGNIFICENT!\n\nWe truly cannot say enough good things about our spectacular experience with the JVTO team! From start to finish, the weather was completely on our side, making the trip even more unforgettable.\n\nJuan & Fredi are incredibly kind and thoughtful people, they prioritize our safety above everything else. Fredi is a superb driver with top-notch skills behind the wheel! Juan was the perfect guide - he gave us the space to create our own memories while always keeping a watchful eye on our well-being. He speaks excellent English, and we truly hope to see his career as a tour guide flourish.\n\nThey are simply the best!",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT210V05EQmlUMmRhWnkxTmVuVlJPVk5FUnkxYVMzYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnafHnjTWa3J-gOey4tBUqJ2nELy9Bg9Hw-xhjSsCWu9V7FbGsIg82X7dkBjyWLLNj8jjX3Qw",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "fredi"
+      ]
     }
   ]
 }
