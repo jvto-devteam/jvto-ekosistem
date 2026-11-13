@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-11T07:38:34.266Z",
+  "generated_at": "2026-11-13T07:43:28.836Z",
   "route": "/why-jvto/our-team/fredi",
   "domain": "why-jvto",
   "slug": "our-team/fredi",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 201,
+          "reviewCount": 202,
           "bestRating": 5
         },
         "sameAs": [
@@ -560,7 +560,31 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 32
+          "userInteractionCount": 33
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/371#crew-fredi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/371",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "shane barry"
+        },
+        "datePublished": "2026-11-12",
+        "reviewBody": "We had the most amazing trip and loved every minute of it! A huge thank you to the incredible team, especially our tour guide Gufron and our driver Freddy, who both went above and beyond to make our experience so special.\n\nWe did the 3-day, 2-night tour and what an experience it was! The views were absolutely incredible, and the whole trip was unforgettable.\n\nGufron and Freddy were both incredibly patient, attentive and accommodating, always making sure all our needs were met. We had quite a long journey  as we were travelling from Bali, but they regularly checked that we were comfortable and happy, and were always more than willing to stop along the way whenever we needed, whether it was for a shop, restaurant or anything else. We also had great fun along the journey, sharing plenty of laughs 🩷\n\nGufron was a fantastic guide throughout the trip. He was always helpful, supportive and attentive during all the activities, particularly when I needed a bit of extra assistance during the hike. He also spoke excellent English and did a brilliant job of explaining each activity, sharing interesting background information about the volcanoes and making sure we understood everything along the way. He also took some amazing photos of us, capturing memories that we’ll treasure for a long time.\n\nThe organisation of the tour was exceptional from start to finish. Even the little details were thought through so well. Having a porter meet us at the boat and take us directly to our taxi driver made the whole transfer process so much smoother and stress-free.\n\nThe food was lovely, the accommodation was great and the entire experience was organised brilliantly.\n\nWe honestly couldn’t have asked for a better team. Gufron and Freddy made an already incredible trip even more special. We would highly recommend this tour to anyone, and if you’re lucky enough to have Gufron and Freddy looking after you, you’re in for a fantastic experience!🩷🩷",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfejSLx375_hRNtsBSkzQY4TztNJvo-p0GBv09Tda5RzdmHWB2VLfBpJ2FjebUzk9ITGk3HGH6WacETnOySptar4q4QqaXQKaw_-Zi3iKYCluQX_iBYsrRhiAJOFgzHixOqce1ysDQF_AE=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         }
       },
       {
