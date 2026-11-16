@@ -100,15 +100,16 @@
         {
           "fact": "rating",
           "live": "4.9 / 200",
-          "ssot": "4.9 / 200 (verifiedAt 2026-11-08)",
-          "status": "match",
-          "action": "none"
+          "ssot": "4.9 / 203 (verifiedAt 2026-11-15)",
+          "status": "stale_ssot",
+          "action": "refresh review-platforms.json Google Maps: 4.9 / 200, verifiedAt 2026-11-09 (or let the daily Google sync do it)"
         }
       ],
       "counts": {
-        "match": 10,
+        "match": 9,
         "mismatch": 1,
-        "missing": 1
+        "missing": 1,
+        "stale_ssot": 1
       }
     },
     "trustpilot": {

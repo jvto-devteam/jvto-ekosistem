@@ -14,7 +14,7 @@ const BUDGETS = {
   "home.schema-output.json": 13600, // raised 2026-10-22 from 12200 on purpose: contactPoint, and each of the 17 catalogue items carries its duration as a Product property (measured 12946, +5%)
   "why-jvto__our-team.schema-output.json": 10400, // 8700 -> 10400 on purpose 2026-10-23: page layer + hashed document citations (measured 9903, +5%)
   "why-jvto__our-team__anjas.schema-output.json": 17900, // 16400 -> 17900 on purpose 2026-11-09: new synced guest reviews naming Anjas plus the operational profile (measured 17046, +5%); 15400 -> 16400 on purpose 2026-10-22: each guest review is a Review node that names the Person (itemReviewed) instead of nesting under Person.review (measured 15625, +5%)
-  "why-jvto__our-team__fredi.schema-output.json": 40800, // raised 2026-10-22: reviews name their Person (itemReviewed) instead of nesting under Person.review
+  "why-jvto__our-team__fredi.schema-output.json": 45800, // 40800 -> 45800 on purpose 2026-11-16: Google review sync grew it to 43611 (measured, +5%); raised 2026-10-22: reviews name their Person (itemReviewed) instead of nesting under Person.review
   "travel-guide__ijen-health-screening.schema-output.json": 13300, // raised 2026-10-22: the page cites the hashed documents it talks about (SIP, SE.1658, printed health certificate)
   // Tour pages: measured 2026-10-22 after the per-person unit price joined every Offer (+~1.3 KB), +5% headroom, rounded up to 100 B.
   "tours__from-bali__bromo-ijen-3d2n.schema-output.json": 21800, // 19600 -> 21800 on purpose 2026-10-23: page layer + hashed document citations (measured 20718, +5%)
