@@ -20,6 +20,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history so scripts/lib/generated-at.mjs can pin the render stamp
+          # to the newest source commit instead of the wall clock.
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4

@@ -17,3 +17,6 @@ tmp-live-audit/
 
 # jvto-web checked out here by verify-evidence-hashes.yml (see that workflow)
 .jvto-web/
+
+# Audit output is evidence for one run; regenerate with npm run check:data-hygiene --write
+state/audits/

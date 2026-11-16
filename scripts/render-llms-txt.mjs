@@ -2,6 +2,7 @@
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { requireSha256 } from "./lib/sha256.mjs";
+import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 
 const ROOT = process.cwd();
 const FEED_PATH = "5-experience-engine/knowledge-feed/public-web-content.feed-output.json";
@@ -195,7 +196,7 @@ async function main() {
       readJson(SCREENING_WORKFLOW_PATH),
     ]);
   const records = feed.records ?? feed;
-  const compiledAt = new Date().toISOString();
+  const compiledAt = resolveGeneratedAt(ROOT);
 
   const selected = PRIORITY_ROUTES
     .map((route) => records.find((record) => record.route === route || record.route.startsWith(route)))

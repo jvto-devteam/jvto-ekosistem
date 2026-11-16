@@ -5,6 +5,7 @@ import { composeGraph } from "./lib/schema-contract.mjs";
 import { buildLeanOrganizationReference } from "./lib/build-organization.mjs";
 import { buildTouristTripOfferNodes, buildTourWebPageNode } from "./lib/build-tourist-trip.mjs";
 import { loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
+import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 
 const PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
 const DESTINATIONS_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
@@ -63,8 +64,10 @@ function routeToOutputBase(route) {
   return route.split("/").filter(Boolean).join("__");
 }
 
-export async function generateTouristTripSchemaOutputs({ archiveRoot = process.cwd() } = {}) {
-  const generatedAt = new Date().toISOString();
+export async function generateTouristTripSchemaOutputs({
+  archiveRoot = process.cwd(),
+  generatedAt = resolveGeneratedAt(archiveRoot),
+} = {}) {
   const files = await listProductContracts(archiveRoot);
   const destinationSlugs = await listDestinationSlugs(archiveRoot);
   const ledger = await loadEvidenceLedger(archiveRoot);

@@ -13,9 +13,10 @@ import {
   isValidStar,
   promoteFirstPlatformPublisher,
 } from "./lib/review-schema/build-review-nodes.mjs";
+import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 
 const ROOT = process.cwd();
-const GENERATED_AT = new Date().toISOString();
+const GENERATED_AT = resolveGeneratedAt(ROOT);
 const REVIEWS_SOURCE_PATH =
   "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json";
 const PEOPLE_SOURCE_PATH = "1-knowledge-and-evidence-core/people-and-crew/people.json";

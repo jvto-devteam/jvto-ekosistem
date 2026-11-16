@@ -14,6 +14,8 @@
     "test:evidence-amplification": "node scripts/test/evidence-amplification.test.mjs",
     "render:llms": "node scripts/render-llms-txt.mjs",
     "reconcile:facts": "node scripts/reconcile-facts.mjs",
+    "check:data-hygiene": "node scripts/audit-data-hygiene.mjs",
+    "check:determinism": "node scripts/check-render-determinism.mjs",
     "verify:live-parity": "node scripts/verify-live-parity.mjs",
     "validate:schema": "node scripts/validate-schema.mjs",
     "sync:booking": "node scripts/sync-booking-data.mjs",

@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 
 const ROOT = process.cwd();
+const GENERATED_AT = resolveGeneratedAt(ROOT);
 const OUT = path.join(ROOT, "5-experience-engine", "evidence-amplification");
 const readJson = async (relative) => JSON.parse(await readFile(path.join(ROOT, relative), "utf8"));
 const sha = (value) => createHash("sha256").update(value).digest("hex");
@@ -281,7 +283,7 @@ const organization = await readJson("1-knowledge-and-evidence-core/organization-
 const org = organization.organization ?? organization;
 const externalProfiles = {
   schema_version: "jvto/output/external-profile-copy/v1",
-  generatedAt: new Date().toISOString(),
+  generatedAt: GENERATED_AT,
   sourceOfTruth: [
     "1-knowledge-and-evidence-core/organization-identity/organization.json",
     "1-knowledge-and-evidence-core/credentials-and-public-evidence/trust-claims.json",
@@ -302,7 +304,7 @@ const externalProfiles = {
 
 const baseline = {
   schema_version: "jvto/output/evidence-baseline/v1",
-  generatedAt: new Date().toISOString(),
+  generatedAt: GENERATED_AT,
   sourcePageCount: (routeIndex.routes ?? []).filter((r) => r.websiteOutput).length,
   productCount: products.length,
   evidenceAssetCount: evidenceRecords.length,

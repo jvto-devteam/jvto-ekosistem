@@ -1,0 +1,48 @@
+name: Data hygiene
+
+# Two gates for the "which file is authoritative?" problem:
+#   - the audit reports unclassified data, stale doc references, duplicate
+#     copies, generated-vs-manifest drift and clock leakage in generated output;
+#   - the determinism check renders twice and fails if any output byte moves.
+#
+# The audit is advisory until state/data-lifecycle.json covers every core data
+# file (phase 3 of the cleanup); the determinism check is blocking because it
+# guards the property that made daily syncs unreadable.
+
+on:
+  pull_request:
+    paths:
+      - "1-knowledge-and-evidence-core/**"
+      - "2-product-and-commercial-core/**"
+      - "3-booking-and-journey-core/**"
+      - "4-operations-core/**"
+      - "5-experience-engine/**"
+      - "docs/**"
+      - "schemas/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/data-hygiene.yml"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history: scripts/lib/generated-at.mjs derives the stamp from the
+          # newest commit touching the source cores, so a shallow clone would
+          # produce a different (but still stable) value than a developer's.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Audit data hygiene (advisory)
+        continue-on-error: true
+        run: node scripts/audit-data-hygiene.mjs
+
+      - name: Render twice, expect identical bytes (blocking)
+        run: node scripts/check-render-determinism.mjs

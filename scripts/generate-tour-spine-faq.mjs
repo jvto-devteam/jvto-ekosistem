@@ -18,6 +18,7 @@
 // build failure, not a silently degraded answer.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 import { fileURLToPath } from "node:url";
 
 const SOURCE_PATH =
@@ -446,7 +447,8 @@ async function defaultWriteJson(archiveRoot, relativePath, value) {
 
 export async function generateTourSpineFaq({
   archiveRoot = process.cwd(),
-  now = () => new Date(),
+  // Deterministic by default; tests still inject their own `now`.
+  now = () => new Date(resolveGeneratedAt(archiveRoot)),
   readJson = defaultReadJson,
   writeJson = defaultWriteJson,
 } = {}) {

@@ -16,9 +16,12 @@ import { buildPoliceAuthorityNode, policeAuthorityReference } from "./lib/build-
 import { generateTouristTripSchemaOutputs } from "./generate-tourist-trip-schema.mjs";
 import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
 import { normalizeFaqForOutput } from "./lib/faq-items.mjs";
+import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 
 const ROOT = process.cwd();
-const GENERATED_AT = new Date().toISOString();
+// Deterministic stamp: a render that changes no source changes no output. See
+// scripts/lib/generated-at.mjs for the precedence and why the clock is not used.
+const GENERATED_AT = resolveGeneratedAt(ROOT);
 const SOURCE_DIRS = [
   "1-knowledge-and-evidence-core/travel-guide",
   "1-knowledge-and-evidence-core/why-jvto",
