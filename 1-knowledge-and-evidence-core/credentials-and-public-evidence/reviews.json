@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 373,
-  "lastSynced": "2026-11-15",
+  "nextId": 374,
+  "lastSynced": "2026-11-16",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -7752,6 +7752,50 @@
       "photos": null,
       "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT25oRGFTMTJUalpsUkhaM2VISjBiVEZZY0ZSa1VXYxAB",
       "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqkBOfgTdP4fc8x0BbIyarpLEKQ4kOiSFiflyqBdTRy6NuoKWKPVY0a9-dQCGQkdom1yxY_r",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": []
+    },
+    {
+      "id": 373,
+      "platform": "Google",
+      "customerName": "Huong Duong",
+      "date": "2026-11-15",
+      "star": 5,
+      "review": "The trip was great, and the service was amazing with reasonable price. Highly recommend.",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-11-16T07:49:02.043Z",
+        "count": 3,
+        "items": [
+          {
+            "id": "AbFvOqnZWCYUHL17ajXoQGgR0L7o3cgK0UyX8MnmzKoig921GiX25upK6O9-DM_mSxZm5JqhmjNTkg-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeXZKArcr0My3iGcSBLqyeYqDRas2M4czHU1Gbaokne5dp_98eTlNDhj2KD_bVuMFvmgcGXUiG0TXhpnTNXZ2bUE1ycxSz4-Tpv7XJ7KvzIoZNWJir66QTWr2ZxD9ywNc9RgWWH3yjPHdqV=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnZWCYUHL17ajXoQGgR0L7o3cgK0UyX8MnmzKoig921GiX25upK6O9-DM_mSxZm5JqhmjNTkg-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdNranasdGpXA1BknHI16t-zOr80IV1WUHbWEb4mbcPV7RHUZmuUN8O8oonLNeMOd9nnjwYLIGWW6koCBkrElh_NkUB8U_ojs8PCsch7H3DycWQwH73nVvSvQRE8tC5zuYr41uRniPYkLSd=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqnZWCYUHL17ajXoQGgR0L7o3cgK0UyX8MnmzKoig921GiX25upK6O9-DM_mSxZm5JqhmjNTkg-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLccGA6btwl0uk56NfMB6Wcs359GIqsQen7c4YmLxyKozl0otuQqy-lAgQpafYzKVhDRyLV4l3cJmniA_BhRgopn0mmkgZKTfieghRowXA45UheierfsyfFSlkGlJvJGEQ_QHpJeLKJ70P8=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT25WbWFFdEJkVTVuTTNSVFpYSkZibTQzWjBOdFIwRRAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnZWCYUHL17ajXoQGgR0L7o3cgK0UyX8MnmzKoig921GiX25upK6O9-DM_mSxZm5JqhmjNTkg",
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
