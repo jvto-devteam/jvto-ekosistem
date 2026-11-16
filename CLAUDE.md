@@ -1,7 +1,3 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 # jvto-ekosistem
 
 JVTO's source-of-truth data workspace. Not a user-facing app: it holds versioned
@@ -41,6 +37,9 @@ adds or drops a CMS route fails the deploy until that number is updated.
 `5-experience-engine` (generated outputs only — never a competing source of truth).
 `archive/` holds raw upstream snapshots that syncs diff against.
 `schemas/` holds JSON Schemas + templates for the domain record shapes.
+`docs/` holds dated audits and decision reports (historical).
+`state/` holds `goals.json`, `PLAN.md`, `handoff-*.md` and `qa/` evidence.
+`public/` holds `llms.txt` and `uploads/`.
 
 **Render pipeline.** `scripts/render-web-content-sources.mjs` reads
 `*.source.json` from the eleven `SOURCE_DIRS` under core 1, composes JSON-LD
@@ -173,7 +172,7 @@ from the merged sources. A merge from `main` typically conflicts in 200+
   term is a regression. A grep that does not make this distinction reports false
   positives; `scripts/test/trust-claims-integrity.test.mjs` encodes the
   correct check.
-- **Ijen health screening is mandatory for every guest** (retired 2026-07-06).
+- **Ijen health screening is mandatory for every guest** (conditional framing retired 2026-07-06).
   No "when required", "where applicable", or "if thresholds apply" framing.
   The one legitimate exception is
   `4-operations-core/trip-readiness/readiness-signals.json`, which distinguishes
