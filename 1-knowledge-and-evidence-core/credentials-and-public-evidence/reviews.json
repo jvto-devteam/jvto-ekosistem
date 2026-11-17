@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 374,
-  "lastSynced": "2026-11-16",
+  "nextId": 376,
+  "lastSynced": "2026-11-17",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -7796,6 +7796,51 @@
       },
       "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT25WbWFFdEJkVTVuTTNSVFpYSkZibTQzWjBOdFIwRRAB",
       "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqnZWCYUHL17ajXoQGgR0L7o3cgK0UyX8MnmzKoig921GiX25upK6O9-DM_mSxZm5JqhmjNTkg",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": []
+    },
+    {
+      "id": 374,
+      "platform": "Google",
+      "customerName": "Rogier Blok",
+      "date": "2026-11-16",
+      "star": 5,
+      "review": "I had an amazing trip with JVTO. Gufron, Fredi and the entire team made sure everything was perfectly organised, creating a relaxed atmosphere throughout the journey. Their care, professionalism and attention made me feel safe and comfortable at all times.\n\nEast Java is absolutely stunning, with breathtaking landscapes and unforgettable experiences. I can highly recommend JVTO to anyone looking to explore this beautiful part of Indonesia. Five stars, well deserved!\n\nAnd you get a free t-shirt!",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-11-17T08:57:23.759Z",
+        "count": 1,
+        "items": [
+          {
+            "id": "AbFvOqmq3dl43k02iieBqn2k0Gaxz3iHQM6zAadN64PK8ypLKQySOE7EYiFcLIZBbCTRRTT5PNHY_Q-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLd_I-vKZ82PxarBvgWLAW3EDo0aMc4d2ZWztVlnMRc4hfNLf04TaFJi6tMlck1sOhc42cOmobk0qM_pIyCp8sYic3MAdn2T-2oNtYIr6CM22J5kfjcjKS2-vGYVVWJ3JndlN_8TlKuYnWnu=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2pkWFRIQkRUR2c1TjNJdExURjZhVTV1VkhBM2NWRRAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqmq3dl43k02iieBqn2k0Gaxz3iHQM6zAadN64PK8ypLKQySOE7EYiFcLIZBbCTRRTT5PNHY_Q",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "gufron",
+        "fredi"
+      ]
+    },
+    {
+      "id": 375,
+      "platform": "Google",
+      "customerName": "Yannes",
+      "date": "2026-11-16",
+      "star": 5,
+      "review": "",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2xkTVEzTTJNR2RUTFhSV01GSm5hRUU1Wkd3M2RsRRAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOql6rcO7NIElETQNFXp-6_UTY-by2SWKgb8Vv0NHueJ2qi5kQIavvaLQhW76LzJDSqTe6AX1",
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []

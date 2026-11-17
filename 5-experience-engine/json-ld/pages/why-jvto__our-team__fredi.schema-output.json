@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-16T07:49:02.397Z",
+  "generated_at": "2026-11-17T08:57:24.158Z",
   "route": "/why-jvto/our-team/fredi",
   "domain": "why-jvto",
   "slug": "our-team/fredi",
@@ -43,7 +43,7 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": 4.9,
-          "reviewCount": 204,
+          "reviewCount": 206,
           "bestRating": 5
         },
         "sameAs": [
@@ -560,7 +560,31 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 33
+          "userInteractionCount": 34
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/374#crew-fredi",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/374",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Rogier Blok"
+        },
+        "datePublished": "2026-11-16",
+        "reviewBody": "I had an amazing trip with JVTO. Gufron, Fredi and the entire team made sure everything was perfectly organised, creating a relaxed atmosphere throughout the journey. Their care, professionalism and attention made me feel safe and comfortable at all times.\n\nEast Java is absolutely stunning, with breathtaking landscapes and unforgettable experiences. I can highly recommend JVTO to anyone looking to explore this beautiful part of Indonesia. Five stars, well deserved!\n\nAnd you get a free t-shirt!",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLd_I-vKZ82PxarBvgWLAW3EDo0aMc4d2ZWztVlnMRc4hfNLf04TaFJi6tMlck1sOhc42cOmobk0qM_pIyCp8sYic3MAdn2T-2oNtYIr6CM22J5kfjcjKS2-vGYVVWJ3JndlN_8TlKuYnWnu=k-no"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         }
       },
       {
