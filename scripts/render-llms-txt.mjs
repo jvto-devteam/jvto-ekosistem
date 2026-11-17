@@ -231,9 +231,18 @@ async function main() {
     "## Identifiers and Credentials",
   ];
 
+  // An identifier may name its record by `credentialKey` instead of copying the
+  // value (organization.json NPWP does, and credentials-single-home.test.mjs
+  // enforces it). build-home-schema.mjs resolves that key; this renderer used to
+  // print the missing `value` as the literal string "undefined".
+  const credentialsByKey = new Map(
+    (credentials.credentials ?? []).map((credential) => [credential.key, credential])
+  );
   for (const identifier of organization.identifiers ?? []) {
+    const record = identifier.credentialKey ? credentialsByKey.get(identifier.credentialKey) : null;
+    const value = identifier.value ?? record?.value;
     const issued = identifier.dateIssued ? `, issued ${identifier.dateIssued}` : "";
-    lines.push(`- **${identifier.type}**: ${identifier.value}${issued}`);
+    lines.push(`- **${identifier.type}**: ${value}${issued}`);
   }
 
   for (const credential of credentials.credentials ?? []) {
@@ -372,7 +381,11 @@ async function main() {
   lines.push("Each file is listed with its public URL and SHA-256; the proof library at /verify-jvto shows them with context.");
   for (const asset of remaining) {
     const { url, sha } = assetRef(inventoryRaw.assets_inventory, asset.slug);
-    lines.push(`- ${asset.caption} [${asset.category}] ${asset.file_url || url}; SHA-256 ${sha}`);
+    // The hash belongs to the file the inventory actually hashed — `preview`
+    // for the six preview images, whose `file_url` points at the source PDF.
+    // Emitting `file_url` paired a PDF URL with a WebP hash, so a machine that
+    // checked the pair found a mismatch on 5 assets.
+    lines.push(`- ${asset.caption} [${asset.category}] ${url}; SHA-256 ${sha}`);
   }
 
   lines.push("");
