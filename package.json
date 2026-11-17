@@ -16,6 +16,7 @@
     "reconcile:facts": "node scripts/reconcile-facts.mjs",
     "check:data-hygiene": "node scripts/audit-data-hygiene.mjs",
     "check:determinism": "node scripts/check-render-determinism.mjs",
+    "preflight": "npm run validate:schema && npm run test:review-schema && npm run test:schema && npm run check:single-home && npm run reconcile:facts && npm run check:determinism && npm run check:data-hygiene",
     "verify:live-parity": "node scripts/verify-live-parity.mjs",
     "validate:schema": "node scripts/validate-schema.mjs",
     "sync:booking": "node scripts/sync-booking-data.mjs",
