@@ -24,7 +24,16 @@ const citedSlugs = new Set();
 // numbers) stayed behind the door for any crawler that doesn't fetch all 73
 // pages. It now carries those facts inline. Every value below is read from an
 // ekosistem source; nothing here is hand-written prose.
-const COMPILER_VERSION = "1.3.0";
+// v1.4.0 (2026-11-19, brief v1.3): the operating rules that were stored but never
+// reached this file are now printed from their own records: each claim's text,
+// the journey responsibility stages, the vehicle ladder, the Plan B steps, the
+// Lifetime Package Credit rules, one line per tour, and each crew member's
+// languages, licence and assignment rule.
+const COMPILER_VERSION = "1.4.0";
+const VEHICLE_RULES_PATH = "2-product-and-commercial-core/luggage-and-pax-rules/vehicle-rooming-pax-rules.json";
+const PLAN_B_PATH = "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json";
+const CREDIT_RULES_PATH = "2-product-and-commercial-core/cancellation-and-credit-rules/package-credit-rules.json";
+const REVIEWS_PATH = "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json";
 // Matches jvto-web's robots.ts, which allows every AI-training crawler
 // (GPTBot, CCBot, ClaudeBot, Google-Extended, Bytespider, etc.) — ai-train=yes
 // so the header doesn't contradict what the site actually permits. Owner
@@ -39,7 +48,45 @@ const PRIORITY_ROUTES = [
   "/travel-guide/booking-information",
   "/travel-guide/police-escort-for-groups",
   "/policy",
+  "/policy/booking-payment-cancellation",
+  "/policy/inclusions-exclusions",
+  "/verify-jvto/legal",
+  "/verify-jvto/police-safety",
+  "/verify-jvto/history-artifacts",
+  "/verify-jvto/press-recognition",
+  "/why-jvto/the-jvto-difference",
+  "/why-jvto/our-team",
+  "/why-jvto/reviews",
+  "/why-jvto/community-standards",
+  "/travel-guide/weather-and-closures",
+  "/travel-guide/safety-on-tours",
 ];
+
+async function readTourContracts() {
+  const names = (await readdir(path.join(ROOT, TOUR_PRODUCTS_DIR))).filter((n) => n.endsWith(".product-contract.json")).sort();
+  return Promise.all(names.map((n) => readJson(path.join(TOUR_PRODUCTS_DIR, n))));
+}
+
+// Claim text carries {GOOGLE_RATING}-style tokens that jvto-web resolves at render time.
+// Crawlers read this file as-is, so the same figures are filled in here from review-platforms.json.
+function resolvePlatformTokens(text, reviewPlatforms) {
+  const names = { GOOGLE: "Google Maps", TRUSTPILOT: "Trustpilot", TRIPADVISOR: "TripAdvisor" };
+  let out = String(text ?? "");
+  for (const [prefix, platform] of Object.entries(names)) {
+    const profile = (reviewPlatforms.profiles ?? []).find((p) => p.platform === platform);
+    if (!profile) continue;
+    out = out
+      .split("{" + prefix + "_RATING}").join(String(profile.rating))
+      .split("{" + prefix + "_REVIEW_COUNT}").join(String(profile.reviewCount))
+      .split("{" + prefix + "_COUNT}").join(String(profile.reviewCount));
+  }
+  return out;
+}
+
+// "moderate_to_strenuous" is a data key; readers get the words.
+function humanLabel(key) {
+  return String(key ?? "").split("_").join(" ");
+}
 
 function truncateWords(text, maxWords) {
   const words = (text ?? "").split(/\s+/).filter(Boolean);
@@ -195,6 +242,14 @@ async function main() {
       readJson(INVENTORY_PATH),
       readJson(SCREENING_WORKFLOW_PATH),
     ]);
+  const [contracts, vehicleRules, planB, creditRules, reviewsRaw] = await Promise.all([
+    readTourContracts(),
+    readJson(VEHICLE_RULES_PATH),
+    readJson(PLAN_B_PATH),
+    readJson(CREDIT_RULES_PATH),
+    readJson(REVIEWS_PATH),
+  ]);
+  const reviewList = reviewsRaw.reviews ?? reviewsRaw;
   const records = feed.records ?? feed;
   const compiledAt = resolveGeneratedAt(ROOT);
 
@@ -276,7 +331,7 @@ async function main() {
   lines.push("");
   lines.push(`## Canonical Claims (${narrativeClaims.claims?.length ?? 0})`);
   for (const claim of narrativeClaims.claims ?? []) {
-    lines.push(`- **${claim.id} - ${claim.pillar}**: ${organization.websiteUrl}${claim.primary_page}`);
+    lines.push(`- **${claim.id} - ${claim.pillar}** ${resolvePlatformTokens(claim.core_claim, reviewPlatforms)} Source page: ${organization.websiteUrl}${claim.primary_page}`);
   }
 
   lines.push("");
@@ -334,8 +389,13 @@ async function main() {
     const mentions = member.googleReviewMentions?.aliasAdjustedReviewCount;
     const specialties = (member.specialties ?? []).join(", ");
     const mentionText = typeof mentions === "number" ? `, named in ${mentions} Google reviews` : "";
+    const languages = (member.languages ?? []).length ? `; speaks ${member.languages.join(" and ")}` : "";
+    const licence = member.kta?.id ? `; ${member.kta.credentialType} ${member.kta.id}` : "";
+    const routes = (member.routeFamiliarity ?? []).length
+      ? `; named in reviews of ${member.routeFamiliarity.length} tour route(s)`
+      : "";
     lines.push(
-      `- **${member.name}** (${member.role}${mentionText})${specialties ? `: ${specialties}` : ""}`
+      `- **${member.name}** (${member.role}${mentionText})${specialties ? `: ${specialties}` : ""}${languages}${licence}${routes}. Profile: ${SITE}/why-jvto/our-team/${member.code}`
     );
   }
 
@@ -357,6 +417,63 @@ async function main() {
   lines.push(`- ${screening.workflow[0]}`);
   lines.push(`- ${screening.notClearedOutcome}`);
   lines.push(`- ${screening.riskBoundary}`);
+
+  // Stored operating rules, printed from their own records (no retyped prose).
+  lines.push("");
+  lines.push("## How JVTO Operates");
+  const journey = contracts[0]?.journeyResponsibility;
+  if (journey) {
+    lines.push(`- **One accountable journey**: ${journey.summary}`);
+    const seenStage = new Set();
+    for (const contract of contracts) {
+      for (const stage of contract.journeyResponsibility?.stages ?? []) {
+        const key = `${stage.stage}|${stage.commitment}`;
+        if (seenStage.has(key)) continue;
+        seenStage.add(key);
+        lines.push(`- **Stage: ${stage.stage}**: ${stage.commitment}`);
+      }
+    }
+  }
+  const crewRule = people.crew?.roster?.[0]?.assignmentModel?.groupSizeRule;
+  if (crewRule) lines.push(`- **Crew by group size**: ${crewRule}`);
+  const ladder = new Map();
+  for (const rule of vehicleRules.vehicleRules ?? []) {
+    if (!ladder.has(rule.groupSize) || rule.sourcePriority) ladder.set(rule.groupSize, rule.vehicle);
+  }
+  for (const [groupSize, vehicle] of ladder) lines.push(`- **Private vehicle, ${groupSize}**: ${vehicle}`);
+  if (vehicleRules.bromoJeepRule) lines.push(`- **${vehicleRules.bromoJeepRule.condition}**: ${vehicleRules.bromoJeepRule.rule}`);
+  for (const rule of vehicleRules.roomingRules ?? []) lines.push(`- **Rooming**: ${rule}`);
+
+  lines.push("");
+  lines.push("## Plan B and Lifetime Package Credit");
+  lines.push(`The binding text is ${SITE}/policy/booking-payment-cancellation; the lines below are its operating rules.`);
+  (planB.planBSteps ?? []).forEach((step, index) => lines.push(`- **Plan B step ${index + 1}**: ${step}`));
+  if (planB.restrictionBoundary) lines.push(`- **Boundary**: ${planB.restrictionBoundary}`);
+  if ((planB.watchedConditions ?? []).length) lines.push(`- **Conditions watched**: ${planB.watchedConditions.join("; ")}.`);
+  for (const rule of creditRules.rules ?? []) {
+    const schedule = (rule.refundSchedule ?? [])
+      .map((row) => `${row.condition}: ${row.cashRefundPercent}% cash refund of the cancelled traveller's confirmed price`)
+      .join("; ");
+    const fee = rule.recoveryFeePercent != null ? ` Recovery Fee ${rule.recoveryFeePercent}% of the original confirmed package price.` : "";
+    const extras = [rule.creditExpiry ? `expiry: ${rule.creditExpiry}` : null, rule.transferability].filter(Boolean).join(", ");
+    const outcome = String(rule.outcome ?? schedule);
+    const outcomeText = outcome.endsWith(".") ? outcome.slice(0, -1) : outcome;
+    lines.push(`- **${rule.condition}** ${outcomeText}${extras ? ` (${extras})` : ""}.${fee}`);
+  }
+
+  lines.push("");
+  lines.push(`## Tours (${contracts.length} private itineraries)`);
+  lines.push("One line per tour: start and end city, length, hotel nights in the contract, effort level, price range per person, and how many published guest reviews are attributed to it.");
+  for (const contract of contracts) {
+    const offer = contract.offers?.aggregateOffer ?? {};
+    const hotelNights = (contract.accommodationPlan ?? []).length;
+    const reviewCount = reviewList.filter((review) => review.packageSlug === contract.slug).length;
+    const price = offer.lowPrice ? `; IDR ${offer.lowPrice.toLocaleString("en-US")} to ${offer.highPrice.toLocaleString("en-US")} per person by group size` : "";
+    const stay = hotelNights === 0 ? "no hotel night (overnight transfer)" : `${hotelNights} hotel night${hotelNights === 1 ? "" : "s"}`;
+    lines.push(
+      `- [${contract.name}](${SITE}/${contract.slug}): ${contract.originCity} to ${contract.endCity}; ${contract.duration?.days} day(s), ${stay}; effort ${humanLabel(contract.physicalDifficulty)}${price}${reviewCount ? `; ${reviewCount} attributed guest reviews` : ""}.`
+    );
+  }
 
   lines.push("");
   lines.push("## Destination Facts");
@@ -397,7 +514,7 @@ async function main() {
   for (const record of selected) {
     // answerFirst is the page's own fact-dense one-liner (numbers, dates, rule
     // names). Fall back to the summary only where a page has not written one.
-    const fact = record.answerFirst || truncateWords(record.summary, 20);
+    const fact = resolvePlatformTokens(record.answerFirst || truncateWords(record.summary, 20), reviewPlatforms);
     lines.push(`- [${record.title}](https://javavolcano-touroperator.com${record.route}): ${fact}`);
   }
   lines.push("");
