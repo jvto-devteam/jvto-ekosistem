@@ -424,14 +424,16 @@ async function main() {
   const journey = contracts[0]?.journeyResponsibility;
   if (journey) {
     lines.push(`- **One accountable journey**: ${journey.summary}`);
-    const seenStage = new Set();
+    // The same stage text repeats across contracts; print each once with how many tours carry it.
+    const stageCounts = new Map();
     for (const contract of contracts) {
       for (const stage of contract.journeyResponsibility?.stages ?? []) {
         const key = `${stage.stage}|${stage.commitment}`;
-        if (seenStage.has(key)) continue;
-        seenStage.add(key);
-        lines.push(`- **Stage: ${stage.stage}**: ${stage.commitment}`);
+        stageCounts.set(key, { stage, count: (stageCounts.get(key)?.count ?? 0) + 1 });
       }
+    }
+    for (const { stage, count } of stageCounts.values()) {
+      lines.push(`- **Stage: ${stage.stage}** (in ${count} of ${contracts.length} tour contracts): ${stage.commitment}`);
     }
   }
   const crewRule = people.crew?.roster?.[0]?.assignmentModel?.groupSizeRule;
@@ -521,7 +523,9 @@ async function main() {
   lines.push("---");
   lines.push(`Compiled ${compiledAt} from ${records.length} knowledge-feed records. Feed generated ${feed.generated_at ?? "unknown"}.`);
 
-  await writeFile(path.join(ROOT, OUTPUT_PATH), `${lines.join("\n")}\n`, "utf8");
+  // A source sentence that ends in a full stop must not double it when a suffix is joined on.
+  const text = lines.map((line) => line.split(".; ").join("; ").split(".. ").join(". ")).join("\n");
+  await writeFile(path.join(ROOT, OUTPUT_PATH), `${text}\n`, "utf8");
   console.log(`Wrote ${OUTPUT_PATH} with ${selected.length} links`);
 }
 

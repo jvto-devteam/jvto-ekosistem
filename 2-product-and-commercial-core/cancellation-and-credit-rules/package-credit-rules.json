@@ -38,9 +38,9 @@
     {
       "id": "flight-disruption-recovery-fee",
       "type": "flight_disruption",
-      "condition": "Verified natural transport disruption or airline cancellation/reschedule with no workable alternative.",
+      "condition": "Verified natural transport disruption (for example volcanic ash) cancels the flight.",
       "recoveryFeePercent": 50,
-      "outcome": "Package can be reactivated once; remainder converts to Lifetime Package Credit."
+      "outcome": "Package can be reactivated once."
     }
   ],
   "dataStatus": "extracted",

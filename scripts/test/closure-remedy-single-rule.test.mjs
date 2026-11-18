@@ -47,6 +47,13 @@ const FOREIGN = [
   "future private tours",
   "future jvto tours",
   "seasonal cost",
+  // Second review round: softened forfeiture and a wider flight-disruption rule.
+  "forfeited up to 100%",
+  "normally provided",
+  "rescheduled by the airline",
+  "airline cancellation",
+  "remainder converts",
+  "converts the remainder",
 ];
 
 const PROJECTIONS = [
@@ -57,6 +64,7 @@ const PROJECTIONS = [
   `${CORE1}/travel-guide/booking-information.source.json`,
   `${CORE1}/travel-guide/faq.source.json`,
   "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json",
+  "2-product-and-commercial-core/cancellation-and-credit-rules/package-credit-rules.json",
 ];
 
 for (const file of PROJECTIONS) {
