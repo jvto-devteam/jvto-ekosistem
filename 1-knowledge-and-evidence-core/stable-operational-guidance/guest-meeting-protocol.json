@@ -198,6 +198,66 @@
     "tone": "Friendly, professional, and reassuring. Tamu internasional sering pertama kali ke Indonesia — crew harus membuat mereka merasa aman dan disambut.",
     "emergency_contact": "Jika crew tidak bisa menemukan tamu dalam 1 jam setelah estimasi, eskalasi ke supervisor JVTO."
   },
+  "guestFacing": [
+    {
+      "title": "Airport, international arrival",
+      "where": "Meeters and greeters area outside the arrival hall exit, after customs (Surabaya Airport T2; Denpasar Airport for a Bali pickup)",
+      "when": "From at least 30 minutes before your expected exit, counted as landing time plus 60 minutes",
+      "sign": "Always: your name + JVTO Tours"
+    },
+    {
+      "title": "Airport, domestic arrival",
+      "where": "Arrival pickup area at the exit after baggage claim (Surabaya Airport T1)",
+      "when": "From at least 15 minutes before your expected exit, counted as landing time plus 30 minutes",
+      "sign": "Always: your name + JVTO Tours"
+    },
+    {
+      "title": "Hotel",
+      "where": "Main lobby, at the seating area or main entrance, not the car park",
+      "when": "5 to 10 minutes before the agreed pickup time",
+      "sign": "In large or busy hotels; in a small hotel the crew introduce themselves"
+    },
+    {
+      "title": "Train station",
+      "where": "In front of the main exit gate (Gubeng, Pasar Turi, Wonokromo and other stations)",
+      "when": "From 10 minutes before the train's expected arrival",
+      "sign": "Always: your name + JVTO Tours"
+    },
+    {
+      "title": "Ferry harbour",
+      "where": "Outside the harbour exit gate (Ketapang in Banyuwangi, Gilimanuk in Bali)",
+      "when": "From 15 minutes before the ferry's expected berthing",
+      "sign": "Always: your name + JVTO Tours"
+    },
+    {
+      "title": "City point or custom address",
+      "where": "At the agreed point, in front of the main entrance",
+      "when": "On time or 5 minutes early",
+      "sign": "When the place is busy"
+    }
+  ],
+  "guestFacingMessages": [
+    {
+      "when": "Evening before pickup",
+      "message": "Reminder of tomorrow's pickup time, pickup point and the name of the crew member who meets you"
+    },
+    {
+      "when": "Morning of pickup (morning pickups)",
+      "message": "Greeting and confirmation that the crew is on the way"
+    },
+    {
+      "when": "15 to 20 minutes before arrival",
+      "message": "Estimated arrival time at the pickup point"
+    },
+    {
+      "when": "While waiting at the pickup point",
+      "message": "Where the crew is standing with your name sign"
+    },
+    {
+      "when": "If you have not come out (airport)",
+      "message": "A check-in message every 15 minutes; if you cannot be reached the crew informs the JVTO supervisor"
+    }
+  ],
   "lastReviewed": "2026-08-07",
   "owner": "stable-operational-guidance",
   "reviewStatus": "domain-owner-assigned-by-audit"

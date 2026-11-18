@@ -17,8 +17,10 @@ import { generateTouristTripSchemaOutputs } from "./generate-tourist-trip-schema
 import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
 import { normalizeFaqForOutput } from "./lib/faq-items.mjs";
 import { resolveGeneratedAt } from "./lib/generated-at.mjs";
+import { expandDataRefs, loadOperatingFacts } from "./lib/operating-facts.mjs";
 
 const ROOT = process.cwd();
+const OPERATING_FACTS = loadOperatingFacts(ROOT);
 // Deterministic stamp: a render that changes no source changes no output. See
 // scripts/lib/generated-at.mjs for the precedence and why the clock is not used.
 const GENERATED_AT = resolveGeneratedAt(ROOT);
@@ -167,7 +169,8 @@ function buildWebsiteOutput(source) {
       // One short name and one menu position per page, read by the menu, the cards and the breadcrumb.
       ...(source.meta?.navLabel ? { navLabel: source.meta.navLabel } : {}),
       ...(Number.isInteger(source.meta?.navOrder) ? { navOrder: source.meta.navOrder } : {}),
-      content: source.content,
+      // A grid block may name a stored operating record (`dataRef`); its items are filled here, never typed in a source.
+      content: expandDataRefs(source.content, OPERATING_FACTS),
       faq: normalizeFaqForOutput(source.faq, source.content)
     },
     render_contract: {

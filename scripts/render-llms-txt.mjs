@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { loadOperatingFacts } from "./lib/operating-facts.mjs";
+import { resolveClaimChain } from "./lib/claim-chain.mjs";
 import { requireSha256 } from "./lib/sha256.mjs";
 import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 
@@ -29,7 +31,12 @@ const citedSlugs = new Set();
 // the journey responsibility stages, the vehicle ladder, the Plan B steps, the
 // Lifetime Package Credit rules, one line per tour, and each crew member's
 // languages, licence and assignment rule.
-const COMPILER_VERSION = "1.4.0";
+// v1.5.0 (2026-11-19, brief v1.3 session B): each claim carries its mechanism and written
+// boundary; road, meal, meeting-point and Ijen incident records are printed from
+// scripts/lib/operating-facts.mjs (the same projection the guide pages render); each tour line adds
+// its day-1 first activity time, package code, gear to bring and featured reviews; destinations add their gear and flags.
+const COMPILER_VERSION = "1.5.0";
+const GOVERNANCE_PATH = "1-knowledge-and-evidence-core/evidence-amplification/governance.json";
 const VEHICLE_RULES_PATH = "2-product-and-commercial-core/luggage-and-pax-rules/vehicle-rooming-pax-rules.json";
 const PLAN_B_PATH = "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json";
 const CREDIT_RULES_PATH = "2-product-and-commercial-core/cancellation-and-credit-rules/package-credit-rules.json";
@@ -153,6 +160,7 @@ async function readDestinationFacts() {
       hubRegion: d.hub_region,
       props: facts.additional_props ?? [],
       cost: facts.estimated_cost ?? null,
+      pdpModule: d.pdpModule ?? null,
     });
   }
   return out;
@@ -250,6 +258,8 @@ async function main() {
     readJson(REVIEWS_PATH),
   ]);
   const reviewList = reviewsRaw.reviews ?? reviewsRaw;
+  const facts = loadOperatingFacts(ROOT);
+  const governance = await readJson(GOVERNANCE_PATH);
   const records = feed.records ?? feed;
   const compiledAt = resolveGeneratedAt(ROOT);
 
@@ -331,7 +341,11 @@ async function main() {
   lines.push("");
   lines.push(`## Canonical Claims (${narrativeClaims.claims?.length ?? 0})`);
   for (const claim of narrativeClaims.claims ?? []) {
-    lines.push(`- **${claim.id} - ${claim.pillar}** ${resolvePlatformTokens(claim.core_claim, reviewPlatforms)} Source page: ${organization.websiteUrl}${claim.primary_page}`);
+    // Resolved from the sources (not from the generated registry), so this file never trails a claim edit.
+    const registered = resolveClaimChain(ROOT, governance, claim, claim.id);
+    const how = (registered.mechanism ?? []).length ? ` How: ${registered.mechanism.join(" ")}` : "";
+    const boundary = registered.limitation ? ` Boundary: ${registered.limitation}` : "";
+    lines.push(`- **${claim.id} - ${claim.pillar}** ${resolvePlatformTokens(claim.core_claim, reviewPlatforms)}${how}${boundary} Source page: ${organization.websiteUrl}${claim.primary_page}`);
   }
 
   lines.push("");
@@ -392,10 +406,11 @@ async function main() {
     const languages = (member.languages ?? []).length ? `; speaks ${member.languages.join(" and ")}` : "";
     const licence = member.kta?.id ? `; ${member.kta.credentialType} ${member.kta.id}` : "";
     const routes = (member.routeFamiliarity ?? []).length
-      ? `; named in reviews of ${member.routeFamiliarity.length} tour route(s)`
+      ? `; named in reviews of ${member.routeFamiliarity.length} tour route(s): ${member.routeFamiliarity.map((entry) => `${entry.name} (${entry.reviewCount})`).join(", ")}`
       : "";
+    const onTrip = member.escalationRole?.onTrip ? ` On the trip: ${member.escalationRole.onTrip}` : "";
     lines.push(
-      `- **${member.name}** (${member.role}${mentionText})${specialties ? `: ${specialties}` : ""}${languages}${licence}${routes}. Profile: ${SITE}/why-jvto/our-team/${member.code}`
+      `- **${member.name}** (${member.role}${mentionText})${specialties ? `: ${specialties}` : ""}${languages}${licence}${routes}.${onTrip} Profile: ${SITE}/why-jvto/our-team/${member.code}`
     );
   }
 
@@ -417,6 +432,7 @@ async function main() {
   lines.push(`- ${screening.workflow[0]}`);
   lines.push(`- ${screening.notClearedOutcome}`);
   lines.push(`- ${screening.riskBoundary}`);
+  for (const row of facts["ijen-incident-totals"]) lines.push(`- **${row.key}**: ${row.value}`);
 
   // Stored operating rules, printed from their own records (no retyped prose).
   lines.push("");
@@ -445,6 +461,17 @@ async function main() {
   for (const [groupSize, vehicle] of ladder) lines.push(`- **Private vehicle, ${groupSize}**: ${vehicle}`);
   if (vehicleRules.bromoJeepRule) lines.push(`- **${vehicleRules.bromoJeepRule.condition}**: ${vehicleRules.bromoJeepRule.rule}`);
   for (const rule of vehicleRules.roomingRules ?? []) lines.push(`- **Rooming**: ${rule}`);
+  const escalatesTo = people.crew?.roster?.find((member) => member.escalationRole?.escalatesTo)?.escalationRole.escalatesTo;
+  if (escalatesTo) lines.push(`- **Who the crew escalates to**: ${escalatesTo}`);
+  for (const meal of facts.meals) lines.push(`- **Meals, ${meal.title}** (${meal.included}): ${meal.note}`);
+  for (const point of facts["meeting-points"]) lines.push(`- **Meeting point, ${point.title}**: ${point.where}. ${point.when}. Name sign: ${point.sign}.`);
+  for (const message of facts["meeting-messages"]) lines.push(`- **WhatsApp, ${message.key}**: ${message.value}.`);
+  if (facts["guest-countries"].length) lines.push(`- **Guest countries in booking records** (${facts["guest-countries"].length}): ${facts["guest-countries"].join(", ")}.`);
+
+  lines.push("");
+  lines.push("## Road and Access Conditions");
+  lines.push("The road situations JVTO plans around; the itinerary of each tour states its own times.");
+  for (const road of facts["road-situations"]) lines.push(`- **${road.title}** (${road.where}): risks ${road.risks}. Planning rule: ${road.planning}`);
 
   lines.push("");
   lines.push("## Plan B and Lifetime Package Credit");
@@ -471,9 +498,22 @@ async function main() {
     const hotelNights = (contract.accommodationPlan ?? []).length;
     const reviewCount = reviewList.filter((review) => review.packageSlug === contract.slug).length;
     const price = offer.lowPrice ? `; IDR ${offer.lowPrice.toLocaleString("en-US")} to ${offer.highPrice.toLocaleString("en-US")} per person by group size` : "";
+    // Only gear tied to a destination module: the untied rows repeat a general list (a helmet at Madakaripura belongs to site management, claim POL-IE-06).
+    // What JVTO provides is stated once, by the inclusions policy (claims POL-IE-01 and POL-IE-04 above); the contract rows
+    // marked provided add a headlamp the policy does not list, so only the gear a guest brings is printed here.
+    const gear = (kind) => [...new Set((contract.gearItems ?? []).filter((item) => item.kind === kind && item.destination).map((item) => item.item.toLowerCase()))].join(", ");
+    const required = gear("required");
+    const featured = (contract.featuredReviews?.ids ?? []).map((id) => `${SITE}/why-jvto/reviews/${id}`).join(" ");
+    const extras = [
+      contract.packageCode ? `package code ${contract.packageCode}` : null,
+      contract.pickup?.startTime ? `first scheduled activity on day 1 at ${contract.pickup.startTime} local time` : null,
+      contract.health_requirements?.includes_ijen ? contract.health_requirements.requirement_summary : null,
+      required ? `gear to bring: ${required}` : null,
+      featured ? `featured guest reviews: ${featured}` : null,
+    ].filter(Boolean).join("; ");
     const stay = hotelNights === 0 ? "no hotel night (overnight transfer)" : `${hotelNights} hotel night${hotelNights === 1 ? "" : "s"}`;
     lines.push(
-      `- [${contract.name}](${SITE}/${contract.slug}): ${contract.originCity} to ${contract.endCity}; ${contract.duration?.days} day(s), ${stay}; effort ${humanLabel(contract.physicalDifficulty)}${price}${reviewCount ? `; ${reviewCount} attributed guest reviews` : ""}.`
+      `- [${contract.name}](${SITE}/${contract.slug}): ${contract.originCity} to ${contract.endCity}; ${contract.duration?.days} day(s), ${stay}; effort ${humanLabel(contract.physicalDifficulty)}${price}${reviewCount ? `; ${reviewCount} attributed guest reviews` : ""}${extras ? `; ${extras}` : ""}.`
     );
   }
 
@@ -490,6 +530,12 @@ async function main() {
         ? `${destination.cost.name ?? "entrance"} ${destination.cost.currency} ${destination.cost.value}`
         : null,
     ].filter(Boolean);
+    const module = destination.pdpModule;
+    if (module) {
+      // fitness is printed per tour (effort); minimumAge is held back by the conflict the module records (publicationBlockers).
+      if ((module.requiredGear ?? []).length) bits.push(`gear used on site ${module.requiredGear.join(", ")}`);
+      if ((module.operationalFlags ?? []).length) bits.push(`conditions ${module.operationalFlags.map(humanLabel).join(", ")}`);
+    }
     lines.push(`- **${destination.name}**: ${bits.join("; ")}.`);
   }
 

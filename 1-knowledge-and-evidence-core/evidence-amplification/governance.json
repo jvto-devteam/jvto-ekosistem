@@ -38,6 +38,13 @@
     "OPS-POLICE": ["police-standard discipline", "police-operated tours"],
     "OPS-CONTACT": ["our expert team"]
   },
+  "claimLimitations": {
+    "C1": { "file": "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json", "path": ["restrictionBoundary"] },
+    "C4": { "file": "4-operations-core/health-certificate-status/ijen-health-screening-workflow.json", "path": ["riskBoundary"] },
+    "OPS-CONDITIONS": { "file": "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json", "path": ["restrictionBoundary"] },
+    "OPS-SCREENING": { "file": "4-operations-core/health-certificate-status/ijen-health-screening-workflow.json", "path": ["riskBoundary"] },
+    "OPS-POLICE": { "file": "2-product-and-commercial-core/add-ons/police-escort-large-groups.json", "path": ["service", "boundary"] }
+  },
   "defaultApplicablePages": {
     "C1": ["/", "/why-jvto/the-jvto-difference", "/travel-guide/safety-on-tours"],
     "C2": ["/", "/tours"],

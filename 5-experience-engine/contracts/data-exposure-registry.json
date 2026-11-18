@@ -24,9 +24,9 @@
     },
     {
       "pattern": "^1-knowledge-and-evidence-core/credentials-and-public-evidence/google-review-evidence[.]json$",
-      "status": "to-show",
-      "slot": "exposure-people",
-      "note": "no reader; leaves partly duplicate reviews.json"
+      "status": "derived-of",
+      "of": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+      "note": "historical snapshot of 2026-08-07; reviews.json is the live corpus the review pages and Review nodes read"
     },
     {
       "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/[a-z-]+[.]content[.]json$",
@@ -34,16 +34,21 @@
       "proof": "web destinationDetail.ts -> DestinationDetailView (fields below)"
     },
     {
-      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/(destinations-master|destination-activity-profiles)[.]json$",
-      "status": "to-show",
-      "slot": "exposure-destinations",
-      "note": "no builder or renderer reads it"
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/destinations-master[.]json$",
+      "status": "derived-of",
+      "of": "1-knowledge-and-evidence-core/destination-knowledge/<slug>.content.json",
+      "note": "backoffice export of the same destinations; the content files are the public home. Not printed beside them because two values differ (dry season starts May here, April in the content files; Tumpak Sewu effort Moderate here, strenuous in pdpModule): reconcile before any reader is added (state/goals.json brief-v1.3-open)"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/destination-activity-profiles[.]json$",
+      "status": "internal",
+      "reason": "process",
+      "note": "inferred planning heuristics (fatigue score, cost components, overnight pairing); visitor times are stated by each itinerary"
     },
     {
       "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/ijen-incidents[.]json$",
-      "status": "to-show",
-      "slot": "exposure-destinations",
-      "note": "owner decision 2026-10-02: publish incident totals only (7 reported, 5 verified), no victim names"
+      "status": "shown",
+      "proof": "eko:lib/operating-facts.mjs ijen-incident-totals -> /travel-guide/ijen-health-screening grid (dataRef) + eko:render-llms-txt.mjs; totals only, no victim names (owner decision 2026-10-02)"
     },
     {
       "pattern": "^1-knowledge-and-evidence-core/organization-identity/",
@@ -69,9 +74,8 @@
     },
     {
       "pattern": "^1-knowledge-and-evidence-core/narrative-claims/",
-      "status": "to-show",
-      "slot": "exposure-backlog",
-      "note": "hand-authored, rendered by nothing (CLAUDE.md)"
+      "status": "shown",
+      "proof": "eko:lib/claim-chain.mjs -> generate-evidence-amplification.mjs claim-registry.public (claimText, mechanism, benefit) and render-llms-txt.mjs Canonical Claims (core_claim + How + Boundary)"
     },
     {
       "pattern": "^1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop[.]json$",
@@ -86,9 +90,8 @@
     },
     {
       "pattern": "^1-knowledge-and-evidence-core/stable-operational-guidance/guest-meeting-protocol[.]json$",
-      "status": "to-show",
-      "slot": "exposure-ops",
-      "note": "pickup sign is in the FAQ; protocols_by_location and communication standards are not"
+      "status": "shown",
+      "proof": "eko:lib/operating-facts.mjs meeting-points + meeting-messages (guestFacing) -> /travel-guide/booking-information grid (dataRef) + eko:render-llms-txt.mjs; the Indonesian crew SOP text stays unrendered"
     },
     {
       "pattern": "^2-product-and-commercial-core/tour-products/[a-z0-9_-]+[.]product-contract[.]json$",
@@ -108,9 +111,9 @@
     },
     {
       "pattern": "^2-product-and-commercial-core/pricing-rules/group-discount-foc[.]json$",
-      "status": "to-show",
-      "slot": "exposure-tours",
-      "note": "public FOC scheme is typed as DefinedTerm prose in entity-graph-schema-facts; compare and link"
+      "status": "derived-of",
+      "of": "1-knowledge-and-evidence-core/travel-guide/booking-information.source.json",
+      "note": "the FOC table (18+, 35+, 50+ with 5%) is printed on /travel-guide/booking-information and stated by claim POL-IE-05"
     },
     {
       "pattern": "^2-product-and-commercial-core/pricing-rules/(package-pricing-matrix|[a-z0-9_-]+[.]pricing)[.]json$",
@@ -129,10 +132,22 @@
       "note": "booking-derived guest portal records"
     },
     {
-      "pattern": "^2-product-and-commercial-core/routes-and-itineraries/",
-      "status": "to-show",
-      "slot": "exposure-destinations",
-      "note": "route graph and geotag indexes have no reader"
+      "pattern": "^2-product-and-commercial-core/routes-and-itineraries/route-leg-index[.]json$",
+      "status": "internal",
+      "reason": "process",
+      "note": "inferred planning estimates (confidence inferred, two legs listed twice); several differ from the times the pages state (Surabaya to Ijen 6-8 h here, 5-6 h on /tours; Juanda to Bromo 3.5-4.5 h here, about 3 h on the pages), so nothing is printed until they are reconciled (state/goals.json brief-v1.3-open)"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/routes-and-itineraries/location-index[.]json$",
+      "status": "derived-of",
+      "of": "tour-products/*.product-contract.json itineraryDays[].activities[].locationGeo + locationImage",
+      "note": "stop coordinates and photos as held in jvto-cms; each contract carries the ones its itinerary uses"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/routes-and-itineraries/(location-alias-registry|route-map-bundle|route-node-index|route-stops-index|standard-package-route-map|tomtom-geotag-index)[.]json$",
+      "status": "internal",
+      "reason": "process",
+      "note": "route-graph and map-drawing indexes for planning tools (alias and node tables, Mapbox bundle, seed geotags, an inferred package map from the retired llm-wiki); the public route is the itineraryDays of each contract"
     },
     {
       "pattern": "^2-product-and-commercial-core/channel-availability/(channel-product-map|booking-channel-policy)[.]json$",
@@ -151,16 +166,47 @@
       "proof": "generate-tour-spine-faq -> tour FAQ on every tour"
     },
     {
-      "pattern": "^2-product-and-commercial-core/(add-ons|cancellation-and-credit-rules|health-requirements|inclusions-and-exclusions|luggage-and-pax-rules)/",
-      "status": "to-show",
-      "slot": "exposure-tours",
-      "note": "rule folder with no reader; contract carries its own copy or a pointer"
+      "pattern": "^2-product-and-commercial-core/add-ons/(add-ons-index|bali-transport-addons)[.]json$",
+      "status": "derived-of",
+      "of": "tour-products/*.product-contract.json addOns",
+      "note": "all 115 index ids and all 108 Bali transport ids are carried by the contracts (measured 2026-11-19)"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/add-ons/other-catalog-items[.]json$",
+      "status": "internal",
+      "reason": "money",
+      "note": "backoffice cost catalogue with order channels"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/add-ons/police-escort-large-groups[.]json$",
+      "status": "shown",
+      "proof": "eko:generate-evidence-amplification.mjs claimLimitations OPS-POLICE -> claim-registry.public limitation; the rule itself is printed on /travel-guide/police-escort-for-groups"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/cancellation-and-credit-rules/",
+      "status": "shown",
+      "proof": "eko:render-llms-txt.mjs Plan B and Lifetime Package Credit; closure-remedy-single-rule.test.mjs holds it to the policy text"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/health-requirements/",
+      "status": "shown",
+      "proof": "contract health_requirements.requirement_ref + requirement_summary (web TourBookingTerms); eko:render-llms-txt.mjs tour lines"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/inclusions-and-exclusions/",
+      "status": "derived-of",
+      "of": "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json",
+      "note": "extracted baseline of the policy page (reviewStatus needs_canonical_review); the policy page is the binding public text"
+    },
+    {
+      "pattern": "^2-product-and-commercial-core/luggage-and-pax-rules/",
+      "status": "shown",
+      "proof": "eko:render-llms-txt.mjs How JVTO Operates (vehicle by group size, Bromo jeep rule, rooming); contract vehicleImages names its rows"
     },
     {
       "pattern": "^3-booking-and-journey-core/travelers/country-pax-summary[.]json$",
-      "status": "to-show",
-      "slot": "exposure-people",
-      "note": "aggregate guest-origin counts; candidate social proof, owner to approve wording"
+      "status": "shown",
+      "proof": "eko:lib/operating-facts.mjs guest-countries -> eko:render-llms-txt.mjs (country names only: the per-country counts sum to 74 against totalPax 236, so no count is printed)"
     },
     {
       "pattern": "^3-booking-and-journey-core/booking/(booking-summary|package-usage-summary|product-reconciliation)[.]json$",
@@ -216,15 +262,14 @@
     },
     {
       "pattern": "^4-operations-core/closure-and-plan-b/departure-closures[.]json$",
-      "status": "to-show",
-      "slot": "tour-pdp-v2",
-      "note": "departure dates not taken (moved from jvto-web BLOCKED_RANGES); state closed for the PDP v2 availability flow"
+      "status": "internal",
+      "reason": "process",
+      "note": "ops calendar of departure dates not taken, for the PDP v2 availability flow (not on live since the 2026-10-27 rollback); every range is in the past as of 2026-11-19 and none has a reason"
     },
     {
       "pattern": "^4-operations-core/closure-and-plan-b/road-situation-profiles[.]json$",
-      "status": "to-show",
-      "slot": "exposure-ops",
-      "note": "night mountain drive and waterfall access road risks have no page"
+      "status": "shown",
+      "proof": "eko:lib/operating-facts.mjs road-situations -> /travel-guide/safety-on-tours grid (dataRef) + eko:render-llms-txt.mjs Road and Access Conditions"
     },
     {
       "pattern": "^4-operations-core/(expense-management)/",
@@ -243,10 +288,21 @@
       "reason": "personal"
     },
     {
-      "pattern": "^4-operations-core/operational-events/(activities-master|meal-logic|meal-stops)[.]json$",
-      "status": "to-show",
-      "slot": "exposure-ops",
-      "note": "meal and activity logic has no reader"
+      "pattern": "^4-operations-core/operational-events/meal-logic[.]json$",
+      "status": "shown",
+      "proof": "eko:lib/operating-facts.mjs meals -> eko:render-llms-txt.mjs How JVTO Operates (label, inclusion, customer_note; observed rates are not printed)"
+    },
+    {
+      "pattern": "^4-operations-core/operational-events/activities-master[.]json$",
+      "status": "internal",
+      "reason": "money",
+      "note": "activity catalogue with supplier costs (cost_idr)"
+    },
+    {
+      "pattern": "^4-operations-core/operational-events/meal-stops[.]json$",
+      "status": "internal",
+      "reason": "process",
+      "note": "crew list of restaurants per corridor with selection notes"
     },
     {
       "pattern": "^4-operations-core/(crew-assignment/transport-crew-rules|hotel-and-partner-confirmation/(accommodation-logic|hotel-partner-summary)|operational-events/operational-events|trip-readiness/(operational-context-index|readiness-signals|recommendation-rules|staging-area-contexts))[.]json$",
@@ -442,9 +498,9 @@
           "proof": "web:page.tsx+PolicyEcosystemPage.tsx"
         },
         "shortLabel": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "not printed on any PDP since v2 became the template for all 17 (2026-10-26; v1 TourBookingTerms kicker retired with v1). Values carry ops route codes ('(BALI-SUB)', 'TumpakSewu'), so a visitor wording is needed before it returns"
+          "status": "shown",
+          "proof": "web:tourPackageDetail.ts editorial.shortLabel -> TourBookingTerms.tsx (v1 template, live again since the 2026-10-27 rollback)",
+          "note": "values carry ops route codes ('(BALI-SUB)', 'TumpakSewu') and are printed as they are on the live PDP booking terms: a visitor wording is still needed (state/goals.json brief-v1.3-open)"
         },
         "slug": {
           "status": "shown",
@@ -471,69 +527,65 @@
           "reason": "process"
         },
         "destinationModules": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "derived from itineraryDays + destination pdpModule; web PDP v2 reads it"
+          "status": "derived-of",
+          "of": "itineraryDays + destination pdpModule",
+          "note": "ids only"
         },
         "dayImages": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "one image per itinerary day {dayNumber, image, source}; image is a URL already in the contract (activity locationImage, gallery, imageUrl), source names the field; PDP v2 day panel (plan fase 5)"
+          "status": "derived-of",
+          "of": "itineraryDays[].activities[].locationImage",
+          "note": "one already-shown image URL per day, by reference"
         },
         "pickup": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "startTime = day 1 first activity timeWindow (startTimeRef); mapsUrl = Google Maps directions from the first located activity of day 1 to the last of the last day (origin/destination refs + geo); plan fase 5"
+          "status": "shown",
+          "proof": "eko:render-llms-txt.mjs tour lines (time of the first scheduled activity on day 1). mapsUrl is not printed: its origin is the first located activity, not the pickup city"
         },
         "vehicleImages": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "vehicle-plans.json banners per vehicle-rooming-pax-rules ladder row (refs), plus the v1 jeep picture on Bromo tours; PDP v2 transport slider"
+          "status": "derived-of",
+          "of": "4-operations-core/vehicle-assignment/vehicle-plans.json",
+          "note": "banner refs per ladder row; web TourDetail reads vehicle-plans.json itself"
         },
         "goodToKnow": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "refs into the contract (health_requirements summary on Ijen tours, travelerRequirements, difficulty.overall, beforeYouGo operationalFlags); no copied text; no age statement on Ijen tours"
+          "status": "derived-of",
+          "of": "health_requirements.requirement_summary + difficulty.overall",
+          "note": "refs only, no text of its own"
         },
         "reviewDistribution": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "spec only (source, select, minReviews 5, scale); counts resolved at read time from reviews.json (resolveReviewDistribution), null below 5 reviews"
+          "status": "derived-of",
+          "of": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
+          "note": "selection spec only; counts are resolved from reviews.json"
         },
         "featuredReviews": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "up to 3 reviews.json ids of this tour (star, crewCodes, length, date); ids only, text read from reviews.json"
+          "status": "shown",
+          "proof": "eko:render-llms-txt.mjs tour lines (review page URLs of the listed ids)"
         },
         "packageCode": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "packageId without the package- prefix; PDP v2 support line"
+          "status": "shown",
+          "proof": "eko:render-llms-txt.mjs tour lines"
         },
         "beforeYouGo": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "non-Ijen tours: module fitness/requiredGear/operationalFlags + health_requirements summary, derived, no prose; null on Ijen tours"
+          "status": "derived-of",
+          "of": "destination pdpModule + health_requirements",
+          "note": "derived, no prose; null on Ijen tours"
         },
         "gearItems": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "structured gear {item, kind, dayNumbers, destination}; web PDP v2 section 12"
+          "status": "shown",
+          "proof": "eko:render-llms-txt.mjs tour lines (gear to bring: required rows tied to a destination module). Rows marked provided are not printed: they add a headlamp and a helmet the inclusions policy does not list"
         },
         "difficulty": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "overall + per-day effort from destination pdpModule.fitness; web PDP v2 quick facts and itinerary"
+          "status": "derived-of",
+          "of": "destination pdpModule.fitness",
+          "note": "overall equals physicalDifficulty, which the PDP and llms.txt print"
         },
         "ratings": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "names the rating sources (route reviews.json, operator Google Maps, channel Trustpilot/TripAdvisor); numbers resolved at read time"
+          "status": "derived-of",
+          "of": "reviews.json + review-platforms.json",
+          "note": "names the rating sources; numbers are read from those files"
         },
         "availability": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "ops closure calendar + leadTimeHours (status calendar) for the PDP v2 availability flow; never rendered as InStock"
+          "status": "internal",
+          "reason": "process",
+          "note": "ops closure calendar pointer and lead time for the PDP v2 availability flow; never rendered as InStock"
         },
         "publicationBlockers": {
           "status": "internal",
@@ -864,9 +916,8 @@
           "proof": "web:DestinationDetailView.tsx"
         },
         "pdpModule": {
-          "status": "to-show",
-          "slot": "tour-pdp-v2",
-          "note": "owner pack destination module (fitness, requiredGear, operationalFlags, minimumAge); minimumAge is blocked by CONFLICT-MINIMUM-AGE"
+          "status": "shown",
+          "proof": "eko:render-llms-txt.mjs Destination Facts (requiredGear, operationalFlags); minimumAge held back by CONFLICT-MINIMUM-AGE"
         }
       }
     },
@@ -915,9 +966,9 @@
             "proof": "web canonicalPeople / peopleEvidenceProfiles"
           },
           "crewCredentialSlots": {
-            "status": "to-show",
-            "slot": "exposure-people",
-            "note": "open credential slots (KTA scans): no reader"
+            "status": "internal",
+            "reason": "process",
+            "note": "open evidence slots the owner fills (G3: nothing is rendered from a null slot)"
           }
         },
         "leadership": {
@@ -1015,9 +1066,9 @@
             "note": "phone, home address, personal Instagram"
           },
           "openItems": {
-            "status": "to-show",
-            "slot": "exposure-people",
-            "note": "open evidence slots: render as visible 'pending document' lines or keep in goals.json"
+            "status": "internal",
+            "reason": "process",
+            "note": "evidence-review notes and their closing condition; the decided wording is what the pages print"
           }
         },
         "medicalPartner": {
@@ -1094,18 +1145,17 @@
             "reason": "process"
           },
           "relationshipNote": {
-            "status": "to-show",
-            "slot": "exposure-people",
-            "note": "llms.txt only"
+            "status": "shown",
+            "proof": "eko:render-llms-txt.mjs Named People and Their Evidence"
           },
           "screeningLocations": {
             "status": "shown",
             "proof": "travel-guide/ijen-health-screening: hotel the evening before, partner properties, JVTO office exception"
           },
           "openItems": {
-            "status": "to-show",
-            "slot": "exposure-people",
-            "note": "open evidence slots"
+            "status": "internal",
+            "reason": "process",
+            "note": "evidence-review notes and their closing condition"
           }
         },
         "crewRoster": {
@@ -1142,9 +1192,9 @@
             "proof": "our-team pages"
           },
           "featuredGoogleReviewEvidence": {
-            "status": "to-show",
-            "slot": "exposure-people",
-            "note": "no reader"
+            "status": "derived-of",
+            "of": "5-experience-engine/reviews/crew-featured-review-evidence.json",
+            "note": "pointer to the best media review of the crew member; the review text is shown from reviews.json"
           },
           "destinationCoverage": {
             "status": "shown",
@@ -1152,7 +1202,7 @@
           },
           "routeFamiliarity": {
             "status": "shown",
-            "proof": "our-team hub crew cards (web canonicalPeople allowlist) + profile Person JSON-LD; derived by scripts/derive-crew-operational-profile.mjs"
+            "proof": "eko:render-llms-txt.mjs Crew lines + How JVTO Operates; web our-team cards allowlist it (profile HTML and Person JSON-LD not yet: brief v1.3 session C)"
           },
           "training": {
             "status": "shown",
@@ -1160,11 +1210,11 @@
           },
           "assignmentModel": {
             "status": "shown",
-            "proof": "our-team hub crew cards (web canonicalPeople allowlist) + profile Person JSON-LD; derived by scripts/derive-crew-operational-profile.mjs"
+            "proof": "eko:render-llms-txt.mjs Crew lines + How JVTO Operates; web our-team cards allowlist it (profile HTML and Person JSON-LD not yet: brief v1.3 session C)"
           },
           "escalationRole": {
             "status": "shown",
-            "proof": "our-team hub crew cards (web canonicalPeople allowlist) + profile Person JSON-LD; derived by scripts/derive-crew-operational-profile.mjs"
+            "proof": "eko:render-llms-txt.mjs Crew lines + How JVTO Operates; web our-team cards allowlist it (profile HTML and Person JSON-LD not yet: brief v1.3 session C)"
           },
           "profileReviewedAt": {
             "status": "shown",

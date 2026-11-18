@@ -200,6 +200,10 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
       ...(pkg.journeyResponsibility?.responsibleTeam
         ? [{ "@type": "PropertyValue", name: "Responsible operating roles", value: pkg.journeyResponsibility.responsibleTeam }]
         : []),
+      // The stages the PDP prints as its responsibility timeline, one property each.
+      ...(pkg.journeyResponsibility?.stages ?? [])
+        .filter((stage) => stage?.stage && stage?.commitment)
+        .map((stage) => ({ "@type": "PropertyValue", name: `Journey stage: ${stage.stage}`, value: stage.commitment })),
     ],
     potentialAction: { "@type": "ReserveAction", target: pageUrl },
     // The visible PDP and JSON-LD share one source. audienceFit carries the

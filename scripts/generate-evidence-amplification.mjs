@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { resolveGeneratedAt } from "./lib/generated-at.mjs";
+import { resolveClaimChain } from "./lib/claim-chain.mjs";
 
 const ROOT = process.cwd();
 const GENERATED_AT = resolveGeneratedAt(ROOT);
@@ -176,6 +177,7 @@ for (const record of evidenceRecords) {
 }
 
 const narrativeById = new Map((narrative.claims ?? []).map((claim) => [claim.id, claim]));
+const claimChain = (claimId) => resolveClaimChain(ROOT, governance, narrativeById.get(claimId), claimId);
 const claimRecords = (trust.claims ?? []).map((claim) => {
   const evidenceIds = [...new Set((claim.evidence ?? []).flatMap((e) => e.proof_ids ?? []))];
   const narrativeClaim = narrativeById.get(claim.id);
@@ -213,8 +215,10 @@ for (const policy of governance.policyEvidence ?? []) {
     });
   }
 }
+for (const record of claimRecords) Object.assign(record, claimChain(record.claimId));
 for (const claim of governance.operationalClaims ?? []) {
   claimRecords.push({
+    ...claimChain(claim.claimId),
     claimId: claim.claimId,
     claimText: claim.claimText,
     claimCategory: claim.claimCategory,

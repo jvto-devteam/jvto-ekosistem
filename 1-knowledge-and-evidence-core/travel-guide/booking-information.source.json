@@ -94,6 +94,14 @@
           "body_md": "The Official E-Voucher (PDF) is issued after deposit payment. It is your primary booking reference. Keep it accessible throughout your trip — digital on your phone is sufficient for most checkpoints; a paper passport may be required at crater-access gates.\n\nThe E-Voucher shows: tour dates, package inclusions, pick-up time and location, contact details for WhatsApp and email, and payment status.\n\nIn all disputes, the E-Voucher takes precedence over verbal confirmations or informal messages. Check it when it arrives and flag any discrepancies to JVTO immediately.\n\n---"
         },
         {
+          "id": "how-your-crew-meets-you",
+          "title": "How Your Crew Meets You",
+          "blocks": [
+            { "type": "grid", "dataRef": "meeting-points" },
+            { "type": "grid", "dataRef": "meeting-messages" }
+          ]
+        },
+        {
           "id": "time-zones-java-and-bali",
           "title": "Time zones: Java (WIB) and Bali (WITA)",
           "body_md": "All JVTO destinations are in East Java, which keeps **Java time (WIB, UTC+7)**. Bali keeps **Bali time (WITA, UTC+8)**, one hour ahead of Java.\n\n- Every time in your E-Voucher, itinerary and confirmations is **Java time (WIB)**. Your crew also states the zone when they give you a time, for example \"08:00 Java time (WIB)\" or \"10:45 Bali time (WITA)\".\n- Going from Java to Bali, add one hour. For example, leaving Ketapang at 10:00 WIB and crossing in about 45 minutes puts you in Bali at 10:45 WIB, which is 11:45 WITA.\n- Going from Bali to Java, subtract one hour. A flight that leaves Denpasar at 14:00 WITA leaves at 13:00 Java time (WIB).\n- Flight tickets show the local time of each airport, so check the zone of the airport you leave from when you plan your transfer buffer. A Surabaya to Denpasar flight that departs at 10:00 WIB and takes about one hour lands at 12:00 WITA.\n\n---"

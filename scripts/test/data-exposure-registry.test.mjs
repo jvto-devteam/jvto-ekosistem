@@ -121,6 +121,16 @@ const leaked = [];
 for (const [s, file] of internalOnly) if (publicLeaves.has(s)) leaked.push(`${file}: "${s.slice(0, 80)}"`);
 assert.deepEqual(leaked, [], `internal-only strings reached public output:\n${leaked.slice(0, 10).join("\n")}`);
 
+// 4. The to-show backlog reached zero on 2026-11-19 (brief v1.3 session B) and stays there: a new file or key is
+//    given a reader (shown), a source it copies (derived-of) or a reason it must stay inside (internal) when it is added.
+{
+  const open = [...statusOf].filter(([, r]) => r.status === "to-show").map(([f]) => f);
+  for (const [label, keys] of [["tour-contract", registry.fields["tour-contract"].keys], ["destination-content", registry.fields["destination-content"].keys], ...Object.entries(registry.fields.people.groups).map(([g, k]) => [`people.${g}`, k])]) {
+    for (const [k, e] of Object.entries(keys)) if (e.status === "to-show") open.push(`${label}.${k}`);
+  }
+  assert.deepEqual(open, [], `stored, public by nature, and still not displayed: ${open.join(", ")}`);
+}
+
 const tally = {};
 for (const r of statusOf.values()) tally[r.status] = (tally[r.status] || 0) + 1;
 console.log(`data-exposure-registry: ${allFiles.length} files`, tally, `internal-only strings guarded: ${internalOnly.size}`);

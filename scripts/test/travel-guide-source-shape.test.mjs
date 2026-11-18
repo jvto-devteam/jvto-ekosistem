@@ -75,7 +75,7 @@ assert.deepEqual(shapeProblems({ content: { payload: { sections: [{ id: "lead", 
 // all twelve pages meet it. A title outside 35-60 characters is only a warning.
 const REFERENCE = {
   "best-time-to-visit": { sections: ["intro","season-verdict","month-reference","per-destination","operating-notes"], faqItems: 8 },
-  "booking-information": { sections: ["lead","how-to-book","payment-steps-and-details","foc-group-discount-scheme","my-booking-portal","your-e-voucher--the-booking-reference","time-zones-java-and-bali","amendments-and-reschedules","cancellation-and-package-credit"], faqItems: 7 },
+  "booking-information": { sections: ["lead","how-to-book","payment-steps-and-details","foc-group-discount-scheme","my-booking-portal","your-e-voucher--the-booking-reference","how-your-crew-meets-you","time-zones-java-and-bali","amendments-and-reschedules","cancellation-and-package-credit"], faqItems: 7 },
   "faq": { sections: ["tours-booking-basics","safety-health-insurance","weather-volcano-closures","luggage-packing-practicalities","students-groups-police-escort","communication-support"], faqItems: 0 },
   "ijen-health-screening": { sections: ["what-the-access-rule-is-","why-the-screening-is-real--and-why-that-matters","what-the-screening-checks","the-process--how-jvto-coordinates-it","the-doctor--verifiable-credentials","what-happens-if-you-are-not-cleared-to-hike","screening-does-not-guarantee-a-safe-hike","screening-photos","reference-values-the-screening-doctor-reads-against","what-you-should-do-before-the-trip","related-destination"], faqItems: 5 },
   "index": { sections: ["lead","before-you-book","health-and-safety","conditions-and-access","preparing-to-travel","if-two-documents-disagree","common-questions"], faqItems: 1 },
@@ -83,7 +83,7 @@ const REFERENCE = {
   "packing-and-fitness": { sections: ["lead","mount-bromo","kawah-ijen","tumpak-sewu","madakaripura","valuables--general-advice","optional-an-8-week-conditioning-plan","related-destinations"], faqItems: 3 },
   "police-escort-for-groups": { sections: ["what-is","how-it-works","who-qualifies"], faqItems: 0 },
   "rijik-monthly-closure": { sections: ["intro","what-is-rijik","check-your-dates","why-it-matters","rijik-vs-pvmbg","how-jvto-handles"], faqItems: 2 },
-  "safety-on-tours": { sections: ["risk-aware-planning-not-risk-avoidance","plan-b-framework--written-policy-not-a-promise","safety-briefings-before-each-activity","bbksda-supervised-guide-training-at-paltuding","gas-masks-on-ijen-routes","emergency-handling"], faqItems: 3 },
+  "safety-on-tours": { sections: ["risk-aware-planning-not-risk-avoidance","road-and-access-conditions-we-plan-around","plan-b-framework--written-policy-not-a-promise","safety-briefings-before-each-activity","bbksda-supervised-guide-training-at-paltuding","gas-masks-on-ijen-routes","emergency-handling"], faqItems: 3 },
   "tumpak-sewu-logistics": { sections: ["route","when-not-to-go","related-destination"], faqItems: 0 },
   "weather-and-closures": { sections: ["lead","mount-bromo--closures--seasonal-patterns","kawah-ijen--gas-activity-access-rules--closures","tumpak-sewu--madakaripura--rainfall--canyon-conditions","plan-b--what-jvto-does-when-conditions-change"], faqItems: 4 },
 };
