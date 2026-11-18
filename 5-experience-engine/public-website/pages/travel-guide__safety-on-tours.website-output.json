@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-11-18T20:22:11.000Z",
+  "generated_at": "2026-11-18T20:58:59.000Z",
   "route": "/travel-guide/safety-on-tours",
   "domain": "travel-guide",
   "slug": "safety-on-tours",
@@ -47,6 +47,90 @@
               "OPS-POLICE",
               "C1",
               "OPS-CREW"
+            ]
+          },
+          {
+            "id": "road-and-access-conditions-we-plan-around",
+            "title": "Road and Access Conditions We Plan Around",
+            "blocks": [
+              {
+                "type": "grid",
+                "dataRef": "road-situations",
+                "items": [
+                  {
+                    "title": "Waterfall access road",
+                    "where": "Tumpak Sewu, Madakaripura",
+                    "risks": "rain, slippery access, local access control, longer walking transfer",
+                    "planning": "When heavy rain: Reconfirm accessibility before entering waterfall route. When tight airport deadline: Avoid waterfall activity before airport dropoff."
+                  },
+                  {
+                    "title": "Night mountain drive",
+                    "where": "Bromo, Ijen",
+                    "risks": "reduced visibility, driver fatigue, guest fatigue, cold weather preparation",
+                    "planning": "When long haul arrival same day: Add rest buffer or overnight before midnight trekking/sunrise activity."
+                  },
+                  {
+                    "title": "Ferry crossing",
+                    "where": "Ketapang, Gilimanuk, Bali transfer",
+                    "risks": "queue, crossing delay, late hotel arrival in Bali",
+                    "planning": "When late ijen finish: Add buffer for ferry queue and Bali-side traffic."
+                  },
+                  {
+                    "title": "City exit",
+                    "where": "Surabaya, Malang, Bali hotel area",
+                    "risks": "rush hour, hotel pickup delay, airport or station congestion",
+                    "planning": "When deadline same day: Add city buffer before calculating activity feasibility."
+                  },
+                  {
+                    "title": "Toll road",
+                    "where": "Surabaya to Bromo, Surabaya to Bondowoso, Malang to Surabaya",
+                    "risks": "holiday congestion, toll gate queue, rest area delay",
+                    "planning": "When holiday or weekend: Use busy-duration estimate and keep meal stops flexible."
+                  },
+                  {
+                    "title": "Intercity road",
+                    "where": "East Java transfers",
+                    "risks": "mixed traffic, road works, long drive fatigue",
+                    "planning": "When transfer more than 4 hours: Plan meal/rest/toilet/fuel stops as operational events."
+                  },
+                  {
+                    "title": "Mountain access",
+                    "where": "Bromo, Ijen, Tumpak Sewu approach",
+                    "risks": "curvy road, weather, night visibility",
+                    "planning": "When late arrival: Flag rest and safety risk before sunrise or midnight trekking."
+                  },
+                  {
+                    "title": "Village road",
+                    "where": "Madakaripura, Tumpak Sewu, local access roads",
+                    "risks": "narrow road, local traffic, parking limitations",
+                    "planning": "When rain or weekend: Keep activity timing conservative and avoid tight deadlines."
+                  },
+                  {
+                    "title": "National park access",
+                    "where": "Bromo, Ijen",
+                    "risks": "ticketing queue, closure or access policy, guide/equipment dependency",
+                    "planning": "When activity requires permit or screening: Confirm ticketing, guide, and health/equipment requirements before final itinerary."
+                  },
+                  {
+                    "title": "Night drive",
+                    "where": "Bromo sunrise, Ijen midnight departure, late airport arrivals",
+                    "risks": "driver fatigue, guest fatigue, reduced visibility",
+                    "planning": "When same day long haul arrival: Recommend extra rest or one additional night when fatigue stack is high."
+                  },
+                  {
+                    "title": "Weekend congestion",
+                    "where": "Bromo, Surabaya, Malang, Bali",
+                    "risks": "longer access time, parking delay, activity crowd",
+                    "planning": "When weekend or public holiday: Use busy-duration estimates and avoid tight onward deadlines."
+                  },
+                  {
+                    "title": "Rain sensitive road",
+                    "where": "waterfall access, mountain access, village roads",
+                    "risks": "slippery access, waterfall closure risk, slower drive",
+                    "planning": "When heavy rain: Reconfirm access locally and prepare fallback activity or timing."
+                  }
+                ]
+              }
             ]
           },
           {

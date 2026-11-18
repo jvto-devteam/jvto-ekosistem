@@ -50,20 +50,48 @@ Ikut diperbaiki (ditemukan dua putaran review independen):
   punya perubahan belum-commit milik sesi lain (`CLAUDE.md`, `.claude/launch.json`). Junction
   `node_modules` ditolak Turbopack; worktree butuh `npm ci` sendiri.
 
+## Sesi B (2026-11-19): data terkubur 29 file + 20 field -> 0 + 0
+
+Commit sumber `fa047376`. `npm run report:exposure`: 106 file shown, 61 derived-of, 55 internal; field 166 / 15 / 41.
+`npm run preflight` exit 0 (73 tes).
+
+Mekanisme baru (pakai ini, jangan mengetik ulang data di sumber halaman):
+- `scripts/lib/operating-facts.mjs` = satu proyeksi dari file aturan. Blok grid di sumber panduan cukup menulis
+  `{ "type": "grid", "dataRef": "<nama>" }`; `render-web-content-sources.mjs` mengisi `items`, dan
+  `render-llms-txt.mjs` mencetak item yang sama. Nama: `road-situations`, `ijen-incident-totals`,
+  `meeting-points`, `meeting-messages`, `meals`, `guest-countries`, `vehicle-ladder`.
+- `scripts/lib/claim-chain.mjs` = mekanisme + manfaat + batas tiap klaim (dari `narrative-claims.json` dan
+  `governance.json` -> `claimLimitations`), dibaca generator registry klaim DAN llms.txt langsung dari sumber
+  (CI tidak menjalankan `render:evidence-amplification`, jadi llms.txt tidak boleh bergantung pada outputnya).
+- Penjaga: `scripts/test/advantage-surface-matrix.test.mjs` (13 keunggulan x data halaman, JSON-LD, llms.txt;
+  tiap nilai proyeksi harus tercetak; larangan helm/headlamp "provided", URL peta, waktu tempuh);
+  `data-exposure-registry.test.mjs` gagal bila ada entri `to-show`.
+
+Yang tampil baru: 3 halaman panduan (safety-on-tours: 12 profil jalan; ijen-health-screening: total insiden;
+booking-information: titik temu kru + pesan WhatsApp), JSON-LD 17 PDP (tiap tahap tanggung jawab), llms.txt
+58 -> 78 KB (How/Boundary per klaim, aturan makan, titik temu, 21 negara tamu, per tur: kode paket, jam aktivitas
+pertama, perlengkapan yang dibawa, ulasan unggulan; per destinasi: gear dan kondisi).
+
+Keputusan judgment sesi B:
+- judgment: ukuran mengalahkan plan. 11 file jadi internal (biaya pemasok, daftar restoran, indeks peta, kalender
+  ops yang semua tanggalnya sudah lewat), 7 derived-of. Tidak semua "to-show" layak tayang.
+- judgment: TIDAK ditayangkan karena bertentangan dengan teks yang sudah tayang (lihat backlog `brief-v1.3-open`
+  di `state/goals.json`): waktu tempuh `route-leg-index.json`, `pickup.mapsUrl`, baris gear "provided" kontrak
+  (helm, headlamp), `destinations-master.json`, angka per negara (jumlah 74 vs totalPax 236).
+- judgment: G4 tidak 35/35. Mekanisme + manfaat ada untuk C1-C9; batas tertulis untuk C1, C4, OPS-CONDITIONS,
+  OPS-SCREENING, OPS-POLICE. 17 klaim POL-* tidak punya kalimat pemilik untuk itu; tidak dikarang.
+- judgment: `guest-meeting-protocol.json` mendapat `guestFacing` + `guestFacingMessages` (terjemahan Inggris
+  terstruktur dari SOP Indonesia; SOP aslinya tidak dirender).
+- koreksi faktual: mekanisme C6 dan C9 di `narrative-claims.json` menyebut fitur yang tidak ada di halaman ulasan
+  ("theme tags", "platform-based browsing"); disamakan dengan `why-jvto/reviews.source.json`.
+- anggaran `schema-size-budget.test.mjs` 14 PDP dinaikkan sengaja (terukur + 5%).
+
 ## Belum dikerjakan (lanjut dari sini, urutan ini)
 
-Sesi B, gali data terkubur (G1: `npm run report:exposure` masih 29 file / 20 field `to-show`):
-1. `narrative-claims.json`: field `benefit`, `limitation`, `applicability`; teruskan `mechanism` lewat
-   `scripts/generate-evidence-amplification.mjs` ke claim-registry publik (G4).
-2. `scripts/lib/build-tourist-trip.mjs`: tahap `journeyResponsibility.stages` ke JSON-LD PDP.
-3. `build-crew-graph.mjs` / `build-person.mjs`: `training`, `routeFamiliarity`, `assignmentModel`,
-   `escalationRole`; profil kru web merendernya.
-4. Halaman pemilik untuk: `vehicle-rooming-pax-rules` (tabel armada), `package-credit-rules`,
-   `road-situation-profiles`, `ijen-incidents` (7 dilaporkan, 5 terverifikasi), `police-escort-large-groups`,
-   `group-discount-foc`, `guest-meeting-protocol`, `country-pax-summary` (tabel angka, tanpa kalimat).
-5. Registry: `to-show` -> `shown` + `proof`; tes baru `advantage-surface-matrix.test.mjs` (13 x 3 permukaan).
-
 Sesi C, renderer web (mulai `cd /d/jvto-web-brief && git fetch && git rebase origin/live`):
+- Dari sesi B: profil kru merender `routeFamiliarity`, `assignmentModel`, `escalationRole` (HTML + Person JSON-LD;
+  sekarang hanya di llms.txt); tabel yang didesain untuk grid `dataRef` (sekarang kartu generik `GenericGrid`);
+  field kontrak PDP v2 tanpa pembaca web sejak rollback 2026-10-27; `shortLabel` mencetak kode ops "(SUB)" di PDP.
 - P06: label "Rendered from ecosystem" (`travel-guide/index.source.json:227`) dan lapisan ganda /policy
   (`officialBody` WAJIB tetap tampil; rapikan duplikasi di sumber).
 - P07: tiga angka trek Ijen bertentangan (750 m di :79/:3744; GPS 797 m di :3581; FAQ ~530 m di :3764;

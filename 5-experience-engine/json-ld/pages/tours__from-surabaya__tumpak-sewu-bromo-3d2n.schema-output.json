@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-18T20:22:11.000Z",
+  "generated_at": "2026-11-18T20:58:59.000Z",
   "route": "/tours/from-surabaya/tumpak-sewu-bromo-3d2n",
   "domain": "tours",
   "slug": "from-surabaya/tumpak-sewu-bromo-3d2n",
@@ -92,6 +92,26 @@
             "@type": "PropertyValue",
             "name": "Responsible operating roles",
             "value": "JVTO operations team with the assigned drivers and guides, who run the private vehicle, destination timing, accommodation handovers and the documented Plan B for this itinerary through the final handover."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Journey stage: Pickup and trip start",
+            "value": "JVTO confirms the pickup details in Surabaya and assigns the private transport stated in this product contract."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Journey stage: Daily execution",
+            "value": "The JVTO operations team coordinates the booked vehicle, destination sequence, accommodation handovers and the inclusions stated for each day."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Journey stage: Changed conditions and Plan B",
+            "value": "When official access or operating conditions change, JVTO applies the documented closure and Plan B process and explains the available route or commercial options."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Journey stage: Final handover",
+            "value": "The operating responsibility continues through the confirmed final handover in Surabaya."
           }
         ],
         "potentialAction": {
@@ -486,7 +506,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-11-18T20:22:11.000Z",
+    "generated_at": "2026-11-18T20:58:59.000Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__tumpak-sewu-bromo-3d2n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

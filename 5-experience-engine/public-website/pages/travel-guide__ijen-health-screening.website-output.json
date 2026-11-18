@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-11-18T20:22:11.000Z",
+  "generated_at": "2026-11-18T20:58:59.000Z",
   "route": "/travel-guide/ijen-health-screening",
   "domain": "travel-guide",
   "slug": "ijen-health-screening",
@@ -46,6 +46,30 @@
             "claimIds": [
               "OPS-SCREENING",
               "C4"
+            ],
+            "blocks": [
+              {
+                "type": "grid",
+                "dataRef": "ijen-incident-totals",
+                "items": [
+                  {
+                    "key": "Deaths on the Kawah Ijen trail reported in the press, 2015 to 2024",
+                    "value": "7 reported; 5 confirmed by reading the article"
+                  },
+                  {
+                    "key": "Cause given in the press reports",
+                    "value": "5 medical collapse (5 confirmed); 2 fall (0 confirmed)"
+                  },
+                  {
+                    "key": "Forged health certificates found at the Kawah Ijen ticket counter, 2024",
+                    "value": "2"
+                  },
+                  {
+                    "key": "Register last checked",
+                    "value": "2026-10-03. Not claimed to be exhaustive — this is what can be cited."
+                  }
+                ]
+              }
             ]
           },
           {
