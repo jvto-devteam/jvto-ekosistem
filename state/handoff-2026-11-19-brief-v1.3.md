@@ -55,6 +55,26 @@ Ikut diperbaiki (ditemukan dua putaran review independen):
 Commit sumber `fa047376`. `npm run report:exposure`: 106 file shown, 61 derived-of, 55 internal; field 166 / 15 / 41.
 `npm run preflight` exit 0 (73 tes).
 
+LIVE: ekosistem `dc4e628f` di `main`. Run 44397057947 berstatus failure HANYA di langkah terakhir
+"Verify live pages show the ekosistem text" (`ECONNRESET` saat fetch, bukan isi); deploy + revalidasi sukses.
+Cek yang sama dijalankan ulang dari lokal: paritas 61/62 (1 dikecualikan tertulis), exit 0;
+`npm run verify:live -- --sitemap` 345 pass / 0 fail / 73 warning.
+Ukuran: `node state/brief-v1.3/measure-sesi-b.mjs <out>`; sebelum/sesudah di `state/qa/brief-v1.3-sesi-b/`.
+
+| Ukuran di produksi | Sebelum | Sesudah |
+|---|---|---|
+| llms.txt byte | 58.668 | 78.182 |
+| llms.txt "How:" / "Boundary:" | 0 / 2 | 9 / 4 |
+| llms.txt titik temu / aturan makan / negara tamu | 0 / 0 / 0 | 6 / 3 / 1 |
+| llms.txt per tur: kode paket / gear to bring / ulasan unggulan | 0 / 0 / 0 | 17 / 17 / 10 |
+| safety-on-tours "Road and Access Conditions We Plan Around" (teks tampak) | 0 | 1 |
+| ijen-health-screening "7 reported; 5 confirmed" (teks tampak) | 0 | 1 |
+| booking-information "How Your Crew Meets You" (teks tampak) | 0 | 1 |
+| PDP ijen-2d1n "Journey stage:" (termasuk JSON-LD) | 0 | 10 |
+| Kontrol /why-jvto/our-story (karakter teks tampak) | 6.469 | 6.469 |
+
+Tidak ada perubahan jvto-web di sesi B (grid dirender komponen yang sudah ada).
+
 Mekanisme baru (pakai ini, jangan mengetik ulang data di sumber halaman):
 - `scripts/lib/operating-facts.mjs` = satu proyeksi dari file aturan. Blok grid di sumber panduan cukup menulis
   `{ "type": "grid", "dataRef": "<nama>" }`; `render-web-content-sources.mjs` mengisi `items`, dan
