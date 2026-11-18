@@ -108,7 +108,7 @@
     {
       "id": "tour-volcano-closure",
       "question": "What if the volcano closes on my trip date?",
-      "answer_template": "Volcanic alert level changes and BBKSDA closures are outside any operator's control, so the remedy depends on when the closure lands. If a verified official event makes the whole tour impossible before Day 1, you choose between {{policy.credit_product}} and a cash refund less any non-recoverable vendor cost. If it affects only part of the tour after Day 1 has begun, JVTO first offers an alternative route or activity of equal standard, and where none is suitable a refund of the affected component applies. We monitor PVMBG alerts and notify guests proactively; our weather-and-closures policy documents the full SOP.",
+      "answer_template": "Volcanic alert level changes and BBKSDA closures are outside any operator's control, so the remedy depends on when the closure lands. If a verified official event makes the whole tour impossible before Day 1, all payments already made are converted into {{policy.credit_product}}. If it affects only part of the tour after Day 1 has begun, JVTO first offers an alternative route or activity of equal standard, and where none is suitable a refund of the affected component applies. We monitor PVMBG alerts and notify guests proactively; our weather-and-closures policy documents the full SOP.",
       "facts": [
         "policy.credit_product"
       ],
@@ -116,7 +116,7 @@
       "ui_meta": "See weather & closures policy",
       "ui_link": "/travel-guide/weather-and-closures",
       "status": "published",
-      "_authority_note": "Two distinct clauses in policies/booking-payment-cancellation.json - 'Destination force majeure before Day 1' and 'after Day 1 begins'. An earlier draft collapsed both into the after-Day-1 wording, which understated the guest's entitlement before Day 1 (a choice of credit or cash refund, not a partial refund). Keep them separate."
+      "_authority_note": "Two distinct clauses in policies/booking-payment-cancellation.json - 'Destination force majeure before Day 1' and 'after Day 1 begins'. Before Day 1 the policy converts all payments into Lifetime Package Credit; after Day 1 it offers an alternative first, then a refund of the affected component. This answer projects those two clauses and adds no other remedy (closure-remedy-single-rule.test.mjs). Keep them separate."
     },
     {
       "id": "tour-review-summary",
