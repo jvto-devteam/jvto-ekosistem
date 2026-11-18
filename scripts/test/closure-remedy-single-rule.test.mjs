@@ -37,6 +37,16 @@ const FOREIGN = [
   "net of third-party",
   "you choose between",
   "partial/full cash refund",
+  // Found by the adversarial review of 2026-11-19: case-by-case remedies and
+  // credit terms wider than the policy ("same package, traveler count and
+  // price", "transferable to another person once").
+  "assessed per situation",
+  "partial cash refunds",
+  "transferable to any",
+  "no rebooking fee",
+  "future private tours",
+  "future jvto tours",
+  "seasonal cost",
 ];
 
 const PROJECTIONS = [
@@ -44,6 +54,8 @@ const PROJECTIONS = [
   `${CORE1}/travel-guide/weather-and-closures.source.json`,
   `${CORE1}/narrative-claims/narrative-claims.json`,
   `${CORE1}/home/index.source.json`,
+  `${CORE1}/travel-guide/booking-information.source.json`,
+  `${CORE1}/travel-guide/faq.source.json`,
   "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json",
 ];
 
@@ -76,6 +88,22 @@ for (const file of PROJECTIONS) {
     assert.ok(text.includes("Lifetime Package Credit"), `${file} names Lifetime Package Credit for a whole-tour closure before Day 1`);
     assert.ok(text.includes("refund of the affected component"), `${file} names the after-Day-1 component refund`);
   }
+}
+
+{
+  // Lifetime Package Credit terms are the policy's: same package, one transfer.
+  const CREDIT = "Locked to the same package, traveler count and price";
+  assert.ok(policyText.includes(CREDIT), "policy states the credit lock");
+  const claims = JSON.parse(read(`${CORE1}/narrative-claims/narrative-claims.json`)).claims;
+  const credit = claims.find((c) => c.id === "POL-BPC-09");
+  assert.match(credit.core_claim, /same package/);
+  assert.match(credit.core_claim, /once/);
+  const cash = claims.find((c) => c.id === "POL-BPC-08");
+  assert.match(cash.core_claim, /full guest-initiated cancellation/, "POL-BPC-08 limits the no-cash rule to a full cancellation");
+  assert.match(cash.core_claim, /at least two paying travel/, "POL-BPC-08 states the partial-cancellation cash refund");
+  // The homepage closure answer names both outcomes, like its Plan B card.
+  const home = read(`${CORE1}/home/index.source.json`);
+  assert.ok(!home.includes("written policy with 100% Lifetime Package Credit"), "homepage FAQ no longer states credit as the only closure remedy");
 }
 
 console.log("closure-remedy-single-rule.test.mjs: all assertions passed");
