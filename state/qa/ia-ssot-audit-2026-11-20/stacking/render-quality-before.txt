@@ -1,0 +1,262 @@
+# render-quality  base=https://javavolcano-touroperator.com  routes=89  min-block=25  ignore=["Learn about Trustpilot verified reviews about review types"]
+
+/blog  blocks=16  findings=1
+  NAMING        breadcrumb "Blog" vs title "Insights"
+
+/blog/2026-06-11-ijen-medical-checkup-requirement  blocks=53  findings=2
+  DUP-EXACT     x2 Why Ijen Trekking Requires a Medical Checkup
+  NAMING        breadcrumb "2026 06 11 Ijen Medical Checkup Requirement" vs title "Why Ijen Trekking Requires a Medical Checkup"
+  FACT (info)   2,386 m x3
+
+/blog/2026-06-11-kawah-ijen-guide  blocks=27  findings=2
+  DUP-EXACT     x2 Your Complete Kawah Ijen Guide: Blue Fire, Health & Safety
+  NAMING        breadcrumb "2026 06 11 Kawah Ijen Guide" vs title "Your Complete Kawah Ijen Guide: Blue Fire, Health & Safety"
+
+/blog/why-not-unlicensed-ijen-operator  blocks=53  findings=3
+  DUP-EXACT     x2 The four categories of risk you are accepting
+  DUP-EXACT     x2 What "licensed" actually means — a concrete checklist
+  NAMING        breadcrumb "Why Not Unlicensed Ijen Operator" vs title "Why Not an Unlicensed Ijen Operator"
+
+/contact  blocks=36  findings=1
+  DUP-EXACT     x2 JVTO Bondowoso operations office.
+  FACT (info)   08:00 x3 | 22:00 x3
+
+/destinations  blocks=23  findings=1
+  NAMING        breadcrumb "Destinations" vs title "East Java Destinations"
+  FACT (info)   2,329 m x3
+
+/entity  blocks=82  findings=6
+  DUP-EXACT     x3 Published coverage referencing JVTO
+  DUP-EXACT     x3 /verify-jvto/press-recognition
+  DUP-EXACT     x6 Issues a credential JVTO holds
+  DUP-EXACT     x2 Lists JVTO in its public directory
+  DUP-EXACT     x3 Regulates where JVTO operates
+  DUP-CONTAINED International Student Identity Card (ISIC) ⊂ International Student Identity Card (ISIC), the student identity progr
+
+/isic/student-package  blocks=22  findings=1
+  NAMING        breadcrumb "Student Package" vs title "Explore Java's Volcanoes with ISIC Benefits"
+
+/markets/malaysia  blocks=72  findings=1
+  NAMING        breadcrumb "Malaysia" vs title "Private Bromo & Ijen Tours for Malaysia Travelers"
+
+/markets/singapore  blocks=77  findings=2
+  DUP-EXACT     x2 3 Day Ijen, Bromo & Madakaripura
+  NAMING        breadcrumb "Singapore" vs title "Private Bromo & Ijen Tours for Singapore Travelers"
+
+/policy  blocks=35  findings=3
+  DUP-EXACT     x2 Booking, Payment & Cancellation
+  DUP-EXACT     x2 Privacy & Data Protection
+  NAMING        breadcrumb "Policy" vs title "Legal & Transparency"
+
+/policy/booking-payment-cancellation  blocks=44  findings=0
+  FACT (info)   100% x3 | 48 hours x5
+
+/policy/inclusions-exclusions  blocks=97  findings=0
+
+/policy/privacy  blocks=42  findings=0
+
+/tours  blocks=35  findings=0
+
+/tours/from-bali  blocks=51  findings=0
+
+/tours/from-bali/bromo-ijen-3d2n  blocks=188  findings=0
+
+/tours/from-bali/ijen-bromo-madakaripura-3d2n  blocks=181  findings=0
+
+/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n  blocks=187  findings=0
+
+/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n  blocks=184  findings=0
+
+/tours/from-surabaya  blocks=57  findings=0
+
+/tours/from-surabaya/bromo-1d1n  blocks=147  findings=0
+
+/tours/from-surabaya/bromo-2d1n  blocks=147  findings=0
+
+/tours/from-surabaya/bromo-madakaripura-ijen-3d2n  blocks=184  findings=0
+
+/tours/from-surabaya/ijen-2d1n  blocks=171  findings=0
+
+/tours/from-surabaya/ijen-bromo-madakaripura-3d2n  blocks=185  findings=0
+  FACT (info)   100% x3
+
+/tours/from-surabaya/ijen-bromo-madakaripura-4d3n  blocks=192  findings=0
+
+/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n  blocks=178  findings=0
+
+/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n  blocks=191  findings=0
+
+/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n  blocks=185  findings=0
+
+/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n  blocks=181  findings=0
+
+/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n  blocks=149  findings=0
+
+/tours/from-surabaya/tumpak-sewu-bromo-3d2n  blocks=143  findings=0
+
+/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n  blocks=180  findings=0
+
+/travel-guide  blocks=45  findings=0
+
+/travel-guide/best-time-to-visit  blocks=39  findings=0
+
+/travel-guide/booking-information  blocks=85  findings=1
+  DUP-EXACT     x4 Always: your name + JVTO Tours
+  TABLE-CELL (info) x2 PT Java Volcano Rendezvous
+  FACT (info)   48 hours x5 | 100% x3 | 15 minutes x3
+
+/travel-guide/faq  blocks=109  findings=0
+
+/travel-guide/ijen-health-screening  blocks=130  findings=0
+  TABLE-CELL (info) x2 Partner property — physician attends the hotel
+  FACT (info)   01.01 x3
+
+/travel-guide/mount-bromo-logistics  blocks=27  findings=0
+
+/travel-guide/packing-and-fitness  blocks=45  findings=0
+  FACT (info)   15°C x3
+
+/travel-guide/police-escort-for-groups  blocks=21  findings=0
+
+/travel-guide/rijik-monthly-closure  blocks=27  findings=0
+
+/travel-guide/safety-on-tours  blocks=101  findings=0
+
+/travel-guide/tumpak-sewu-logistics  blocks=18  findings=0
+
+/travel-guide/weather-and-closures  blocks=54  findings=0
+
+/verify-jvto  blocks=88  findings=1
+  ACRONYM       HPWKI not spelled out at first use: …gal · License Open → Official authority HPWKI approval letter preview image (WebP). Legal · Mem
+
+/verify-jvto/history-artifacts  blocks=44  findings=1
+  ACRONYM       HPWKI not spelled out at first use: …ies; 11 published crew, each holding an HPWKI licence (KTA); coordinated Ijen health screening 
+
+/verify-jvto/legal  blocks=90  findings=4
+  DUP-EXACT     x2 Medical Practice Licence (SIP) — dr. Ahmad Irwandanu (Bondowoso)
+  DUP-EXACT     x2 SPRIN WAL TRAVEL 2024-02-12
+  DUP-EXACT     x2 Press — Detik.com 2021-03-14
+  DUP-EXACT     x2 Press — Radar Jember 2021-03-24
+  FACT (info)   01.01 x3
+
+/verify-jvto/police-safety  blocks=81  findings=2
+  DUP-EXACT     x2 Dr. Ahmad Irwandanu attaches a fingertip pulse oximeter to a guest's finger during the Ijen pre-ascent health 
+  DUP-EXACT     x2 SPRIN WAL-TRAVEL · 2024-02-12
+
+/verify-jvto/press-recognition  blocks=58  findings=0
+
+/why-jvto  blocks=64  findings=2
+  DUP-EXACT     x2 PT Java Volcano Rendezvous
+  NAMING        breadcrumb "Why JVTO" vs title "Why Travel with Java Volcano Tour Operator (JVTO)"
+
+/why-jvto/community-standards  blocks=47  findings=2
+  DENYLIST      visible: "Pengawas · Anggota" … ung Sambuko, sits on the HPWKI supervisory board (Pengawas · Anggota). This is a personal board seat, not a company me
+  NAMING        breadcrumb "Community Standards" vs title "HPWKI, INDECON & ISIC: JVTO Community Standards"
+
+/why-jvto/our-story  blocks=35  findings=0
+
+/why-jvto/our-team  blocks=103  findings=0
+  TABLE-CELL (info) x4 Destinations guests name them at (reviews)
+
+/why-jvto/our-team/anjas  blocks=32  findings=0
+
+/why-jvto/our-team/boy  blocks=55  findings=1
+  DUP-EXACT     x2 · Trustpilot · 2025-08-15
+
+/why-jvto/our-team/fauzi  blocks=37  findings=0
+
+/why-jvto/our-team/fredi  blocks=59  findings=0
+
+/why-jvto/our-team/gufron  blocks=50  findings=1
+  DUP-EXACT     x3 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya
+
+/why-jvto/our-team/holili  blocks=35  findings=1
+  DUP-EXACT     x2 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya
+
+/why-jvto/our-team/joyo  blocks=32  findings=1
+  DUP-EXACT     x2 · Trustpilot · 2025-08-15
+
+/why-jvto/our-team/kiki  blocks=40  findings=2
+  DUP-EXACT     x2 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya
+  DUP-EXACT     x2 · Trustpilot · 2026-03-03
+
+/why-jvto/our-team/rendi  blocks=50  findings=2
+  DUP-EXACT     x2 3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali
+  DUP-EXACT     x3 · Trustpilot · 2026-02-26
+
+/why-jvto/our-team/taufik  blocks=34  findings=1
+  DUP-EXACT     x2 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya
+
+/why-jvto/our-team/yandi  blocks=40  findings=1
+  DUP-EXACT     x3 · Trustpilot · 2026-02-26
+
+/why-jvto/reviews  blocks=58  findings=1
+  NAMING        breadcrumb "Reviews" vs title "Guest Reviews – Independent Voices on JVTO Tours"
+
+/why-jvto/reviews/100  blocks=8  findings=1
+  NAMING        breadcrumb "何睿恩's review" vs title "何睿恩 – 5★ Review of Java Volcano Tour Operator"
+
+/why-jvto/reviews/113  blocks=9  findings=1
+  NAMING        breadcrumb "Nur Hidayat's review" vs title "Nur Hidayat – 5★ Review of Java Volcano Tour Operator"
+
+/why-jvto/reviews/126  blocks=9  findings=1
+  NAMING        breadcrumb "EL HIDAYAT's review" vs title "EL HIDAYAT – 3★ Review of Java Volcano Tour Operator"
+
+/why-jvto/reviews/139  blocks=12  findings=1
+  NAMING        breadcrumb "Cristian Cartofeanu's review" vs title "Cristian Cartofeanu – 5★ Review of Java Volcano Tour…"
+
+/why-jvto/reviews/178  blocks=12  findings=1
+  NAMING        breadcrumb "Marine Netter's review" vs title "Marine Netter – 5★ Review: 4 Day Ijen, Bromo…"
+
+/why-jvto/reviews/192  blocks=12  findings=1
+  NAMING        breadcrumb "nicole ng's review" vs title "nicole ng – 5★ Review: 3 Day Ijen, Bromo & Madakaripura…"
+
+/why-jvto/reviews/206  blocks=10  findings=1
+  NAMING        breadcrumb "Qingxu Li's review" vs title "Qingxu Li – 5★ Review: 4 Day Ijen, Bromo & Madakaripura…"
+
+/why-jvto/reviews/220  blocks=13  findings=1
+  NAMING        breadcrumb "Mélanie Dos Santos's review" vs title "Mélanie Dos Santos – 5★ Review: 4 Day Ijen, Bromo…"
+
+/why-jvto/reviews/233  blocks=10  findings=1
+  NAMING        breadcrumb "Wong Kassandra's review" vs title "Wong Kassandra – 5★ Review: 4 Day Ijen, Papuma Beach…"
+
+/why-jvto/reviews/246  blocks=13  findings=1
+  NAMING        breadcrumb "Sherry Law's review" vs title "Sherry Law – 5★ Review: 3 Day Ijen, Bromo & Madakaripura…"
+
+/why-jvto/reviews/270  blocks=13  findings=1
+  NAMING        breadcrumb "Sisca's review" vs title "Sisca – 5★ Review: 3 Day Ijen, Bromo & Madakaripura…"
+
+/why-jvto/reviews/283  blocks=10  findings=1
+  NAMING        breadcrumb "Iain Maclean's review" vs title "Iain Maclean – 5★ Review: 3 Day Ijen, Bromo & Madakaripura…"
+
+/why-jvto/reviews/296  blocks=10  findings=1
+  NAMING        breadcrumb "Rendi Rivaldi's review" vs title "Rendi Rivaldi – 5★ Review: 3 Day Ijen, Bromo…"
+
+/why-jvto/reviews/309  blocks=13  findings=1
+  NAMING        breadcrumb "Frank Zhang's review" vs title "Frank Zhang – 5★ Review: 5 Day Ijen, Papuma Beach, Tumpak…"
+
+/why-jvto/reviews/322  blocks=11  findings=1
+  NAMING        breadcrumb "Connor McKee's review" vs title "Connor McKee – 5★ Review of Java Volcano Tour Operator"
+
+/why-jvto/reviews/335  blocks=13  findings=1
+  NAMING        breadcrumb "Maksymilian Masztalerz's review" vs title "Maksymilian Masztalerz – 5★ Review of Java Volcano Tour…"
+
+/why-jvto/reviews/348  blocks=10  findings=1
+  NAMING        breadcrumb "Diogo Mendonca's review" vs title "Diogo Mendonca – 5★ Review of Java Volcano Tour Operator"
+
+/why-jvto/reviews/361  blocks=12  findings=1
+  NAMING        breadcrumb "Keith Chan's review" vs title "Keith Chan – 5★ Review of Java Volcano Tour Operator"
+
+/why-jvto/reviews/374  blocks=12  findings=1
+  NAMING        breadcrumb "Rogier Blok's review" vs title "Rogier Blok – 5★ Review of Java Volcano Tour Operator"
+
+/why-jvto/reviews/74  blocks=9  findings=1
+  NAMING        breadcrumb "Javen Kok's review" vs title "Javen Kok – 5★ Review of Java Volcano Tour Operator"
+
+/why-jvto/the-jvto-difference  blocks=80  findings=1
+  DUP-EXACT     x2 /verify-jvto/police-safety
+  FACT (info)   01.01 x3
+
+88/89 routes measured, 68 finding(s)
+COULD NOT MEASURE 1 route(s):
+  C:/Program Files/Git/: fetch failed

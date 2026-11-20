@@ -1,0 +1,1489 @@
+{
+ "generated_at": "2026-11-20T13:06:15.431Z",
+ "repo": "D:/jvto-web",
+ "branch": "fix/pdp-itinerary-first",
+ "head": "5aec52a4065e773ae6178d9f0380956285f06cd2",
+ "note": "Local checkout, not the deployed `live` branch. No app/[lang] directory exists (git ls-files | grep -F \"[lang]\" = 0 lines).",
+ "lang_segment_matches": 0,
+ "pages": {
+  "count": 42,
+  "items": [
+   {
+    "file": "src/app/(website)/blog/[slug]/page.tsx",
+    "route": "/blog/[slug]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/blog/page.tsx",
+    "route": "/blog",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/blog/why-not-unlicensed-ijen-operator/page.tsx",
+    "route": "/blog/why-not-unlicensed-ijen-operator",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/checkout/page.tsx",
+    "route": "/checkout",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/contact/page.tsx",
+    "route": "/contact",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/destinations/[slug]/page.tsx",
+    "route": "/destinations/[slug]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/destinations/page.tsx",
+    "route": "/destinations",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/entity/page.tsx",
+    "route": "/entity",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/isic/student-package/page.tsx",
+    "route": "/isic/student-package",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/markets/malaysia/page.tsx",
+    "route": "/markets/malaysia",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/markets/singapore/page.tsx",
+    "route": "/markets/singapore",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/my-booking/[slug]/bank-transfer/page.tsx",
+    "route": "/my-booking/[slug]/bank-transfer",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/my-booking/[slug]/page.tsx",
+    "route": "/my-booking/[slug]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/my-booking/page.tsx",
+    "route": "/my-booking",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/page.tsx",
+    "route": "/",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/policy/[slug]/page.tsx",
+    "route": "/policy/[slug]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/policy/booking-payment-cancellation/page.tsx",
+    "route": "/policy/booking-payment-cancellation",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/policy/inclusions-exclusions/page.tsx",
+    "route": "/policy/inclusions-exclusions",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/policy/page.tsx",
+    "route": "/policy",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/policy/privacy/page.tsx",
+    "route": "/policy/privacy",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/tours/from-bali/[slug]/page.tsx",
+    "route": "/tours/from-bali/[slug]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/tours/from-bali/page.tsx",
+    "route": "/tours/from-bali",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/tours/from-surabaya/[slug]/page.tsx",
+    "route": "/tours/from-surabaya/[slug]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/tours/from-surabaya/page.tsx",
+    "route": "/tours/from-surabaya",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/tours/page.tsx",
+    "route": "/tours",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "route": "/travel-guide/[slug]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/travel-guide/page.tsx",
+    "route": "/travel-guide",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/verify-jvto/history-artifacts/page.tsx",
+    "route": "/verify-jvto/history-artifacts",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/verify-jvto/legal/page.tsx",
+    "route": "/verify-jvto/legal",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/verify-jvto/page.tsx",
+    "route": "/verify-jvto",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/verify-jvto/police-safety/page.tsx",
+    "route": "/verify-jvto/police-safety",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/verify-jvto/press-recognition/page.tsx",
+    "route": "/verify-jvto/press-recognition",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/why-jvto/[slug]/page.tsx",
+    "route": "/why-jvto/[slug]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/why-jvto/community-standards/page.tsx",
+    "route": "/why-jvto/community-standards",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/why-jvto/our-story/page.tsx",
+    "route": "/why-jvto/our-story",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/why-jvto/our-team/[slug]/page.tsx",
+    "route": "/why-jvto/our-team/[slug]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/why-jvto/our-team/page.tsx",
+    "route": "/why-jvto/our-team",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/why-jvto/page.tsx",
+    "route": "/why-jvto",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/why-jvto/reviews/[id]/page.tsx",
+    "route": "/why-jvto/reviews/[id]",
+    "dynamic": true
+   },
+   {
+    "file": "src/app/(website)/why-jvto/reviews/page.tsx",
+    "route": "/why-jvto/reviews",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/(website)/why-jvto/the-jvto-difference/page.tsx",
+    "route": "/why-jvto/the-jvto-difference",
+    "dynamic": false
+   },
+   {
+    "file": "src/app/3d/[slug]/page.tsx",
+    "route": "/3d/[slug]",
+    "dynamic": true
+   }
+  ]
+ },
+ "layouts": [
+  "src/app/(website)/layout.tsx",
+  "src/app/(website)/my-booking/layout.tsx",
+  "src/app/layout.tsx"
+ ],
+ "route_handlers": [
+  "src/app/(api)/api/auth/[...nextauth]/route.ts",
+  "src/app/(api)/api/booking/pay-balance/route.ts",
+  "src/app/(api)/api/booking/update-drop/route.ts",
+  "src/app/(api)/api/booking/update-pickup/route.ts",
+  "src/app/(api)/api/booking/update-tshirt/route.ts",
+  "src/app/(api)/api/check-isic/route.ts",
+  "src/app/(api)/api/checkout/bank-transfer/route.ts",
+  "src/app/(api)/api/checkout/route.ts",
+  "src/app/(api)/api/destinations/web/[slug]/route.ts",
+  "src/app/(api)/api/destinations/web/route.ts",
+  "src/app/(api)/api/indexnow/route.ts",
+  "src/app/(api)/api/packages/web/details/route.ts",
+  "src/app/(api)/api/packages/web/route.ts",
+  "src/app/(api)/api/product/[slug]/route.ts",
+  "src/app/(api)/api/revalidate/ecosystem-content/route.ts",
+  "src/app/(api)/api/review/preview/route.ts",
+  "src/app/(api)/api/review/route.ts",
+  "src/app/(api)/api/review/stats/route.ts",
+  "src/app/(api)/api/reviews-xml/route.ts",
+  "src/app/(api)/api/search-index/route.ts",
+  "src/app/(api)/api/things-to-do-feed/route.ts",
+  "src/app/(api)/api/tours-feed/route.ts",
+  "src/app/(api)/api/tours/route.ts",
+  "src/app/(api)/api/trip/[slug]/route.ts",
+  "src/app/b/[code]/route.ts",
+  "src/app/llms.txt/route.ts",
+  "src/app/uploads/[...path]/route.ts"
+ ],
+ "sitemaps_robots_notfound": [
+  "src/app/(website)/blog/sitemap.data.ts",
+  "src/app/(website)/destinations/sitemap.data.ts",
+  "src/app/(website)/tours/from-bali/sitemap.data.ts",
+  "src/app/(website)/tours/from-surabaya/sitemap.data.ts",
+  "src/app/(website)/tours/sitemap.data.ts",
+  "src/app/(website)/travel-guide/sitemap.data.ts",
+  "src/app/(website)/why-jvto/sitemap.data.ts",
+  "src/app/not-found.tsx",
+  "src/app/robots.ts",
+  "src/app/sitemap-utils.ts",
+  "src/app/sitemap.data.ts",
+  "src/app/sitemap.ts"
+ ],
+ "redirects": {
+  "next_config": [
+   {
+    "source": "/why-jvto/guest-voices-reviews",
+    "destination": "/why-jvto/reviews",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 143
+   },
+   {
+    "source": "/why-jvto/history-roots",
+    "destination": "/why-jvto/our-story",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 150
+   },
+   {
+    "source": "/why-jvto/safety-leadership",
+    "destination": "/why-jvto/the-jvto-difference",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 156
+   },
+   {
+    "source": "/why-jvto/local-team-operations",
+    "destination": "/why-jvto/our-team",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 163
+   },
+   {
+    "source": "/why-jvto/partners-verification",
+    "destination": "/why-jvto/community-standards",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 169
+   },
+   {
+    "source": "/why-jvto/partners-verification/hpwki",
+    "destination": "/why-jvto/community-standards",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 175
+   },
+   {
+    "source": "/why-jvto/partners-verification/indecon",
+    "destination": "/why-jvto/community-standards",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 180
+   },
+   {
+    "source": "/why-jvto/partners-verification/isic",
+    "destination": "/isic/student-package",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 185
+   },
+   {
+    "source": "/why-jvto/proof-transparency",
+    "destination": "/verify-jvto",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 192
+   },
+   {
+    "source": "/travel-guide/packing-list",
+    "destination": "/travel-guide/packing-and-fitness",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 198
+   },
+   {
+    "source": "/student-deals/isic",
+    "destination": "/isic/student-package",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 204
+   },
+   {
+    "source": "/about",
+    "destination": "/why-jvto/our-story",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 210
+   },
+   {
+    "source": "/faq",
+    "destination": "/travel-guide/faq",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 211
+   },
+   {
+    "source": "/reviews",
+    "destination": "/why-jvto/reviews",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 212
+   },
+   {
+    "source": "/all-inclusive",
+    "destination": "/policy/inclusions-exclusions",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 213
+   },
+   {
+    "source": "/student-package",
+    "destination": "/isic/student-package",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 214
+   },
+   {
+    "source": "/custom-package",
+    "destination": "/tours",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 215
+   },
+   {
+    "source": "/office",
+    "destination": "/contact",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 216
+   },
+   {
+    "source": "/how-to-book",
+    "destination": "/travel-guide/booking-information",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 217
+   },
+   {
+    "source": "/terms-and-condition",
+    "destination": "/policy",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 218
+   },
+   {
+    "source": "/trust",
+    "destination": "/verify-jvto",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 229
+   },
+   {
+    "source": "/packages/yogyakarta",
+    "destination": "/tours",
+    "permanent": true,
+    "file": "next.config.ts",
+    "line": 230
+   },
+   {
+    "source": "/api/octo/:path*",
+    "destination": "https://legacy.javavolcano-touroperator.com/api/octo/:path*",
+    "permanent": null,
+    "file": "next.config.ts",
+    "line": 237
+   }
+  ],
+  "middleware_file": "src/middleware.ts",
+  "middleware_map": [
+   {
+    "source": "/reviews",
+    "destination": "/why-jvto/reviews",
+    "file": "src/middleware.ts",
+    "line": 231
+   },
+   {
+    "source": "/about",
+    "destination": "/why-jvto/our-story",
+    "file": "src/middleware.ts",
+    "line": 232
+   },
+   {
+    "source": "/destinations/mount-ijen",
+    "destination": "/destinations/ijen-crater",
+    "file": "src/middleware.ts",
+    "line": 233
+   },
+   {
+    "source": "/destinations/ijen",
+    "destination": "/destinations/ijen-crater",
+    "file": "src/middleware.ts",
+    "line": 238
+   },
+   {
+    "source": "/destinations/tumpak-sewu",
+    "destination": "/destinations/tumpak-sewu-waterfall",
+    "file": "src/middleware.ts",
+    "line": 239
+   },
+   {
+    "source": "/destinations/bromo",
+    "destination": "/destinations/mount-bromo",
+    "file": "src/middleware.ts",
+    "line": 240
+   },
+   {
+    "source": "/how-to-book",
+    "destination": "/travel-guide/booking-information",
+    "file": "src/middleware.ts",
+    "line": 241
+   },
+   {
+    "source": "/what-set-us-apart",
+    "destination": "/why-jvto/the-jvto-difference",
+    "file": "src/middleware.ts",
+    "line": 242
+   },
+   {
+    "source": "/base-knowledge",
+    "destination": "/travel-guide",
+    "file": "src/middleware.ts",
+    "line": 243
+   },
+   {
+    "source": "/office",
+    "destination": "/contact",
+    "file": "src/middleware.ts",
+    "line": 244
+   },
+   {
+    "source": "/student-deals/isic",
+    "destination": "/isic/student-package",
+    "file": "src/middleware.ts",
+    "line": 247
+   },
+   {
+    "source": "/why-jvto/proof-transparency/legal",
+    "destination": "/verify-jvto/legal",
+    "file": "src/middleware.ts",
+    "line": 248
+   },
+   {
+    "source": "/why-jvto/proof-transparency/police-safety",
+    "destination": "/verify-jvto/police-safety",
+    "file": "src/middleware.ts",
+    "line": 251
+   },
+   {
+    "source": "/why-jvto/press-recognition",
+    "destination": "/verify-jvto/press-recognition",
+    "file": "src/middleware.ts",
+    "line": 255
+   },
+   {
+    "source": "/buy-isic",
+    "destination": "/isic/student-package",
+    "file": "src/middleware.ts",
+    "line": 256
+   },
+   {
+    "source": "/payment-information",
+    "destination": "/travel-guide/booking-information",
+    "file": "src/middleware.ts",
+    "line": 260
+   },
+   {
+    "source": "/all-inclusive",
+    "destination": "/policy/inclusions-exclusions",
+    "file": "src/middleware.ts",
+    "line": 261
+   },
+   {
+    "source": "/custom-package",
+    "destination": "/tours",
+    "file": "src/middleware.ts",
+    "line": 262
+   },
+   {
+    "source": "/student-package",
+    "destination": "/isic/student-package",
+    "file": "src/middleware.ts",
+    "line": 263
+   },
+   {
+    "source": "/terms-and-conditions",
+    "destination": "/policy",
+    "file": "src/middleware.ts",
+    "line": 264
+   },
+   {
+    "source": "/blog/blue-fire-ijen-crater-hiking-guide-2025",
+    "destination": "/destinations/ijen-crater",
+    "file": "src/middleware.ts",
+    "line": 270
+   },
+   {
+    "source": "/ijen-crater-blue-fire-tour",
+    "destination": "/destinations/ijen-crater",
+    "file": "src/middleware.ts",
+    "line": 271
+   },
+   {
+    "source": "/tours-from-surabaya",
+    "destination": "/tours/from-surabaya",
+    "file": "src/middleware.ts",
+    "line": 273
+   },
+   {
+    "source": "/tour-from-surabaya",
+    "destination": "/tours/from-surabaya",
+    "file": "src/middleware.ts",
+    "line": 274
+   },
+   {
+    "source": "/tours-from-bali",
+    "destination": "/tours/from-bali",
+    "file": "src/middleware.ts",
+    "line": 275
+   },
+   {
+    "source": "/tour-from-bali",
+    "destination": "/tours/from-bali",
+    "file": "src/middleware.ts",
+    "line": 276
+   }
+  ],
+  "middleware_gone_410": [
+   {
+    "url": "/&",
+    "line": 59
+   },
+   {
+    "url": "/all-inclusive/transport",
+    "line": 60
+   },
+   {
+    "url": "/assets/img/cars/${data}",
+    "line": 61
+   },
+   {
+    "url": "/assets/img/locations/${data.location.images}?0",
+    "line": 62
+   },
+   {
+    "url": "/auth/redirect/facebook",
+    "line": 63
+   },
+   {
+    "url": "/blog/ijen-volcano-historical-activity-east-java",
+    "line": 65
+   },
+   {
+    "url": "/destinations//span[",
+    "line": 66
+   },
+   {
+    "url": "/destinations/bali-hotel-pick-up-to-gilimanuk",
+    "line": 70
+   },
+   {
+    "url": "/destinations/banyuwangi-hotel",
+    "line": 71
+   },
+   {
+    "url": "/destinations/batu",
+    "line": 72
+   },
+   {
+    "url": "/destinations/bondowoso-city",
+    "line": 73
+   },
+   {
+    "url": "/destinations/bondowoso-hotel",
+    "line": 74
+   },
+   {
+    "url": "/destinations/bromo-viewpoint",
+    "line": 75
+   },
+   {
+    "url": "/destinations/ferry-crossing-to-ketapang",
+    "line": 76
+   },
+   {
+    "url": "/destinations/finish-at-surabaya-city",
+    "line": 77
+   },
+   {
+    "url": "/destinations/finish-explore-madakaripura-waterfall",
+    "line": 78
+   },
+   {
+    "url": "/destinations/hotel",
+    "line": 79
+   },
+   {
+    "url": "/destinations/hotel-in-bromo-area",
+    "line": 80
+   },
+   {
+    "url": "/destinations/hotel-in-jember",
+    "line": 81
+   },
+   {
+    "url": "/destinations/ijen-area",
+    "line": 82
+   },
+   {
+    "url": "/destinations/journey-to-bromo",
+    "line": 83
+   },
+   {
+    "url": "/destinations/journey-to-tumpak-sewu",
+    "line": 84
+   },
+   {
+    "url": "/destinations/juanda-airport",
+    "line": 85
+   },
+   {
+    "url": "/destinations/madakaripura-area",
+    "line": 86
+   },
+   {
+    "url": "/destinations/malang",
+    "line": 87
+   },
+   {
+    "url": "/destinations/malang-city",
+    "line": 88
+   },
+   {
+    "url": "/destinations/malang-hotel-pick-up",
+    "line": 89
+   },
+   {
+    "url": "/destinations/malang-to-batu-tour-start",
+    "line": 90
+   },
+   {
+    "url": "/destinations/return-to-malang-hotel",
+    "line": 91
+   },
+   {
+    "url": "/destinations/safari-area-restaurant",
+    "line": 92
+   },
+   {
+    "url": "/destinations/san-terra-de-laponte",
+    "line": 93
+   },
+   {
+    "url": "/destinations/surabaya-to-bondowoso-transfer",
+    "line": 94
+   },
+   {
+    "url": "/destinations/Taman Safari Prigen",
+    "line": 95
+   },
+   {
+    "url": "/destinations/transfer-to-mount-bromo-area",
+    "line": 96
+   },
+   {
+    "url": "/destinations/map//span[",
+    "line": 97
+   },
+   {
+    "url": "/destinations/map/bromo",
+    "line": 98
+   },
+   {
+    "url": "/destinations/map/coffee-cocoa-science-technopark",
+    "line": 99
+   },
+   {
+    "url": "/destinations/map/juanda-airport",
+    "line": 100
+   },
+   {
+    "url": "/destinations/map/madakaripura",
+    "line": 101
+   },
+   {
+    "url": "/destinations/map/papuma-beach",
+    "line": 102
+   },
+   {
+    "url": "/destinations/map/surabaya",
+    "line": 103
+   },
+   {
+    "url": "/destinations/map/yogyakarta",
+    "line": 104
+   },
+   {
+    "url": "/experiences/destination/surabaya",
+    "line": 105
+   },
+   {
+    "url": "/experiences/family-tours",
+    "line": 106
+   },
+   {
+    "url": "/experiences/photography-tours",
+    "line": 107
+   },
+   {
+    "url": "/experiences/volcano-trekking-tours",
+    "line": 108
+   },
+   {
+    "url": "/fast-track",
+    "line": 109
+   },
+   {
+    "url": "/get-page",
+    "line": 110
+   },
+   {
+    "url": "/how-to-pay",
+    "line": 111
+   },
+   {
+    "url": "/insights/",
+    "line": 112
+   },
+   {
+    "url": "/insights/choose-legal-operator",
+    "line": 113
+   },
+   {
+    "url": "/insights/combine-destinations",
+    "line": 114
+   },
+   {
+    "url": "/insights/ijen-screening-explained",
+    "line": 115
+   },
+   {
+    "url": "/insights/isic-student-fairness",
+    "line": 116
+   },
+   {
+    "url": "/isic",
+    "line": 117
+   },
+   {
+    "url": "/isic//span[",
+    "line": 118
+   },
+   {
+    "url": "/jvto-gift-card",
+    "line": 119
+   },
+   {
+    "url": "/language/ch",
+    "line": 120
+   },
+   {
+    "url": "/language/en",
+    "line": 121
+   },
+   {
+    "url": "/login/google/callback",
+    "line": 122
+   },
+   {
+    "url": "/mice",
+    "line": 123
+   },
+   {
+    "url": "/mount-bromo-private-tour",
+    "line": 124
+   },
+   {
+    "url": "/police-escort",
+    "line": 125
+   },
+   {
+    "url": "/policy/booking.json",
+    "line": 126
+   },
+   {
+    "url": "/policy/inclusions_exclusions.json",
+    "line": 127
+   },
+   {
+    "url": "/popular-activity",
+    "line": 128
+   },
+   {
+    "url": "/popular-activity?priceplan=Reguler",
+    "line": 129
+   },
+   {
+    "url": "/popular-activity?url=3d-2n--surabaya---bromo---ijen---bali--(-stargazing-reg-package-)-1669898798697",
+    "line": 130
+   },
+   {
+    "url": "/popular-activity?url=surabaya---ijen---bromo-(3d-2n)-1676510962600",
+    "line": 131
+   },
+   {
+    "url": "/public/about",
+    "line": 132
+   },
+   {
+    "url": "/public/contact",
+    "line": 133
+   },
+   {
+    "url": "/public/custom-package",
+    "line": 134
+   },
+   {
+    "url": "/public/destinations",
+    "line": 135
+   },
+   {
+    "url": "/public/destinations/bali",
+    "line": 136
+   },
+   {
+    "url": "/public/destinations/ijen",
+    "line": 137
+   },
+   {
+    "url": "/public/destinations/juanda-airport",
+    "line": 138
+   },
+   {
+    "url": "/public/destinations/madakaripura",
+    "line": 139
+   },
+   {
+    "url": "/public/destinations/map/madakaripura",
+    "line": 140
+   },
+   {
+    "url": "/public/destinations/map/malang",
+    "line": 141
+   },
+   {
+    "url": "/public/destinations/map/surabaya",
+    "line": 142
+   },
+   {
+    "url": "/public/destinations/papuma-beach",
+    "line": 143
+   },
+   {
+    "url": "/public/destinations/surabaya",
+    "line": 144
+   },
+   {
+    "url": "/public/mice",
+    "line": 145
+   },
+   {
+    "url": "/public/office",
+    "line": 146
+   },
+   {
+    "url": "/public/packages/bali/4d3n",
+    "line": 147
+   },
+   {
+    "url": "/public/review",
+    "line": 148
+   },
+   {
+    "url": "/public/reviews",
+    "line": 149
+   },
+   {
+    "url": "/tours/1-day-bromo-midnight-experience-from-surabaya",
+    "line": 150
+   },
+   {
+    "url": "/tours/2-day-bromo-sunrise-adventure-from-surabaya",
+    "line": 151
+   },
+   {
+    "url": "/tours/2-day-ijen-blue-fire-expedition-from-surabaya",
+    "line": 152
+   },
+   {
+    "url": "/tours/3-day-bromo-and-ijen-volcano-discovery-from-bali",
+    "line": 153
+   },
+   {
+    "url": "/tours/3-day-bromo-and-ijen-volcano-trip-from-surabaya",
+    "line": 154
+   },
+   {
+    "url": "/tours/3-day-bromo-and-madakaripura-waterfall-and-ijen-overland-from-surabaya-to-bali",
+    "line": 155
+   },
+   {
+    "url": "/tours/3-day-ijen-and-bromo-and-madakaripura-waterfall-from-bali-to-surabaya",
+    "line": 156
+   },
+   {
+    "url": "/tours/3-day-ijen-and-bromo-and-madakaripura-waterfall-from-surabaya",
+    "line": 157
+   },
+   {
+    "url": "/tours/3-day-taman-safari-prigen-and-bromo-and-madakaripura-waterfall-family-adventure-from-surabaya",
+    "line": 158
+   },
+   {
+    "url": "/tours/3-day-tumpak-sewu-waterfall-and-bromo-explorer-from-surabaya",
+    "line": 159
+   },
+   {
+    "url": "/tours/4-day-ijen-and-papuma-beach-and-tumpak-sewu-waterfall-and-bromo-from-bali-to-surabaya",
+    "line": 161
+   },
+   {
+    "url": "/tours/4-day-ijen-and-papuma-beach-and-tumpak-sewu-waterfall-and-bromo-from-surabaya",
+    "line": 162
+   },
+   {
+    "url": "/tours/4-day-tumpak-sewu-waterfall-and-bromo-and-ijen-adventure-from-surabaya-to-bali",
+    "line": 163
+   },
+   {
+    "url": "/tours/5-day-ijen-and-bromo-and-madakaripura-waterfall-and-malang-city-adventure-from-surabaya",
+    "line": 164
+   },
+   {
+    "url": "/tours/5-day-ijen-and-papuma-beach-and-tumpak-sewu-waterfall-and-bromo-from-bali-to-surabaya",
+    "line": 165
+   },
+   {
+    "url": "/tours/5-day-ijen-and-papuma-beach-and-tumpak-sewu-waterfall-and-bromo-from-surabaya",
+    "line": 166
+   },
+   {
+    "url": "/tours/destination",
+    "line": 167
+   },
+   {
+    "url": "/tours/destination/18",
+    "line": 168
+   },
+   {
+    "url": "/tours/destination/3",
+    "line": 169
+   },
+   {
+    "url": "/tours/destination/38",
+    "line": 170
+   },
+   {
+    "url": "/tours/destination/5",
+    "line": 171
+   },
+   {
+    "url": "/tours/destination/bali",
+    "line": 172
+   },
+   {
+    "url": "/tours/destination/bromo",
+    "line": 173
+   },
+   {
+    "url": "/tours/destination/coffee-cocoa-science-technopark",
+    "line": 174
+   },
+   {
+    "url": "/tours/destination/ijen",
+    "line": 175
+   },
+   {
+    "url": "/tours/destination/madakaripura",
+    "line": 176
+   },
+   {
+    "url": "/tours/destination/surabaya",
+    "line": 177
+   },
+   {
+    "url": "/tours/destination/taman-safari-prigen",
+    "line": 178
+   },
+   {
+    "url": "/tours/from-bali/1d1n",
+    "line": 179
+   },
+   {
+    "url": "/tours/from-bali/4d3n",
+    "line": 180
+   },
+   {
+    "url": "/tours/from-bali/5d4n",
+    "line": 181
+   },
+   {
+    "url": "/tours/from-surabaya/1d1n",
+    "line": 182
+   },
+   {
+    "url": "/tours/from-surabaya/7d6n",
+    "line": 183
+   },
+   {
+    "url": "/tours/tours/from-surabaya/bromo-1d1n",
+    "line": 184
+   },
+   {
+    "url": "/tours/tours/from-surabaya/bromo-2d1n",
+    "line": 185
+   },
+   {
+    "url": "/tours/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+    "line": 186
+   },
+   {
+    "url": "/tours/tours/from-surabaya/ijen-2d1n",
+    "line": 187
+   },
+   {
+    "url": "/tours/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+    "line": 188
+   },
+   {
+    "url": "/tours/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+    "line": 189
+   },
+   {
+    "url": "/tours/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n",
+    "line": 190
+   },
+   {
+    "url": "/tours/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+    "line": 191
+   },
+   {
+    "url": "/tours/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n",
+    "line": 192
+   },
+   {
+    "url": "/tours/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n",
+    "line": 193
+   },
+   {
+    "url": "/tours/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
+    "line": 194
+   },
+   {
+    "url": "/tours/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+    "line": 195
+   },
+   {
+    "url": "/tours/yogyakarta",
+    "line": 196
+   },
+   {
+    "url": "/tours/yogyakarta/2d1n",
+    "line": 197
+   },
+   {
+    "url": "/tours/yogyakarta/3d2n",
+    "line": 198
+   },
+   {
+    "url": "/tours/yogyakarta/4d3n",
+    "line": 199
+   },
+   {
+    "url": "/tours/yogyakarta/5d4n",
+    "line": 200
+   },
+   {
+    "url": "/tours/yogyakarta/6d5n",
+    "line": 201
+   },
+   {
+    "url": "/travel-guide/booking-payment-cancellation",
+    "line": 202
+   },
+   {
+    "url": "/trips/trip-1D1N.json",
+    "line": 203
+   },
+   {
+    "url": "/trips/trip-package-BALI-3D2N-001.json",
+    "line": 204
+   },
+   {
+    "url": "/trips/trip-package-BALI-3D2N-003.json",
+    "line": 205
+   },
+   {
+    "url": "/trips/trip-package-BALI-4D3N-001.json",
+    "line": 206
+   },
+   {
+    "url": "/trips/trip-package-BALI-5D4N-001.json",
+    "line": 207
+   },
+   {
+    "url": "/trips/trip-package-SUB-2D1N-001.json",
+    "line": 208
+   },
+   {
+    "url": "/trips/trip-package-SUB-3D2N-002.json",
+    "line": 209
+   },
+   {
+    "url": "/trips/trip-package-SUB-3D2N-003.json",
+    "line": 210
+   },
+   {
+    "url": "/trips/trip-package-SUB-3D2N-006.json",
+    "line": 211
+   },
+   {
+    "url": "/trips/trip-package-SUB-4D3N-001.json",
+    "line": 212
+   },
+   {
+    "url": "/trips/trip-package-SUB-4D3N-002.json",
+    "line": 213
+   },
+   {
+    "url": "/trips/trip-package-SUB-4D3N-003.json",
+    "line": 214
+   },
+   {
+    "url": "/trips/trip-package-SUB-5D4N-001.json",
+    "line": 215
+   },
+   {
+    "url": "/trips/trip-package-SUB-5D4N-002.json",
+    "line": 216
+   },
+   {
+    "url": "/trips/trip-package-SUB-6D5N-001.json",
+    "line": 217
+   }
+  ]
+ },
+ "content_readers": [
+  {
+   "file": "src/lib/ecosystemContent/blog.ts",
+   "ekosistem_paths": [],
+   "endpoints": [
+    "/api/website/page"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/bylineExperts.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/people-and-crew/people.json"
+   ],
+   "endpoints": []
+  },
+  {
+   "file": "src/lib/ecosystemContent/claimEvidence.ts",
+   "ekosistem_paths": [
+    "5-experience-engine/evidence-amplification/claim-registry.public.output.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/destinationDetail.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/destination-knowledge"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/entityGraphFacts.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/organization-identity/entity-graph-schema-facts.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/evidenceLedger.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-assets-inventory.json",
+    "1-knowledge-and-evidence-core/credentials-and-public-evidence/credentials.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/evidenceRegistry.ts",
+   "ekosistem_paths": [
+    "5-experience-engine/evidence-amplification/evidence-registry.public.output.json",
+    "5-experience-engine/evidence-amplification/claim-registry.public.output.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/externalEntities.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/organization-identity/external-entities.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/ijenCraterRequirements.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/credentials-and-public-evidence/ijen-crater-tour-requirements.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/markets.ts",
+   "ekosistem_paths": [],
+   "endpoints": [
+    "/api/website/page"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/people.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/people-and-crew/people.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/peopleEvidenceProfiles.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/people-and-crew/people.json"
+   ],
+   "endpoints": []
+  },
+  {
+   "file": "src/lib/ecosystemContent/reviewPlatforms.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/reviews.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/searchIndex.ts",
+   "ekosistem_paths": [
+    "5-experience-engine/evidence-amplification/search-index.output.json"
+   ],
+   "endpoints": [
+    "/api/search"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/siteTrustTiles.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/organization-identity/organization.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/thingsToDoFeed.ts",
+   "ekosistem_paths": [
+    "5-experience-engine/partner-feed/google-things-to-do.feed-output.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/tourDetailCopy.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/tours/tour-detail-copy.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/tourPackageDetail.ts",
+   "ekosistem_paths": [
+    "2-product-and-commercial-core/tour-products",
+    "4-operations-core/vehicle-assignment/vehicle-plans.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/tourSchemaOutput.ts",
+   "ekosistem_paths": [
+    "5-experience-engine/json-ld/pages"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/tourSpineFaq.ts",
+   "ekosistem_paths": [
+    "5-experience-engine/knowledge-feed/tour-spine-faq.feed-output.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/verifyAssetsInventory.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-assets-inventory.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/verifyEvidence.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-ssot.json",
+    "1-knowledge-and-evidence-core/organization-identity/organization.json",
+    "1-knowledge-and-evidence-core/people-and-crew/people.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  },
+  {
+   "file": "src/lib/ecosystemContent/website.ts",
+   "ekosistem_paths": [
+    "5-experience-engine/public-website/pages/*\r\n *      .website-output.json"
+   ],
+   "endpoints": [
+    "/api/website/page",
+    "/api/website/routes"
+   ]
+  },
+  {
+   "file": "src/lib/people/crewReviews.ts",
+   "ekosistem_paths": [
+    "1-knowledge-and-evidence-core/people-and-crew/crew-reviews.json"
+   ],
+   "endpoints": [
+    "/api/file"
+   ]
+  }
+ ],
+ "json_ld": {
+  "emitter": "src/components/seo/PageJsonLdCombined.tsx",
+  "schema_reader": "src/lib/ecosystemContent/schema.ts",
+  "exists": [
+   [
+    "src/components/seo/PageJsonLdCombined.tsx",
+    true
+   ],
+   [
+    "src/lib/ecosystemContent/schema.ts",
+    true
+   ]
+  ]
+ },
+ "navigation": [
+  {
+   "file": "src/lib/ecosystemContent/travelGuideNav.ts",
+   "kind": "travel-guide nav, read from ekosistem",
+   "exists": true
+  },
+  {
+   "file": "src/app/(website)/why-jvto/sidebarMenu.ts",
+   "kind": "why-jvto menu, hardcoded",
+   "exists": true
+  },
+  {
+   "file": "src/components/why-jvto/WhyShell.tsx",
+   "kind": "why-jvto nav, hardcoded",
+   "exists": true
+  },
+  {
+   "file": "src/app/(website)/policy/PolicyEcosystemPage.tsx",
+   "kind": "policy nav labels, hardcoded",
+   "exists": true
+  },
+  {
+   "file": "src/app/(website)/policy/sidebar.tsx",
+   "kind": "policy sidebar, hardcoded",
+   "exists": true
+  },
+  {
+   "file": "src/components/website/Footer.tsx",
+   "kind": "footer hrefs, hardcoded",
+   "exists": true
+  },
+  {
+   "file": "src/components/website/Navbar.tsx",
+   "kind": "header hrefs, hardcoded",
+   "exists": true
+  }
+ ]
+}

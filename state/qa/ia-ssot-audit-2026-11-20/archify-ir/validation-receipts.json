@@ -1,0 +1,10 @@
+{
+ "archify_version": "3.2.0",
+ "quality": "showcase",
+ "maps": [
+  {"goal": "G2", "type": "architecture", "ir": "ir/g2-architecture.json", "html": "g2-architecture-map.html", "validate": "pass", "finalize_gates": {"validate": "pass", "deliver": "pass", "check": "pass", "browser-check": "pass"}, "repair_rounds": 1, "repair": "Round 1: two composition/ambiguous-corridor errors (people-json edges sharing a corridor with platforms -> p-reviews). Moved the review-platforms.json node next to why-jvto/reviews.source.json. No node, edge or label was removed.", "advisory": "1 resolved crossover, 1 route over suggested bends; not visually reviewed"},
+  {"goal": "G3", "type": "dataflow", "ir": "ir/g3-dataflow.json", "html": "g3-dataflow-map.html", "validate": "pass", "finalize_gates": {"validate": "pass", "deliver": "pass", "check": "pass", "browser-check": "pass"}, "repair_rounds": 0, "note": "One flow relabelled and one flow added after reading generate-evidence-amplification.mjs inputs; both passes validated."},
+  {"goal": "G4", "type": "explainer", "ir": "ir/g4-dashboard.archify.md", "html": "g4-verification-dashboard.html", "finalize_gates": {"validate": "pass", "deliver": "pass", "check": "pass", "browser-check": "not-run"}, "repair_rounds": 1, "repair": "Round 1: one writing warning (sentence over 28 reading units); sentence split in two.", "note": "Explainer delivery has no browser-check gate. Statuses on the cards are provisional until Fase 3."}
+ ],
+ "not_done": "No perceptual (visual) review of any of the three pages."
+}

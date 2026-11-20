@@ -1,0 +1,1231 @@
+{
+ "measured_at": "2026-11-20T14:21:52.916Z",
+ "origin": "https://javavolcano-touroperator.com",
+ "rule": "narrative block = p/li/blockquote/dd/td with >= 8 content words; pair counted when jaccard >= 0.6, or the shorter block is >= 0.85 contained in the longer; headings counted when the same heading text appears twice",
+ "pages": {
+  "/": {
+   "status": 200,
+   "blocks": 122,
+   "narrative_blocks": 41,
+   "words": 792,
+   "heading_repeats": [
+    "Mount Bromo",
+    "Ijen Crater",
+    "Madakaripura Waterfall",
+    "Tumpak Sewu Waterfall",
+    "Papuma Beach"
+   ],
+   "pairs_exact": 2,
+   "pairs_near": 0,
+   "pairs": [
+    {
+     "kind": "exact",
+     "jac": 1,
+     "a": "Blue Fire Crater · 2,386m · Pre-dawn hike",
+     "b": "Blue Fire Crater · 2,386m · Pre-dawn hike",
+     "tags": "p/p"
+    },
+    {
+     "kind": "exact",
+     "jac": 1,
+     "a": "Papuma Beach, located in Jember Regency of East Java, is ren",
+     "b": "Papuma Beach, located in Jember Regency of East Java, is ren",
+     "tags": "p/p"
+    }
+   ]
+  },
+  "/blog": {
+   "status": 200,
+   "blocks": 3,
+   "narrative_blocks": 3,
+   "words": 98,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/blog/2026-06-11-ijen-medical-checkup-requirement": {
+   "status": 200,
+   "blocks": 51,
+   "narrative_blocks": 33,
+   "words": 706,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/blog/2026-06-11-kawah-ijen-guide": {
+   "status": 200,
+   "blocks": 35,
+   "narrative_blocks": 25,
+   "words": 492,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/blog/why-not-unlicensed-ijen-operator": {
+   "status": 200,
+   "blocks": 47,
+   "narrative_blocks": 35,
+   "words": 1048,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/contact": {
+   "status": 200,
+   "blocks": 46,
+   "narrative_blocks": 8,
+   "words": 232,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/destinations": {
+   "status": 200,
+   "blocks": 48,
+   "narrative_blocks": 8,
+   "words": 157,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/isic/student-package": {
+   "status": 200,
+   "blocks": 16,
+   "narrative_blocks": 10,
+   "words": 164,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/markets/malaysia": {
+   "status": 200,
+   "blocks": 98,
+   "narrative_blocks": 30,
+   "words": 553,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/markets/singapore": {
+   "status": 200,
+   "blocks": 105,
+   "narrative_blocks": 33,
+   "words": 632,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/policy": {
+   "status": 200,
+   "blocks": 36,
+   "narrative_blocks": 11,
+   "words": 220,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 2,
+   "pairs": [
+    {
+     "kind": "near",
+     "jac": 0.61,
+     "a": "01 Booking, Payment & Cancellation Read policy How to book, deposit and balance requirements, deadlines, approved payment methods, the 48-hour cancellation cut-off, Lifetime Package Credit terms, and force-majeure handli",
+     "b": "Covers how to book with JVTO, deposit and balance payment requirements, deadlines, approved payment methods, the 48-hour cancellation cut-off, Package Credit terms, and what happens if JVTO cancels due to force majeure.",
+     "tags": "li/p"
+    },
+    {
+     "kind": "near",
+     "jac": 0.63,
+     "a": "02 Inclusions & Exclusions Read policy Exactly what is and is not included in a confirmed private package — transport, accommodation, crew, tickets, safety gear, meals — and the write-it-to-bind-it rule.",
+     "b": "Defines exactly what is and is not included in a confirmed JVTO private tour package — transport, accommodation, crew, entrance tickets, safety gear, meals, and the write-it-to-bind-it rule that governs all contractual i",
+     "tags": "li/p"
+    }
+   ]
+  },
+  "/policy/booking-payment-cancellation": {
+   "status": 200,
+   "blocks": 32,
+   "narrative_blocks": 13,
+   "words": 305,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/policy/inclusions-exclusions": {
+   "status": 200,
+   "blocks": 130,
+   "narrative_blocks": 49,
+   "words": 771,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 1,
+   "pairs": [
+    {
+     "kind": "contained",
+     "jac": 0.18,
+     "a": "1 × driver-guide (English-speaking) + licensed local site guides where required",
+     "b": "Groups of 1–3 guests travel with one English-speaking driver-guide; groups of 4–11 have a driver plus a separate escort guide, and licensed local site guides join where a site requires them. JVTO's Ijen guides carry memb",
+     "tags": "td/dd"
+    }
+   ]
+  },
+  "/policy/privacy": {
+   "status": 200,
+   "blocks": 42,
+   "narrative_blocks": 20,
+   "words": 240,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours": {
+   "status": 200,
+   "blocks": 28,
+   "narrative_blocks": 5,
+   "words": 161,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-bali": {
+   "status": 200,
+   "blocks": 64,
+   "narrative_blocks": 25,
+   "words": 487,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-bali/bromo-ijen-3d2n": {
+   "status": 200,
+   "blocks": 227,
+   "narrative_blocks": 66,
+   "words": 1372,
+   "heading_repeats": [
+    "Mount Bromo",
+    "Ijen Crater"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-bali/ijen-bromo-madakaripura-3d2n": {
+   "status": 200,
+   "blocks": 222,
+   "narrative_blocks": 62,
+   "words": 1169,
+   "heading_repeats": [
+    "Ijen Crater",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n": {
+   "status": 200,
+   "blocks": 235,
+   "narrative_blocks": 68,
+   "words": 1497,
+   "heading_repeats": [
+    "Ijen Crater",
+    "Papuma Beach",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n": {
+   "status": 200,
+   "blocks": 235,
+   "narrative_blocks": 67,
+   "words": 1337,
+   "heading_repeats": [
+    "Ijen Crater",
+    "Papuma Beach",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya": {
+   "status": 200,
+   "blocks": 68,
+   "narrative_blocks": 22,
+   "words": 413,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/bromo-1d1n": {
+   "status": 200,
+   "blocks": 157,
+   "narrative_blocks": 44,
+   "words": 935,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/bromo-2d1n": {
+   "status": 200,
+   "blocks": 153,
+   "narrative_blocks": 41,
+   "words": 813,
+   "heading_repeats": [
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n": {
+   "status": 200,
+   "blocks": 227,
+   "narrative_blocks": 76,
+   "words": 1964,
+   "heading_repeats": [
+    "Mount Bromo",
+    "Ijen Crater"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/ijen-2d1n": {
+   "status": 200,
+   "blocks": 209,
+   "narrative_blocks": 58,
+   "words": 1230,
+   "heading_repeats": [
+    "Ijen Crater"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n": {
+   "status": 200,
+   "blocks": 237,
+   "narrative_blocks": 82,
+   "words": 2292,
+   "heading_repeats": [
+    "Ijen Crater",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n": {
+   "status": 200,
+   "blocks": 234,
+   "narrative_blocks": 77,
+   "words": 1953,
+   "heading_repeats": [
+    "Ijen Crater",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n": {
+   "status": 200,
+   "blocks": 220,
+   "narrative_blocks": 62,
+   "words": 1152,
+   "heading_repeats": [
+    "Ijen Crater",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n": {
+   "status": 200,
+   "blocks": 248,
+   "narrative_blocks": 87,
+   "words": 2399,
+   "heading_repeats": [
+    "Ijen Crater",
+    "Papuma Beach",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 1,
+   "pairs": [
+    {
+     "kind": "near",
+     "jac": 0.66,
+     "a": "Noelia Carrasco ★★★★★ 2025-04-29 · Google We did 4D3N from Bali to Surabaya visiting Mount Ijen, Bromo, Tumpak Sewu and Madakaripura Waterfall and we cannot be so grateful! Everything went perfect, and our driver Yandi h",
+     "b": "Noelia Carrasco ★★★★★ 2025-04-29 · Trustpilot We did 4D3N from Bali to Surabaya visiting Mount Ijen, Bromo, Tumpak Sewu and Madakaripura Waterfall and we cannot be so grateful! Everything went perfect.",
+     "tags": "li/li"
+    }
+   ]
+  },
+  "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n": {
+   "status": 200,
+   "blocks": 235,
+   "narrative_blocks": 72,
+   "words": 1642,
+   "heading_repeats": [
+    "Ijen Crater",
+    "Papuma Beach",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n": {
+   "status": 200,
+   "blocks": 232,
+   "narrative_blocks": 67,
+   "words": 1325,
+   "heading_repeats": [
+    "Ijen Crater",
+    "Papuma Beach",
+    "Mount Bromo",
+    "Malang City"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n": {
+   "status": 200,
+   "blocks": 159,
+   "narrative_blocks": 45,
+   "words": 858,
+   "heading_repeats": [
+    "Taman Safari Prigen",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/tumpak-sewu-bromo-3d2n": {
+   "status": 200,
+   "blocks": 147,
+   "narrative_blocks": 41,
+   "words": 799,
+   "heading_repeats": [
+    "Tumpak Sewu Waterfall",
+    "Mount Bromo"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n": {
+   "status": 200,
+   "blocks": 218,
+   "narrative_blocks": 67,
+   "words": 1963,
+   "heading_repeats": [
+    "Tumpak Sewu Waterfall",
+    "Mount Bromo",
+    "Ijen Crater"
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide": {
+   "status": 200,
+   "blocks": 74,
+   "narrative_blocks": 20,
+   "words": 345,
+   "heading_repeats": [
+    "The rulebook before you book."
+   ],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide/best-time-to-visit": {
+   "status": 200,
+   "blocks": 59,
+   "narrative_blocks": 23,
+   "words": 746,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide/booking-information": {
+   "status": 200,
+   "blocks": 120,
+   "narrative_blocks": 49,
+   "words": 943,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 3,
+   "pairs": [
+    {
+     "kind": "near",
+     "jac": 0.69,
+     "a": "If Day 1 is within 14 days : up to 100% full payment may be required at the time of booking.",
+     "b": "If Day 1 is within 14 days, JVTO may require up to 100% full payment at checkout.",
+     "tags": "p/p"
+    },
+    {
+     "kind": "contained",
+     "jac": 0.41,
+     "a": "By bank wire or Wise: no later than 3 days before Day 1",
+     "b": "By card: no later than 5 days before Day 1. By bank transfer/Wise: no later than 3 days before Day 1. Cash (IDR) is only if approved in writing and settled at the JVTO office before departure.",
+     "tags": "li/p"
+    },
+    {
+     "kind": "near",
+     "jac": 0.71,
+     "a": "What happens if I cancel 48 hours or more before Day 1?",
+     "b": "What happens if I cancel less than 48 hours before Day 1 or no-show?",
+     "tags": "summary/summary"
+    }
+   ]
+  },
+  "/travel-guide/faq": {
+   "status": 200,
+   "blocks": 115,
+   "narrative_blocks": 49,
+   "words": 660,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide/ijen-health-screening": {
+   "status": 200,
+   "blocks": 234,
+   "narrative_blocks": 68,
+   "words": 1734,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 1,
+   "pairs": [
+    {
+     "kind": "near",
+     "jac": 0.8,
+     "a": "Chest auscultation by Dr. Ahmad Irwandanu at Baratha Hotel, Bondowoso",
+     "b": "Chest auscultation of a second guest by Dr. Ahmad Irwandanu at Baratha Hotel, Bondowoso",
+     "tags": "td/td"
+    }
+   ]
+  },
+  "/travel-guide/mount-bromo-logistics": {
+   "status": 200,
+   "blocks": 29,
+   "narrative_blocks": 8,
+   "words": 132,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide/packing-and-fitness": {
+   "status": 200,
+   "blocks": 62,
+   "narrative_blocks": 28,
+   "words": 454,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide/police-escort-for-groups": {
+   "status": 200,
+   "blocks": 17,
+   "narrative_blocks": 12,
+   "words": 284,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide/rijik-monthly-closure": {
+   "status": 200,
+   "blocks": 30,
+   "narrative_blocks": 23,
+   "words": 608,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide/safety-on-tours": {
+   "status": 200,
+   "blocks": 137,
+   "narrative_blocks": 28,
+   "words": 667,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide/tumpak-sewu-logistics": {
+   "status": 200,
+   "blocks": 14,
+   "narrative_blocks": 7,
+   "words": 114,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/travel-guide/weather-and-closures": {
+   "status": 200,
+   "blocks": 87,
+   "narrative_blocks": 28,
+   "words": 669,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/verify-jvto": {
+   "status": 200,
+   "blocks": 92,
+   "narrative_blocks": 25,
+   "words": 633,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/verify-jvto/history-artifacts": {
+   "status": 200,
+   "blocks": 58,
+   "narrative_blocks": 18,
+   "words": 503,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/verify-jvto/legal": {
+   "status": 200,
+   "blocks": 134,
+   "narrative_blocks": 39,
+   "words": 957,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/verify-jvto/police-safety": {
+   "status": 200,
+   "blocks": 109,
+   "narrative_blocks": 41,
+   "words": 983,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 1,
+   "pairs": [
+    {
+     "kind": "contained",
+     "jac": 0.19,
+     "a": "Escort photographs document the police connection as a recurring operational pattern, not a one-off staged photo. Two arrival photos at the Bondowoso hotel — one in daylight, one at night, both showing the same type of p",
+     "b": "Tourist Police briefing at Ijen Geopark Information Center with local miners present.",
+     "tags": "p/figcaption"
+    }
+   ]
+  },
+  "/verify-jvto/press-recognition": {
+   "status": 200,
+   "blocks": 89,
+   "narrative_blocks": 27,
+   "words": 693,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 2,
+   "pairs": [
+    {
+     "kind": "contained",
+     "jac": 0.22,
+     "a": "Stefan Loose Reiseführer Indonesien , 4th Edition (DuMont Reiseverlag, 2018, ISBN 978-3-7701-7881-0), names \"Agung\" as the operator of Ijen Bondowoso Homestay on page 287 — an editorial recommendation in a major German-l",
+     "b": "For Stefan Loose, check ISBN 978-3-7701-7881-0, page 287.",
+     "tags": "p/li"
+    },
+    {
+     "kind": "contained",
+     "jac": 0.25,
+     "a": "For Stefan Loose, check ISBN 978-3-7701-7881-0, page 287.",
+     "b": "Yes. Stefan Loose Reiseführer Indonesien: mit Reiseatlas — a German-language Indonesia travel guide — features Ijen Bondowoso Homestay (the founder's 2015 guesthouse, JVTO's historical anchor) on page 287 (ISBN 978-3-770",
+     "tags": "li/p"
+    }
+   ]
+  },
+  "/why-jvto": {
+   "status": 200,
+   "blocks": 100,
+   "narrative_blocks": 22,
+   "words": 469,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 1,
+   "pairs": [
+    {
+     "kind": "near",
+     "jac": 0.72,
+     "a": "Why travelers choose JVTO: police-led safety, verifiable credentials, private-only tours, and documented history. Tap a pillar to see what proves it.",
+     "b": "Why travelers choose JVTO: police-led safety, verifiable credentials, private-only tours, and documented history.",
+     "tags": "p/p"
+    }
+   ]
+  },
+  "/why-jvto/community-standards": {
+   "status": 200,
+   "blocks": 40,
+   "narrative_blocks": 27,
+   "words": 555,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-story": {
+   "status": 200,
+   "blocks": 29,
+   "narrative_blocks": 14,
+   "words": 452,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team": {
+   "status": 200,
+   "blocks": 209,
+   "narrative_blocks": 73,
+   "words": 1571,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 51,
+   "pairs": [
+    {
+     "kind": "near",
+     "jac": 0.6,
+     "a": "\"Always on time no matter what time of the day\" — Pooja Prakash",
+     "b": "\"always on time no matter what time of the day\" (Pooja, Google, Apr 2025)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "contained",
+     "jac": 0.53,
+     "a": "Mount Bromo (6), Mount Ijen (6), Madakaripura Waterfall (1), Tumpak Sewu Waterfall (1)",
+     "b": "Mount Ijen (10), Mount Bromo (8), Tumpak Sewu Waterfall (3), Madakaripura Waterfall (2), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.67,
+     "a": "Mount Bromo (6), Mount Ijen (6), Madakaripura Waterfall (1), Tumpak Sewu Waterfall (1)",
+     "b": "Mount Ijen (6), Mount Bromo (5), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (2)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.75,
+     "a": "Mount Bromo (6), Mount Ijen (6), Madakaripura Waterfall (1), Tumpak Sewu Waterfall (1)",
+     "b": "Mount Bromo (6), Mount Ijen (6), Tumpak Sewu Waterfall (2), Madakaripura Waterfall (1), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.64,
+     "a": "Mount Bromo (6), Mount Ijen (6), Madakaripura Waterfall (1), Tumpak Sewu Waterfall (1)",
+     "b": "Mount Ijen (18), Mount Bromo (14), Tumpak Sewu Waterfall (6), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "contained",
+     "jac": 0.53,
+     "a": "Mount Bromo (6), Mount Ijen (6), Madakaripura Waterfall (1), Tumpak Sewu Waterfall (1)",
+     "b": "Mount Ijen (11), Mount Bromo (8), Tumpak Sewu Waterfall (5), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.62,
+     "a": "Mount Bromo (6), Mount Ijen (6), Madakaripura Waterfall (1), Tumpak Sewu Waterfall (1)",
+     "b": "Mount Bromo (3), Mount Ijen (3), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-006; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-001; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-006; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-002; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-006; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-004; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-006; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-008; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-006; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-007; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-006; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-010; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.62,
+     "a": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (3), Papuma Beach (2)",
+     "b": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (2)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.8,
+     "a": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (3), Papuma Beach (2)",
+     "b": "Mount Ijen (10), Mount Bromo (8), Tumpak Sewu Waterfall (3), Madakaripura Waterfall (2), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.6,
+     "a": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (3), Papuma Beach (2)",
+     "b": "Mount Ijen (6), Mount Bromo (5), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (2)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.67,
+     "a": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (3), Papuma Beach (2)",
+     "b": "Mount Bromo (6), Mount Ijen (6), Tumpak Sewu Waterfall (2), Madakaripura Waterfall (1), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.64,
+     "a": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (3), Papuma Beach (2)",
+     "b": "Mount Ijen (11), Mount Bromo (7), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.69,
+     "a": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (3), Papuma Beach (2)",
+     "b": "Mount Ijen (11), Mount Bromo (8), Tumpak Sewu Waterfall (5), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.79,
+     "a": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (3), Papuma Beach (2)",
+     "b": "Mount Bromo (3), Mount Ijen (3), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-001; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-002; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-001; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-004; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-001; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-008; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-001; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-007; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-001; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-010; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.64,
+     "a": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (2)",
+     "b": "Mount Ijen (11), Mount Bromo (7), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.6,
+     "a": "Mount Ijen (11), Mount Bromo (10), Madakaripura Waterfall (2)",
+     "b": "Mount Ijen (5), Mount Bromo (3), Madakaripura Waterfall (2)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-002; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-004; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-002; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-008; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-002; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-007; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-002; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-010; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.73,
+     "a": "Mount Ijen (10), Mount Bromo (8), Tumpak Sewu Waterfall (3), Madakaripura Waterfall (2), Papuma Beach (1)",
+     "b": "Mount Bromo (6), Mount Ijen (6), Tumpak Sewu Waterfall (2), Madakaripura Waterfall (1), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.65,
+     "a": "Mount Ijen (10), Mount Bromo (8), Tumpak Sewu Waterfall (3), Madakaripura Waterfall (2), Papuma Beach (1)",
+     "b": "Mount Ijen (18), Mount Bromo (14), Tumpak Sewu Waterfall (6), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.75,
+     "a": "Mount Ijen (10), Mount Bromo (8), Tumpak Sewu Waterfall (3), Madakaripura Waterfall (2), Papuma Beach (1)",
+     "b": "Mount Ijen (11), Mount Bromo (8), Tumpak Sewu Waterfall (5), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "Mount Ijen (10), Mount Bromo (8), Tumpak Sewu Waterfall (3), Madakaripura Waterfall (2), Papuma Beach (1)",
+     "b": "Mount Bromo (3), Mount Ijen (3), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-004; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-008; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-004; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-007; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-004; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-010; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.64,
+     "a": "Mount Ijen (6), Mount Bromo (5), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (2)",
+     "b": "Mount Bromo (6), Mount Ijen (6), Tumpak Sewu Waterfall (2), Madakaripura Waterfall (1), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.62,
+     "a": "Mount Ijen (6), Mount Bromo (5), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (2)",
+     "b": "Mount Ijen (11), Mount Bromo (7), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.64,
+     "a": "Mount Ijen (6), Mount Bromo (5), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (2)",
+     "b": "Mount Bromo (3), Mount Ijen (3), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.73,
+     "a": "Mount Ijen (6), Mount Bromo (5), Madakaripura Waterfall (3), Tumpak Sewu Waterfall (2)",
+     "b": "Mount Ijen (5), Mount Bromo (3), Madakaripura Waterfall (2)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-008; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-007; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-008; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-010; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.73,
+     "a": "Mount Bromo (6), Mount Ijen (6), Tumpak Sewu Waterfall (2), Madakaripura Waterfall (1), Papuma Beach (1)",
+     "b": "Mount Ijen (18), Mount Bromo (14), Tumpak Sewu Waterfall (6), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.63,
+     "a": "Mount Bromo (6), Mount Ijen (6), Tumpak Sewu Waterfall (2), Madakaripura Waterfall (1), Papuma Beach (1)",
+     "b": "Mount Ijen (11), Mount Bromo (8), Tumpak Sewu Waterfall (5), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.85,
+     "a": "Mount Bromo (6), Mount Ijen (6), Tumpak Sewu Waterfall (2), Madakaripura Waterfall (1), Papuma Beach (1)",
+     "b": "Mount Bromo (3), Mount Ijen (3), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.86,
+     "a": "KTA-G-2024-007; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "b": "KTA-G-2024-010; BBKSDA Jawa Timur SAR and PPGD training, Paltuding, Ijen, May 2024",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.65,
+     "a": "Mount Ijen (18), Mount Bromo (14), Tumpak Sewu Waterfall (6), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "b": "Mount Ijen (11), Mount Bromo (8), Tumpak Sewu Waterfall (5), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.73,
+     "a": "Mount Ijen (18), Mount Bromo (14), Tumpak Sewu Waterfall (6), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "b": "Mount Bromo (3), Mount Ijen (3), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2), Papuma Beach (1)",
+     "tags": "td/td"
+    },
+    {
+     "kind": "near",
+     "jac": 0.73,
+     "a": "Mount Ijen (11), Mount Bromo (8), Tumpak Sewu Waterfall (5), Madakaripura Waterfall (3), Papuma Beach (1)",
+     "b": "Mount Bromo (3), Mount Ijen (3), Madakaripura Waterfall (2), Tumpak Sewu Waterfall (2), Papuma Beach (1)",
+     "tags": "td/td"
+    }
+   ]
+  },
+  "/why-jvto/our-team/anjas": {
+   "status": 200,
+   "blocks": 27,
+   "narrative_blocks": 15,
+   "words": 826,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/boy": {
+   "status": 200,
+   "blocks": 41,
+   "narrative_blocks": 30,
+   "words": 1444,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/fauzi": {
+   "status": 200,
+   "blocks": 30,
+   "narrative_blocks": 20,
+   "words": 1222,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/fredi": {
+   "status": 200,
+   "blocks": 46,
+   "narrative_blocks": 36,
+   "words": 2561,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/gufron": {
+   "status": 200,
+   "blocks": 39,
+   "narrative_blocks": 27,
+   "words": 1691,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/holili": {
+   "status": 200,
+   "blocks": 25,
+   "narrative_blocks": 15,
+   "words": 881,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/joyo": {
+   "status": 200,
+   "blocks": 22,
+   "narrative_blocks": 13,
+   "words": 657,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/kiki": {
+   "status": 200,
+   "blocks": 31,
+   "narrative_blocks": 21,
+   "words": 855,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/rendi": {
+   "status": 200,
+   "blocks": 38,
+   "narrative_blocks": 26,
+   "words": 1774,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/taufik": {
+   "status": 200,
+   "blocks": 26,
+   "narrative_blocks": 15,
+   "words": 978,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/our-team/yandi": {
+   "status": 200,
+   "blocks": 29,
+   "narrative_blocks": 19,
+   "words": 1053,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/reviews": {
+   "status": 200,
+   "blocks": 313,
+   "narrative_blocks": 28,
+   "words": 1078,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/why-jvto/the-jvto-difference": {
+   "status": 200,
+   "blocks": 145,
+   "narrative_blocks": 32,
+   "words": 832,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 0,
+   "pairs": []
+  },
+  "/entity": {
+   "status": 200,
+   "blocks": 59,
+   "narrative_blocks": 23,
+   "words": 615,
+   "heading_repeats": [],
+   "pairs_exact": 0,
+   "pairs_near": 1,
+   "pairs": [
+    {
+     "kind": "contained",
+     "jac": 0.58,
+     "a": "Indonesian National Police (POLRI) GovernmentOrganization Regulates where JVTO operates https://polri.go.id",
+     "b": "Polisi Pariwisata (POLPAR) Bondowoso — Polres Bondowoso, Indonesian National Police GovernmentOrganization Issues a credential JVTO holds · Regulates where JVTO operates https://polri.go.id",
+     "tags": "li/li"
+    }
+   ]
+  }
+ }
+}

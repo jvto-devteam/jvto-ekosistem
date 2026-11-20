@@ -1,0 +1,1075 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "L2 to L3 map for the 26 audited Page_ID",
+  "output": ".audit/archify/g2-architecture-map.html",
+  "quality_profile": "showcase",
+  "locale": "en"
+ },
+ "components": [
+  {
+   "id": "tg-index",
+   "type": "database",
+   "label": "travel-guide/index.source.json",
+   "sublabel": "TG-01",
+   "pos": [
+    50,
+    70
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "tg-guides",
+   "type": "database",
+   "label": "travel-guide/*.source.json (11)",
+   "sublabel": "TG-02 to TG-12",
+   "pos": [
+    50,
+    138
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "why-index",
+   "type": "database",
+   "label": "why-jvto/index.source.json",
+   "sublabel": "WHY-01",
+   "pos": [
+    50,
+    206
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "why-diff",
+   "type": "database",
+   "label": "why-jvto/the-jvto-difference.source.json",
+   "sublabel": "WHY-02",
+   "pos": [
+    50,
+    274
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "why-reviews",
+   "type": "database",
+   "label": "why-jvto/reviews.source.json",
+   "sublabel": "WHY-03",
+   "pos": [
+    50,
+    342
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "platforms",
+   "type": "database",
+   "label": "review-platforms.json",
+   "sublabel": "credentials-and-public-evidence/",
+   "pos": [
+    50,
+    410
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "reviews-json",
+   "type": "database",
+   "label": "reviews.json",
+   "sublabel": "credentials-and-public-evidence/",
+   "pos": [
+    50,
+    478
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "why-story",
+   "type": "database",
+   "label": "why-jvto/our-story.source.json",
+   "sublabel": "WHY-04",
+   "pos": [
+    50,
+    546
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "why-team",
+   "type": "database",
+   "label": "why-jvto/our-team.source.json",
+   "sublabel": "WHY-05",
+   "pos": [
+    50,
+    614
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "why-crew",
+   "type": "database",
+   "label": "why-jvto/our-team-*.source.json (11)",
+   "sublabel": "WHY-05A",
+   "pos": [
+    50,
+    682
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "people-json",
+   "type": "database",
+   "label": "people.json + crew-reviews.json",
+   "sublabel": "people-and-crew/",
+   "pos": [
+    50,
+    750
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "why-comm",
+   "type": "database",
+   "label": "why-jvto/community-standards.source.json",
+   "sublabel": "WHY-06",
+   "pos": [
+    50,
+    818
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "pol-index",
+   "type": "database",
+   "label": "policies/index.source.json",
+   "sublabel": "POL-01",
+   "pos": [
+    50,
+    886
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "pol-bpc",
+   "type": "database",
+   "label": "policies/booking-payment-cancellation",
+   "sublabel": "POL-02 .source.json",
+   "pos": [
+    50,
+    954
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "pol-ie",
+   "type": "database",
+   "label": "policies/inclusions-exclusions",
+   "sublabel": "POL-03 .source.json",
+   "pos": [
+    50,
+    1022
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "pol-priv",
+   "type": "database",
+   "label": "policies/privacy.source.json",
+   "sublabel": "POL-04",
+   "pos": [
+    50,
+    1090
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "d2",
+   "type": "database",
+   "label": "94 files: products, pricing, itineraries",
+   "sublabel": "not read by the 26 pages",
+   "pos": [
+    50,
+    1204
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "d3",
+   "type": "database",
+   "label": "24 files: booking, payments, travelers",
+   "sublabel": "not read by the 26 pages",
+   "pos": [
+    50,
+    1318
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "d4",
+   "type": "database",
+   "label": "32 files: crew, vehicles, readiness",
+   "sublabel": "not read by the 26 pages",
+   "pos": [
+    50,
+    1432
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "d5-index",
+   "type": "cloud",
+   "label": "manifests/route-output-index.json",
+   "sublabel": "339 routes",
+   "pos": [
+    50,
+    1546
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "d5-web",
+   "type": "cloud",
+   "label": "public-website/pages/*.website-output",
+   "sublabel": "one per route",
+   "pos": [
+    50,
+    1614
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "d5-claims",
+   "type": "cloud",
+   "label": "claim-registry.public.output.json",
+   "sublabel": "evidence-amplification/",
+   "pos": [
+    50,
+    1682
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "d5-ld",
+   "type": "cloud",
+   "label": "json-ld/pages/*.schema-output.json",
+   "sublabel": "one per route",
+   "pos": [
+    50,
+    1750
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-tg",
+   "type": "frontend",
+   "label": "travel-guide/page.tsx",
+   "sublabel": "TG-01 /travel-guide",
+   "pos": [
+    840,
+    70
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-tg-slug",
+   "type": "frontend",
+   "label": "travel-guide/[slug]/page.tsx",
+   "sublabel": "TG-02 to TG-12 (11 slugs)",
+   "pos": [
+    840,
+    138
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-why",
+   "type": "frontend",
+   "label": "why-jvto/page.tsx",
+   "sublabel": "WHY-01 /why-jvto",
+   "pos": [
+    840,
+    206
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-diff",
+   "type": "frontend",
+   "label": "why-jvto/the-jvto-difference/page.tsx",
+   "sublabel": "WHY-02",
+   "pos": [
+    840,
+    274
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-reviews",
+   "type": "frontend",
+   "label": "why-jvto/reviews/page.tsx",
+   "sublabel": "WHY-03",
+   "pos": [
+    840,
+    342
+   ],
+   "size": [
+    320,
+    68
+   ]
+  },
+  {
+   "id": "p-review-id",
+   "type": "frontend",
+   "label": "why-jvto/reviews/[id]/page.tsx",
+   "sublabel": "WHY-03A (271 routes)",
+   "pos": [
+    840,
+    478
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-story",
+   "type": "frontend",
+   "label": "why-jvto/our-story/page.tsx",
+   "sublabel": "WHY-04",
+   "pos": [
+    840,
+    546
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-team",
+   "type": "frontend",
+   "label": "why-jvto/our-team/page.tsx",
+   "sublabel": "WHY-05",
+   "pos": [
+    840,
+    614
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-crew",
+   "type": "frontend",
+   "label": "why-jvto/our-team/[slug]/page.tsx",
+   "sublabel": "WHY-05A (11 routes)",
+   "pos": [
+    840,
+    682
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-comm",
+   "type": "frontend",
+   "label": "why-jvto/community-standards/page.tsx",
+   "sublabel": "WHY-06",
+   "pos": [
+    840,
+    818
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-pol",
+   "type": "frontend",
+   "label": "policy/page.tsx",
+   "sublabel": "POL-01 /policy",
+   "pos": [
+    840,
+    886
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-bpc",
+   "type": "frontend",
+   "label": "policy/booking-payment-cancellation",
+   "sublabel": "POL-02 page.tsx",
+   "pos": [
+    840,
+    954
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-ie",
+   "type": "frontend",
+   "label": "policy/inclusions-exclusions/page.tsx",
+   "sublabel": "POL-03",
+   "pos": [
+    840,
+    1022
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-priv",
+   "type": "frontend",
+   "label": "policy/privacy/page.tsx",
+   "sublabel": "POL-04",
+   "pos": [
+    840,
+    1090
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-why07",
+   "type": "external",
+   "label": "WHY-07 /why-jvto/proof-transparency",
+   "sublabel": "next.config.ts redirect to /verify-jvto",
+   "pos": [
+    840,
+    1158
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "p-pol05",
+   "type": "external",
+   "label": "POL-05 /privacy-policy",
+   "sublabel": "no page.tsx, no redirect rule",
+   "pos": [
+    840,
+    1226
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "w-gap",
+   "type": "security",
+   "label": "No reader among the 26 pages",
+   "sublabel": "red link target",
+   "pos": [
+    840,
+    1318
+   ],
+   "size": [
+    320,
+    68
+   ]
+  },
+  {
+   "id": "w-slugs",
+   "type": "backend",
+   "label": "guideRoutes.ts + sitemap.ts",
+   "sublabel": "route list consumers",
+   "pos": [
+    840,
+    1546
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "w-reader",
+   "type": "backend",
+   "label": "ecosystemContent/website.ts",
+   "sublabel": "getEcosystemWebsitePage",
+   "pos": [
+    840,
+    1614
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "w-claims",
+   "type": "backend",
+   "label": "ecosystemContent/claimEvidence.ts",
+   "sublabel": "loadClaimEvidence",
+   "pos": [
+    840,
+    1682
+   ],
+   "size": [
+    320,
+    54
+   ]
+  },
+  {
+   "id": "w-ld",
+   "type": "backend",
+   "label": "seo/PageJsonLdCombined.tsx",
+   "sublabel": "JSON-LD emitter",
+   "pos": [
+    840,
+    1750
+   ],
+   "size": [
+    320,
+    54
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "L2 jvto-ekosistem: 5 domains",
+   "wraps": [
+    "tg-index",
+    "tg-guides",
+    "why-index",
+    "why-diff",
+    "why-reviews",
+    "platforms",
+    "reviews-json",
+    "why-story",
+    "why-team",
+    "why-crew",
+    "people-json",
+    "why-comm",
+    "pol-index",
+    "pol-bpc",
+    "pol-ie",
+    "pol-priv",
+    "d2",
+    "d3",
+    "d4",
+    "d5-index",
+    "d5-web",
+    "d5-claims",
+    "d5-ld"
+   ],
+   "pad": 30
+  },
+  {
+   "kind": "security-group",
+   "label": "1-knowledge-and-evidence-core (input)",
+   "wraps": [
+    "tg-index",
+    "tg-guides",
+    "why-index",
+    "why-diff",
+    "why-reviews",
+    "platforms",
+    "reviews-json",
+    "why-story",
+    "why-team",
+    "why-crew",
+    "people-json",
+    "why-comm",
+    "pol-index",
+    "pol-bpc",
+    "pol-ie",
+    "pol-priv"
+   ],
+   "pad": 12
+  },
+  {
+   "kind": "security-group",
+   "label": "2-product-and-commercial-core (input)",
+   "wraps": [
+    "d2"
+   ],
+   "pad": 12
+  },
+  {
+   "kind": "security-group",
+   "label": "3-booking-and-journey-core (input)",
+   "wraps": [
+    "d3"
+   ],
+   "pad": 12
+  },
+  {
+   "kind": "security-group",
+   "label": "4-operations-core (input)",
+   "wraps": [
+    "d4"
+   ],
+   "pad": 12
+  },
+  {
+   "kind": "security-group",
+   "label": "5-experience-engine (output)",
+   "wraps": [
+    "d5-index",
+    "d5-web",
+    "d5-claims",
+    "d5-ld"
+   ],
+   "pad": 12
+  },
+  {
+   "kind": "region",
+   "label": "L3 jvto-web: src/app/(website) routes",
+   "wraps": [
+    "p-tg",
+    "p-tg-slug",
+    "p-why",
+    "p-diff",
+    "p-reviews",
+    "p-review-id",
+    "p-story",
+    "p-team",
+    "p-crew",
+    "p-comm",
+    "p-pol",
+    "p-bpc",
+    "p-ie",
+    "p-priv",
+    "p-why07",
+    "p-pol05",
+    "w-gap",
+    "w-slugs",
+    "w-reader",
+    "w-claims",
+    "w-ld"
+   ],
+   "pad": 30
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0-tg-index-p-tg",
+   "from": "tg-index",
+   "to": "p-tg",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    79
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e1-tg-guides-p-tg-slug",
+   "from": "tg-guides",
+   "to": "p-tg-slug",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    147
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2-why-index-p-why",
+   "from": "why-index",
+   "to": "p-why",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    215
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3-why-diff-p-diff",
+   "from": "why-diff",
+   "to": "p-diff",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    283
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4-why-reviews-p-reviews",
+   "from": "why-reviews",
+   "to": "p-reviews",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    351
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5-reviews-json-p-review-id",
+   "from": "reviews-json",
+   "to": "p-review-id",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "reviews.ts",
+   "labelAt": [
+    423,
+    487
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6-reviews-json-p-reviews",
+   "from": "reviews-json",
+   "to": "p-reviews",
+   "fromSide": "right",
+   "toSide": "left",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e7-why-story-p-story",
+   "from": "why-story",
+   "to": "p-story",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    555
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e8-why-team-p-team",
+   "from": "why-team",
+   "to": "p-team",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    623
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e9-why-crew-p-crew",
+   "from": "why-crew",
+   "to": "p-crew",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    691
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e10-people-json-p-crew",
+   "from": "people-json",
+   "to": "p-crew",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "people.ts",
+   "labelAt": [
+    420.1,
+    759
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e11-people-json-p-team",
+   "from": "people-json",
+   "to": "p-team",
+   "fromSide": "right",
+   "toSide": "left",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e12-why-comm-p-comm",
+   "from": "why-comm",
+   "to": "p-comm",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    827
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e13-platforms-p-reviews",
+   "from": "platforms",
+   "to": "p-reviews",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "reviewPlatforms.ts",
+   "labelAt": [
+    446.2,
+    419
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e14-pol-index-p-pol",
+   "from": "pol-index",
+   "to": "p-pol",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    895
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e15-pol-bpc-p-bpc",
+   "from": "pol-bpc",
+   "to": "p-bpc",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    963
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e16-pol-ie-p-ie",
+   "from": "pol-ie",
+   "to": "p-ie",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    1031
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e17-pol-priv-p-priv",
+   "from": "pol-priv",
+   "to": "p-priv",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "owns",
+   "labelAt": [
+    405.6,
+    1099
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e18-d2-w-gap",
+   "from": "d2",
+   "to": "w-gap",
+   "fromSide": "right",
+   "toSide": "left",
+   "variant": "security"
+  },
+  {
+   "id": "e19-d3-w-gap",
+   "from": "d3",
+   "to": "w-gap",
+   "fromSide": "right",
+   "toSide": "left",
+   "variant": "security"
+  },
+  {
+   "id": "e20-d4-w-gap",
+   "from": "d4",
+   "to": "w-gap",
+   "fromSide": "right",
+   "toSide": "left",
+   "variant": "security"
+  },
+  {
+   "id": "e21-d5-index-w-slugs",
+   "from": "d5-index",
+   "to": "w-slugs",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "route list",
+   "labelAt": [
+    423,
+    1555
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e22-d5-web-w-reader",
+   "from": "d5-web",
+   "to": "w-reader",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "/api/website/page",
+   "labelAt": [
+    443.3,
+    1623
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e23-d5-claims-w-claims",
+   "from": "d5-claims",
+   "to": "w-claims",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "/api/file",
+   "labelAt": [
+    420.1,
+    1691
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "e24-d5-ld-w-ld",
+   "from": "d5-ld",
+   "to": "w-ld",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "/api/schema/page",
+   "labelAt": [
+    440.4,
+    1759
+   ],
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "Green: link measured",
+   "items": [
+    "owns: the source file carries this route and route-output-index.json lists it",
+    "Named reader: a jvto-web file requests that ekosistem path"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Red: no link found",
+   "items": [
+    "Domains 2, 3 and 4 are not requested by any of the 26 pages",
+    "WHY-07 and POL-05 have no ekosistem source file"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Snapshot",
+   "items": [
+    "jvto-ekosistem chore/data-hygiene 94c3553c",
+    "jvto-web fix/pdp-itinerary-first 5aec52a4 (local checkout, not live)",
+    "No app/[lang] directory exists in jvto-web"
+   ]
+  }
+ ]
+}

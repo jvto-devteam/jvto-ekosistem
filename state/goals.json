@@ -397,6 +397,20 @@
       "decision": "The \"Six questions to ask any operator\" evidence block stays on the pages that show it, including the policy pages. The removal proposed by the 2026-11-20 IA audit is not carried out.",
       "why": "Measured 2026-11-20: one data home (evidence-amplification/governance.json) and one web component (components/evidence/TravelerQuestions.tsx); visible on 6 of 12 sampled pages. It is repeated display of one source, not repeated authoring, and it puts evidence beside the claims it supports.",
       "note": "Audit folder \"JVTO - Audit Arsitektur Informasi & SSOT Master (2026)\" (Drive export 2026-11-20). Trace and measurements: .audit/discovery/layer-trace.md, e1-recheck-results.md, consolidation-and-goal-map.md. Handoff state/handoff-2026-11-20-ia-ssot-audit.md."
+    },
+    {
+      "id": "single-execution-order-2026-11-20",
+      "date": "2026-11-20",
+      "decision": "For the IA-audit follow-up work (stacked narrative on the live site, one home for menu names, the /verify-jvto trace, baseline metrics and the fact-retrievability benchmark) the order of the 2026-11-20 plan is the only order. It replaces the \"no other page family until P8\" clause of travel-guide-pilot-order, the nav-debt order in the jvto-web handoff of 2026-10-21 and in STATUS TYPED_TEXT_NEXT_DEBT, and the benchmark item of \"Sesi D\" in the handoff of 2026-11-19. The travel-guide pilot is closed; P4, P7 and P8 are not continued as separate packages. Pushes are authorised by the plan when every gate of a package is green, ekosistem first, then jvto-web.",
+      "why": "Measured 2026-11-20: eight places where existing documents gave different orders or scopes for the same work; the pilot handoff was already marked superseded on 2026-10-21 but no decision closed it.",
+      "note": "Plan approved by the owner 2026-11-20 (C:/Users/JAVA VOLCANO/.claude/plans/pasted-content-id-73eb-berikut-adalah-robust-aho.md). Evidence: state/qa/ia-ssot-audit-2026-11-20/."
+    },
+    {
+      "id": "menu-names-live-in-page-sources",
+      "date": "2026-11-20",
+      "decision": "The menu name and position of every why-jvto and policy page are meta.navLabel and meta.navOrder in the page source, as travel-guide already does. Names: Why JVTO, The JVTO Difference, Reviews, Our Story, Our Team, Community Standards; Policy Hub, Booking, Payment & Cancellation, Inclusions & Exclusions, Privacy & Data Protection. Crew profile pages carry no menu name.",
+      "why": "Measured 2026-11-20: jvto-web typed these menus in five arrays that disagreed (two policy labels, the why-jvto order and first label). scripts/test/travel-guide-nav-names.test.mjs now holds all three families.",
+      "note": "Plan approved by the owner 2026-11-20 (C:/Users/JAVA VOLCANO/.claude/plans/pasted-content-id-73eb-berikut-adalah-robust-aho.md). Evidence: state/qa/ia-ssot-audit-2026-11-20/."
     }
   ],
   "backlog": [
@@ -494,7 +508,7 @@
       "id": "ia-ssot-audit-2026-11-20",
       "title": "IA & SSOT audit of 2026-11-20: what is left after the layer trace and the E1 re-measurement",
       "status": "open",
-      "evidence": "26 Page_ID traced on 2026-11-20 (jvto-ekosistem 94c3553c, jvto-web 5aec52a4 local): 22 match all layers, TG-11 and TG-12 are served although the audit planned a 301, WHY-07 already redirects to /verify-jvto, /privacy-policy returns 404. E1: three of the four rule contradictions in the audit are gone from source and production (flight disruption, precedence 5 vs 4 tiers, credit transfer). Open: (1) add the /privacy-policy redirect in jvto-web (decision privacy-policy-legacy-url-redirects); (2) trace the /verify-jvto family (decision verify-jvto-is-the-next-page-family); (3) audit claims not yet measured: cross-cluster duplication, MECE role boundaries, heading order, CTA zoning; (4) the trace files live in the untracked folder .audit/ and have no tracked home yet.",
+      "evidence": "26 Page_ID traced on 2026-11-20 (jvto-ekosistem 94c3553c, jvto-web 5aec52a4 local): 22 match all layers, TG-11 and TG-12 are served although the audit planned a 301, WHY-07 already redirects to /verify-jvto, /privacy-policy returns 404. E1: three of the four rule contradictions in the audit are gone from source and production (flight disruption, precedence 5 vs 4 tiers, credit transfer). Done 2026-11-20: /privacy-policy returns 308 to /policy/privacy on production (jvto-web df868287). Open: (2) trace the /verify-jvto family (decision verify-jvto-is-the-next-page-family); (3) audit claims not yet measured: cross-cluster duplication, MECE role boundaries, heading order, CTA zoning; The trace files and tools are in state/qa/ia-ssot-audit-2026-11-20/.",
       "note": "Audit folder \"JVTO - Audit Arsitektur Informasi & SSOT Master (2026)\" (Drive export 2026-11-20). Trace and measurements: .audit/discovery/layer-trace.md, e1-recheck-results.md, consolidation-and-goal-map.md. Handoff state/handoff-2026-11-20-ia-ssot-audit.md."
     }
   ]

@@ -1,0 +1,112 @@
+Laporan Audit Arsitektur Informasi, Narasi, dan Cetak Biru 4-Pilar MECE Website JVTO
+Entitas: PT Java Volcano Rendezvous / Java Volcano Tour Operator (JVTO) — javavolcano-touroperator.comCakupan Audit: Klaster /travel-guide beserta subpages, /why-jvto beserta subpages, /policy beserta subpages, dan irisannya dengan /verify-jvtoTanggal Audit: November 2026
+Ringkasan Eksekutif
+Audit menyeluruh terhadap klaster /travel-guide, /why-jvto, dan /policy memperlihatkan sebuah paradoks struktural: JVTO memiliki aset kepercayaan yang sangat kuat dan terdokumentasi mendalam (Pendiri Polisi Pariwisata aktif Sprin/4954/XI/2020, legalitas NIB/TDUP 1102230032918 lengkap dengan hash SHA-256, SOP skrining kesehatan Ijen di bawah dr. Ahmad Irwandanu, dan 11 kru tetap bernama tanpa freelancer). Namun kekuatan tersebut tereduksi oleh penumpukan narasi berlapis (content stacking), pengulangan blok boilerplate lintas klaster, dan kaburnya batas peran halaman antara persuasi (/why-jvto), audit bukti (/verify-jvto), panduan operasional (/travel-guide), dan kontrak hukum (/policy).
+
+Dampak empirisnya berdasarkan Google Search Console (1 Mei–17 November 2026), Google Analytics 4 (90 hari terakhir, properti aktif 523722555), dan uji Lighthouse Mobile:
+
+Kanibalisasi kueri merek ("jvto" terpecah ke 14+ URL utama) dan topik operasional ("bbksda ijen", "best time to visit mount bromo", "ijen closure").
+Index bloat: 171 URL ulasan individual (/why-jvto/reviews/[id]) terindeks di GSC, 160 di antaranya 0 klik.
+Risiko kontradiksi aturan di mesin AI (perbedaan redaksi klausul Flight Disruption dan urutan Document Precedence 4 vs 5 tingkat).
+Hambatan teknis: Mobile Total Blocking Time (TBT) /why-jvto sebesar 1.270 ms (skor 0,76); /travel-guide/safety-on-tours gagal diakses (inaccessible) saat crawl dan gagal Rich Results (error Cuplikan ulasan: Kolom "name" tidak ada); serta polusi tracking GA4 karena page_view (20.051 kejadian) ditandai sebagai Key Event dan purchase (344) > begin_checkout (291) akibat pengulangan di /my-booking/[hash].
+1. Ekstraksi Penuh Struktur, Konten Tayang, dan Peta URL Saat Ini
+1.1 Struktur Navigasi Global dan Blok Pengulang
+Top Bar tetap: Tourist Police-Led Private Tours; Licensed East Java Operator (No. 1102230032918).
+Header Utama: Dropdown Tours (Popular 3D2N/4D3N Surabaya; By Location: /tours/from-surabaya, /tours/from-bali, /tours 17 rute privat), /destinations, /why-jvto, /verify-jvto, /travel-guide. Catatan: /policy tidak ada di header, hanya di footer paling bawah.
+Blok 3 Kartu Kepercayaan di hampir seluruh halaman: Tourist Police-Led (Bripka Agung Sambuko, Sprin/4954/XI/2020), Licensed Operator (PT Java Volcano Rendezvous, NIB & TDUP 1102230032918), Bondowoso Office (Jl. Khairil Anwar No.102 A).
+1.2 Klaster Travel Guide (/travel-guide) — FILE 005 / GUIDE
+H1: "The rulebook before you book." (bertubrukan langsung dengan /policy), update May 2026 (11 guide articles, ~25 min reading time).
+Duplikasi internal: §04 (All articles) dan §06 (Official guide text) menampilkan daftar 11 tautan sub-halaman yang identik dua kali dalam satu halaman; §06 juga menempelkan Document Precedence 4 tingkat.
+Ringkasan 11 sub-halaman:
+/travel-guide/ijen-health-screening (89 klik GSC; top organic driver; terkanibalisasi /blog/2026-06-11-ijen-medical-checkup-requirement 19 klik).
+/travel-guide/packing-and-fitness (66 klik, 5.025 impr GSC; driver #2).
+/travel-guide/weather-and-closures (10 klik GSC; tumpang tindih dengan rijik-monthly-closure; ditempeli blok Six Questions).
+/travel-guide/best-time-to-visit (9 klik GSC; bersaing dengan /destinations/mount-bromo).
+/travel-guide/booking-information (3 klik GSC; memuat panduan operasional unik: 5 langkah booking, My Booking Portal, diskon grup FOC 18+/35+/50+, rekening BRI/BCA, SOP jemput 6 titik, WIB/WITA — namun tenggelam oleh duplikasi klausul batal & konflik redaksi Flight Disruption).
+/travel-guide/faq (18 klik, CTR 2,41% GSC; 20 Q&A dalam 6 kategori; mengaburkan urutan Document Precedence).
+/travel-guide/mount-bromo-logistics (0 klik, 1 impr GSC; 97 sesi GA4).
+/travel-guide/tumpak-sewu-logistics (48 sesi GA4; anomali landing page 0,27 dtk).
+/travel-guide/safety-on-tours (gagal diakses saat crawl; 0 klik GSC; error Rich Result Cuplikan ulasan).
+/travel-guide/police-escort-for-groups (0 klik GSC; landing page 1,21 dtk; terlalu sempit berdiri sendiri).
+/travel-guide/rijik-monthly-closure (0 klik, 22 impr GSC; kanibalisasi weather-and-closures).
+1.3 Klaster Why JVTO (/why-jvto) — FILE 004 / WHY JVTO
+Mega-hub dengan jump-links (#difference, #reviews, #story, #team, #standards, #proof, #faq) yang menumpuk seluruh isi 5 sub-halaman + Proof Locker + blok Six Questions + teks jangkar keliru (/why-jvto/ijen-health-screening).
+Sub-halaman:
+/why-jvto/the-jvto-difference (FILE 004A): duplikasi terparah (menyalin penuh bukti SHA-256 /verify-jvto, alokasi armada /policy/inclusions-exclusions, skrining Ijen, Plan B, dan Six Questions).
+/why-jvto/reviews (30 klik GSC; Trustpilot 4,8/5 [63], Google 4,9/5 [206], TripAdvisor 4,95/5 [21]; memiliki 4 tag H1; memecah otoritas ke 171 URL /reviews/[id] yang mayoritas 0 klik).
+/why-jvto/our-story (FILE 004C; 2015 Ijen Bondowoso Homestay -> PT & TDUP 11 Feb 2023; Booking.com Award 9,4/10; buku Stefan Loose ISBN 987-3-7701-7881-0 hal. 287).
+/why-jvto/our-team (FILE 004D; 14 klik, CTR 3,56%; 11 kru tetap bernama berlisensi HPWKI KTA + Mr. Sam + Dr. Ahmad; 9 dari 11 sub-URL /our-team/[nama] mencatat 0 klik).
+/why-jvto/community-standards (HPWKI SK AHU-0001072.AH.01.07.TAHUN 2024, INDECON, ISIC, Sulfur Miner Etiquette pikulan 70–90 kg, Local Boys Policy, What We Don't Do — namun ditempeli 3 ringkasan Policy & aturan batal 48 jam).
+/why-jvto/proof-transparency (URL legacy/yatim, 14 impr, 0 klik).
+1.4 Klaster Policies (/policy) — FILE 006 / POLICY
+/policy: Version 5 dated 2026-01-17 (v5). Cacat kritis: duplikasi ganda di dalam satu halaman (H1/H2 "Read the rulebook before you book", 3 kartu kebijakan, dan Document Precedence 5 tingkat tampil dua kali). Tautan mencampur URL dengan dan tanpa trailing slash.
+/policy/booking-payment-cancellation: Tanpa stempel versi v5; ditempeli blok promosi Six Questions + PDF NIB/KTA/BBKSDA/SIP.
+/policy/inclusions-exclusions: Version 2026-01-17 (v5); 6 seksi kontrak Write-it-to-Bind-it sangat rapi, namun ditempeli kartu KTA Anjas & Gufron + blok Six Questions.
+/policy/privacy: Version 2026-01-17 (v5); 7 seksi bersih (Xendit PCI DSS), namun terduplikasi oleh URL legacy /privacy-policy (17 sesi GA4, durasi 3,63 dtk).
+2. Analisis Kontradiksi Narasi & Logika
+Pergeseran Aturan (Rule Drift): Konflik redaksi klausul Flight Disruption antara teks kontrak /policy/booking-payment-cancellation (gangguan alam terverifikasi -> reaktivasi 1x dengan 50% Recovery Fee) vs cuplikan terindeks lama di /travel-guide/booking-information (pembatalan maskapai -> potong 50% sisa jadi kredit).
+Inkonsistensi Document Precedence: 5 tingkat di /policy vs 4 tingkat di /travel-guide §06 vs gabungan tanpa urutan di /travel-guide/faq.
+Batas Transfer Lifetime Package Credit: Beranda menyebut "transferable to any traveler" tanpa batas, sedangkan /policy membatasi tegas 1x transfer.
+Kebocoran Blok "Six Questions" di 4 URL berbeda: (/why-jvto, /why-jvto/the-jvto-difference, /policy/booking-payment-cancellation, /policy/inclusions-exclusions).
+3. Landasan Teoritis Ganda (AI/GEO & Pelanggan)
+Kerangka AI/GEO (Aggarwal et al., 2024, ACM SIGKDD): Penambahan kutipan, statistik/angka konkret, dan sitasi sumber meningkatkan visibilitas AI hingga +30%–41% (sumber peringkat ke-5 melonjak hingga +115,1%), sedangkan pengulangan kata kunci mekanis menurunkan visibilitas sebesar 8,3%–9%. Fakta yang terjebak di PDF/gambar sering luput dari ekstraksi AI; wajib didampingi teks HTML plain-text (geografi, lisensi, spesialisasi, skala grup), pembuka Answer-First (2–4 kalimat), tabel HTML murni, dan Schema JSON-LD sinkron.
+Kerangka Pelanggan (MECE, SSOT, Cognitive Load, TAM): Satu pertanyaan = satu pemilik kanonis. Memisahkan tahap evaluasi (/why-jvto), verifikasi (/verify-jvto), persiapan lapangan (/travel-guide), dan komitmen hukum (/policy) menurunkan beban kognitif dan mempercepat konversi.
+4. Cetak Biru Pengelompokan Ulang: Arsitektur 4-Pilar MECE & SSOT
+Pilar
+URL & Tajuk Utama
+Scope In (Tanggung Jawab Konten)
+Scope Out (Larangan & Pembersihan)
+Pilar 1
+/why-jvto"Why Travel with JVTO: Private, Police-Led & Accountable"
+Diferensiasi komparatif, sejarah 2015–2026, agregasi ulasan, profil 11 kru tetap, etika HPWKI/INDECON/ISIC.
+PDF legalitas/SHA-256 (pindah ke /verify-jvto), klausul batal 48 jam & SOP medis/cuca (pindah ke /policy & /travel-guide).
+Pilar 2
+/verify-jvto"Verify JVTO: Public Licenses, Police Orders & Audit Trail"
+Seluruh dokumen PDF, ringkasan teks HTML legalitas, hash SHA-256, link verifikasi publik resmi, serta blok Six Questions sebagai indeks audit.
+Narasi emosional/sejarah panjang, packing list, klausul refund/kebijakan hukum detail.
+Pilar 3
+/travel-guide"East Java Field Guide: Preparation, Logistics & Conditions"
+8 panduan operasional inti dalam 4 rak fungsional (Before You Go, Destination Logistics, Health/Safety/Access, Quick Reference). Konsolidasi rijik-monthly-closure ke weather-and-closures, police-escort-for-groups ke safety-on-tours, dan blog medis ke ijen-health-screening.
+Penggunaan kata "Rulebook", teks kontrak pembatalan panjang, dan hirarki Document Precedence.
+Pilar 4
+/policy"Booking Rulebook & Legal Policies"
+Pemilik tunggal istilah Rulebook. 3 kontrak murni terversi v5, 1 blok Document Precedence 5 tingkat, dan tabel ringkasan kebijakan 1-pandangan. Redirect 301 dari /privacy-policy ke /policy/privacy.
+HAPUS TOTAL blok Six Questions, promosi tur, dan penyebaran kartu KTA kru.
+5. Roadmap Implementasi 8 Minggu & Matriks KPI Terukur
+5.1 Roadmap Implementasi 8 Minggu
+Fase 1 (Minggu 1–2): Perbaikan Higienitas & Koreksi Kritis GA4
+Hapus tanda Key Event pada page_view di GA4 dan deduplikasi event purchase pada /my-booking/[hash].
+Perbaiki aksesibilitas /travel-guide/safety-on-tours serta perbaiki Schema Rich Results.
+Tentukan 1 redaksi baku Flight Disruption dan urutan 5 tingkat Document Precedence.
+Terapkan Redirect 301 dari /privacy-policy ke /policy/privacy dan hapus /why-jvto/proof-transparency.
+Fase 2 (Minggu 3–4): Restrukturisasi Content Stacking & Pembersihan Bloat
+Hapus duplikasi intra-halaman di /policy dan /travel-guide.
+Cabut blok Six Questions dari /policy dan /why-jvto/the-jvto-difference.
+Pisahkan dengan tegas peran /travel-guide/booking-information (panduan operasional) dan /policy/booking-payment-cancellation (kontrak hukum).
+Konsolidasi sub-halaman rijik-monthly-closure dan police-escort-for-groups via Redirect 301.
+Pasang header noindex pada 171 URL /why-jvto/reviews/[id].
+Fase 3 (Minggu 5–8): Optimasi GEO, Kinerja Akses, dan Pengujian Pengadaan
+Kurangi Mobile TBT pada /why-jvto hingga <200 ms (target skor Lighthouse >=0,90).
+Format ulang seluruh jawaban inti menggunakan struktur Answer-First, tabel HTML murni, dan penulisan teks plain-text pendamping PDF.
+Synchronize Schema JSON-LD di seluruh 4 pilar.
+Lakukan pengujian GEO mingguan menggunakan Fixed Prompt Set (20–30 prompt) di Google AI Mode, ChatGPT Search, dan Perplexity.
+5.2 Matriks KPI Terukur (Baseline vs Target 60–90 Hari)
+Indikator Kinerja (KPI)
+Kondisi Baseline (November 2026)
+Target Audit (60–90 Hari)
+GA4 Tracking Health
+page_view = Key Event (20.051); purchase (344) > begin_checkout (291)
+page_view = 0 Key Events; purchase <= begin_checkout (Akurasi 100%)
+Lighthouse Mobile Performance
+/why-jvto TBT = 1.270 ms (Skor 0,76)
+TBT < 200 ms (Skor Performance >= 0,90)
+Konsentrasi Topik & SSOT
+Kueri merek & operasional terpecah ke 14+ URL; 160/171 URL review 0-klik
+>=85% impresi kueri spesifik masuk ke 1 URL kanonis; penurunan >80% URL 0-klik
+Konversi Funnel
+Kebocoran kognitif di halaman kebijakan/ops
+Peningkatan assisted conversion rate dari klaster /travel-guide dan /why-jvto
+Generative Engine Visibility (GEO)
+Kontradiksi klausul di mesin AI; informasi PDF tidak terkonversi
+0 kontradiksi aturan di pencarian AI; peningkatan citation share pada kueri non-merek
+

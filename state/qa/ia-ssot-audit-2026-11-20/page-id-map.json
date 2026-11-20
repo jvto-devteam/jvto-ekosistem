@@ -1,0 +1,2841 @@
+{
+ "generated_at": "2026-11-20T13:06:15.431Z",
+ "ekosistem_head": "94c3553c641ac69edac2c7a9e2edff0d36742299",
+ "web_head": "5aec52a4065e773ae6178d9f0380956285f06cd2",
+ "web_branch": "fix/pdp-itinerary-first",
+ "crawl_records": 345,
+ "rule": {
+  "labels": {
+   "L1_ONLY": "in audit; no ekosistem source, no index entry, no page.tsx, no redirect",
+   "L2_MISSING": "no *.source.json with this route",
+   "L3_MISSING": "no page.tsx serves the slug and no redirect",
+   "L3_REDIRECTED": "a redirect rule has this slug as its source",
+   "EXTERNAL": "target is outside both repos (none of the 26 so far)"
+  },
+  "note": "Status describes whether the audit row matches the repos as they are. It does not say which side is right.",
+  "status": {
+   "VERIFIED": "source + index entry + page.tsx present, audit plans no 301",
+   "MISMATCH": "present and served, while the audit row records a planned 301 that is not in the code",
+   "OBSOLETE": "slug is redirected or exists in neither repo",
+   "UNVERIFIED": "anything else; fixed in Fase 3"
+  }
+ },
+ "pages": [
+  {
+   "page_id": "TG-01",
+   "L1_audit": {
+    "url_slug": "/travel-guide",
+    "klaster": "/travel-guide",
+    "level_ia": 1,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pisahkan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Peta panduan lapangan terpusat sebelum memesan ekspedisi Bromo, Ijen, dan Tumpak Sewu",
+    "pola_internal_linking": "Hub -> 8 panduan inti TG-02 s/d TG-10; 1 tautan singkat ke /policy (kontrak) & /verify-jvto (bukti)",
+    "breadcrumb": "Travel Guide (FILE 005 / GUIDE)"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/index.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide",
+     "domain": "travel-guide",
+     "slug": "index",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/base-knowledge (src/middleware.ts:243)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "CollectionPage",
+     "ItemList",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [
+     "Sprin/4954/XI/2020"
+    ],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 10,
+    "tokens_checked": 6,
+    "tokens_in_L2_source": 5,
+    "tokens_in_L3_output": 5,
+    "tokens_in_neither": [
+     "Sprin/4954/XI/2020"
+    ],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Update May 2026",
+      "token": "2026",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Agung \"Mr. Sam\" Sambuko (Sprin/4954/XI/2020)",
+      "token": "Sprin/4954/XI/2020",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SE.35/K2/BIDTEK.1/KSA/1/2024",
+      "token": "SE.35/K2/BIDTEK.1/KSA/1/2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Rijik Jumat pertama sejak Maret 2019",
+      "token": "2019",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Deposit 20% (100% H-14), lunas H-5",
+      "token": "100",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Ijen 2.386 m",
+      "token": "2.386",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-02",
+   "L1_audit": {
+    "url_slug": "/travel-guide/ijen-health-screening",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pertahankan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Kewajiban skrining kesehatan fisik pra-pendakian Ijen di hotel dengan sertifikat digital bertanda tangan BSrE sesuai Edaran BBKSDA",
+    "pola_internal_linking": "Spoke TG-02 <-> TG-01; link keluar ke /destinations/ijen-crater, /verify-jvto/legal, & /policy/booking-payment-cancellation; terima 301/canonical dari blog medis",
+    "breadcrumb": "Travel Guide / IJEN / HEALTH / SCREENING"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/ijen-health-screening.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/ijen-health-screening",
+     "domain": "travel-guide",
+     "slug": "ijen-health-screening",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__ijen-health-screening.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__ijen-health-screening.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/ijen-health-screening",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/ijen-health-screening"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__ijen-health-screening.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [
+     "1102230032918",
+     "AHU-0010187.AH.01.01.TAHUN"
+    ],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 12,
+    "tokens_checked": 18,
+    "tokens_in_L2_source": 16,
+    "tokens_in_L3_output": 16,
+    "tokens_in_neither": [
+     "1102230032918",
+     "AHU-0010187.AH.01.01.TAHUN"
+    ],
+    "meta_title_audit": "Ijen Health Certificate — BBKSDA Permit & Screening / JVTO",
+    "meta_title_in_L2_source": false,
+    "meta_title_in_L3_output": false,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "SE.35/K2/BIDTEK.1/KSA/1/2024 (6 Jan 2024)",
+      "token": "SE.35/K2/BIDTEK.1/KSA/1/2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SE.35/K2/BIDTEK.1/KSA/1/2024 (6 Jan 2024)",
+      "token": "2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SE.1658/K2/BIDTEK.1/KSA/9/2024 (6 Sept 2024)",
+      "token": "SE.1658/K2/BIDTEK.1/KSA/9/2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SE.1658/K2/BIDTEK.1/KSA/9/2024 (6 Sept 2024)",
+      "token": "2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Ijen 2.386 m",
+      "token": "2.386",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "dr. Ahmad Irwandanu (STR QN00001073380217 s/d 6 Jan 2031",
+      "token": "QN00001073380217",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "dr. Ahmad Irwandanu (STR QN00001073380217 s/d 6 Jan 2031",
+      "token": "2031",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SIP 503.446/664/DRU/4/430.9.13/2026 & 503.446/658-1268/DRU/4/430.9.13/2025)",
+      "token": "503.446/664/DRU/4/430.9.13/2026",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SIP 503.446/664/DRU/4/430.9.13/2026 & 503.446/658-1268/DRU/4/430.9.13/2025)",
+      "token": "503.446/658-1268/DRU/4/430.9.13/2025",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SOP IHS-SOP-001 v0.3 (SpO2 >=95% normal, <=91% prioritas",
+      "token": "IHS-SOP-001",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "TD <140/<90",
+      "token": "140",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Nadi 50–100 bpm)",
+      "token": "100",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "7 kematian jalur 2015–2024",
+      "token": "2015",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "7 kematian jalur 2015–2024",
+      "token": "2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "2 surat palsu 2024",
+      "token": "2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "NIB 1102230032918",
+      "token": "1102230032918",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "AHU-0010187.AH.01.01.TAHUN 2023",
+      "token": "AHU-0010187.AH.01.01.TAHUN",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "AHU-0010187.AH.01.01.TAHUN 2023",
+      "token": "2023",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-03",
+   "L1_audit": {
+    "url_slug": "/travel-guide/packing-and-fitness",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pertahankan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Panduan perlengkapan berlapis, suhu pre-dawn, peringatan perhiasan perak Ijen, kebugaran per lokasi, & program latihan 8 minggu",
+    "pola_internal_linking": "Spoke TG-03 <-> TG-01; link kontekstual ke TG-02 (skrining medis), TG-05 (musim), & 3 halaman destinasi",
+    "breadcrumb": "Travel Guide / PACKING / AND / FITNESS"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/packing-and-fitness.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/packing-and-fitness",
+     "domain": "travel-guide",
+     "slug": "packing-and-fitness",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__packing-and-fitness.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__packing-and-fitness.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/travel-guide/packing-list (next.config.ts:198)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/packing-and-fitness",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/packing-and-fitness"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__packing-and-fitness.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [
+     "Sprin/4954/XI/2020",
+     "QN00001073380217"
+    ],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 8,
+    "tokens_checked": 5,
+    "tokens_in_L2_source": 3,
+    "tokens_in_L3_output": 2,
+    "tokens_in_neither": [
+     "Sprin/4954/XI/2020",
+     "QN00001073380217"
+    ],
+    "meta_title_audit": "Packing & Fitness for Bromo, Ijen & Tumpak Sewu / JVTO",
+    "meta_title_in_L2_source": false,
+    "meta_title_in_L3_output": false,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "NIB & TDUP 1102230032918",
+      "token": "1102230032918",
+      "in_L2_source": true,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Mr. Sam (Sprin/4954/XI/2020)",
+      "token": "Sprin/4954/XI/2020",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Dr. Ahmad Irwandanu (STR QN00001073380217)",
+      "token": "QN00001073380217",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Bromo Penanjakan 2.770 m (5–15 C)",
+      "token": "2.770",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Ijen 2.386 m (3 km/arah, 1,5–2 jam, 10–15 C, larangan perhiasan perak, headlamp & trekkin…",
+      "token": "2.386",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-04",
+   "L1_audit": {
+    "url_slug": "/travel-guide/weather-and-closures",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Perkuat Konten",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Pola penutupan Bromo/Ijen/air terjun, peringatan vulkanologi PVMBG, aturan Jumat pertama Rijik, & SOP Plan-B saat kondisi berubah",
+    "pola_internal_linking": "Spoke TG-04 <-> TG-01; terima 301 dari TG-12 (#rijik-monthly-closure); link aturan kredit/refund ke POL-02",
+    "breadcrumb": "Travel Guide / WEATHER / AND / CLOSURES"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/weather-and-closures.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/weather-and-closures",
+     "domain": "travel-guide",
+     "slug": "weather-and-closures",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__weather-and-closures.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__weather-and-closures.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/weather-and-closures",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/weather-and-closures"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__weather-and-closures.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [
+     "SE.1658/K2/BIDTEK.1/KSA/9/2024",
+     "86f9c225",
+     "IHS-SOP-001"
+    ],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 7,
+    "tokens_checked": 6,
+    "tokens_in_L2_source": 3,
+    "tokens_in_L3_output": 2,
+    "tokens_in_neither": [
+     "SE.1658/K2/BIDTEK.1/KSA/9/2024",
+     "86f9c225",
+     "IHS-SOP-001"
+    ],
+    "meta_title_audit": "Weather, Volcano Alerts & Closures – How JVTO Handles Changes",
+    "meta_title_in_L2_source": true,
+    "meta_title_in_L3_output": true,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Bromo 2.329 m (BBTNBTS, periode Kasada)",
+      "token": "2.329",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Ijen 2.386 m (BBKSDA Jatim, tutup Rijik setiap Jumat pertama)",
+      "token": "2.386",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SE.1658/K2/BIDTEK.1/KSA/9/2024 (6 Sept 2024, SHA-256 86f9c225)",
+      "token": "SE.1658/K2/BIDTEK.1/KSA/9/2024",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SE.1658/K2/BIDTEK.1/KSA/9/2024 (6 Sept 2024, SHA-256 86f9c225)",
+      "token": "2024",
+      "in_L2_source": true,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SE.1658/K2/BIDTEK.1/KSA/9/2024 (6 Sept 2024, SHA-256 86f9c225)",
+      "token": "86f9c225",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "SOP IHS-SOP-001",
+      "token": "IHS-SOP-001",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-05",
+   "L1_audit": {
+    "url_slug": "/travel-guide/best-time-to-visit",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pertahankan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Kalender bulan-ke-bulan musim kemarau (Mei–Okt) vs hujan (Nov–Apr) untuk Bromo, api biru Ijen, & Tumpak Sewu",
+    "pola_internal_linking": "Spoke TG-05 <-> TG-01; terima link dari /destinations/mount-bromo; link keluar ke TG-03 & TG-04",
+    "breadcrumb": "Travel Guide > BEST / TIME / TO / VISIT"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/best-time-to-visit.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/best-time-to-visit",
+     "domain": "travel-guide",
+     "slug": "best-time-to-visit",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__best-time-to-visit.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__best-time-to-visit.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/best-time-to-visit",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/best-time-to-visit"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__best-time-to-visit.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 8,
+    "tokens_checked": 4,
+    "tokens_in_L2_source": 4,
+    "tokens_in_L3_output": 3,
+    "tokens_in_neither": [],
+    "meta_title_audit": "Best Time to Visit Bromo, Ijen & Tumpak Sewu / JVTO",
+    "meta_title_in_L2_source": false,
+    "meta_title_in_L3_output": false,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Penanjakan 2.770 m (sunrise ~05:00)",
+      "token": "2.770",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Ijen 2.386 m (api biru 00:00–03:00)",
+      "token": "2.386",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Tumpak Sewu 120+ air terjun, jalur Glidih 1,5 km, debit puncak Jan–Apr",
+      "token": "120",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "NIB/TDUP 1102230032918",
+      "token": "1102230032918",
+      "in_L2_source": true,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-06",
+   "L1_audit": {
+    "url_slug": "/travel-guide/booking-information",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Tidak - Hanya Ringkasan",
+    "rekomendasi_migrasi": "Pisahkan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Panduan praktis pemesanan website (5 langkah), My Booking Portal, diskon grup FOC (18+/35+/50+), rekening BRI/BCA, SOP jemput 6 titik, & zona waktu WIB/WITA",
+    "pola_internal_linking": "Spoke TG-06 <-> TG-01; kotak rujukan resmi ke POL-02 untuk seluruh klausul pembayaran & pembatalan",
+    "breadcrumb": "Travel Guide / BOOKING / INFORMATION"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/booking-information.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/booking-information",
+     "domain": "travel-guide",
+     "slug": "booking-information",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__booking-information.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__booking-information.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/how-to-book (next.config.ts:217)",
+     "/how-to-book (src/middleware.ts:241)",
+     "/payment-information (src/middleware.ts:260)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/booking-information",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/booking-information"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__booking-information.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 8,
+    "tokens_checked": 1,
+    "tokens_in_L2_source": 1,
+    "tokens_in_L3_output": 1,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Deposit 20% (100% H-14)",
+      "token": "100",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-07",
+   "L1_audit": {
+    "url_slug": "/travel-guide/faq",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Tidak - Hanya Ringkasan",
+    "rekomendasi_migrasi": "Pisahkan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Indeks jawaban cepat (20 Q&A dalam 6 kategori) untuk pertanyaan berulang calon tamu",
+    "pola_internal_linking": "Hub Q&A TG-07 -> tautan keluar langsung ke SSOT terkait (TG-02 s/d TG-10, POL-01, POL-02, POL-03)",
+    "breadcrumb": "Travel Guide / FAQ"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/faq.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/faq",
+     "domain": "travel-guide",
+     "slug": "faq",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__faq.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__faq.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/faq (next.config.ts:211)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/faq",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/faq"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__faq.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 7,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-08",
+   "L1_audit": {
+    "url_slug": "/travel-guide/mount-bromo-logistics",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Perkuat Konten",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Logistik teknis lapangan Mount Bromo (jam keberangkatan, transfer Jeep 4WD, urutan sunrise viewpoint)",
+    "pola_internal_linking": "Spoke TG-08 <-> TG-01 & /destinations/mount-bromo; link persiapan pakaian ke TG-03",
+    "breadcrumb": "[BUTUH_INPUT_DATA]"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/mount-bromo-logistics.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/mount-bromo-logistics",
+     "domain": "travel-guide",
+     "slug": "mount-bromo-logistics",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__mount-bromo-logistics.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__mount-bromo-logistics.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/mount-bromo-logistics",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/mount-bromo-logistics"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__mount-bromo-logistics.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "Article"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 1,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-09",
+   "L1_audit": {
+    "url_slug": "/travel-guide/tumpak-sewu-logistics",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Perkuat Konten",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Logistik teknun turun lembah Tumpak Sewu, kondisi pijakan pascahujan, keputusan viewpoint vs dasar, & penyeberangan sungai",
+    "pola_internal_linking": "Spoke TG-09 <-> TG-01 & /destinations/tumpak-sewu-waterfall; link perlengkapan basah ke TG-03",
+    "breadcrumb": "[BUTUH_INPUT_DATA]"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/tumpak-sewu-logistics.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/tumpak-sewu-logistics",
+     "domain": "travel-guide",
+     "slug": "tumpak-sewu-logistics",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__tumpak-sewu-logistics.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__tumpak-sewu-logistics.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/tumpak-sewu-logistics",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/tumpak-sewu-logistics"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__tumpak-sewu-logistics.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "Article"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 1,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-10",
+   "L1_audit": {
+    "url_slug": "/travel-guide/safety-on-tours",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Perkuat Konten",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Standar keselamatan lapangan dipimpin polisi, kesiapan medis, standar kendaraan, & protokol pengawalan rombongan",
+    "pola_internal_linking": "Spoke TG-10 <-> TG-01; terima 301 dari TG-11 (#police-escort-groups); link bukti SPRIN ke /verify-jvto/police-safety",
+    "breadcrumb": "[BUTUH_INPUT_DATA]"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/safety-on-tours.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/safety-on-tours",
+     "domain": "travel-guide",
+     "slug": "safety-on-tours",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__safety-on-tours.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__safety-on-tours.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/safety-on-tours",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/safety-on-tours"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__safety-on-tours.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 1,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "TG-11",
+   "L1_audit": {
+    "url_slug": "/travel-guide/police-escort-for-groups",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Tidak - Hanya Ringkasan",
+    "rekomendasi_migrasi": "Konsolidasi/Gabung",
+    "planned_301_target": "/travel-guide/safety-on-tours#police-escort-groups",
+    "topik_klaim_inti": "Mekanisme pengawalan resmi polisi lalu lintas berbasis surat perintah tertulis untuk grup >=18 peserta",
+    "pola_internal_linking": "Redirect 301 permanen ke /travel-guide/safety-on-tours#police-escort-groups",
+    "breadcrumb": "[BUTUH_INPUT_DATA]"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/police-escort-for-groups.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/police-escort-for-groups",
+     "domain": "travel-guide",
+     "slug": "police-escort-for-groups",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__police-escort-for-groups.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__police-escort-for-groups.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/police-escort-for-groups",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/police-escort-for-groups"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__police-escort-for-groups.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 1,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "MISMATCH"
+  },
+  {
+   "page_id": "TG-12",
+   "L1_audit": {
+    "url_slug": "/travel-guide/rijik-monthly-closure",
+    "klaster": "/travel-guide",
+    "level_ia": 2,
+    "status_ssot": "Tidak - Hanya Ringkasan",
+    "rekomendasi_migrasi": "Konsolidasi/Gabung",
+    "planned_301_target": "/travel-guide/weather-and-closures#rijik-monthly-closure",
+    "topik_klaim_inti": "Penutupan konservasi bulanan TWA Kawah Ijen (Rijik) setiap Jumat pertama sejak Maret 2019",
+    "pola_internal_linking": "Redirect 301 permanen ke /travel-guide/weather-and-closures#rijik-monthly-closure",
+    "breadcrumb": "[BUTUH_INPUT_DATA]"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/travel-guide/rijik-monthly-closure.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/travel-guide/rijik-monthly-closure",
+     "domain": "travel-guide",
+     "slug": "rijik-monthly-closure",
+     "websiteOutput": "5-experience-engine/public-website/pages/travel-guide__rijik-monthly-closure.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/travel-guide__rijik-monthly-closure.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/travel-guide/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/travel-guide/rijik-monthly-closure",
+     "canonical": [
+      "https://javavolcano-touroperator.com/travel-guide/rijik-monthly-closure"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/travel-guide__rijik-monthly-closure.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 1,
+    "tokens_checked": 1,
+    "tokens_in_L2_source": 1,
+    "tokens_in_L3_output": 1,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Ringkasan hub & TG-04: penutupan bulanan Rijik TWA Kawah Ijen setiap Jumat pertama sejak …",
+      "token": "2019",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "MISMATCH"
+  },
+  {
+   "page_id": "WHY-01",
+   "L1_audit": {
+    "url_slug": "/why-jvto",
+    "klaster": "/why-jvto",
+    "level_ia": 1,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pisahkan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Ringkasan eksekutif alasan memilih JVTO: tur privat berlisensi, dipimpin Polisi Pariwisata aktif, 11 kru bernama, & ulasan terverifikasi",
+    "pola_internal_linking": "Hub WHY-01 -> 4 sub-halaman inti (WHY-02, WHY-03, WHY-04, WHY-05, WHY-06) + CTA ke /verify-jvto & /tours",
+    "breadcrumb": "004 Home > Why JVTO (FILE 004 / WHY JVTO)"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/why-jvto/index.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/why-jvto",
+     "domain": "why-jvto",
+     "slug": "index",
+     "websiteOutput": "5-experience-engine/public-website/pages/why-jvto.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/why-jvto.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/why-jvto/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/why-jvto",
+     "canonical": [
+      "https://javavolcano-touroperator.com/why-jvto"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/why-jvto.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [
+     "Sprin/4954/XI/2020",
+     "a68a0ac0",
+     "206"
+    ],
+    "tokens_nowhere_in_domain1": [
+     "95/5"
+    ],
+    "facts_listed": 12,
+    "tokens_checked": 7,
+    "tokens_in_L2_source": 3,
+    "tokens_in_L3_output": 3,
+    "tokens_in_neither": [
+     "Sprin/4954/XI/2020",
+     "a68a0ac0",
+     "206",
+     "95/5"
+    ],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Review 2026-08-04",
+      "token": "2026-08-04",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "NIB 1102230032918",
+      "token": "1102230032918",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Sprin/4954/XI/2020 (PDF SHA-256 03c8578d)",
+      "token": "Sprin/4954/XI/2020",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Sprin/4954/XI/2020 (PDF SHA-256 03c8578d)",
+      "token": "03c8578d",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Detik.com (SHA-256 a68a0ac0)",
+      "token": "a68a0ac0",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Google 4,9/5 (206)",
+      "token": "206",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "TripAdvisor 4,95/5 (21)",
+      "token": "95/5",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": false
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "WHY-02",
+   "L1_audit": {
+    "url_slug": "/why-jvto/the-jvto-difference",
+    "klaster": "/why-jvto",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pisahkan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Enam pilar diferensiasi operasional JVTO dibanding operator tidak berlisensi atau shared tour",
+    "pola_internal_linking": "Spoke WHY-02 <-> WHY-01; link bukti ke /verify-jvto, inklusi ke POL-03, medis ke TG-02",
+    "breadcrumb": "Home > Why JVTO > The JVTO Difference (FILE 004A)"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/why-jvto/the-jvto-difference.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/why-jvto/the-jvto-difference",
+     "domain": "why-jvto",
+     "slug": "the-jvto-difference",
+     "websiteOutput": "5-experience-engine/public-website/pages/why-jvto__the-jvto-difference.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/why-jvto__the-jvto-difference.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/why-jvto/the-jvto-difference/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/why-jvto/safety-leadership (next.config.ts:156)",
+     "/what-set-us-apart (src/middleware.ts:242)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/why-jvto/the-jvto-difference",
+     "canonical": [
+      "https://javavolcano-touroperator.com/why-jvto/the-jvto-difference"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/why-jvto__the-jvto-difference.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [
+     "1102230032918",
+     "AHU-0010187"
+    ],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 4,
+    "tokens_checked": 2,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [
+     "1102230032918",
+     "AHU-0010187"
+    ],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "6 pilar operasional + bukti SHA-256 (SPRIN POLPAR, SPRIN WAL TRAVEL, Detik.com, NIB/TDUP …",
+      "token": "1102230032918",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "6 pilar operasional + bukti SHA-256 (SPRIN POLPAR, SPRIN WAL TRAVEL, Detik.com, NIB/TDUP …",
+      "token": "AHU-0010187",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "WHY-03",
+   "L1_audit": {
+    "url_slug": "/why-jvto/reviews",
+    "klaster": "/why-jvto",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pertahankan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Agregasi suara tamu independen lintas 3 platform (Trustpilot 4,8; Google 4,9; TripAdvisor 4,95), 5 tema umpan balik, & direktori ulasan",
+    "pola_internal_linking": "Spoke WHY-03 <-> WHY-01; link ke WHY-05 (kru bernama), /verify-jvto, & 3 profil ulasan eksternal",
+    "breadcrumb": "Home > Why JVTO > Reviews"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/why-jvto/reviews.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/why-jvto/reviews",
+     "domain": "why-jvto",
+     "slug": "reviews",
+     "websiteOutput": "5-experience-engine/public-website/pages/why-jvto__reviews.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/why-jvto__reviews.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/why-jvto/reviews/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/why-jvto/guest-voices-reviews (next.config.ts:143)",
+     "/reviews (next.config.ts:212)",
+     "/reviews (src/middleware.ts:231)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/why-jvto/reviews",
+     "canonical": [
+      "https://javavolcano-touroperator.com/why-jvto/reviews"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/why-jvto__reviews.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage",
+     "ItemList"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [
+     "2026-11-09",
+     "206",
+     "2026-11-17",
+     "2026-04-22",
+     "256",
+     "1102230032918",
+     "Sprin/4954/XI/2020"
+    ],
+    "tokens_nowhere_in_domain1": [
+     "95/5"
+    ],
+    "facts_listed": 8,
+    "tokens_checked": 8,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [
+     "2026-11-09",
+     "206",
+     "2026-11-17",
+     "95/5",
+     "2026-04-22",
+     "256",
+     "1102230032918",
+     "Sprin/4954/XI/2020"
+    ],
+    "meta_title_audit": "Guest Reviews – Independent Voices on JVTO Tours / JVTO",
+    "meta_title_in_L2_source": false,
+    "meta_title_in_L3_output": false,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Trustpilot 4,8/5 (63 ulasan, verif 2026-11-09)",
+      "token": "2026-11-09",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Google Maps 4,9/5 (206 ulasan, verif 2026-11-17)",
+      "token": "206",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Google Maps 4,9/5 (206 ulasan, verif 2026-11-17)",
+      "token": "2026-11-17",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "TripAdvisor 4,95/5 (21 ulasan, verif 2026-04-22)",
+      "token": "95/5",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": false
+     },
+     {
+      "fact": "TripAdvisor 4,95/5 (21 ulasan, verif 2026-04-22)",
+      "token": "2026-04-22",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "256 permalink ulasan tersimpan",
+      "token": "256",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "NIB/TDUP 1102230032918",
+      "token": "1102230032918",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Bripka Agung Sambuko (Sprin/4954/XI/2020)",
+      "token": "Sprin/4954/XI/2020",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "WHY-03A",
+   "L1_audit": {
+    "url_slug": "/why-jvto/reviews/[id]",
+    "klaster": "/why-jvto",
+    "level_ia": 3,
+    "status_ssot": "Tidak - Hanya Ringkasan",
+    "rekomendasi_migrasi": "Konsolidasi/Gabung",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Halaman permalink untuk satu ulasan tamu tunggal (256 permalink di situs; 171 terindeks GSC)",
+    "pola_internal_linking": "Konsolidasi sinyal otoritas (canonical/noindex) menuju /why-jvto/reviews",
+    "breadcrumb": "[BUTUH_INPUT_DATA]"
+   },
+   "L2_ekosistem_source": {
+    "count": 0,
+    "files": [],
+    "data_files": [
+     "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"
+    ]
+   },
+   "L3_ekosistem_output": {
+    "index_routes": 271,
+    "example": {
+     "route": "/why-jvto/reviews/100",
+     "domain": "why-jvto",
+     "slug": "reviews/100",
+     "schemaOutput": "5-experience-engine/json-ld/pages/why-jvto__reviews__100.schema-output.json"
+    }
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/why-jvto/reviews/[id]/page.tsx",
+    "kind": "dynamic-family"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "urls_in_crawl": 271,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/why-jvto__reviews__100.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "Review"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [
+     "reviews/63",
+     "reviews/374"
+    ],
+    "facts_listed": 2,
+    "tokens_checked": 4,
+    "tokens_in_L2_source": 2,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [
+     "reviews/63",
+     "reviews/374"
+    ],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 0
+    },
+    "detail": [
+     {
+      "fact": "256 permalink ulasan individual (ID mis. /reviews/63 s/d /reviews/374)",
+      "token": "256",
+      "in_L2_source": true,
+      "in_L3_output": null,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "256 permalink ulasan individual (ID mis. /reviews/63 s/d /reviews/374)",
+      "token": "reviews/63",
+      "in_L2_source": false,
+      "in_L3_output": null,
+      "in_domain1_anywhere": false
+     },
+     {
+      "fact": "256 permalink ulasan individual (ID mis. /reviews/63 s/d /reviews/374)",
+      "token": "reviews/374",
+      "in_L2_source": false,
+      "in_L3_output": null,
+      "in_domain1_anywhere": false
+     },
+     {
+      "fact": "171 URL terdeteksi di GSC",
+      "token": "171",
+      "in_L2_source": true,
+      "in_L3_output": null,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "WHY-04",
+   "L1_audit": {
+    "url_slug": "/why-jvto/our-story",
+    "klaster": "/why-jvto",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pertahankan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Sejarah & kontinuitas operasional sejak 2015 (Ijen Bondowoso Homestay) hingga formalisasi PT Java Volcano Rendezvous & TDUP 2023",
+    "pola_internal_linking": "Spoke WHY-04 <-> WHY-01; link artefak ke /verify-jvto/history-artifacts, legal ke /verify-jvto/legal, tim ke WHY-05",
+    "breadcrumb": "Home > Why JVTO > Our Story (FILE 004C)"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/why-jvto/our-story.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/why-jvto/our-story",
+     "domain": "why-jvto",
+     "slug": "our-story",
+     "websiteOutput": "5-experience-engine/public-website/pages/why-jvto__our-story.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/why-jvto__our-story.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/why-jvto/our-story/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/why-jvto/history-roots (next.config.ts:150)",
+     "/about (next.config.ts:210)",
+     "/about (src/middleware.ts:232)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/why-jvto/our-story",
+     "canonical": [
+      "https://javavolcano-touroperator.com/why-jvto/our-story"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/why-jvto__our-story.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [
+     "4/10"
+    ],
+    "tokens_nowhere_in_domain1": [
+     "987-3-7701-7881-0"
+    ],
+    "facts_listed": 7,
+    "tokens_checked": 12,
+    "tokens_in_L2_source": 10,
+    "tokens_in_L3_output": 10,
+    "tokens_in_neither": [
+     "4/10",
+     "987-3-7701-7881-0"
+    ],
+    "meta_title_audit": "Our Story – JVTO History & Roots Since 2015 / JVTO",
+    "meta_title_in_L2_source": false,
+    "meta_title_in_L3_output": false,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Berdiri 2015 (Ijen Bondowoso Homestay)",
+      "token": "2015",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Booking.com Guest Review Award 2015 (9,4/10)",
+      "token": "2015",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Booking.com Guest Review Award 2015 (9,4/10)",
+      "token": "4/10",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Tercantum di Stefan Loose Reiseführer Indonesien (ISBN 987-3-7701-7881-0, hal. 287)",
+      "token": "987-3-7701-7881-0",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": false
+     },
+     {
+      "fact": "Tercantum di Stefan Loose Reiseführer Indonesien (ISBN 987-3-7701-7881-0, hal. 287)",
+      "token": "287",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Liputan Detik.com 2021-03-14",
+      "token": "2021-03-14",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Formalisasi PT Java Volcano Rendezvous & TDUP 2023-02-11 (NIB 1102230032918, AHU-0010187.…",
+      "token": "2023-02-11",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Formalisasi PT Java Volcano Rendezvous & TDUP 2023-02-11 (NIB 1102230032918, AHU-0010187.…",
+      "token": "1102230032918",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Formalisasi PT Java Volcano Rendezvous & TDUP 2023-02-11 (NIB 1102230032918, AHU-0010187.…",
+      "token": "AHU-0010187.AH.01.01.TAHUN",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Formalisasi PT Java Volcano Rendezvous & TDUP 2023-02-11 (NIB 1102230032918, AHU-0010187.…",
+      "token": "2023",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Kantor Jl. Khairil Anwar No.102 A Bondowoso",
+      "token": "No.102",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Review 2026-08-04",
+      "token": "2026-08-04",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "WHY-05",
+   "L1_audit": {
+    "url_slug": "/why-jvto/our-team",
+    "klaster": "/why-jvto",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pertahankan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Direktori transparan 11 kru tetap bernama (7 pemandu + 4 pengemudi) berlisensi HPWKI KTA, kepemimpinan Mr. Sam, & Dr. Ahmad Irwandanu",
+    "pola_internal_linking": "Spoke WHY-05 <-> WHY-01; link verifikasi SIP ke SatuSehat, ulasan ke WHY-03, kebijakan inklusi ke POL-03",
+    "breadcrumb": "Home > Why JVTO > Our Team (FILE 004D)"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/why-jvto/our-team.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/why-jvto/our-team",
+     "domain": "why-jvto",
+     "slug": "our-team",
+     "websiteOutput": "5-experience-engine/public-website/pages/why-jvto__our-team.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/why-jvto__our-team.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/why-jvto/our-team/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/why-jvto/local-team-operations (next.config.ts:163)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/why-jvto/our-team",
+     "canonical": [
+      "https://javavolcano-touroperator.com/why-jvto/our-team"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/why-jvto__our-team.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "CollectionPage",
+     "ItemList",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 8,
+    "tokens_checked": 4,
+    "tokens_in_L2_source": 4,
+    "tokens_in_L3_output": 4,
+    "tokens_in_neither": [],
+    "meta_title_audit": "Our Team – Local East Java Guides & Drivers / JVTO",
+    "meta_title_in_L2_source": false,
+    "meta_title_in_L3_output": false,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Review 2026-11-09",
+      "token": "2026-11-09",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Semua punya KTA HPWKI (SK AHU-0001072.AH.01.07.TAHUN 2024)",
+      "token": "AHU-0001072.AH.01.07.TAHUN",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Semua punya KTA HPWKI (SK AHU-0001072.AH.01.07.TAHUN 2024)",
+      "token": "2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Pelatihan SAR & PPGD BBKSDA Paltuding 20–22 Mei 2024 (laporan 24 Mei 2024)",
+      "token": "2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "WHY-05A",
+   "L1_audit": {
+    "url_slug": "/why-jvto/our-team/[nama]",
+    "klaster": "/why-jvto",
+    "level_ia": 3,
+    "status_ssot": "Tidak - Hanya Ringkasan",
+    "rekomendasi_migrasi": "Konsolidasi/Gabung",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Halaman profil per individu kru (11 URL: anjas, gufron, rendi, boy, kiki, taufik, fauzi, fredi, joyo, yandi, holili)",
+    "pola_internal_linking": "Konsolidasi atau tautan dua arah ketat dengan /why-jvto/our-team & /why-jvto/reviews",
+    "breadcrumb": "[BUTUH_INPUT_DATA]"
+   },
+   "L2_ekosistem_source": {
+    "count": 11,
+    "files": [
+     "1-knowledge-and-evidence-core/why-jvto/our-team-anjas.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-boy.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-fauzi.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-fredi.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-gufron.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-holili.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-joyo.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-kiki.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-rendi.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-taufik.source.json",
+     "1-knowledge-and-evidence-core/why-jvto/our-team-yandi.source.json"
+    ],
+    "data_files": [
+     "1-knowledge-and-evidence-core/people-and-crew/people.json"
+    ]
+   },
+   "L3_ekosistem_output": {
+    "index_routes": 11,
+    "example": {
+     "route": "/why-jvto/our-team/anjas",
+     "domain": "why-jvto",
+     "slug": "our-team/anjas",
+     "websiteOutput": "5-experience-engine/public-website/pages/why-jvto__our-team__anjas.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/why-jvto__our-team__anjas.schema-output.json"
+    }
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/why-jvto/our-team/[slug]/page.tsx",
+    "kind": "dynamic-family"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "urls_in_crawl": 11,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/why-jvto__our-team__anjas.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "ProfilePage",
+     "Person",
+     "Review"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 1,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 12,
+     "L3": 11
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "WHY-06",
+   "L1_audit": {
+    "url_slug": "/why-jvto/community-standards",
+    "klaster": "/why-jvto",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pisahkan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Standar etika komunitas, keanggotaan HPWKI, INDECON, kemitraan ISIC, etika penambang belerang (pikulan 70–90 kg), & Local Boys Policy",
+    "pola_internal_linking": "Spoke WHY-06 <-> WHY-01; ganti blok kebijakan dengan 1 tautan singkat ke /policy",
+    "breadcrumb": "Home > Why JVTO > Community Standards"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/why-jvto/community-standards.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/why-jvto/community-standards",
+     "domain": "why-jvto",
+     "slug": "community-standards",
+     "websiteOutput": "5-experience-engine/public-website/pages/why-jvto__community-standards.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/why-jvto__community-standards.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/why-jvto/community-standards/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/why-jvto/partners-verification (next.config.ts:169)",
+     "/why-jvto/partners-verification/hpwki (next.config.ts:175)",
+     "/why-jvto/partners-verification/indecon (next.config.ts:180)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/why-jvto/community-standards",
+     "canonical": [
+      "https://javavolcano-touroperator.com/why-jvto/community-standards"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/why-jvto__community-standards.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 7,
+    "tokens_checked": 3,
+    "tokens_in_L2_source": 3,
+    "tokens_in_L3_output": 3,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Update 2026-09-27",
+      "token": "2026-09-27",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "HPWKI SK AHU-0001072.AH.01.07.TAHUN 2024",
+      "token": "AHU-0001072.AH.01.07.TAHUN",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "HPWKI SK AHU-0001072.AH.01.07.TAHUN 2024",
+      "token": "2024",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "WHY-07",
+   "L1_audit": {
+    "url_slug": "/why-jvto/proof-transparency",
+    "klaster": "/why-jvto",
+    "level_ia": 2,
+    "status_ssot": "Tidak - Hanya Ringkasan",
+    "rekomendasi_migrasi": "Konsolidasi/Gabung",
+    "planned_301_target": "/verify-jvto",
+    "topik_klaim_inti": "Halaman bukti transparansi versi lama (legacy/orphan)",
+    "pola_internal_linking": "Redirect 301 permanen ke /verify-jvto",
+    "breadcrumb": "[BUTUH_INPUT_DATA]"
+   },
+   "L2_ekosistem_source": {
+    "count": 0,
+    "files": [],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": null
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/why-jvto/[slug]/page.tsx",
+    "kind": "dynamic-segment"
+   },
+   "L5_redirect_live": {
+    "next_config": [
+     {
+      "source": "/why-jvto/proof-transparency",
+      "destination": "/verify-jvto",
+      "permanent": true,
+      "file": "next.config.ts",
+      "line": 192
+     }
+    ],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "in_crawl": false
+    }
+   },
+   "L6_json_ld": null,
+   "L7_labels": [
+    "L2_MISSING",
+    "L3_REDIRECTED"
+   ],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 1,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 0,
+     "L3": 0
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "OBSOLETE"
+  },
+  {
+   "page_id": "POL-01",
+   "L1_audit": {
+    "url_slug": "/policy",
+    "klaster": "Policies",
+    "level_ia": 1,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pisahkan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Halaman induk dokumen hukum resmi (Rulebook) & tabel urutan prioritas dokumen (Document Precedence 5 tingkat)",
+    "pola_internal_linking": "Hub POL-01 -> 3 kebijakan mengikat (POL-02, POL-03, POL-04) + 1 rujukan ke TG-06 (tingkat ke-5)",
+    "breadcrumb": "Policies (FILE 006 / POLICY)"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/policies/index.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/policy",
+     "domain": "policy",
+     "slug": "index",
+     "websiteOutput": "5-experience-engine/public-website/pages/policy.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/policy.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/policy/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/terms-and-condition (next.config.ts:218)",
+     "/terms-and-conditions (src/middleware.ts:264)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/policy",
+     "canonical": [
+      "https://javavolcano-touroperator.com/policy"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/policy.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "CollectionPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 7,
+    "tokens_checked": 4,
+    "tokens_in_L2_source": 4,
+    "tokens_in_L3_output": 4,
+    "tokens_in_neither": [],
+    "meta_title_audit": "Legal & Transparency - Java Volcano Tour Operator",
+    "meta_title_in_L2_source": false,
+    "meta_title_in_L3_output": false,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "NIB 1102230032918",
+      "token": "1102230032918",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "TDUP 2023-02-11",
+      "token": "2023-02-11",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Version 5 dated 2026-01-17 (v5)",
+      "token": "2026-01-17",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Review 2026-08-04",
+      "token": "2026-08-04",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "POL-02",
+   "L1_audit": {
+    "url_slug": "/policy/booking-payment-cancellation",
+    "klaster": "Policies",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pisahkan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Kontrak mengikat mekanisme booking website, deposit 20%/H-14, pelunasan H-5/H-3, pembatalan 48 jam, Lifetime Package Guarantee, flight disruption, & force majeure",
+    "pola_internal_linking": "Spoke POL-02 <-> POL-01; link alur teknis/penjemputan ke TG-06 & kondisi penutupan ke TG-04",
+    "breadcrumb": "Policies > Booking, Payment & Cancellation"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/policy/booking-payment-cancellation",
+     "domain": "policy",
+     "slug": "booking-payment-cancellation",
+     "websiteOutput": "5-experience-engine/public-website/pages/policy__booking-payment-cancellation.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/policy__booking-payment-cancellation.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/policy/booking-payment-cancellation/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/policy/booking-payment-cancellation",
+     "canonical": [
+      "https://javavolcano-touroperator.com/policy/booking-payment-cancellation"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/policy__booking-payment-cancellation.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 8,
+    "tokens_checked": 3,
+    "tokens_in_L2_source": 3,
+    "tokens_in_L3_output": 3,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Deposit 20% (hingga 100% jika H-14)",
+      "token": "100",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Batal >=48 jam = 100% Lifetime Package Credit (non-tunai, transfer 1x)",
+      "token": "100",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Batal parsial (sisa >=2 pax) = refund tunai 100%/50%/0%",
+      "token": "100",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "POL-03",
+   "L1_audit": {
+    "url_slug": "/policy/inclusions-exclusions",
+    "klaster": "Policies",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pisahkan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Kontrak mengikat aturan Write-it-to-Bind-it, 9 pos inklusi (pasal 3.1–3.9), inklusi kondisional, eksklusi, & klausul diskrepansi",
+    "pola_internal_linking": "Spoke POL-03 <-> POL-01; link profil kru ke WHY-05 & legalitas ke /verify-jvto/legal",
+    "breadcrumb": "Policies > Inclusions & Exclusions"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/policies/inclusions-exclusions.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/policy/inclusions-exclusions",
+     "domain": "policy",
+     "slug": "inclusions-exclusions",
+     "websiteOutput": "5-experience-engine/public-website/pages/policy__inclusions-exclusions.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/policy__inclusions-exclusions.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/policy/inclusions-exclusions/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/all-inclusive (next.config.ts:213)",
+     "/all-inclusive (src/middleware.ts:261)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/policy/inclusions-exclusions",
+     "canonical": [
+      "https://javavolcano-touroperator.com/policy/inclusions-exclusions"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/policy__inclusions-exclusions.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [
+     "IHS-SOP-001"
+    ],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 10,
+    "tokens_checked": 2,
+    "tokens_in_L2_source": 1,
+    "tokens_in_L3_output": 1,
+    "tokens_in_neither": [
+     "IHS-SOP-001"
+    ],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Version 2026-01-17 (v5)",
+      "token": "2026-01-17",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     },
+     {
+      "fact": "Masker gas, trekking pole, & skrining Ijen (SOP IHS-SOP-001)",
+      "token": "IHS-SOP-001",
+      "in_L2_source": false,
+      "in_L3_output": false,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "POL-04",
+   "L1_audit": {
+    "url_slug": "/policy/privacy",
+    "klaster": "Policies",
+    "level_ia": 2,
+    "status_ssot": "Ya - Pusat Utama",
+    "rekomendasi_migrasi": "Pertahankan",
+    "planned_301_target": null,
+    "topik_klaim_inti": "Kebijakan privasi & perlindungan data pribadi tamu (pengumpulan data paspor/kesehatan, pembagian ke pihak ketiga, & pembayaran Xendit PCI DSS)",
+    "pola_internal_linking": "Spoke POL-04 <-> POL-01; terima Redirect 301 dari POL-05 (/privacy-policy)",
+    "breadcrumb": "Policies > Privacy Policy"
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/policies/privacy.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/policy/privacy",
+     "domain": "policy",
+     "slug": "privacy",
+     "websiteOutput": "5-experience-engine/public-website/pages/policy__privacy.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/policy__privacy.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/policy/privacy/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/policy/privacy",
+     "canonical": [
+      "https://javavolcano-touroperator.com/policy/privacy"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/policy__privacy.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 4,
+    "tokens_checked": 1,
+    "tokens_in_L2_source": 1,
+    "tokens_in_L3_output": 1,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [
+     {
+      "fact": "Version 2026-01-17 (v5)",
+      "token": "2026-01-17",
+      "in_L2_source": true,
+      "in_L3_output": true,
+      "in_domain1_anywhere": true
+     }
+    ],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "POL-05",
+   "L1_audit": {
+    "url_slug": "/privacy-policy",
+    "klaster": "Policies",
+    "level_ia": 1,
+    "status_ssot": "Tidak - Hanya Ringkasan",
+    "rekomendasi_migrasi": "Konsolidasi/Gabung",
+    "planned_301_target": "/policy/privacy",
+    "topik_klaim_inti": "URL duplikat/lama kebijakan privasi di luar direktori /policy",
+    "pola_internal_linking": "Redirect 301 permanen ke /policy/privacy",
+    "breadcrumb": "[BUTUH_INPUT_DATA]"
+   },
+   "L2_ekosistem_source": {
+    "count": 0,
+    "files": [],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": null
+   },
+   "L4_web_route": null,
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "in_crawl": false
+    }
+   },
+   "L6_json_ld": null,
+   "L7_labels": [
+    "L1_ONLY"
+   ],
+   "L6_facts": {
+    "audit_cell": "filled",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 1,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 0,
+     "L3": 0
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "OBSOLETE"
+  }
+ ],
+ "fase3_at": "2026-11-20T13:12:26.363Z"
+}
