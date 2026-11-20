@@ -1,0 +1,285 @@
+{
+ "finders": 5,
+ "verdicts": 31,
+ "findings": [
+  {
+   "title": "New guard test is not run by CI or deploy, and its regex is bypassed by any shape other than the exact old one",
+   "severity": "medium",
+   "where": "/d/jvto-web-nav/scripts/travel-guide-routes.test.ts:318-339; .github/workflows/ci.yml:48-62; package.json:79",
+   "evidence": "grep 'test:travel-guide-routes' over package.json + .github returns only its own definition at package.json:79; ci.yml runs 15 named test:* scripts (lines 48-62) and none is test:travel-guide-routes; deploy.yml runs build/audit/validate only. Regex probe with node: original shape `{ href: \"/why-jvto/our-story\", label: \"Our Story\" }` -> 1 match; label-first `{ label: ..., href: ... }` -> 0; `{ href, icon: BookOpen, label }` (the exact shape of the deleted WHY_MENU/POLICY_MENU with a key between) -> 0; template-literal href -> 0; `Record<route, name>` map -> 0; JSX `<Link href=\"/why-jvto/our-story\">Our Story</Link>` -> 0. The test's file list also omits src/components/website/Footer.tsx and Navbar.tsx.",
+   "failure_scenario": "Someone re-adds `{ href: \"/why-jvto/reviews\", label: \"Reviews\" }` to Footer COLUMNS (Footer.tsx:103 does `link.label ?? ...`, so a typed label silently wins over navLabel), or adds a typed menu with an icon key between href and label in a sidebar: the test stays green, and CI would not have run it anyway. The claim 'a test guards that these menus type no page names' is only true for one literal shape, run by hand.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced independently. The script test:travel-guide-routes is defined in package.json but no workflow calls it, and the regex only matches href immediately followed by label. One detail of the first reviewer's evidence is wrong: the deleted arrays were `{ href, label, icon }` (label directly after href), not icon-between, so the regex does catch the exact old shape; it misses every other shape. Footer.tsx and Navbar.tsx are not in the test's file list."
+  },
+  {
+   "title": "Typed why-jvto / policy page names remain in src, two of which disagree with the ekosistem navLabel",
+   "severity": "low",
+   "where": "/d/jvto-web-nav/src/components/website/Footer.tsx:169,171; src/components/website/Navbar.tsx:399,518; src/app/(website)/why-jvto/the-jvto-difference/page.tsx:244-245; src/app/(website)/why-jvto/our-team/[slug]/page.tsx:226,228; src/components/why-jvto/WhyShell.tsx:71",
+   "evidence": "Footer.tsx:169 `<Link href=\"/policy/privacy\" ...>Privacy Policy</Link>` while live navLabel for /policy/privacy is \"Privacy & Data Protection\"; Footer.tsx:171 `<Link href=\"/policy\" ...>Policies</Link>` while live navLabel is \"Policy Hub\". Same-as-navLabel but still typed: Navbar.tsx:399/518 \"Why JVTO\", the-jvto-difference/page.tsx:244-245 \"Reviews\" / \"Our Team\", our-team/[slug]/page.tsx:226/228 breadcrumb \"Why JVTO\" / \"Our Team\", WhyShell.tsx:71 breadcrumb \"Why JVTO\". None is seen by the new test (JSX text, and Footer/Navbar are not in its file list).",
+   "failure_scenario": "The stated outcome 'menus read names from ekosistem; the arrays no longer disagree' is not complete: the footer bar on every page still prints two policy names that differ from the source, and renaming a page's navLabel in ekosistem will leave the top-nav link, breadcrumbs and these inline links on the old name with no test failing.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced in source and on production. The footer bar still types two policy names that differ from the live navLabel values, and several breadcrumbs/inline links type names that happen to equal navLabel today. Navbar line numbers are 403/522 in this commit, not 399/518; the substance holds. Impact is an incomplete claim (names not fully single-sourced), not a broken page."
+  },
+  {
+   "title": "Menus now render silently empty when the ekosistem read fails; the previous hardcoded arrays could not fail",
+   "severity": "low",
+   "where": "/d/jvto-web-nav/src/lib/ecosystemContent/familyNav.ts:11-27; src/lib/ecosystemContent/website.ts:411-432 and 372-409; src/app/(website)/why-jvto/sidebar.tsx:211; src/app/(website)/policy/sidebar.tsx:55; src/components/website/Footer.tsx:103-109",
+   "evidence": "getEcosystemWebsiteRoutes returns `{ generated_at: \"unavailable\", routes: [] }` and getEcosystemWebsitePage returns null on any fetch/read failure (fetchJson swallows errors and non-200 to null). getFamilyNav then filters every item out (label undefined) and returns []. Nothing throws, so no 500, but: SidebarWhy/SidebarPolicy map `(items ?? [])` -> mobile submenu shows only the back button; WhyNav shows the eyebrow with zero links; Footer 'About JVTO' column prints its title with zero links (label undefined -> null). Before this commit all five were constants.",
+   "failure_scenario": "A jvto-web build or an ISR regeneration that runs while ekosistem is unreachable (the two share one VPS, and ekosistem reloads PM2 on full deploys) bakes pages with an empty Why JVTO / Policy mobile menu and an empty footer column, with HTTP 200 and no log, until the next successful revalidation (fetch revalidate 300 s). verify:live does not assert menu contents, so a sweep stays green. Not observed live today (all six sampled pages show full menus); this is a lost safety net, consistent with G3 but worth knowing.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Confirmed by reading the code path only; I did not induce a failure (read-only, no servers) and it is not occurring on production now. Both readers return empty/null without throwing, familyNav filters out items with no label, and the consumers map an empty list. Before this commit the arrays were constants (verified in df868287). Severity low is fair: it needs both the HTTP read and the local fallback read to fail."
+  },
+  {
+   "title": "Layout now does 10 extra page reads plus two more route-index reads on every render; no memoization on the local-file path",
+   "severity": "low",
+   "where": "/d/jvto-web-nav/src/app/(website)/layout.tsx:82; src/lib/ecosystemContent/familyNav.ts:13-21; src/lib/ecosystemContent/website.ts:156-166",
+   "evidence": "layout.tsx:82 calls getTravelGuideNav + getWhyJvtoNav + getPolicyNav; each calls getEcosystemWebsiteRoutes (339-route index) and then one getEcosystemWebsitePage per menu item (6 + 4 new). Every why-jvto page and PolicyEcosystemPage then calls the same function a second time in the same render. On the HTTP path Next dedupes/caches these fetches (revalidate 300). On the local path (readLocalJson, used whenever JVTO_EKOSYSTEM_CONTENT_BASE_URL is unset and the content root exists) there is no React cache(): the index is read and JSON.parsed 3-4 times and each page output file 1-2 times per render. Which path production uses was not verified.",
+   "failure_scenario": "Cost only, no wrong output: each render of a dynamic route (e.g. /why-jvto/reviews/[id], 228+ pages rendered on demand) and each ISR regeneration pays ~10 extra upstream lookups (or ~14 extra file reads + parses of full page payloads just to pull two fields). No page became dynamic: live responses still carry x-nextjs-cache HIT/STALE.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Call structure reproduced: the layout calls three nav readers, each reads the route index then one page per menu item, and each why-jvto page and PolicyEcosystemPage calls its family reader again. There is no React cache() in website.ts or familyNav.ts. The item counts (6 why-jvto + 4 policy) rest on the ekosistem commit and I confirmed navLabel exists on 5 sampled routes, not all 10. Which path production uses (local file vs HTTP) remains unverified, so the real cost is unmeasured; this is cost only, no wrong output."
+  },
+  {
+   "title": "ai-benchmark counts the <title> tag as 'on page': the 97.5% figure is overstated (2 of 39 hits are head-only)",
+   "severity": "medium",
+   "where": "/d/jvto-eko-ia/scripts/ai-benchmark.mjs line 30 (visible()), commit 37c3c0e3 (local only); figure repeated in state/goals.json backlog ia-ssot-audit-2026-11-20, state/handoff-2026-11-20-ia-ssot-audit.md, state/qa/ia-ssot-audit-2026-11-20/fact-benchmark-2026-11-20.json",
+   "evidence": "visible() strips <script>, <style> and tags but keeps the text of <head>, so <title> text is treated as visible page text. Probe against production with the script's own has(): M2 \"Private Bromo & Ijen Tours for Singapore Travelers | JVTO\" full=text noHead=false main=false; M3 \"Private Bromo & Ijen Tours for Malaysia Travelers | JVTO\" full=text noHead=false main=false. Both facts are meta.title values that exist only in the browser title. With head removed the on-page score is 37/40 = 92.5%, not 97.5% (39/40). The header comment says the check is 'in the visible text of the page'.",
+   "failure_scenario": "Any question whose fact is a meta.title (R5, R6, M1-M3, S1, S2) keeps passing after the heading is removed from the page body, as long as the <title> tag still carries it. The recorded 97.5% / 'only S4 missing' is carried into goals.json and the handoff as a measured result; the true visible-text result is 3 misses. Still above the 90% exit threshold today, but the margin is 1 question, not 3.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced from scratch with the script's own has()/visible() against production for all 40 questions. Full text gives 39/40; removing <head> (or only <title>) gives 37/40 = 92.5%; scoping to <main> also gives 37/40. The two head-only hits are M2 and M3 (meta.title values ending in '| JVTO'). Still above the 90% exit threshold, so the pass/fail result does not change, but the recorded 97.5% / 'only S4 missing' is not a visible-text measurement. Minor correction: visible() is at line 31, not 30."
+  },
+  {
+   "title": "ai-benchmark critical identity/founder checks pass on unrelated pages: they cannot detect the fact leaving its owning page",
+   "severity": "medium",
+   "where": "/d/jvto-eko-ia/scripts/ai-benchmark.questions.json ids I1, I2, I6, C1 (all critical), plus I4, I5, C3, C6, D1, D2, D4, D5, D6, S3, R4",
+   "evidence": "Probe ran the script's has() on two control pages that own none of these answers (/blog and /policy/privacy). Present on both controls: I1 \"PT Java Volcano Rendezvous\", I2 \"1102230032918\", I6 \"+6282244788833\", C1/C6 \"Agung Sambuko\", I4 \"Bondowoso\", I5 \"Jl. Khairil Anwar No.102 A\", C3 \"Sprin/4954/XI/2020\", D1 \"Ijen Crater\", D2, D4, D5. D6 (critical) \"SE.35\" also on /blog; S3 (critical) \"E-Voucher\" and R4 also on /policy/privacy. So the strings come from site-wide chrome or cross-linked blocks, not from the page the question names.",
+   "failure_scenario": "If /verify-jvto/legal lost the legal name and NIB from its body, or /contact lost the phone number, or /why-jvto/our-story lost the founder, the benchmark still reports onPage=true, criticalMissingOnPage=[] and exit 0, because the top bar/footer prints the same strings on every page. 4 of the 9 critical questions (I1, I2, I6, C1) are non-discriminating; the '0 critical facts missing' claim in goals.json proves only that the site chrome renders. No control-page comparison and no <main>-scoping exists in the script.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced: the same has() check on /blog and /policy/privacy returns true for I1, I2, I4, I5, I6, C1, C3, C6, D1, D2, D4, D5 on both controls; D6 also on /blog; R4 and S3 also on /policy/privacy. On /blog the legal name, founder, Sprin number and Bondowoso sit outside <main> (site chrome), so the script's unscoped page text cannot tell the owning page's body from the footer/top bar. 4 of the 9 critical questions (I1, I2, I6, C1) are non-discriminating; D6 and S3 are partly non-discriminating. Note: today all of these are also inside <main> on their owning pages, so the current result is not wrong, only unable to detect the regression."
+  },
+  {
+   "title": "ai-benchmark stale-fact guard is defeated by its digit fallback for needles with few digits (two critical questions)",
+   "severity": "medium",
+   "where": "/d/jvto-eko-ia/scripts/ai-benchmark.mjs line 46: `!mk(raw).text.includes(norm(q.needle)) && !mk(raw).digits.includes(digits(q.needle) || \"x\")`",
+   "evidence": "Simulation: removed the needle from an in-memory copy of its source and evaluated the script's own stale expression. Output: `50% Recovery Fee | needle removed from source -> flagged stale? false`; `SE.35 | needle removed from source -> flagged stale? false`; `Sprin/4954/XI/2020 | ... true`. digits('50% Recovery Fee') = '50' and digits('SE.35') = '35'; the source file's concatenated digit string always contains those two characters, so the AND never fires. Unlike has(), this fallback has no minimum digit length.",
+   "failure_scenario": "The questions file states 'a question whose fact left its source stops the run' and the script header promises exit 2 for that case. For R1 (critical, flight-disruption fee) and D6 (critical, SE.35) that is false: if the policy source changes the fee to another percentage or the screening source drops SE.35, the benchmark keeps treating the old string as the fact and never exits 2. Combined with a cached/old production page it would report the retired value as 'present', which is the exact regression class this repo guards (SE.35 vs SE.1658, recovery fee wording).",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced with a case-insensitive in-memory removal of every needle from its source, then the script's own stale expression. Exactly two needles are not flagged, both critical: R1 (digits '50') and D6 (digits '35'); the other 13 needle questions are flagged correctly. The fallback on the stale line has no minimum digit length (has() requires >= 8). Line is 47, not 46. Impact is limited to these two questions and to a local-only script, but the header promise of exit 2 is false for them."
+  },
+  {
+   "title": "Private analytics and an infrastructure identifier are committed under state/qa (repo is PRIVATE; not served by the API)",
+   "severity": "low",
+   "where": "state/qa/ia-ssot-audit-2026-11-20/metrics-baseline-2026-11.json and approval-list.md (37c3c0e3, local only); state/qa/ia-ssot-audit-2026-11-20/tools/audit-sheets.json and tools/audit-docx01.txt (22b46486, already on origin/main and rsynced to the VPS)",
+   "evidence": "metrics-baseline-2026-11.json: GA4 property \"523722555\", 31 rows of per-page sessions/activeUsers/engagement seconds, and service account jvto-reader@jvto-gdata-mcp.iam.gserviceaccount.com (also in approval-list.md D1). audit-sheets.json / audit-docx01.txt: Search Console clicks, impressions, CTR, position per URL and the same GA4 property id. Pattern scan of all 38 files found no API key, token, bearer, password or private key; the only other e-mail and phone are the company's public hello@ address and +6282244788833; no customer or third-party personal data seen (founder name and Sprin number are already published). `gh repo view` -> jvto-devteam/jvto-ekosistem PRIVATE. curl /api/file?path=state/qa/.../handover-report.md, audit-sheets.json and state/goals.json -> 403 each.",
+   "failure_scenario": "No exposure today. If the repository is ever made public, or the /api/file allowlist is widened to state/, traffic and search-performance figures plus the GA4 property id and service-account identity become readable by competitors. A service-account e-mail is an identifier, not a credential.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced every factual element: GA4 property id and per-page sessions/users/engagement rows in metrics-baseline (local-only commit), service-account e-mail in two files, GA4 property id plus Search Console click figures already on origin/main in audit-docx01.txt and audit-sheets.json. No credential patterns found; only two e-mail addresses in the folder. Repo is private and /api/file returns 403 for these paths while a control path returns 200. So no exposure today; the finding is correctly rated low. I did not exhaustively read all 38 files for third-party personal data."
+  },
+  {
+   "title": "Standing push authorisation recorded as a decision without naming the repo rule it overrides",
+   "severity": "low",
+   "where": "state/goals.json decision single-execution-order-2026-11-20 (in 22b46486): 'Pushes are authorised by the plan when every gate of a package is green, ekosistem first, then jvto-web.'",
+   "evidence": "The decision lists what it replaces (pilot-order clause, nav-debt order, Sesi D benchmark item) but not the working rule in /d/jvto-ekosistem CLAUDE.md: 'Commit and push to main still need the owner's approval every time: a push deploys to production', nor jvto-web's gate list (push/merge to live or main is always a gate). The cited plan file line 17 does contain the authorisation ('Push diotorisasi oleh rencana ini bila semua gerbang paket hijau'), so the source exists; whether the owner approved that file is only asserted by the decision's own note, I could not verify it.",
+   "failure_scenario": "A later session reads goals.json, finds a standing 'pushes are authorised' decision with no end date or package list in the decision text, and deploys to production (ekosistem main, then jvto-web live) without asking, citing this entry. 37c3c0e3 is itself unpushed work that could be pushed under that reading.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "The decision text is in goals.json at 22b46486 exactly as quoted, with no end date and no reference to the CLAUDE.md rule it sits against. The plan file exists and its line 17 carries the authorisation; the plan's own wording scopes it per package with all gates green, ekosistem first. Owner approval of that plan is asserted only by the decision's note; I could not verify it either. This is a governance risk, not a defect in shipped code."
+  },
+  {
+   "title": "Worktree /d/jvto-eko-ia carries 386 uncommitted modified render outputs next to the unpushed commit",
+   "severity": "low",
+   "where": "/d/jvto-eko-ia working tree (branch chore/ia-audit-execution, HEAD 37c3c0e3)",
+   "evidence": "`git status --short | wc -l` -> 386, all ' M' under 5-experience-engine/ (json-ld/pages/*.schema-output.json, public-website/pages/*.website-output.json, manifests/route-output-index.json, source-output-map.json, knowledge-feed/*). I did not diff their content (could be generated_at only). The nav test reads these working-tree files, so its green result here was against uncommitted outputs; I separately confirmed the committed 22b46486 outputs carry the same nav values.",
+   "failure_scenario": "A `git add -A` or `git commit -a` when 37c3c0e3 is pushed sweeps 386 regenerated files into main: at best a timestamp-only deploy plus revalidation of every route, at worst unreviewed content drift from a render run against whatever the sources were at that moment.",
+   "verdict": "REFUTED",
+   "recheck_reason": "The count reproduces (386 ' M' entries; 385 under 5-experience-engine/ plus public/llms.txt, so 'all under 5-experience-engine' is off by one), but the files have no content difference from HEAD, not even timestamps. `git diff` is empty and file hashes match HEAD. The ' M' flags are a line-ending/stat artifact of core.autocrlf=true on LF files ('LF will be replaced by CRLF' warnings). The failure scenario (a `git add -A` sweeping 386 regenerated files or content drift into main) therefore does not hold: staging these would produce identical blobs. The first reviewer stated they did not diff the content; doing so removes the risk. The side remark that the nav test ran against uncommitted outputs is also moot, since the working files equal the committed ones."
+  },
+  {
+   "title": "Tool cannot detect the owner's complaint by design: same topic restated in different words scores 0.12-0.35, threshold is 0.6",
+   "severity": "high",
+   "where": "D:\\jvto-eko-ia\\state\\qa\\ia-ssot-audit-2026-11-20\\tools\\stacking-live.mjs (sim() and the pair rule: exact || jac >= 0.6 || contain >= 0.85); conclusion in state/handoff-2026-11-20-ia-ssot-audit.md:18 and state/goals.json:511",
+   "evidence": "Stored tool result for the 8 pages (stacking-live-before.json): / exact 2 near 0; /why-jvto near 1; /the-jvto-difference 0; /verify-jvto 0; /policy near 2; /travel-guide 0; /travel-guide/ijen-health-screening near 1; PDP ijen-bromo-madakaripura-3d2n 0. My section count on the same live pages, with the tool's own Jaccard computed between the topic sentences: PDP 'Ijen health screening' = 11 sections, max Jaccard 0.35; /why-jvto 'licensed/NIB' = 7 sections, max 0.12; /why-jvto 'private-only' = 4 sections, max 0.29; / 'Tourist Police' = 4 sections, max 0.20; /travel-guide 'screening' = 5 sections, max 0.30. None can reach 0.6.",
+   "failure_scenario": "The handoff reports stacking on 69 pages as 2 exact + 64 near pairs (51 of them crew review quotes), and goals.json closes the item as 'stacked narrative measured on 69 production pages'. The owner reads that as 'layered narrative is small'. The measure only finds near-verbatim copies; a new paragraph written on top of an old one in fresh wording, which is exactly what the owner described, is invisible to it. The approval list therefore offers 5 items while pages with one topic stated in 5 to 11 sections are not listed.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced on live pages with my own script using the tool's own tokeniser and Jaccard. The highest similarity between any two differently worded blocks on the same topic is 0.35, far below the 0.6 threshold, and the stored result and closing wording are as quoted. My per-topic maxima differ from the first reviewer's (NIB 0.21 not 0.12, private-only 0.13 not 0.29) but the conclusion is the same. One overstatement: approval-list A1 and A2 are topic-level restatements, so the list is not purely near-verbatim items; they come from other checks, not this tool."
+  },
+  {
+   "title": "PDP states the Ijen health screening in 11 separate sections; tool reported 0 pairs",
+   "severity": "high",
+   "where": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n (tool result: exact 0, near 0, 82 narrative blocks)",
+   "evidence": "Sections and quotes from live HTML: (1) hero badge: \"Medical Screening Included BBKSDA SE.35 compliant\"; (2) About This Trip: \"Ijen requires a doctor's health certificate under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024, and JVTO includes the screening for every guest, done the evening before the climb.\"; (3) Itinerary Day 01: \"Ijen medical screening\" + \"After hotel check-in, the required screening is completed before the climb window begins.\"; (4) What's Covered: \"Health Screening: Ijen authorities require a doctor's health certificate. Included in your JVTO package\"; (5) What's Not Covered: \"JVTO coordinates the required Ijen health screening before the climb\"; (6) Who this journey fits: \"JVTO coordinates the screening before the climb; the physician makes the clinical assessment.\"; (7) Mandatory Requirements: Ijen Crater Tour: \"Entry Document Health Certificate (Surat Sehat) Must state \\\"Fit for hiking/physical activity\\\". Included in your JVTO package\"; (8) Documents behind the Ijen screening and access rules; (9) Booking terms for this tour: \"Health screening Ijen health screening required before crater-zone access. Included in the package.\"; (10) Ijen health preparation: \"JVTO coordinates the required pre-climb screening.\"; (11) FAQ \"What is the Ijen health screening you mention?\": \"Before Kawah Ijen crater entry, every guest needs a doctor-issued health certifi...\". The clinical-assessment sentence appears in both (5) and (6). Same page also states Plan B/closures in 3 sections (What's Not Covered, \"Changed conditions and Plan B\", FAQ \"What if the volcano closes on my trip date?\").",
+   "failure_scenario": "A buyer reading the tour page meets 'screening is required and included' roughly every screen. This is the clearest instance of the owner's complaint on a selling page, and neither the tool output nor approval-list.md mentions it (A5 covers only duplicate guest reviews on PDPs).",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced: the live PDP has 11 tool-visible narrative blocks about the screening, plus the About paragraph and itinerary prose outside the tool's tags, while the stored result for that page is 0 exact and 0 near. I counted blocks, not section headings, so '11 sections' is confirmed as 11 distinct blocks rather than verified heading by heading. The approval list has only A5 (duplicate guest reviews) for PDPs. Whether this repetition is a defect is an owner call (FAQ repetition is already allowed by decision); the measurement gap is real."
+  },
+  {
+   "title": "Tool deletes every <header> element, which removes the page hero (H1, lede, hero chips) on 4 of 8 pages, the place where the first layer of narrative sits",
+   "severity": "high",
+   "where": "stacking-live.mjs blocks(): h.replace(/<header\\b[\\s\\S]*?<\\/header>/gi, ' ') applied to all header elements, not only the site header",
+   "evidence": "Live HTML has 2 <header> elements on /why-jvto, /why-jvto/the-jvto-difference, /verify-jvto and the PDP; the second one contains the page's only <h1>. Dropped text on /why-jvto: \"Tourist Police-led safety, licensed operator, private-only tours, all-inclusive pricing. Why travellers from SG, MY & HK choose JVTO for Bromo and Ijen.\" plus chips \"NIB 1102230032918 / Founder Active Tourist Police / Tour format Private only\". Dropped on /verify-jvto (798 chars): \"The legal entity is PT Java Volcano Rendezvous, NIB (Indonesian Business Identification Number) 1102230032918, with TDUP (Tourism Business Registration) issued 2023-02-11...\". Dropped on /the-jvto-difference: the lede and the list of all 6 differences.",
+   "failure_scenario": "The hero lede is the text most often restated lower on the page. On /why-jvto the hero line names four pillars, then h2 'The JVTO Difference' restates them (\"police-led safety, verifiable credentials, private-only tours, and documented history\"), then h2 'Our Story' restates again (\"Every tour is private with no shared groups, backed by a documented Plan-B framework for volcanic closures and credentials you can check before you book\"), then the FAQ (\"JVTO runs private tours only.\"). The tool compared none of these against the hero because the hero was never in its input. The stripping comment says it removes 'site chrome', which is untrue for these pages.",
+   "verdict": "NOT RECHECKED",
+   "recheck_reason": ""
+  },
+  {
+   "title": "Narrative carried in div/span is not read: on the PDP about 8,500 characters of body text are outside the tool's tag list, including the main 'About This Trip' paragraph",
+   "severity": "medium",
+   "where": "stacking-live.mjs tag regex: p|li|h1|h2|h3|h4|td|th|dd|dt|blockquote|figcaption|summary (no div, span, a, h5/h6, button, label)",
+   "evidence": "My measurement of body text the tool sees vs total body text: PDP 74%, /policy 76%, /verify-jvto 81%, /why-jvto 83%, / 85%. PDP untagged chunks of 8+ content words: 12 chunks, 8,556 chars, among them the answer paragraph \"Private tour of 3 days and 2 nights from Surabaya, covering Kawah Ijen (2,386 m), Mount Bromo (2,329 m) and Madakaripura Waterfall (200 m high)... Ijen requires a doctor's health certificate under BBKSDA SE.35...\", the itinerary day narrative (\"The route begins with a transfer from Surabaya to the Bondowoso side... the required screening is completed before the climb window begins.\") and the Trustpilot review texts. Topic mentions lost on PDP: screening 17 in body vs 14 tool-visible; on /policy 'licensed' 2 vs 0.",
+   "failure_scenario": "The single most important descriptive paragraph of a tour page, and the itinerary prose, can be duplicated by a newer block and the tool would report nothing, because one side of the pair is never extracted. 'narrative_blocks: 82' for the PDP understates what is on the page.",
+   "verdict": "NOT RECHECKED",
+   "recheck_reason": ""
+  },
+  {
+   "title": "Short restatements are dropped: blocks under 8 content words are excluded, which is where card and chip level stacking lives",
+   "severity": "medium",
+   "where": "stacking-live.mjs: .filter(b => b.w.length >= 8)",
+   "evidence": "Blocks of 3-7 content words discarded per page: ijen-health-screening 94, PDP 80, the-jvto-difference 58, /verify-jvto 44, /why-jvto 41, / 32, /travel-guide 31. Examples that are complete statements of a topic: homepage card \"100% Private: Your own vehicle and driver, never a shared group.\"; /why-jvto FAQ \"JVTO runs private tours only.\"; /travel-guide card \"Mandatory medical clearance - gas mask - clinic protocol.\"; PDP \"JVTO coordinates the required pre-climb screening.\"",
+   "failure_scenario": "Homepage states the health screening in 4 sections (card 'Ijen Health Screening': \"A doctor screens every Ijen guest the evening before, as BBKSDA requires.\"; Ijen Crater card: \"Gas masks and health screening arranged by JVTO.\"; 'Why a Tourist Police officer started a tour company': \"...no medical screening... JVTO answers with our own permanent crew, a doctor's screening...\"; FAQ \"Do I need a health certificate to climb Kawah Ijen?\"), and Tourist Police in 4 (h1; card 'Police-Led': \"Founder Agung Sambuko is an active Tourist Police officer, Sprin/4954/XI/2020...\"; h2 'Why a Tourist Police officer started a tour company.'; FAQ: \"founded by Bripka Agung Sambuko, an active Tourist Police officer\"), and Lifetime Package Credit in 3 (card 'Written Plan B', FAQ 'What happens if weather or volcanic conditions change the plan?', FAQ 'What happens if my trip is cancelled?'). Several of these are too short to enter the comparison at all.",
+   "verdict": "NOT RECHECKED",
+   "recheck_reason": ""
+  },
+  {
+   "title": "Hub pages restate one topic in 5+ sections that the tool scored as clean",
+   "severity": "medium",
+   "where": "https://javavolcano-touroperator.com/travel-guide (tool: exact 0, near 0) and /why-jvto (tool: near 1)",
+   "evidence": "/travel-guide, Ijen health screening in 5 sections: hero answer \"the health certificate required before Ijen crater entry under SE.35/K2/BIDTEK.1/KSA/1/2024\"; card 'Health requirements': \"Mandatory health screening for every Ijen guest, at your hotel the evening before.\"; card 'Ijen Health Screening': \"Mandatory medical clearance - gas mask - clinic protocol.\"; 'Travel Guide: Common Questions': \"Health screening is mandatory for Ijen night hike logistics and is required by BBKSDA regulations.\"; 'Health and safety.': \"Ijen health screening. → What the Ijen health screening involves\". Closures also in 5 sections (hero \"first-Friday Rijik closure since March 2019\"; 'Safety boundaries': \"If a site is closed, we do not enter.\"; 'Weather & Closures' card; 'Ijen Rijik Monthly Closure' card; 'Conditions and access.'). /why-jvto, NIB/licensed in 7 sections: hero chips \"NIB 1102230032918\"; answer block \"NIB (Indonesian Business Identification Number) 1102230032918, TDUP ... issued 2023-02-11\"; Difference pillar \"Verifiable Licenses NIB, TDUP, the Ministry of Law decree\"; Our Story \"the licensed legal entity behind JVTO today\"; Proof Locker \"NIB Entity\"; Six questions \"under NIB (Business Identification Number) and TDUP ... 1102230032918\"; closing band \"PT Java Volcano Rendezvous · NIB 1102230032918\". The NIB number string appears 8 times in /why-jvto HTML outside scripts.",
+   "failure_scenario": "The hub page that should send a reader to one home for a fact instead states the fact in the hero, two cards, an FAQ and a link list. The measurement gives these pages a clean result, so they are absent from the approval list and no consolidation is proposed.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced: both hubs carry the topic in several places that the tool either scores far below threshold or never reads (short block, untagged hero answer, deleted hero header). I did not recount the 'NIB number appears 8 times' figure."
+  },
+  {
+   "title": "Cross-page repetition is out of scope of the tool, yet the handoff wording reads as a site-wide result",
+   "severity": "medium",
+   "where": "stacking-live.mjs (pairs computed only inside one page); approval-list.md line 15 excludes 'blok Six Questions' as one source shown repeatedly",
+   "evidence": "The block 'Six questions to ask any operator, answered with evidence' is rendered on 4 of the 8 sampled pages: /why-jvto, /why-jvto/the-jvto-difference, /verify-jvto, /travel-guide/ijen-health-screening. On each it restates NIB/TDUP (\"under NIB (Business Identification Number) and TDUP (Tourism Business Registration) 1102230032918 and Menkumham decree AHU-0010187.AH.01.01.TAHUN 2023\") and the closure answer (\"When BBKSDA, the Bromo national park or BNPB closes a site, JVTO follows the closure, contacts guests before the day, offers the written Plan-B alternative\") on top of that page's own statement of the same facts. On /why-jvto the closure answer then appears a third time in 'Why JVTO: Common Questions' (\"JVTO follows official closures, tells you before the day and offers the written alte...\"), next to 'Our Story' (\"a documented Plan-B framework for volcanic closures\").",
+   "failure_scenario": "A shared block from one source is not a duplicate in the source repo, but for the reader it is one more layer on each page it lands on. Excluding it as 'one source shown repeatedly' answers the SSOT question and leaves the owner's on-page layering question unmeasured; check:single-home works on sources and the live tool works per page, so nothing measures block-plus-page-text overlap on the rendered page.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "The facts reproduce: the Six Questions block is on exactly the four named pages, the tool compares only within one page, and the approval list excludes the block. Two parts of the framing are weaker than stated. The handoff line describes per-page pairs on 69 pages and does not claim a cross-page measure, so 'reads as site-wide' is an interpretation. And the block's dd text is inside each page's comparison set, so block-versus-page-text overlap on one page is compared by the tool; it is missed because of the 0.6 threshold, not because nothing looks at it."
+  },
+  {
+   "title": "Rule text stored in the evidence JSON does not match the code",
+   "severity": "low",
+   "where": "stacking-live.mjs result.rule string vs blocks() and the pair condition",
+   "evidence": "rule says 'narrative block = p/li/blockquote/dd/td'; code also takes th, dt, figcaption, summary. rule says 'shorter block is >= 0.85 contained'; code additionally requires the shorter block to have >= 10 content words. rule says nothing about dropping header/footer/nav.",
+   "failure_scenario": "Anyone re-reading stacking-live-before.json later takes the rule line as the method and cannot tell that page heroes were discarded or that contained pairs under 10 words were skipped; the stored evidence overstates its own coverage.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced by reading the code and the stored rule string side by side. Low impact on its own, but it means the stored evidence does not disclose the header removal that hides the page heroes."
+  },
+  {
+   "title": "Menus and the footer About column now go empty silently when the ekosistem API is unreachable, and no live check would notice",
+   "severity": "low",
+   "where": "D:\\jvto-web-nav\\src\\lib\\ecosystemContent\\familyNav.ts:12-27; src\\lib\\ecosystemContent\\website.ts:165-191 and 431; src\\components\\website\\Footer.tsx:41-46 and 104; src\\app\\(website)\\policy\\sidebar.tsx:55; src\\app\\(website)\\why-jvto\\sidebar.tsx:211",
+   "evidence": "Before 161858d3 the six why-jvto footer labels, WHY_MENU, WHY_JVTO_NAV, POLICY_NAV and POLICY_MENU were typed constants. Now every label comes from getFamilyNav(). fetchJson returns null on any non-200 / non-JSON / thrown fetch (website.ts `if (!response.ok) return null; ... catch { return null; }`), getEcosystemWebsiteRoutes then returns `{ generated_at: \"unavailable\", routes: [] }`, and familyNav filters out every page with no label, so the result is []. Footer renders `label ? <li> : null` (the 'About JVTO' heading stays with zero links); WhyNav, crew sidebar, policy sidebar and both mobile sidebars (`(items ?? []).map`) render an empty <nav>. `npm run verify:live -- --sitemap` (345/345 pass today) asserts only HTTP 200, canonical, og:url, title and JSON-LD, so it stays green with empty menus. Today it is healthy: all 10 pages return navLabel/navOrder and the RSC payload carries 6 + 4 items.",
+   "failure_scenario": "Ekosistem VPS /api is down or returns 5xx/HTML while a page is regenerated (ISR 300 s fetch cache, 86400 s page revalidate on the why-jvto children) or a dynamic route such as /why-jvto/reviews/[id] is rendered: the page is served 200 with no section menu, no mobile Why JVTO / Policy submenu entries and no About JVTO footer links, and can stay cached that way until the next revalidation. Internal links to six why-jvto pages disappear site-wide from the footer with no alert. This is the same degradation the existing travelGuideNav already has, so it is a widened pre-existing risk rather than a new class; it is not happening now.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Code path reproduced: the typed labels were removed and every why-jvto/policy label now comes from getFamilyNav, which returns [] when neither the API nor a local ekosistem checkout answers; Footer then drops each link and the sidebars map over an empty list. One correction that narrows the scenario: the first reviewer omitted the local-file fallback. getEcosystemWebsitePage and getEcosystemWebsiteRoutes both fall back to readLocalJson (JVTO_EKOSYSTEM_CONTENT_ROOT, or ../jvto-ekosistem) after a failed fetch, so on the current VPS, where both repos share the host, an API outage alone should not empty the menus as long as that checkout is readable. The empty-menu outcome needs both sources to fail (or a host with no local checkout, which is the owner's planned jvto-web move off the VPS). Not happening now: live pages show the ekosistem labels. I did not re-run verify:live or re-read its spec, so the 'no live check would notice' part rests on the CLAUDE.md description of what that tool asserts (HTTP 200, canonical, og:url, title, JSON-LD), not on my own run. Severity low stands; it is a widened pre-existing degradation, not a live defect."
+  },
+  {
+   "title": "aria-current is not set on the active item of the policy menu or the crew-page menu (active is a CSS class only)",
+   "severity": "low",
+   "where": "D:\\jvto-web-nav\\src\\app\\(website)\\policy\\PolicyEcosystemPage.tsx:334-341; src\\app\\(website)\\why-jvto\\our-team\\[slug]\\page.tsx:316-323",
+   "evidence": "Live HTML: /policy/privacy, /policy/booking-payment-cancellation, /policy/inclusions-exclusions, /why-jvto/our-team/anjas and /kiki report `aria-current: NONE` for every link; the active link differs only by class (e.g. '... transition-colors b[g-jvto-navy text-white]'). By contrast /why-jvto/our-story, /reviews, /the-jvto-difference, /community-standards each have exactly one `aria-current=\"page\"` on the correct link (WhyShell.tsx:191). The diff df868287..161858d3 did not add or remove aria-current in either file, so this is pre-existing, not a regression of this deploy.",
+   "failure_scenario": "A check or claim that 'the active item is marked with aria-current on every changed menu' is false for 5 of the sampled pages; screen-reader users get no current-page announcement in the policy and crew sidebars. No visual or SEO breakage.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced in source and on production, and confirmed pre-existing: neither file contains aria-current at 161858d3, the previous live commit had none in the policy file either, and the deploy diff adds or removes no aria-current line. Only WhyShell's WhyNav sets it. This is an accessibility gap that predates the deploy, not a regression; it matters only if someone claims every changed menu marks its active item with aria-current."
+  },
+  {
+   "title": "Two names per policy page still printed on the same page: footer keeps typed 'Privacy Policy' and 'Policies' beside the ekosistem names",
+   "severity": "low",
+   "where": "D:\\jvto-web-nav\\src\\components\\website\\Footer.tsx (COLUMNS policy links keep typed labels; only the why-jvto links lost theirs)",
+   "evidence": "Live /policy/privacy: links to /policy/privacy read [\"Privacy & Data Protection\", \"Privacy Policy\"] and links to /policy read [\"Policy Hub\", \"All policies\", \"Policies\"]; <title> is 'Privacy Policy'. The same footer pair ('Privacy Policy', 'Policies') appears on all 19 sampled pages. getPolicyNav is passed to Navbar but not to Footer (layout.tsx: `<Footer travelGuideNav={travelGuideNav} whyJvtoNav={whyJvtoNav} trustTiles={trustTiles} />`).",
+   "failure_scenario": "Any statement that the policy family now has one name per page sourced from ekosistem overstates what shipped: the footer label for two policy routes is still authored in jvto-web and differs from meta.navLabel. Reader-facing inconsistency only; nothing is broken. The stated scope ('Footer why-jvto labels') is accurate.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced on production and in source. The footer bottom bar still hardcodes 'Privacy Policy' and 'Policies' while the policy sidebar prints the ekosistem names, so a policy page shows two names for the same route. The typed footer strings are unchanged from the previous live commit (pre-existing, not introduced by this deploy), and Footer is not given policyNav. Reader-facing inconsistency only; the stated scope ('Footer why-jvto labels') is accurate, but a claim of one name per policy page sourced from ekosistem would be overstated. I sampled 4 pages, not the first reviewer's 19; the pair appeared in the footer on all 4."
+  },
+  {
+   "title": "C2 misdiagnosed: /contact already prints the email as text; Cloudflare email obfuscation hides it from non-JS fetchers, so the recommended fix would not work",
+   "severity": "medium",
+   "where": "approval-list.md:34 (C2); fact-benchmark-2026-11-20.json row S4; live /contact and /policy",
+   "evidence": "Live /contact HTML contains 3 Cloudflare-obfuscated email nodes: `Reach the team on +6282244788833 or <a href=\"/cdn-cgi/l/email-protection\" class=\"__cf_email__\" data-cfemail=\"6b030e07...\">[email&#160;protected]</a>` and an 'Email' card with `<span class=\"__cf_email__\"`. grep counts on contact.html: __cf_email__ 3, /cdn-cgi/l/email-protection 3. Same on /policy (3). Visible-text count of the literal address via curl: 0.",
+   "failure_scenario": "Owner approves C2 ('show the email address as text beside its button'). The page already does that in three places; a browser shows the address, while curl, the benchmark and AI crawlers get '[email protected]'. Adding another text copy gets obfuscated the same way, costs a deploy and leaves benchmark item S4 failing. The real cause is the Cloudflare Email Address Obfuscation setting (or missing email_off markers), which the approval list never mentions. The 97.5% on-page figure is therefore also a statement about non-JS fetches, not about what a visitor sees.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Reproduced from a fresh fetch of live /contact and /policy. The address is already in the page body as text, but Cloudflare replaces it with an obfuscated node, so a non-JS fetch sees '[email protected]'. Another text copy would be obfuscated the same way. I did not check the Cloudflare dashboard setting itself; only its effect in the HTML."
+  },
+  {
+   "title": "C2 says the email is in llms.txt; it is not, and the benchmark file itself says so",
+   "severity": "low",
+   "where": "approval-list.md:34 vs fact-benchmark-2026-11-20.json row S4",
+   "evidence": "approval-list: 'ada di JSON-LD dan `llms.txt`'. Benchmark row S4: `\"onPage\":false,\"inJsonLd\":true,\"inLlmsTxt\":false`. Live check: `curl -s https://javavolcano-touroperator.com/llms.txt | grep -c hello@javavolcano-touroperator.com` -> 0; no '@javavolcano-touroperator.com' address of any kind in the file.",
+   "failure_scenario": "Owner is told the address is already retrievable from llms.txt and treats the gap as cosmetic; in fact a non-JS reader can get it only from JSON-LD.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Live llms.txt contains no such address, and the benchmark row in the same commit records inLlmsTxt false, contradicting the approval list."
+  },
+  {
+   "title": "Handoff describes the 51 near pairs on /why-jvto/our-team as crew review quotes in two forms; the raw file shows 1 quote pair",
+   "severity": "medium",
+   "where": "handoff-2026-11-20-ia-ssot-audit.md:18 vs stacking/stacking-live-before.json pages['/why-jvto/our-team'].pairs",
+   "evidence": "Classifying the 51 pairs (all tags td/td): 29 are destination-count cells against each other (e.g. 'Mount Bromo (6), Mount Ijen (6), Madakaripura Waterfall (1)…' vs 'Mount Ijen (10), Mount Bromo (8)…'), 21 are credential cells differing only by KTA number ('KTA-G-2024-006; BBKSDA Jawa Timur SAR and PPGD training…' vs 'KTA-G-2024-001; …'), and 1 is a review quote in two forms ('\"Always on time no matter what time of the day\" — Pooja Prakash').",
+   "failure_scenario": "The headline '64 near pairs' is 80% one page, and 50 of those 51 are false positives of the jaccard rule on table cells of different crew members, not repeated narrative. The real near-pair count outside this artefact is about 14. A reader of the handoff concludes that crew review quotes are duplicated 51 times and may plan work on it.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "My own classification of the 51 pairs in stacking-live-before.json gives the same split: 29 destination-count cells, 21 KTA credential cells, 1 review quote. The handoff's '64 near pairs' is near 56 + contained 8 across 69 pages, and 51 of them are this page."
+  },
+  {
+   "title": "A4 'exactly the same about text' is overstated: one shared sentence, the texts differ",
+   "severity": "low",
+   "where": "approval-list.md:12 (A4); 1-knowledge-and-evidence-core/why-jvto/our-team.source.json items[1], items[2]; live /why-jvto/our-team",
+   "evidence": "Source: Rendi = 'Love meeting people from different backgrounds and making every trip feel easy and enjoyable. Always make sure safety during the trip and make unforgettable moments.' Yandi = '…easy and enjoyable. Always make sure safety during the trip.' Live page shows the same two different texts. stacking-live-before.json has no exact or near pair for this text on the live page (0 pairs matching 'Love meeting'); the '1' score comes from within-file.txt, a source sentence-level check.",
+   "failure_scenario": "The item is listed under 'all items measured on production today' but was measured in the source, and 'persis sama' is wrong: the first sentence is identical, the second differs. Minor, but the owner is asked to supply new text on an inaccurate description.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Source and live both show two different texts sharing the first sentence and most of the second; Rendi's has an extra clause. The live stacking file has no pair for this text. Low impact."
+  },
+  {
+   "title": "A2 count: ISBN/page-287 reference is printed 4 times, not 5; the fifth 'Stefan Loose' is a label without ISBN",
+   "severity": "low",
+   "where": "approval-list.md:10 (A2); live /verify-jvto/press-recognition",
+   "evidence": "Visible text of the live page (scripts stripped): '978-3-7701-7881-0' x4, '287' x4, 'Stefan Loose' x5 in the body (plus the <title>). The four with ISBN+page: answer-first, 'Guidebook mention' segment, 'For Stefan Loose, check ISBN…, page 287.' list item, FAQ answer. The fifth mention is the chip 'Stefan Loose International travel publisher'. Only ONE 'For Stefan Loose, check ISBN' line is visible, so the listed pair 'daftar cara memverifikasi' and 'blok body_md bagian' is not two visible occurrences. stacking-live-before.json records 2 contained pairs across 3 blocks.",
+   "failure_scenario": "Recommendation says delete the ISBN/page item from the body_md block and 'the other four stay'. If the visible 'how to verify' line is that body_md item, approving A2 removes the only verification instruction for the guidebook and leaves 3 references, not 4.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Live visible text has the ISBN 4 times and one 'For Stefan Loose, check ISBN' line. That line comes from howToVerifyList in the source. The body_md at source line 62 (page 287, 'Ijen-Massiv', no ISBN) is not rendered on the live page at all. So A2's fifth occurrence does not exist on production, and the only visible ISBN/page item A2's deletion could hit is the sole how-to-verify line."
+  },
+  {
+   "title": "C1 and C3 say the breadcrumb 'displays' the slug / short name; those strings exist only in JSON-LD BreadcrumbList, not in visible text",
+   "severity": "low",
+   "where": "approval-list.md:33,35; live /blog/2026-06-11-kawah-ijen-guide and /why-jvto/reviews/374",
+   "evidence": "Visible-text count (scripts stripped) of '2026 06 11 Kawah Ijen Guide' on the blog article: 0; of \"Rogier Blok's review\" on /why-jvto/reviews/374: 0. Raw HTML has each string twice, both inside JSON (`{\"@type\":\"ListItem\",\"position\":3,\"name\":\"2026 06 11 Kawah Ijen Guide\"` in ld+json and in the RSC payload).",
+   "failure_scenario": "The issue is a schema-name problem read by search engines and AI, not something a visitor sees. C3's rationale ('the short breadcrumb is deliberate') and C1's framing as a display fix describe a visible breadcrumb that the fetched HTML does not contain; the fix belongs in the BreadcrumbList name.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "With script and style blocks stripped, neither string appears in the fetched HTML; they occur only inside script/JSON. I did not render the pages in a browser, so a client-only breadcrumb is not excluded, but server HTML has none."
+  },
+  {
+   "title": "Handoff points twice to a 'Status jvto-web' section that does not exist, and its jvto-web status is stale",
+   "severity": "medium",
+   "where": "handoff-2026-11-20-ia-ssot-audit.md:13-14, 27",
+   "evidence": "`grep -rn \"Status jvto-web\" state/` returns only lines 13 and 14 of the handoff itself ('lihat \"Status jvto-web\" di bawah'); the file has no such heading. Meanwhile jvto-web 161858d3 is deployed: `gh run list --branch live` -> headSha 161858d3…, conclusion success, created 2026-11-20T14:36:17Z, and live /why-jvto prints the summary sentence 'Why travelers choose JVTO: police-led safety…' once (stacking-before recorded a 0.72 near pair = twice).",
+   "failure_scenario": "The 'Live' table has no 'after' value for the two rows that this work was about, so the next session cannot tell from the handoff whether the nav change and the /why-jvto double-paragraph fix shipped, at which commit, or how it was verified. The handoff's own claim 'what is left is only owner items' has no recorded production measurement for those two rows; menu at five widths and the fallback path are admitted as unverified.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "The handoff's headings contain no 'Status jvto-web' section; the phrase occurs only in the two table cells that point to it. Meanwhile 161858d3 is deployed and the /why-jvto fix is observable live, but the handoff records neither."
+  },
+  {
+   "title": "Remeasure commands in the handoff fail as written, and the handoff, approval list and benchmark exist only in an unpushed commit",
+   "severity": "medium",
+   "where": "handoff-2026-11-20-ia-ssot-audit.md:40-43; commit 37c3c0e3",
+   "evidence": "`ls /d/jvto-ekosistem/scripts/ai-benchmark.mjs` -> No such file or directory; `ls /d/jvto-ekosistem/state/qa/ia-ssot-audit-2026-11-20/tools` -> No such file or directory (that checkout is on chore/data-hygiene at 146ceaf4). `git branch -r --contains 37c3c0e3` -> empty: scripts/ai-benchmark.mjs, ai-benchmark.questions.json, approval-list.md, metrics-baseline-2026-11.json, fact-benchmark-2026-11-20.json, the rewritten handoff and the goals.json closures are on no remote.",
+   "failure_scenario": "A next session in D:\\jvto-ekosistem reads the newest state/handoff-*.md there (an older one), does not find the approval list, and both documented remeasure commands exit with module-not-found. goals.json on origin/main still shows the two backlog items open while the local copy says closed. Removing the jvto-eko-ia worktree loses the approval list and the GA4 baseline needed for the 2026-12-18 comparison.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "Both documented commands start with cd /d/jvto-ekosistem, where neither target exists. 37c3c0e3 is on no remote branch, and the remote has no chore/ia-audit-execution branch."
+  },
+  {
+   "title": "'Only 2 page sources have a sentence in two fields' omits 17 tour product contracts",
+   "severity": "low",
+   "where": "handoff-2026-11-20-ia-ssot-audit.md:19 vs stacking/within-file.txt last line",
+   "evidence": "within-file.txt footer: '19/64 files with the same sentence in two fields (jaccard >= 0.7); 77 field pairs. Advisory.' Group headers: 17 `[tours]` product-contract files, 2 `[pages]` files (home/index.source.json, why-jvto/our-team.source.json).",
+   "failure_scenario": "The sentence is literally true for the [pages] family only. The conclusion drawn from it on the next line ('sentence-level stacking is already small') ignores 17 of 19 PDP contracts with 75 of the 77 repeated field pairs (inclusions vs audienceFit.tripEvidence, perfectFor vs audienceFit.label).",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "within-file.txt reports 19 of 64 files, of which 17 are tour product contracts and 2 are page sources. The handoff sentence is true only for the pages family. I did not separately count the 75-of-77 field-pair split; the two [pages] files show 1 pair each, which is consistent with it."
+  },
+  {
+   "title": "render-quality figures: 32 exact blocks, not 33; the homepage was not measured; '43 repeated headings (destination names on PDPs)' is 37 on PDPs",
+   "severity": "low",
+   "where": "handoff-2026-11-20-ia-ssot-audit.md:18 vs stacking/render-quality-before.txt and stacking-live-before.json",
+   "evidence": "render-quality-before.txt: 32 lines 'DUP-EXACT' on 20 routes plus 1 'DUP-CONTAINED' (33 only if the contained one is counted as exact). Footer: '88/89 routes measured … COULD NOT MEASURE 1 route(s): C:/Program Files/Git/: fetch failed' — the unmeasured route is '/', rewritten by Git Bash path conversion. Heading repeats: 37 on /tours/from-* PDPs, 5 on '/', 1 on /travel-guide ('The rulebook before you book.').",
+   "failure_scenario": "The homepage, the page with both exact pairs in the other measurement, is absent from the render-quality number while the handoff presents '88 routes' as the coverage. Small numeric drift, but the numbers are quoted as measured.",
+   "verdict": "CONFIRMED",
+   "recheck_reason": "All three numbers reproduce. The unmeasured route is the Git Bash-mangled '/', so the homepage is missing from the render-quality run. The total of 43 heading repeats is correct, but only 37 are on PDPs. I did not recount the '20 routes' figure."
+  }
+ ]
+}

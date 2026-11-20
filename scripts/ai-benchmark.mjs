@@ -28,7 +28,14 @@ const has = (hay, fact) => {
   return d.length >= 8 && d.length >= String(fact).replace(/\s/g, "").length - 4 && hay.digits.includes(d);
 };
 const mk = (text) => ({ text: norm(text), digits: digits(text) });
-const visible = (html) => html.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ");
+// The page's own content only: <main> when present, never <head> (a <title> is not page text) and never the
+// site header, footer or menus (they print the legal name and menu names on every page).
+const ownContent = (html) => {
+  const main = html.match(/<main\b[\s\S]*<\/main>/i);
+  const body = main ? main[0] : (html.match(/<body\b[\s\S]*<\/body>/i)?.[0] ?? html).replace(/<header\b[\s\S]*?<\/header>/gi, " ").replace(/<footer\b[\s\S]*?<\/footer>/gi, " ");
+  return body.replace(/<nav\b[\s\S]*?<\/nav>/gi, " ");
+};
+const visible = (html) => ownContent(html).replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ");
 const jsonLd = (html) => [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join(" ").replace(/\\u0026/g, "&").replace(/\\"/g, '"');
 
 async function get(url) {
@@ -44,7 +51,7 @@ const resolved = questions.map((q) => {
   let fact = q.needle;
   if (q.path) fact = q.path.split(".").reduce((v, key) => (v == null ? v : v[key]), JSON.parse(raw));
   if (typeof fact !== "string" && typeof fact !== "number") stale.push(`${q.id}: ${q.source} has no value at ${q.path}`);
-  else if (q.needle && !mk(raw).text.includes(norm(q.needle)) && !mk(raw).digits.includes(digits(q.needle) || "x")) stale.push(`${q.id}: "${q.needle}" is no longer in ${q.source}`);
+  else if (q.needle && !mk(raw).text.includes(norm(q.needle))) stale.push(`${q.id}: "${q.needle}" is no longer in ${q.source}`);
   return { ...q, fact: String(fact ?? "") };
 });
 if (stale.length) {

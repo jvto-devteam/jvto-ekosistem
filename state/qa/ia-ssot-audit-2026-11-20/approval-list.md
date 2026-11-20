@@ -1,18 +1,25 @@
 # Daftar persetujuan (satu kali): yang butuh kata pemilik
 
-Tanggal: 2026-11-20. Semua butir terukur di produksi hari ini. Tidak satu pun dikerjakan; tiap butir memuat rekomendasi. Jawab "setuju" atau "tidak, karena …" per nomor.
+Tanggal: 2026-11-20. Terukur di produksi hari ini. Tidak satu pun dikerjakan. Jawab "setuju" atau "tidak, karena …" per nomor.
 
-## A. Narasi yang tertulis lebih dari sekali
+## A. Narasi bertumpuk: satu topik ditulis ulang di banyak bagian
 
-| # | Halaman | Yang terukur | Rekomendasi | Risiko bila salah |
+Ukuran: `stacking/topic-stacking-2026-11-20.json` (alat `tools/topic-stacking.mjs`). Bagian = teks dari satu judul h1/h2/h3 ke judul berikutnya, hero ikut dihitung. Dari 69 halaman non-ulasan, **49 halaman** memuat satu topik di 3 bagian atau lebih (125 pasangan halaman-topik; 115 di luar halaman pemilik topiknya). 58 dari 115 itu ada di halaman tur.
+
+| # | Di mana | Yang terukur | Rekomendasi | Risiko bila salah |
 |---|---|---|---|---|
-| A1 | `/travel-guide/booking-information` | Aturan "Day 1 dalam 14 hari → sampai 100%" tertulis di langkah booking (bagian 1), di bagian pembayaran (bagian 2), dan di FAQ. Tenggat transfer bank/Wise tertulis di bagian 2 dan di FAQ | Hapus kalimat dalam kurung di langkah 3 bagian 1; bagian 2 jadi satu-satunya rumah, FAQ tetap (keputusan FAQ boleh mengulang) | Pembaca yang hanya membaca daftar langkah tidak melihat aturan 14 hari |
-| A2 | `/verify-jvto/press-recognition` | Rujukan Stefan Loose (ISBN, hal. 287) tertulis 5 kali: answer-first, segmen buku panduan, daftar "cara memverifikasi", blok `body_md` bagian, FAQ | Hapus butir ISBN/halaman dari blok `body_md` bagian; empat lainnya tetap | Satu tempat rujukan berkurang; buktinya sendiri tidak berubah |
-| A3 | `/policy` | Tiap kebijakan dijelaskan dua kali: kartu ringkas dan paragraf di teks resmi (kemiripan 0,61–0,63) | Biarkan. Sudah diputuskan (`policy-hub-precedence-shown-twice-until-gate-changes`) | Tetap terlihat ganda |
-| A4 | `/why-jvto/our-team` | Dua kru punya teks "about" yang persis sama ("Love meeting people from different backgrounds…", item ke-2 dan ke-3) | Pemilik memberi teks asli untuk salah satunya; sampai itu ada, biarkan | Dua profil tampak salin-tempel |
-| A5 | PDP tur (contoh `/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n`) | Ulasan tamu yang sama tampil dua kali karena ia menulis di Google dan di Trustpilot | Tampilkan satu per tamu per halaman, dengan kedua nama platform di labelnya. Kedua ulasan tetap tersimpan dan tetap punya permalink | Satu kutipan berkurang dari tampilan PDP |
+| A1 | 15 halaman tur yang memuat Ijen | Skrining kesehatan Ijen disebut di 11–12 dari ±35 bagian: chip hero, About This Trip, Itinerary, What's Covered, What's Not Covered, Who this journey fits, Mandatory Requirements, Documents behind the Ijen screening, Booking terms, Ijen health preparation, FAQ | Satu rumah: "Mandatory Requirements" (aturan) dengan "Documents" di sampingnya (bukti). Tetap: chip hero, baris hari di Itinerary, satu baris di What's Covered, FAQ. Dihapus dari: About This Trip, What's Not Covered, Who this journey fits, Booking terms. "Ijen health preparation" dilebur ke Mandatory Requirements. Hasil: 11 → 6 bagian. Dikerjakan sekali di templat dan data kontrak, berlaku ke 15 halaman | Pembaca yang hanya membaca About atau Booking terms tidak melihat syarat itu di bagian tersebut |
+| A2 | `/` (beranda) | Skrining Ijen di 6 bagian, legalitas (NIB) di 5, Tourist Police di 4, private-only di 4 | Tetap di hero, di bagian keunggulan, dan di FAQ; hapus pengulangan di kartu destinasi Ijen dan di bagian "Why a Tourist Police officer started…" kecuali satu kalimat | Beranda kehilangan penekanan yang memang disengaja; istilah "Tourist Police-Led" di hero tidak disentuh |
+| A3 | `/why-jvto` | Legalitas di 6 dari 14 bagian, private-only di 5 | Legalitas tetap di "The JVTO Difference" dan "Proof Locker"; hapus dari "Our Story" ringkas dan dari blok penutup | Halaman hub jadi lebih pendek dari sub-halamannya |
+| A4 | `/verify-jvto` | Skrining di 14 dari 49 bagian, Tourist Police di 12, legalitas di 8 | Biarkan. Ini pustaka bukti: tiap bagian adalah satu dokumen | Tetap panjang |
+| A5 | `/travel-guide`, `/travel-guide/safety-on-tours` | Hub: skrining 5, penutupan 5. Safety: penutupan 7, Tourist Police 6, skrining 5 | Hub hanya menautkan; penjelasan tinggal di panduan pemiliknya. Safety: bagian skrining dan penutupan diganti satu kalimat + tautan ke panduan pemilik | Pembaca panduan safety harus klik untuk rincian |
+| A6 | `/travel-guide/booking-information` | Aturan "Day 1 dalam 14 hari" tertulis di langkah booking, bagian pembayaran, dan FAQ | Hapus kalimat dalam kurung di langkah 3; bagian pembayaran jadi rumahnya | Kecil |
+| A7 | `/verify-jvto/press-recognition` | Rujukan ISBN/halaman 287 Stefan Loose tercetak 4 kali | Hapus dari blok `body_md` bagian; tiga lainnya tetap | Kecil |
+| A8 | Halaman tur | Ulasan tamu yang sama tampil dua kali bila ia menulis di dua platform | Satu per tamu per halaman, label memuat kedua platform; kedua ulasan tetap tersimpan | Satu kutipan berkurang dari tampilan |
 
-Tidak masuk daftar karena memang satu sumber yang ditayangkan berulang, atau sudah diputuskan: blok Six Questions, nama paket dan label platform di kartu ulasan kru, judul dokumen di kartu dan daftar `/verify-jvto/legal`, label peran di `/entity`, kartu destinasi beranda (dua tata letak, satu tampil per lebar layar).
+Tidak diusulkan diubah: halaman pemilik topik (`/travel-guide/ijen-health-screening` 18 bagian, `/verify-jvto/legal` 12, `/verify-jvto/police-safety` 9, `/travel-guide/rijik-monthly-closure` 7), blok Six Questions, Document Precedence di `/policy`, kartu paket beranda.
+
+Batas ukuran: pola topik adalah kata kunci, jadi sebuah bagian bisa terhitung karena menyebut kata itu sekilas. Angka per halaman adalah batas atas; daftar judul bagian dan kutipannya ada di file JSON.
 
 ## B. URL lama yang masih dikunjungi dan mengembalikan 404
 
@@ -24,18 +31,17 @@ GA4, 21 Agu sampai 18 Nov 2026.
 | B2 | `/policy/return` | 2 | `/policy/booking-payment-cancellation` |
 | B3 | `/policy/terms` | 1 | `/policy` |
 
-Butuh izin karena guardrail jvto-web "no new 301s". Risiko: hampir nol; volumenya kecil, jadi boleh juga dibiarkan.
+Butuh izin karena guardrail jvto-web "no new 301s". Volumenya kecil; boleh juga dibiarkan.
 
-## C. Nama dan keterbacaan
+## C. Nama
 
 | # | Yang terukur | Rekomendasi |
 |---|---|---|
-| C1 | Breadcrumb 3 artikel blog menampilkan slug ("2026 06 11 Kawah Ijen Guide"), bukan judul; hub blog "Blog" vs judul "Insights" | Beri `meta.navLabel` di 4 sumber blog, sama dengan pola menu; teks labelnya dari pemilik atau dari judul artikel |
-| C2 | Email JVTO tidak terbaca sebagai teks di `/contact` (ada di JSON-LD dan `llms.txt`; tolok ukur butir S4) | Tampilkan alamat email sebagai teks di samping tombolnya |
-| C3 | Breadcrumb permalink ulasan ("Rogier Blok's review") berbeda dari judul halaman | Biarkan; breadcrumb pendek memang disengaja |
+| C1 | Bilah bawah footer masih mengetik "Privacy Policy" dan "Policies" (`Footer.tsx:169,171`), berbeda dari nama di sumber ("Privacy & Data Protection", "Policy Hub") | Pakai nama dari sumber, atau putuskan bahwa tautan hukum di footer memang boleh bernama pendek |
+| C2 | Di JSON-LD `BreadcrumbList` tiga artikel blog, nama butir terakhir adalah slug ("2026 06 11 Kawah Ijen Guide") | Beri `meta.navLabel` di sumber blog |
 
 ## D. Akses
 
 | # | Yang terjadi | Tindakan pemilik |
 |---|---|---|
-| D1 | Search Console menolak akses baca (403), jadi klik/impresi/posisi tidak terukur; hanya GA4 | Tambahkan `jvto-reader@jvto-gdata-mcp.iam.gserviceaccount.com` sebagai pengguna Restricted di Search Console |
+| D1 | Search Console menolak akses baca (403); klik, impresi, posisi tidak terukur | Tambahkan `jvto-reader@jvto-gdata-mcp.iam.gserviceaccount.com` sebagai pengguna Restricted di Search Console |
