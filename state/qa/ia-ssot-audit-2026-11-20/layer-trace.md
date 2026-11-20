@@ -1,6 +1,6 @@
 # Layer trace L1 → L2 → L3 untuk 26 Page_ID
 
-Dibuat 2026-11-20T13:12:26.363Z. Potret: jvto-ekosistem `94c3553c`, jvto-web `5aec52a4` (cabang `fix/pdp-itinerary-first`, checkout lokal, bukan live). Crawl live: brief v1.3, 19 Nov 2026 (345 URL).
+Dibuat 2026-11-20T14:29:39.645Z. Potret: jvto-ekosistem `146ceaf4`, jvto-web `5aec52a4` (cabang `fix/pdp-itinerary-first`, checkout lokal, bukan live). Crawl live: brief v1.3, 19 Nov 2026 (345 URL).
 
 Dokumen ini mencatat keadaan nyata. Tidak menilai sisi mana yang benar dan tidak memuat saran perbaikan.
 
@@ -22,7 +22,7 @@ Langkah L6 hanya memeriksa keberadaan token (nomor, kode, angka) dari sel audit 
 
 ## Ringkasan
 
-Status: VERIFIED 22, MISMATCH 2, OBSOLETE 2.
+Status: VERIFIED 27, MISMATCH 2, OBSOLETE 2.
 
 | Page_ID | Slug audit | Status | Label | Sumber L2 | page.tsx L3 | Token audit: di L2 / di keluaran / diperiksa |
 |---|---|---|---|---|---|---|
@@ -52,6 +52,11 @@ Status: VERIFIED 22, MISMATCH 2, OBSOLETE 2.
 | POL-03 | `/policy/inclusions-exclusions` | VERIFIED | – | `1-…/policies/inclusions-exclusions.source.json` | `policy/inclusions-exclusions/page.tsx` | 1 / 1 / 2 |
 | POL-04 | `/policy/privacy` | VERIFIED | – | `1-…/policies/privacy.source.json` | `policy/privacy/page.tsx` | 1 / 1 / 1 |
 | POL-05 | `/privacy-policy` | OBSOLETE | [L1_ONLY] | – | – | filled |
+| VER-01 | `/verify-jvto` | VERIFIED | – | `1-…/credentials-and-public-evidence/verify-jvto-pages/verify-jvto.source.json` | `verify-jvto/page.tsx` | empty |
+| VER-02 | `/verify-jvto/legal` | VERIFIED | – | `1-…/credentials-and-public-evidence/verify-jvto-pages/legal.source.json` | `verify-jvto/legal/page.tsx` | empty |
+| VER-03 | `/verify-jvto/police-safety` | VERIFIED | – | `1-…/credentials-and-public-evidence/verify-jvto-pages/police-safety.source.json` | `verify-jvto/police-safety/page.tsx` | empty |
+| VER-04 | `/verify-jvto/press-recognition` | VERIFIED | – | `1-…/credentials-and-public-evidence/verify-jvto-pages/press-recognition.source.json` | `verify-jvto/press-recognition/page.tsx` | empty |
+| VER-05 | `/verify-jvto/history-artifacts` | VERIFIED | – | `1-…/credentials-and-public-evidence/verify-jvto-pages/history-artifacts.source.json` | `verify-jvto/history-artifacts/page.tsx` | empty |
 
 ## Jejak per Page_ID
 
@@ -340,3 +345,53 @@ Status: VERIFIED 22, MISMATCH 2, OBSOLETE 2.
 - **L5 Redirect dan status live.** Tidak ada aturan redirect dengan slug ini sebagai sumber. Crawl: tidak ada di crawl sitemap.
 - **L6 Fakta dan JSON-LD.** Tipe schema: tidak ada schema-output. Sel fakta audit: filled.
 - **L7 Label dan status.** OBSOLETE [L1_ONLY].
+
+### VER-01 `/verify-jvto`
+
+- **L1 Klaim audit.** Klaster /verify-jvto, level 1. Status_SSOT: "not in audit". Rekomendasi_Migrasi: "not in audit". Breadcrumb audit: –.
+- **L2 Sumber ekosistem.** `1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/verify-jvto.source.json`
+- **L3 Keluaran ekosistem.** `5-experience-engine/public-website/pages/verify-jvto.website-output.json` (ada: ya), `5-experience-engine/json-ld/pages/verify-jvto.schema-output.json` (ada: ya)
+- **L4 Rute web.** `src/app/(website)/verify-jvto/page.tsx` (static-folder)
+- **L5 Redirect dan status live.** Tidak ada aturan redirect dengan slug ini sebagai sumber. Crawl: HTTP 200, canonical `https://javavolcano-touroperator.com/verify-jvto`. Redirect masuk: `/why-jvto/proof-transparency (next.config.ts:192)`, `/trust (next.config.ts:229)`.
+- **L6 Fakta dan JSON-LD.** Tipe schema: Organization, TravelAgency, LocalBusiness, WebPage, FAQPage. Sel fakta audit: empty.
+- **L7 Label dan status.** VERIFIED.
+
+### VER-02 `/verify-jvto/legal`
+
+- **L1 Klaim audit.** Klaster /verify-jvto, level 2. Status_SSOT: "not in audit". Rekomendasi_Migrasi: "not in audit". Breadcrumb audit: –.
+- **L2 Sumber ekosistem.** `1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/legal.source.json`
+- **L3 Keluaran ekosistem.** `5-experience-engine/public-website/pages/verify-jvto__legal.website-output.json` (ada: ya), `5-experience-engine/json-ld/pages/verify-jvto__legal.schema-output.json` (ada: ya)
+- **L4 Rute web.** `src/app/(website)/verify-jvto/legal/page.tsx` (static-folder)
+- **L5 Redirect dan status live.** Tidak ada aturan redirect dengan slug ini sebagai sumber. Crawl: HTTP 200, canonical `https://javavolcano-touroperator.com/verify-jvto/legal`. Redirect masuk: `/why-jvto/proof-transparency/legal (src/middleware.ts:248)`.
+- **L6 Fakta dan JSON-LD.** Tipe schema: Organization, TravelAgency, LocalBusiness, WebPage, FAQPage. Sel fakta audit: empty.
+- **L7 Label dan status.** VERIFIED.
+
+### VER-03 `/verify-jvto/police-safety`
+
+- **L1 Klaim audit.** Klaster /verify-jvto, level 2. Status_SSOT: "not in audit". Rekomendasi_Migrasi: "not in audit". Breadcrumb audit: –.
+- **L2 Sumber ekosistem.** `1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/police-safety.source.json`
+- **L3 Keluaran ekosistem.** `5-experience-engine/public-website/pages/verify-jvto__police-safety.website-output.json` (ada: ya), `5-experience-engine/json-ld/pages/verify-jvto__police-safety.schema-output.json` (ada: ya)
+- **L4 Rute web.** `src/app/(website)/verify-jvto/police-safety/page.tsx` (static-folder)
+- **L5 Redirect dan status live.** Tidak ada aturan redirect dengan slug ini sebagai sumber. Crawl: HTTP 200, canonical `https://javavolcano-touroperator.com/verify-jvto/police-safety`. Redirect masuk: `/why-jvto/proof-transparency/police-safety (src/middleware.ts:251)`.
+- **L6 Fakta dan JSON-LD.** Tipe schema: Organization, TravelAgency, LocalBusiness, GovernmentService, WebPage, FAQPage. Sel fakta audit: empty.
+- **L7 Label dan status.** VERIFIED.
+
+### VER-04 `/verify-jvto/press-recognition`
+
+- **L1 Klaim audit.** Klaster /verify-jvto, level 2. Status_SSOT: "not in audit". Rekomendasi_Migrasi: "not in audit". Breadcrumb audit: –.
+- **L2 Sumber ekosistem.** `1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/press-recognition.source.json`
+- **L3 Keluaran ekosistem.** `5-experience-engine/public-website/pages/verify-jvto__press-recognition.website-output.json` (ada: ya), `5-experience-engine/json-ld/pages/verify-jvto__press-recognition.schema-output.json` (ada: ya)
+- **L4 Rute web.** `src/app/(website)/verify-jvto/press-recognition/page.tsx` (static-folder)
+- **L5 Redirect dan status live.** Tidak ada aturan redirect dengan slug ini sebagai sumber. Crawl: HTTP 200, canonical `https://javavolcano-touroperator.com/verify-jvto/press-recognition`. Redirect masuk: `/why-jvto/press-recognition (src/middleware.ts:255)`.
+- **L6 Fakta dan JSON-LD.** Tipe schema: Organization, TravelAgency, LocalBusiness, WebPage, FAQPage. Sel fakta audit: empty.
+- **L7 Label dan status.** VERIFIED.
+
+### VER-05 `/verify-jvto/history-artifacts`
+
+- **L1 Klaim audit.** Klaster /verify-jvto, level 2. Status_SSOT: "not in audit". Rekomendasi_Migrasi: "not in audit". Breadcrumb audit: –.
+- **L2 Sumber ekosistem.** `1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/history-artifacts.source.json`
+- **L3 Keluaran ekosistem.** `5-experience-engine/public-website/pages/verify-jvto__history-artifacts.website-output.json` (ada: ya), `5-experience-engine/json-ld/pages/verify-jvto__history-artifacts.schema-output.json` (ada: ya)
+- **L4 Rute web.** `src/app/(website)/verify-jvto/history-artifacts/page.tsx` (static-folder)
+- **L5 Redirect dan status live.** Tidak ada aturan redirect dengan slug ini sebagai sumber. Crawl: HTTP 200, canonical `https://javavolcano-touroperator.com/verify-jvto/history-artifacts`.
+- **L6 Fakta dan JSON-LD.** Tipe schema: Organization, TravelAgency, LocalBusiness, WebPage, FAQPage. Sel fakta audit: empty.
+- **L7 Label dan status.** VERIFIED.

@@ -459,7 +459,7 @@
     {
       "id": "verify-jvto-propertyid-leaks-field-name",
       "title": "/verify-jvto JSON-LD has propertyID values that look like field names",
-      "status": "open — not investigated; suspected only",
+      "status": "closed 2026-11-20 - not reproduced: 0 propertyID values \"registry_url\" or \"value\" in the five verify-jvto schema-output files and 0 in the production JSON-LD of /verify-jvto (values found: SHA-256, KTA, SIP, TDUP, Sprin, STR, Kemenkumham decree)",
       "evidence": "Live JSON-LD on /verify-jvto, measured 2026-10-06 after deploy 37449630565, carries propertyID \"registry_url\" (8 times) and \"value\" (1 time) next to the real ones (KTA, SIP, STR, Kemenkumham decree). Suspected: a field name leaking in as the value, from a code path other than scripts/lib/build-organization.mjs. Unverified."
     },
     {
@@ -507,8 +507,8 @@
     {
       "id": "ia-ssot-audit-2026-11-20",
       "title": "IA & SSOT audit of 2026-11-20: what is left after the layer trace and the E1 re-measurement",
-      "status": "open",
-      "evidence": "26 Page_ID traced on 2026-11-20 (jvto-ekosistem 94c3553c, jvto-web 5aec52a4 local): 22 match all layers, TG-11 and TG-12 are served although the audit planned a 301, WHY-07 already redirects to /verify-jvto, /privacy-policy returns 404. E1: three of the four rule contradictions in the audit are gone from source and production (flight disruption, precedence 5 vs 4 tiers, credit transfer). Done 2026-11-20: /privacy-policy returns 308 to /policy/privacy on production (jvto-web df868287). Open: (2) trace the /verify-jvto family (decision verify-jvto-is-the-next-page-family); (3) audit claims not yet measured: cross-cluster duplication, MECE role boundaries, heading order, CTA zoning; The trace files and tools are in state/qa/ia-ssot-audit-2026-11-20/.",
+      "status": "open - owner answers only",
+      "evidence": "Done 2026-11-20: 26 Page_ID plus the 5 /verify-jvto routes traced; three of four audit rule contradictions gone; /privacy-policy redirects; menu names of why-jvto and policy live in the page sources; stacked narrative measured on 69 production pages; fact-retrievability benchmark 97.5% on page with 0 critical facts missing; GA4 baseline stored. Left: the owner answers in state/qa/ia-ssot-audit-2026-11-20/approval-list.md (five repeated-narrative items, three legacy 404 URLs, three naming items, Search Console access). Not measurable with any tool here: CTA zoning and section order.",
       "note": "Audit folder \"JVTO - Audit Arsitektur Informasi & SSOT Master (2026)\" (Drive export 2026-11-20). Trace and measurements: .audit/discovery/layer-trace.md, e1-recheck-results.md, consolidation-and-goal-map.md. Handoff state/handoff-2026-11-20-ia-ssot-audit.md."
     }
   ]

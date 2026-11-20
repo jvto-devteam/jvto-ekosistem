@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-20T13:06:15.431Z",
- "ekosistem_head": "94c3553c641ac69edac2c7a9e2edff0d36742299",
+ "generated_at": "2026-11-20T14:29:38.998Z",
+ "ekosistem_head": "146ceaf4bdd1af3a535c9b34a52625d2278ef164",
  "web_head": "5aec52a4065e773ae6178d9f0380956285f06cd2",
  "web_branch": "fix/pdp-itinerary-first",
  "crawl_records": 345,
@@ -2835,7 +2835,417 @@
     "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
    },
    "L7_status": "OBSOLETE"
+  },
+  {
+   "page_id": "VER-01",
+   "L1_audit": {
+    "url_slug": "/verify-jvto",
+    "klaster": "/verify-jvto",
+    "level_ia": 1,
+    "status_ssot": "not in audit",
+    "rekomendasi_migrasi": "not in audit",
+    "planned_301_target": null,
+    "topik_klaim_inti": "",
+    "pola_internal_linking": "",
+    "breadcrumb": ""
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/verify-jvto.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/verify-jvto",
+     "domain": "verify-jvto",
+     "slug": "verify-jvto",
+     "websiteOutput": "5-experience-engine/public-website/pages/verify-jvto.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/verify-jvto.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/verify-jvto/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/why-jvto/proof-transparency (next.config.ts:192)",
+     "/trust (next.config.ts:229)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/verify-jvto",
+     "canonical": [
+      "https://javavolcano-touroperator.com/verify-jvto"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/verify-jvto.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "empty",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 0,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "VER-02",
+   "L1_audit": {
+    "url_slug": "/verify-jvto/legal",
+    "klaster": "/verify-jvto",
+    "level_ia": 2,
+    "status_ssot": "not in audit",
+    "rekomendasi_migrasi": "not in audit",
+    "planned_301_target": null,
+    "topik_klaim_inti": "",
+    "pola_internal_linking": "",
+    "breadcrumb": ""
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/legal.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/verify-jvto/legal",
+     "domain": "verify-jvto",
+     "slug": "legal",
+     "websiteOutput": "5-experience-engine/public-website/pages/verify-jvto__legal.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/verify-jvto__legal.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/verify-jvto/legal/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/why-jvto/proof-transparency/legal (src/middleware.ts:248)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/verify-jvto/legal",
+     "canonical": [
+      "https://javavolcano-touroperator.com/verify-jvto/legal"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/verify-jvto__legal.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "empty",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 0,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "VER-03",
+   "L1_audit": {
+    "url_slug": "/verify-jvto/police-safety",
+    "klaster": "/verify-jvto",
+    "level_ia": 2,
+    "status_ssot": "not in audit",
+    "rekomendasi_migrasi": "not in audit",
+    "planned_301_target": null,
+    "topik_klaim_inti": "",
+    "pola_internal_linking": "",
+    "breadcrumb": ""
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/police-safety.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/verify-jvto/police-safety",
+     "domain": "verify-jvto",
+     "slug": "police-safety",
+     "websiteOutput": "5-experience-engine/public-website/pages/verify-jvto__police-safety.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/verify-jvto__police-safety.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/verify-jvto/police-safety/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/why-jvto/proof-transparency/police-safety (src/middleware.ts:251)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/verify-jvto/police-safety",
+     "canonical": [
+      "https://javavolcano-touroperator.com/verify-jvto/police-safety"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/verify-jvto__police-safety.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "GovernmentService",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "empty",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 0,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "VER-04",
+   "L1_audit": {
+    "url_slug": "/verify-jvto/press-recognition",
+    "klaster": "/verify-jvto",
+    "level_ia": 2,
+    "status_ssot": "not in audit",
+    "rekomendasi_migrasi": "not in audit",
+    "planned_301_target": null,
+    "topik_klaim_inti": "",
+    "pola_internal_linking": "",
+    "breadcrumb": ""
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/press-recognition.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/verify-jvto/press-recognition",
+     "domain": "verify-jvto",
+     "slug": "press-recognition",
+     "websiteOutput": "5-experience-engine/public-website/pages/verify-jvto__press-recognition.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/verify-jvto__press-recognition.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/verify-jvto/press-recognition/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [
+     "/why-jvto/press-recognition (src/middleware.ts:255)"
+    ],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/verify-jvto/press-recognition",
+     "canonical": [
+      "https://javavolcano-touroperator.com/verify-jvto/press-recognition"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/verify-jvto__press-recognition.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "empty",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 0,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
+  },
+  {
+   "page_id": "VER-05",
+   "L1_audit": {
+    "url_slug": "/verify-jvto/history-artifacts",
+    "klaster": "/verify-jvto",
+    "level_ia": 2,
+    "status_ssot": "not in audit",
+    "rekomendasi_migrasi": "not in audit",
+    "planned_301_target": null,
+    "topik_klaim_inti": "",
+    "pola_internal_linking": "",
+    "breadcrumb": ""
+   },
+   "L2_ekosistem_source": {
+    "count": 1,
+    "files": [
+     "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/history-artifacts.source.json"
+    ],
+    "data_files": []
+   },
+   "L3_ekosistem_output": {
+    "index_entry": {
+     "route": "/verify-jvto/history-artifacts",
+     "domain": "verify-jvto",
+     "slug": "history-artifacts",
+     "websiteOutput": "5-experience-engine/public-website/pages/verify-jvto__history-artifacts.website-output.json",
+     "schemaOutput": "5-experience-engine/json-ld/pages/verify-jvto__history-artifacts.schema-output.json"
+    },
+    "website_output_exists": true,
+    "schema_output_exists": true
+   },
+   "L4_web_route": {
+    "page_tsx": "src/app/(website)/verify-jvto/history-artifacts/page.tsx",
+    "kind": "static-folder"
+   },
+   "L5_redirect_live": {
+    "next_config": [],
+    "middleware": [],
+    "gone_410": [],
+    "inbound_redirects": [],
+    "crawl_2026_11_19": {
+     "status": 200,
+     "finalUrl": "https://javavolcano-touroperator.com/verify-jvto/history-artifacts",
+     "canonical": [
+      "https://javavolcano-touroperator.com/verify-jvto/history-artifacts"
+     ]
+    }
+   },
+   "L6_json_ld": {
+    "schema_output": "5-experience-engine/json-ld/pages/verify-jvto__history-artifacts.schema-output.json",
+    "types": [
+     "Organization",
+     "TravelAgency",
+     "LocalBusiness",
+     "WebPage",
+     "FAQPage"
+    ]
+   },
+   "L7_labels": [],
+   "L6_facts": {
+    "audit_cell": "empty",
+    "tokens_elsewhere_in_domain1": [],
+    "tokens_nowhere_in_domain1": [],
+    "facts_listed": 0,
+    "tokens_checked": 0,
+    "tokens_in_L2_source": 0,
+    "tokens_in_L3_output": 0,
+    "tokens_in_neither": [],
+    "meta_title_audit": null,
+    "meta_title_in_L2_source": null,
+    "meta_title_in_L3_output": null,
+    "files_read": {
+     "L2": 1,
+     "L3": 1
+    },
+    "detail": [],
+    "method": "Token presence only (identifiers and numbers taken from the audit cell; digit separators ignored). It does not test meaning or correctness."
+   },
+   "L7_status": "VERIFIED"
   }
  ],
- "fase3_at": "2026-11-20T13:12:26.363Z"
+ "fase3_at": "2026-11-20T14:29:39.645Z"
 }

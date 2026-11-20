@@ -1,0 +1,49 @@
+{
+  "measured_at": "2026-11-20",
+  "window": { "start": "2026-08-21", "end": "2026-11-18" },
+  "ga4": {
+    "property": "523722555",
+    "source": "GA4 Data API runReport, dimension pagePath, metrics sessions / activeUsers / userEngagementDuration (seconds)",
+    "note": "Same figures as the audit workbook for the pages it lists, so the audit used this window. begin_checkout per page was not pulled.",
+    "rows": [
+      ["/travel-guide", 289, 126, 5844],
+      ["/why-jvto", 276, 105, 4717],
+      ["/verify-jvto", 264, 91, 5767],
+      ["/travel-guide/ijen-health-screening", 258, 124, 7788],
+      ["/policy/booking-payment-cancellation", 181, 114, 7484],
+      ["/travel-guide/packing-and-fitness", 170, 131, 4644],
+      ["/why-jvto/our-team", 165, 71, 3986],
+      ["/travel-guide/booking-information", 120, 58, 3097],
+      ["/why-jvto/reviews", 119, 86, 1811],
+      ["/travel-guide/faq", 117, 86, 1568],
+      ["/why-jvto/our-story", 108, 51, 1206],
+      ["/travel-guide/weather-and-closures", 107, 75, 1241],
+      ["/travel-guide/best-time-to-visit", 102, 88, 1413],
+      ["/verify-jvto/legal", 101, 53, 2404],
+      ["/travel-guide/mount-bromo-logistics", 97, 74, 1178],
+      ["/verify-jvto/police-safety", 76, 29, 1023],
+      ["/policy/inclusions-exclusions", 75, 53, 2463],
+      ["/why-jvto/the-jvto-difference", 66, 26, 509],
+      ["/policy", 63, 35, 1145],
+      ["/why-jvto/community-standards", 63, 20, 881],
+      ["/travel-guide/rijik-monthly-closure", 58, 39, 434],
+      ["/travel-guide/tumpak-sewu-logistics", 48, 34, 746],
+      ["/travel-guide/safety-on-tours", 39, 17, 421],
+      ["/travel-guide/police-escort-for-groups", 35, 20, 264],
+      ["/policy/privacy", 30, 24, 392],
+      ["/verify-jvto/press-recognition", 23, 10, 329],
+      ["/privacy-policy", 17, 17, 11],
+      ["/verify-jvto/history-artifacts", 15, 5, 253],
+      ["/travel-guide/bromo-vs-ijen-comparison", 7, 7, 10],
+      ["/policy/return", 2, 2, 0],
+      ["/policy/terms", 1, 1, 0]
+    ],
+    "columns": ["pagePath", "sessions", "activeUsers", "userEngagementDuration_s"]
+  },
+  "gsc": {
+    "status": "not measured",
+    "reason": "Search Console API returned 403 for sc-domain:javavolcano-touroperator.com: the reader service account has no access.",
+    "owner_action": "Add jvto-reader@jvto-gdata-mcp.iam.gserviceaccount.com as a Restricted user in Search Console (Settings, Users and permissions)."
+  },
+  "remeasure": "Run the same GA4 report 28 days after the nav change is live (on or after 2026-12-18) and compare sessions per page."
+}

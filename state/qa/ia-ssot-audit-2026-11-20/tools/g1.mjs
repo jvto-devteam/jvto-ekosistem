@@ -1,6 +1,6 @@
 // G1 inventory builder. Reads both repos + audit facts, writes only into D:/jvto-ekosistem/.audit/discovery.
 import fs from 'fs'; import path from 'path'; import { execSync } from 'child_process';
-const E = 'D:/jvto-ekosistem', W = 'D:/jvto-web';
+const E = process.env.EKO_ROOT || 'D:/jvto-ekosistem', W = 'D:/jvto-web';
 const BRIEF = 'E:/Users/JAVA VOLCANO/Downloads/jvto-brief-v1.3';
 const OUT = E + '/.audit/discovery';
 fs.mkdirSync(OUT, { recursive: true });
@@ -134,6 +134,12 @@ const audit = [
   A('POL-03', '/policy/inclusions-exclusions', 'Policies', 2, CENTRE, 'Pisahkan'),
   A('POL-04', '/policy/privacy', 'Policies', 2, CENTRE, 'Pertahankan'),
   A('POL-05', '/privacy-policy', 'Policies', 1, SUMMARY, 'Konsolidasi/Gabung', '/policy/privacy'),
+  // /verify-jvto family: not in the audit workbook (no Page_ID); ids assigned 2026-11-20 for the trace.
+  A('VER-01', '/verify-jvto', '/verify-jvto', 1, 'not in audit', 'not in audit'),
+  A('VER-02', '/verify-jvto/legal', '/verify-jvto', 2, 'not in audit', 'not in audit'),
+  A('VER-03', '/verify-jvto/police-safety', '/verify-jvto', 2, 'not in audit', 'not in audit'),
+  A('VER-04', '/verify-jvto/press-recognition', '/verify-jvto', 2, 'not in audit', 'not in audit'),
+  A('VER-05', '/verify-jvto/history-artifacts', '/verify-jvto', 2, 'not in audit', 'not in audit'),
 ];
 let crawl = [];
 try { const c = JSON.parse(fs.readFileSync(BRIEF + '/live-crawl.json', 'utf8')); crawl = Array.isArray(c) ? c : (c.records || c.pages || Object.values(c).find(Array.isArray) || []); } catch (e) { crawl = []; }

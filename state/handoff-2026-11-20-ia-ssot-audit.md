@@ -1,85 +1,47 @@
-# Handoff 2026-11-20: audit IA & SSOT dipetakan, diukur ulang, diputuskan
+# Handoff 2026-11-20: tindak lanjut audit IA & SSOT (rencana tunggal P1–P5)
 
-**Hasil:** audit luar "JVTO - Audit Arsitektur Informasi & SSOT Master (2026)" sudah dijejak ke kedua repo untuk 26 Page_ID, empat kontradiksi aturannya diukur ulang, dan enam keputusan pemilik tercatat. Belum ada yang di-commit atau di-push. Satu perubahan kode menunggu: redirect `/privacy-policy` di jvto-web.
+**Hasil:** audit luar dijejak, diukur ulang dan diputuskan; narasi bertumpuk diukur di situs tayang; nama menu why-jvto dan policy pindah ke sumber ekosistem. Yang tersisa hanya butir yang butuh kata pemilik: `state/qa/ia-ssot-audit-2026-11-20/approval-list.md`.
 
-Potret pengukuran: jvto-ekosistem `94c3553c` (cabang `chore/data-hygiene`), jvto-web `5aec52a4` (cabang lokal `fix/pdp-itinerary-first`, bukan `live`), produksi diambil 2026-11-20.
+Urutan kerja ditetapkan keputusan `single-execution-order-2026-11-20`. Semua bukti dan alat: `state/qa/ia-ssot-audit-2026-11-20/`.
 
-## Jangan diulang
+## Live
 
-- **Jangan bangun `ssot-entities-and-rules.json` atau `page-registry.json`** seperti rancangan audit. Fungsinya sudah dijalankan `fact-registry.json` + `reconcile:facts`, `check:single-home`, dan `route-output-index.json`.
-- **Jangan kerjakan workstream "rule drift" audit.** Terukur 2026-11-20: redaksi gangguan penerbangan, urutan Document Precedence (5 vs 4 tingkat) dan batas transfer credit sudah sama di sumber dan di produksi. Rincian: `.audit/discovery/e1-recheck-results.md`.
-- **Jangan cari `app/[lang]`** di jvto-web. Tidak ada; rute ada di `src/app/(website)/**/page.tsx`.
-- **WHY-07 `/why-jvto/proof-transparency` sudah selesai:** produksi 308 ke `/verify-jvto` (`next.config.ts:191-195`).
+| Hal | Sebelum | Sesudah |
+|---|---|---|
+| `/privacy-policy` | 404 | 308 → `/policy/privacy` (jvto-web `df868287`) |
+| `page.navLabel` untuk why-jvto dan policy di API ekosistem | tidak ada | ada (ekosistem `22b46486`, run 44753354264) |
+| Menu why-jvto dan policy di web | 5 larik diketik, saling beda | lihat "Status jvto-web" di bawah |
+| Paragraf ringkasan `/why-jvto` di bawah dua judul | 2 kali | lihat "Status jvto-web" di bawah |
 
-## Keputusan pemilik (tercatat di `state/goals.json` → `decisions[]`, 2026-11-20)
+## Terukur (angka)
 
-| id | Isi |
-|---|---|
-| `ia-audit-travel-guide-keeps-eleven-guides` | TG-11 dan TG-12 tetap halaman sendiri; 301 usulan audit tidak dijalankan |
-| `privacy-policy-legacy-url-redirects` | `/privacy-policy` → `/policy/privacy`, permanen; pengecualian atas "no new 301s" |
-| `verify-jvto-is-the-next-page-family` | `/verify-jvto` keluarga berikutnya yang dijejak |
-| `review-permalinks-stay-indexed` | Permalink ulasan tetap terindeks; `noindex` usulan audit tidak dipakai |
-| `policy-hub-precedence-shown-twice-until-gate-changes` | Document Precedence tetap tampil dua kali sampai gerbang deploy diubah dulu |
-| `six-questions-block-stays-on-its-pages` | Blok Six Questions tetap di halamannya |
-
-Backlog baru: `ia-ssot-audit-2026-11-20` (open).
-
-## Terverifikasi (angka)
-
-- 26 Page_ID: 22 cocok di tiga lapis; TG-11 dan TG-12 dilayani (HTTP 200) walau audit merencanakan 301; WHY-07 dialihkan; `/privacy-policy` 404 di produksi.
-- 91 token fakta audit diperiksa: 64 di file halaman, 22 di file lain domain 1, 5 tidak ditemukan (`95/5` dua kali, `reviews/63`, `reviews/374`, `987-3-7701-7881-0`). Pencocokan harfiah.
-- Alat penjaga hari ini: `check:single-home` 0 kelompok baru; `reconcile:facts` 10 fakta, 529 file, tanpa konflik; `closure-remedy-single-rule.test.mjs` lulus.
-- Blok Six Questions tampak di 6 dari 12 halaman yang diambil; Document Precedence tampil 2 kali di `/policy`.
+- **Narasi bertumpuk di produksi, 69 halaman non-ulasan:** 2 pasangan persis, 64 pasangan mirip (51 di `/why-jvto/our-team`: kutipan ulasan kru dalam dua bentuk), 43 judul berulang (nama destinasi di PDP). `audit:render-quality` pada 88 rute: 33 blok persis di 20 rute, hampir semuanya label dan judul kartu.
+- **Sumber:** `check:single-home` 0 kelompok baru; dalam satu file hanya 2 sumber halaman punya kalimat di dua field.
+- **Bacaan:** penumpukan tingkat kalimat sudah kecil. Yang tersisa adalah pengulangan tingkat topik dan satu render ganda di web; daftarnya di `approval-list.md` bagian A.
+- **`/verify-jvto`:** 5 rute cocok di tiga lapis. Dugaan `propertyID` "registry_url"/"value" tidak terbukti: 0 di schema-output, 0 di JSON-LD produksi.
+- **Tolok ukur fakta** (`node scripts/ai-benchmark.mjs`, 40 pertanyaan): di halaman 97,5%, fakta kritis hilang 0. Rincian per kategori dan JSON-LD/llms.txt: `fact-benchmark-2026-11-20.json`.
+- **GA4 dasar 90 hari:** `metrics-baseline-2026-11.json`. Search Console tidak terukur (403).
 
 ## Belum diverifikasi
 
-- Klaim audit non-struktur: duplikasi lintas klaster, batas peran MECE, urutan heading, zonasi CTA.
-- jvto-web cabang `live` (yang dipotret cabang lokal).
-- Tampilan tiga peta Archify (hanya gerbang otomatis yang lulus).
-- Indeks Google, GSC, GA4: tidak diperiksa; angka metrik berasal dari workbook audit.
+- Menu web di lima lebar layar (320/375/390/768/1280) dan jalur cadangan tanpa ekosistem.
+- Klaim audit tentang zonasi CTA dan urutan section: tidak ada alat ukurnya.
+- Ukur ulang GA4: jalankan laporan yang sama pada atau sesudah 2026-12-18.
 
-## Pekerjaan jvto-web: redirect sudah di-commit lokal, belum di-push
+## Jangan diulang
 
-Cabang `fix/privacy-policy-redirect` (dari `origin/live` `5ce9a1e7`), worktree `D:\jvto-web-privacy-redirect`. `node scripts/validate.mjs routes` lulus (0 gagal). Belum di-build dan belum di-push; produksi masih 404 sampai cabang ini masuk `live`. Sesudah merge: `git worktree remove /d/jvto-web-privacy-redirect`.
+- Jangan bangun `ssot-entities-and-rules.json` atau `page-registry.json` rancangan audit.
+- Jangan kerjakan "rule drift" audit: tiga dari empat kontradiksinya sudah hilang (`e1-recheck-results.md`).
+- Pilot travel-guide sudah ditutup; P4, P7, P8 tidak dilanjutkan.
+- Di luar cakupan dan tidak disentuh: Sesi C handoff 2026-11-19, `tour-pdp-v2`, gerbang deploy `/policy`.
 
-Cara mengulang dari nol, bila cabang itu hilang:
+## Cara mengukur ulang
 
 ```bash
-cd /d/jvto-web && git fetch --all && git status --short && git log --oneline origin/live..HEAD
+cd /d/jvto-ekosistem && node state/qa/ia-ssot-audit-2026-11-20/tools/stacking-live.mjs state/qa/ia-ssot-audit-2026-11-20/stacking/routes-nonreview.txt <keluaran.json>
+cd /d/jvto-ekosistem && node scripts/ai-benchmark.mjs
 ```
-
-Lalu, di cabang baru dari `origin/live`, tambahkan ke larik `redirects()` di `next.config.ts` (di dekat aturan `/why-jvto/proof-transparency`, baris 191-195 pada `5aec52a4`):
-
-```ts
-      // Owner decision 2026-11-20 (privacy-policy-legacy-url-redirects): legacy URL, 404 on production.
-      {
-        source: "/privacy-policy",
-        destination: "/policy/privacy",
-        permanent: true,
-      },
-```
-
-- Sebelum: `curl -s -o /dev/null -w "%{http_code}" https://javavolcano-touroperator.com/privacy-policy` → `404` (terukur 2026-11-20).
-- Selesai berarti: URL yang sama mengembalikan `308` dengan tujuan `/policy/privacy`, dan kontrol `/policy/privacy` tetap `200`.
-- Gerbang: `npm run build`, `npm run validate routes`; push ke `live` butuh persetujuan pemilik dan tidak berdekatan dengan deploy ekosistem.
-- Catatan: cabang lokal jvto-web sekarang membawa dua file berubah milik sesi lain (`.claude/launch.json`, `CLAUDE.md`). Jangan di-stage.
-
-## Berkas sesi ini
-
-Semua di `.audit/` (untracked, belum punya rumah terlacak):
-
-- `discovery/`: `ekosistem-inventory.json`, `web-inventory.json`, `page-id-map.json`, `layer-trace.md`, `handover-report.md`, `consolidation-and-goal-map.md`, `e1-recheck-results.md`.
-- `archify/`: tiga peta HTML, IR di `archify/ir/`, `validation-receipts.json`.
-- `tools/`: skrip pengukur (`g1.mjs`, `g5.mjs`, `xlsx.mjs`, `e1-live.mjs`, `record-e2-decisions.mjs`), `audit-sheets.json`, `e1-live.json`.
-
-Yang berubah di path terlacak: `state/goals.json` (+6 keputusan, +1 backlog, `updated`), dan file handoff ini (baru). Belum di-commit.
 
 ## Satu keputusan yang dibutuhkan
 
-Commit `state/goals.json` + handoff ini ke `chore/data-hygiene`, dan apakah `.audit/discovery` + `.audit/tools` ikut dipindah ke `state/qa/ia-ssot-audit-2026-11-20/` di commit yang sama. Commit ke `main` memicu deploy; cabang ini tidak.
-
-## Langkah berikut, berurutan
-
-1. Redirect `/privacy-policy` di jvto-web (di atas).
-2. Jejak keluarga `/verify-jvto` dengan `.audit/tools/g1.mjs` + `g5.mjs` (tambahkan baris Page_ID-nya ke daftar di `g1.mjs`).
-3. Ukur klaim audit non-struktur dengan `npm run audit:render-quality` di jvto-web sebelum ada yang masuk backlog.
+Jawab butir A1–A5, B1–B3, C1–C3 di `approval-list.md`, dan lakukan D1 (akses Search Console).
