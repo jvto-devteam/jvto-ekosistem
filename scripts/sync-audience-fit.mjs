@@ -120,9 +120,9 @@ function buildAudienceFit(pkg, sourceRef) {
       "ijen-screening-prepared",
       // The screening rule lives in "Mandatory Requirements" on the page (owner decision 2026-11-20, A1);
       // this entry carries the guest's preparation only.
-      "Travelers ready for Ijen's permit paperwork",
+      "Travelers ready for Ijen's entry preparation",
       "accessibility",
-      "The Ijen permit is included in the package; guests bring the documents listed here.",
+      "The Ijen permit is included in the package; guests prepare the two items listed here.",
       [pkg.health_requirements?.requirement_summary || "Ijen health screening is included before the climb."],
       // Passport line: the Ijen permit requirement the Bali contracts' travelerRequirements already state;
       // it applies to the Ijen permit, so every Ijen route carries it (review finding 2026-11-09).
