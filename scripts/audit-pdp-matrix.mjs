@@ -106,7 +106,8 @@ async function auditOne(file) {
     cells.inclusionsMatchItinerary = cell(d.length === 0, d);
   }
 
-  // 4. Ijen only on Ijen routes; Ijen routes carry the screening everywhere it belongs.
+  // 4. Ijen only on Ijen routes; the screening rule has one home on the page (Mandatory Requirements),
+  // so the Health & safety line does not restate it (owner decision 2026-11-20, A1).
   {
     const d = [];
     if (pkg.health_requirements?.includes_ijen !== ijen) d.push("health_requirements.includes_ijen disagrees with route");
@@ -118,7 +119,7 @@ async function auditOne(file) {
     } else {
       if (!stages.some((s) => /ijen health/i.test(s.stage))) d.push("journey lacks Ijen health stage");
       if (!fit.some((f) => f.audienceId === "ijen-screening-prepared")) d.push("audienceFit lacks Ijen screening item");
-      if (!/screening/i.test(pkg.marketing?.safetyPositioning ?? "")) d.push("safetyPositioning lacks screening");
+      if (/screening/i.test(pkg.marketing?.safetyPositioning ?? "")) d.push("safetyPositioning restates the screening");
     }
     cells.ijenScope = cell(d.length === 0, d);
   }

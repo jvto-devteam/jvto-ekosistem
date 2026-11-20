@@ -67,4 +67,21 @@ for (const file of files) {
   assert.ok(checked >= 4, `expected >=4 non-Ijen products, got ${checked}`);
 }
 
+// One home for the Ijen screening rule on a tour page: "Mandatory Requirements" (owner decision
+// 2026-11-20, A1). The Health & safety line, the audience entry and the fitness card do not restate it.
+{
+  const copy = JSON.parse(await readFile("1-knowledge-and-evidence-core/tours/tour-detail-copy.json", "utf8"));
+  for (const [level, sentence] of Object.entries(copy.fitness ?? {})) {
+    assert.doesNotMatch(sentence, /screen|physician/i, `fitness.${level}: restates the Ijen screening`);
+  }
+  for (const file of files) {
+    const pkg = JSON.parse(await readFile(path.join(DIR, file), "utf8"));
+    assert.doesNotMatch(pkg.marketing?.safetyPositioning ?? "", /screening|physician/i, `${file}: safetyPositioning restates the screening`);
+    for (const entry of pkg.audienceFit) {
+      assert.doesNotMatch(`${entry.label} ${entry.fitReason}`, /screening|physician/i, `${file}: audienceFit ${entry.audienceId} restates the screening`);
+    }
+    assert.doesNotMatch(JSON.stringify(pkg.travelerRequirements ?? []), /screening/i, `${file}: travelerRequirements restates the screening`);
+  }
+}
+
 console.log(`audience-fit tests passed (${files.length} products)`);

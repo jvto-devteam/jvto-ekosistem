@@ -118,9 +118,11 @@ function buildAudienceFit(pkg, sourceRef) {
   if (lower.includes("ijen")) {
     fits.push(item(
       "ijen-screening-prepared",
-      "Travelers prepared for Ijen's required health-screening process",
+      // The screening rule lives in "Mandatory Requirements" on the page (owner decision 2026-11-20, A1);
+      // this entry carries the guest's preparation only.
+      "Travelers ready for Ijen's permit paperwork",
       "accessibility",
-      "JVTO coordinates the screening before the climb; the physician makes the clinical assessment.",
+      "The Ijen permit is included in the package; guests bring the documents listed here.",
       [pkg.health_requirements?.requirement_summary || "Ijen health screening is included before the climb."],
       // Passport line: the Ijen permit requirement the Bali contracts' travelerRequirements already state;
       // it applies to the Ijen permit, so every Ijen route carries it (review finding 2026-11-09).
@@ -207,7 +209,7 @@ for (const file of files) {
   pkg.marketing ??= {};
   pkg.marketing.perfectFor = pkg.audienceFit.map((entry) => entry.label);
   pkg.marketing.safetyPositioning = /ijen/i.test(`${pkg.name} ${(pkg.route ?? []).join(" ")}`)
-    ? "JVTO coordinates the required Ijen health screening before the climb, provides the route equipment listed in this contract, and follows official access or closure instructions. The physician makes the clinical assessment; this page does not."
+    ? "JVTO provides the route equipment listed in this contract and follows official access or closure instructions."
     : "JVTO coordinates the private vehicle, destination timing and local access required by this itinerary, and applies the documented Plan B process when official access or operating conditions change.";
   report.push({ slug: pkg.slug, audienceIds: pkg.audienceFit.map((entry) => entry.audienceId) });
   if (WRITE) await writeFile(fullPath, `${JSON.stringify(pkg, null, 2)}\n`);
