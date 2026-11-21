@@ -1,6 +1,6 @@
 # orphan-data-files-no-reader: 35 berkas data tanpa pembaca domain; satu terbaca publik
 
-Status: SIAP (langkah 1-2); langkah 3 KE-PEMILIK
+Status: KE-PEMILIK (langkah 1 selesai 2026-11-22, server dipersempit; sisa hanya izin hapus/arsip)
 Ditemukan: 2026-11-21, sesi konteks dasar bagian 1 (peta keluarga halaman)
 Repo: ekosistem
 
@@ -26,3 +26,8 @@ Langkah 1 menghasilkan angka nilai unik per berkas. Setelah 3: `npm run test:sch
 
 ## Gerbang
 Langkah 3 = penghapusan data + ubah server: izin pemilik, lalu push `main` (deploy penuh).
+
+## Hasil 2026-11-22 [terukur]
+- Langkah 1: 17 `*.pricing.json` = 0 nilai unik vs kontrak (salinan murni). 17 `*.itinerary.json` = 14 nilai berbeda, semuanya ringkasan hari versi LAMA (kontrak disunting 2026-11-20, mis. "works best" -> "works"; berkas yatim terakhir disentuh 2026-10-14): basi, bukan bukti baru. Tidak ada yang perlu dianyam (langkah 2 nihil).
+- `destination-activity-profiles.json`: 107 nilai unik, isinya data operasional internal (biaya jeep 700000/840000 per jeep, jendela waktu, rujukan backoffice), bukan teks publik. Live `/api/file` membalas 200 = biaya internal terbuka. Diperbaiki lokal: `server.mjs` allowlist destination-knowledge kini hanya `*.content.json`; `server-file-access.test.mjs` menambah 3 jalur wajib 403 (merah dulu, lalu hijau). Tayang setelah push `main`.
+- Sisa (gerbang pemilik, penghapusan data): pindahkan 34 berkas pricing/itinerary yatim ke `archive/` dan hapus `*_ref` di kontrak yang menunjuk ke sana. activity-profiles TETAP (data ops, kini tertutup).

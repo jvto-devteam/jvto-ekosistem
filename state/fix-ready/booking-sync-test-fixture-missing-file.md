@@ -1,6 +1,6 @@
 # booking-sync-test-fixture-missing-file: `npm run test:booking-sync` merah di HEAD
 
-Status: SIAP
+Status: DITUTUP (pemilik 2026-11-22: data booking, tidak terkait website, jangan dikerjakan. Tes hanya dipanggil `sync-booking-data.yml` yang sudah dimatikan; CI deploy tidak menjalankannya. Buka lagi hanya bila sync booking dihidupkan.)
 Ditemukan: 2026-11-21, sesi hapus nomor kru
 Repo: ekosistem
 

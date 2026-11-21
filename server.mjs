@@ -86,7 +86,8 @@ function escapeHtml(value) {
 // the x-eko-token header or the eko_token cookie). With no token configured, nothing but the
 // allowlist is readable. /api/tree (a listing of the whole repo) is admin-only.
 const PUBLIC_FILE_ALLOWLIST = [
-  /^1-knowledge-and-evidence-core\/destination-knowledge\/[A-Za-z0-9._-]+\.json$/,
+  // destination-knowledge: only <slug>.content.json (what jvto-web fetches). activity-profiles, destinations-master and ijen-incidents stay internal (read locally by the render).
+  /^1-knowledge-and-evidence-core\/destination-knowledge\/[A-Za-z0-9._-]+\.content\.json$/,
   /^1-knowledge-and-evidence-core\/organization-identity\/(organization|entity-graph-schema-facts|external-entities)\.json$/,
   /^1-knowledge-and-evidence-core\/credentials-and-public-evidence\/(credentials|ijen-crater-tour-requirements|review-platforms|reviews|verify-jvto-assets-inventory|verify-jvto-ssot|trust-claims)\.json$/,
   /^1-knowledge-and-evidence-core\/narrative-claims\/narrative-claims\.json$/,

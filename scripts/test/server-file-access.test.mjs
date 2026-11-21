@@ -62,6 +62,11 @@ try {
       // Full registries: internal-only records and wiki/raw source paths (public projections are allowlisted instead).
       "5-experience-engine/evidence-amplification/evidence-registry.output.json",
       "5-experience-engine/evidence-amplification/claim-registry.output.json",
+      // destination-knowledge: only <slug>.content.json is fetched by jvto-web; the rest is internal
+      // (activity-profiles carries jeep/ticket costs and backoffice refs; read locally by the render only).
+      "1-knowledge-and-evidence-core/destination-knowledge/destination-activity-profiles.json",
+      "1-knowledge-and-evidence-core/destination-knowledge/destinations-master.json",
+      "1-knowledge-and-evidence-core/destination-knowledge/ijen-incidents.json",
     ];
     for (const p of internal) assert.equal((await file(p)).status, 403, `internal path must be blocked: ${p}`);
     assert.equal((await fetch(`${base}/api/tree`)).status, 403, "/api/tree must be admin-only");
@@ -128,7 +133,7 @@ try {
   // 7. a path the allowlist permits but that does not exist is a 404, and the answer never carries
   // the server's filesystem path (it used to be a 500 whose message was the raw ENOENT text).
   {
-    const missing = await file("1-knowledge-and-evidence-core/destination-knowledge/does-not-exist.json");
+    const missing = await file("1-knowledge-and-evidence-core/destination-knowledge/does-not-exist.content.json");
     assert.equal(missing.status, 404, "missing allowlisted file must be 404, not 500");
     const body = await missing.text();
     assert.ok(!body.includes(ROOT) && !/\/var\/www|ENOENT/.test(body), `error body must not expose server paths: ${body}`);
