@@ -109,15 +109,54 @@ function destinationExpectations() {
   return map;
 }
 
+// Family menus: a page that carries meta.navLabel is listed, by that name, in the menu of every other
+// page of its family (jvto-web reads the names from here and types none). When jvto-web cannot read
+// them the menu renders empty with HTTP 200, so the link itself is checked, not just the word.
+// Only the families whose pages render a shared menu; /tours/from-* carry a navLabel for the
+// navbar only and do not list each other (measured on production 2026-11-21).
+const MENU_FAMILIES = ["/travel-guide", "/why-jvto", "/policy"];
+function navExpectations(routes) {
+  const named = [];
+  for (const entry of routes) {
+    const outputPath = path.join(root, entry.websiteOutput ?? "");
+    if (!entry.websiteOutput || !existsSync(outputPath)) continue;
+    const page = readJson(entry.websiteOutput).page;
+    if (page?.navLabel) named.push({ route: entry.route, label: page.navLabel, hub: `/${entry.route.split("/")[1]}` });
+  }
+  const map = new Map();
+  for (const page of named) {
+    if (!MENU_FAMILIES.includes(page.hub)) continue;
+    if (page.route === page.hub) continue; // the hub page shows its children as cards, not as the menu
+    const siblings = named.filter((other) => other.hub === page.hub && other.route !== page.route);
+    map.set(page.route, siblings.map((s) => ({ label: `menu link ${s.route}`, needle: squash(s.label), link: s.route })));
+  }
+  return map;
+}
+
+// True when the page has an <a href="route"> whose own text contains the name.
+function hasLink(html, route, needle) {
+  const marker = `href="${route}"`;
+  for (let at = html.indexOf(marker); at !== -1; at = html.indexOf(marker, at + 1)) {
+    const open = html.lastIndexOf("<a", at);
+    const textStart = html.indexOf(">", at);
+    const close = html.indexOf("</a>", at);
+    if (open === -1 || textStart === -1 || close === -1) continue;
+    if (visibleText(html.slice(textStart + 1, close)).includes(needle)) return true;
+  }
+  return false;
+}
+
 async function fetchText(route) {
   const res = await fetch(BASE + route, { headers: { "user-agent": "jvto-ekosistem-parity/1" } });
-  if (!res.ok) return { status: res.status, text: "" };
-  return { status: res.status, text: visibleText(await res.text()) };
+  if (!res.ok) return { status: res.status, text: "", html: "" };
+  const html = await res.text();
+  return { status: res.status, text: visibleText(html), html };
 }
 
 const index = readJson("5-experience-engine/manifests/route-output-index.json").routes;
 const tours = tourExpectations();
 const destinations = destinationExpectations();
+const menus = navExpectations(index);
 // One extra page-level fact: the time-zone section of the booking guide (authored from timezone-rules.json).
 const extras = new Map([
   ["/travel-guide/booking-information", [{ label: "time zones Java and Bali", needle: squash("Bali keeps Bali time (WITA, UTC+8), one hour ahead of Java") }]],
@@ -126,7 +165,7 @@ const jobs = [];
 for (const entry of index) {
   const isReviewOrCrew = /^[/]why-jvto[/](?:reviews|our-team)[/]./.test(entry.route);
   if (isReviewOrCrew) continue;
-  const expected = [...expectationsFor(entry), ...(tours.get(entry.route) ?? []), ...(destinations.get(entry.route) ?? []), ...(extras.get(entry.route) ?? [])];
+  const expected = [...expectationsFor(entry), ...(tours.get(entry.route) ?? []), ...(destinations.get(entry.route) ?? []), ...(extras.get(entry.route) ?? []), ...(menus.get(entry.route) ?? [])];
   if (expected.length) jobs.push({ route: entry.route, expected });
 }
 for (const group of [tours, destinations, extras]) {
@@ -142,7 +181,7 @@ for (const job of jobs) {
     if (attempt) await new Promise((r) => setTimeout(r, DELAY_MS));
     const page = await fetchText(job.route);
     status = page.status;
-    missing = job.expected.filter((e) => !page.text.includes(e.needle));
+    missing = job.expected.filter((e) => (e.link ? !hasLink(page.html, e.link, e.needle) : !page.text.includes(e.needle)));
   }
   const allowed = allow[job.route];
   if (!missing.length) passed += 1;

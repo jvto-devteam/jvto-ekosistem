@@ -45,3 +45,13 @@ Butuh izin karena guardrail jvto-web "no new 301s". Volumenya kecil; boleh juga 
 | # | Yang terjadi | Tindakan pemilik |
 |---|---|---|
 | D1 | Search Console menolak akses baca (403); klik, impresi, posisi tidak terukur | Tambahkan `jvto-reader@jvto-gdata-mcp.iam.gserviceaccount.com` sebagai pengguna Restricted di Search Console |
+
+## E. Butir baru 2026-11-21
+
+| # | Yang terukur | Rekomendasi | Risiko bila rekomendasi salah |
+|---|---|---|---|
+| E1 | Alamat email di `/contact` tidak terbaca di teks halaman oleh pembaca tanpa JavaScript (tolok ukur 2026-11-21: S4 "NOT ON PAGE"; Cloudflare menyamarkannya) dan tidak ada di `llms.txt`. Email hanya terbaca di JSON-LD | Tambahkan email ke `llms.txt` (satu baris di sumber feed); penyamaran Cloudflare di halaman dibiarkan karena menahan spam | Alamat lebih mudah dipanen robot spam dari `llms.txt` |
+| E2 | Metrik privat tersimpan di repo: `metrics-baseline-2026-11.json` (sesi GA4 per halaman, ID properti), `tools/audit-sheets.json` dan `tools/audit-docx01.txt` (klik, impresi, posisi per URL), alamat akun layanan pembaca. Repo privat; tidak dilayani API ekosistem; ikut ter-rsync ke VPS | Biarkan. Riwayat git tetap memuatnya walau dipindah, dan angka ini dipakai untuk ukur ulang 2026-12-18 | Bila repo suatu hari dibuka, angka trafik ikut terbuka |
+| E3 | Feed Google Things to Do (`5-experience-engine/partner-feed/google-things-to-do.feed-output.json`) tertinggal dari kontrak tur: regenerasi uji 2026-11-20 mengubah 114 baris tambah / 136 baris hapus (antara lain "Quality Hotel Accommodation", "Milky Way stargazing", dan satu baris skrining yang sudah dihapus dari halaman). Tidak ada langkah npm atau CI yang menjalankan pembuatnya | Regenerasi dalam satu commit tersendiri dan tinjau seluruh diff sebelum push, karena feed ini dibaca Google | Teks produk di Google berubah sekaligus di 17 tur; bila ada rumusan baru yang keliru, ia ikut terbit |
+
+Tidak diajukan sebagai butir: blok "Six questions to ask any operator". Terukur di `stacking/topic-stacking-2026-11-20.json`: blok itu tampil di 14 halaman dan menambah tepat 1 bagian untuk tiga topik (skrining Ijen, legalitas, penutupan) di tiap halaman itu. Pemilik sudah memutuskan blok ini tetap (`six-questions-block-stays-on-its-pages`).
