@@ -1,6 +1,6 @@
 # orphan-data-files-no-reader: 35 berkas data tanpa pembaca domain; satu terbaca publik
 
-Status: KE-PEMILIK (langkah 1 selesai 2026-11-22, server dipersempit; sisa hanya izin hapus/arsip)
+Status: SELESAI (2026-11-22, izin pemilik: 34 berkas dipindah ke `archive/orphan-copies-2026-11-22/`)
 Ditemukan: 2026-11-21, sesi konteks dasar bagian 1 (peta keluarga halaman)
 Repo: ekosistem
 
@@ -31,3 +31,4 @@ Langkah 3 = penghapusan data + ubah server: izin pemilik, lalu push `main` (depl
 - Langkah 1: 17 `*.pricing.json` = 0 nilai unik vs kontrak (salinan murni). 17 `*.itinerary.json` = 14 nilai berbeda, semuanya ringkasan hari versi LAMA (kontrak disunting 2026-11-20, mis. "works best" -> "works"; berkas yatim terakhir disentuh 2026-10-14): basi, bukan bukti baru. Tidak ada yang perlu dianyam (langkah 2 nihil).
 - `destination-activity-profiles.json`: 107 nilai unik, isinya data operasional internal (biaya jeep 700000/840000 per jeep, jendela waktu, rujukan backoffice), bukan teks publik. Live `/api/file` membalas 200 = biaya internal terbuka. Diperbaiki lokal: `server.mjs` allowlist destination-knowledge kini hanya `*.content.json`; `server-file-access.test.mjs` menambah 3 jalur wajib 403 (merah dulu, lalu hijau). Tayang setelah push `main`.
 - Sisa (gerbang pemilik, penghapusan data): pindahkan 34 berkas pricing/itinerary yatim ke `archive/` dan hapus `*_ref` di kontrak yang menunjuk ke sana. activity-profiles TETAP (data ops, kini tertutup).
+- 2026-11-22 dikerjakan atas "ya" pemilik: 34 berkas `git mv` ke `archive/orphan-copies-2026-11-22/` (+ README), `pricing_rule_ref`/`itinerary_ref` di 17 kontrak menunjuk ke arsip, aturan basi di `data-exposure-registry.json` dibuang. `test:review-schema && test:schema` exit 0.

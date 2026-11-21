@@ -116,14 +116,9 @@
       "note": "the FOC table (18+, 35+, 50+ with 5%) is printed on /travel-guide/booking-information and stated by claim POL-IE-05"
     },
     {
-      "pattern": "^2-product-and-commercial-core/pricing-rules/(package-pricing-matrix|[a-z0-9_-]+[.]pricing)[.]json$",
+      "pattern": "^2-product-and-commercial-core/pricing-rules/package-pricing-matrix[.]json$",
       "status": "derived-of",
       "of": "product-contract offers"
-    },
-    {
-      "pattern": "^2-product-and-commercial-core/routes-and-itineraries/[a-z0-9_-]+[.]itinerary[.]json$",
-      "status": "derived-of",
-      "of": "product-contract itineraryDays"
     },
     {
       "pattern": "^2-product-and-commercial-core/routes-and-itineraries/customer-portal-itinerary-records[.]json$",
