@@ -1,6 +1,23 @@
 # web-authoring-drift-families: teks tampil dan komentar basi yang ditulis di jvto-web, bukan dari ekosistem
 
-Status: SIAP
+Status: DIKERJAKAN 2026-11-22 (lokal, belum commit, belum push; dua push = gerbang pemilik, ekosistem dulu)
+
+## Hasil 2026-11-22 [terukur]
+- Ekosistem, field BARU saja (tak ada field live jadi token): `blog/index` `pageContent.emptyState{heading,body}`;
+  `tours/from-bali|from-surabaya` `pageContent.packagesHeadingEmphasis`; `destinations/index` `detailCopy.{travelGuideHeading,
+  relatedHeading,titleSuffix:"| JVTO",place{addressRegion,addressCountry,containedInPlaceName}}`; `home/index`
+  `schemaFacts.serviceNode.{name,serviceType,areaServed}`; `why-jvto/our-team` tiap item `crew_grid` dapat `code` (11/11 = people.json roster).
+  `place` ditaruh di detailCopy, bukan organization.json: alamat org = kantor Bondowoso, bukan wilayah destinasi.
+- Render: 7 website-output berubah isi (blog, destinations, home, from-bali, from-surabaya, our-team; feed tour-spine = timestamp saja). `check:single-home` 0 baru, `test:schema` 0, `test:review-schema` 0, `validate:schema` 0.
+- Web: 18 pola literal/komentar butir 1-11 diukur `git grep -F` HEAD vs working tree: semua 0 di file sasaran; kemunculan yang tersisa ada di file lain (blog/[slug], entity, entityGraph, indexnow, WhyJvtoInteractive) -> round2. Komentar 4-6 dibetulkan dengan angka terukur (271/271 review permalink; 3/3 blog schema `#webpage`; `[slug]` `dynamicParams = true`).
+  Butir 7: BreadcrumbList hub = Home > All Tours > Tours From X (3 level, nama dari navLabel). `tours/page.tsx` 2 URL ketik -> `url()`.
+  Butir 9: ItemList `/policy` 3 item dari navLabel, nama = `meta.title` hub. Butir 11: `getCrewBio` di hub DAN profil (dua salinan pola sama) cocok `item.code`.
+- `tsc --noEmit` 0 error; `validate:public-routes` OK 345 rute 0 pelanggaran; `test:guards` lulus; `next build` lulus (2x).
+- Build A (data ekosistem LIVE, field belum ada): emphasis, Service.name/serviceType/areaServed, "Related Destinations", bio kru tidak tampil = G3 benar, dan bukti urutan push wajib ekosistem dulu.
+  Build B (data lokal): semua tampil; 11/11 bio kru ada di HTML profil; TouristAttraction 5 destinasi dapat addressRegion/Country + containedInPlace; judul destinasi tak berubah (semua pakai meta_title_override).
+- `check:typed-text`: 345 rute, 156 segmen, sebelum = sesudah. Alat mengukur LIVE dan lima literal ini tak pernah masuk daftarnya (cocok substring ke string ekosistem lain). Angka baru berarti hanya setelah deploy; turunnya tidak bisa dipakai sebagai bukti untuk butir ini.
+- Kontrol: `/destinations/papuma-beach` tanpa "Related Destinations" di live (0) dan lokal (0): tidak ada destinasi terkait, bukan regresi.
+- Sisa di luar 11 butir: `state/fix-ready/web-authoring-drift-round2.md`.
 Ditemukan: 2026-11-21, sesi konteks dasar bagian 1 (peta keluarga halaman)
 Repo: keduanya (ekosistem dulu menambah field, web pindah membaca)
 

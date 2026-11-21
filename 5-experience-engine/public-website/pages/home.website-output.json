@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-11-20T15:35:10.000Z",
+  "generated_at": "2026-11-21T22:05:09.000Z",
   "route": "/",
   "domain": "home",
   "slug": "index",
@@ -371,7 +371,24 @@
         "pageContent": {
           "schemaFacts": {
             "serviceNode": {
-              "description": "Standardized private operations for active-volcano environments, with disciplined risk protocols, own crew execution (not outsourced), and mandatory pre-ascent health screening for Mount Ijen."
+              "description": "Standardized private operations for active-volcano environments, with disciplined risk protocols, own crew execution (not outsourced), and mandatory pre-ascent health screening for Mount Ijen.",
+              "name": "Private Volcano Tour Operations (Mount Bromo & Mount Ijen)",
+              "serviceType": [
+                "Private tour",
+                "Volcano tour",
+                "Tour guiding service",
+                "Travel agency service"
+              ],
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "East Java"
+                },
+                {
+                  "@type": "Country",
+                  "name": "Indonesia"
+                }
+              ]
             },
             "healthApp": {
               "name": "Mount Ijen Digital Health Screening",
