@@ -18,6 +18,16 @@ git add "src/app/(website)/blog/page.tsx" "src/app/(website)/destinations/[slug]
 git diff --cached --numstat
 ```
 
+## Push ekosistem: SELESAI 2026-11-22
+`84c9296f..056ba2ca` (termasuk 3 commit sesi lain: 8faaed2f, 93e412c4, 7111e6a4). Run 44957920218 sukses (route count, revalidasi,
+verify live parity hijau). API live: 6/6 field baru tersaji (`relatedHeading`, `packagesHeadingEmphasis` x2, `emptyState`,
+`serviceType`, crew `code`). Situs live 6 halaman 200; web lama tidak terganggu (bio Boy tampil, "Ferry crossing included." tampil).
+## Push web: SELESAI 2026-11-22
+`feat/nav-followups` fast-forward ke `live` `4e186387..b65a3f5d` (ikut 30124bc6, tooling hook). Run 44958329437 sukses.
+Smoke live 9/9: hub Bali/Surabaya emphasis + breadcrumb Home > All Tours > Tours From X; mount-bromo "Related Destinations" +
+TouristAttraction addressRegion/Country + containedInPlace; beranda Service name + 4 serviceType + 2 areaServed; /policy ItemList 3 navLabel;
+bio Boy di profil dan hub; /blog daftar post; /tours breadcrumb via url(). Butir ini TUTUP.
+
 ## Urutan push (gerbang pemilik) — WAJIB ekosistem dulu
 Build dengan data ekosistem LIVE (field belum ada) membuktikan: bila web tayang duluan, emphasis hub, Service.name/serviceType/areaServed,
 "Related Destinations" dan 11 bio kru HILANG (G3). Jadi: push ekosistem `main` -> tunggu deploy + revalidasi sukses -> `curl -s

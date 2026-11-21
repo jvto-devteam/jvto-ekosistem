@@ -1,6 +1,6 @@
 # web-authoring-drift-families: teks tampil dan komentar basi yang ditulis di jvto-web, bukan dari ekosistem
 
-Status: DIKERJAKAN 2026-11-22 (lokal, belum commit, belum push; dua push = gerbang pemilik, ekosistem dulu)
+Status: SELESAI 2026-11-22, LIVE (ekosistem 056ba2ca, web b65a3f5d; smoke live 9/9, lihat handoff-2026-11-22-web-authoring-drift.md)
 
 ## Hasil 2026-11-22 [terukur]
 - Ekosistem, field BARU saja (tak ada field live jadi token): `blog/index` `pageContent.emptyState{heading,body}`;
