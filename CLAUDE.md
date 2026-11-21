@@ -225,6 +225,6 @@ Pedoman perilaku (Think Before Coding, Simplicity First, Surgical Changes, Goal-
 
 ## Sesi dua repo
 
-Sesi yang menyentuh jvto-ekosistem dan jvto-web memakai `state/two-repo-session-card.md` (folder induk, lima langkah awal, urutan push). Hook penjaga jvto-web dipaku ke `D:/jvto-web`, jadi aman dari sesi mana pun.
+Sesi yang menyentuh jvto-ekosistem dan jvto-web memakai `state/two-repo-session-card.md` (folder induk, lima langkah awal, urutan push). Setiap hook memakai path absolut dan menemukan repo dari lokasi skripnya sendiri (bukan dari folder sesi); terbukti hidup dari sesi yang dimulai di kedua folder (2026-11-22). Folder awal sesi bebas.
 
 Setiap permintaan baru: terapkan skill `jvto-dua-repo` (baca niat, satu tujuan = kerjakan, 2+ tujuan = Kartu Pilihan; temuan = perbaiki atau tulis `state/fix-ready/`; tutup dengan blok SESI BERIKUTNYA). Peta: `D:/jvto-ekosistem/state/two-repo-map.md`; yang sudah pernah dieksplorasi: `D:/jvto-ekosistem/state/explored.md`. Memori pemilik satu untuk kedua repo (folder `D--jvto-ekosistem`).

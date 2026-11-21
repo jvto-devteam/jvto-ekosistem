@@ -45,6 +45,6 @@ Dibuat 2026-11-21 dari inventaris terukur (ls/grep terbatas). Tujuan: sesi baru 
 - `grep` nama simbol menyatakan kode hidup sebagai mati. Pakai Graphify + pembacaan impor, dua putaran.
 - Keputusan `homepage-answer-block` berantai: ditarik (`-reversed`) lalu dipulihkan (`-restored`). Yang berlaku sekarang: homepage tanpa blok answer-first.
 - Backslash hilang di heredoc dan Edit: tulis path dengan garis miring biasa.
-- Hook yang memakai `$CLAUDE_PROJECT_DIR` gagal diam-diam di sesi dua repo; hook web kini dipaku ke `D:/jvto-web` (2026-11-21).
+- Hook yang memakai `$CLAUDE_PROJECT_DIR` gagal diam-diam di sesi dua repo; sejak 2026-11-22 tiap skrip hook menemukan repo dari lokasi filenya sendiri dan perintahnya tanpa awalan env, jadi hidup dari folder mana pun (uji hidup dari kedua folder: `state/handoff-2026-11-22-hook-mandiri-lokasi.md`).
 - Skin v2 digulung balik 2026-11-03 (memori `project_skin_rolled_back_2026-11-03`): baca sebelum menyentuh desain.
 - Tahun inkorporasi PT: `null` (DEC-002). Jangan isi slot itu dengan tahun apa pun.

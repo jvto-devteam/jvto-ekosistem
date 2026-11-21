@@ -30,6 +30,7 @@ Disusun 2026-11-21 dari inventaris; baris lama ber-H.
 | Paparan nomor kru lewat `/api/website/page` | 2026-11-21 | `state/fix-ready/crew-phone-public-api.md` | KE-PEMILIK (rekomendasi hapus) | pemilik menjawab | T |
 | Penjaga web di luar CI | 2026-11-21 | `state/fix-ready/web-guards-not-in-ci.md` (11 skrip; `validate:public-routes` merah positif palsu) | SIAP, gerbang workflow | ci.yml/deploy.yml berubah | T |
 | Berkas data tanpa pembaca (itinerary/pricing/activity-profiles) | 2026-11-21 | `state/fix-ready/orphan-data-files-no-reader.md` | SIAP (bandingkan), hapus KE-PEMILIK | pembaca baru ditambah | T |
+| Hook dua repo dari folder mana pun | 2026-11-22 | `state/handoff-2026-11-22-hook-mandiri-lokasi.md` (root dari lokasi skrip, tanpa awalan env, cek global baru, uji hidup kedua folder) | SELESAI, di-commit lokal (web 30124bc6 + ekosistem), belum push | settings/hook berubah | T |
 
 ## Yang diketahui belum dikerjakan (bukan eksplorasi, tapi bahan sesi berikutnya)
 Dua stash di ekosistem belum diperiksa isinya; 5 handoff ekosistem dan 4 handoff web ditandai `orphan-handoffs` oleh `session-hygiene` (butuh baris "SELESAI, digantikan oleh <file>" setelah dibaca); cabang `feat/nav-followups` web punya 1 commit belum di-push.

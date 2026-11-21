@@ -6,11 +6,11 @@ Dibuat 2026-11-21. Dibaca di awal setiap sesi yang menyentuh kedua repo. Tujuan:
 
 Sejak 2026-11-21 kedua repo saling terhubung secara permanen, jadi sesi dari salah satu folder bisa mengedit dan menguji yang lain tanpa pindah:
 
-- `D:/jvto-ekosistem/.claude/settings.json` (lokal, tidak masuk git): direktori tambahan `D:/jvto-web`, hook penjaga web (pinned), penjaga `guard-ekosistem.mjs`, typecheck dan eslint untuk file web.
+- `D:/jvto-ekosistem/.claude/settings.json` (lokal, tidak masuk git): direktori tambahan `D:/jvto-web`, semua hook web (guardrails, typecheck, eslint, tour-audit-reminder, status-evidence-check, cadence) dan `guard-ekosistem.mjs`.
 - `D:/jvto-web/.claude/settings.local.json` (gitignored): direktori tambahan `D:/jvto-ekosistem`, penjaga `guard-ekosistem.mjs`.
-- `D:/jvto-web/.claude/settings.json` (di git): hook web dipaku ke `D:/jvto-web`.
+- `D:/jvto-web/.claude/settings.json` (di git): hook web, perintah `node "D:/jvto-web/…"` tanpa awalan env.
 
-Rekomendasi default: mulai dari `D:/jvto-ekosistem` (sumber teks, angka, nama, harga), lalu langsung ubah web dari sesi yang sama. Mulai dari `D:/jvto-web` bila pekerjaannya komponen/layout.
+Kenapa folder tidak penting (sejak 2026-11-22): setiap perintah hook berupa path absolut, dan `guardrails`, `typecheck`, `eslint-routes` menentukan root repo dari lokasi file skripnya sendiri, bukan dari `CLAUDE_PROJECT_DIR` atau cwd. Uji hidup dari sesi yang dimulai di kedua folder: `state/handoff-2026-11-22-hook-mandiri-lokasi.md`. Mulai dari folder mana pun; pilihan folder tidak mengubah penjaga mana yang aktif.
 
 Penjaga ekosistem (`.claude/hooks/guard-ekosistem.mjs`) memblokir Edit/Write pada `*.website-output.json`, `*.schema-output.json`, `5-experience-engine/manifests/`, `5-experience-engine/knowledge-feed/`, `public/llms.txt`, dan `.github/workflows/`. Pipeline render tidak terblokir (ditulis lewat node, bukan Edit/Write).
 
