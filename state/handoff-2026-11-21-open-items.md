@@ -15,6 +15,7 @@ Aturan isi: hanya butir yang masih terbuka. Tiap butir diukur ulang hari ini pad
 | E5 | Ditandai di sini: `stacking/stacking-live-before.json` dan `stacking-live-after.json` usang; ukuran yang berlaku `topic-stacking-2026-11-20.json` |
 | E6 | Ditutup tanpa butir baru. Terukur: blok Six Questions tampil di 14 halaman, 1 bagian untuk tiga topik per halaman. Pemilik sudah memutuskan blok tetap (`six-questions-block-stays-on-its-pages`) |
 | E7 | Selesai. `approval-list.md` bagian E: E1 email, E2 metrik di repo, E3 feed Google |
+| Bila gerbang merah hanya dengan baris "menu link" | Bukan otomatis cacat isi. Satu baca ekosistem yang gagal saat halaman dibuat ulang menghilangkan satu butir menu; empat halaman why-jvto menyimpannya sampai 24 jam (`revalidate` 86400), travel-guide dan policy 5 menit [terukur dari kode, belum pernah terjadi]. Tindakan: jalankan ulang langkah revalidate + verify di workflow |
 | E8 | **Belum.** Menunggu kata pemilik (`approval-list.md` E3) |
 | E9 | Tidak dikerjakan; syaratnya belum terpenuhi di paket ini (tidak ada render) |
 | `.gitignore` | Baris `.gstack/` ikut di-commit |
@@ -30,7 +31,7 @@ Aturan isi: hanya butir yang masih terbuka. Tiap butir diukur ulang hari ini pad
 | A2 alat ukur topik kasar (untuk A1) | Diganti penjaga daftar-field di `scripts/test/audience-fit.test.mjs` [terukur] |
 | Cabang dan worktree A1 | Dihapus [terukur] |
 
-## Paket 1: EKO-NEXT (satu commit, satu deploy ekosistem, atas persetujuan push)
+## Paket 1: EKO-NEXT (satu push, satu deploy ekosistem, atas persetujuan push)
 
 | # | Butir | Bukti hari ini | Yang dikerjakan |
 |---|---|---|---|
@@ -51,7 +52,7 @@ Dibuka di `D:\jvto-web` karena hook penjaga repo itu mati bila sesi dimulai dari
 
 | # | Butir | Bukti hari ini | Yang dikerjakan |
 |---|---|---|---|
-| W0 | **Cek dulu:** cabang desain belum di-push menabrak file menu | `design/skin-v2` 4 commit di depan `origin/live`, 219 file; 11 di antaranya file menu dan tur: `(website)/layout.tsx`, `PolicyEcosystemPage.tsx`, `policy/sidebar.tsx`, `travel-guide/sidebar.tsx`, `why-jvto/SidebarDesktop.tsx`, `why-jvto/sidebar.tsx`, `Footer.tsx`, `Navbar.tsx`, `WhyShell.tsx`, `TourDetail.tsx`, `TourBookingTerms.tsx` [terukur, dikoreksi review 2026-11-21: `page-families.md` tidak termasuk]. `claude/audit-design-sistem-c780dc`: 1 commit, 1 file, tidak menabrak [terukur] | Putuskan urutan dengan pemilik cabang itu sebelum mengedit; jangan mengedit 12 file itu di dua cabang sekaligus |
+| W0 | **Cek dulu:** cabang desain belum di-push menabrak file menu | `design/skin-v2` 4 commit di depan `origin/live`, 219 file; 11 di antaranya file menu dan tur: `(website)/layout.tsx`, `PolicyEcosystemPage.tsx`, `policy/sidebar.tsx`, `travel-guide/sidebar.tsx`, `why-jvto/SidebarDesktop.tsx`, `why-jvto/sidebar.tsx`, `Footer.tsx`, `Navbar.tsx`, `WhyShell.tsx`, `TourDetail.tsx`, `TourBookingTerms.tsx`, ditambah `travel-guide/EcosystemTravelGuidePage.tsx` yang merender menu travel-guide [terukur, dikoreksi review 2026-11-21: `page-families.md` tidak termasuk]. **Kontrak baru dengan gerbang ekosistem:** menu keluarga harus tetap berada di dalam `<aside>`, dengan `href` relatif berkutip ganda, dan menautkan hub dengan `navLabel`-nya; bila cabang desain mengubah itu, `verify-live-parity.mjs` diubah di langkah yang sama. Jalankan `node scripts/verify-live-parity.mjs --base=<build lokal skin-v2>` sebelum cabang itu di-push. `claude/audit-design-sistem-c780dc`: 1 commit, 1 file, tidak menabrak [terukur] | Putuskan urutan dengan pemilik cabang itu sebelum mengedit; jangan mengedit 12 file itu di dua cabang sekaligus |
 | W1 | Tes penjaga menu tidak dijalankan siapa pun | `test:travel-guide-routes` hanya di `package.json:79`; 0 rujukan di `.github` [terukur] | Jalankan manual sebelum tiap push web. Pendaftaran ke CI = Paket 4 |
 | W2 | Label ketikan masih menang di footer | `Footer.tsx:104` `link.label ?? ...` [terukur] | Perluas pola tes ke bentuk ini dan ke `Footer.tsx`, `Navbar.tsx` |
 | W3 | Nama halaman masih diketik | `Footer.tsx:169` "Privacy Policy", `:171` "Policies"; `Navbar.tsx:403,522` "Why JVTO"; `WhyShell.tsx:68,71,181`; `our-team/[slug]/page.tsx:226,228`; `the-jvto-difference/page.tsx:245`; `PolicyEcosystemPage.tsx:356` "All policies" [terukur] | Baca dari pembaca menu. Dua label footer menunggu butir C1 `approval-list.md` |
