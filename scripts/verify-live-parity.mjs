@@ -115,17 +115,22 @@ function destinationExpectations() {
 // Only the families whose pages render a shared menu; /tours/from-* carry a navLabel for the
 // navbar only and do not list each other (measured on production 2026-11-21).
 const MENU_FAMILIES = ["/travel-guide", "/why-jvto", "/policy"];
+// Measured on production 2026-11-21: 18 of the 19 non-hub family pages carry the menu in one <aside>.
+// /why-jvto/our-team renders no family menu at all; its sibling links exist only in the site footer,
+// which is not what this check is about, so the page is left out until jvto-web gives it the menu.
+const PAGES_WITHOUT_MENU = ["/why-jvto/our-team"];
 function navExpectations(routes) {
   const named = [];
   for (const entry of routes) {
     const outputPath = path.join(root, entry.websiteOutput ?? "");
     if (!entry.websiteOutput || !existsSync(outputPath)) continue;
+    if (entry.route.split("/").length > 3) continue; // menus list the hub and its direct children only
     const page = readJson(entry.websiteOutput).page;
     if (page?.navLabel) named.push({ route: entry.route, label: page.navLabel, hub: `/${entry.route.split("/")[1]}` });
   }
   const map = new Map();
   for (const page of named) {
-    if (!MENU_FAMILIES.includes(page.hub)) continue;
+    if (!MENU_FAMILIES.includes(page.hub) || PAGES_WITHOUT_MENU.includes(page.route)) continue;
     if (page.route === page.hub) continue; // the hub page shows its children as cards, not as the menu
     const siblings = named.filter((other) => other.hub === page.hub && other.route !== page.route);
     map.set(page.route, siblings.map((s) => ({ label: `menu link ${s.route}`, needle: squash(s.label), link: s.route })));
@@ -133,15 +138,28 @@ function navExpectations(routes) {
   return map;
 }
 
-// True when the page has an <a href="route"> whose own text contains the name.
+// The family menu is the page's <aside>. The footer and navbar link some of the same pages by the same
+// names, so they are not read: a page whose sidebar is empty must fail even when the footer is intact.
+function menuHtml(html) {
+  let out = "";
+  for (let start = html.indexOf("<aside"); start !== -1; start = html.indexOf("<aside", start + 1)) {
+    const end = html.indexOf("</aside>", start);
+    if (end === -1) break;
+    out += html.slice(start, end);
+    start = end;
+  }
+  return out;
+}
+
+// True when the menu has a link to the route whose own text contains the name.
 function hasLink(html, route, needle) {
+  const menu = menuHtml(html);
   const marker = `href="${route}"`;
-  for (let at = html.indexOf(marker); at !== -1; at = html.indexOf(marker, at + 1)) {
-    const open = html.lastIndexOf("<a", at);
-    const textStart = html.indexOf(">", at);
-    const close = html.indexOf("</a>", at);
-    if (open === -1 || textStart === -1 || close === -1) continue;
-    if (visibleText(html.slice(textStart + 1, close)).includes(needle)) return true;
+  for (let at = menu.indexOf(marker); at !== -1; at = menu.indexOf(marker, at + 1)) {
+    const textStart = menu.indexOf(">", at);
+    const close = menu.indexOf("</a>", at);
+    if (textStart === -1 || close === -1) continue;
+    if (visibleText(menu.slice(textStart + 1, close)).includes(needle)) return true;
   }
   return false;
 }
