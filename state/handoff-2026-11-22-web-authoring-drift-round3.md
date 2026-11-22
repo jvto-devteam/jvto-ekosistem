@@ -1,4 +1,9 @@
-# Handoff 2026-11-22: web-authoring-drift round 3 (dikerjakan, BELUM commit/push)
+# Handoff 2026-11-22: web-authoring-drift round 3 (LIVE di kedua repo)
+
+LIVE: ekosistem de1a2061 (run 45021311325 sukses, API menyajikan navLabel/band_heading/tap_hint/foto), lalu web 17082081
+ke `live` (run 45021556503 sukses). Smoke live 21/21: /why-jvto ("active crew.", § 01–§ 06, "Tap ...", foto homestay, tanpa
+"named crew."), footer 7 label baru + "Tumpak Sewu Waterfall", tanpa "All Private Tours"; node dokter `/` dan `/verify-jvto`
+identik dengan sebelum deploy. Commit di bawah sudah dijalankan; berikutnya: `web-authoring-drift-round4.md`.
 
 Hasil: /why-jvto hub, node dokter, label footer dan tes evidence-graph sekarang membaca ekosistem; tidak ada lagi teks/nomor itu diketik di web.
 
