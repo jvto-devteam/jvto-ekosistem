@@ -1,6 +1,7 @@
 # web-authoring-drift-round3: teks/schema masih diketik di jvto-web (ditemukan saat ronde 2)
 
-Status: SIAP
+Status: DIKERJAKAN 2026-11-22 (belum di-commit/push; lihat state/handoff-2026-11-22-web-authoring-drift-round3.md).
+siteName (butir 1, baris terakhir) dipindah ke web-authoring-drift-round4.md: kelasnya 44 salinan di 31 file, bukan 3.
 Ditemukan: 2026-11-22, sesi ronde 2 (pembacaan berkas + review adversarial)
 Repo: keduanya (ekosistem menambah field baru dulu bila belum ada; web pindah membaca; kosong = tidak tampil)
 
