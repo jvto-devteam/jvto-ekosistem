@@ -1,6 +1,26 @@
 # web-authoring-drift-round2: teks/schema yang masih diketik di jvto-web (di luar 11 butir ronde 1)
 
-Status: SIAP
+Status: DIKERJAKAN 2026-11-22 (lokal, belum commit, belum push; ekosistem dulu)
+
+## Hasil 2026-11-22 [terukur]
+- Keputusan sufiks diputuskan dari ukuran, bukan ditanya: 25 halaman ber-sufiks "| JVTO", 0 halaman "| Java Volcano Tour Operator".
+  Satu-satunya judul live yang memakai nama panjang (/entity) dipertahankan apa adanya lewat `external-entities.json pageCopy.browserTitle`
+  (kata pemilik yang tayang tidak dilemahkan). Fallback judul blog tidak pernah tayang (3/3 post punya `seo_title`) -> `fm.seo_title ?? fm.title`.
+- Ekosistem, field BARU: `organization.json regionLabel`, `external-entities.json pageCopy.browserTitle`,
+  `tours/from-bali|from-surabaya pageContent.packagesHeadingLead` (token {PACKAGE_COUNT_*}). Render: 2 output berubah isi, sisanya timestamp.
+  `check:single-home` 0 baru; `test:schema`, `test:review-schema`, `validate:schema` 0. `/api/file` live 200 untuk organization.json, external-entities.json, people.json.
+- Web: alamat klinik + nama dokter dari `people.json medicalPartner` (rumah yang sudah ada, tanpa field baru); schema hub /destinations dari
+  meta + `detailCopy.place`; 3 array fallback diketik di WhyJvtoInteractive (termasuk 5 kutipan tamu) dihapus -> panel kosong = tidak dirender;
+  fallback "Proof" di why-jvto/page.tsx dihapus (temuan review); footer dari `legalName`/`foundingDate`/`regionLabel`; API product provider dari
+  organization.json; indexnow `url()`; h2 hub dari `packagesHeadingLead`, tanpa lead = tanpa h2.
+- Satu perubahan tampil: footer "PT. Java Volcano Rendezvous" -> "PT Java Volcano Rendezvous" (= `legalName` tercatat pemilik).
+  Lainnya identik dengan live: judul /entity, h2 hub ("4 Private Tours from Bali." / "13 ... Surabaya."), /why-jvto (hitungan teks sama).
+  Schema /destinations CollectionPage name/description kini = browserTitle/description sumber (sebelumnya kalimat web).
+- Penjaga baru `scripts/web-authoring-drift.test.ts` (30 literal ronde 1+2 + tes crew code), didaftarkan di `test:guards` (job CI `guards`):
+  merah di salinan HEAD (20 literal ronde 2 ditemukan), hijau sekarang.
+- `tsc` 0, `test:guards` lulus, `validate:public-routes` 345/0, `next build` lokal lulus (`JVTO_EKOSYSTEM_CONTENT_BASE_URL=` kosong).
+- Review adversarial (3 lensa + verifikasi): 1 defek nyata (fallback "Proof") -> diperbaiki; 1 celah penjaga -> ditambal.
+- Sisa yang ditemukan (kelas sama, keluarga lain): `state/fix-ready/web-authoring-drift-round3.md`.
 Ditemukan: 2026-11-22, sesi eksekusi `web-authoring-drift-families` (sapuan `git grep -F` pola yang sama ke seluruh `src`)
 Repo: keduanya (ekosistem menambah field baru dulu, web pindah membaca)
 
