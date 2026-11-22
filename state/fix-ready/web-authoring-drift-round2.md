@@ -1,6 +1,6 @@
 # web-authoring-drift-round2: teks/schema yang masih diketik di jvto-web (di luar 11 butir ronde 1)
 
-Status: DIKERJAKAN 2026-11-22 (lokal, belum commit, belum push; ekosistem dulu)
+Status: SELESAI 2026-11-22, LIVE (ekosistem d8c0696a, web 96fb7465; smoke live 9/9, lihat handoff-2026-11-22-web-authoring-drift-round2.md)
 
 ## Hasil 2026-11-22 [terukur]
 - Keputusan sufiks diputuskan dari ukuran, bukan ditanya: 25 halaman ber-sufiks "| JVTO", 0 halaman "| Java Volcano Tour Operator".

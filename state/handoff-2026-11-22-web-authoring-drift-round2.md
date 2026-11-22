@@ -1,4 +1,12 @@
-# Handoff 2026-11-22: web-authoring-drift-round2 dikerjakan, lokal hijau, BELUM commit/push
+# Handoff 2026-11-22: web-authoring-drift-round2 LIVE di kedua repo
+
+## Push: SELESAI 2026-11-22
+- Ekosistem `056ba2ca..d8c0696a` (ikut 1c2ecb98 catatan ronde 1), run 45017055822 sukses; API live: `packagesHeadingLead` x2, `regionLabel`, `pageCopy.browserTitle` tersaji.
+- Web `14a4fe3f..96fb7465` ke `live`, run 45017236827 sukses.
+- Smoke live 9/9: footer "2015-2026 PT Java Volcano Rendezvous | East Java, Indonesia"; node dokter name + worksFor.address; /entity title tetap;
+  h2 hub Bali/Surabaya lengkap; /destinations CollectionPage name dari sumber + Place #east-java; /why-jvto 200 panel tampil;
+  judul post blog tetap; /api/product/bromo-1d1n provider dari organization.json (sama dengan sebelumnya kecuali "PT" tanpa titik).
+- Berikutnya: `state/fix-ready/web-authoring-drift-round3.md` (SIAP).
 
 ## Status
 - `state/fix-ready/web-authoring-drift-round2.md` Status = DIKERJAKAN, angka di dalamnya. Sisa kelas yang sama: `web-authoring-drift-round3.md` (SIAP).
