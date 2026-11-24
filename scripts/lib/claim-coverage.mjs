@@ -40,7 +40,7 @@ const NON_VISIBLE_KEYS = new Set([
   "type", "evidenceDocumentSlugs", "evidenceIds", "claimIds", "output_targets", "source_trace", "note", "navOrder",
   "layout", "section", "idBase", "sameAs", "logo", "path", "sha256", "provenance", "lastVerified", "variant",
   "tone", "scope", "migration_note", "generated_at", "source_files", "anchor", "target", "proofIds", "tokens",
-  "entityId", "@id", "@type", "sourceNote", "alt", "file", "filename", "preview", "kind", "category", "roleKey", "role",
+  "entityId", "@id", "@type", "sourceNote", "alt", "aria", "file", "filename", "preview", "kind", "category", "roleKey", "role",
 ]);
 
 const TRUST_CRITICAL = new RegExp(

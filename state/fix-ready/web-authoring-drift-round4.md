@@ -1,6 +1,6 @@
 # web-authoring-drift-round4: tiga kelas yang masih diketik di jvto-web (dipisah dari ronde 3)
 
-Status: SIAP
+Status: DIKERJAKAN (2026-11-25, lihat handoff-2026-11-25-web-authoring-drift-round4.md)
 Ditemukan: 2026-11-22, sesi ronde 3 (grep di D:/jvto-web working tree)
 Repo: keduanya (ekosistem menambah field bila belum ada; web pindah membaca; kosong = tidak tampil)
 

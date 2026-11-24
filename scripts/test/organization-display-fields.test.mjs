@@ -1,0 +1,30 @@
+// Fields jvto-web reads instead of typing (web-authoring-drift round4, 2026-11-25): the footer office
+// address lines, the brand used for og:site_name, and the /verify-jvto sub-navigation hub label.
+// Removing one makes that text vanish from the live site (G3), so each is pinned here.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(import.meta.dirname, "..", "..");
+const json = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), "utf8"));
+
+{
+  const org = json("1-knowledge-and-evidence-core/organization-identity/organization.json");
+  assert.equal(org.brandName, "Java Volcano Tour Operator", "brandName feeds og:site_name on every page");
+  assert.deepEqual(
+    org.address.displayLines,
+    ["Jl. Khairil Anwar No.102 A, Badean", "Bondowoso, East Java 68214, Indonesia"],
+    "footer office address lines",
+  );
+  assert.equal(org.address.streetAddress, "Jl. Khairil Anwar No.102 A", "PostalAddress street stays the schema value");
+}
+
+{
+  const src = json("1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-pages/verify-jvto.source.json");
+  assert.equal(src.content.payload.pageContent.subNavLabel, "Proof library overview", "verify-jvto sub-nav hub link");
+  assert.equal(src.meta?.navLabel, undefined, "no navLabel on the hub: it would rename its navbar search record");
+  const out = json("5-experience-engine/public-website/pages/verify-jvto.website-output.json");
+  assert.equal(out.page.content.payload.pageContent.subNavLabel, "Proof library overview", "rendered output carries it");
+}
+
+console.log("organization-display-fields.test.mjs: all assertions passed");

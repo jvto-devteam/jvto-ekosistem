@@ -85,7 +85,34 @@
       "owner": "narrative-claims",
       "reviewStatus": "domain-owner-assigned-by-audit",
       "pageContent": {
-        "scoresHeading": "Verified across three platforms.",
+        "chrome": {
+          "pill": "Why JVTO · Reviews",
+          "fileTag": "FILE 004B",
+          "faqTitle": "Reviews: Common Questions",
+          "faqEyebrow": "FAQ",
+          "links": {
+            "home": { "href": "/", "label": "Home" },
+            "proof": { "href": "/verify-jvto", "label": "Open proof library" }
+          },
+          "labels": {
+            "inShort": "In short",
+            "excerptTag": "{PLATFORM} · {STAR} star",
+            "platformRow": "{RATING} / 5 · {COUNT}",
+            "scoresEyebrow": "Platform Aggregate",
+            "ratingScale": "/ 5",
+            "reviewCount": "{COUNT} reviews",
+            "verifiedOn": "Verified {DATE}",
+            "verifiedExternally": "Verified externally",
+            "liveProfiles": "Live profiles:",
+            "excerptsEyebrow": "Selected excerpts",
+            "guideAttributionEyebrow": "Named guide attribution",
+            "allReviews": "Every review, individually ({COUNT})"
+          },
+          "aria": {
+            "sectionsNav": "Why JVTO sections"
+          }
+        },
+        "scoresHeading":"Verified across three platforms.",
         "themesEyebrow": "What guests say · Five themes",
         "themesHeading": "Five recurring patterns.",
         "excerptsHeading": "In guests' own words.",

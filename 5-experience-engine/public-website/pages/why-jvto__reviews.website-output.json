@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-11-20T15:35:10.000Z",
+  "generated_at": "2026-11-23T10:27:39.000Z",
   "route": "/why-jvto/reviews",
   "domain": "why-jvto",
   "slug": "reviews",
@@ -78,6 +78,39 @@
         "owner": "narrative-claims",
         "reviewStatus": "domain-owner-assigned-by-audit",
         "pageContent": {
+          "chrome": {
+            "pill": "Why JVTO · Reviews",
+            "fileTag": "FILE 004B",
+            "faqTitle": "Reviews: Common Questions",
+            "faqEyebrow": "FAQ",
+            "links": {
+              "home": {
+                "href": "/",
+                "label": "Home"
+              },
+              "proof": {
+                "href": "/verify-jvto",
+                "label": "Open proof library"
+              }
+            },
+            "labels": {
+              "inShort": "In short",
+              "excerptTag": "{PLATFORM} · {STAR} star",
+              "platformRow": "{RATING} / 5 · {COUNT}",
+              "scoresEyebrow": "Platform Aggregate",
+              "ratingScale": "/ 5",
+              "reviewCount": "{COUNT} reviews",
+              "verifiedOn": "Verified {DATE}",
+              "verifiedExternally": "Verified externally",
+              "liveProfiles": "Live profiles:",
+              "excerptsEyebrow": "Selected excerpts",
+              "guideAttributionEyebrow": "Named guide attribution",
+              "allReviews": "Every review, individually ({COUNT})"
+            },
+            "aria": {
+              "sectionsNav": "Why JVTO sections"
+            }
+          },
           "scoresHeading": "Verified across three platforms.",
           "themesEyebrow": "What guests say · Five themes",
           "themesHeading": "Five recurring patterns.",
