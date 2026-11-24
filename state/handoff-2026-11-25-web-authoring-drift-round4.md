@@ -1,8 +1,10 @@
-# Handoff 2026-11-25: web-authoring-drift round 4 (SIAP COMMIT, belum di-push)
+# Handoff 2026-11-25: web-authoring-drift round 4 (LIVE di kedua repo)
+
+LIVE: ekosistem 333503a2 (Deploy JVTO Ecosystem sukses: revalidasi + verify live pages lulus; API menyajikan `"pill":"Why JVTO · Hub"` dan `"subNavLabel":"Proof library overview"`), lalu web 0f5595eb ke `live` (run 45513580061 sukses, validate JSON-LD + review pages di dalam deploy lulus). Smoke live 13/13: /why-jvto pill, fileTag, judul FAQ, "Read the difference", aria "Named crew, scroll sideways", alamat footer "Jl. Khairil Anwar No.102 A, Badean", og:site_name; /verify-jvto/legal "Proof library overview" + "Legal &amp; Licenses", "Legal Identity" 0; / og:image:alt "Java Volcano Tour Operator - JVTO". Deploy web sebelumnya (45351618273, 2026-11-24) merah karena 502 sesaat di /why-jvto/reviews/66 dan /68 setelah restart; keduanya 200 saat dicek ulang. Berikutnya: `web-authoring-drift-round5-breadcrumbs.md`.
 
 Hasil: nama merek (og:site_name, nama WebSite/Organization, judul review, footer pencarian, checkout, feed), alamat kantor
 (footer, JSON-LD verify-jvto dan history), chrome keenam halaman why-jvto, dan menu verify-jvto sekarang dibaca dari
-ekosistem. Tidak ada lagi yang diketik di web; nilai kosong = tidak tampil (G3). Belum di-commit, belum tayang.
+ekosistem. Tidak ada lagi yang diketik di web; nilai kosong = tidak tampil (G3). 
 
 ## Terverifikasi [terukur, 2026-11-25]
 - Web: `npx tsc --noEmit -p .` bersih; `npm run test:guards` exit 0 (11 rantai, 0 gagal); `test:stale` 11/11.
