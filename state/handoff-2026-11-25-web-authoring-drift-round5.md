@@ -1,4 +1,6 @@
-# Handoff 2026-11-25: web-authoring-drift round 5, breadcrumbs (SIAP COMMIT, belum di-push)
+# Handoff 2026-11-25: web-authoring-drift round 5, breadcrumbs (LIVE di kedua repo)
+
+LIVE: ekosistem c1a8f2c8 (run 45516521712 sukses: revalidasi + verify live pages lulus; API menyajikan `"crumbLabel":"Verify JVTO"`, `"homeLabel":"Home"`), lalu web a3afd5c4 ke `live` (run 45516851556 sukses). Smoke live 6/6: kelima halaman verify-jvto `[/]Home › [/verify-jvto]Verify JVTO › <navLabel>` (hub: `[/]Home › Verify JVTO`), judul sub-menu "Verify JVTO" di 4 sub-halaman, BreadcrumbList `Home>Verify JVTO>…`; `/why-jvto/our-team/gufron` `[/]Home › [/why-jvto]Why JVTO › [/why-jvto/our-team]Our Team › Gufron`. Berikutnya: `web-authoring-drift-round6-sitewide-crumbs-sidebars.md`.
 
 Hasil: breadcrumb kelima halaman verify-jvto dan profil crew (`/why-jvto/our-team/<slug>`), judul sub-menu verify-jvto, dan
 `BreadcrumbList` JSON-LD verify-jvto sekarang membaca label ekosistem (`verify-jvto.source.json` `pageContent.homeLabel`/`crumbLabel`,
