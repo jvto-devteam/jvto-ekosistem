@@ -32,4 +32,18 @@ const json = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), "utf8"));
   }
 }
 
+// round6: breadcrumb names of pages whose navLabel would rename their search record, and the why-jvto menu badge
+{
+  for (const [name, value] of [["home", "Home"], ["destinations", "Destinations"]]) {
+    const src = json(`1-knowledge-and-evidence-core/${name}/index.source.json`);
+    assert.equal(src.content.payload.crumbLabel, value, `${name} crumbLabel in source`);
+    assert.equal(src.meta?.navLabel, undefined, `${name}: no navLabel, it would rename its search record`);
+    const out = json(`5-experience-engine/public-website/pages/${name}.website-output.json`);
+    assert.equal(out.page.content.payload.crumbLabel, value, `${name} crumbLabel in rendered output`);
+  }
+  const badge = json("5-experience-engine/public-website/pages/why-jvto.website-output.json").page.content.payload.pageContent.chrome.verifyBadge;
+  assert.equal(badge?.href, "/verify-jvto", "why-jvto verifyBadge href in rendered output");
+  assert.ok(badge?.eyebrow && badge?.sub, "why-jvto verifyBadge eyebrow and sub in rendered output");
+}
+
 console.log("organization-display-fields.test.mjs: all assertions passed");
