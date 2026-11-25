@@ -1,9 +1,9 @@
-# Handoff 2026-11-25: web-authoring-drift round 7, review permalink text (SIAP PUSH, belum di-commit)
+# Handoff 2026-11-25: web-authoring-drift round 7, review permalink text (LIVE di kedua repo, smoke 271/271)
 
 Result: every word on `/why-jvto/reviews/<id>` (title, meta/og/twitter description, H1, "Posted on", "via", crew and package
 headings, package link, last BreadcrumbList step, 404 title) is authored in ekosistem `why-jvto/reviews` `pageContent.permalink`.
 jvto-web only fills `{TOKENS}` per record, measures and truncates. Widened from the fix-ready scope (title + crumb) to the whole page,
-same class, so no round8 is left for it. Nothing committed: two pushes, ekosistem first, each needs the owner's approval.
+same class, so no round8 is left for it. LIVE 2026-11-25 on owner's yes: ekosistem `93a4bb87` (deploy 45611650343 success), web `e311052f` on `live` (deploy 45611998520 success).
 
 ## Changes
 - Ekosistem: `1-knowledge-and-evidence-core/why-jvto/reviews.source.json` `pageContent.permalink` {heading, crumbLabel, notFoundTitle,
@@ -50,3 +50,9 @@ curl -s "https://ekosistem.javavolcano-touroperator.com/api/website/page?route=/
 ```
 Smoke after the web is live: `/why-jvto/reviews/62` title `Megane – 5★ Review: 4 Day Ijen, Papuma Beach, Tumpak Sewu…`, H1
 `Megane Review`, `via Trustpilot`, crumb last step `Megane's review`; re-run the 271-route compare (scratchpad `rv.mjs`) if in doubt.
+
+## Live result [terukur, 2026-11-25]
+- Ekosistem API `/why-jvto/reviews` carries `permalink` (crumbLabel, stars, notFoundTitle seen).
+- All 271 live review permalinks after the push vs the pre-push baseline: 271/271 identical (title, description, og/twitter, og alt,
+  `<main>` text, BreadcrumbList, WebPage name/description). New code proven live: `/why-jvto/reviews/72` H1 bytes = `Choa Jared Review`
+  (single space; old code printed two). Homepage HTTP 200.
