@@ -1,6 +1,6 @@
 # web-authoring-drift-round6: site-wide breadcrumb names and why-jvto sidebars still typed in jvto-web
 
-Status: DIKERJAKAN (2026-11-25, belum di-push; lihat state/handoff-2026-11-25-web-authoring-drift-round6.md)
+Status: DIKERJAKAN (2026-11-25, LIVE: ekosistem c47320b8, web 19e2aa6e, smoke 6/6)
 Found: 2026-11-25, adversarial review of round5 (findings #2 and #5)
 Repo: both
 

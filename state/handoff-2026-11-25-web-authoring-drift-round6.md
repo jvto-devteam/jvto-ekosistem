@@ -1,8 +1,8 @@
-# Handoff 2026-11-25: web-authoring-drift round 6, breadcrumb names site-wide + why-jvto sidebar (SIAP PUSH, belum di-commit)
+# Handoff 2026-11-25: web-authoring-drift round 6, breadcrumb names site-wide + why-jvto sidebar (LIVE di kedua repo, smoke 6/6)
 
 Result: every BreadcrumbList step name on the site, the visible /blog breadcrumb and the why-jvto verify badge, hub heading and pill
 now read ekosistem names. No "Home", "Verify JVTO", "Why JVTO", "Insights", "Destinations", "Quick Access" or LABEL_MAP is typed in
-jvto-web any more. Nothing is committed: two pushes, ekosistem first, each needs the owner's approval.
+jvto-web any more. LIVE 2026-11-25 on owner's yes: ekosistem `c47320b8` (deploy 45604922765 success), web `19e2aa6e` on `live` (deploy 45605596794 success).
 
 ## Changes
 - Ekosistem: `home/index.source.json` `content.payload.crumbLabel: "Home"`; `destinations/index.source.json` `content.payload.crumbLabel:
@@ -62,3 +62,12 @@ curl -s "https://ekosistem.javavolcano-touroperator.com/api/website/page?route=/
 Smoke after the web is live: `/blog` visible `Home › Insights`; BreadcrumbList `/policy/privacy` = `Home>Policy Hub>Privacy & Data
 Protection`; `/destinations/mount-bromo` = `Home>Destinations>Mount Bromo`; `/why-jvto/our-team/gufron` last step `Gufron`; mobile
 menu Why JVTO shows `◆ Quick Access / Verify JVTO / Legal docs, licenses & proof library`.
+
+## Live result [terukur, 2026-11-25]
+- Ekosistem API: `/` crumbLabel `Home`, `/destinations` crumbLabel `Destinations`, `/why-jvto` verifyBadge present.
+- Live BreadcrumbList: `/policy/privacy` Home>Policy Hub>Privacy & Data Protection; `/destinations/mount-bromo` Home>Destinations>Mount Bromo;
+  `/why-jvto/our-team/gufron` …>Gufron; `/blog` Home>Insights (visible crumb also `Home | Insights`); `/tours/from-bali` Home>All Tours>Tours From Bali;
+  `/why-jvto/reviews/181` …>Wing Shan Lui's review. 6/6 as expected. Homepage HTTP 200.
+- Badge: `Quick Access` + sub in the layout payload (mobile menu). SidebarDesktop renders only on `why-jvto/[slug]`, which serves no live route
+  (all five why-jvto subroutes are explicit folders), so its heading/badge has no live page to check.
+- Web commit was 19 files (the "18" above was a miscount; the path list itself had 19).
