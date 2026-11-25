@@ -55,4 +55,27 @@ for (const f of files) {
 }
 assert.deepEqual(bad, [], `Ijen guest-descent or pre-gate blue-fire wording:\n${bad.join("\n")}`);
 
+// One set of Ijen hike figures (owner 2026-11-25): Paltuding 1,800 m to the rim 2,386 m is
+// about 590 m of gain, 3 km one way, about 1.5-2 hours up, effort "moderate to strenuous"
+// (pdpModule.fitness feeds every tour contract). Checked only in Ijen-only text, because
+// Tumpak Sewu legitimately uses "90 minutes" and "Moderate to Hard".
+const IJEN_ONLY = [
+  "1-knowledge-and-evidence-core/destination-knowledge/ijen-crater.content.json",
+  "1-knowledge-and-evidence-core/blog/kawah-ijen-guide.source.json",
+  "1-knowledge-and-evidence-core/travel-guide/rijik-monthly-closure.source.json",
+  "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-2d1n.product-contract.json",
+];
+const IJEN_FIGURES = [/7[05]0 ?m (?:of )?elevation gain/i, /~?530 ?m elevation gain/i, /Moderate to Hard/i, /Moderate[–-]High/i, /3 km in 90 minutes/i, /about 90 minutes\*\* on foot/i, /approximately 90 minutes/i];
+{
+  assert.ok(IJEN_FIGURES.some((re) => re.test("Total: 3 km ascent, 750 m elevation gain.")));
+  assert.ok(!IJEN_FIGURES.some((re) => re.test("Total: 3 km ascent, about 590 m elevation gain.")));
+}
+const figureBad = [];
+for (const rel of IJEN_ONLY) {
+  const text = readFileSync(path.join(root, rel), "utf8");
+  const hit = IJEN_FIGURES.filter((re) => re.test(text)).map(String);
+  if (hit.length) figureBad.push(`${rel}: ${hit.join(", ")}`);
+}
+assert.deepEqual(figureBad, [], `Ijen hike figures out of line with the canonical set:\n${figureBad.join("\n")}`);
+
 console.log(`ijen-rim-only-access.test.mjs: all assertions passed (${files.length} files)`);
