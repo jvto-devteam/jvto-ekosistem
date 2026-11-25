@@ -1,6 +1,6 @@
 # web-authoring-drift-round5: breadcrumb "Home" / "Verify JVTO" still typed in jvto-web
 
-Status: SIAP
+Status: DIKERJAKAN (2026-11-25, lihat handoff-2026-11-25-web-authoring-drift-round5.md)
 Found: 2026-11-25, adversarial review of round4 (finding #15)
 Repo: both (ekosistem holds the label; the web reads it; empty = no crumb)
 

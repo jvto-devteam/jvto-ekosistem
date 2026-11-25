@@ -25,6 +25,11 @@ const json = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), "utf8"));
   assert.equal(src.meta?.navLabel, undefined, "no navLabel on the hub: it would rename its navbar search record");
   const out = json("5-experience-engine/public-website/pages/verify-jvto.website-output.json");
   assert.equal(out.page.content.payload.pageContent.subNavLabel, "Proof library overview", "rendered output carries it");
+  // round5: breadcrumb steps and the sub-navigation heading of the five verify-jvto pages
+  for (const [key, value] of [["crumbLabel", "Verify JVTO"], ["homeLabel", "Home"]]) {
+    assert.equal(src.content.payload.pageContent[key], value, `verify-jvto ${key} in source`);
+    assert.equal(out.page.content.payload.pageContent[key], value, `verify-jvto ${key} in rendered output`);
+  }
 }
 
 console.log("organization-display-fields.test.mjs: all assertions passed");
