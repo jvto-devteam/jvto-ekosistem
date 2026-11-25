@@ -40,7 +40,7 @@ Cara kerja: 12 subagen baca-saja (satu per keluarga), lalu workflow `verify-fami
 - `render:web-content` lalu `render:llms` dijalankan: 402 berkas berubah; isi berubah hanya di berkas yang diharapkan (sumber our-team, website-output our-team, review-platforms, llms.txt baris TripAdvisor, goals, diff eksternal, package.json); sisanya timestamp. Rute 339 tetap.
 - Hijau: `test:review-schema`, `test:schema`, `validate:schema`, `check:single-home`, `test:live-audit`, pengukur keluarga. Merah: `test:booking-sync`, sudah merah di HEAD bersih (worktree) -> `state/fix-ready/booking-sync-test-fixture-missing-file.md`; tidak dijalankan CI.
 - Repo `jvto-devteam/jvto-ekosistem` PRIVATE: nomor di riwayat git tidak publik; tidak perlu tulis ulang riwayat.
-- Belum: commit + push `main` (deploy penuh karena `package.json` berubah), lalu ukur ulang `GET /api/website/page?route=/why-jvto/our-team` -> hanya nomor perusahaan.
+- LIVE: commit `84c9296f`, deploy run 44922664995 success. Diukur: `/health` 200, `/why-jvto/our-team` 200 dengan 11/11 tautan kru; API our-team 1 nomor (perusahaan), 0 nomor kru; `llms.txt` live 0 nomor ponsel dan TripAdvisor "verified 2026-10-17".
 
 ## SESI BERIKUTNYA
 **Selesai:** konteks dasar bagian 1 (`state/context/families.md`).
@@ -55,4 +55,4 @@ Tujuan: jalankan D:/jvto-ekosistem/state/fix-ready/web-guards-not-in-ci.md langk
 ```
 Tujuan: jalankan D:/jvto-ekosistem/state/fix-ready/crew-phone-public-api.md (saya setuju hapus nomor kru). Repo: ekosistem. Tes merah dulu, render web-content lalu llms, test:schema; gabungkan dengan perubahan lokal yang tercatat di state/handoff-2026-11-21-konteks-dasar-1.md. Siapkan commit, tunggu persetujuan push.
 ```
-**Satu keputusan pemilik:** setujui commit + push `main` untuk perubahan di atas (nomor kru sudah dihapus lokal).
+**Satu keputusan pemilik:** tidak ada yang tertunda dari sesi ini; pilih sesi berikutnya (rekomendasi: P2).

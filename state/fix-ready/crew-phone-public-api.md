@@ -1,6 +1,6 @@
 # crew-phone-public-api: 11 nomor ponsel pribadi kru terbaca publik lewat API ekosistem
 
-Status: DIKERJAKAN (pemilik "Ya, hapus" 2026-11-21; lokal selesai, menunggu push)
+Status: SELESAI (2026-11-21, commit 84c9296f, deploy run 44922664995 success; live: API our-team 0 nomor non-perusahaan, 11 item kru tetap; HTML 11/11 tautan kru; llms.txt 0 nomor)
 Ditemukan: 2026-11-21, sesi konteks dasar bagian 1 (peta keluarga halaman)
 Repo: ekosistem
 
