@@ -123,6 +123,34 @@
         },
         "allReviewsNote": "All {COUNT} reviews have their own page, each linking back to the original profile on the platform it was left on. Nothing here is paraphrased or summarised.",
         "reviewCrewNote": "Each of them is a JVTO crew member with an HPWKI (Ijen Special-Interest Tourism Association) climbing credential, not a freelancer booked for the day.",
+        "permalink": {
+          "heading": "{NAME} Review",
+          "crumbLabel": "{NAME}'s review",
+          "notFoundTitle": "Review Not Found",
+          "title": "{NAME} – {STARS}Review of {BRAND}",
+          "titleWithPackage": "{NAME} – {STARS}Review: {PACKAGE}",
+          "stars": "{STAR}★ ",
+          "description": {
+            "head": "{RATING}{PLATFORM}review by {NAME}{WHEN} of {SUBJECT}",
+            "rating": "{STAR}-star ",
+            "platform": "{PLATFORM} ",
+            "when": " ({MONTH_YEAR})",
+            "subjectWithPackage": "{BRAND}'s {PACKAGE}",
+            "subject": "a private volcano tour with {BRAND}",
+            "crew": ", guided by {NAMES}",
+            "listSeparator": ", ",
+            "listLastSeparator": " and ",
+            "end": ".",
+            "cta": " Read the full review."
+          },
+          "labels": {
+            "postedOn": "Posted on {DATE}",
+            "via": "via {PLATFORM}",
+            "crewHeading": "Crew named in this review",
+            "packageHeading": "Related Tour Package",
+            "packageLink": "View Tour Details →"
+          }
+        },
         "reviewThemes": [
           {
             "themeId": "T1",

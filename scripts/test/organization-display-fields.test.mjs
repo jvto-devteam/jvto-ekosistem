@@ -46,4 +46,38 @@ const json = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), "utf8"));
   assert.ok(badge?.eyebrow && badge?.sub, "why-jvto verifyBadge eyebrow and sub in rendered output");
 }
 
+// round7: review permalink title, description, breadcrumb and page labels (jvto-web fills the {TOKENS} per record)
+{
+  const pl = json("5-experience-engine/public-website/pages/why-jvto__reviews.website-output.json").page.content.payload.pageContent.permalink;
+  // Exact values: these are the words live on all 271 permalinks; a changed or missing key changes them silently.
+  assert.deepEqual(pl, {
+    heading: "{NAME} Review",
+    crumbLabel: "{NAME}'s review",
+    notFoundTitle: "Review Not Found",
+    title: "{NAME} – {STARS}Review of {BRAND}",
+    titleWithPackage: "{NAME} – {STARS}Review: {PACKAGE}",
+    stars: "{STAR}★ ",
+    description: {
+      head: "{RATING}{PLATFORM}review by {NAME}{WHEN} of {SUBJECT}",
+      rating: "{STAR}-star ",
+      platform: "{PLATFORM} ",
+      when: " ({MONTH_YEAR})",
+      subjectWithPackage: "{BRAND}'s {PACKAGE}",
+      subject: "a private volcano tour with {BRAND}",
+      crew: ", guided by {NAMES}",
+      listSeparator: ", ",
+      listLastSeparator: " and ",
+      end: ".",
+      cta: " Read the full review.",
+    },
+    labels: {
+      postedOn: "Posted on {DATE}",
+      via: "via {PLATFORM}",
+      crewHeading: "Crew named in this review",
+      packageHeading: "Related Tour Package",
+      packageLink: "View Tour Details →",
+    },
+  }, "review permalink templates in rendered output");
+}
+
 console.log("organization-display-fields.test.mjs: all assertions passed");
