@@ -40,7 +40,7 @@
   "region": "Lumajang–Malang Border",
   "province": "East Java",
   "country": "Indonesia",
-  "altitude": 400,
+  "altitude": 500,
   "display_height_m": 120,
   "nickname": "Java's Niagara",
   "trailhead": "Coban Sewu, Lumajang",
@@ -53,7 +53,7 @@
   "weather_by_season": "Dry season (May-Oct): Best conditions with minimal rain, clear skies. Wet season (Nov-Apr): Heavy rainfall increases water flow and flash flood risk.",
   "rainfall_intensity": "High during wet season (300-600mm/month), Moderate during dry season (50-200mm/month)",
   "temperature_range": "18-25°C in canyon, 22-30°C outside",
-  "trail_details": "Panoramic viewpoint accessible by short walk, then 45-60 minute descent to waterfall base using bamboo ladders, ropes, and rocky paths. Total distance: 1.5km round trip with 150m elevation change.",
+  "trail_details": "Panoramic rim viewpoint about 10 minutes' walk from the entrance, then a guided canyon descent of about 2 km taking about 90 minutes at a careful pace: around 600 irregular steps, a bamboo-ladder section assisted by local guides and a river crossing to the base, about 150 m below the rim. Allow 2–3 hours on site including the climb back.",
   "required_gear": [
     "trekking_shoes",
     "gloves",
@@ -839,7 +839,15 @@
     112.91997,
     -8.23028
   ],
-  "lastReviewed": "2026-07-15",
+  "lastReviewed": "2026-11-26",
+  "freshness": {
+    "lastSignificantChange": "2026-11-26",
+    "reviewedBy": "agung-sambuko",
+    "volatileFacts": [
+      "canyon-descent-status",
+      "rainfall-closure"
+    ]
+  },
   "owner": "editorial",
   "reviewStatus": "migrated-from-prisma-live-2026-08-18",
   "source_trace": {
@@ -909,7 +917,7 @@
   "inclusions": [
     "Private AC transport (fuel, tolls, parking)",
     "Dedicated driver and English-speaking guide",
-    "BBKSDA national-park entrance fees",
+    "Entrance fees",
     "Daily mineral water · JVTO T-shirt",
     "Accommodation & breakfast (overnight packages)"
   ],
@@ -919,65 +927,285 @@
       "Coban Sewu",
       "Tumpak Sewu"
     ],
-    "description": "Multi-tiered curtain waterfall (~120 m) in Lumajang, East Java. Accessible via jungle trail descending into the canyon. Optional swim at the base. Often combined with Ijen and Bromo tours."
+    "description": "Multi-tiered curtain waterfall (~120 m) in Lumajang, East Java. Accessible via jungle trail descending into the canyon. Optional swim at the base. Often combined with Ijen and Bromo tours.",
+    "additional_props": [
+      {
+        "name": "Waterfall height (drop)",
+        "value": "about 120",
+        "unit_text": "m"
+      },
+      {
+        "name": "Site elevation above sea level",
+        "value": "about 500",
+        "unit_text": "m"
+      },
+      {
+        "name": "Rim viewpoint",
+        "value": "about 10 minutes' walk from the entrance"
+      },
+      {
+        "name": "Canyon descent",
+        "value": "about 2 km, about 90 minutes down at a careful pace; guide required"
+      }
+    ]
   },
-  "answerFirst": "Tumpak Sewu is a roughly 120 m semicircular multi-stream waterfall on the Lumajang–Malang border, formed by Mount Semeru's volcanic erosion and about 4 hours from Surabaya. A short walk reaches the panoramic viewpoint; the descent to the basin takes 45-60 minutes by bamboo ladders and ropes, covers 150 m of elevation change over a 1.5 km round trip, is rated hard and requires a guide. A visit takes 2–3 hours. Dry season runs May–October.",
+  "answerFirst": "Tumpak Sewu is a semicircular multi-stream waterfall about 120 m high on the Lumajang–Malang border, fed by the Glidik River from Mount Semeru's slopes and about 3.5–4 hours from Surabaya. The rim viewpoint is about 10 minutes' walk from the entrance; the guided canyon descent to the base is about 2 km and about 90 minutes at a careful pace, by around 600 steps, a bamboo ladder and a river crossing. Allow 2–3 hours on site; dry season runs May–October.",
+  "answerBlocks": [
+    {
+      "id": "height",
+      "question": "How high is Tumpak Sewu Waterfall?",
+      "answer": "Tumpak Sewu Waterfall drops about 120 m: that is the height of the falls themselves, from the canyon lip to the pool at the base. The site sits about 500 m above sea level, so the elevation figure and the waterfall height are two different measures. The falls form a semicircular, horseshoe-shaped curtain of more than 120 separate streams pouring down a volcanic cliff, which is why it is called Java's Niagara. The descent from the rim to the base covers about 150 m of elevation change.",
+      "body_md": "| Measure | Figure |\n|---|---|\n| Height of the falls (drop) | about 120 m |\n| Elevation of the site above sea level | about 500 m |\n| Elevation change on the descent, rim to base | about 150 m |\n| Number of streams in the curtain | more than 120, widest in the wet season |\n\nThe walking route recorded on AllTrails for the viewpoint area runs between about 510 and 570 m above sea level.",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "location",
+      "question": "Where is Tumpak Sewu, and what does the name mean?",
+      "answer": "Tumpak Sewu, also called Coban Sewu, is on the border of Lumajang and Malang Regencies in East Java, Indonesia, at 8.227° S, 112.915° E. It is fed by the Glidik River, which rises on the slopes of Mount Semeru, Java's highest and most active volcano, and the canyon was cut by Semeru's volcanic erosion. In Javanese the name means \"a thousand waterfalls\", after the hundreds of streams in its curtain. It is about 3.5 to 4 hours by road from Surabaya.",
+      "body_md": "- **Local meaning:** communities around the falls call it \"Semeru's Breath\", the volcano's life force flowing down to the earth; the constant flow stands for renewal, humility and the natural cycle of life.\n- **Communities:** Javanese and Madurese.\n- **Ritual:** the site is less explicitly ritualised than Bromo; its name reflects the Javanese appreciation of nature's abundance.",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "viewpoint-or-descent",
+      "question": "Can I see Tumpak Sewu from the top without going down into the canyon?",
+      "answer": "Yes. The panorama viewpoint on the canyon rim is about 10 minutes' walk from the entrance and shows the whole horseshoe of falls, with Mount Semeru behind it on a clear morning; it is the first stop of every JVTO visit and the full experience for guests who prefer not to descend. The guided descent to the base is optional and much harder: about 2 km of steps, a bamboo ladder and a river crossing. Your guide decides on the day whether the descent is safe.",
+      "body_md": "| | Rim viewpoint | Canyon descent |\n|---|---|---|\n| Walk | about 10 minutes | about 2 km, about 90 minutes down at a careful pace |\n| Effort | easy | moderate to hard |\n| You see | the whole curtain from above, Semeru behind | the falls from the pool, spray and light through the gorge |\n| In heavy rain | the canyon is not entered | the guide cancels it when the canyon is unsafe |",
+      "claimRefs": [
+        "C1"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "canyon-descent",
+      "question": "How long and how hard is the descent to the bottom of Tumpak Sewu?",
+      "answer": "The Tumpak Sewu descent is about 2 km and takes about 90 minutes down at a careful pace, after the 10-minute walk to the rim viewpoint. The route goes down around 600 irregular steps that are slippery in places, a bamboo-ladder section assisted by local guides, and a river crossing that is knee-deep in the dry season and can be waist-deep in the monsoon, to the wide pool at the base. JVTO rates it moderate to hard and allows 2 to 3 hours on site, including the climb back up.",
+      "body_md": "The route, in order:\n\n1. Panorama viewpoint at the rim: the first stop and photo point.\n2. Stairs into the canyon: around 600 irregular steps.\n3. Bamboo ladder section, with local guides assisting.\n4. River crossing.\n5. Base of the falls: a wide pool, water spray and dramatic light through the gorge.\n\nThe way back is the same route uphill. Tour pages list the effort for the whole day as strenuous. The full on-site plan: [Tumpak Sewu Logistics](/travel-guide/tumpak-sewu-logistics).",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "is-tumpak-sewu-dangerous",
+      "question": "Is the Tumpak Sewu trail dangerous or slippery?",
+      "answer": "It is slippery, and it carries real risk. The canyon trail is steep and wet from spray, with rope and handhold sections on rock, and heavy rain can raise the river quickly and flood the canyon floor. The risks are slips and falls, physical exertion and sudden water surges. JVTO's guide gives a safety briefing, sets the pace and decides on the day whether the descent is safe, and cancels it when rainfall or water levels make the canyon unsafe. Never attempt the descent alone.",
+      "body_md": "| Risk | What JVTO does |\n|---|---|\n| Slippery steps and rock | A guide on the descent; gloves for the rope sections; wet-grip footwear |\n| Flash floods after rain | Weather watched before every visit; the descent is cancelled in unsafe conditions |\n| Heights and ladders | Local guides assist on the bamboo ladder |\n| Head injury from falling rock | Helmets are provided by the local Tumpak Sewu site management, not by JVTO |\n| Wet electronics | Keep phones and cameras in a waterproof bag |\n\nA guest on a May 2026 trip describes being guided through \"slippery trails, river crossings, and climbing sections\" ([review](/why-jvto/reviews/95)).",
+      "claimRefs": [
+        "C1"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "rain-closure",
+      "question": "Is Tumpak Sewu open in the rainy season, and what happens if it rains?",
+      "answer": "The site stays open in the rainy season, November to April, but the canyon descent depends on the day's rain. Rainfall reaches 300 to 600 mm a month in the wet season, the flow is at its most powerful, and during and right after heavy rain the canyon floor can flood fast. When rainfall or water conditions make the canyon unsafe, JVTO's guide cancels the descent and substitutes an alternative such as Goa Tetes, or reschedules where possible.",
+      "body_md": "Rainfall and canyon safety at Tumpak Sewu are on the list of conditions JVTO watches for every booking, together with the Bromo alert level and the Ijen closures. If a key activity is unavailable, JVTO contacts you in advance, explains what changed and proposes alternatives; the written rules are in [Weather, volcano alerts and closures](/travel-guide/weather-and-closures).",
+      "claimRefs": [
+        "C1",
+        "POL-BPC-11"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "goa-tetes",
+      "question": "What is Goa Tetes, and how is it linked to Tumpak Sewu?",
+      "answer": "Goa Tetes is a cave system connected to the Tumpak Sewu canyon, about a 20-minute walk downstream from the falls; tetes is the Indonesian word for a drip. It belongs to the same river landscape and is often visited on the same morning as the waterfall. When rainfall makes the Tumpak Sewu descent unsafe, JVTO's guides substitute an alternative such as Goa Tetes, or reschedule where possible. Expect wet rock and water underfoot there too, so the same wet-grip footwear applies.",
+      "body_md": "- **Distance:** about 20 minutes' walk downstream from the falls.\n- **Footwear:** water shoes or wet-grip trekking shoes, as for the canyon.\n- **Decision on the day:** the JVTO guide decides which part of the canyon is safe to enter.",
+      "claimRefs": [
+        "C1"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "semeru",
+      "question": "Can you see Mount Semeru from Tumpak Sewu, and does Semeru's activity matter?",
+      "answer": "Yes: on a clear morning Mount Semeru appears directly behind the falls from the upper viewpoint, best around sunrise and early morning before cloud builds. Semeru is Java's highest and most active volcano, and the Glidik River that feeds Tumpak Sewu rises on its slopes, so the falls and the volcano belong to one landscape. Semeru's alert level is set by PVMBG (MAGMA Indonesia). For Tumpak Sewu, JVTO's documented daily watch is rainfall and canyon safety, and the guide decides on the day.",
+      "body_md": "- **Visibility:** cloud and mist often hide Semeru later in the day; visibility at the falls ranges from about 1 to 5 km with the weather.\n- **Photography:** the classic frame, the curtain of falls with Semeru behind, is taken from the rim viewpoint.\n- **Status:** JVTO's published status feed covers Mount Bromo and Kawah Ijen; for Semeru, follow PVMBG / MAGMA Indonesia.",
+      "claimRefs": [
+        "C1"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "best-time",
+      "question": "When is the best time to visit Tumpak Sewu Waterfall?",
+      "answer": "It depends on what you want. The dry season, May to October, gives the driest and safest trail for the canyon descent, and the flow stays impressive because mountain springs feed the river. January to April brings peak water volume, when the curtain of more than 120 falls is at its widest, but the trail is slippery and descents are cancelled more often. Whatever the month, go early: JVTO itineraries start the visit between about 06:30 and 07:30, for the best light and fewer people.",
+      "body_md": "| Season | Months | What it means at Tumpak Sewu |\n|---|---|---|\n| Dry | May to October | Drier, safer trail; 50 to 200 mm of rain a month |\n| Wet | November to April | Peak flow from January to April; 300 to 600 mm of rain a month and a higher flash-flood risk |\n\nFinish before the midday heat, usually between 11:00 and 13:00. Month-by-month conditions for every destination: [Best Time to Visit](/travel-guide/best-time-to-visit).",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "what-to-wear",
+      "question": "What should I wear and bring to Tumpak Sewu?",
+      "answer": "Dress to get wet. Wear quick-dry clothes and wet-grip footwear, either water shoes or trekking shoes with excellent grip, and bring gloves for the rope sections, a waterproof bag for phones and cameras, a dry change of clothes, a poncho, drinking water and snacks. In the canyon it is about 18 to 25°C and humid with spray, and 22 to 30°C outside. Drones are possible with caution, because wind and mist affect their stability. Your guide checks footwear before the descent.",
+      "body_md": "| Bring | Why |\n|---|---|\n| Wet-grip footwear | Wet stone, ladders and a river crossing |\n| Gloves | Rope and handhold sections |\n| Waterproof bag | Spray reaches the whole base |\n| Dry clothes and a poncho | You will get wet, rain or not |\n| Water and snacks | 2 to 3 hours on site |\n\nThe full packing list for each destination: [Packing & Fitness](/travel-guide/packing-and-fitness).",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "who-can-descend",
+      "question": "Who can do the Tumpak Sewu canyon descent?",
+      "answer": "The Tumpak Sewu descent needs good to excellent fitness and a head for heights: you must be comfortable on steep, wet steps, a bamboo ladder and ropes, and with a river crossing, and you climb all of it back up. It is not recommended for people with mobility problems, a fear of heights or heart conditions. Everyone else, including children and older travellers, can enjoy the rim viewpoint, which is a short walk. State ages and any medical conditions when you enquire, so JVTO can plan the day.",
+      "body_md": "- The guide gives a safety briefing and a fitness check before the descent and can stop it for anyone at any point.\n- Fitness expectations for every destination: [Packing & Fitness](/travel-guide/packing-and-fitness).",
+      "claimRefs": [
+        "C1"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "from-surabaya",
+      "question": "How do I get to Tumpak Sewu from Surabaya?",
+      "answer": "Tumpak Sewu is about 3.5 to 4 hours by road from Surabaya and Juanda Airport, in a private vehicle with a dedicated driver on every JVTO tour. To reach the falls in the early morning, JVTO stays overnight near the waterfall in Lumajang or, on the longer circuits, drives in before dawn from Jember, about 3 hours away. From Tumpak Sewu the road on to the Bromo area takes about 3 to 4.5 hours. The From price per person is shown on each tour page.",
+      "body_md": "Tumpak Sewu tours from Surabaya:\n\n- [3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya](/tours/from-surabaya/tumpak-sewu-bromo-3d2n)\n- [4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali](/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n)\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n)\n- [6 Day Ijen, Papuma Beach, Tumpak Sewu, Bromo & Malang City Discovery from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n)\n\nCompare them on [Tours from Surabaya](/tours/from-surabaya).",
+      "claimRefs": [
+        "C2",
+        "C3"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "from-bali",
+      "question": "How do I get to Tumpak Sewu from Bali?",
+      "answer": "From Bali, JVTO reaches Tumpak Sewu overland as part of a one-way East Java circuit that ends in Surabaya. Day 1 crosses the Bali Strait on the Gilimanuk–Ketapang ferry, included, in a private vehicle with a dedicated driver. Kawah Ijen and Papuma Beach come first; the falls follow in the early morning after a pre-dawn drive from Jember, about 3 hours, and Bromo comes last. JVTO has no Bali day trip to Tumpak Sewu. The From price per person is shown on each tour page.",
+      "body_md": "Tumpak Sewu tours from Bali:\n\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n)\n\nIf you want to end in Bali instead, the [4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali](/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n) runs the other way. Compare all Bali options on [Tours from Bali](/tours/from-bali).",
+      "claimRefs": [
+        "C2",
+        "C3"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "combos",
+      "question": "Can I combine Tumpak Sewu with Bromo and Ijen in one trip?",
+      "answer": "Yes. Every JVTO tour with Tumpak Sewu also includes Mount Bromo, and most add Kawah Ijen. The shortest is three days and two nights from Surabaya, Tumpak Sewu then the Bromo sunrise; the four-day trips add the Ijen night hike, with the health screening that every Ijen guest needs, and some add Papuma Beach or Malang. Because the falls are a morning visit and the Bromo sunrise is a pre-dawn start, JVTO puts a night in between, usually in the Bromo area, after a 3 to 4.5 hour drive.",
+      "body_md": "- **Tumpak Sewu + Bromo:** [3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya](/tours/from-surabaya/tumpak-sewu-bromo-3d2n)\n- **Tumpak Sewu + Bromo + Ijen:** the 4-day trips from Surabaya, and from Bali, listed in the two answers above, plus the 5- and 6-day circuits with Papuma Beach and Malang.\n\nWhat the other stops involve: [Mount Bromo](/destinations/mount-bromo) and [Kawah Ijen](/destinations/ijen-crater). Ijen screening is included for every guest: [Ijen Health Screening](/travel-guide/ijen-health-screening).",
+      "claimRefs": [
+        "C2",
+        "C4"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "who-operates",
+      "question": "Who operates JVTO's Tumpak Sewu trips?",
+      "answer": "JVTO's Tumpak Sewu trips are run by PT Java Volcano Rendezvous, a licensed tour operator based in Bondowoso, East Java, with business number NIB 1102230032918, the same number as its tourism registration (TDUP), and legal-entity decree AHU-0010187.AH.01.01.TAHUN 2023. Founder Bripka Agung Sambuko, who leads operations, is a serving Tourist Police (POLPAR) officer at Polres Bondowoso. At the falls the local site management provides the helmets, and local site guides assist JVTO's guide on the bamboo ladder.",
+      "body_md": "| Record | Number | Issued by |\n|---|---|---|\n| Business Identification Number (NIB) | 1102230032918 | OSS, Ministry of Investment (BKPM), 11 February 2023 |\n| Tourism Business Registration (TDUP) | 1102230032918 | OSS, on behalf of the Bupati of Bondowoso, 11 February 2023 |\n| Legal-entity decree | AHU-0010187.AH.01.01.TAHUN 2023 | Ministry of Law and Human Rights |\n| Tourist Police assignment | SPRIN/4954/XI/2020 (POLPAR) | Polres Bondowoso, Indonesian National Police |\n\nEvery document is published with its SHA-256 hash: [Verify JVTO: legal](/verify-jvto/legal) and [Verify JVTO: police and safety](/verify-jvto/police-safety).",
+      "claimRefs": [
+        "nib",
+        "tdup",
+        "ahu-0010187",
+        "sprin-polpar",
+        "C1",
+        "C5"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "field-crew",
+      "question": "Who guides JVTO guests at Tumpak Sewu?",
+      "answer": "JVTO's own published crew, each holding an HPWKI licence card (KTA), runs the Tumpak Sewu day, and local site guides assist on the bamboo-ladder section. Guide Rendi specialises in the Tumpak Sewu canyon descent, expedition coordination and first aid; Kiki in Tumpak Sewu routing and guest photography. Every JVTO guide gives the pre-hike safety briefing, sets the pace and decides on the day whether the canyon route is safe. Drivers named in guest reviews of Tumpak Sewu include Fredi, Yandi and Joyo.",
+      "body_md": "| Crew member | Role | HPWKI KTA | Strength |\n|---|---|---|---|\n| [Rendi](/why-jvto/our-team/rendi) | Guide | KTA-G-2024-002 | Tumpak Sewu canyon descent, crater safety and rescue, first aid |\n| [Kiki](/why-jvto/our-team/kiki) | Guide | KTA-G-2024-008 | Tumpak Sewu routing, guest photography direction |\n| [Fredi](/why-jvto/our-team/fredi) | Driver | KTA-D-2024-005 | Long-haul overland |\n| [Yandi](/why-jvto/our-team/yandi) | Driver | KTA-D-2024-003 | Family-friendly driving |\n| [Joyo](/why-jvto/our-team/joyo) | Driver | KTA-D-2024-011 | Mountain defensive driving |\n\nEach profile shows the routes and the reviews that name that crew member: [Our Team](/why-jvto/our-team).",
+      "claimRefs": [
+        "hpwki",
+        "C7"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "private-or-shared",
+      "question": "Is a JVTO Tumpak Sewu tour private or shared?",
+      "answer": "Every JVTO Tumpak Sewu tour is private: your own vehicle, driver and English-speaking guide, with no shared groups and no strangers, so the timing and the decision to descend follow your group. The viewpoint, the stairs and the canyon are a public site that you share with other visitors and local guides. Packages are all-inclusive: private transport with fuel, tolls and parking, entrance fees, accommodation with breakfast on overnight packages, mineral water and a JVTO T-shirt.",
+      "body_md": "What is and is not included is written down in [Inclusions & Exclusions](/policy/inclusions-exclusions). JVTO strongly recommends travel insurance that covers medical emergencies, evacuation and trip interruption: JVTO is a licensed tour operator, not an insurer.",
+      "claimRefs": [
+        "C2",
+        "C3"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    },
+    {
+      "id": "reviews",
+      "question": "Where can I read reviews of JVTO's Tumpak Sewu trips?",
+      "answer": "Read them on JVTO's Google Maps business profile, the only public rating JVTO quotes; scores from different platforms are never averaged together. JVTO's reviews page groups guest reviews by platform and theme, and every review has its own page, including those that describe the canyon itself and days when Tumpak Sewu replaced a closed volcano. Each crew profile shows the reviews that name that guide or driver, and a tour page shows a tour rating only when that tour has reviews of its own.",
+      "body_md": "- [Reviews, by platform and theme](/why-jvto/reviews)\n- [JVTO on Google Maps](https://www.google.com/maps?cid=1266403973589689021)\n- The canyon, step by step: [review 95](/why-jvto/reviews/95)\n- Tumpak Sewu as the alternative when Ijen closed (July 2024): [review 225](/why-jvto/reviews/225); and when fire closed Bromo (September 2026): [review 343](/why-jvto/reviews/343)\n\nNo review count is typed on this page, because counts change with every sync; the live figures are on the reviews page.",
+      "claimRefs": [
+        "C6",
+        "C7"
+      ],
+      "lastSignificantChange": "2026-11-26"
+    }
+  ],
   "faqs": [
     {
-      "question": "Where is Tumpak Sewu located?",
-      "answer": "On the border of Lumajang and Malang Regencies, East Java."
+      "question": "How high is Tumpak Sewu Waterfall?",
+      "answer": "Tumpak Sewu Waterfall drops about 120 m: that is the height of the falls themselves, from the canyon lip to the pool at the base. The site sits about 500 m above sea level, so the elevation figure and the waterfall height are two different measures. The falls form a semicircular, horseshoe-shaped curtain of more than 120 separate streams pouring down a volcanic cliff, which is why it is called Java's Niagara. The descent from the rim to the base covers about 150 m of elevation change."
     },
     {
-      "question": "How high is Tumpak Sewu?",
-      "answer": "Approximately 120 meters, forming a circular amphitheater of waterfalls."
+      "question": "Where is Tumpak Sewu, and what does the name mean?",
+      "answer": "Tumpak Sewu, also called Coban Sewu, is on the border of Lumajang and Malang Regencies in East Java, Indonesia, at 8.227° S, 112.915° E. It is fed by the Glidik River, which rises on the slopes of Mount Semeru, Java's highest and most active volcano, and the canyon was cut by Semeru's volcanic erosion. In Javanese the name means \"a thousand waterfalls\", after the hundreds of streams in its curtain. It is about 3.5 to 4 hours by road from Surabaya."
     },
     {
-      "question": "What river feeds Tumpak Sewu?",
-      "answer": "The Glidik River, originating from Mount Semeru’s volcanic slopes."
+      "question": "Can I see Tumpak Sewu from the top without going down into the canyon?",
+      "answer": "Yes. The panorama viewpoint on the canyon rim is about 10 minutes' walk from the entrance and shows the whole horseshoe of falls, with Mount Semeru behind it on a clear morning; it is the first stop of every JVTO visit and the full experience for guests who prefer not to descend. The guided descent to the base is optional and much harder: about 2 km of steps, a bamboo ladder and a river crossing. Your guide decides on the day whether the descent is safe."
     },
     {
-      "question": "Why is it called “Tumpak Sewu”?",
-      "answer": "The Javanese term means “a thousand waterfalls,” referring to its multi-stream cascade."
+      "question": "How long and how hard is the descent to the bottom of Tumpak Sewu?",
+      "answer": "The Tumpak Sewu descent is about 2 km and takes about 90 minutes down at a careful pace, after the 10-minute walk to the rim viewpoint. The route goes down around 600 irregular steps that are slippery in places, a bamboo-ladder section assisted by local guides, and a river crossing that is knee-deep in the dry season and can be waist-deep in the monsoon, to the wide pool at the base. JVTO rates it moderate to hard and allows 2 to 3 hours on site, including the climb back up."
     },
     {
-      "question": "How hard is the trek to the base?",
-      "answer": "Moderate to hard (3.5/5), involving ropes, bamboo ladders, and slippery rocks."
+      "question": "Is the Tumpak Sewu trail dangerous or slippery?",
+      "answer": "It is slippery, and it carries real risk. The canyon trail is steep and wet from spray, with rope and handhold sections on rock, and heavy rain can raise the river quickly and flood the canyon floor. The risks are slips and falls, physical exertion and sudden water surges. JVTO's guide gives a safety briefing, sets the pace and decides on the day whether the descent is safe, and cancels it when rainfall or water levels make the canyon unsafe. Never attempt the descent alone."
     },
     {
-      "question": "How long does it take to reach the bottom?",
-      "answer": "Around 30–45 minutes down and 45–60 minutes back up."
+      "question": "Is Tumpak Sewu open in the rainy season, and what happens if it rains?",
+      "answer": "The site stays open in the rainy season, November to April, but the canyon descent depends on the day's rain. Rainfall reaches 300 to 600 mm a month in the wet season, the flow is at its most powerful, and during and right after heavy rain the canyon floor can flood fast. When rainfall or water conditions make the canyon unsafe, JVTO's guide cancels the descent and substitutes an alternative such as Goa Tetes, or reschedules where possible."
     },
     {
-      "question": "Can visitors see Semeru from Tumpak Sewu?",
-      "answer": "Yes, Semeru appears directly behind the falls from the upper viewpoint at sunrise."
+      "question": "What is Goa Tetes, and how is it linked to Tumpak Sewu?",
+      "answer": "Goa Tetes is a cave system connected to the Tumpak Sewu canyon, about a 20-minute walk downstream from the falls; tetes is the Indonesian word for a drip. It belongs to the same river landscape and is often visited on the same morning as the waterfall. When rainfall makes the Tumpak Sewu descent unsafe, JVTO's guides substitute an alternative such as Goa Tetes, or reschedule where possible. Expect wet rock and water underfoot there too, so the same wet-grip footwear applies."
     },
     {
-      "question": "What’s the trail length?",
-      "answer": "About 1.2 km one way."
+      "question": "Can you see Mount Semeru from Tumpak Sewu, and does Semeru's activity matter?",
+      "answer": "Yes: on a clear morning Mount Semeru appears directly behind the falls from the upper viewpoint, best around sunrise and early morning before cloud builds. Semeru is Java's highest and most active volcano, and the Glidik River that feeds Tumpak Sewu rises on its slopes, so the falls and the volcano belong to one landscape. Semeru's alert level is set by PVMBG (MAGMA Indonesia). For Tumpak Sewu, JVTO's documented daily watch is rainfall and canyon safety, and the guide decides on the day."
     },
     {
-      "question": "Is a guide necessary?",
-      "answer": "Strongly recommended for safety during descent and river crossings."
+      "question": "When is the best time to visit Tumpak Sewu Waterfall?",
+      "answer": "It depends on what you want. The dry season, May to October, gives the driest and safest trail for the canyon descent, and the flow stays impressive because mountain springs feed the river. January to April brings peak water volume, when the curtain of more than 120 falls is at its widest, but the trail is slippery and descents are cancelled more often. Whatever the month, go early: JVTO itineraries start the visit between about 06:30 and 07:30, for the best light and fewer people."
     },
     {
-      "question": "Are there other attractions nearby?",
-      "answer": "Yes, Goa Tetes Cave is a short 20-minute walk downstream."
+      "question": "What should I wear and bring to Tumpak Sewu?",
+      "answer": "Dress to get wet. Wear quick-dry clothes and wet-grip footwear, either water shoes or trekking shoes with excellent grip, and bring gloves for the rope sections, a waterproof bag for phones and cameras, a dry change of clothes, a poncho, drinking water and snacks. In the canyon it is about 18 to 25°C and humid with spray, and 22 to 30°C outside. Drones are possible with caution, because wind and mist affect their stability. Your guide checks footwear before the descent."
     },
     {
-      "question": "What should visitors wear?",
-      "answer": "Quick-dry clothes, gloves, water shoes, and waterproof bags."
+      "question": "Who can do the Tumpak Sewu canyon descent?",
+      "answer": "The Tumpak Sewu descent needs good to excellent fitness and a head for heights: you must be comfortable on steep, wet steps, a bamboo ladder and ropes, and with a river crossing, and you climb all of it back up. It is not recommended for people with mobility problems, a fear of heights or heart conditions. Everyone else, including children and older travellers, can enjoy the rim viewpoint, which is a short walk. State ages and any medical conditions when you enquire, so JVTO can plan the day."
     },
     {
-      "question": "Are drones allowed?",
-      "answer": "Yes, but with caution; wind and mist can interfere with stability."
+      "question": "How do I get to Tumpak Sewu from Surabaya?",
+      "answer": "Tumpak Sewu is about 3.5 to 4 hours by road from Surabaya and Juanda Airport, in a private vehicle with a dedicated driver on every JVTO tour. To reach the falls in the early morning, JVTO stays overnight near the waterfall in Lumajang or, on the longer circuits, drives in before dawn from Jember, about 3 hours away. From Tumpak Sewu the road on to the Bromo area takes about 3 to 4.5 hours. The From price per person is shown on each tour page."
     },
     {
-      "question": "What’s the symbolic meaning of Tumpak Sewu?",
-      "answer": "It represents humility — the natural flow of power returning to peace."
+      "question": "How do I get to Tumpak Sewu from Bali?",
+      "answer": "From Bali, JVTO reaches Tumpak Sewu overland as part of a one-way East Java circuit that ends in Surabaya. Day 1 crosses the Bali Strait on the Gilimanuk–Ketapang ferry, included, in a private vehicle with a dedicated driver. Kawah Ijen and Papuma Beach come first; the falls follow in the early morning after a pre-dawn drive from Jember, about 3 hours, and Bromo comes last. JVTO has no Bali day trip to Tumpak Sewu. The From price per person is shown on each tour page."
     },
     {
-      "question": "What’s the main risk?",
-      "answer": "Slippery terrain and sudden water surges during rain."
+      "question": "Can I combine Tumpak Sewu with Bromo and Ijen in one trip?",
+      "answer": "Yes. Every JVTO tour with Tumpak Sewu also includes Mount Bromo, and most add Kawah Ijen. The shortest is three days and two nights from Surabaya, Tumpak Sewu then the Bromo sunrise; the four-day trips add the Ijen night hike, with the health screening that every Ijen guest needs, and some add Papuma Beach or Malang. Because the falls are a morning visit and the Bromo sunrise is a pre-dawn start, JVTO puts a night in between, usually in the Bromo area, after a 3 to 4.5 hour drive."
+    },
+    {
+      "question": "Who operates JVTO's Tumpak Sewu trips?",
+      "answer": "JVTO's Tumpak Sewu trips are run by PT Java Volcano Rendezvous, a licensed tour operator based in Bondowoso, East Java, with business number NIB 1102230032918, the same number as its tourism registration (TDUP), and legal-entity decree AHU-0010187.AH.01.01.TAHUN 2023. Founder Bripka Agung Sambuko, who leads operations, is a serving Tourist Police (POLPAR) officer at Polres Bondowoso. At the falls the local site management provides the helmets, and local site guides assist JVTO's guide on the bamboo ladder."
+    },
+    {
+      "question": "Who guides JVTO guests at Tumpak Sewu?",
+      "answer": "JVTO's own published crew, each holding an HPWKI licence card (KTA), runs the Tumpak Sewu day, and local site guides assist on the bamboo-ladder section. Guide Rendi specialises in the Tumpak Sewu canyon descent, expedition coordination and first aid; Kiki in Tumpak Sewu routing and guest photography. Every JVTO guide gives the pre-hike safety briefing, sets the pace and decides on the day whether the canyon route is safe. Drivers named in guest reviews of Tumpak Sewu include Fredi, Yandi and Joyo."
+    },
+    {
+      "question": "Is a JVTO Tumpak Sewu tour private or shared?",
+      "answer": "Every JVTO Tumpak Sewu tour is private: your own vehicle, driver and English-speaking guide, with no shared groups and no strangers, so the timing and the decision to descend follow your group. The viewpoint, the stairs and the canyon are a public site that you share with other visitors and local guides. Packages are all-inclusive: private transport with fuel, tolls and parking, entrance fees, accommodation with breakfast on overnight packages, mineral water and a JVTO T-shirt."
+    },
+    {
+      "question": "Where can I read reviews of JVTO's Tumpak Sewu trips?",
+      "answer": "Read them on JVTO's Google Maps business profile, the only public rating JVTO quotes; scores from different platforms are never averaged together. JVTO's reviews page groups guest reviews by platform and theme, and every review has its own page, including those that describe the canyon itself and days when Tumpak Sewu replaced a closed volcano. Each crew profile shows the reviews that name that guide or driver, and a tour page shows a tour rating only when that tour has reviews of its own."
     }
   ],
   "pdpModule": {
@@ -995,5 +1223,197 @@
       "rain_dependent"
     ],
     "source": "owner pack jvto-unified-pack/data/destination-modules.json v1.0.0 (Google Drive 1ttlz3H9zJCxWG5UTP4H1h2OIE3daEnay), stored verbatim 2026-10-26"
+  },
+  "i18n": {
+    "id": {
+      "name": "Air Terjun Tumpak Sewu",
+      "answerFirst": "Tumpak Sewu adalah air terjun setengah lingkaran dengan ratusan aliran setinggi sekitar 120 m di perbatasan Lumajang–Malang, dialiri Sungai Glidik dari lereng Gunung Semeru, sekitar 3,5–4 jam dari Surabaya. Titik pandang di bibir ngarai sekitar 10 menit jalan kaki dari pintu masuk; turun ke dasar ngarai bersama pemandu sekitar 2 km dan 90 menit dengan langkah hati-hati, lewat sekitar 600 anak tangga, tangga bambu, dan penyeberangan sungai. Sediakan 2–3 jam di lokasi; musim kemarau Mei–Oktober.",
+      "meta_title_override": "Air Terjun Tumpak Sewu (120 m): Jalur, Tips & Cuaca | JVTO",
+      "meta_description_override": "Tur privat Tumpak Sewu: air terjun 120 m, titik pandang 10 menit, turun ngarai 2 km bersama pemandu. Tingkat kesulitan dan musim hujan dijelaskan JVTO.",
+      "answerBlocks": [
+        {
+          "id": "height",
+          "question": "Berapa tinggi Air Terjun Tumpak Sewu?",
+          "answer": "Air Terjun Tumpak Sewu jatuh setinggi sekitar 120 m: itulah tinggi air terjunnya sendiri, dari bibir ngarai sampai kolam di dasarnya. Lokasinya berada sekitar 500 m di atas permukaan laut, jadi angka ketinggian lokasi dan tinggi air terjun adalah dua ukuran yang berbeda. Air terjunnya membentuk tirai setengah lingkaran seperti tapal kuda dengan lebih dari 120 aliran terpisah yang mengalir di tebing vulkanik, sehingga dijuluki Niagara-nya Jawa. Turun dari bibir ngarai ke dasar menempuh beda tinggi sekitar 150 m.",
+          "body_md": "| Ukuran | Angka |\n|---|---|\n| Tinggi air terjun (jatuhan air) | sekitar 120 m |\n| Ketinggian lokasi di atas permukaan laut | sekitar 500 m |\n| Beda tinggi saat turun, dari bibir ngarai ke dasar | sekitar 150 m |\n| Jumlah aliran dalam tirai | lebih dari 120, paling lebar di musim hujan |\n\nRute jalan kaki yang terekam di AllTrails untuk area titik pandang berada di antara sekitar 510 dan 570 m di atas permukaan laut.",
+          "claimRefs": [],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "location",
+          "question": "Di mana letak Tumpak Sewu, dan apa arti namanya?",
+          "answer": "Tumpak Sewu, yang juga disebut Coban Sewu, berada di perbatasan Kabupaten Lumajang dan Kabupaten Malang, Jawa Timur, Indonesia, pada 8.227° S, 112.915° E. Air terjun ini dialiri Sungai Glidik, yang berhulu di lereng Gunung Semeru, gunung tertinggi dan paling aktif di Jawa, dan ngarainya terbentuk oleh erosi vulkanik Semeru. Dalam bahasa Jawa namanya berarti \"seribu air terjun\", merujuk pada ratusan aliran di tirainya. Jaraknya sekitar 3,5 sampai 4 jam lewat darat dari Surabaya.",
+          "body_md": "- **Makna setempat:** warga di sekitar air terjun menyebutnya \"Napas Semeru\", daya hidup gunung yang mengalir turun ke bumi; alirannya yang tak henti melambangkan pembaruan, kerendahan hati, dan siklus alam.\n- **Masyarakat:** Jawa dan Madura.\n- **Ritual:** lokasi ini tidak seritual Bromo; namanya mencerminkan penghargaan orang Jawa terhadap kelimpahan alam.",
+          "claimRefs": [],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "viewpoint-or-descent",
+          "question": "Bisakah melihat Tumpak Sewu dari atas tanpa turun ke ngarai?",
+          "answer": "Bisa. Titik pandang panorama di bibir ngarai sekitar 10 menit jalan kaki dari pintu masuk dan memperlihatkan seluruh tapal kuda air terjun, dengan Gunung Semeru di belakangnya pada pagi yang cerah; titik ini menjadi perhentian pertama setiap kunjungan JVTO dan menjadi pengalaman utuh bagi tamu yang memilih tidak turun. Turun ke dasar bersama pemandu bersifat pilihan dan jauh lebih berat: sekitar 2 km anak tangga, tangga bambu, dan penyeberangan sungai. Pemandu memutuskan pada hari itu apakah turun aman.",
+          "body_md": "| | Titik pandang bibir ngarai | Turun ke ngarai |\n|---|---|---|\n| Jalan kaki | sekitar 10 menit | sekitar 2 km, sekitar 90 menit turun dengan langkah hati-hati |\n| Tingkat usaha | mudah | sedang hingga berat |\n| Yang terlihat | seluruh tirai dari atas, Semeru di belakangnya | air terjun dari kolam, percikan, dan cahaya di celah ngarai |\n| Saat hujan lebat | ngarai tidak dimasuki | pemandu membatalkannya bila ngarai tidak aman |",
+          "claimRefs": [
+            "C1"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "canyon-descent",
+          "question": "Berapa lama dan seberat apa turun ke dasar Tumpak Sewu?",
+          "answer": "Jalur turun Tumpak Sewu sekitar 2 km dan memakan sekitar 90 menit dengan langkah hati-hati, setelah 10 menit berjalan ke titik pandang di bibir ngarai. Rutenya menuruni sekitar 600 anak tangga tak beraturan yang licin di beberapa bagian, bagian tangga bambu yang dibantu pemandu lokal, dan penyeberangan sungai setinggi lutut di musim kemarau dan bisa setinggi pinggang di musim hujan, sampai ke kolam lebar di dasar. JVTO menilainya sedang hingga berat dan menyediakan 2 sampai 3 jam di lokasi, termasuk naik kembali.",
+          "body_md": "Urutan rutenya:\n\n1. Titik pandang panorama di bibir ngarai: perhentian pertama dan tempat berfoto.\n2. Tangga menuju ngarai: sekitar 600 anak tangga tak beraturan.\n3. Bagian tangga bambu, dibantu pemandu lokal.\n4. Penyeberangan sungai.\n5. Dasar air terjun: kolam lebar, percikan air, dan cahaya dramatis di celah ngarai.\n\nJalan pulang memakai rute yang sama, menanjak. Halaman tur mencantumkan tingkat usaha sepanjang hari itu sebagai berat. Rencana lengkap di lokasi: [Logistik Tumpak Sewu](/travel-guide/tumpak-sewu-logistics).",
+          "claimRefs": [],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "is-tumpak-sewu-dangerous",
+          "question": "Apakah jalur Tumpak Sewu berbahaya atau licin?",
+          "answer": "Jalurnya licin, dan risikonya nyata. Jalur ngarai curam dan basah oleh percikan, dengan bagian tali dan pegangan di batu, dan hujan lebat bisa menaikkan air sungai dengan cepat serta membanjiri dasar ngarai. Risikonya adalah terpeleset dan jatuh, kelelahan fisik, dan arus air mendadak. Pemandu JVTO memberi pengarahan keselamatan, mengatur tempo, dan memutuskan pada hari itu apakah turun aman, serta membatalkannya bila curah hujan atau ketinggian air membuat ngarai tidak aman. Jangan pernah turun sendirian.",
+          "body_md": "| Risiko | Yang dilakukan JVTO |\n|---|---|\n| Anak tangga dan batu licin | Pemandu mendampingi saat turun; sarung tangan untuk bagian tali; alas kaki yang mencengkeram di permukaan basah |\n| Banjir bandang setelah hujan | Cuaca dipantau sebelum setiap kunjungan; turun dibatalkan bila kondisi tidak aman |\n| Ketinggian dan tangga | Pemandu lokal membantu di tangga bambu |\n| Cedera kepala karena batu jatuh | Helm disediakan pengelola lokasi Tumpak Sewu, bukan oleh JVTO |\n| Perangkat elektronik basah | Simpan ponsel dan kamera di tas tahan air |\n\nSeorang tamu dalam perjalanan Mei 2026 menceritakan dipandu melewati \"jalur licin, penyeberangan sungai, dan bagian memanjat\" ([ulasan](/why-jvto/reviews/95)).",
+          "claimRefs": [
+            "C1"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "rain-closure",
+          "question": "Apakah Tumpak Sewu buka saat musim hujan, dan bagaimana bila hujan?",
+          "answer": "Lokasinya tetap buka di musim hujan, November sampai April, tetapi turun ke ngarai bergantung pada hujan hari itu. Curah hujan mencapai 300 sampai 600 mm per bulan di musim hujan, alirannya paling deras, dan saat atau sesaat setelah hujan lebat dasar ngarai bisa banjir dengan cepat. Bila curah hujan atau kondisi air membuat ngarai tidak aman, pemandu JVTO membatalkan turun dan menggantinya dengan alternatif seperti Goa Tetes, atau menjadwalkan ulang bila memungkinkan.",
+          "body_md": "Curah hujan dan keselamatan ngarai di Tumpak Sewu termasuk kondisi yang dipantau JVTO untuk setiap pemesanan, bersama status Gunung Bromo dan penutupan Ijen. Bila suatu kegiatan utama tidak tersedia, JVTO menghubungi Anda lebih dulu, menjelaskan apa yang berubah, dan menawarkan alternatif; aturan tertulisnya ada di [Cuaca, status gunung api, dan penutupan](/travel-guide/weather-and-closures).",
+          "claimRefs": [
+            "C1",
+            "POL-BPC-11"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "goa-tetes",
+          "question": "Apa itu Goa Tetes, dan apa hubungannya dengan Tumpak Sewu?",
+          "answer": "Goa Tetes adalah sistem gua yang terhubung dengan ngarai Tumpak Sewu, sekitar 20 menit jalan kaki ke arah hilir dari air terjun; namanya diambil dari kata tetes. Gua ini bagian dari lanskap sungai yang sama dan sering dikunjungi pada pagi yang sama dengan air terjun. Bila curah hujan membuat turun ke Tumpak Sewu tidak aman, pemandu JVTO menggantinya dengan alternatif seperti Goa Tetes, atau menjadwalkan ulang bila memungkinkan. Bersiaplah dengan batu basah dan air di bawah kaki, jadi alas kaki yang sama berlaku.",
+          "body_md": "- **Jarak:** sekitar 20 menit jalan kaki ke hilir dari air terjun.\n- **Alas kaki:** sepatu air atau sepatu trekking yang mencengkeram di permukaan basah, seperti untuk ngarai.\n- **Keputusan di hari itu:** pemandu JVTO memutuskan bagian ngarai mana yang aman dimasuki.",
+          "claimRefs": [
+            "C1"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "semeru",
+          "question": "Apakah Gunung Semeru terlihat dari Tumpak Sewu, dan apakah aktivitas Semeru berpengaruh?",
+          "answer": "Ya: pada pagi yang cerah Gunung Semeru tampak tepat di belakang air terjun dari titik pandang atas, paling baik sekitar matahari terbit dan pagi hari sebelum awan menebal. Semeru adalah gunung tertinggi dan paling aktif di Jawa, dan Sungai Glidik yang mengaliri Tumpak Sewu berhulu di lerengnya, sehingga air terjun dan gunung itu satu lanskap. Tingkat aktivitas Semeru ditetapkan PVMBG (MAGMA Indonesia). Untuk Tumpak Sewu, pantauan harian JVTO yang terdokumentasi adalah curah hujan dan keselamatan ngarai, dan pemandu memutuskan pada hari itu.",
+          "body_md": "- **Jarak pandang:** awan dan kabut sering menutupi Semeru menjelang siang; jarak pandang di air terjun berkisar sekitar 1 sampai 5 km tergantung cuaca.\n- **Fotografi:** bingkai klasik, tirai air terjun dengan Semeru di belakangnya, diambil dari titik pandang bibir ngarai.\n- **Status:** umpan status yang diterbitkan JVTO mencakup Gunung Bromo dan Kawah Ijen; untuk Semeru, ikuti PVMBG / MAGMA Indonesia.",
+          "claimRefs": [
+            "C1"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "best-time",
+          "question": "Kapan waktu terbaik mengunjungi Air Terjun Tumpak Sewu?",
+          "answer": "Tergantung apa yang Anda cari. Musim kemarau, Mei sampai Oktober, memberi jalur paling kering dan paling aman untuk turun ke ngarai, dan alirannya tetap mengesankan karena sungainya juga diberi makan mata air pegunungan. Januari sampai April membawa volume air puncak, saat tirai lebih dari 120 air terjun paling lebar, tetapi jalurnya licin dan turun ke ngarai lebih sering dibatalkan. Bulan apa pun, datanglah pagi: rencana perjalanan JVTO memulai kunjungan antara sekitar pukul 06.30 dan 07.30, demi cahaya terbaik dan pengunjung yang lebih sedikit.",
+          "body_md": "| Musim | Bulan | Artinya di Tumpak Sewu |\n|---|---|---|\n| Kemarau | Mei sampai Oktober | Jalur lebih kering dan aman; hujan 50 sampai 200 mm per bulan |\n| Hujan | November sampai April | Aliran puncak dari Januari sampai April; hujan 300 sampai 600 mm per bulan dan risiko banjir bandang lebih tinggi |\n\nSelesaikan sebelum panas tengah hari, biasanya antara pukul 11.00 dan 13.00. Kondisi bulan demi bulan untuk setiap destinasi: [Waktu Terbaik Berkunjung](/travel-guide/best-time-to-visit).",
+          "claimRefs": [],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "what-to-wear",
+          "question": "Apa yang sebaiknya dipakai dan dibawa ke Tumpak Sewu?",
+          "answer": "Berpakaianlah untuk basah. Kenakan pakaian cepat kering dan alas kaki yang mencengkeram di permukaan basah, baik sepatu air maupun sepatu trekking dengan cengkeraman sangat baik, dan bawa sarung tangan untuk bagian tali, tas tahan air untuk ponsel dan kamera, pakaian ganti kering, jas hujan, air minum, dan camilan. Di dalam ngarai suhunya sekitar 18 sampai 25°C dan lembap oleh percikan, dan 22 sampai 30°C di luar. Drone boleh dengan hati-hati, karena angin dan kabut memengaruhi kestabilannya. Pemandu memeriksa alas kaki sebelum turun.",
+          "body_md": "| Bawa | Alasannya |\n|---|---|\n| Alas kaki yang mencengkeram di permukaan basah | Batu basah, tangga, dan penyeberangan sungai |\n| Sarung tangan | Bagian tali dan pegangan |\n| Tas tahan air | Percikan menjangkau seluruh dasar |\n| Pakaian kering dan jas hujan | Anda pasti basah, hujan atau tidak |\n| Air dan camilan | 2 sampai 3 jam di lokasi |\n\nDaftar perlengkapan lengkap untuk setiap destinasi: [Perlengkapan & Kebugaran](/travel-guide/packing-and-fitness).",
+          "claimRefs": [],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "who-can-descend",
+          "question": "Siapa saja yang bisa turun ke ngarai Tumpak Sewu?",
+          "answer": "Turun ke Tumpak Sewu membutuhkan kebugaran yang baik hingga sangat baik dan nyali terhadap ketinggian: Anda harus nyaman di anak tangga curam yang basah, tangga bambu, tali, dan penyeberangan sungai, lalu menanjak kembali semuanya. Kegiatan ini tidak disarankan bagi orang dengan keterbatasan gerak, takut ketinggian, atau gangguan jantung. Selebihnya, termasuk anak-anak dan lansia, bisa menikmati titik pandang di bibir ngarai yang hanya sebentar berjalan kaki. Sebutkan usia dan kondisi medis saat bertanya, agar JVTO bisa merencanakan harinya.",
+          "body_md": "- Pemandu memberi pengarahan keselamatan dan menilai kondisi fisik sebelum turun, dan bisa menghentikannya bagi siapa pun kapan saja.\n- Harapan kebugaran untuk setiap destinasi: [Perlengkapan & Kebugaran](/travel-guide/packing-and-fitness).",
+          "claimRefs": [
+            "C1"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "from-surabaya",
+          "question": "Bagaimana cara ke Tumpak Sewu dari Surabaya?",
+          "answer": "Tumpak Sewu sekitar 3,5 sampai 4 jam perjalanan darat dari Surabaya dan Bandara Juanda, dengan kendaraan privat dan pengemudi khusus di setiap tur JVTO. Agar tiba di air terjun pagi-pagi, JVTO menginap di dekat air terjun di Lumajang atau, pada rute yang lebih panjang, berangkat sebelum subuh dari Jember, sekitar 3 jam jauhnya. Dari Tumpak Sewu, jalan menuju kawasan Bromo memakan sekitar 3 sampai 4,5 jam. Harga mulai per orang tercantum di setiap halaman tur.",
+          "body_md": "Tur Tumpak Sewu dari Surabaya:\n\n- [3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya](/tours/from-surabaya/tumpak-sewu-bromo-3d2n)\n- [4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali](/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n)\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n)\n- [6 Day Ijen, Papuma Beach, Tumpak Sewu, Bromo & Malang City Discovery from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n)\n\nBandingkan di [Tur dari Surabaya](/tours/from-surabaya).",
+          "claimRefs": [
+            "C2",
+            "C3"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "from-bali",
+          "question": "Bagaimana cara ke Tumpak Sewu dari Bali?",
+          "answer": "Dari Bali, JVTO mencapai Tumpak Sewu lewat darat sebagai bagian dari rute satu arah keliling Jawa Timur yang berakhir di Surabaya. Hari 1 menyeberangi Selat Bali dengan kapal feri Gilimanuk–Ketapang, sudah termasuk, dengan kendaraan privat dan pengemudi khusus. Kawah Ijen dan Pantai Papuma lebih dulu; air terjun menyusul pada pagi hari setelah berangkat sebelum subuh dari Jember, sekitar 3 jam, dan Bromo menjadi yang terakhir. JVTO tidak punya tur sehari dari Bali ke Tumpak Sewu. Harga mulai per orang tercantum di setiap halaman tur.",
+          "body_md": "Tur Tumpak Sewu dari Bali:\n\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n)\n\nBila Anda ingin berakhir di Bali, [4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali](/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n) berjalan ke arah sebaliknya. Bandingkan semua pilihan dari Bali di [Tur dari Bali](/tours/from-bali).",
+          "claimRefs": [
+            "C2",
+            "C3"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "combos",
+          "question": "Apakah Tumpak Sewu bisa digabung dengan Bromo dan Ijen dalam satu perjalanan?",
+          "answer": "Bisa. Setiap tur JVTO yang memuat Tumpak Sewu juga memuat Gunung Bromo, dan sebagian besar menambahkan Kawah Ijen. Yang terpendek tiga hari dua malam dari Surabaya, Tumpak Sewu lalu sunrise Bromo; perjalanan empat hari menambahkan pendakian malam Ijen, dengan pemeriksaan kesehatan yang wajib bagi setiap tamu Ijen, dan sebagian menambahkan Pantai Papuma atau Malang. Karena air terjun adalah kunjungan pagi dan sunrise Bromo dimulai sebelum subuh, JVTO menyelipkan satu malam di antaranya, biasanya di kawasan Bromo, setelah perjalanan 3 sampai 4,5 jam.",
+          "body_md": "- **Tumpak Sewu + Bromo:** [3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya](/tours/from-surabaya/tumpak-sewu-bromo-3d2n)\n- **Tumpak Sewu + Bromo + Ijen:** perjalanan 4 hari dari Surabaya dan dari Bali yang tercantum pada dua jawaban di atas, ditambah rute 5 dan 6 hari dengan Pantai Papuma dan Malang.\n\nGambaran perhentian lainnya: [Gunung Bromo](/destinations/mount-bromo) dan [Kawah Ijen](/destinations/ijen-crater). Pemeriksaan Ijen sudah termasuk untuk setiap tamu: [Pemeriksaan Kesehatan Ijen](/travel-guide/ijen-health-screening).",
+          "claimRefs": [
+            "C2",
+            "C4"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "who-operates",
+          "question": "Siapa operator perjalanan Tumpak Sewu JVTO?",
+          "answer": "Perjalanan Tumpak Sewu JVTO dijalankan oleh PT Java Volcano Rendezvous, operator tur berizin yang berbasis di Bondowoso, Jawa Timur, dengan Nomor Induk Berusaha (NIB) 1102230032918, nomor yang sama dengan Tanda Daftar Usaha Pariwisata (TDUP)-nya, dan SK pengesahan badan hukum AHU-0010187.AH.01.01.TAHUN 2023. Pendiri Bripka Agung Sambuko, yang memimpin operasional, adalah anggota aktif Polisi Pariwisata (Polpar) Polres Bondowoso. Di air terjun, pengelola lokasi menyediakan helm, dan pemandu lokal membantu pemandu JVTO di tangga bambu.",
+          "body_md": "| Dokumen | Nomor | Penerbit |\n|---|---|---|\n| Nomor Induk Berusaha (NIB) | 1102230032918 | OSS, Kementerian Investasi/BKPM, 11 Februari 2023 |\n| Tanda Daftar Usaha Pariwisata (TDUP) | 1102230032918 | OSS, atas nama Bupati Bondowoso, 11 Februari 2023 |\n| SK pengesahan badan hukum | AHU-0010187.AH.01.01.TAHUN 2023 | Kementerian Hukum dan HAM |\n| Surat perintah Polisi Pariwisata | SPRIN/4954/XI/2020 (Polpar) | Polres Bondowoso, Kepolisian Negara Republik Indonesia |\n\nSetiap dokumen diterbitkan beserta hash SHA-256: [Verifikasi JVTO: legal](/verify-jvto/legal) dan [Verifikasi JVTO: polisi dan keselamatan](/verify-jvto/police-safety).",
+          "claimRefs": [
+            "nib",
+            "tdup",
+            "ahu-0010187",
+            "sprin-polpar",
+            "C1",
+            "C5"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "field-crew",
+          "question": "Siapa yang memandu tamu JVTO di Tumpak Sewu?",
+          "answer": "Kru JVTO sendiri yang dipublikasikan, masing-masing memegang Kartu Tanda Anggota (KTA) HPWKI, menjalankan hari di Tumpak Sewu, dan pemandu lokal membantu di bagian tangga bambu. Pemandu Rendi mendalami turun ke ngarai Tumpak Sewu, koordinasi ekspedisi, dan pertolongan pertama; Kiki mendalami rute Tumpak Sewu dan pengarahan foto tamu. Setiap pemandu JVTO memberi pengarahan keselamatan sebelum berjalan, mengatur tempo, dan memutuskan pada hari itu apakah rute ngarai aman. Pengemudi yang disebut dalam ulasan tamu tentang Tumpak Sewu antara lain Fredi, Yandi, dan Joyo.",
+          "body_md": "| Kru | Peran | KTA HPWKI | Keahlian |\n|---|---|---|---|\n| [Rendi](/why-jvto/our-team/rendi) | Pemandu | KTA-G-2024-002 | Turun ke ngarai Tumpak Sewu, keselamatan dan penyelamatan kawah, pertolongan pertama |\n| [Kiki](/why-jvto/our-team/kiki) | Pemandu | KTA-G-2024-008 | Rute Tumpak Sewu, pengarahan foto tamu |\n| [Fredi](/why-jvto/our-team/fredi) | Pengemudi | KTA-D-2024-005 | Perjalanan darat jarak jauh |\n| [Yandi](/why-jvto/our-team/yandi) | Pengemudi | KTA-D-2024-003 | Mengemudi ramah keluarga |\n| [Joyo](/why-jvto/our-team/joyo) | Pengemudi | KTA-D-2024-011 | Mengemudi defensif di pegunungan |\n\nSetiap profil menampilkan rute dan ulasan yang menyebut kru tersebut: [Tim Kami](/why-jvto/our-team).",
+          "claimRefs": [
+            "hpwki",
+            "C7"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "private-or-shared",
+          "question": "Apakah tur Tumpak Sewu JVTO privat atau gabungan?",
+          "answer": "Setiap tur Tumpak Sewu JVTO bersifat privat: kendaraan, pengemudi, dan pemandu berbahasa Inggris khusus untuk Anda, tanpa rombongan gabungan dan tanpa orang asing, sehingga waktu dan keputusan untuk turun mengikuti rombongan Anda. Titik pandang, tangga, dan ngarai adalah lokasi umum yang Anda bagi dengan pengunjung lain dan pemandu lokal. Paketnya sudah termasuk semua: transportasi privat dengan bensin, tol, dan parkir, tiket masuk, akomodasi dengan sarapan pada paket menginap, air mineral, dan kaus JVTO.",
+          "body_md": "Apa yang termasuk dan tidak termasuk tertulis di [Termasuk & Tidak Termasuk](/policy/inclusions-exclusions). JVTO sangat menyarankan asuransi perjalanan yang menanggung darurat medis, evakuasi, dan gangguan perjalanan: JVTO adalah operator tur berizin, bukan perusahaan asuransi.",
+          "claimRefs": [
+            "C2",
+            "C3"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        },
+        {
+          "id": "reviews",
+          "question": "Di mana saya bisa membaca ulasan perjalanan Tumpak Sewu JVTO?",
+          "answer": "Bacalah di profil bisnis Google Maps JVTO, satu-satunya rating publik yang dikutip JVTO; skor dari platform berbeda tidak pernah dirata-ratakan menjadi satu. Halaman ulasan JVTO mengelompokkan ulasan tamu menurut platform dan tema, dan setiap ulasan punya halamannya sendiri, termasuk ulasan yang menggambarkan ngarainya dan hari-hari ketika Tumpak Sewu menggantikan gunung api yang tutup. Setiap profil kru menampilkan ulasan yang menyebut pemandu atau pengemudi itu, dan halaman tur menampilkan rating tur hanya bila tur itu punya ulasannya sendiri.",
+          "body_md": "- [Ulasan, menurut platform dan tema](/why-jvto/reviews)\n- [JVTO di Google Maps](https://www.google.com/maps?cid=1266403973589689021)\n- Ngarai, langkah demi langkah: [ulasan 95](/why-jvto/reviews/95)\n- Tumpak Sewu sebagai pengganti saat Ijen tutup (Juli 2024): [ulasan 225](/why-jvto/reviews/225); dan saat kebakaran menutup Bromo (September 2026): [ulasan 343](/why-jvto/reviews/343)\n\nJumlah ulasan tidak diketik di halaman ini karena berubah pada setiap sinkronisasi; angka terkini ada di halaman ulasan.",
+          "claimRefs": [
+            "C6",
+            "C7"
+          ],
+          "lastSignificantChange": "2026-11-26"
+        }
+      ]
+    }
   }
 }
