@@ -88,6 +88,9 @@ not this repo.
 - **Read the latest handoff first.** At session start read the newest
   `state/handoff-*.md` before asking the owner anything about project state.
   It lists what is open, each item's exact status, and the commands that verify it.
+- **Then read `state/PRIORITIES.md`** — the canonical, ranked SEO/AI-visibility priority list (P0–P5, goals G1–G17,
+  owner-decision queue OD1–OD7, already-decided table; mirrored in `state/goals.json` `priorities[]`). Read it before
+  asking the owner anything about priorities.
 - **Look before you ask.** Before asking the owner, check whether the answer is in
   `state/goals.json`, `git log`, or can be verified with grep/curl. Ask only for a real
   owner preference, never for a fact that can be looked up.

@@ -108,22 +108,12 @@ async function cleanGeneratedOutputs() {
   }
 }
 
-// aggregateRating: emitted inline on the Organization node by
-// buildOrganizationNode() (scripts/lib/build-organization.mjs), which reads
-// review-platforms.json's Google Maps profile directly at render time. This
-// reverses the 2026-08-15 "never bake a rating into ekosistem" decision — that
-// decision was made because review-platforms.json was a one-time hand-copied
-// snapshot with no regeneration mechanism (4.91/203, drifted from every real
-// source). It now regenerates automatically on every daily Google-review sync
-// (sync-google-reviews.yml), and that sync's commit to review-platforms.json
-// triggers a full deploy-vps.yml run (which re-invokes this script) via its
-// normal push-to-main trigger — so there is no scenario where a stale rating
-// ships without also being the trigger for its own re-render. See
-// docs/superpowers/specs/2026-08-20-ekosistem-schema-rendering-consolidation-design.md
-// Bagian 1. organization.json itself still carries NO aggregateRating field —
-// the figure has exactly one source (review-platforms.json), read fresh on
-// every render, never duplicated into organization.json where it could drift
-// again. checkNoZeroRatings (validate-schema.mjs) remains the enforcement net.
+// aggregateRating is NOT emitted on the Organization node (decision `org-rating-removed`,
+// owner 2026-11-26). Google's review-snippet policy makes a rating on Organization /
+// LocalBusiness ineligible when the business controls the reviews, and forbids ratings
+// aggregated from other websites. The Google Maps figure stays visible as text on the
+// pages; per-tour ratings come only from that tour's own reviews. validate-schema.mjs
+// checkNoOrganizationRating enforces this on the output side.
 
 // One field, one place: meta.description is the page's description. source.seo only OVERRIDES it
 // (a different search-result wording); when seo.description is absent it is derived here, so the

@@ -148,6 +148,23 @@ export function checkNoDuplicateSingletons(graph, route) {
 }
 
 /**
+ * Decision `org-rating-removed` (2026-11-26): no aggregateRating on an Organization,
+ * LocalBusiness or TravelAgency node. Google's review-snippet policy treats it as
+ * self-serving and forbids ratings aggregated from other websites.
+ */
+const ORG_TYPES = new Set(["Organization", "LocalBusiness", "TravelAgency"]);
+export function checkNoOrganizationRating(graph, route) {
+  const violations = [];
+  for (const node of graph["@graph"] ?? []) {
+    const types = [].concat(node["@type"] ?? []);
+    if (node.aggregateRating && types.some((t) => ORG_TYPES.has(t))) {
+      violations.push(`${route}: aggregateRating on ${types.join("+")} ${node["@id"] ?? ""} (decision org-rating-removed)`);
+    }
+  }
+  return violations;
+}
+
+/**
  * Also walks nested `node.review?.reviewRating` (a Review node embedded inside a
  * Product, e.g. the 217 review-detail pages), not just top-level
  * `node.aggregateRating` — a zero/malformed nested rating (e.g. a sync defaulting
@@ -294,6 +311,7 @@ async function main() {
       ...checkNoMissingIds(graph, route),
       ...checkNoDuplicateSingletons(graph, route),
       ...checkNoZeroRatings(graph, route),
+      ...checkNoOrganizationRating(graph, route),
       ...checkDanglingReferences(graph, route, registryIds),
       ...checkOrganizationIdentity(graph, route),
       ...checkTouristTripConfidence(source, route)

@@ -1,6 +1,6 @@
 # web-authoring-drift-round7: review permalink title and breadcrumb templates still typed in jvto-web
 
-Status: DIKERJAKAN (2026-11-25, LIVE: ekosistem 93a4bb87, web e311052f, smoke 271/271)
+Status: SELESAI 2026-11-25, LIVE (ekosistem 93a4bb87, web e311052f, smoke 271/271)
 Found: 2026-11-25, round6 inventory (BreadcrumbList baseline of all 341 live routes)
 Repo: both
 

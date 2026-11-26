@@ -709,13 +709,12 @@ def convert_contract_to_ttd_product(
     if product_features:
         product_obj["product_features"] = product_features
 
-    # Rating: Jika aggregateRating di kontrak bernilai 0, gunakan SSOT review-platforms.json ("Google Maps")
+    # Rating: hanya dari ulasan tour itu sendiri (aggregateRating di kontrak). Tidak ada
+    # fallback ke rating Google Maps organisasi (keputusan org-rating-removed, 2026-11-26):
+    # rating organisasi pada produk adalah rating gabungan yang tidak tentang produk itu.
     contract_rating = contract.get("aggregateRating") or {}
     r_val = float(contract_rating.get("ratingValue") or 0)
     r_cnt = int(contract_rating.get("reviewCount") or 0)
-    if (r_val <= 0 or r_cnt <= 0) and google_rating:
-        r_val = float(google_rating.get("rating") or 0)
-        r_cnt = int(google_rating.get("reviewCount") or 0)
 
     if r_cnt > 0 and 1.0 <= r_val <= 5.0:
         product_obj["rating"] = {

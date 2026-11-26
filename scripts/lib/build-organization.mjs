@@ -44,19 +44,6 @@ export function buildAggregateRating(profiles) {
   };
 }
 
-async function loadReviewProfiles(root) {
-  try {
-    const raw = await readFile(path.join(root, REVIEW_PLATFORMS_PATH), "utf8");
-    const data = JSON.parse(raw);
-    return Array.isArray(data.profiles) ? data.profiles : [];
-  } catch {
-    // Missing/unreachable/malformed file — mirrors the "ekosistem unreachable" contract
-    // from the design spec's Error handling section: this route still renders, just
-    // without the rating. Every other Organization field must still build normally.
-    return [];
-  }
-}
-
 // The identifier's propertyID is the acronym printed on the document. Display names lead
 // with the English name and carry the acronym in brackets ("Business Identification Number
 // (NIB)"), so take the bracketed all-caps token; names that already lead with the acronym
@@ -236,7 +223,6 @@ export async function buildOrganizationNode(root, route) {
   const data = JSON.parse(raw);
   const registry = await loadExternalEntities(root);
   const credentialsByKey = await loadCredentialsByKey(root);
-  const aggregateRating = buildAggregateRating(await loadReviewProfiles(root));
   const peopleEdges = await buildPeopleEdges(root);
 
   const node = {
@@ -268,7 +254,6 @@ export async function buildOrganizationNode(root, route) {
           },
         }
       : {}),
-    ...(aggregateRating ? { aggregateRating } : {}),
     ...(data.sameAs?.length ? { sameAs: data.sameAs } : {}),
     ...(data.award?.length ? { award: data.award } : {}),
     ...(data.memberOf?.length

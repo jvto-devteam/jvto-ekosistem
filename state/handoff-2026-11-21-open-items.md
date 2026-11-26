@@ -1,5 +1,7 @@
 # Butir terbuka sesudah sesi audit IA dan A1 (diukur ulang 2026-11-21)
 
+> **2026-11-26:** butir SEO/visibilitas AI yang masih terbuka di sini dipindah ke `state/PRIORITIES.md`: E8 (feed Google Things to Do, menunggu pemilik) dan P3/D1 (akses Search Console `sc-domain`, kini OD2). W4 dan W8 sudah SELESAI. Butir lain tetap berlaku dari berkas ini.
+
 Menggantikan `state/handoff-2026-11-20-session-weaknesses.md` sebagai daftar kerja. File lama tetap sebagai riwayat; jangan dikerjakan dari sana.
 
 Aturan isi: hanya butir yang masih terbuka. Tiap butir diukur ulang hari ini pada `jvto-ekosistem origin/main e83663e6` dan `jvto-web origin/live de2b7355` (`de2b7355` = pembaruan status vulkanik otomatis di atas `161858d3`, tidak menyentuh kode). Label: **[terukur]** = perintah dijalankan dan hasilnya dilihat hari ini; **[dugaan]** = belum dijalankan. Tidak ada butir baru di luar yang ditemukan sesi ini.

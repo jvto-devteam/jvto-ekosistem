@@ -1,8 +1,9 @@
 {
-  "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker.",
-  "updated": "2026-11-20",
+  "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker. priorities[] mirrors the ranked P0-P5 table of state/PRIORITIES.md (added 2026-11-26); change both in one commit.",
+  "updated": "2026-11-26",
   "baseline": {
     "measuredAt": "2026-08-27",
+    "staleness": "Marked 2026-11-26: measured over 295 sitemap routes; the route index now holds 339 routes (5-experience-engine/manifests/route-output-index.json). Historical; re-measure before quoting.",
     "tool": "jvto-web/scripts/audit-answer-structure.py",
     "note": "Median density per page type over all 295 live sitemap routes, and how many pages of each type carry three or more numbers in their first 120 words. The auditor does not strip <header> (on most routes here that element is the page hero) and does not treat low fact density on crew pages as a defect (those pages are built from verbatim guest reviews). Aggregation is MEDIAN, not mean — a later baseline taken with mean-of-pages would read ~0.1 higher on several types and would not be comparable to this one.",
     "reproducible": "Yes, as of this measurement. The tool advertised a plain run as 'fetch + measure' but had no fetch step at all and died with FileNotFoundError on any machine that had not populated .answer-audit/html some other way; whatever produced the 2026-08-24 numbers was never committed. The fetch was added on 2026-08-27 and reads the live sitemap, so the set measured is the set published.",
@@ -48,6 +49,167 @@
   "policies": {
     "contentSignal": "search=yes,ai-train=yes,use=reference"
   },
+  "priorities": [
+    {
+      "id": "P0-AI-BASELINE",
+      "rank": 0,
+      "title": "Re-run the 30-prompt AI baseline (>=3 runs, ID/SG/US), window 2026-11-20 to 2026-12-18",
+      "goals": [
+        "G4"
+      ],
+      "status": "todo",
+      "verify": "A dated result file <=2026-12-18 in state/ai-visibility/, per hostname",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P0-LASTMOD",
+      "rank": 0,
+      "title": "Sitemap lastmod of 24 URLs from significant source change, not request time; visible date on pillars; Report datePublished from PVMBG",
+      "goals": [
+        "G2",
+        "G3"
+      ],
+      "status": "todo",
+      "verify": "Live sitemap sweep: 0 lastmod within 1 hour of fetch time; 5/5 pillars visible date = JSON-LD = lastmod",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P0-SEO-BASELINE",
+      "rank": 0,
+      "title": "Store the production SEO before-baseline (GSC 90 days, >=50 impressions)",
+      "goals": [
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12",
+        "G13"
+      ],
+      "status": "todo",
+      "verify": "state/seo-baseline/2026-11-26.json exists before any merge",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P1-IJEN-ANSWERS",
+      "rank": 1,
+      "title": "Ijen answer blocks for 8 themes, question subheadings, Who operates this trip block",
+      "goals": [
+        "G6",
+        "G7"
+      ],
+      "status": "todo",
+      "verify": "npm run check:single-home green; live curl contains every passage",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P1-GRAPH-IDS",
+      "rank": 1,
+      "title": "@id graph fixes: ItemList uses #tour, tour days reference #attraction, duplicate Person on /verify-jvto",
+      "goals": [],
+      "status": "todo",
+      "verify": "R1 green on sweep",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P1-BBKSDA-HOME",
+      "rank": 1,
+      "title": "One home for bbksda ijen / health certificate: blog becomes a field narrative linking health-screening (no 301)",
+      "goals": [
+        "G12",
+        "G13"
+      ],
+      "status": "todo",
+      "verify": "GSC 90 days: <=4 URLs on bbksda ijen",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P1-3D2N-TWINS",
+      "rank": 1,
+      "title": "Differentiate the 3D2N twins by title/lead in route order (not a merge; text needs owner approval, OD7)",
+      "goals": [
+        "G13"
+      ],
+      "status": "todo",
+      "verify": "Translated queries move to one PDP",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P2-PRICE-REVIEWS",
+      "rank": 2,
+      "title": "From price and per-platform review count visible on pillars via {TOKEN}, never combined across platforms",
+      "goals": [
+        "G10"
+      ],
+      "status": "todo",
+      "verify": "Live parity",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P2-CREW-FIELD",
+      "rank": 2,
+      "title": "Crew field passage and original photos with creator on three pillars; replace the 2019 Ijen og:image",
+      "goals": [
+        "G7",
+        "G8",
+        "G9"
+      ],
+      "status": "todo",
+      "verify": "Visible in DOM, creator = #person",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P2-REVIEW-LINKS",
+      "rank": 2,
+      "title": "Link review permalinks from PDPs and crew profiles (permalinks stay indexed)",
+      "goals": [],
+      "status": "todo",
+      "verify": "Each permalink has >=1 inbound link from <main>",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P3-CORROBORATION",
+      "rank": 3,
+      "title": "Corroboration ledger and its pairing on /verify-jvto",
+      "goals": [
+        "G15"
+      ],
+      "status": "todo",
+      "verify": "Each credential has >=1 independent confirmation or a null slot",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P3-PURCHASE-RECON",
+      "rank": 3,
+      "title": "Reconcile purchases Ads/GA4/Booking ID/Xendit (P0-C of the GTTD guide 23-Nov)",
+      "goals": [
+        "G17"
+      ],
+      "status": "todo",
+      "verify": "Difference <=10%",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P4-BROMO-TUMPAK",
+      "rank": 4,
+      "title": "Bromo and Tumpak Sewu pillars, 8 themes each",
+      "goals": [
+        "G6"
+      ],
+      "status": "todo",
+      "verify": "As P1-IJEN-ANSWERS",
+      "source": "state/PRIORITIES.md"
+    },
+    {
+      "id": "P5-CWV",
+      "rank": 5,
+      "title": "Homepage TBT, Core Web Vitals",
+      "goals": [],
+      "status": "todo",
+      "verify": "Lab TBT <=600 ms",
+      "source": "state/PRIORITIES.md"
+    }
+  ],
   "decisions": [
     {
       "id": "reviews-section-kept-as-live",
@@ -425,6 +587,30 @@
       "decision": "The first price shown on every tour surface (hero, sticky bar, opening booking card, listing card, meta description, hub \"From\", {PRICE_FROM}, llms.txt, Merchant feed) is the per-person price of the 2-pax tier, labelled \"(2 travelers)\". Pax choice and per-pax tier logic do not change (selector and validation keep minPaxOperational). JSON-LD AggregateOffer.lowPrice and all tiers stay honest (cheapest tier). Replaces the 2026-09-20 decision that the hero/booking-card gap was intentional.",
       "why": "Owner, 2026-10-25: \"harga tampilan di awal adalah untuk 2 pax, bukan 1 pax; pilihan dan logika berdasarkan pax tetap sama\".",
       "note": "Recorded here 2026-11-21: until then it lived only in owner memory (project_decision_tour_price_tiering_intentional), the header of scripts/test/tour-hub-display-price.test.mjs and a comment in jvto-web src/lib/ecosystemContent/tourPackageDetail.ts. One helper: jvto-web src/lib/pricing/tourPrice.ts (displayPrice). scripts/verify-live-parity.mjs looks for the 2-pax price. Effect measured in jvto-web STATUS.yaml TOUR_FAMILY_AUDIT_2026_10_25."
+    },
+    {
+      "id": "org-rating-removed",
+      "date": "2026-11-26",
+      "decision": "No aggregateRating on any Organization / LocalBusiness / TravelAgency node, on every route, and no organisation-rating fallback on products in the Google Things to Do feed. The Google Maps rating stays visible as text; per-tour aggregateRating still comes only from that tour's own reviews (per-tour-aggregate-rating). Enforced by validate-schema.mjs checkNoOrganizationRating.",
+      "why": "Owner, 2026-11-26, plan approval in session: \"bongkar, jangan pertahankan bangunan lama; ikuti contoh mekanikal Seek Sophie\"; answers: OD1 yes, 301 konsolidasi yes, locale /id/ now, copy ditulis dari ekosistem, push per fase. Google review-snippet policy: self-serving reviews on Organization/LocalBusiness are ineligible and ratings aggregated from other websites are forbidden."
+    },
+    {
+      "id": "consolidation-301-allowed",
+      "date": "2026-11-26",
+      "decision": "301 redirects are allowed to consolidate a duplicate answer page into its one home (e.g. a blog post that restates a travel-guide or destination pillar). The unique content of the redirected page is moved into the home first. Replaces the jvto-web \"no new 301s\" rule for this purpose only; review permalinks still stay indexed (review-permalinks-stay-indexed).",
+      "why": "Owner, 2026-11-26, plan approval in session: \"bongkar, jangan pertahankan bangunan lama; ikuti contoh mekanikal Seek Sophie\"; answers: OD1 yes, 301 konsolidasi yes, locale /id/ now, copy ditulis dari ekosistem, push per fase."
+    },
+    {
+      "id": "id-locale-now",
+      "date": "2026-11-26",
+      "decision": "An Indonesian (/id/) locale with reciprocal hreflang is built now (supersedes PRIORITIES OD4 'defer to stage 2'): first the three destination pillars, /travel-guide/ijen-health-screening and the two tour hubs. Text is authored in ekosistem in the same source (i18n.id), never machine-translated raw.",
+      "why": "Owner, 2026-11-26, plan approval in session: \"bongkar, jangan pertahankan bangunan lama; ikuti contoh mekanikal Seek Sophie\"; answers: OD1 yes, 301 konsolidasi yes, locale /id/ now, copy ditulis dari ekosistem, push per fase. Seek Sophie ranks 'mount bromo' through its /id/ guide."
+    },
+    {
+      "id": "copy-authored-in-ekosistem",
+      "date": "2026-11-26",
+      "decision": "Question-form H2s, answer blocks, pillar copy and the 3D2N twin texts are written directly in ekosistem sources and shipped without per-sentence owner approval. Locked facts still bind (no PT incorporation year, Google Maps-only public rating, mandatory Ijen health screening with no validity window, SE.1658 vs SE.35). Web keeps rendering only (web-renders-never-authors).",
+      "why": "Owner, 2026-11-26, plan approval in session: \"bongkar, jangan pertahankan bangunan lama; ikuti contoh mekanikal Seek Sophie\"; answers: OD1 yes, 301 konsolidasi yes, locale /id/ now, copy ditulis dari ekosistem, push per fase."
     }
   ],
   "backlog": [

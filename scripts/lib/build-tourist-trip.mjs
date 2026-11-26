@@ -78,16 +78,25 @@ function buildDayNode(dayItem, pageUrl, destinationSlugs) {
     arrivalTime,
     itinerary: {
       "@type": "ItemList",
-      itemListElement: activities.map((act, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "TouristAttraction",
-          name: act.name,
-          description: act.description,
-          ...optionalUrl(getDestinationUrl(act.location || act.name || "", destinationSlugs)),
-        },
-      })),
+      itemListElement: activities.map((act, index) => {
+        const destUrl = getDestinationUrl(act.location || act.name || "", destinationSlugs);
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "TouristAttraction",
+            name: act.name,
+            description: act.description,
+            ...optionalUrl(destUrl),
+            // Joins the day's stop to the destination pillar's own entity (P1-GRAPH-IDS).
+            // Carries @type + url so it is a cross-page node, not a bare in-page reference
+            // (validate-schema's dangling-reference check, same rule as jvto-web resolveGlobalEntityNodes).
+            ...(destUrl
+              ? { containedInPlace: { "@type": "TouristAttraction", "@id": `${destUrl}#attraction`, url: destUrl } }
+              : {}),
+          },
+        };
+      }),
     },
     provider: { "@id": ORG_ID },
     partOfTrip: { "@id": `${pageUrl}#tour` },

@@ -4,6 +4,8 @@ Plan: `C:\Users\JAVA VOLCANO\.claude\plans\sebelum-kita-meklanjutkan-aku-wobbly-
 
 ## Status
 
+> **Koreksi 2026-11-26 [terukur]:** "Not pushed" di bawah tidak berlaku lagi untuk web: `c4c30e4c` adalah leluhur HEAD jvto-web (`git merge-base --is-ancestor c4c30e4c HEAD` = benar), jadi WS1–5 sudah tayang di web. Commit ekosistem `ee0e5977` tidak bisa diresolusi di clone ini (dangkal); keluaran publik registri bukti/klaim yang dibuatnya sudah diizinkan `/api/file` (`scripts/test/server-file-access.test.mjs`). Prioritas lanjutan: `state/PRIORITIES.md`.
+
 Workstreams 1–5 are done locally and merged into `codex/eeat-ymyl-evidence-amplification`: ekosistem ee0e5977, web c4c30e4c. **Not pushed.** The next step is Tahap 6, the release, which needs owner sign-off. The steps are in `docs/release/rollback-eeat.md`.
 
 | Piece | Branch merged | Result |
