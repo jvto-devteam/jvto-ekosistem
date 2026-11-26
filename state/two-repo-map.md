@@ -16,7 +16,7 @@ Dibuat 2026-11-21 dari inventaris terukur (ls/grep terbatas). Tujuan: sesi baru 
 ## 3. Di mana sesuatu berada
 | Kebutuhan | Tempat |
 |---|---|
-| Keputusan pemilik | `state/goals.json` -> `decisions[]` (sekitar 50); keputusan tahun pendirian: `trust-claims.json` `_comment` (DEC-002, 2026-09-22) + field `legal_incorporation_year: null`, dan `organization-identity/organization.json` `foundingDate` 2015 (era merek). Bukan klaim C8; C8 = "Partners as Context" (dikoreksi 2026-11-21, diukur) |
+| Keputusan pemilik | `state/goals.json` -> `decisions[]` (sekitar 50); keputusan tahun pendirian: `trust-claims.json` → klaim `C8` ("Partners as Context") → `decisions[]` → `DEC-002` (`final_value.legal_incorporation_year: null`, dibaca `scripts/test/trust-claims-integrity.test.mjs:89-95`; `_comment` hanya mencatat riwayatnya), dan `organization-identity/organization.json` `foundingDate` 2015 (era merek). Dikoreksi 2026-11-26 (diukur): pernyataan 2026-11-21 "bukan klaim C8" salah. Prioritas SEO/AI: `state/PRIORITIES.md` (cermin `goals.json` `priorities[]`) |
 | Item terbuka web | `D:/jvto-web/STATUS.yaml` (`npm run status:list`) |
 | Aturan web yang menang bila bentrok | `D:/jvto-web/.claude/rules/GLOBAL-CONSTRAINTS.md` |
 | Daftar kerja konten aktif | handoff terbaru bertopik konten (saat ditulis: `state/handoff-2026-11-21-open-items.md`) |

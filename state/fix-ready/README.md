@@ -8,14 +8,14 @@ Aturan (keputusan pemilik 2026-10-23 dan 2026-11-19, diwujudkan 2026-11-21): **t
 | B. Siapkan, jalankan di sesi berikutnya | benar dan terukur, tapi perlu gerbang (push ke `main`/`live`, dependency, workflow) atau terlalu besar untuk giliran ini | tulis `state/fix-ready/<id>.md` memakai templat di bawah, siap dijalankan satu persetujuan |
 | C. Ke pemilik | keputusan bisnis, hukum, redaksi pihak ketiga, atau data pribadi | satu pertanyaan, dengan rekomendasi, alasan awam, dan risiko; sebut syarat A mana yang gagal |
 
-Dilarang: temuan hanya masuk daftar tanpa jalur. Hook awal sesi (`two-repo-status.mjs`) menampilkan semua berkas ber-`Status: SIAP`; sesi berikutnya mengerjakannya lebih dulu.
+Dilarang: temuan hanya masuk daftar tanpa jalur. Hook awal sesi (`two-repo-status.mjs`) menampilkan semua berkas yang baris `Status:`-nya berisi SIAP; sesi berikutnya mengerjakannya lebih dulu.
 
 ## Templat (salin ke `state/fix-ready/<id-singkat>.md`)
 
 ```
 # <id-singkat>: <satu kalimat apa yang salah>
 
-Status: SIAP            (SIAP | DIKERJAKAN | SELESAI | KE-PEMILIK)
+Status: <SIAP | DIKERJAKAN | SELESAI | KE-PEMILIK>   (tulis satu kata; baris templat ini sengaja diawali "<" agar hook tidak mendaftar README sebagai pekerjaan siap)
 Ditemukan: YYYY-MM-DD, sesi <ringkas>
 Repo: ekosistem | web | keduanya
 

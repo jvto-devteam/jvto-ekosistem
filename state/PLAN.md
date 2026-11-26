@@ -1,5 +1,7 @@
 # PLAN: ekosistem satu-satunya penulis, web juru tampil
 
+> **ARSIP (ditandai 2026-11-26).** Bukan daftar kerja lagi: sesi 2–5 sudah terlampaui (`tina-retired`, penghapusan fallback web 2026-10-23, `llm-wiki-link-cut`). Urutan tindak lanjut audit IA = keputusan `single-execution-order-2026-11-20` (`state/goals.json`); prioritas SEO/visibilitas AI = `state/PRIORITIES.md` (cermin `goals.json` `priorities[]`). Isi di bawah disimpan sebagai riwayat arsitektur.
+
 Versi 1 · 2026-10-12. Menggantikan `roadmap-2026-10-11-rapikan-website.md` dan empat handoff yang sudah tertelan (riwayat ada di git). Asal: rencana induk yang disetujui pemilik 2026-10-12 (`C:/Users/JAVA VOLCANO/.claude/plans/pahami-disini-aku-itu-clever-avalanche.md`, di luar repo; dokumen ini cukup berdiri sendiri). Keputusan tetap ada di `state/goals.json`.
 
 Label: [terukur] dijalankan dan dilihat; [terbaca] dari kode; [estimasi] belum diukur.
