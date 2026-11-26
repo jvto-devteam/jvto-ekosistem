@@ -169,8 +169,11 @@ jobs:
           // 51 since 2026-08-21: /trust was retired (owner decision). It restated
           // /verify-jvto's claims and evidence on a second surface that had to be
           // kept in sync, and had gone 84 days without an inbound link.
-          if (contentRoutes.length !== 51) {
-            throw new Error(`Expected 51 live-aligned CMS routes, got ${contentRoutes.length}`);
+          // 49 since 2026-11-26: the two 2026-06-11 Ijen blog posts were consolidated
+          // into /travel-guide/ijen-health-screening and /destinations/ijen-crater
+          // (decision consolidation-301-allowed; redirects in state/redirects-2026-11-26.json).
+          if (contentRoutes.length !== 49) {
+            throw new Error(`Expected 49 live-aligned CMS routes, got ${contentRoutes.length}`);
           }
 
           const reviews = JSON.parse(

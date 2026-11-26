@@ -9,7 +9,8 @@
  *      health does not claim a medical review it never had.
  *   4. Every bare @id on `Article` (author, reviewedBy, about, mentions) is one jvto-web also defines
  *      (GLOBAL_ENTITY_IDS), so nothing dangles after PageJsonLdCombined strips `orgNode.hasCredential`.
- *   5. The Kawah Ijen guide carries all 7 dated incident reports as citations.
+ *   (The Kawah Ijen guide post, which carried the dated incident reports, was consolidated into
+ *   /travel-guide/ijen-health-screening on 2026-11-26; travel-guide-eeat-schema.test.mjs now holds that check.)
  */
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
@@ -73,7 +74,9 @@ for (const file of sourceFiles) {
     assert.ok(cit.publisher?.name, `${source.route}: citation ${cit.url} needs a named publisher`);
   }
 }
-assert.ok(checked >= 3, `expected at least the 3 published blog posts, checked ${checked}`);
+// Two posts (the Ijen medical-checkup post and the Kawah Ijen guide) were consolidated into their homes on
+// 2026-11-26 (decision consolidation-301-allowed); one published post remains.
+assert.ok(checked >= 1, `expected at least the 1 published blog post, checked ${checked}`);
 
 // Crew size typed into a post must match the published roster (a stale "14" once shipped this way).
 {
@@ -92,15 +95,5 @@ assert.ok(checked >= 3, `expected at least the 3 published blog posts, checked $
     }
   }
 }
-
-// 5. The Kawah Ijen guide carries every dated incident report, and its evidence images
-const guide = (await readJson("5-experience-engine/json-ld/pages/blog__2026-06-11-kawah-ijen-guide.schema-output.json")).json_ld["@graph"].find(
-  (n) => n["@id"] === "https://javavolcano-touroperator.com/blog/2026-06-11-kawah-ijen-guide#webpage"
-);
-const incidents = (await readJson("1-knowledge-and-evidence-core/destination-knowledge/ijen-incidents.json")).cases;
-// (the guide also cites the hashed documents it talks about; those are DigitalDocuments, not incident reports)
-const reports = (guide.citation ?? []).filter((c) => c["@type"] !== "DigitalDocument");
-assert.equal(reports.length, incidents.length, `kawah-ijen-guide must cite all ${incidents.length} incident reports, got ${reports.length}`);
-assert.ok((guide.associatedMedia?.length ?? 0) >= 2, "kawah-ijen-guide must carry its evidence images");
 
 console.log("blog-eeat-schema.test.mjs: all assertions passed");

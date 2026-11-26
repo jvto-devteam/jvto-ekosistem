@@ -61,7 +61,7 @@ assert.deepEqual(bad, [], `Ijen guest-descent or pre-gate blue-fire wording:\n${
 // Tumpak Sewu legitimately uses "90 minutes" and "Moderate to Hard".
 const IJEN_ONLY = [
   "1-knowledge-and-evidence-core/destination-knowledge/ijen-crater.content.json",
-  "1-knowledge-and-evidence-core/blog/kawah-ijen-guide.source.json",
+  "1-knowledge-and-evidence-core/travel-guide/ijen-health-screening.source.json",
   "1-knowledge-and-evidence-core/travel-guide/rijik-monthly-closure.source.json",
   "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-2d1n.product-contract.json",
 ];

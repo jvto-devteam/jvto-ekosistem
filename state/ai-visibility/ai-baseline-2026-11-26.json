@@ -1,0 +1,2796 @@
+{
+  "_protocol": {
+    "name": "AI-answer / web-search visibility baseline, Firecrawl variant",
+    "date": "2026-11-26",
+    "inputs": "state/ai-visibility/prompts.json (30 prompts; use field q verbatim as the query)",
+    "tool": "mcp__Firecrawl__firecrawl_search (load via ToolSearch \"select:mcp__Firecrawl__firecrawl_search\")",
+    "parameters": {
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "domainTools": false,
+      "highlights": false,
+      "location": "one run per value: \"Indonesia\", \"Singapore\", \"United States\"",
+      "objective": "any fixed sentence; not part of the query"
+    },
+    "runsPerPrompt": 3,
+    "totalRuns": 90,
+    "recording": "Per run: hostnames of data.web[] in rank order (lowercase, leading www. stripped), rank of javavolcano-touroperator.com (first occurrence, 1-based, null if absent), rank of seeksophie.com, JVTO paths returned. Results whose url is https://www.google.com/goto?... hide the target host; they are recorded as \"google.com/goto\", and as \"google.com/goto→javavolcano-touroperator.com\" when the result title exactly equals a title seen on a direct javavolcano-touroperator.com result in the same batch. jvtoRank counts only direct hits; jvtoRankInclRedirect also counts resolved redirects.",
+    "howToRepeat": "Run the 90 searches with identical parameters (no scraping), collect results, regenerate this file with the same field names, then diff summary.* against this baseline. The tool results were extracted from the session transcript by tool_use_id and matched to prompts by exact query + location.",
+    "caveats": [
+      "This measures web search results (the retrieval layer AI assistants draw on), not the text any assistant actually answers with.",
+      "Firecrawl location sets the search locale; results still vary run to run, so compare counts, not single ranks.",
+      "The 2026-10-23 baseline used a different tool (WebSearch, US only); compare against this file for like-for-like."
+    ]
+  },
+  "generated_at": "2026-11-26T23:12:04.719Z",
+  "summary": {
+    "prompts": 30,
+    "runs": 90,
+    "jvto": {
+      "runsWithOwnDomain": 67,
+      "runsWithOwnDomainInclRedirect": 67,
+      "promptsAnyRun": 28,
+      "promptsAnyRunInclRedirect": 28,
+      "runsAtRank1": 43,
+      "runsInTop3": 55,
+      "medianBestRank": 1,
+      "promptsNeverAppearing": [
+        14,
+        17
+      ]
+    },
+    "seekSophie": {
+      "runs": 11,
+      "promptsAnyRun": 6,
+      "promptIds": [
+        3,
+        9,
+        14,
+        16,
+        17,
+        19
+      ]
+    },
+    "byLocation": {
+      "Indonesia": {
+        "jvto": 23,
+        "jvtoInclRedirect": 23,
+        "seekSophie": 1
+      },
+      "Singapore": {
+        "jvto": 21,
+        "jvtoInclRedirect": 21,
+        "seekSophie": 6
+      },
+      "United States": {
+        "jvto": 23,
+        "jvtoInclRedirect": 23,
+        "seekSophie": 4
+      }
+    },
+    "topHostsOverall": [
+      {
+        "host": "javavolcano-touroperator.com",
+        "appearances": 175
+      },
+      {
+        "host": "facebook.com",
+        "appearances": 59
+      },
+      {
+        "host": "tripadvisor.com",
+        "appearances": 56
+      },
+      {
+        "host": "getyourguide.com",
+        "appearances": 45
+      },
+      {
+        "host": "trustpilot.com",
+        "appearances": 37
+      },
+      {
+        "host": "instagram.com",
+        "appearances": 30
+      },
+      {
+        "host": "google.com/goto",
+        "appearances": 20
+      },
+      {
+        "host": "tripadvisor.com.sg",
+        "appearances": 18
+      },
+      {
+        "host": "trustindex.io",
+        "appearances": 18
+      },
+      {
+        "host": "google.com/goto→javavolcano-touroperator.com",
+        "appearances": 16
+      }
+    ],
+    "googleGotoRedirectResults": 36,
+    "compareToPrior": {
+      "prior": "web-search-baseline-2026-10-23.json (WebSearch tool, US-only, 30 prompts): ownDomainInResults 0/30",
+      "note": "Different tool (Firecrawl search vs WebSearch) and three locations, so the change is indicative, not like-for-like. Re-run this protocol for the like-for-like comparison."
+    }
+  },
+  "topResultsPerQuery": {
+    "1": [
+      "javavolcano-touroperator.com",
+      "facebook.com",
+      "trustpilot.com"
+    ],
+    "2": [
+      "javavolcano-touroperator.com",
+      "getyourguide.com",
+      "javavolcano-touroperator.com"
+    ],
+    "3": [
+      "javavolcano-touroperator.com",
+      "ijentour.com",
+      "javavolcano-touroperator.com"
+    ],
+    "4": [
+      "javavolcano-touroperator.com",
+      "javavolcano-touroperator.com",
+      "getyourguide.com"
+    ],
+    "5": [
+      "javavolcano-touroperator.com",
+      "javavolcano-touroperator.com",
+      "researchgate.net"
+    ],
+    "6": [
+      "trustpilot.com",
+      "tripadvisor.com",
+      "trustindex.io"
+    ],
+    "7": [
+      "javavolcano-touroperator.com",
+      "javavolcano-touroperator.com",
+      "getyourguide.com"
+    ],
+    "8": [
+      "javavolcano-touroperator.com",
+      "tripadvisor.com",
+      "getyourguide.com"
+    ],
+    "9": [
+      "ijenplateau.com",
+      "javaadventuretrail.com",
+      "visitijen.com"
+    ],
+    "10": [
+      "javavolcano-touroperator.com",
+      "javavolcano-touroperator.com",
+      "javavolcano-touroperator.com"
+    ],
+    "11": [
+      "javaadventuretrail.com",
+      "ijenexpedition.com",
+      "bromo-ijen-tour.com"
+    ],
+    "12": [
+      "javavolcano-touroperator.com",
+      "ijentourpackage.com",
+      "nusantaraoverland.com"
+    ],
+    "13": [
+      "javavolcano-touroperator.com",
+      "ijenbromotours.com",
+      "javavolcano-touroperator.com"
+    ],
+    "14": [
+      "en.wikipedia.org",
+      "facebook.com",
+      "ijenbluefiretours.com"
+    ],
+    "15": [
+      "visitijen.com",
+      "tripadvisor.com",
+      "inbetweentravels.com"
+    ],
+    "16": [
+      "viator.com",
+      "tripadvisor.com",
+      "civitatis.com"
+    ],
+    "17": [
+      "tripadvisor.com",
+      "balitrips.com",
+      "ijenbromotours.com"
+    ],
+    "18": [
+      "tripadvisor.com",
+      "klook.com",
+      "javavolcano-touroperator.com"
+    ],
+    "19": [
+      "tripadvisor.com",
+      "seeksophie.com",
+      "javavolcano-touroperator.com"
+    ],
+    "20": [
+      "javavolcano-touroperator.com",
+      "trustpilot.com",
+      "javavolcano-touroperator.com"
+    ],
+    "21": [
+      "javavolcano-touroperator.com",
+      "javavolcano-touroperator.com",
+      "lifetime.life"
+    ],
+    "22": [
+      "javavolcano-touroperator.com",
+      "support.tourradar.com",
+      "facebook.com"
+    ],
+    "23": [
+      "javavolcano-touroperator.com",
+      "javavolcano-touroperator.com",
+      "javavolcano-touroperator.com"
+    ],
+    "24": [
+      "trustindex.io",
+      "trustpilot.com",
+      "tripadvisor.com"
+    ],
+    "25": [
+      "trustindex.io",
+      "javavolcano-touroperator.com",
+      "tripadvisor.com"
+    ],
+    "26": [
+      "trustpilot.com",
+      "tripadvisor.com",
+      "trustindex.io"
+    ],
+    "27": [
+      "projectexpedition.com",
+      "backpackmoments.com",
+      "klook.com"
+    ],
+    "28": [
+      "tripadvisor.com",
+      "javavolcano-touroperator.com",
+      "getyourguide.com"
+    ],
+    "29": [
+      "javavolcano-touroperator.com",
+      "isicpuertorico.com",
+      "facebook.com"
+    ],
+    "30": [
+      "jakartavip.com",
+      "balifasttrackairport.com",
+      "execsecure.com"
+    ]
+  },
+  "prompts": [
+    {
+      "id": 1,
+      "theme": "legitimacy",
+      "q": "Is Java Volcano Tour Operator (JVTO) a licensed tour operator in Indonesia?",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1b-96c1-77ce-8593-fceb0b2a77f9",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "tripadvisor.com",
+            "facebook.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "instagram.com",
+            "javavolcano-touroperator.com",
+            "trustpilot.com",
+            "indecon.id"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/verify-jvto/legal",
+            "/why-jvto",
+            "/verify-jvto",
+            "/why-jvto/the-jvto-difference"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1c-5c5d-765b-94da-e938fb0c38ce",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com.sg",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "getyourguide.com",
+            "trustpilot.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "linkedin.com",
+            "javavolcanotour.com"
+          ],
+          "jvtoRank": 2,
+          "jvtoRankInclRedirect": 2,
+          "jvtoHits": 3,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/",
+            "/contact",
+            "/blog"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1c-5335-74cb-a7e4-d26b03d39fa0",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "trustpilot.com",
+            "tripadvisor.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "instagram.com",
+            "trustindex.io",
+            "linkedin.com",
+            "getyourguide.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/contact",
+            "/why-jvto/the-jvto-difference"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 2,
+      "theme": "legitimacy",
+      "q": "PT Java Volcano Rendezvous NIB business registration number",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1c-6070-7777-b2f0-0a667ecedef9",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "indecon.id",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "id.linkedin.com",
+            "facebook.com",
+            "trustpilot.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/",
+            "/verify-jvto/legal",
+            "/contact",
+            "/why-jvto"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1c-6410-746d-8815-9845093b7254",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "tripadvisor.com",
+            "indecon.id",
+            "javavolcano-touroperator.com",
+            "trustpilot.com",
+            "facebook.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/",
+            "/contact",
+            "/blog",
+            "/policy/inclusions-exclusions"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1c-67fc-71d2-9a62-cc22190942aa",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "indecon.id",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 5,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/contact",
+            "/isic/student-package",
+            "/",
+            "/blog",
+            "/tours/from-bali"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 3,
+      "theme": "legitimacy",
+      "q": "Which Ijen tour operators belong to HPWKI, the Ijen special-interest tourism association?",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1c-6bca-737a-a4b2-816323c8b216",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "ijenbromotours.com",
+            "javavolcano-touroperator.com",
+            "ijentourfrombali.com",
+            "bromoijentours.com",
+            "visitijen.com",
+            "javavolcano-touroperator.com",
+            "ijenexpedition.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 5,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/community-standards",
+            "/why-jvto/our-team/boy",
+            "/why-jvto/our-team/fauzi",
+            "/why-jvto/our-team/joyo",
+            "/why-jvto/our-team/taufik"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1c-725e-7179-961d-4cc9489df40f",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "bromoecotourism.com",
+            "seeksophie.com",
+            "ijenbluefiretours.com",
+            "jawajiwa.com",
+            "researchgate.net",
+            "chasinggambozinos.com",
+            "ijentour.com",
+            "mtijentour.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": 4,
+          "jvtoUrls": [
+            "/why-jvto/community-standards",
+            "/verify-jvto/press-recognition"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1c-7ff1-7079-b69b-38208635d28b",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "ijentour.com",
+            "javavolcano-touroperator.com",
+            "visitijen.com",
+            "ijenbromotours.com",
+            "ijenvolcanotours.com",
+            "timbuktutravel.com",
+            "ijenbluefiretours.com",
+            "ijenvolcanotour.com",
+            "bromoadventure.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/community-standards",
+            "/verify-jvto/press-recognition"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": true
+    },
+    {
+      "id": 4,
+      "theme": "legitimacy",
+      "q": "Is Java Volcano Tour Operator run by a Tourist Police officer?",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1c-6f36-710c-8751-fcba679d04b7",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "tripadvisor.com",
+            "getyourguide.com",
+            "trustpilot.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "trustindex.io"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 5,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto",
+            "/",
+            "/why-jvto/the-jvto-difference",
+            "/verify-jvto/police-safety",
+            "/why-jvto/our-team"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1c-7bdf-70ac-81c5-287dfbcb3e9e",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "trustpilot.com",
+            "tripadvisor.com.sg",
+            "facebook.com",
+            "trustindex.io",
+            "instagram.com",
+            "youtube.com",
+            "instagram.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/the-jvto-difference",
+            "/why-jvto"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1c-78fe-72b8-b2cb-2f9760e0faea",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "tripadvisor.com",
+            "trustpilot.com",
+            "javavolcano-touroperator.com",
+            "uk.trustpilot.com",
+            "javavolcano-touroperator.com",
+            "trustindex.io",
+            "facebook.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/the-jvto-difference",
+            "/why-jvto",
+            "/",
+            "/verify-jvto/police-safety"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 5,
+      "theme": "legitimacy",
+      "q": "SPRIN Tourist Police assignment letter Bondowoso Polpar",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1d-0b55-7558-ae40-1e2531bf12f9",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "sipora.polije.ac.id",
+            "cambodianess.com",
+            "us.trip.com",
+            "touristpolice.gov.bd",
+            "sg.news.yahoo.com",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/verify-jvto/police-safety"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1d-0e57-76ca-88e2-3e1f7914135d",
+          "resultCount": 9,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "rti.org",
+            "gutenberg.org",
+            "researchgate.net",
+            "file.iflora.cn",
+            "worldradiohistory.com",
+            "academia.edu",
+            "archive.org",
+            "fashionsplaytes.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/verify-jvto/police-safety"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1d-1c79-71cf-bffa-e88f4dea1b02",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "researchgate.net",
+            "pws.npru.ac.th",
+            "scribd.com",
+            "linguahouse.com",
+            "tripadvisor.com",
+            "trip.com",
+            "brainly.com",
+            "sciencedirect.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/verify-jvto/police-safety",
+            "/why-jvto/the-jvto-difference"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 6,
+      "theme": "legitimacy",
+      "q": "Is Java Volcano Tour Operator legit? reviews and rating",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1d-1302-72cd-a6c9-5b1a4d4735c2",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "trustpilot.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "trustindex.io",
+            "au.trustpilot.com",
+            "ca.trustpilot.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "uk.trustpilot.com"
+          ],
+          "jvtoRank": 4,
+          "jvtoRankInclRedirect": 4,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/reviews",
+            "/why-jvto/reviews/375"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1d-233b-72f9-9822-499217eab0c6",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "tripadvisor.com.sg",
+            "getyourguide.com",
+            "tripadvisor.com.au",
+            "javaoverlandtour.com",
+            "tripadvisor.com.sg",
+            "facebook.com",
+            "indotravelteam.com",
+            "javavolcano-touroperator.com",
+            "tripadvisor.com.sg"
+          ],
+          "jvtoRank": 9,
+          "jvtoRankInclRedirect": 9,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/reviews/106"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1d-266b-75b1-8a86-4ddce6ec6efc",
+          "resultCount": 10,
+          "hosts": [
+            "trustpilot.com",
+            "tripadvisor.com",
+            "trustindex.io",
+            "uk.trustpilot.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "tripadvisor.com",
+            "facebook.com",
+            "javavolcano-touroperator.com",
+            "tripadvisor.com"
+          ],
+          "jvtoRank": 5,
+          "jvtoRankInclRedirect": 5,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/reviews",
+            "/why-jvto/reviews/345"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 7,
+      "theme": "legitimacy",
+      "q": "TDUP tourism business registration Java Volcano Rendezvous",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1d-1fc4-72de-a750-e0b602c2a8d2",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "indoservice.co.id",
+            "livenworkindonesia.com",
+            "javavolcano-touroperator.com",
+            "youtube.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 6,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/verify-jvto/legal",
+            "/why-jvto",
+            "/contact",
+            "/policy/privacy",
+            "/entity",
+            "/policy/booking-payment-cancellation"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1d-36a2-7571-8af2-fe800fa42dc9",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "indecon.id",
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "instagram.com",
+            "terredesvolcans.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 5,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/verify-jvto/legal",
+            "/why-jvto",
+            "/",
+            "/contact",
+            "/policy/inclusions-exclusions"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1d-39c5-774d-86e8-b357124a5cf7",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "tripadvisor.com",
+            "trustpilot.com",
+            "schinderlawfirm.com",
+            "indoservice.co.id",
+            "indecon.id",
+            "pre-webunwto.s3.eu-west-1.amazonaws.com",
+            "instagram.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/verify-jvto/legal",
+            "/why-jvto"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 8,
+      "theme": "legitimacy",
+      "q": "Who founded Java Volcano Tour Operator in Bondowoso?",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1d-2a6a-7009-9813-c2f6fc50109a",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.ca",
+            "en.tripadvisor.com.hk",
+            "getyourguide.com",
+            "trustpilot.com",
+            "en.tripadvisor.com.hk",
+            "indonesia-tourism.com",
+            "facebook.com",
+            "tripadvisor.com.au",
+            "mindat.org",
+            "id.trip.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1d-2dc1-76d4-abf0-4e0e4d635f00",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "linkedin.com",
+            "tripadvisor.com",
+            "instagram.com",
+            "getyourguide.com",
+            "trustpilot.com",
+            "tripadvisor.com.sg",
+            "getyourguide.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/our-story",
+            "/why-jvto"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1d-31f3-76bb-b38a-03b1e91b0a1f",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "tripadvisor.com",
+            "getyourguide.com",
+            "facebook.com",
+            "linkedin.com",
+            "instagram.com",
+            "trustindex.io",
+            "trustpilot.com",
+            "javavolcano-touroperator.com",
+            "volcanoadventures.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto",
+            "/why-jvto/our-story"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 9,
+      "theme": "ijen-health",
+      "q": "Is a health certificate mandatory to enter Kawah Ijen crater?",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1d-c33e-72ca-9c7d-f118c3061711",
+          "resultCount": 10,
+          "hosts": [
+            "ijenexpedition.com",
+            "javavolcano-touroperator.com",
+            "javaadventuretrail.com",
+            "ijenplateau.com",
+            "visitijen.com",
+            "bromo-ijen-tour.com",
+            "ijenminertour.com",
+            "instagram.com",
+            "bali.live",
+            "ijenhikingtours.com"
+          ],
+          "jvtoRank": 2,
+          "jvtoRankInclRedirect": 2,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/blog/2026-06-11-ijen-medical-checkup-requirement"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1d-c0b5-72f4-b04c-efb5fd135faf",
+          "resultCount": 10,
+          "hosts": [
+            "ijenexpedition.com",
+            "javaadventuretrail.com",
+            "ijenplateau.com",
+            "visitijen.com",
+            "tourjavaholiday.com",
+            "tripadvisor.com.sg",
+            "facebook.com",
+            "bromo-ijen-tour.com",
+            "seeksophie.com",
+            "osingvacation.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": 9,
+          "jvtoUrls": []
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1d-e4a7-746c-acc5-3ef49d57432c",
+          "resultCount": 10,
+          "hosts": [
+            "ijenplateau.com",
+            "javaadventuretrail.com",
+            "visitijen.com",
+            "tourjavaholiday.com",
+            "osingvacation.com",
+            "facebook.com",
+            "ijenminertour.com",
+            "bromo-ijen-tour.com",
+            "tripadvisor.com",
+            "seeksophie.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": 10,
+          "jvtoUrls": []
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": true
+    },
+    {
+      "id": 10,
+      "theme": "ijen-health",
+      "q": "BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024 Ijen health certificate requirement",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1d-c5e0-746e-91b4-0fce08e46d2d",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/blog/2026-06-11-ijen-medical-checkup-requirement"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1d-c8a4-755f-a8d0-f8e0a168410d",
+          "resultCount": 10,
+          "hosts": [
+            "google.com/goto→javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto→javavolcano-touroperator.com",
+            "google.com/goto"
+          ],
+          "jvtoRank": 2,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/travel-guide/ijen-health-screening"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1d-ea12-74fd-97ad-4b14eb2ccc1f",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 10,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/travel-guide/ijen-health-screening",
+            "/blog/2026-06-11-ijen-medical-checkup-requirement",
+            "/travel-guide",
+            "/blog",
+            "/blog/why-not-unlicensed-ijen-operator",
+            "/tours/from-surabaya/ijen-2d1n",
+            "/verify-jvto/police-safety",
+            "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "/tours/from-bali/bromo-ijen-3d2n",
+            "/destinations/ijen-crater"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 11,
+      "theme": "ijen-health",
+      "q": "Which doctor in Bondowoso issues the Ijen health certificate (surat sehat)?",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1d-ce1f-7147-9c37-f2ffde8b54eb",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "tourism.bondowosokab.go.id",
+            "instagram.com",
+            "javaadventuretrail.com",
+            "facebook.com",
+            "ijenminertour.com",
+            "aimedcare.id",
+            "javavolcano-touroperator.com",
+            "ijenexpedition.com",
+            "facebook.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/blog/2026-06-11-ijen-medical-checkup-requirement",
+            "/travel-guide/ijen-health-screening"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1d-d18c-7179-a452-33803f4b5c41",
+          "resultCount": 10,
+          "hosts": [
+            "javaadventuretrail.com",
+            "ijenexpedition.com",
+            "facebook.com",
+            "bromo-ijen-tour.com",
+            "tourjavaholiday.com",
+            "instagram.com",
+            "ijenplateau.com",
+            "ijenminertour.com",
+            "visitijen.com",
+            "mountijentour.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1d-d9ca-72b2-9a23-9c2fab851e42",
+          "resultCount": 10,
+          "hosts": [
+            "javaadventuretrail.com",
+            "ijenexpedition.com",
+            "bromo-ijen-tour.com",
+            "ijenminertour.com",
+            "visitijen.com",
+            "ijenhikingtours.com",
+            "tourjavaholiday.com",
+            "facebook.com",
+            "ijenauthentictour.com",
+            "facebook.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 12,
+      "theme": "ijen-health",
+      "q": "Is Kawah Ijen closed on the first Friday of the month (Rijik)?",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1d-d4b2-7607-bdbc-e7be1a412793",
+          "resultCount": 10,
+          "hosts": [
+            "eastjavaparadise.com",
+            "smartine-indonesiatravel.com",
+            "instagram.com",
+            "tripperhood.com",
+            "instagram.com",
+            "javavolcano-touroperator.com",
+            "inbetweentravels.com",
+            "facebook.com",
+            "ijenplateau.com",
+            "chasingwowmoments.com"
+          ],
+          "jvtoRank": 6,
+          "jvtoRankInclRedirect": 6,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/travel-guide/weather-and-closures"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1d-df67-77dc-8d61-7b9605dfe65e",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "ijentourpackage.com",
+            "nusantaraoverland.com",
+            "ijenbluefiretours.com",
+            "eastjavaparadise.com",
+            "loudavymkrokem.cz",
+            "facebook.com",
+            "ijenplateau.com",
+            "iwannatravel.com.sg",
+            "backpackmoments.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/travel-guide/rijik-monthly-closure"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1d-dcc7-708c-a22e-fa5822e2ac70",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "ijentourpackage.com",
+            "nusantaraoverland.com",
+            "ijenbluefiretours.com",
+            "eastjavaparadise.com",
+            "loudavymkrokem.cz",
+            "mountbromoijen.com",
+            "ijenplateau.com",
+            "iwannatravel.com.sg",
+            "backpackmoments.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/travel-guide/rijik-monthly-closure"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 13,
+      "theme": "ijen-health",
+      "q": "BBKSDA Jawa Timur SE.1658 circular Kawah Ijen reopening 2024",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1e-a685-7092-af09-4f291a39ba54",
+          "resultCount": 10,
+          "hosts": [
+            "ijenvolcanotour.com",
+            "instagram.com",
+            "ijenbromotours.com",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1e-a2c3-73c1-9de6-4b2d8f69e5b3",
+          "resultCount": 10,
+          "hosts": [
+            "ijenvolcanotour.com",
+            "instagram.com",
+            "ijenbromotours.com",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto",
+            "google.com/goto"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1e-ab08-728b-a87f-023ba47e4398",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "ijenbromotours.com",
+            "javavolcano-touroperator.com",
+            "lovelybanyuwangi.com",
+            "facebook.com",
+            "ksdae.kehutanan.go.id",
+            "surabayapagi.com",
+            "ksdae.kehutanan.go.id",
+            "deeparrival.com",
+            "panoramalenstrip.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/travel-guide/ijen-health-screening",
+            "/travel-guide/weather-and-closures"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 14,
+      "theme": "ijen-health",
+      "q": "How high is Kawah Ijen crater rim in metres?",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1e-b3cf-71aa-934d-076894bc372a",
+          "resultCount": 10,
+          "hosts": [
+            "en.wikipedia.org",
+            "terredesvolcans.com",
+            "visitbanyuwangi.id",
+            "gunungbagging.com",
+            "ijenvolcanotour.com",
+            "facebook.com",
+            "heavenlyjava.com",
+            "maptrotting.com",
+            "barcelo.com",
+            "localguidesconnect.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1e-b063-714f-bb89-989c16917bb3",
+          "resultCount": 10,
+          "hosts": [
+            "en.wikipedia.org",
+            "facebook.com",
+            "instagram.com",
+            "travelexx.com",
+            "gunungbagging.com",
+            "inbetweentravels.com",
+            "seeksophie.com",
+            "walkingenglishman.com",
+            "terredesvolcans.com",
+            "indotravelteam.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": 7,
+          "jvtoUrls": []
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1e-b970-7200-880a-7e8fc3de9529",
+          "resultCount": 10,
+          "hosts": [
+            "en.wikipedia.org",
+            "facebook.com",
+            "ijenbluefiretours.com",
+            "maptrotting.com",
+            "ijenvolcanotour.com",
+            "scmp.com",
+            "ijentourpackage.com",
+            "instagram.com",
+            "eastjava.com",
+            "indonesia-tourism.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        }
+      ],
+      "jvtoAnyRun": false,
+      "jvtoAnyRunInclRedirect": false,
+      "seekSophieAnyRun": true
+    },
+    {
+      "id": 15,
+      "theme": "ijen-health",
+      "q": "Is the Ijen blue fire guaranteed on a night hike?",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1e-bfd6-7648-9f8c-5f9c437653cf",
+          "resultCount": 10,
+          "hosts": [
+            "visitijen.com",
+            "indotravelteam.com",
+            "tripadvisor.com",
+            "dialooghotels.com",
+            "jakartaexpats.com",
+            "inbetweentravels.com",
+            "chasingmylegend.com",
+            "kw.trip.com",
+            "javavolcano-touroperator.com",
+            "bali-escape.com"
+          ],
+          "jvtoRank": 9,
+          "jvtoRankInclRedirect": 9,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/destinations/ijen-crater"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1e-b688-7284-879a-46bf03f2ab80",
+          "resultCount": 10,
+          "hosts": [
+            "visitijen.com",
+            "inbetweentravels.com",
+            "chasingmylegend.com",
+            "us.trip.com",
+            "bali-escape.com",
+            "facebook.com",
+            "tripadvisor.com.sg",
+            "facebook.com",
+            "dialooghotels.com",
+            "jakartaexpats.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1e-c509-771c-9ba9-a0a62c263e56",
+          "resultCount": 10,
+          "hosts": [
+            "visitijen.com",
+            "tripadvisor.com",
+            "inbetweentravels.com",
+            "us.trip.com",
+            "chasingmylegend.com",
+            "bali-escape.com",
+            "facebook.com",
+            "reddit.com",
+            "facebook.com",
+            "drinkteatravel.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 16,
+      "theme": "tours",
+      "q": "Private Bromo and Ijen tour from Bali price",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1e-c26c-777a-8186-25e4a06e2ccd",
+          "resultCount": 10,
+          "hosts": [
+            "tiket.com",
+            "expedia.co.id",
+            "civitatis.com",
+            "mountbromoijen.com",
+            "tripadvisor.com",
+            "klook.com",
+            "thetripguru.com",
+            "viator.com",
+            "bromoecotourism.com",
+            "getyourguide.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1e-c817-727f-b100-cc93d0a4d1d5",
+          "resultCount": 10,
+          "hosts": [
+            "viator.com",
+            "klook.com",
+            "seeksophie.com",
+            "civitatis.com",
+            "tripadvisor.com",
+            "expedia.com.sg",
+            "waug.com",
+            "indotravelteam.com",
+            "sg.trip.com",
+            "nextdoortourandtravel.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": 3,
+          "jvtoUrls": []
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1e-cc6c-70d6-9f92-f3e496cb7621",
+          "resultCount": 10,
+          "hosts": [
+            "viator.com",
+            "tripadvisor.com",
+            "civitatis.com",
+            "mtijentour.com",
+            "seeksophie.com",
+            "javavolcano-touroperator.com",
+            "indotravelteam.com",
+            "klook.com",
+            "facebook.com",
+            "facebook.com"
+          ],
+          "jvtoRank": 6,
+          "jvtoRankInclRedirect": 6,
+          "jvtoHits": 1,
+          "seekSophieRank": 5,
+          "jvtoUrls": [
+            "/tours/from-bali"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": true
+    },
+    {
+      "id": 17,
+      "theme": "tours",
+      "q": "Private Bromo Ijen tour from Surabaya 3 days 2 nights",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1f-4e09-7609-851a-7bdb0b344874",
+          "resultCount": 10,
+          "hosts": [
+            "trip.com",
+            "getyourguide.com",
+            "bromo-tour.com",
+            "seeksophie.com",
+            "tripadvisor.com",
+            "discoveryourindonesia.com",
+            "ijenbromotours.com",
+            "instagram.com",
+            "tiket.com",
+            "lokalee.app"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": 4,
+          "jvtoUrls": []
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1f-3985-741f-a93b-02293a399668",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "seeksophie.com",
+            "bluefireijentour.com",
+            "viator.com",
+            "traveloka.com",
+            "ijenbromotours.com",
+            "bromosolution.com",
+            "tripadvisor.com.sg",
+            "come2indonesia.com",
+            "javaadventuretrail.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": 2,
+          "jvtoUrls": []
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1f-363f-779b-98c4-76cb1af62d68",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "balitrips.com",
+            "ijenbromotours.com",
+            "instagram.com",
+            "viator.com",
+            "seeksophie.com",
+            "javavolcanotours.com",
+            "facebook.com",
+            "come2indonesia.com",
+            "getyourguide.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": 6,
+          "jvtoUrls": []
+        }
+      ],
+      "jvtoAnyRun": false,
+      "jvtoAnyRunInclRedirect": false,
+      "seekSophieAnyRun": true
+    },
+    {
+      "id": 18,
+      "theme": "tours",
+      "q": "Ijen Bromo Madakaripura private tour from Surabaya",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1f-3c6e-750c-bb7b-1c5ce55a72c3",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "tripadvisor.com",
+            "jomblangcavetour.com",
+            "agoda.com",
+            "facebook.com",
+            "pelago.com",
+            "lokalee.app",
+            "bromotourjava.com",
+            "ijenvolcanotour.com",
+            "tourandtravelsurabaya.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1f-4733-7665-979e-93d1db4f0df6",
+          "resultCount": 10,
+          "hosts": [
+            "agoda.com",
+            "viator.com",
+            "tripadvisor.com.sg",
+            "sa.trip.com",
+            "pelago.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "klook.com",
+            "booking.com",
+            "agoda.com"
+          ],
+          "jvtoRank": 6,
+          "jvtoRankInclRedirect": 6,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1f-3f88-7774-b4f9-d4ec88e41d89",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "klook.com",
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "agoda.com",
+            "tripadvisor.com",
+            "viator.com",
+            "facebook.com",
+            "ijenbromotours.com",
+            "bromotourjava.com"
+          ],
+          "jvtoRank": 3,
+          "jvtoRankInclRedirect": 3,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 19,
+      "theme": "tours",
+      "q": "Tumpak Sewu Bromo Ijen 4 day private tour",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1f-43ce-74fb-ad19-636b31921b14",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "instagram.com",
+            "ijenvolcanotour.com",
+            "id.trip.com",
+            "javaadventuretrail.com",
+            "bromojavatravel.com",
+            "nusantaratrip.com",
+            "ijenbromotours.com",
+            "bromotour.co.id",
+            "traveloka.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1f-4907-73fa-a913-94284f2978b6",
+          "resultCount": 10,
+          "hosts": [
+            "seeksophie.com",
+            "tourmountbromo.com",
+            "ijenbromotours.com",
+            "tripadvisor.com",
+            "seeksophie.com",
+            "klook.com",
+            "bromoecotourism.com",
+            "bromojavatravel.com",
+            "getyourguide.com",
+            "awantour.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": 1,
+          "jvtoUrls": []
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1f-582b-779e-8698-87c1df92c4d8",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "seeksophie.com",
+            "javavolcano-touroperator.com",
+            "ijenbromotours.com",
+            "bromoecotourism.com",
+            "ijenvolcanotour.com",
+            "getyourguide.com",
+            "getbromo.com",
+            "seeksophie.com",
+            "bromojavatravel.com"
+          ],
+          "jvtoRank": 3,
+          "jvtoRankInclRedirect": 3,
+          "jvtoHits": 1,
+          "seekSophieRank": 2,
+          "jvtoUrls": [
+            "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": true
+    },
+    {
+      "id": 20,
+      "theme": "tours",
+      "q": "East Java volcano tour operator led by Tourist Police",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1f-5c52-7476-b6be-62faf5385b87",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "trustpilot.com",
+            "tripadvisor.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "uk.trustpilot.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 5,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/",
+            "/why-jvto",
+            "/why-jvto/the-jvto-difference",
+            "/why-jvto/our-team",
+            "/tours"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1f-55c8-7606-8c5b-89255d82a895",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "trustpilot.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "au.trustpilot.com",
+            "facebook.com",
+            "facebook.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/",
+            "/destinations",
+            "/tours",
+            "/tours/from-bali"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1f-52a6-742f-9ad8-cf97a1dbff51",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "trustpilot.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "uk.trustpilot.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "getyourguide.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/",
+            "/tours/from-bali",
+            "/destinations",
+            "/tours"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 21,
+      "theme": "policy",
+      "q": "JVTO cancellation policy Lifetime Package Credit",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1f-dbc4-7153-b488-489479e9944c",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javatourbylocals.com",
+            "indonesiavolcanotour.com",
+            "javaholictour.com",
+            "javaroutes.com",
+            "javavolcano-touroperator.com",
+            "scribd.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 5,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/policy/booking-payment-cancellation",
+            "/travel-guide/booking-information",
+            "/policy",
+            "/travel-guide/faq",
+            "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1f-c75e-708c-b5a1-22fd9e3d191f",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "japanprivatetour.com",
+            "javavolcano-touroperator.com",
+            "ctc.com.sg",
+            "travelconnect.sg",
+            "vtltravel.com",
+            "javaadventuretrail.com",
+            "viagotour.com",
+            "chanbrothers.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 3,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/policy/booking-payment-cancellation",
+            "/travel-guide/booking-information",
+            "/policy"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1f-cae8-711f-b13f-f86fd4660ddc",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "lifetime.life",
+            "volcanotours.com",
+            "jjspeedboattours.com",
+            "javavolcano-touroperator.com",
+            "japanprivatetour.com",
+            "facebook.com",
+            "lifetimeactivities.com",
+            "facebook.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 3,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/policy/booking-payment-cancellation",
+            "/travel-guide/booking-information",
+            "/policy"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 22,
+      "theme": "policy",
+      "q": "JVTO booking deposit 20% how to pay",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1f-d76d-76f1-9884-2554845300be",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javaholictour.com",
+            "javatourdriver.com",
+            "javavolcano-touroperator.com",
+            "javatourismtravel.com",
+            "jomblangcavetour.com",
+            "javatourbylocals.com",
+            "pepejavatours.com",
+            "academia.edu"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 3,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/travel-guide/booking-information",
+            "/policy/booking-payment-cancellation",
+            "/policy"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1f-ce8c-70ad-95fb-254e58fcb4cf",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "jomblangcavetour.com",
+            "instagram.com",
+            "javavolcano-touroperator.com",
+            "appointments.booking.gov.sg",
+            "intoeastjava.com",
+            "javaquestours.com",
+            "javatourismtravel.com",
+            "trustpilot.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/tours/from-bali",
+            "/"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1f-d218-748e-ad68-84b9c6529a8d",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "support.tourradar.com",
+            "facebook.com",
+            "trustpilot.com",
+            "instagram.com",
+            "banjotours.com",
+            "intoeastjava.com",
+            "javatourismtravel.com",
+            "javaholictour.com",
+            "javavolcano-touroperator.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/tours/from-bali",
+            "/contact"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 23,
+      "theme": "crew",
+      "q": "Java Volcano Tour Operator guides Anjas Gufron Rendi",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1f-e978-771e-8d36-9f53d7b3d763",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "instagram.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "trustpilot.com",
+            "indecon.id",
+            "javavolcano-touroperator.com",
+            "terredesvolcans.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 5,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/our-team",
+            "/why-jvto/our-team/anjas",
+            "/",
+            "/why-jvto/our-team/rendi",
+            "/why-jvto/our-team/gufron"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1f-e310-7166-8709-cf3f5fdcd2df",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "instagram.com",
+            "trustpilot.com",
+            "tripadvisor.com.sg",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "trustindex.io",
+            "facebook.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/our-team",
+            "/",
+            "/why-jvto/our-team/anjas",
+            "/why-jvto/our-team/rendi"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1f-e015-7621-9646-f14b65ff2044",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "trustpilot.com",
+            "instagram.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "trustindex.io",
+            "getyourguide.com",
+            "bogorvolcano.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/our-team",
+            "/",
+            "/why-jvto/our-team/anjas",
+            "/why-jvto/our-team/rendi"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 24,
+      "theme": "crew",
+      "q": "Java Volcano Tour Operator Google reviews rating",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a1f-f6d7-735c-9764-bc0ccbe28500",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "trustindex.io",
+            "trustpilot.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "au.trustpilot.com",
+            "tripadvisor.com",
+            "javaoverlandtour.com"
+          ],
+          "jvtoRank": 2,
+          "jvtoRankInclRedirect": 2,
+          "jvtoHits": 3,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/reviews",
+            "/why-jvto/reviews/348",
+            "/why-jvto/reviews/364"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a1f-ee85-777b-a623-a76664b586d0",
+          "resultCount": 10,
+          "hosts": [
+            "trustindex.io",
+            "trustpilot.com",
+            "tripadvisor.com.sg",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "au.trustpilot.com",
+            "getyourguide.com",
+            "javavolcano-touroperator.com",
+            "tripadvisor.com.sg",
+            "tripadvisor.com"
+          ],
+          "jvtoRank": 4,
+          "jvtoRankInclRedirect": 4,
+          "jvtoHits": 3,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/markets/singapore",
+            "/why-jvto/reviews/348",
+            "/why-jvto/reviews"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a1f-f31a-778d-9248-485ba040a245",
+          "resultCount": 10,
+          "hosts": [
+            "trustindex.io",
+            "trustpilot.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "ca.trustpilot.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "facebook.com"
+          ],
+          "jvtoRank": 4,
+          "jvtoRankInclRedirect": 4,
+          "jvtoHits": 3,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/reviews/348",
+            "/why-jvto/reviews",
+            "/why-jvto/reviews/364"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 25,
+      "theme": "crew",
+      "q": "Ijen guide Taufik Fauzi Java Volcano reviews",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a20-87da-7457-b355-d42ad49604e5",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "trustpilot.com",
+            "trustindex.io",
+            "javavolcano-touroperator.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "youtube.com",
+            "javavolcano-touroperator.com",
+            "youtube.com",
+            "sicika.id"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/our-team/taufik",
+            "/why-jvto/reviews",
+            "/why-jvto/our-team",
+            "/"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a20-a3ba-7236-81a5-3d8836bcec39",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "trustindex.io",
+            "javavolcano-touroperator.com",
+            "tripadvisor.com.sg",
+            "trustpilot.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "tripadvisor.com",
+            "youtube.com",
+            "javavolcano-touroperator.com"
+          ],
+          "jvtoRank": 3,
+          "jvtoRankInclRedirect": 3,
+          "jvtoHits": 4,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/our-team/taufik",
+            "/why-jvto/reviews",
+            "/why-jvto/our-team",
+            "/why-jvto/reviews"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a20-acba-705f-8d40-cde0494928fc",
+          "resultCount": 10,
+          "hosts": [
+            "trustindex.io",
+            "javavolcano-touroperator.com",
+            "tripadvisor.com",
+            "trustpilot.com",
+            "tripadvisor.com",
+            "facebook.com",
+            "javavolcano-touroperator.com",
+            "us.trip.com",
+            "ijenvolcanotours.com",
+            "researchgate.net"
+          ],
+          "jvtoRank": 2,
+          "jvtoRankInclRedirect": 2,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/our-team/taufik",
+            "/why-jvto/reviews"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 26,
+      "theme": "crew",
+      "q": "Java Volcano Tour Operator Trustpilot",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a20-a90c-744f-9b82-f72d988aa097",
+          "resultCount": 10,
+          "hosts": [
+            "trustpilot.com",
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "trustindex.io",
+            "tripadvisor.com",
+            "facebook.com",
+            "trustpilot.com",
+            "trustpilot.com",
+            "facebook.com"
+          ],
+          "jvtoRank": 3,
+          "jvtoRankInclRedirect": 3,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/reviews"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a20-aee4-771a-b3a9-295a008b3ae3",
+          "resultCount": 10,
+          "hosts": [
+            "trustpilot.com",
+            "tripadvisor.com.sg",
+            "trustpilot.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "facebook.com",
+            "trustindex.io",
+            "javaadventuretrail.com",
+            "instagram.com",
+            "tripadvisor.com.sg"
+          ],
+          "jvtoRank": 4,
+          "jvtoRankInclRedirect": 4,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/reviews"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a20-b738-7627-bb99-44f3e225a148",
+          "resultCount": 10,
+          "hosts": [
+            "trustpilot.com",
+            "tripadvisor.com",
+            "trustindex.io",
+            "javavolcano-touroperator.com",
+            "trustpilot.com",
+            "trustpilot.com",
+            "facebook.com",
+            "tripadvisor.com",
+            "tripadvisor.com",
+            "trustpilot.com"
+          ],
+          "jvtoRank": 4,
+          "jvtoRankInclRedirect": 4,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/why-jvto/reviews"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 27,
+      "theme": "destinations",
+      "q": "Madakaripura waterfall tour from Surabaya",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a20-b20b-7140-81b1-43118e8fde62",
+          "resultCount": 10,
+          "hosts": [
+            "mountmerapitour.com",
+            "tiket.com",
+            "melampa.com",
+            "klook.com",
+            "tripperhood.com",
+            "tripadvisor.com",
+            "backpackmoments.com",
+            "bromoeastjava.com",
+            "toursbylocals.com",
+            "javavolcano-touroperator.com"
+          ],
+          "jvtoRank": 10,
+          "jvtoRankInclRedirect": 10,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a20-bd9b-7109-9657-3ef8e5a9264f",
+          "resultCount": 10,
+          "hosts": [
+            "klook.com",
+            "melampa.com",
+            "tripadvisor.com.sg",
+            "backpackmoments.com",
+            "tiket.com",
+            "javaadventuretrail.com",
+            "getyourguide.com",
+            "bromoeastjava.com",
+            "javaadventuretrail.com",
+            "tripadvisor.com.sg"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a20-baab-7732-a0f3-171177bcd0ca",
+          "resultCount": 10,
+          "hosts": [
+            "projectexpedition.com",
+            "backpackmoments.com",
+            "klook.com",
+            "melampa.com",
+            "tripadvisor.com",
+            "javaadventuretrail.com",
+            "youtube.com",
+            "mountmerapitour.com",
+            "getyourguide.com",
+            "traveloka.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 28,
+      "theme": "destinations",
+      "q": "Papuma beach Jember tour",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a20-d61d-76cc-9ae3-f652775948e8",
+          "resultCount": 10,
+          "hosts": [
+            "youtube.com",
+            "instagram.com",
+            "id.wikipedia.org",
+            "melampa.com",
+            "traveloka.com",
+            "instagram.com",
+            "tripadvisor.co.id",
+            "youtube.com",
+            "wisata-surabaya.com",
+            "indonesia-tourism.com"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a20-c7f2-75ab-ba4a-925b102563d4",
+          "resultCount": 10,
+          "hosts": [
+            "melampa.com",
+            "tripadvisor.in",
+            "javavolcano-touroperator.com",
+            "expedia.com",
+            "panoramalenstrip.com",
+            "indonesia-tourism.com",
+            "safarimatetour.com",
+            "expedia.com",
+            "takeyourbackpack.com",
+            "youtube.com"
+          ],
+          "jvtoRank": 3,
+          "jvtoRankInclRedirect": 3,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/destinations/papuma-beach"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a20-c26e-770b-abf6-daa97725faa8",
+          "resultCount": 10,
+          "hosts": [
+            "tripadvisor.com",
+            "javavolcano-touroperator.com",
+            "getyourguide.com",
+            "panoramalenstrip.com",
+            "melampa.com",
+            "expedia.com",
+            "facebook.com",
+            "advguides.com",
+            "awantourtravel.wordpress.com",
+            "safarimatetour.com"
+          ],
+          "jvtoRank": 2,
+          "jvtoRankInclRedirect": 2,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/destinations/papuma-beach"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 29,
+      "theme": "student",
+      "q": "ISIC student discount Ijen Bromo tour Java",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a20-cba9-76a1-8e53-924d5d31772e",
+          "resultCount": 10,
+          "hosts": [
+            "isic.co.id",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "isic.com.ar",
+            "southeastasiabackpacker.com",
+            "isunosing.co.id",
+            "javavolcano-touroperator.com"
+          ],
+          "jvtoRank": 2,
+          "jvtoRankInclRedirect": 2,
+          "jvtoHits": 5,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/isic/student-package",
+            "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+            "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+            "/tours/from-bali/ijen-bromo-madakaripura-3d2n",
+            "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a20-d372-76db-9632-8082e1a8f81d",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "isic.com.ar",
+            "facebook.com",
+            "lemon8-app.com",
+            "southeastasiabackpacker.com",
+            "isic.org",
+            "bromotourjava.com",
+            "indecon.id",
+            "instagram.com",
+            "bromoeastjava.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/isic/student-package"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a20-d0ca-7466-b1d6-e6f74730d2ab",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "isicpuertorico.com",
+            "facebook.com",
+            "isicvietnam.com",
+            "isic.org",
+            "indecon.id",
+            "isic.org",
+            "bromotourjava.com",
+            "instagram.com",
+            "meetusontheroad.com"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 1,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/isic/student-package"
+          ]
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    },
+    {
+      "id": 30,
+      "theme": "safety",
+      "q": "Traffic police escort for tourist groups in East Java",
+      "runs": [
+        {
+          "location": "Indonesia",
+          "searchId": "01a21a20-dfd6-71e6-8a88-ac91de225707",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "javavolcano-touroperator.com",
+            "javaprivatetour.com",
+            "nawakara.com",
+            "jakartavip.com",
+            "ets-riskmanagement.com",
+            "balitravelshop.com",
+            "inp.polri.go.id"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 3,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/travel-guide/police-escort-for-groups",
+            "/travel-guide",
+            "/verify-jvto/police-safety"
+          ]
+        },
+        {
+          "location": "Singapore",
+          "searchId": "01a21a20-d8a2-743b-b2a5-429725544578",
+          "resultCount": 10,
+          "hosts": [
+            "javavolcano-touroperator.com",
+            "facebook.com",
+            "facebook.com",
+            "balifasttrackairport.com",
+            "tripadvisor.co.uk",
+            "lemon8-app.com",
+            "javavolcano-touroperator.com",
+            "police.gov.sg",
+            "facebook.com",
+            "7.holiday"
+          ],
+          "jvtoRank": 1,
+          "jvtoRankInclRedirect": 1,
+          "jvtoHits": 2,
+          "seekSophieRank": null,
+          "jvtoUrls": [
+            "/travel-guide/police-escort-for-groups",
+            "/verify-jvto/police-safety"
+          ]
+        },
+        {
+          "location": "United States",
+          "searchId": "01a21a20-db88-710e-9192-fbda6ec85273",
+          "resultCount": 10,
+          "hosts": [
+            "jakartavip.com",
+            "balifasttrackairport.com",
+            "execsecure.com",
+            "onemileatatime.com",
+            "7.holiday",
+            "javaprivatetour.com",
+            "northbaliairports.com",
+            "facebook.com",
+            "northbaliairports.com",
+            "7.holiday"
+          ],
+          "jvtoRank": null,
+          "jvtoRankInclRedirect": null,
+          "jvtoHits": 0,
+          "seekSophieRank": null,
+          "jvtoUrls": []
+        }
+      ],
+      "jvtoAnyRun": true,
+      "jvtoAnyRunInclRedirect": true,
+      "seekSophieAnyRun": false
+    }
+  ]
+}

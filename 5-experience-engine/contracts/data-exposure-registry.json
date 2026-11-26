@@ -606,6 +606,10 @@
           "status": "shown",
           "proof": "web:page.tsx+DestinationDetailView.tsx; eko:render-llms-txt.mjs"
         },
+        "answerBlocks": {
+          "status": "shown",
+          "proof": "web:destinations/[slug] Faq + FAQPage through faqs, which carries every answerBlocks question/answer verbatim (one wording, one source); body_md and WebPage.hasPart wait for the jvto-web render of P1-IJEN-ANSWERS"
+        },
         "answerFirst": {
           "status": "shown",
           "proof": "web:page.tsx+PolicyEcosystemPage.tsx; eko:render-llms-txt.mjs"
@@ -661,6 +665,11 @@
         "featured_image": {
           "status": "shown",
           "proof": "web:page.tsx+DestinationDetailView.tsx"
+        },
+        "freshness": {
+          "status": "internal",
+          "reason": "process",
+          "note": "review metadata (lastSignificantChange, reviewedBy person id, volatileFacts); P0-LASTMOD is to read lastSignificantChange for dateModified/lastmod"
         },
         "guide_required": {
           "status": "shown",

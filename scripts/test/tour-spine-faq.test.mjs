@@ -475,7 +475,7 @@ const compile = (items, canonical = canonicalFixture()) =>
 
   // Proves it cannot clobber public-web-content.feed-output.json,
   // customer-portal-faq-packing-feed.json, route-output-index.json, or
-  // source-output-map.json - a route row would break the 51-route assertion.
+  // source-output-map.json - a route row would break the 49-route assertion.
   assert.deepEqual([...written.keys()], [OUTPUT_PATH]);
   assert.deepEqual(result.written, [OUTPUT_PATH]);
   assert.equal(result.itemCount, 10);

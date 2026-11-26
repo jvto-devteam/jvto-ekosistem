@@ -13,8 +13,6 @@ const SITE = "https://javavolcano-touroperator.com";
 // Pages list the evidence in meta.evidenceDocumentSlugs; the node is the ledger's (same @id as on /verify-jvto).
 const EXPECTED = {
   "/travel-guide/ijen-health-screening": ["sip-dr-ahmad-irwandanu-2026", "bbksda-surat-edaran-se-1658-ksa-9-2024", "print-surat-sehat"],
-  "/blog/2026-06-11-ijen-medical-checkup-requirement": ["sip-dr-ahmad-irwandanu-2026", "bbksda-surat-edaran-se-1658-ksa-9-2024"],
-  "/blog/2026-06-11-kawah-ijen-guide": ["sip-dr-ahmad-irwandanu-2026", "bbksda-surat-edaran-se-1658-ksa-9-2024"],
   "/blog/why-not-unlicensed-ijen-operator": ["nib-1102230032918", "tdup-1102230032918", "hpwki-approval", "ahu-ptjvr-2023"],
   "/travel-guide/police-escort-for-groups": ["sprin-polpar", "sprin-wal-travel-2024-02-12"],
   "/travel-guide/safety-on-tours": ["sprin-polpar", "hpwki-approval"],
