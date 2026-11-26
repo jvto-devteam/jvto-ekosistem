@@ -1,0 +1,3836 @@
+{
+  "generated_at": "2026-11-26T23:05:26.171Z",
+  "property": "https://javavolcano-touroperator.com/",
+  "window": {
+    "start": "2026-08-27",
+    "end": "2026-11-24",
+    "days": 90
+  },
+  "method": "GSC searchAnalytics (JVTO_Google MCP gsc_search_analytics), type=web, dataState default (final). sc-domain property returns 403, so the URL-prefix property is used. rows: dimensions [query,page] with server-side dimensionFilter query includingRegex 'ijen|bromo|tumpak|sewu|bbksda|kawah', paginated rowLimit 240 (startRow 0, 240, 480 -> empty), re-filtered client-side with the same regex. headTerms + clusters: dimensions [query] with the same filter (rowLimit 1000), exact-match lookup for head terms (case as GSC lowercases). Clusters overlap (a query like 'bromo ijen tour' counts in both): ijen=/ijen|kawah|bbksda/, bromo=/bromo/, tumpak sewu=/tumpak|sewu/; clicks/impressions summed over all matching queries (excludes GSC-anonymised queries, so lower than page totals); position = impression-weighted mean over queries with >=50 impressions. pages: dimension [page] filtered to the target routes incl. all /tours/ URLs (utm variants kept as separate rows as GSC reports them); page totals include anonymised queries. multiUrlQueries: queries with >1 page in the rows set.",
+  "headTerms": [
+    {
+      "query": "mount ijen",
+      "clicks": 0,
+      "impressions": 84,
+      "ctr": 0,
+      "position": 30.98
+    },
+    {
+      "query": "ijen crater",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 31.14
+    },
+    {
+      "query": "kawah ijen",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "query": "mount bromo",
+      "clicks": 0,
+      "impressions": 53,
+      "ctr": 0,
+      "position": 30.57
+    },
+    {
+      "query": "bromo sunrise",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": null,
+      "position": null,
+      "note": "no rows in window"
+    },
+    {
+      "query": "tumpak sewu waterfall",
+      "clicks": 0,
+      "impressions": 36,
+      "ctr": 0,
+      "position": 10.72
+    },
+    {
+      "query": "tumpak sewu",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 30
+    },
+    {
+      "query": "bbksda ijen",
+      "clicks": 7,
+      "impressions": 46,
+      "ctr": 0.1522,
+      "position": 6.26
+    },
+    {
+      "query": "ijen health certificate",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 3.38
+    }
+  ],
+  "clusters": {
+    "ijen": {
+      "queries": 182,
+      "clicks": 9,
+      "impressions": 1395,
+      "queriesWith50PlusImpr": 6,
+      "impressionWeightedPosition50Plus": 16.29
+    },
+    "bromo": {
+      "queries": 133,
+      "clicks": 1,
+      "impressions": 1029,
+      "queriesWith50PlusImpr": 6,
+      "impressionWeightedPosition50Plus": 34.47
+    },
+    "tumpak sewu": {
+      "queries": 30,
+      "clicks": 1,
+      "impressions": 185,
+      "queriesWith50PlusImpr": 0,
+      "impressionWeightedPosition50Plus": null
+    }
+  },
+  "queryCountTotal": 323,
+  "multiUrlQueries": {
+    "bbksda ijen": [
+      {
+        "page": "/travel-guide/ijen-health-screening",
+        "impressions": 34,
+        "position": 5.91
+      },
+      {
+        "page": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+        "impressions": 7,
+        "position": 9
+      },
+      {
+        "page": "/blog",
+        "impressions": 6,
+        "position": 6.83
+      },
+      {
+        "page": "/destinations",
+        "impressions": 3,
+        "position": 8.67
+      },
+      {
+        "page": "/destinations/ijen-crater",
+        "impressions": 2,
+        "position": 1
+      },
+      {
+        "page": "/tours/from-bali",
+        "impressions": 1,
+        "position": 17
+      }
+    ],
+    "ijen expedition tour": [
+      {
+        "page": "/tours/from-surabaya/ijen-2d1n",
+        "impressions": 16,
+        "position": 7.44
+      },
+      {
+        "page": "/tours/from-surabaya",
+        "impressions": 2,
+        "position": 25
+      }
+    ],
+    "3 tägige private tour in bromo und ijen von surabaya": [
+      {
+        "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+        "impressions": 23,
+        "position": 23.91
+      },
+      {
+        "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+        "impressions": 9,
+        "position": 26.67
+      }
+    ],
+    "bbksda tiket": [
+      {
+        "page": "/travel-guide/ijen-health-screening",
+        "impressions": 5,
+        "position": 7.4
+      },
+      {
+        "page": "/blog",
+        "impressions": 2,
+        "position": 12
+      },
+      {
+        "page": "/markets/malaysia",
+        "impressions": 2,
+        "position": 9
+      }
+    ],
+    "bromo": [
+      {
+        "page": "/destinations/mount-bromo",
+        "impressions": 12,
+        "position": 7.83
+      },
+      {
+        "page": "/travel-guide/best-time-to-visit",
+        "impressions": 2,
+        "position": 3
+      },
+      {
+        "page": "/travel-guide/packing-and-fitness",
+        "impressions": 2,
+        "position": 4
+      },
+      {
+        "page": "/destinations/papuma-beach",
+        "impressions": 1,
+        "position": 1
+      }
+    ],
+    "bromo ijen nusa penida bali tour java volcano indonesia": [
+      {
+        "page": "/tours/from-bali",
+        "impressions": 3,
+        "position": 15.33
+      },
+      {
+        "page": "/tours/from-bali/bromo-ijen-3d2n",
+        "impressions": 1,
+        "position": 28
+      },
+      {
+        "page": "/tours/from-bali/ijen-bromo-madakaripura-3d2n",
+        "impressions": 1,
+        "position": 29
+      },
+      {
+        "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+        "impressions": 1,
+        "position": 15
+      }
+    ],
+    "bromo ijen tour from surabaya": [
+      {
+        "page": "/tours/from-surabaya",
+        "impressions": 2,
+        "position": 21.5
+      },
+      {
+        "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+        "impressions": 1,
+        "position": 67
+      }
+    ],
+    "bromo java": [
+      {
+        "page": "/destinations/mount-bromo",
+        "impressions": 13,
+        "position": 49
+      },
+      {
+        "page": "/",
+        "impressions": 1,
+        "position": 10
+      }
+    ],
+    "bromo mountain": [
+      {
+        "page": "/destinations/mount-bromo",
+        "impressions": 3,
+        "position": 52.67
+      },
+      {
+        "page": "/travel-guide/best-time-to-visit",
+        "impressions": 1,
+        "position": 3
+      }
+    ],
+    "bromo tour": [
+      {
+        "page": "/",
+        "impressions": 1,
+        "position": 7
+      },
+      {
+        "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+        "impressions": 1,
+        "position": 4
+      }
+    ],
+    "bromo volcano": [
+      {
+        "page": "/destinations/mount-bromo",
+        "impressions": 2,
+        "position": 50
+      },
+      {
+        "page": "/",
+        "impressions": 1,
+        "position": 11
+      }
+    ],
+    "bromo?": [
+      {
+        "page": "/destinations/mount-bromo",
+        "impressions": 1,
+        "position": 1
+      },
+      {
+        "page": "/travel-guide/packing-and-fitness",
+        "impressions": 1,
+        "position": 7
+      }
+    ],
+    "health certificate ijen": [
+      {
+        "page": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+        "impressions": 2,
+        "position": 7.5
+      },
+      {
+        "page": "/travel-guide/ijen-health-screening",
+        "impressions": 2,
+        "position": 8
+      }
+    ],
+    "ijen": [
+      {
+        "page": "/destinations/ijen-crater",
+        "impressions": 27,
+        "position": 34.7
+      },
+      {
+        "page": "/travel-guide/best-time-to-visit",
+        "impressions": 1,
+        "position": 3
+      },
+      {
+        "page": "/travel-guide/packing-and-fitness",
+        "impressions": 1,
+        "position": 10
+      }
+    ],
+    "ijen clinic": [
+      {
+        "page": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+        "impressions": 2,
+        "position": 10
+      },
+      {
+        "page": "/travel-guide/ijen-health-screening",
+        "impressions": 1,
+        "position": 4
+      }
+    ],
+    "ijen closure": [
+      {
+        "page": "/travel-guide/rijik-monthly-closure",
+        "impressions": 1,
+        "position": 11
+      },
+      {
+        "page": "/travel-guide/weather-and-closures",
+        "impressions": 1,
+        "position": 8
+      }
+    ],
+    "ijen east java": [
+      {
+        "page": "/",
+        "impressions": 1,
+        "position": 7
+      },
+      {
+        "page": "/destinations/ijen-crater",
+        "impressions": 1,
+        "position": 42
+      }
+    ],
+    "ijen health certificate": [
+      {
+        "page": "/travel-guide/ijen-health-screening",
+        "impressions": 16,
+        "position": 2.56
+      },
+      {
+        "page": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+        "impressions": 13,
+        "position": 8.31
+      },
+      {
+        "page": "/destinations/ijen-crater",
+        "impressions": 1,
+        "position": 28
+      }
+    ],
+    "ijen rijik": [
+      {
+        "page": "/travel-guide/rijik-monthly-closure",
+        "impressions": 1,
+        "position": 11
+      },
+      {
+        "page": "/travel-guide/weather-and-closures",
+        "impressions": 1,
+        "position": 10
+      }
+    ],
+    "ijen?": [
+      {
+        "page": "/destinations/ijen-crater",
+        "impressions": 1,
+        "position": 4
+      },
+      {
+        "page": "/travel-guide/packing-and-fitness",
+        "impressions": 1,
+        "position": 5
+      }
+    ],
+    "jl bromo surabaya": [
+      {
+        "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+        "impressions": 3,
+        "position": 49
+      },
+      {
+        "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+        "impressions": 1,
+        "position": 23
+      }
+    ],
+    "mount bromo": [
+      {
+        "page": "/destinations/mount-bromo",
+        "impressions": 49,
+        "position": 32.84
+      },
+      {
+        "page": "/travel-guide/packing-and-fitness",
+        "impressions": 2,
+        "position": 2.5
+      },
+      {
+        "page": "/tours/from-bali/bromo-ijen-3d2n",
+        "impressions": 1,
+        "position": 4
+      },
+      {
+        "page": "/travel-guide/best-time-to-visit",
+        "impressions": 1,
+        "position": 2
+      }
+    ],
+    "mount bromo weather": [
+      {
+        "page": "/destinations/mount-bromo",
+        "impressions": 57,
+        "position": 26.98
+      },
+      {
+        "page": "/travel-guide/best-time-to-visit",
+        "impressions": 1,
+        "position": 3
+      },
+      {
+        "page": "/travel-guide/packing-and-fitness",
+        "impressions": 1,
+        "position": 2
+      }
+    ],
+    "mount ijen": [
+      {
+        "page": "/destinations/ijen-crater",
+        "impressions": 82,
+        "position": 31.66
+      },
+      {
+        "page": "/travel-guide/weather-and-closures",
+        "impressions": 2,
+        "position": 3
+      }
+    ],
+    "mt bromo": [
+      {
+        "page": "/destinations/mount-bromo",
+        "impressions": 8,
+        "position": 39.38
+      },
+      {
+        "page": "/travel-guide/best-time-to-visit",
+        "impressions": 2,
+        "position": 3
+      },
+      {
+        "page": "/travel-guide/packing-and-fitness",
+        "impressions": 1,
+        "position": 5
+      }
+    ],
+    "surabaya volcano bromo": [
+      {
+        "page": "/destinations/mount-bromo",
+        "impressions": 1,
+        "position": 34
+      },
+      {
+        "page": "/tours/from-surabaya",
+        "impressions": 1,
+        "position": 81
+      }
+    ],
+    "tour privado de 3 días en bromo e ijen desde surabaya": [
+      {
+        "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+        "impressions": 44,
+        "position": 27.66
+      },
+      {
+        "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+        "impressions": 9,
+        "position": 25.11
+      },
+      {
+        "page": "/tours/from-surabaya",
+        "impressions": 6,
+        "position": 24.67
+      }
+    ],
+    "tumpak sewu": [
+      {
+        "page": "/destinations/tumpak-sewu-waterfall",
+        "impressions": 13,
+        "position": 32.23
+      },
+      {
+        "page": "/destinations/papuma-beach",
+        "impressions": 1,
+        "position": 1
+      }
+    ],
+    "tumpak sewu tour": [
+      {
+        "page": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+        "impressions": 1,
+        "position": 11
+      },
+      {
+        "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+        "impressions": 1,
+        "position": 10
+      }
+    ],
+    "tumpak sewu waterfall": [
+      {
+        "page": "/destinations/tumpak-sewu-waterfall",
+        "impressions": 29,
+        "position": 13.07
+      },
+      {
+        "page": "/tours/from-surabaya/tumpak-sewu-bromo-3d2n",
+        "impressions": 6,
+        "position": 1
+      },
+      {
+        "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+        "impressions": 1,
+        "position": 1
+      }
+    ],
+    "tumpak sewu weather": [
+      {
+        "page": "/travel-guide/weather-and-closures",
+        "impressions": 22,
+        "position": 10.14
+      },
+      {
+        "page": "/destinations/tumpak-sewu-waterfall",
+        "impressions": 3,
+        "position": 5.67
+      }
+    ],
+    "twa kawah ijen": [
+      {
+        "page": "/tours/from-surabaya/ijen-2d1n",
+        "impressions": 2,
+        "position": 4.5
+      },
+      {
+        "page": "/destinations/ijen-crater",
+        "impressions": 1,
+        "position": 8
+      }
+    ],
+    "visite privée de 3 jours à bromo et ijen de surabaya": [
+      {
+        "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+        "impressions": 23,
+        "position": 23.13
+      },
+      {
+        "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+        "impressions": 21,
+        "position": 22
+      }
+    ],
+    "volcan ijen": [
+      {
+        "page": "/destinations/ijen-crater",
+        "impressions": 1,
+        "position": 45
+      },
+      {
+        "page": "/travel-guide/weather-and-closures",
+        "impressions": 1,
+        "position": 8
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 38,
+      "impressions": 1646,
+      "ctr": 0.0231,
+      "position": 5.43
+    },
+    {
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+      "clicks": 22,
+      "impressions": 258,
+      "ctr": 0.0853,
+      "position": 10.72
+    },
+    {
+      "page": "/tours/from-bali",
+      "clicks": 20,
+      "impressions": 1056,
+      "ctr": 0.0189,
+      "position": 7.07
+    },
+    {
+      "page": "/destinations/ijen-crater",
+      "clicks": 18,
+      "impressions": 3897,
+      "ctr": 0.0046,
+      "position": 9.82
+    },
+    {
+      "page": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+      "clicks": 15,
+      "impressions": 853,
+      "ctr": 0.0176,
+      "position": 5.19
+    },
+    {
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 13,
+      "impressions": 1063,
+      "ctr": 0.0122,
+      "position": 7.96
+    },
+    {
+      "page": "/destinations/mount-bromo",
+      "clicks": 12,
+      "impressions": 2562,
+      "ctr": 0.0047,
+      "position": 10.7
+    },
+    {
+      "page": "/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
+      "clicks": 8,
+      "impressions": 150,
+      "ctr": 0.0533,
+      "position": 6.69
+    },
+    {
+      "page": "/tours/from-bali/ijen-bromo-madakaripura-3d2n",
+      "clicks": 5,
+      "impressions": 141,
+      "ctr": 0.0355,
+      "position": 10.26
+    },
+    {
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+      "clicks": 5,
+      "impressions": 288,
+      "ctr": 0.0174,
+      "position": 14.97
+    },
+    {
+      "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+      "clicks": 4,
+      "impressions": 215,
+      "ctr": 0.0186,
+      "position": 14.68
+    },
+    {
+      "page": "/tours/from-surabaya/ijen-2d1n",
+      "clicks": 4,
+      "impressions": 110,
+      "ctr": 0.0364,
+      "position": 9.52
+    },
+    {
+      "page": "/tours/from-bali/bromo-ijen-3d2n",
+      "clicks": 3,
+      "impressions": 118,
+      "ctr": 0.0254,
+      "position": 12.2
+    },
+    {
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n?utm_source=google&utm_medium=organic&utm_campaign=gbp_activities&utm_content=from_surabaya_ijen_bromo_madakaripura_3d2n",
+      "clicks": 3,
+      "impressions": 142,
+      "ctr": 0.0211,
+      "position": 11.61
+    },
+    {
+      "page": "/tours/from-surabaya",
+      "clicks": 2,
+      "impressions": 261,
+      "ctr": 0.0077,
+      "position": 11.58
+    },
+    {
+      "page": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+      "clicks": 2,
+      "impressions": 82,
+      "ctr": 0.0244,
+      "position": 7.49
+    },
+    {
+      "page": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
+      "clicks": 1,
+      "impressions": 58,
+      "ctr": 0.0172,
+      "position": 10.48
+    },
+    {
+      "page": "/tours/from-surabaya/bromo-1d1n",
+      "clicks": 1,
+      "impressions": 91,
+      "ctr": 0.011,
+      "position": 12.15
+    },
+    {
+      "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n?utm_source=google&utm_medium=organic&utm_campaign=gbp_activities&utm_content=from_surabaya_bromo_madakaripura_ijen_3d2n",
+      "clicks": 1,
+      "impressions": 138,
+      "ctr": 0.0072,
+      "position": 11.67
+    },
+    {
+      "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n?utm_source=google&utm_medium=organic&utm_campaign=gttd_spotinga&utm_content=from_surabaya_bromo_madakaripura_ijen_3d2n",
+      "clicks": 1,
+      "impressions": 6,
+      "ctr": 0.1667,
+      "position": 2.83
+    },
+    {
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n",
+      "clicks": 1,
+      "impressions": 80,
+      "ctr": 0.0125,
+      "position": 12.69
+    },
+    {
+      "page": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n",
+      "clicks": 1,
+      "impressions": 33,
+      "ctr": 0.0303,
+      "position": 10.7
+    },
+    {
+      "page": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n",
+      "clicks": 1,
+      "impressions": 47,
+      "ctr": 0.0213,
+      "position": 10.62
+    },
+    {
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-3d2n",
+      "clicks": 1,
+      "impressions": 51,
+      "ctr": 0.0196,
+      "position": 8.14
+    },
+    {
+      "page": "/blog/2026-06-11-kawah-ijen-guide",
+      "clicks": 0,
+      "impressions": 32,
+      "ctr": 0,
+      "position": 7.63
+    },
+    {
+      "page": "/tours/from-bali/bromo-ijen-3d2n?utm_source=google&utm_medium=organic&utm_campaign=gttd_spotinga&utm_content=from_bali_bromo_ijen_3d2n",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 1.33
+    },
+    {
+      "page": "/tours/from-bali/ijen-bromo-madakaripura-3d2n?utm_source=google&utm_medium=organic&utm_campaign=gbp_activities&utm_content=ijen_bromo_madakaripura_3d2n",
+      "clicks": 0,
+      "impressions": 138,
+      "ctr": 0,
+      "position": 11.73
+    },
+    {
+      "page": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n?utm_source=google&utm_medium=organic&utm_campaign=gbp_activities&utm_content=ijen_papuma_tumpak_sewu_bromo_4d3n",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 4.13
+    },
+    {
+      "page": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n?utm_source=google&utm_medium=organic&utm_campaign=gttd_spotinga&utm_content=from_bali_ijen_papuma_tumpak_sewu_bromo_4d3n",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "page": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n",
+      "clicks": 0,
+      "impressions": 107,
+      "ctr": 0,
+      "position": 9.07
+    },
+    {
+      "page": "/tours/from-surabaya/bromo-2d1n",
+      "clicks": 0,
+      "impressions": 54,
+      "ctr": 0,
+      "position": 12.15
+    },
+    {
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+      "clicks": 0,
+      "impressions": 58,
+      "ctr": 0,
+      "position": 14.31
+    },
+    {
+      "page": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n?utm_source=google&utm_medium=organic&utm_campaign=gbp_activities&utm_content=from_surabaya_ijen_papuma_tumpak_sewu_bromo_4d3n",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 1.33
+    },
+    {
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n?utm_source=google&utm_medium=organic&utm_campaign=gbp_activities&utm_content=from_surabaya_tumpak_sewu_bromo_ijen_4d3n",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 1.33
+    },
+    {
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n?utm_source=google&utm_medium=organic&utm_campaign=gttd_spotinga&utm_content=from_surabaya_tumpak_sewu_bromo_ijen_4d3n",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 4.2
+    }
+  ],
+  "rows": [
+    {
+      "query": "bbksda ijen",
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 6,
+      "impressions": 34,
+      "ctr": 0.1765,
+      "position": 5.91
+    },
+    {
+      "query": "bbksda ijen",
+      "page": "/blog",
+      "clicks": 1,
+      "impressions": 6,
+      "ctr": 0.1667,
+      "position": 6.83
+    },
+    {
+      "query": "ijen expedition tour",
+      "page": "/tours/from-surabaya/ijen-2d1n",
+      "clicks": 1,
+      "impressions": 16,
+      "ctr": 0.0625,
+      "position": 7.44
+    },
+    {
+      "query": "mt bromo height",
+      "page": "/destinations/mount-bromo",
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333,
+      "position": 18.33
+    },
+    {
+      "query": "things to do in ijen",
+      "page": "/tours/from-surabaya/ijen-2d1n",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 81
+    },
+    {
+      "query": "tumpak sewu waterfall tour",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333,
+      "position": 52.33
+    },
+    {
+      "query": "3 tägige private tour in bromo und ijen von surabaya",
+      "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 26.67
+    },
+    {
+      "query": "3 tägige private tour in bromo und ijen von surabaya",
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 23.91
+    },
+    {
+      "query": "4 days tumpak sewu bromo ijen all in private tour to bali",
+      "page": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 29.75
+    },
+    {
+      "query": "5d4n mount bromo & ijen tour",
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 50.5
+    },
+    {
+      "query": "altitude ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.67
+    },
+    {
+      "query": "altitude kawah ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "altitude mont ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "aqi bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "bahasa inggris kawah ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 10.6
+    },
+    {
+      "query": "bahasa inggrisnya gunung bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "bali nusa penida ijen bromo tour",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "bali to bromo tour",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "bbksda ijen",
+      "page": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "bbksda ijen",
+      "page": "/destinations",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.67
+    },
+    {
+      "query": "bbksda ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "bbksda ijen",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 17
+    },
+    {
+      "query": "bbksda jatim ijen",
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 1.67
+    },
+    {
+      "query": "bbksda tiket",
+      "page": "/blog",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "bbksda tiket",
+      "page": "/markets/malaysia",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "bbksda tiket",
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.4
+    },
+    {
+      "query": "bbksda tiket ijen",
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "best month to visit bromo",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "best month to visit mount bromo",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 13.42
+    },
+    {
+      "query": "best time to go bromo",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "best time to visit bromo",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 8.32
+    },
+    {
+      "query": "best time to visit bromo indonesia",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 8.67
+    },
+    {
+      "query": "best time to visit ijen crater",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 36
+    },
+    {
+      "query": "best time to visit mount bromo",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 119,
+      "ctr": 0,
+      "position": 19.8
+    },
+    {
+      "query": "best time to visit mt bromo",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "query": "best time to visit tumpak sewu",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.25
+    },
+    {
+      "query": "bksda ijen",
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 3.8
+    },
+    {
+      "query": "blue fire mount ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 7.83
+    },
+    {
+      "query": "bromo",
+      "page": "/destinations/papuma-beach",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "bromo",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "bromo",
+      "page": "/travel-guide/packing-and-fitness",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "bromo adventure",
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.33
+    },
+    {
+      "query": "bromo altitude",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "bromo and ijen tour from bali",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 16.5
+    },
+    {
+      "query": "bromo best time to visit",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "bromo caldera",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "query": "bromo discount",
+      "page": "/tours/from-surabaya/bromo-2d1n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "bromo discovery",
+      "page": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.17
+    },
+    {
+      "query": "bromo east java",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 50.67
+    },
+    {
+      "query": "bromo elevation",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 7.93
+    },
+    {
+      "query": "bromo explorer",
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-3d2n",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 7.38
+    },
+    {
+      "query": "bromo height",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 9.64
+    },
+    {
+      "query": "bromo ijen",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "bromo ijen nusa penida bali tour java volcano indonesia",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 15.33
+    },
+    {
+      "query": "bromo ijen nusa penida bali tour java volcano indonesia",
+      "page": "/tours/from-bali/bromo-ijen-3d2n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 28
+    },
+    {
+      "query": "bromo ijen nusa penida bali tour java volcano indonesia",
+      "page": "/tours/from-bali/ijen-bromo-madakaripura-3d2n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    },
+    {
+      "query": "bromo ijen nusa penida bali tour java volcano indonesia",
+      "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "query": "bromo ijen tour from bali",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 43,
+      "ctr": 0,
+      "position": 10.7
+    },
+    {
+      "query": "bromo ijen tour from surabaya",
+      "page": "/tours/from-surabaya",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 21.5
+    },
+    {
+      "query": "bromo ijen tour from surabaya",
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 67
+    },
+    {
+      "query": "bromo ijen tour package",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "bromo ijen tour transport",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "bromo in december",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "bromo in indonesia",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 66.5
+    },
+    {
+      "query": "bromo in november",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.67
+    },
+    {
+      "query": "bromo indonesia",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "bromo java",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "bromo java",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "bromo java indonesia",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 57.67
+    },
+    {
+      "query": "bromo java tour",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "bromo location",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "bromo m",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "bromo madakaripura waterfall tour",
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-4d3n",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 72.67
+    },
+    {
+      "query": "bromo malaysia",
+      "page": "/markets/malaysia",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "bromo mount",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 36.5
+    },
+    {
+      "query": "bromo mountain",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 52.67
+    },
+    {
+      "query": "bromo mountain",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "bromo mountain east java",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+    },
+    {
+      "query": "bromo national park entrance fee",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "bromo package singapore",
+      "page": "/markets/singapore",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 23.5
+    },
+    {
+      "query": "bromo status",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "bromo sunrise temperature",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "bromo sunrise tour 1d from surabaya",
+      "page": "/tours/from-surabaya/bromo-2d1n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 151
+    },
+    {
+      "query": "bromo tour",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "bromo tour",
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "bromo tour from surabaya",
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n?utm_source=google&utm_medium=organic&utm_campaign=gbp_activities&utm_content=from_surabaya_ijen_bromo_madakaripura_3d2n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "bromo tour java",
+      "page": "/tours",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "bromo view",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+    },
+    {
+      "query": "bromo volcano",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "bromo volcano",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 50
+    },
+    {
+      "query": "bromo volcano java",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 42.64
+    },
+    {
+      "query": "bromo volcano tour",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 32
+    },
+    {
+      "query": "bromo volcano viewpoint",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 61
+    },
+    {
+      "query": "bromo vulkaan java",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "query": "bromo vulkan tour",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "bromo?",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "bromo?",
+      "page": "/travel-guide/packing-and-fitness",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "bromoijen tour transport",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "dash ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "query": "east java bromo ijen tour",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 91
+    },
+    {
+      "query": "east java mount ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "elevasi kawah ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "gunung bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "gunung bromo 2329 mdpl",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "query": "gunung bromo elevation 2329 official",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "gunung bromo elevation official",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "gunung ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 22.67
+    },
+    {
+      "query": "health certificate ijen",
+      "page": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "health certificate ijen",
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "how high is ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 5.88
+    },
+    {
+      "query": "how high is mount ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 52,
+      "ctr": 0,
+      "position": 8.19
+    },
+    {
+      "query": "how high is mt ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 8.89
+    },
+    {
+      "query": "how long is ijen hike",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "how tall is ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "how tall is mount ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 51,
+      "ctr": 0,
+      "position": 7.59
+    },
+    {
+      "query": "how to get to mount bromo from singapore",
+      "page": "/markets/singapore",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 25.5
+    },
+    {
+      "query": "how to go mount bromo from singapore",
+      "page": "/markets/singapore",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "query": "ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 34.7
+    },
+    {
+      "query": "ijen",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ijen",
+      "page": "/travel-guide/packing-and-fitness",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ijen altitude",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 46,
+      "ctr": 0,
+      "position": 7.65
+    },
+    {
+      "query": "ijen and bromo",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ijen berapa mdpl",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ijen bromo tour from bali",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "query": "ijen caldera",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 20
+    },
+    {
+      "query": "ijen clinic",
+      "page": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ijen clinic",
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "ijen closed",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ijen closure",
+      "page": "/travel-guide/rijik-monthly-closure",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ijen closure",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ijen crater",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 31.14
+    },
+    {
+      "query": "ijen crater closed",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ijen crater height",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 7.22
+    },
+    {
+      "query": "ijen crater indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "query": "ijen crater lake",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.33
+    },
+    {
+      "query": "ijen crater lake ph",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ijen crater temperature",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 13.33
+    },
+    {
+      "query": "ijen crater volcano",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 31.2
+    },
+    {
+      "query": "ijen east java",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ijen east java",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "query": "ijen east java indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 46.33
+    },
+    {
+      "query": "ijen elevation",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 7.62
+    },
+    {
+      "query": "ijen elevation gain",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ijen expedition",
+      "page": "/tours/from-surabaya/ijen-2d1n",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.71
+    },
+    {
+      "query": "ijen expedition tour",
+      "page": "/tours/from-surabaya",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 25
+    },
+    {
+      "query": "ijen flag",
+      "page": "/blog/2026-06-11-kawah-ijen-guide",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "ijen health certificate",
+      "page": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 8.31
+    },
+    {
+      "query": "ijen health certificate",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 28
+    },
+    {
+      "query": "ijen health certificate",
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 2.56
+    },
+    {
+      "query": "ijen height",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 69,
+      "ctr": 0,
+      "position": 7.33
+    },
+    {
+      "query": "ijen hike how long",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "query": "ijen hoogte",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ijen höhe",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "query": "ijen indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 45.7
+    },
+    {
+      "query": "ijen java",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "query": "ijen jeongmal nam-ilaseo",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11.67
+    },
+    {
+      "query": "ijen lake",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
+    },
+    {
+      "query": "ijen latitude and longitude",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ijen longitude and latitude",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 2.4
+    },
+    {
+      "query": "ijen mount",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 24
+    },
+    {
+      "query": "ijen mountain",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 35.27
+    },
+    {
+      "query": "ijen mountain blue fire",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "ijen mountain height",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 8.58
+    },
+    {
+      "query": "ijen mountain indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 40
+    },
+    {
+      "query": "ijen national park",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ijen open",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 20.25
+    },
+    {
+      "query": "ijen plateau",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "query": "ijen reopen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ijen rijik",
+      "page": "/travel-guide/rijik-monthly-closure",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ijen rijik",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ijen tour from surabaya",
+      "page": "/tours/from-surabaya",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "query": "ijen volcano",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 35,
+      "ctr": 0,
+      "position": 37.23
+    },
+    {
+      "query": "ijen volcano blue fire",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ijen volcano closed",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ijen volcano complex holidays",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 19.57
+    },
+    {
+      "query": "ijen volcano height",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.8
+    },
+    {
+      "query": "ijen volcano indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 56.5
+    },
+    {
+      "query": "ijen volcano java",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 41.85
+    },
+    {
+      "query": "ijen volcano open or closed",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ijen vulkan",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ijen vulkan gesperrt aktuell",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "ijen weather",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ijen?",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "ijen?",
+      "page": "/travel-guide/packing-and-fitness",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "indonesia ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 52
+    },
+    {
+      "query": "indonesia mount bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "is bromo open",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "is ijen a volcano",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "is ijen blue fire open",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "query": "is ijen closed",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "is kawah ijen active",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 32
+    },
+    {
+      "query": "is mount bromo active",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 18
+    },
+    {
+      "query": "is mount ijen active",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "is mt ijen open",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "java bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "java ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 45.7
+    },
+    {
+      "query": "java mount ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 24
+    },
+    {
+      "query": "java wasserfall tumpak sewu",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "java waterfall tumpak sewu",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "java waterval tumpak sewu",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "query": "jl bromo surabaya",
+      "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 23
+    },
+    {
+      "query": "jl bromo surabaya",
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "kawa ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "kawah ije",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "kawah ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "query": "kawah ijen altitude",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.25
+    },
+    {
+      "query": "kawah ijen bahasa inggris",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 9.3
+    },
+    {
+      "query": "kawah ijen closed",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "kawah ijen crater",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "query": "kawah ijen crater lake",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "kawah ijen di mana",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "kawah ijen height",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 6.42
+    },
+    {
+      "query": "kawah ijen in english",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 20.4
+    },
+    {
+      "query": "kawah ijen indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "kawah ijen location",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 32.79
+    },
+    {
+      "query": "kawah ijen outfit",
+      "page": "/travel-guide/packing-and-fitness",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "kawah ijen temperature",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.4
+    },
+    {
+      "query": "kawah ijen tinggi",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "kawah ijen volcano",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 3.07
+    },
+    {
+      "query": "kawah ijen volcano java indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 44
+    },
+    {
+      "query": "kawah ljen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ketinggian ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "query": "ketinggian kawah ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "madakaripura waterfall vs tumpak sewu",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "mdpl bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "mont ijen altitude",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.25
+    },
+    {
+      "query": "mont ijen hauteur",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "mont ijen java",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "monte ijen altezza",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "query": "mount bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 49,
+      "ctr": 0,
+      "position": 32.84
+    },
+    {
+      "query": "mount bromo",
+      "page": "/tours/from-bali/bromo-ijen-3d2n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "mount bromo",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "mount bromo",
+      "page": "/travel-guide/packing-and-fitness",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "query": "mount bromo altitude",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "mount bromo best time to visit",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "mount bromo caldera",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    },
+    {
+      "query": "mount bromo coordinates",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "mount bromo east java",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 45.67
+    },
+    {
+      "query": "mount bromo elevation",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "mount bromo entrance fee",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 40.8
+    },
+    {
+      "query": "mount bromo from singapore",
+      "page": "/markets/singapore",
+      "clicks": 0,
+      "impressions": 106,
+      "ctr": 0,
+      "position": 56.47
+    },
+    {
+      "query": "mount bromo height",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 64,
+      "ctr": 0,
+      "position": 43.14
+    },
+    {
+      "query": "mount bromo ijen",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "mount bromo ijen tour from bali",
+      "page": "/tours/from-bali",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 19.5
+    },
+    {
+      "query": "mount bromo in december",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "mount bromo in january",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 6.43
+    },
+    {
+      "query": "mount bromo in november",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "mount bromo is an active volcano in east java. it is about 2,329 meters high. many tourists visit mount bromo to see the sunrise, which is very beautiful. the mountain is part of bromo tengger semeru national park. the word active in the text means… * sleeping dangerous alive strong passive",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "mount bromo java",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 51.14
+    },
+    {
+      "query": "mount bromo java indonesia",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 45.67
+    },
+    {
+      "query": "mount bromo location",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 46.5
+    },
+    {
+      "query": "mount bromo october",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "mount bromo rainy season",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "mount bromo status",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "mount bromo sunrise",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 65
+    },
+    {
+      "query": "mount bromo temperature",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 36,
+      "ctr": 0,
+      "position": 18.44
+    },
+    {
+      "query": "mount bromo tickets",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "mount bromo tour",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "mount bromo tour from singapore",
+      "page": "/markets/singapore",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 37
+    },
+    {
+      "query": "mount bromo weather",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 57,
+      "ctr": 0,
+      "position": 26.98
+    },
+    {
+      "query": "mount bromo weather",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "mount bromo weather",
+      "page": "/travel-guide/packing-and-fitness",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "mount bromo what to wear",
+      "page": "/travel-guide/packing-and-fitness",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "mount bromo.",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 47
+    },
+    {
+      "query": "mount ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 82,
+      "ctr": 0,
+      "position": 31.66
+    },
+    {
+      "query": "mount ijen",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "mount ijen altitude",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 8.32
+    },
+    {
+      "query": "mount ijen bali",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "mount ijen banyuwangi",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "query": "mount ijen blue fire",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "mount ijen blue fire hike",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "mount ijen closed",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "mount ijen closure",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "mount ijen east java",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 14
+    },
+    {
+      "query": "mount ijen elevation",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 8.22
+    },
+    {
+      "query": "mount ijen height",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 51,
+      "ctr": 0,
+      "position": 8.84
+    },
+    {
+      "query": "mount ijen hike distance",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 7.63
+    },
+    {
+      "query": "mount ijen hike elevation",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "mount ijen hoogte",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "mount ijen höhe",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 7.78
+    },
+    {
+      "query": "mount ijen indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "mount ijen java",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.8
+    },
+    {
+      "query": "mount ijen java indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 28
+    },
+    {
+      "query": "mount ijen lake",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "mount ijen map",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 51
+    },
+    {
+      "query": "mount ijen open",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "mount ijen open?",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 19
+    },
+    {
+      "query": "mount ijen status",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "mount ijen volcano",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 21.5
+    },
+    {
+      "query": "mount kawah ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 48.33
+    },
+    {
+      "query": "mountain ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 17.5
+    },
+    {
+      "query": "mt bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 39.38
+    },
+    {
+      "query": "mt bromo",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "mt bromo",
+      "page": "/travel-guide/packing-and-fitness",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "mt bromo best time to visit",
+      "page": "/travel-guide/best-time-to-visit",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10.33
+    },
+    {
+      "query": "mt bromo elevation",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "mt bromo java",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 51
+    },
+    {
+      "query": "mt bromo sunrise",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "mt bromo temperature",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "mt bromo weather",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "mt ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 40.9
+    },
+    {
+      "query": "mt ijen altitude",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 8.53
+    },
+    {
+      "query": "mt ijen berapa mdpl",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 30
+    },
+    {
+      "query": "mt ijen blue fire",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 10.86
+    },
+    {
+      "query": "mt ijen closed",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "mt ijen east java",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.33
+    },
+    {
+      "query": "mt ijen elevation",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "mt ijen fire",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "mt ijen height",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 9.23
+    },
+    {
+      "query": "mt ijen höhe",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "query": "mt ijen indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 70
+    },
+    {
+      "query": "mt ijen java indonesia",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+    },
+    {
+      "query": "mt ijen open",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 17
+    },
+    {
+      "query": "mt. bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 47
+    },
+    {
+      "query": "mt. ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 45.5
+    },
+    {
+      "query": "no bromo",
+      "page": "/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "query": "porter ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "read the text below! mount bromo is an active volcano in east java. it is about 2,329 meters high. many tourists visit mount bromo to see the sunrise, which is very beautiful. the mountain is part of bromo tengger semeru national park. the word active in the text means… * sleeping dangerous alive strong passive",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "read the text below! mount bromo is an active volcano in east java. it is about 2,329 meters high. many tourists visit mount bromo to see the sunrise, which is very beautiful. the mountain is part of bromo tengger semeru national park. what do tourists usually see from mount bromo? * sunset waterfall sunrise river sea",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 11.6
+    },
+    {
+      "query": "read the text below! mount bromo is an active volcano in east java. it is about 2,329 meters high. many tourists visit mount bromo to see the sunrise, which is very beautiful. the mountain is part of bromo tengger semeru national park. where is mount bromo located? * west java central java east java yogyakarta bali",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "samsat keliling ijen",
+      "page": "/travel-guide/ijen-health-screening",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 56
+    },
+    {
+      "query": "sewu",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 8.9
+    },
+    {
+      "query": "sewu waterfall",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 14.37
+    },
+    {
+      "query": "sewu waterfall indonesia",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
+    },
+    {
+      "query": "singapore to mount bromo",
+      "page": "/markets/singapore",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 53.33
+    },
+    {
+      "query": "surabaya bromo tour",
+      "page": "/tours/from-surabaya/bromo-2d1n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "surabaya to ijen",
+      "page": "/tours/from-surabaya/ijen-2d1n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "surabaya to mount bromo distance",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "query": "surabaya to tumpak sewu",
+      "page": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "surabaya tumpak sewu",
+      "page": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "surabaya volcano bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
+    },
+    {
+      "query": "surabaya volcano bromo",
+      "page": "/tours/from-surabaya",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 81
+    },
+    {
+      "query": "tiket.bbksdajatim.org",
+      "page": "/verify-jvto",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "tinggi bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "tinggi ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "tour privado de 3 días en bromo e ijen desde surabaya",
+      "page": "/tours/from-surabaya",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 24.67
+    },
+    {
+      "query": "tour privado de 3 días en bromo e ijen desde surabaya",
+      "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 25.11
+    },
+    {
+      "query": "tour privado de 3 días en bromo e ijen desde surabaya",
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+      "clicks": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 27.66
+    },
+    {
+      "query": "tour privato di 3 giorni a bromo e ijen da surabaya",
+      "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 28
+    },
+    {
+      "query": "tumpak",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 28
+    },
+    {
+      "query": "tumpak sewu",
+      "page": "/destinations/papuma-beach",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "tumpak sewu",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 32.23
+    },
+    {
+      "query": "tumpak sewu and bromo tour",
+      "page": "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "tumpak sewu canyon",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "tumpak sewu java",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "tumpak sewu semeru",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "tumpak sewu temperature",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 5.61
+    },
+    {
+      "query": "tumpak sewu tour",
+      "page": "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "tumpak sewu tour",
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "tumpak sewu viewpoint",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "tumpak sewu wasserfall",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.6
+    },
+    {
+      "query": "tumpak sewu waterfall",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 13.07
+    },
+    {
+      "query": "tumpak sewu waterfall",
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-3d2n",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "tumpak sewu waterfall",
+      "page": "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "tumpak sewu waterfall height",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "tumpak sewu waterfall semeru",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "tumpak sewu waterfall weather",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.75
+    },
+    {
+      "query": "tumpak sewu waterfalls",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11.67
+    },
+    {
+      "query": "tumpak sewu weather",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5.67
+    },
+    {
+      "query": "tumpak sewu weather",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 10.14
+    },
+    {
+      "query": "tumpak terrace",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    },
+    {
+      "query": "tumpaksewu waterfall",
+      "page": "/destinations/tumpak-sewu-waterfall",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "twa kawah ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "twa kawah ijen",
+      "page": "/tours/from-surabaya/ijen-2d1n",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "query": "visite privée de 3 jours à bromo et ijen de surabaya",
+      "page": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 22
+    },
+    {
+      "query": "visite privée de 3 jours à bromo et ijen de surabaya",
+      "page": "/tours/from-surabaya/ijen-bromo-madakaripura-3d2n",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 23.13
+    },
+    {
+      "query": "volcan ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "query": "volcan ijen",
+      "page": "/travel-guide/weather-and-closures",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "volcano bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 23.5
+    },
+    {
+      "query": "volcano ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 47
+    },
+    {
+      "query": "weather mount bromo",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 14
+    },
+    {
+      "query": "what is the longitude and latitude of ijen",
+      "page": "/destinations/ijen-crater",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "where is bromo located",
+      "page": "/destinations/mount-bromo",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.2
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 //
 // This generator owns exactly one output file (OWNED_OUTPUT_RE) and never touches
 // route-output-index.json, source-output-map.json, or schema-types-index.json.
-// Writing a route row would push contentRoutes past the hard 51 assertion in
+// Writing a route row would push contentRoutes past the hard 49 assertion in
 // deploy-vps.yml and fail every deploy.
 //
 // There is no placeholder mechanism anywhere else in this repo; the substituter

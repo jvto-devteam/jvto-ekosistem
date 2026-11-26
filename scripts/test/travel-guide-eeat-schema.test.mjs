@@ -8,7 +8,9 @@
  *      and nowhere else: travel-guide pages carry no tags, so no reviewer is ever implied.
  *   3. Every bare @id in author / reviewedBy / about / mentions is one jvto-web also defines, so nothing
  *      dangles on the live page.
- *   4. The Ijen health-screening page keeps its `about` (the doctor) and its two BBKSDA `mentions`.
+ *   4. The Ijen health-screening page keeps its `about` (the doctor) and its two BBKSDA `mentions`, and cites every
+ *      dated incident report in destination-knowledge/ijen-incidents.json (moved here from the Kawah Ijen guide post,
+ *      consolidated 2026-11-26) and carries its evidence images.
  *   5. The stale "JVTO ops team" author label is gone from sources and rendered outputs.
  */
 import assert from "node:assert/strict";
@@ -77,6 +79,11 @@ assert.deepEqual([...reviewed].sort(), [...REVIEWED_ROUTES].sort(), "reviewedBy 
   const page = graph.find((n) => n["@id"] === `${ORIGIN}/travel-guide/ijen-health-screening#webpage`);
   assert.deepEqual(page.about, [{ "@id": DOCTOR_ID }], "ijen-health-screening: about must stay the doctor");
   assert.deepEqual(page.mentions, [{ "@id": TERM_SE35_ID }, { "@id": TERM_SE1658_ID }], "ijen-health-screening: mentions must stay SE.35 and SE.1658");
+  const incidents = (await readJson("1-knowledge-and-evidence-core/destination-knowledge/ijen-incidents.json")).cases;
+  const cited = new Set((page.citation ?? []).map((c) => c.url));
+  const missing = incidents.filter((c) => !cited.has(c.url)).map((c) => `${c.id} ${c.url}`);
+  assert.deepEqual(missing, [], `ijen-health-screening must cite all ${incidents.length} incident reports`);
+  assert.ok((page.associatedMedia?.length ?? 0) >= 2, "ijen-health-screening must carry its evidence images");
 }
 
 // 5. The retired "JVTO ops team" author label does not return on a travel-guide or blog page

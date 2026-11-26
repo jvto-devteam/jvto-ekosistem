@@ -108,15 +108,15 @@
     "blog/detail": {
       "enforcement": "ekosistem-artifact",
       "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
-      "routeCount": 3,
+      "routeCount": 1,
       "requiredTypes": ["BlogPosting", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": ["WebPage"],
       "singletonTypes": ["BlogPosting", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
       "requiredIdFragments": ["#webpage", "#organization"],
-      "note": "The Article node carries the #webpage fragment, not an #article one. Recorded as measured rather than normalised: renaming a published @id is a live-output change and is out of T03's scope.",
+      "note": "The Article node carries the #webpage fragment, not an #article one. Recorded as measured rather than normalised: renaming a published @id is a live-output change and is out of T03's scope. routeCount 3 -> 1 on 2026-11-26: the two 2026-06-11 Ijen posts were consolidated into /travel-guide/ijen-health-screening and /destinations/ijen-crater (decision consolidation-301-allowed).",
       "webAssembledTypes": {
-        "sampledRoute": "/blog/2026-06-11-ijen-medical-checkup-requirement",
+        "sampledRoute": "/blog/why-not-unlicensed-ijen-operator",
         "types": ["BreadcrumbList", "WebSite"]
       }
     },

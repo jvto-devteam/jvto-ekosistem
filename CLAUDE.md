@@ -24,7 +24,7 @@ npm run sync:booking:dry-run    # every sync:* has a :dry-run twin; use it local
 ```
 
 CI (`deploy-vps.yml`) runs `test:review-schema && test:schema`, then
-`render:web-content`, then asserts the route count (51 CMS routes + one per
+`render:web-content`, then asserts the route count (49 CMS routes + one per
 `reviews.json` record + one per `*.product-contract.json`). A render change that
 adds or drops a CMS route fails the deploy until that number is updated.
 

@@ -17,7 +17,9 @@ const page = graph.find((n) => n["@id"] === `${ORIGIN}/travel-guide/ijen-health-
 // Every outbound article the guide links to is a citation in its graph (read from the source text, none typed).
 {
   const body = source.content.payload.sections.map((section) => section.body_md ?? "").join(" ");
-  const articleHosts = /times\.co\.id|kompas\.com|detik\.com|kumparan\.com|liputan6\.com|kabarbanyuwangi\.co\.id|bwi24jam\.co\.id/;
+  // antaranews, kompas.id, tempo and the Ministry of Forestry portal joined on 2026-11-26 with the dated incident list
+  // and the requirement check moved here from the two consolidated Ijen blog posts.
+  const articleHosts = /times\.co\.id|kompas\.com|kompas\.id|detik\.com|kumparan\.com|liputan6\.com|kabarbanyuwangi\.co\.id|bwi24jam\.co\.id|antaranews\.com|tempo\.co|kehutanan\.go\.id/;
   const linked = new Set([...body.matchAll(/https?:\/\/[^\s)"'<>\]|\\]+/g)].map((m) => m[0]).filter((u) => articleHosts.test(u)));
   // The page also cites the hashed documents it talks about (meta.evidenceDocumentSlugs); those are not articles.
   const articles = page.citation.filter((c) => c["@type"] !== "DigitalDocument");

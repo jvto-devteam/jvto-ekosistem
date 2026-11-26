@@ -35,12 +35,18 @@ const reg = JSON.parse(fs.readFileSync(path.join(ROOT, "1-knowledge-and-evidence
   assert.ok(trust.includes(`${reg.summary.reported_deaths} reported deaths on the Kawah Ijen trail`), "E015 must match register total");
 }
 
-// the guide blog states totals in words; they must equal the register
+// the totals stated in words must equal the register: the Ijen pillar's answer block and the dated list on the
+// health-screening guide (both took these sentences over from the Kawah Ijen guide post, consolidated 2026-11-26)
 {
-  const words = { 5: "five", 7: "seven" };
-  const blog = fs.readFileSync(path.join(ROOT, "1-knowledge-and-evidence-core/blog/kawah-ijen-guide.source.json"), "utf8");
-  assert.ok(blog.includes(`at least ${words[reg.summary.reported_deaths]} reported deaths between 2015 and 2024, ${words[reg.summary.reported_medical]} of them medical`), "blog total must match register");
-  assert.ok(blog.includes(`Of the ${words[reg.summary.reported_deaths]} deaths reported on this hike between 2015 and 2024, ${words[reg.summary.reported_medical]} were medical`), "blog list intro must match register");
+  const words = { 2: "two", 5: "five", 7: "seven" };
+  const [total, medical, falls] = [reg.summary.reported_deaths, reg.summary.reported_medical, reg.summary.reported_falls].map((n) => words[n]);
+  const pillar = JSON.parse(fs.readFileSync(path.join(ROOT, "1-knowledge-and-evidence-core/destination-knowledge/ijen-crater.content.json"), "utf8"));
+  const block = (pillar.answerBlocks ?? []).find((b) => b.id === "is-ijen-dangerous");
+  assert.ok(block, "pillar answer block is-ijen-dangerous exists");
+  assert.ok(block.answer.includes(`at least ${total} reported deaths between 2015 and 2024, ${medical} of them medical and ${falls} of them falls`), "pillar total must match register");
+  const guide = fs.readFileSync(path.join(ROOT, "1-knowledge-and-evidence-core/travel-guide/ijen-health-screening.source.json"), "utf8");
+  assert.ok(guide.includes(`Of the ${total} deaths reported on this hike between 2015 and 2024, ${medical} were medical and ${falls} were falls`), "guide list intro must match register");
+  for (const c of reg.cases) assert.ok(guide.includes(c.url), `health-screening guide lists ${c.id}`);
 }
 
 console.log("ijen-incidents.test.mjs: all assertions passed");
