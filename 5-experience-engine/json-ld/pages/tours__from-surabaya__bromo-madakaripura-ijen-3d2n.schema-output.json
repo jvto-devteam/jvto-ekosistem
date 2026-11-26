@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-25T14:06:12.000Z",
+  "generated_at": "2026-11-26T22:44:25.000Z",
   "route": "/tours/from-surabaya/bromo-madakaripura-ijen-3d2n",
   "domain": "tours",
   "slug": "from-surabaya/bromo-madakaripura-ijen-3d2n",
@@ -370,7 +370,12 @@
                 "@type": "TouristAttraction",
                 "name": "Madakaripura Trekking",
                 "description": "Arrive at Madakaripura and start trekking. Arrive at the Madakaripura area and begin the scheduled trekking session, using the full activity block for the on-site waterfall exploration as planned.",
-                "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall"
+                "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall",
+                "containedInPlace": {
+                  "@type": "TouristAttraction",
+                  "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#attraction",
+                  "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall"
+                }
               }
             },
             {
@@ -1000,7 +1005,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-11-25T14:06:12.000Z",
+    "generated_at": "2026-11-26T22:44:25.000Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-surabaya__bromo-madakaripura-ijen-3d2n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

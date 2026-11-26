@@ -25,7 +25,7 @@ const BUDGETS = {
   "tours__from-surabaya__bromo-2d1n.schema-output.json": 13000, // 11900 -> 13000 on purpose 2026-11-19: each journey-responsibility stage is a property of the trip (measured 12369, +5%); 10300 -> 11900 on purpose 2026-10-23: page layer + hashed document citations (measured 11278, +5%)
   "tours__from-surabaya__bromo-madakaripura-ijen-3d2n.schema-output.json": 36000, // 33900 -> 36000 on purpose 2026-11-19: each journey-responsibility stage is a property of the trip (measured 34254, +5%)
   "tours__from-surabaya__ijen-2d1n.schema-output.json": 15800, // 14100 -> 15800 on purpose 2026-11-19: each journey-responsibility stage is a property of the trip (measured 15035, +5%); 11500 -> 14100 on purpose 2026-10-23: page layer + hashed document citations (measured 13387, +5%)
-  "tours__from-surabaya__ijen-bromo-madakaripura-3d2n.schema-output.json": 37900,
+  "tours__from-surabaya__ijen-bromo-madakaripura-3d2n.schema-output.json": 40000, // 37900 -> 40000 on purpose 2026-11-26: each itinerary stop names its destination pillar entity (containedInPlace #attraction, P1-GRAPH-IDS) (measured 38040, +5%)
   "tours__from-surabaya__ijen-bromo-madakaripura-4d3n.schema-output.json": 34800, // 32600 -> 34800 on purpose 2026-11-19: each journey-responsibility stage is a property of the trip (measured 33129, +5%)
   "tours__from-surabaya__ijen-bromo-madakaripura-malang-5d4n.schema-output.json": 22300, // 20900 -> 22300 on purpose 2026-11-19: each journey-responsibility stage is a property of the trip (measured 21234, +5%); 18100 -> 20900 on purpose 2026-10-23: page layer + hashed document citations (measured 19835, +5%)
   "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-4d3n.schema-output.json": 40300,
@@ -33,7 +33,7 @@ const BUDGETS = {
   "tours__from-surabaya__ijen-papuma-tumpak-sewu-bromo-malang-6d5n.schema-output.json": 25800, // 24400 -> 25800 on purpose 2026-11-19: each journey-responsibility stage is a property of the trip (measured 24562, +5%); 21600 -> 24400 on purpose 2026-10-23: page layer + hashed document citations (measured 23153, +5%)
   "tours__from-surabaya__taman-safari-prigen-bromo-madakaripura-3d2n.schema-output.json": 15600, // 14400 -> 15600 on purpose 2026-11-19: each journey-responsibility stage is a property of the trip (measured 14836, +5%); 12700 -> 14400 on purpose 2026-10-23: page layer + hashed document citations (measured 13680, +5%)
   "tours__from-surabaya__tumpak-sewu-bromo-3d2n.schema-output.json": 14600, // 13400 -> 14600 on purpose 2026-11-19: each journey-responsibility stage is a property of the trip (measured 13822, +5%); 11700 -> 13400 on purpose 2026-10-23: page layer + hashed document citations (measured 12686, +5%)
-  "tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.schema-output.json": 31500, // 29900 -> 31500 on purpose 2026-10-23: page layer + hashed document citations (measured 29980, +5%)
+  "tours__from-surabaya__tumpak-sewu-bromo-ijen-4d3n.schema-output.json": 33100, // 31500 -> 33100 on purpose 2026-11-26: itinerary stops name their destination pillar entity (measured 31521, +5%); 29900 -> 31500 on purpose 2026-10-23: page layer + hashed document citations (measured 29980, +5%)
   "verify-jvto__police-safety.schema-output.json": 17200, // 3100 -> 17200 on purpose 2026-10-23: page layer + hashed document citations (measured 16338, +5%)
 };
 const REGISTRY_NAMES = new Set(JSON.parse(readFileSync(path.join(root, "1-knowledge-and-evidence-core/organization-identity/external-entities.json"), "utf8")).records.map((record) => record.canonicalName));

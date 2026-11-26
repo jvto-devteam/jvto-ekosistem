@@ -99,12 +99,9 @@ await withTempRoot(async (root) => {
     },
   });
   const node = await buildOrganizationNode(root, "/");
-  assert.deepEqual(node.aggregateRating, {
-    "@type": "AggregateRating",
-    ratingValue: 4.9,
-    reviewCount: 152,
-    bestRating: 5,
-  });
+  // Decision org-rating-removed (2026-11-26): even with a valid Google Maps profile,
+  // the Organization node carries no aggregateRating.
+  assert.equal("aggregateRating" in node, false);
   assert.equal(node["@id"], "https://javavolcano-touroperator.com/#organization");
   assert.equal(node.name, "Java Volcano Tour Operator");
 });

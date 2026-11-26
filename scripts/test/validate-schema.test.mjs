@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { checkDanglingReferences, checkNoMissingIds, checkNoZeroRatings } from "../validate-schema.mjs";
+import { checkDanglingReferences, checkNoMissingIds, checkNoOrganizationRating, checkNoZeroRatings } from "../validate-schema.mjs";
 
 {
   const graph = { "@graph": [{ "@type": "Organization" }] };
@@ -189,6 +189,20 @@ import { checkDanglingReferences, checkNoMissingIds, checkNoZeroRatings } from "
   const violations = checkDanglingReferences(graph, "/travel-guide");
   assert.equal(violations.length, 1);
   assert.match(violations[0], /#webpage/);
+}
+
+{
+  // Decision org-rating-removed: a rating on any Organization-class node fails; a tour's own rating passes.
+  const rating = { "@type": "AggregateRating", ratingValue: 4.9, reviewCount: 206 };
+  const graph = {
+    "@graph": [
+      { "@id": "https://javavolcano-touroperator.com/#organization", "@type": ["Organization", "TravelAgency", "LocalBusiness"], aggregateRating: rating },
+      { "@id": "https://javavolcano-touroperator.com/tours/from-bali/x#tour", "@type": ["TouristTrip", "Product"], aggregateRating: rating },
+    ],
+  };
+  const violations = checkNoOrganizationRating(graph, "/");
+  assert.equal(violations.length, 1);
+  assert.match(violations[0], /org-rating-removed/);
 }
 
 console.log("validate-schema.test.mjs: all assertions passed");

@@ -587,6 +587,30 @@
       "decision": "The first price shown on every tour surface (hero, sticky bar, opening booking card, listing card, meta description, hub \"From\", {PRICE_FROM}, llms.txt, Merchant feed) is the per-person price of the 2-pax tier, labelled \"(2 travelers)\". Pax choice and per-pax tier logic do not change (selector and validation keep minPaxOperational). JSON-LD AggregateOffer.lowPrice and all tiers stay honest (cheapest tier). Replaces the 2026-09-20 decision that the hero/booking-card gap was intentional.",
       "why": "Owner, 2026-10-25: \"harga tampilan di awal adalah untuk 2 pax, bukan 1 pax; pilihan dan logika berdasarkan pax tetap sama\".",
       "note": "Recorded here 2026-11-21: until then it lived only in owner memory (project_decision_tour_price_tiering_intentional), the header of scripts/test/tour-hub-display-price.test.mjs and a comment in jvto-web src/lib/ecosystemContent/tourPackageDetail.ts. One helper: jvto-web src/lib/pricing/tourPrice.ts (displayPrice). scripts/verify-live-parity.mjs looks for the 2-pax price. Effect measured in jvto-web STATUS.yaml TOUR_FAMILY_AUDIT_2026_10_25."
+    },
+    {
+      "id": "org-rating-removed",
+      "date": "2026-11-26",
+      "decision": "No aggregateRating on any Organization / LocalBusiness / TravelAgency node, on every route, and no organisation-rating fallback on products in the Google Things to Do feed. The Google Maps rating stays visible as text; per-tour aggregateRating still comes only from that tour's own reviews (per-tour-aggregate-rating). Enforced by validate-schema.mjs checkNoOrganizationRating.",
+      "why": "Owner, 2026-11-26, plan approval in session: \"bongkar, jangan pertahankan bangunan lama; ikuti contoh mekanikal Seek Sophie\"; answers: OD1 yes, 301 konsolidasi yes, locale /id/ now, copy ditulis dari ekosistem, push per fase. Google review-snippet policy: self-serving reviews on Organization/LocalBusiness are ineligible and ratings aggregated from other websites are forbidden."
+    },
+    {
+      "id": "consolidation-301-allowed",
+      "date": "2026-11-26",
+      "decision": "301 redirects are allowed to consolidate a duplicate answer page into its one home (e.g. a blog post that restates a travel-guide or destination pillar). The unique content of the redirected page is moved into the home first. Replaces the jvto-web \"no new 301s\" rule for this purpose only; review permalinks still stay indexed (review-permalinks-stay-indexed).",
+      "why": "Owner, 2026-11-26, plan approval in session: \"bongkar, jangan pertahankan bangunan lama; ikuti contoh mekanikal Seek Sophie\"; answers: OD1 yes, 301 konsolidasi yes, locale /id/ now, copy ditulis dari ekosistem, push per fase."
+    },
+    {
+      "id": "id-locale-now",
+      "date": "2026-11-26",
+      "decision": "An Indonesian (/id/) locale with reciprocal hreflang is built now (supersedes PRIORITIES OD4 'defer to stage 2'): first the three destination pillars, /travel-guide/ijen-health-screening and the two tour hubs. Text is authored in ekosistem in the same source (i18n.id), never machine-translated raw.",
+      "why": "Owner, 2026-11-26, plan approval in session: \"bongkar, jangan pertahankan bangunan lama; ikuti contoh mekanikal Seek Sophie\"; answers: OD1 yes, 301 konsolidasi yes, locale /id/ now, copy ditulis dari ekosistem, push per fase. Seek Sophie ranks 'mount bromo' through its /id/ guide."
+    },
+    {
+      "id": "copy-authored-in-ekosistem",
+      "date": "2026-11-26",
+      "decision": "Question-form H2s, answer blocks, pillar copy and the 3D2N twin texts are written directly in ekosistem sources and shipped without per-sentence owner approval. Locked facts still bind (no PT incorporation year, Google Maps-only public rating, mandatory Ijen health screening with no validity window, SE.1658 vs SE.35). Web keeps rendering only (web-renders-never-authors).",
+      "why": "Owner, 2026-11-26, plan approval in session: \"bongkar, jangan pertahankan bangunan lama; ikuti contoh mekanikal Seek Sophie\"; answers: OD1 yes, 301 konsolidasi yes, locale /id/ now, copy ditulis dari ekosistem, push per fase."
     }
   ],
   "backlog": [

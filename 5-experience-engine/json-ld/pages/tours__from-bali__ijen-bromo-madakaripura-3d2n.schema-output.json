@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-25T14:06:12.000Z",
+  "generated_at": "2026-11-26T22:44:25.000Z",
   "route": "/tours/from-bali/ijen-bromo-madakaripura-3d2n",
   "domain": "tours",
   "slug": "from-bali/ijen-bromo-madakaripura-3d2n",
@@ -413,7 +413,12 @@
                 "@type": "TouristAttraction",
                 "name": "Madakaripura Trekking",
                 "description": "Arrive at Madakaripura and start trekking. This is the main on-site activity window at Madakaripura Waterfall, dedicated to the trek segment as listed in the schedule.",
-                "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall"
+                "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall",
+                "containedInPlace": {
+                  "@type": "TouristAttraction",
+                  "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#attraction",
+                  "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall"
+                }
               }
             },
             {
@@ -423,7 +428,12 @@
                 "@type": "TouristAttraction",
                 "name": "Lunch After Trek (Own Expense)",
                 "description": "After trekking, have lunch (fees not included). This is the planned meal break after the Madakaripura trekking segment, with dining costs handled personally.",
-                "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall"
+                "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall",
+                "containedInPlace": {
+                  "@type": "TouristAttraction",
+                  "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#attraction",
+                  "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall"
+                }
               }
             },
             {
@@ -620,7 +630,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-11-25T14:06:12.000Z",
+    "generated_at": "2026-11-26T22:44:25.000Z",
     "source_files": [
       "2-product-and-commercial-core/tour-products/tours__from-bali__ijen-bromo-madakaripura-3d2n.product-contract.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json"

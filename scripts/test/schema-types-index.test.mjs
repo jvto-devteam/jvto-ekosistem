@@ -18,17 +18,16 @@ const organization = home.json_ld["@graph"].find((node) =>
     ? node["@type"].includes("Organization")
     : node["@type"] === "Organization",
 );
-assert.equal(organization.aggregateRating?.["@type"], "AggregateRating");
-assert.ok(organization.aggregateRating.ratingValue > 0);
-assert.ok(organization.aggregateRating.reviewCount >= 1);
+// Decision org-rating-removed (2026-11-26): the Organization node carries no rating.
+assert.equal("aggregateRating" in organization, false);
 
 assert.ok(
   reviews.json_ld["@graph"].some((node) => node["@type"] === "ItemList" && String(node["@id"]).endsWith("#review-index")),
   "the review hub graph must list the review detail pages in one ItemList",
 );
 
-assert.match(index.knownOmissions.AggregateRating, /emitted/i);
-assert.match(index.knownOmissions.AggregateRating, /Google Maps only/i);
+assert.match(index.knownOmissions.AggregateRating, /org-rating-removed/);
+assert.match(index.knownOmissions.AggregateRating, /NOT emitted on Organization/);
 assert.match(index.knownOmissions.Review, /emitted/i);
 assert.doesNotMatch(index.knownOmissions.AggregateRating, /intentionally absent from every schema-output\.json/i);
 assert.doesNotMatch(index.knownOmissions.Review, /intentionally absent from every schema-output\.json/i);

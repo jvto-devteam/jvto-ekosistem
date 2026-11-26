@@ -34,7 +34,7 @@ belum ada). Kerjakan dari atas; P0 "simpan baseline sebelum" wajib selesai sebel
 | P0-SEO-BASELINE | 0 | Simpan baseline SEO "sebelum" dari produksi (GSC 90 hari, ambang 50 impresi) | G7–G13 | eko `state/seo-baseline/2026-11-26.json` | Berkas ada sebelum merge apa pun | TODO |
 | P1-IJEN-ANSWERS | 1 | Answer block 8 tema Ijen, subjudul berbentuk pertanyaan, blok "Who operates this trip" | G6, G7 | eko `destination-knowledge/ijen-crater.content.json`, sumber health-screening | `npm run check:single-home` hijau; curl live memuat tiap passage | TODO |
 | P1-GRAPH-IDS | 1 | Graf `@id`: ItemList memakai `#tour`, hari tur merujuk `#attraction`, Person ganda di `/verify-jvto` | — | web `buildDestinationsSchemas.ts`; eko `scripts/lib/build-tourist-trip.mjs` | R1 hijau pada sapuan | TODO |
-| P1-BBKSDA-HOME | 1 | Satu rumah "bbksda ijen"/surat sehat: blog 2026-06-11 jadi narasi lapangan dan menautkan health-screening (tanpa 301) | G12, G13 | eko sumber blog | GSC 90 hari: ≤4 URL pada "bbksda ijen" | TODO |
+| P1-BBKSDA-HOME | 1 | Satu rumah "bbksda ijen"/surat sehat: blog duplikat di-301 ke rumahnya setelah isi uniknya dipindah (`consolidation-301-allowed`) | G12, G13 | eko sumber blog | GSC 90 hari: ≤4 URL pada "bbksda ijen" | TODO |
 | P1-3D2N-TWINS | 1 | Kembar 3D2N dibedakan lewat judul/lead menurut urutan rute (bukan merge) | G13 | eko `*.product-contract.json` (teks butuh persetujuan pemilik, OD7) | Kueri terjemahan berpindah ke satu PDP | TODO |
 | P2-PRICE-REVIEWS | 2 | Harga "From" dan jumlah ulasan per platform tampak di pilar (via `{TOKEN}`), tidak pernah digabung lintas platform | G10 | eko sumber | Paritas live | TODO |
 | P2-CREW-FIELD | 2 | Passage lapangan kru + foto asli ber-`creator` di tiga pilar; ganti og:image Ijen (foto 2019) | G7–G9 | eko + `public/uploads` | Tampak di DOM, `creator` = `#person` | TODO |
@@ -87,7 +87,7 @@ belum ada). Kerjakan dari atas; P0 "simpan baseline sebelum" wajib selesai sebel
 | L4 | Tanggung jawab dan pengalaman tangan pertama di atas lipatan (badan hukum, NIB, kru bernama, dokter) | QRG §2.5, §3.4, §5.2.2 | Blok tampak di pilar dan PDP |
 | L5 | Dokumentasi untuk margin masuk: harga "From IDR" + jumlah ulasan per platform di HTML | arXiv:2608.07069 (OR 1,92 / 1,64 / 1,54) | Paritas live; rating tidak digabung |
 | L6 | Koroborasi independen dan entitas (koreksi sumber yang menyebut 2016, Surabaya, NIB salah; Business Profile; Wikidata `inception` kosong; liputan media) | QRG §2.5, §3.3.3; Knowledge Graph help; arXiv:2607.15771 | G5, G15 |
-| L7 | Konsolidasi rumah jawaban tanpa 301 | How Search works (klaster kanonik); keputusan 2026-11-20 | G12, G13 |
+| L7 | Konsolidasi rumah jawaban: satu rumah, duplikat di-301 (`consolidation-301-allowed`) | How Search works (klaster kanonik); keputusan 2026-11-20 | G12, G13 |
 | L8 | Pengukuran multi-run | arXiv:2609.22655, 2604.27790 | G4 diukur dengan aturan di atas |
 
 **Bukan tuas** (boleh dikerjakan hanya untuk paritas, tidak pernah sebagai pengganti L1–L8):
@@ -102,6 +102,11 @@ belum ada). Kerjakan dari atas; P0 "simpan baseline sebelum" wajib selesai sebel
   relatively equal"); melaporkan markup Seek Sophie ke Google.
 
 ## Antrean keputusan pemilik (OD1–OD7)
+
+**Dijawab pemilik 2026-11-26** (`goals.json` `decisions[]`): OD1 **setuju** (`org-rating-removed`), OD4 **jalan sekarang**
+(`id-locale-now`), OD7 **setuju, teks ditulis dari ekosistem tanpa persetujuan per kalimat** (`copy-authored-in-ekosistem`),
+301 konsolidasi **diizinkan** (`consolidation-301-allowed`). Ritme: push per fase, ekosistem dulu lalu web, tidak berdekatan.
+Rencana eksekusi F0–F5: `docs/research/2026-11-26-*` + PR sesi ini. Sisa terbuka: OD2, OD3, OD5, OD6.
 
 Pemilik cukup menjawab "setuju" atau "tidak, karena X". Tanpa alasan spesifik, default = rekomendasi.
 
@@ -124,7 +129,7 @@ dan di `/api/file` produksi; klaim inventaris riset "feed 0 rating" salah.
 | Usulan | Sumber usulan | Ditutup oleh |
 |---|---|---|
 | noindex `/why-jvto/reviews/[id]` | Drive "02" WS1, "Audit Struktur Konten" | `review-permalinks-stay-indexed` (2026-11-20) |
-| 301 rijik → weather-and-closures, police-escort → safety-on-tours | "02" WS3, Audit | `ia-audit-travel-guide-keeps-eleven-guides` (2026-11-20); jvto-web "no new 301s". Satu-satunya pengecualian: `privacy-policy-legacy-url-redirects` |
+| 301 rijik → weather-and-closures, police-escort → safety-on-tours | "02" WS3, Audit | `ia-audit-travel-guide-keeps-eleven-guides` (2026-11-20): kesebelas panduan tetap. **Catatan 2026-11-26:** "no new 301s" dicabut untuk duplikat jawaban (`consolidation-301-allowed`); panduan berbeda niat tetap tidak di-301 |
 | Pindahkan/hapus Six Questions dari /policy | Audit, "02" WS2/WS4 | `six-questions-block-stays-on-its-pages` |
 | SSOT `ssot-entities-and-rules.json` di repo Next.js | "02" Guardrail 5 | `web-renders-never-authors` |
 | FAQPage sebagai `requiredTypes` / pengejar rich result | "02" WS5, EEAT Drive | Fitur dihentikan Google 2026-05-07; FAQPage hanya paritas |
@@ -132,6 +137,8 @@ dan di `/api/file` produksi; klaim inventaris riset "feed 0 rating" salah.
 | taxId `01.000.000.0-000.000`, deposit/cancellation dari "02" | "02" | Placeholder; hanya dari `policies/booking-payment-cancellation.source.json` |
 | Tahun inkorporasi PT apa pun | — | DEC-002 (`trust-claims.json` C8 `decisions[]`): `legal_incorporation_year` = `null` |
 | Rating gabungan lintas platform | — | Keputusan 2026-08-15: rating publik Google Maps saja |
+| `aggregateRating` di node Organization | — | `org-rating-removed` (2026-11-26); dijaga `checkNoOrganizationRating` |
+| Tunda locale /id/ | PRIORITIES OD4 lama | `id-locale-now` (2026-11-26) |
 | Urutan kerja tindak lanjut audit IA | — | `single-execution-order-2026-11-20` (izin push-nya sudah habis) |
 
 ## Disiplin sumber
