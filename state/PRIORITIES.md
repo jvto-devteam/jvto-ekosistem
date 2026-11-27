@@ -24,7 +24,7 @@ Posisi head term (G7–G9) adalah diagnostik, bukan tujuan.
 
 ## Urutan eksekusi P0–P5
 
-Status per 2026-11-27 (live): lihat `statusNote` tiap item di `goals.json` `priorities[]`. Tersisa terbuka: P1-BBKSDA-HOME (ukur ulang), P2-PRICE-REVIEWS, P2-CREW-FIELD, P2-REVIEW-LINKS, P3-CORROBORATION, P3-PURCHASE-RECON, P5-CWV; keputusan pemilik OD2, OD3, OD5, OD6, plus kalimat "BBKSDA park clearance" (lihat handoff). (tanpa keputusan kebijakan baru)
+Status per 2026-11-27 (live): lihat `statusNote` tiap item di `goals.json` `priorities[]`. Tersisa terbuka: P1-BBKSDA-HOME (ukur ulang), P2-PRICE-REVIEWS, P2-CREW-FIELD, P2-REVIEW-LINKS, P3-CORROBORATION, P3-PURCHASE-RECON; keputusan pemilik OD2, OD3, OD5, OD6. Keputusan F5 2026-11-27 di `goals.json` `decisions[]`: `ijen-entry-booking-not-park-clearance`, `ijen-minimum-age-10`, `ijen-unsourced-facts-locked`, `review-permalinks-consolidated`, `no-summed-review-count`. (tanpa keputusan kebijakan baru)
 
 Status per 2026-11-26: semua `TODO` (tidak ada berkas hasil di `state/ai-visibility/` sesudah 2026-10-23, `state/seo-baseline/`
 belum ada). Kerjakan dari atas; P0 "simpan baseline sebelum" wajib selesai sebelum merge apa pun dari P1 ke bawah.
@@ -38,13 +38,13 @@ belum ada). Kerjakan dari atas; P0 "simpan baseline sebelum" wajib selesai sebel
 | P1-GRAPH-IDS | 1 | Graf `@id`: ItemList memakai `#tour`, hari tur merujuk `#attraction`, Person ganda di `/verify-jvto` | — | web `buildDestinationsSchemas.ts`; eko `scripts/lib/build-tourist-trip.mjs` | R1 hijau pada sapuan | DONE |
 | P1-BBKSDA-HOME | 1 | Satu rumah "bbksda ijen"/surat sehat: blog duplikat di-301 ke rumahnya setelah isi uniknya dipindah (`consolidation-301-allowed`) | G12, G13 | eko sumber blog | GSC 90 hari: ≤4 URL pada "bbksda ijen" | IN_PROGRESS |
 | P1-3D2N-TWINS | 1 | Kembar 3D2N dibedakan lewat judul/lead menurut urutan rute (bukan merge) | G13 | eko `*.product-contract.json` (teks butuh persetujuan pemilik, OD7) | Kueri terjemahan berpindah ke satu PDP | DONE |
-| P2-PRICE-REVIEWS | 2 | Harga "From" dan jumlah ulasan per platform tampak di pilar (via `{TOKEN}`), tidak pernah digabung lintas platform | G10 | eko sumber | Paritas live | TODO |
+| P2-PRICE-REVIEWS | 2 | Harga "From" dan jumlah ulasan per platform tampak di pilar (via `{TOKEN}`), tidak pernah digabung lintas platform | G10 | eko sumber | Paritas live | IN_PROGRESS (data kartu operasional eko) |
 | P2-CREW-FIELD | 2 | Passage lapangan kru + foto asli ber-`creator` di tiga pilar; ganti og:image Ijen (foto 2019) | G7–G9 | eko + `public/uploads` | Tampak di DOM, `creator` = `#person` | TODO |
-| P2-REVIEW-LINKS | 2 | Tautkan permalink ulasan dari PDP dan profil kru (permalink tetap terindeks) | — | web/eko | Tiap permalink punya ≥1 tautan masuk dari `<main>` | TODO |
-| P3-CORROBORATION | 3 | Ledger koroborasi + pasangannya di `/verify-jvto` | G15 | eko `corroboration-ledger.json` (baru) | Tiap kredensial punya ≥1 konfirmasi independen atau slot `null` | TODO |
+| P2-REVIEW-LINKS | 2 | Konsolidasi 271 permalink ulasan ke hub berpaginasi + 301; PDP dan profil kru menaut ke anchor (keputusan `review-permalinks-consolidated`) | — | web/eko | 271/271 permalink 301 ke halaman hub yang memuat `#review-<id>` | IN_PROGRESS |
+| P3-CORROBORATION | 3 | Ledger koroborasi + pasangannya di `/verify-jvto` | G15 | eko `corroboration-ledger.json` (baru) | Tiap kredensial punya ≥1 konfirmasi independen atau slot `null` | IN_PROGRESS (ledger eko; render web menunggu) |
 | P3-PURCHASE-RECON | 3 | Rekonsiliasi purchase Ads/GA4/Booking ID/Xendit (P0-C panduan GTTD 23-Nov) | G17 | GA4/Ads | Selisih ≤10% | TODO |
 | P4-BROMO-TUMPAK | 4 | Pilar Bromo dan Tumpak Sewu, 8 tema masing-masing | G6 | eko | Seperti P1-IJEN-ANSWERS | DONE |
-| P5-CWV | 5 | TBT homepage, CWV | — | web | Lab TBT ≤600 ms | TODO |
+| P5-CWV | 5 | TBT homepage, CWV | — | web | Lab TBT ≤600 ms | DONE 2026-11-27 (TBT 480 ms) |
 
 ## Goal G1–G17 (baseline [terukur] 2026-11-26 kecuali disebut lain; target = usulan analis)
 

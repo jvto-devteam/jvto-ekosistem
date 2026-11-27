@@ -1,6 +1,6 @@
 {
   "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker. priorities[] mirrors the ranked P0-P5 table of state/PRIORITIES.md (added 2026-11-26); change both in one commit.",
-  "updated": "2026-11-26",
+  "updated": "2026-11-27",
   "baseline": {
     "measuredAt": "2026-08-27",
     "staleness": "Marked 2026-11-26: measured over 295 sitemap routes; the route index now holds 339 routes (5-experience-engine/manifests/route-output-index.json). Historical; re-measure before quoting.",
@@ -148,9 +148,10 @@
       "goals": [
         "G10"
       ],
-      "status": "todo",
+      "status": "in_progress",
       "verify": "Live parity",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "2026-11-27 pillar sources carry operationalCard.requirements; the web card shows the From price (from the tour contracts) and Google / Trustpilot separately. {TOTAL_REVIEW_COUNT} retired. Pending in jvto-web."
     },
     {
       "id": "P2-CREW-FIELD",
@@ -170,9 +171,10 @@
       "rank": 2,
       "title": "Link review permalinks from PDPs and crew profiles (permalinks stay indexed)",
       "goals": [],
-      "status": "todo",
+      "status": "in_progress",
       "verify": "Each permalink has >=1 inbound link from <main>",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "2026-11-27 superseded by decision review-permalinks-consolidated: reviews move to a paginated hub with anchors; PDP and crew pages link to the anchor. Pending in jvto-web."
     },
     {
       "id": "P3-CORROBORATION",
@@ -181,9 +183,10 @@
       "goals": [
         "G15"
       ],
-      "status": "todo",
+      "status": "in_progress",
       "verify": "Each credential has >=1 independent confirmation or a null slot",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "2026-11-27 corroboration-ledger.json added (13 facts: 7 corroborated, 6 open with a note), guarded by corroboration-ledger.test.mjs. /verify-jvto rendering pending in jvto-web."
     },
     {
       "id": "P3-PURCHASE-RECON",
@@ -213,9 +216,10 @@
       "rank": 5,
       "title": "Homepage TBT, Core Web Vitals",
       "goals": [],
-      "status": "todo",
+      "status": "done",
       "verify": "Lab TBT <=600 ms",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "2026-11-27 Lighthouse mobile on https://javavolcano-touroperator.com/: TBT 480 ms, LCP 1.4 s, CLS 0, performance 0.86 (target <=600 ms met; the 3,040 ms figure was an older run). Remaining lever: Speed Index 3.8 s (620 KB HTML, 268 KB inline RSC, 75 KB JSON-LD)."
     }
   ],
   "decisions": [
@@ -619,6 +623,36 @@
       "date": "2026-11-26",
       "decision": "Question-form H2s, answer blocks, pillar copy and the 3D2N twin texts are written directly in ekosistem sources and shipped without per-sentence owner approval. Locked facts still bind (no PT incorporation year, Google Maps-only public rating, mandatory Ijen health screening with no validity window, SE.1658 vs SE.35). Web keeps rendering only (web-renders-never-authors).",
       "why": "Owner, 2026-11-26, plan approval in session: \"bongkar, jangan pertahankan bangunan lama; ikuti contoh mekanikal Seek Sophie\"; answers: OD1 yes, 301 konsolidasi yes, locale /id/ now, copy ditulis dari ekosistem, push per fase."
+    },
+    {
+      "id": "ijen-entry-booking-not-park-clearance",
+      "date": "2026-11-27",
+      "decision": "The sentence \"JVTO holds BBKSDA park clearance\" is retired in every source (no credential in credentials.json backs it). Replaced by \"JVTO books TWA Kawah Ijen entry tickets for every guest\" (ID: \"JVTO memesan tiket masuk TWA Kawah Ijen untuk setiap tamu\"). The HPWKI licence issued through BBKSDA (crew files) is a different, correct fact and stays.",
+      "why": "Owner, 2026-11-27: F5 approval package approved in session, then \"merge #42 dan catat keputusan F5 di goals.json\"."
+    },
+    {
+      "id": "ijen-minimum-age-10",
+      "date": "2026-11-27",
+      "decision": "CONFLICT-MINIMUM-AGE resolved: the Ijen minimum age is 10, published as a minimum only (the \"10-60\" upper bound is dropped). derivePublicationBlockers no longer emits the blocker.",
+      "why": "Owner, 2026-11-27: F5 approval package approved in session, then \"merge #42 dan catat keputusan F5 di goals.json\"."
+    },
+    {
+      "id": "ijen-unsourced-facts-locked",
+      "date": "2026-11-27",
+      "decision": "CIT-002 (Hutan Mati closure after an April 2024 fall) and CIT-003 (200-300 miners) are not published until a source is recorded; the sentences were removed from the EN and ID answer blocks. Open slots in backlog[].",
+      "why": "Owner, 2026-11-27: F5 approval package approved in session, then \"merge #42 dan catat keputusan F5 di goals.json\"."
+    },
+    {
+      "id": "review-permalinks-consolidated",
+      "date": "2026-11-27",
+      "decision": "The 271 /why-jvto/reviews/[id] permalinks are consolidated into a paginated hub (/why-jvto/reviews/page/N, every review visible in full with anchor #review-<id>) and 301 to it; PDPs and crew profiles show their own reviews inline, linking to that anchor. One Review @id per review. Supersedes the jvto-web scope rule \"permalink review tetap terindeks\". No aggregateRating on the hub or Organization; platform scores are never combined.",
+      "why": "Owner, 2026-11-27: F5 approval package approved in session, then \"merge #42 dan catat keputusan F5 di goals.json\". GSC 90d (2026-08-27..11-25): hub 1,088 impressions / 14 clicks; all 271 permalinks together 11 clicks. Seek Sophie runs one paginated hub with no per-review URLs."
+    },
+    {
+      "id": "no-summed-review-count",
+      "date": "2026-11-27",
+      "decision": "{TOTAL_REVIEW_COUNT} is retired: review counts are shown per platform only, never summed or averaged across platforms.",
+      "why": "Owner, 2026-11-27: F5 approval package approved in session, then \"merge #42 dan catat keputusan F5 di goals.json\"."
     }
   ],
   "backlog": [
@@ -718,6 +752,18 @@
       "status": "open - owner answers only",
       "evidence": "Done 2026-11-20: 26 Page_ID plus the 5 /verify-jvto routes traced; three of four audit rule contradictions gone; /privacy-policy redirects; menu names of why-jvto and policy live in the page sources; stacked narrative measured on 69 production pages: 49 pages state one topic in three or more sections (each Ijen tour page states the health screening in 11-12 sections), not yet cleaned because it removes page text; fact-retrievability benchmark 92.5% on page with 0 critical facts missing; GA4 baseline stored. Left: the owner answers in state/qa/ia-ssot-audit-2026-11-20/approval-list.md (eight stacked-narrative items of which A1 is one template change for 15 tour pages, three legacy 404 URLs, two naming items, Search Console access). Not measurable with any tool here: CTA zoning and section order.",
       "note": "Audit folder \"JVTO - Audit Arsitektur Informasi & SSOT Master (2026)\" (Drive export 2026-11-20). Trace and measurements: .audit/discovery/layer-trace.md, e1-recheck-results.md, consolidation-and-goal-map.md. Handoff state/handoff-2026-11-20-ia-ssot-audit.md."
+    },
+    {
+      "id": "CIT-002",
+      "status": "open",
+      "evidence": null,
+      "next": "Hutan Mati (Dead Forest) closure after a fatal fall in April 2024: needs a BBKSDA notice or a media report (URL + date) before the sentence returns to ijen-crater answerBlocks[crater-floor-closed]."
+    },
+    {
+      "id": "CIT-003",
+      "status": "open",
+      "evidence": null,
+      "next": "Ijen miner count (was \"200 to 300\"): needs a dated source (BBKSDA, the mining company or media) before a number returns to answerBlocks[miners]."
     }
   ]
 }
