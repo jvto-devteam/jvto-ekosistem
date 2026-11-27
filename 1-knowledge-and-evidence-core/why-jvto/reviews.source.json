@@ -151,6 +151,20 @@
             "packageLink": "View Tour Details →"
           }
         },
+        "archive": {
+          "_comment": "Review archive (decision review-permalinks-consolidated, 2026-11-27): every review in full, 25 per page, oldest first, anchor #review-<id>. The old /why-jvto/reviews/<id> URLs redirect here.",
+          "title": "Guest Reviews, Page {PAGE} of {PAGES} | Java Volcano Tour Operator",
+          "heading": "Every guest review, page {PAGE} of {PAGES}",
+          "description": "Every JVTO guest review in full, as written on Google Maps, Trustpilot and Tripadvisor: reviews {FROM} to {TO}, oldest first. Each platform keeps its own score; none are averaged together.",
+          "intro": "Each review is shown exactly as the guest wrote it on the platform named beside it, with a link to the original. The crew members it names link to their profiles.",
+          "labels": {
+            "previous": "← Previous page",
+            "next": "Next page →",
+            "original": "Read on {PLATFORM}",
+            "pages": "Pages",
+            "backToHub": "All reviews by platform and theme"
+          }
+        },
         "reviewThemes": [
           {
             "themeId": "T1",
