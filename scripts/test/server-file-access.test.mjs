@@ -28,6 +28,7 @@ try {
       "1-knowledge-and-evidence-core/organization-identity/organization.json",
       "1-knowledge-and-evidence-core/organization-identity/entity-graph-schema-facts.json",
       "1-knowledge-and-evidence-core/organization-identity/external-entities.json",
+      "1-knowledge-and-evidence-core/credentials-and-public-evidence/corroboration-ledger.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/ijen-crater-tour-requirements.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/review-platforms.json",
       "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",

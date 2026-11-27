@@ -24,8 +24,8 @@
     },
     {
       "pattern": "^1-knowledge-and-evidence-core/credentials-and-public-evidence/corroboration-ledger[.]json$",
-      "status": "internal",
-      "reason": "F5 2026-11-27: waits for the jvto-web /verify-jvto ledger table; flip to shown with its proof when that is live"
+      "status": "shown",
+      "proof": "web:verify-jvto CorroborationLedger table (src/components/verify/CorroborationLedger.tsx)"
     },
     {
       "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/things-to-do-ijen[.]places[.]json$",

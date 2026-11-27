@@ -89,7 +89,7 @@ const PUBLIC_FILE_ALLOWLIST = [
   // destination-knowledge: only <slug>.content.json (what jvto-web fetches). activity-profiles, destinations-master and ijen-incidents stay internal (read locally by the render).
   /^1-knowledge-and-evidence-core\/destination-knowledge\/[A-Za-z0-9._-]+\.content\.json$/,
   /^1-knowledge-and-evidence-core\/organization-identity\/(organization|entity-graph-schema-facts|external-entities)\.json$/,
-  /^1-knowledge-and-evidence-core\/credentials-and-public-evidence\/(credentials|ijen-crater-tour-requirements|review-platforms|reviews|verify-jvto-assets-inventory|verify-jvto-ssot|trust-claims)\.json$/,
+  /^1-knowledge-and-evidence-core\/credentials-and-public-evidence\/(credentials|corroboration-ledger|ijen-crater-tour-requirements|review-platforms|reviews|verify-jvto-assets-inventory|verify-jvto-ssot|trust-claims)\.json$/,
   /^1-knowledge-and-evidence-core\/narrative-claims\/narrative-claims\.json$/,
   /^1-knowledge-and-evidence-core\/people-and-crew\/(people|crew-reviews)\.json$/,
   /^1-knowledge-and-evidence-core\/tours\/tour-detail-copy\.json$/,

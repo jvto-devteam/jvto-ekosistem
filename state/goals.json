@@ -148,10 +148,10 @@
       "goals": [
         "G10"
       ],
-      "status": "in_progress",
+      "status": "done",
       "verify": "Live parity",
       "source": "state/PRIORITIES.md",
-      "statusNote": "2026-11-27 pillar sources carry operationalCard.requirements; the web card shows the From price (from the tour contracts) and Google / Trustpilot separately. {TOTAL_REVIEW_COUNT} retired. Pending in jvto-web."
+      "statusNote": "2026-11-27 live (jvto-web#210, ekosistem#44): all 3 pillars show the operational card with the lowest From price and tour count from the tour contracts, and Google and Trustpilot each on their own row (never combined); verify:live 86/86 pass. {TOTAL_REVIEW_COUNT} retired; /verify-jvto ratings footer no longer sums platforms (this PR)."
     },
     {
       "id": "P2-CREW-FIELD",
@@ -171,10 +171,10 @@
       "rank": 2,
       "title": "Link review permalinks from PDPs and crew profiles (permalinks stay indexed)",
       "goals": [],
-      "status": "in_progress",
+      "status": "done",
       "verify": "Each permalink has >=1 inbound link from <main>",
       "source": "state/PRIORITIES.md",
-      "statusNote": "2026-11-27 superseded by decision review-permalinks-consolidated: reviews move to a paginated hub with anchors; PDP and crew pages link to the anchor. Pending in jvto-web."
+      "statusNote": "2026-11-27 live (jvto-web#209/#210, ekosistem#43/#44): 271/271 /why-jvto/reviews/<id> 308 to an archive page that shows #review-<id>; hub (279 links), crew profiles and reviews-xml link the archive anchor; Review url in schema and llms.txt point at it."
     },
     {
       "id": "P3-CORROBORATION",
@@ -186,7 +186,7 @@
       "status": "in_progress",
       "verify": "Each credential has >=1 independent confirmation or a null slot",
       "source": "state/PRIORITIES.md",
-      "statusNote": "2026-11-27 corroboration-ledger.json added (13 facts: 7 corroborated, 6 open with a note), guarded by corroboration-ledger.test.mjs. /verify-jvto rendering pending in jvto-web."
+      "statusNote": "2026-11-27 ledger (16 facts: 9 confirmed, 7 open; each source confirms only what the owner files record for it) publicly readable via /api/file and rendered on /verify-jvto section 05 (this PR pair); DONE after the live check."
     },
     {
       "id": "P3-PURCHASE-RECON",
