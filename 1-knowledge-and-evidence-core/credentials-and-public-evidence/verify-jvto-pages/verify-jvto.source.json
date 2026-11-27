@@ -209,6 +209,12 @@
               "OPS-IDENTITY"
             ]
           },
+          "corroboration": {
+            "headingLead": "Who else",
+            "headingAccent": "confirms it.",
+            "lede": "Each fact JVTO publishes, with the pages outside this website that confirm it: a government registry, a newsroom, an industry body or a review platform. A fact that no outside page confirms yet is listed as open, with what is missing, rather than left out.",
+            "labels": { "fact": "Fact", "sources": "Independent confirmation", "corroborated": "Confirmed", "open": "Open", "summary": "{CONFIRMED} of {TOTAL} facts confirmed by an independent page" }
+          },
           "police": {
             "caption": "Active Tourist Police · POLPAR Bondowoso, POLRI",
             "headingLead": "Police &",
@@ -243,7 +249,7 @@
               "Google Maps": "{count} reviews · verified location",
               "TripAdvisor": "{count} reviews"
             },
-            "footer": "{total} independent reviews across three platforms · Google Maps is the schema-primary AggregateRating source",
+            "footer": "Three independent platforms · each keeps its own score, never added together or averaged",
             "claimIds": [
               "C6"
             ]
