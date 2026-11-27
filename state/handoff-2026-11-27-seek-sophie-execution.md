@@ -1,3 +1,5 @@
+> Superseded by `state/handoff-2026-11-27-f5.md`; its "Open" list is closed or moved there.
+
 # Handoff 2026-11-27 — eksekusi rencana "gantikan Seek Sophie" (F0–F4 tayang)
 
 Acuan prioritas: `state/PRIORITIES.md` + `state/goals.json` `priorities[]` (status per item di `statusNote`).
