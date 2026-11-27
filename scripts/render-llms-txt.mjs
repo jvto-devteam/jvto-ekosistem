@@ -5,6 +5,7 @@ import { loadOperatingFacts } from "./lib/operating-facts.mjs";
 import { resolveClaimChain } from "./lib/claim-chain.mjs";
 import { requireSha256 } from "./lib/sha256.mjs";
 import { resolveGeneratedAt } from "./lib/generated-at.mjs";
+import { reviewArchiveUrl } from "./lib/review-archive.mjs";
 
 const ROOT = process.cwd();
 const FEED_PATH = "5-experience-engine/knowledge-feed/public-web-content.feed-output.json";
@@ -503,7 +504,7 @@ async function main() {
     // marked provided add a headlamp the policy does not list, so only the gear a guest brings is printed here.
     const gear = (kind) => [...new Set((contract.gearItems ?? []).filter((item) => item.kind === kind && item.destination).map((item) => item.item.toLowerCase()))].join(", ");
     const required = gear("required");
-    const featured = (contract.featuredReviews?.ids ?? []).map((id) => `${SITE}/why-jvto/reviews/${id}`).join(" ");
+    const featured = (contract.featuredReviews?.ids ?? []).map((id) => reviewArchiveUrl(id, SITE)).join(" ");
     const extras = [
       contract.packageCode ? `package code ${contract.packageCode}` : null,
       contract.pickup?.startTime ? `first scheduled activity on day 1 at ${contract.pickup.startTime} local time` : null,

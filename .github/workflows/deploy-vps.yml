@@ -411,6 +411,21 @@ jobs:
             }
           }
 
+          // Indonesian pillars (decision id-locale-now): /id/destinations/<slug> for every destination whose source
+          // carries i18n.id.answerBlocks; jvto-web 404s the others, so only those are sent.
+          for (const file of fs.readdirSync(DEST_DIR)) {
+            if (!file.endsWith('.content.json')) continue;
+            const doc = JSON.parse(fs.readFileSync(`${DEST_DIR}/${file}`, 'utf8'));
+            if (Array.isArray(doc?.i18n?.id?.answerBlocks) && doc.i18n.id.answerBlocks.length) {
+              routes.add(`/id/destinations/${file.slice(0, -'.content.json'.length)}`);
+            }
+          }
+
+          // Review archive (decision review-permalinks-consolidated): /why-jvto/reviews/page/1..N, 25 reviews per
+          // page, where every /why-jvto/reviews/<id> above now redirects. Same arithmetic as scripts/lib/review-archive.mjs.
+          const reviewCount = (JSON.parse(fs.readFileSync('1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json', 'utf8')).reviews ?? []).length;
+          for (let page = 1; page <= Math.ceil(reviewCount / 25); page += 1) routes.add(`/why-jvto/reviews/page/${page}`);
+
           process.stdout.write(JSON.stringify({ routes: [...routes].sort() }));
           NODE
 

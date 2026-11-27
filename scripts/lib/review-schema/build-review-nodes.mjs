@@ -1,4 +1,5 @@
 import { ORG_ID } from "../build-organization.mjs";
+import { reviewArchiveUrl } from "../review-archive.mjs";
 
 export const BASE_URL = "https://javavolcano-touroperator.com";
 export const HUB_ROUTE = "/why-jvto/reviews";
@@ -187,7 +188,7 @@ export function buildHubReviewItemList(reviews, { baseUrl = BASE_URL } = {}) {
     itemListElement: ordered.map((review, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${baseUrl}${HUB_ROUTE}/${review.id}`,
+      url: reviewArchiveUrl(review.id, baseUrl),
     })),
   };
 }
@@ -275,8 +276,9 @@ export function buildReviewDetailReviewNode(review, { baseUrl = BASE_URL, crewRo
   const tripId = reviewTripId(review, baseUrl);
   return {
     "@type": "Review",
+    // @id keeps the permalink (a stable identifier other graphs reference); url is where the review is read now.
     "@id": `${detailUrl}#review`,
-    url: detailUrl,
+    url: reviewArchiveUrl(review.id, baseUrl),
     reviewRating: {
       "@type": "Rating",
       ratingValue: sanitizeStar(review.star),
