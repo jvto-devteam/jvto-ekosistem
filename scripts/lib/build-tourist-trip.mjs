@@ -33,12 +33,30 @@ function calculateEndTime(startTime, durationMinutes) {
 // A TouristAttraction gets a url only when a destination page exists for it. The slug used to be
 // derived from the activity name alone, so 322 of 348 attraction urls (".../destinations/transit-stop",
 // ".../destinations/bromo-hotel") pointed at pages that return 404.
+// The visit itself ("Ijen Tour Experience", "Bromo Jeep Tour Experience", "Madakaripura Trekking") names its
+// destination without matching the slug, so those stops never joined the pillar entity. A stop maps by keyword
+// ONLY when its name says it is the visit (experience/trek/hike/jeep/sunrise/blue fire), never for hotel,
+// meal or transfer lines, so no url points at a place the stop is not.
+const DESTINATION_KEYWORDS = [
+  [/\bijen\b/i, "ijen-crater"],
+  [/\bbromo\b/i, "mount-bromo"],
+  [/tumpak\s*sewu/i, "tumpak-sewu-waterfall"],
+  [/madakaripura/i, "madakaripura-waterfall"],
+  [/papuma/i, "papuma-beach"],
+];
+const VISIT_WORDS = /\b(tour experience|experience|trek|trekking|hike|hiking|jeep|sunrise|blue fire|crater visit|waterfall visit|beach visit)\b/i;
+const NOT_A_VISIT = /\b(hotel|homestay|check-?in|check-?out|breakfast|lunch|dinner|transfer|journey|arrival|return|screening)\b/i;
+
 function getDestinationUrl(name, destinationSlugs) {
-  const slug = String(name || "")
+  const text = String(name || "");
+  const slug = text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)+/g, "");
-  return destinationSlugs?.has(slug) ? `${PRODUCTION_ORIGIN}/destinations/${slug}` : undefined;
+  if (destinationSlugs?.has(slug)) return `${PRODUCTION_ORIGIN}/destinations/${slug}`;
+  if (!VISIT_WORDS.test(text) || NOT_A_VISIT.test(text)) return undefined;
+  const hit = DESTINATION_KEYWORDS.find(([re, s]) => re.test(text) && destinationSlugs?.has(s));
+  return hit ? `${PRODUCTION_ORIGIN}/destinations/${hit[1]}` : undefined;
 }
 
 function optionalUrl(url) {

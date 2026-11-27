@@ -711,6 +711,10 @@
           "status": "shown",
           "proof": "web:page.tsx+DestinationsHub.tsx; eko:render-llms-txt.mjs"
         },
+        "i18n": {
+          "status": "shown",
+          "proof": "web: /id/destinations/[slug] for the id-locale-now decision reads i18n.id (name, answerFirst, meta_title_override, meta_description_override, answerBlocks with the English ids and claimRefs); until that route ships the overlay is served to jvto-web by /api/file with the rest of the destination source"
+        },
         "id": {
           "status": "internal",
           "reason": "process"
