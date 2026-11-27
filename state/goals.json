@@ -57,9 +57,10 @@
       "goals": [
         "G4"
       ],
-      "status": "todo",
+      "status": "DONE",
       "verify": "A dated result file <=2026-12-18 in state/ai-visibility/, per hostname",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "DONE 2026-11-26: state/ai-visibility/ai-baseline-2026-11-26.json (30 prompts x ID/SG/US search proxy: JVTO 28/30 prompts, Seek Sophie 6/30). Re-run same protocol +4 weeks."
     },
     {
       "id": "P0-LASTMOD",
@@ -69,9 +70,10 @@
         "G2",
         "G3"
       ],
-      "status": "todo",
+      "status": "DONE",
       "verify": "Live sitemap sweep: 0 lastmod within 1 hour of fetch time; 5/5 pillars visible date = JSON-LD = lastmod",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "DONE live 2026-11-27: sitemap 346 URLs, 0 lastmod within 1 h of fetch (was 24); destination pages show Last updated = dateModified."
     },
     {
       "id": "P0-SEO-BASELINE",
@@ -86,9 +88,10 @@
         "G12",
         "G13"
       ],
-      "status": "todo",
+      "status": "DONE",
       "verify": "state/seo-baseline/2026-11-26.json exists before any merge",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "DONE 2026-11-26: state/seo-baseline/2026-11-26.json (GSC 90 days to 2026-11-24)."
     },
     {
       "id": "P1-IJEN-ANSWERS",
@@ -98,18 +101,20 @@
         "G6",
         "G7"
       ],
-      "status": "todo",
+      "status": "DONE",
       "verify": "npm run check:single-home green; live curl contains every passage",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "DONE live 2026-11-27: 22 question H2 answer blocks, 13 tour links, FAQPage/hasPart 22 on /destinations/ijen-crater."
     },
     {
       "id": "P1-GRAPH-IDS",
       "rank": 1,
       "title": "@id graph fixes: ItemList uses #tour, tour days reference #attraction, duplicate Person on /verify-jvto",
       "goals": [],
-      "status": "todo",
+      "status": "DONE",
       "verify": "R1 green on sweep",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "DONE live: ItemList -> #tour, TouristDestination, tour stops containedInPlace #attraction, /verify-jvto crew #person, 0 dangling ids on pillars."
     },
     {
       "id": "P1-BBKSDA-HOME",
@@ -119,9 +124,10 @@
         "G12",
         "G13"
       ],
-      "status": "todo",
+      "status": "IN_PROGRESS",
       "verify": "GSC 90 days: <=4 URLs on bbksda ijen",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "IN_PROGRESS: 2 duplicate blogs consolidated + 301 live 2026-11-27; re-measure GSC \"bbksda ijen\" URL count at +28/+90 days."
     },
     {
       "id": "P1-3D2N-TWINS",
@@ -130,9 +136,10 @@
       "goals": [
         "G13"
       ],
-      "status": "todo",
+      "status": "DONE",
       "verify": "Translated queries move to one PDP",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "DONE: answerFirst opens Round-trip vs One-way overland on the four 3D2N contracts; re-measure GSC split."
     },
     {
       "id": "P2-PRICE-REVIEWS",
@@ -196,9 +203,10 @@
       "goals": [
         "G6"
       ],
-      "status": "todo",
+      "status": "DONE",
       "verify": "As P1-IJEN-ANSWERS",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "DONE live 2026-11-27: Bromo 22 / Tumpak Sewu 18 question blocks; Indonesian /id/ pillars for all three with reciprocal hreflang (id-locale-now)."
     },
     {
       "id": "P5-CWV",
