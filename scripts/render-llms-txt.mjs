@@ -532,7 +532,8 @@ async function main() {
     ].filter(Boolean);
     const module = destination.pdpModule;
     if (module) {
-      // fitness is printed per tour (effort); minimumAge is held back by the conflict the module records (publicationBlockers).
+      // fitness is printed per tour (effort). minimumAge is printed unless the module still records a blocker for it.
+      if (module.minimumAge && !(module.publicationBlockers ?? []).includes("CONFLICT-MINIMUM-AGE")) bits.push(`minimum age ${module.minimumAge}`);
       if ((module.requiredGear ?? []).length) bits.push(`gear used on site ${module.requiredGear.join(", ")}`);
       if ((module.operationalFlags ?? []).length) bits.push(`conditions ${module.operationalFlags.map(humanLabel).join(", ")}`);
     }

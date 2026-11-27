@@ -950,6 +950,38 @@
     ]
   },
   "answerFirst": "Tumpak Sewu is a semicircular multi-stream waterfall about 120 m high on the Lumajang–Malang border, fed by the Glidik River from Mount Semeru's slopes and about 3.5–4 hours from Surabaya. The rim viewpoint is about 10 minutes' walk from the entrance; the guided canyon descent to the base is about 2 km and about 90 minutes at a careful pace, by around 600 steps, a bamboo ladder and a river crossing. Allow 2–3 hours on site; dry season runs May–October.",
+  "answerGroups": [
+    {
+      "id": "status-access",
+      "label": "Status & access",
+      "label_id": "Status & akses"
+    },
+    {
+      "id": "canyon-descent",
+      "label": "The canyon descent",
+      "label_id": "Turun ke dasar ngarai"
+    },
+    {
+      "id": "getting-there-booking",
+      "label": "Getting there & booking",
+      "label_id": "Perjalanan & pemesanan"
+    }
+  ],
+  "operationalCard": {
+    "requirements": [
+      {
+        "text": "Canyon descent decided by your guide on the day, by rain and water level",
+        "text_id": "Turun ke ngarai diputuskan pemandu pada hari itu, menurut hujan dan debit air",
+        "anchor": "rain-closure"
+      },
+      {
+        "text": "Good to excellent fitness for the descent; the rim viewpoint suits everyone",
+        "text_id": "Kebugaran baik hingga sangat baik untuk turun; titik pandang atas cocok untuk semua",
+        "anchor": "who-can-descend"
+      }
+    ]
+  },
+  "gallery": [],
   "answerBlocks": [
     {
       "id": "height",
@@ -957,7 +989,8 @@
       "answer": "Tumpak Sewu Waterfall drops about 120 m: that is the height of the falls themselves, from the canyon lip to the pool at the base. The site sits about 500 m above sea level, so the elevation figure and the waterfall height are two different measures. The falls form a semicircular, horseshoe-shaped curtain of more than 120 separate streams pouring down a volcanic cliff, which is why it is called Java's Niagara. The descent from the rim to the base covers about 150 m of elevation change.",
       "body_md": "| Measure | Figure |\n|---|---|\n| Height of the falls (drop) | about 120 m |\n| Elevation of the site above sea level | about 500 m |\n| Elevation change on the descent, rim to base | about 150 m |\n| Number of streams in the curtain | more than 120, widest in the wet season |\n\nThe walking route recorded on AllTrails for the viewpoint area runs between about 510 and 570 m above sea level.",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "location",
@@ -965,7 +998,8 @@
       "answer": "Tumpak Sewu, also called Coban Sewu, is on the border of Lumajang and Malang Regencies in East Java, Indonesia, at 8.227° S, 112.915° E. It is fed by the Glidik River, which rises on the slopes of Mount Semeru, Java's highest and most active volcano, and the canyon was cut by Semeru's volcanic erosion. In Javanese the name means \"a thousand waterfalls\", after the hundreds of streams in its curtain. It is about 3.5 to 4 hours by road from Surabaya.",
       "body_md": "- **Local meaning:** communities around the falls call it \"Semeru's Breath\", the volcano's life force flowing down to the earth; the constant flow stands for renewal, humility and the natural cycle of life.\n- **Communities:** Javanese and Madurese.\n- **Ritual:** the site is less explicitly ritualised than Bromo; its name reflects the Javanese appreciation of nature's abundance.",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "viewpoint-or-descent",
@@ -975,7 +1009,8 @@
       "claimRefs": [
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "canyon-descent"
     },
     {
       "id": "canyon-descent",
@@ -983,7 +1018,8 @@
       "answer": "The Tumpak Sewu descent is about 2 km and takes about 90 minutes down at a careful pace, after the 10-minute walk to the rim viewpoint. The route goes down around 600 irregular steps that are slippery in places, a bamboo-ladder section assisted by local guides, and a river crossing that is knee-deep in the dry season and can be waist-deep in the monsoon, to the wide pool at the base. JVTO rates it moderate to hard and allows 2 to 3 hours on site, including the climb back up.",
       "body_md": "The route, in order:\n\n1. Panorama viewpoint at the rim: the first stop and photo point.\n2. Stairs into the canyon: around 600 irregular steps.\n3. Bamboo ladder section, with local guides assisting.\n4. River crossing.\n5. Base of the falls: a wide pool, water spray and dramatic light through the gorge.\n\nThe way back is the same route uphill. Tour pages list the effort for the whole day as strenuous. The full on-site plan: [Tumpak Sewu Logistics](/travel-guide/tumpak-sewu-logistics).",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "canyon-descent"
     },
     {
       "id": "is-tumpak-sewu-dangerous",
@@ -993,7 +1029,8 @@
       "claimRefs": [
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "canyon-descent"
     },
     {
       "id": "rain-closure",
@@ -1004,7 +1041,8 @@
         "C1",
         "POL-BPC-11"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "goa-tetes",
@@ -1014,7 +1052,8 @@
       "claimRefs": [
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "canyon-descent"
     },
     {
       "id": "semeru",
@@ -1024,7 +1063,8 @@
       "claimRefs": [
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "best-time",
@@ -1032,7 +1072,8 @@
       "answer": "It depends on what you want. The dry season, May to October, gives the driest and safest trail for the canyon descent, and the flow stays impressive because mountain springs feed the river. January to April brings peak water volume, when the curtain of more than 120 falls is at its widest, but the trail is slippery and descents are cancelled more often. Whatever the month, go early: JVTO itineraries start the visit between about 06:30 and 07:30, for the best light and fewer people.",
       "body_md": "| Season | Months | What it means at Tumpak Sewu |\n|---|---|---|\n| Dry | May to October | Drier, safer trail; 50 to 200 mm of rain a month |\n| Wet | November to April | Peak flow from January to April; 300 to 600 mm of rain a month and a higher flash-flood risk |\n\nFinish before the midday heat, usually between 11:00 and 13:00. Month-by-month conditions for every destination: [Best Time to Visit](/travel-guide/best-time-to-visit).",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "what-to-wear",
@@ -1040,7 +1081,8 @@
       "answer": "Dress to get wet. Wear quick-dry clothes and wet-grip footwear, either water shoes or trekking shoes with excellent grip, and bring gloves for the rope sections, a waterproof bag for phones and cameras, a dry change of clothes, a poncho, drinking water and snacks. In the canyon it is about 18 to 25°C and humid with spray, and 22 to 30°C outside. Drones are possible with caution, because wind and mist affect their stability. Your guide checks footwear before the descent.",
       "body_md": "| Bring | Why |\n|---|---|\n| Wet-grip footwear | Wet stone, ladders and a river crossing |\n| Gloves | Rope and handhold sections |\n| Waterproof bag | Spray reaches the whole base |\n| Dry clothes and a poncho | You will get wet, rain or not |\n| Water and snacks | 2 to 3 hours on site |\n\nThe full packing list for each destination: [Packing & Fitness](/travel-guide/packing-and-fitness).",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "canyon-descent"
     },
     {
       "id": "who-can-descend",
@@ -1050,7 +1092,8 @@
       "claimRefs": [
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "canyon-descent"
     },
     {
       "id": "from-surabaya",
@@ -1061,7 +1104,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "from-bali",
@@ -1072,7 +1116,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "combos",
@@ -1083,7 +1128,8 @@
         "C2",
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "who-operates",
@@ -1098,7 +1144,8 @@
         "C1",
         "C5"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "field-crew",
@@ -1109,7 +1156,8 @@
         "hpwki",
         "C7"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "private-or-shared",
@@ -1120,7 +1168,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "reviews",
@@ -1131,7 +1180,8 @@
         "C6",
         "C7"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     }
   ],
   "faqs": [

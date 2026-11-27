@@ -23,6 +23,16 @@
       "proof": "build-organization / build-police-authority / web verifyEvidence + TourRequirements"
     },
     {
+      "pattern": "^1-knowledge-and-evidence-core/credentials-and-public-evidence/corroboration-ledger[.]json$",
+      "status": "internal",
+      "reason": "F5 2026-11-27: waits for the jvto-web /verify-jvto ledger table; flip to shown with its proof when that is live"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/things-to-do-ijen[.]places[.]json$",
+      "status": "internal",
+      "reason": "OD5 data contract: no route until 3 places carry a recorded crew visit (all null on 2026-11-27)"
+    },
+    {
       "pattern": "^1-knowledge-and-evidence-core/credentials-and-public-evidence/google-review-evidence[.]json$",
       "status": "derived-of",
       "of": "1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json",
@@ -609,6 +619,18 @@
         "answerBlocks": {
           "status": "shown",
           "proof": "web:destinations/[slug] Faq + FAQPage through faqs, which carries every answerBlocks question/answer verbatim (one wording, one source); body_md and WebPage.hasPart wait for the jvto-web render of P1-IJEN-ANSWERS"
+        },
+        "gallery": {
+          "status": "internal",
+          "reason": "F5 2026-11-27: empty slot until photos with a recorded creator arrive (P2-CREW-FIELD); jvto-web renders it once filled"
+        },
+        "operationalCard": {
+          "status": "internal",
+          "reason": "F5 2026-11-27: waits for the jvto-web pillar Executive Operational Card; flip to shown with its proof when live"
+        },
+        "answerGroups": {
+          "status": "internal",
+          "reason": "F5 2026-11-27: waits for the jvto-web grouped pillar layout; flip to shown with its proof when live"
         },
         "answerFirst": {
           "status": "shown",

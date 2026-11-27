@@ -1,0 +1,208 @@
+{
+  "_comment": "P3-CORROBORATION (state/PRIORITIES.md). For each core fact JVTO publishes, the pages NOT on javavolcano-touroperator.com that confirm it. Every source here is already recorded in another owner file (recordedIn); nothing is added from memory. A fact with no independent page yet is kept with status open and an empty list, never deleted. Rendered on /verify-jvto. Guarded by scripts/test/corroboration-ledger.test.mjs.",
+  "schema": "jvto/source/corroboration-ledger/v1",
+  "lastReviewed": "2026-11-27",
+  "owner": "jvto",
+  "facts": [
+    {
+      "factId": "nib",
+      "credentialKey": "nib",
+      "statement": "PT Java Volcano Rendezvous holds business identification number (NIB) 1102230032918.",
+      "independentSources": [],
+      "status": "open",
+      "openNote": "The OSS registry (oss.go.id) has no public deep link to a single NIB record; the signed PDF is on /verify-jvto/legal."
+    },
+    {
+      "factId": "tdup",
+      "credentialKey": "tdup",
+      "statement": "JVTO's tourism business registration (TDUP) is 1102230032918, issued through OSS.",
+      "independentSources": [],
+      "status": "open",
+      "openNote": "Same registry as the NIB; no public deep link."
+    },
+    {
+      "factId": "ahu-0010187",
+      "credentialKey": "ahu-0010187",
+      "statement": "PT Java Volcano Rendezvous is a legal entity approved by Menkumham decree AHU-0010187.AH.01.01.TAHUN 2023.",
+      "independentSources": [
+        {
+          "url": "https://ahu.go.id/sabh/perseroan/qrcode/?kode=NDAyMzAyMDYzNTEwMjE3NF8yXzA4IEZlYnJ1YXJpIDIwMjNfMDggRmVicnVhcmkgMjAyMw==",
+          "publisher": "AHU Online, Kementerian Hukum dan HAM RI",
+          "kind": "government_registry",
+          "entityKey": "kemenkumham",
+          "date": null,
+          "recordedIn": "credentials-and-public-evidence/verify-jvto-assets-inventory.json registry_url"
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "factId": "hpwki",
+      "credentialKey": "hpwki",
+      "statement": "HPWKI, the Ijen guide association in which JVTO's founder holds a supervisory-board seat, is registered under AHU-0001072.AH.01.07.TAHUN 2024.",
+      "independentSources": [
+        {
+          "url": "https://ahu.go.id/sabh/perkumpulan/qrcode/?kode=NjAyNDAxMjczNTEwMTM2MV8wXzA3IEZlYnJ1YXJpIDIwMjRfMjcgSmFudWFyeSAyMDI0",
+          "publisher": "AHU Online, Kementerian Hukum dan HAM RI",
+          "kind": "government_registry",
+          "entityKey": "kemenkumham",
+          "date": null,
+          "recordedIn": "organization-identity/external-entities.json hpwki.sameAs"
+        },
+        {
+          "url": "https://bbksdajatim.org/pelatihan-pemandu-kawah-ijen/",
+          "publisher": "BBKSDA Jawa Timur",
+          "kind": "official_authority",
+          "entityKey": "bbksda-jatim",
+          "date": "2024-05-24",
+          "recordedIn": "credentials-and-public-evidence/verify-jvto-assets-inventory.json press_coverage"
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "factId": "sprin-polpar",
+      "credentialKey": "sprin-polpar",
+      "statement": "JVTO's founder served in the Bondowoso tourist police (POLPAR) assignment at Ijen.",
+      "independentSources": [
+        {
+          "url": "https://news.detik.com/berita-jawa-timur/d-5492690/suka-duka-polisi-pariwisata-bondowoso-tegakkan-prokes-sambil-lawan-dingin",
+          "publisher": "Detik.com",
+          "kind": "reputable_media",
+          "entityKey": "detikcom",
+          "date": "2021-03-14",
+          "recordedIn": "credentials-and-public-evidence/verify-jvto-assets-inventory.json press_coverage"
+        },
+        {
+          "url": "https://radarjember.jawapos.com/bondowoso/791102263/polpar-dibentuk-untuk-mendukung-ijen-geopark",
+          "publisher": "Radar Jember (Jawa Pos)",
+          "kind": "reputable_media",
+          "entityKey": "radar-jember",
+          "date": "2021-03-24",
+          "recordedIn": "credentials-and-public-evidence/verify-jvto-assets-inventory.json press_coverage"
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "factId": "sprin-wal-travel",
+      "credentialKey": "sprin-wal-travel",
+      "statement": "A POLRI traffic-escort order, Sprin/70/II/HUK.6.6./2024 of 12 February 2024, covers a JVTO travel convoy.",
+      "independentSources": [],
+      "status": "open",
+      "openNote": "No public page reports this order; the scanned order is on /verify-jvto/police-safety."
+    },
+    {
+      "factId": "bbksda-se-35",
+      "credentialKey": "bbksda-se-35",
+      "statement": "Every visitor entering the Kawah Ijen crater zone needs a doctor-issued health certificate, under BBKSDA Jawa Timur circular SE.35/K2/BIDTEK.1/KSA/1/2024.",
+      "independentSources": [
+        {
+          "url": "https://banyuwangi.times.co.id/news/peristiwa/e1oqyrujmv/pengunjung-kawah-ijen-wajib-bawa-surat-keterangan-sehat",
+          "publisher": "TIMES Indonesia",
+          "kind": "reputable_media",
+          "entityKey": null,
+          "date": null,
+          "recordedIn": "travel-guide/ijen-health-screening.source.json"
+        },
+        {
+          "url": "https://banyuwangi.times.co.id/news/wisata/aezom8mwy5/terapkan-syarat-mendaki-wajib-bawa-surat-keterangan-sehat-pengelola-twa-kawah-ijen-bakal-sediakan-klinik",
+          "publisher": "TIMES Indonesia",
+          "kind": "reputable_media",
+          "entityKey": null,
+          "date": null,
+          "recordedIn": "travel-guide/ijen-health-screening.source.json"
+        },
+        {
+          "url": "https://www.liputan6.com/surabaya/read/5510716/terkuak-pemalsu-surat-sehat-ke-kawah-ijen-adalah-mantan-pegawai-puskesmas-kabat-banyuwangi",
+          "publisher": "Liputan6",
+          "kind": "reputable_media",
+          "entityKey": null,
+          "date": null,
+          "recordedIn": "travel-guide/ijen-health-screening.source.json"
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "factId": "bbksda-se-1658",
+      "credentialKey": "bbksda-se-1658",
+      "statement": "BBKSDA Jawa Timur circular SE.1658/K2/BIDTEK.1/KSA/9/2024 reopened TWA Kawah Ijen.",
+      "independentSources": [],
+      "status": "open",
+      "openNote": "The ministry portal (ayoketamannasional.kehutanan.go.id) is the park's booking page; it has not been recorded as stating SE.1658. The circular PDF is on /verify-jvto/legal."
+    },
+    {
+      "factId": "bbksda-se-2047",
+      "credentialKey": "bbksda-se-2047",
+      "statement": "BBKSDA Jawa Timur circular SE.2047/K.2/BIDTEK.1/KSA/8/2023 sets TWA Kawah Ijen operating hours and bars visitors from the crater floor.",
+      "independentSources": [],
+      "status": "open",
+      "openNote": "No independent page recorded yet; the circular PDF is on /verify-jvto/legal."
+    },
+    {
+      "factId": "sip-ahmad-irwandanu-2026",
+      "credentialKey": "sip-ahmad-irwandanu-2026",
+      "statement": "Dr. Ahmad Irwandanu, the Ijen screening physician, holds medical practice licence 503.446/664/DRU/4/430.9.13/2026 from DPMPTSP Bondowoso.",
+      "independentSources": [],
+      "status": "open",
+      "openNote": "DPMPTSP Bondowoso has no public licence lookup recorded; the licence PDF is on /travel-guide/ijen-health-screening."
+    },
+    {
+      "factId": "npwp",
+      "credentialKey": "npwp",
+      "statement": "PT Java Volcano Rendezvous is registered for tax under NPWP 62.802.938.1-656.000.",
+      "independentSources": [],
+      "status": "open",
+      "openNote": "Tax registrations have no public lookup; the card is on /verify-jvto/legal."
+    },
+    {
+      "factId": "indecon-network",
+      "claimId": null,
+      "statement": "JVTO is listed in the Indonesian Ecotourism Network (INDECON) spotlight network.",
+      "independentSources": [
+        {
+          "url": "https://www.indecon.id/spotlight-networks/java-volcano-tour-operator/",
+          "publisher": "Indonesian Ecotourism Network (INDECON)",
+          "kind": "industry_body",
+          "entityKey": "indecon",
+          "date": null,
+          "recordedIn": "organization-identity/external-entities.json indecon.sameAs"
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "factId": "guest-reviews",
+      "claimId": null,
+      "statement": "JVTO guests review the company on independent platforms, each with its own score, never averaged together.",
+      "independentSources": [
+        {
+          "url": "https://www.google.com/maps?cid=1266403973589689021",
+          "publisher": "Google Maps",
+          "kind": "review_platform",
+          "entityKey": null,
+          "date": null,
+          "recordedIn": "credentials-and-public-evidence/review-platforms.json"
+        },
+        {
+          "url": "https://www.trustpilot.com/review/javavolcano-touroperator.com",
+          "publisher": "Trustpilot",
+          "kind": "review_platform",
+          "entityKey": null,
+          "date": null,
+          "recordedIn": "credentials-and-public-evidence/review-platforms.json"
+        },
+        {
+          "url": "https://www.tripadvisor.com/Attraction_Review-g297715-d19983165-Reviews-Java_Volcano_Tour_Operator-Surabaya_East_Java_Java.html",
+          "publisher": "TripAdvisor",
+          "kind": "review_platform",
+          "entityKey": null,
+          "date": null,
+          "recordedIn": "credentials-and-public-evidence/review-platforms.json"
+        }
+      ],
+      "status": "corroborated"
+    }
+  ]
+}

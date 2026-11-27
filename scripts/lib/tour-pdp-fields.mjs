@@ -173,7 +173,7 @@ export function derivePublicationBlockers(contract, destinationModules) {
   const { source_trace, publicationBlockers, ...visible } = contract;
   const text = JSON.stringify(visible);
   if (/all[- ]inclusive/i.test(text)) out.push({ id: "CONFLICT-ALL-INCLUSIVE", owner: "commercial", field: "presentation.claims" });
-  if (destinationModules.includes("dest:ijen")) out.push({ id: "CONFLICT-MINIMUM-AGE", owner: "operations", field: "travelerRequirements.minimumAge" });
+  // CONFLICT-MINIMUM-AGE resolved by the owner 2026-11-27 (goals.json decision ijen-minimum-age-10): Ijen minimum age is 10.
   if ((contract.accommodationPlan ?? []).length) out.push({ id: "HOTEL-EXAMPLE-VS-CONFIRMED", owner: "operations", field: "accommodationPlan" });
   out.push({ id: "AVAILABILITY-RESPONSE-SLA", owner: "operations", field: "availability.availabilityResponseSla" });
   return out;
