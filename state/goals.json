@@ -183,10 +183,10 @@
       "goals": [
         "G15"
       ],
-      "status": "in_progress",
+      "status": "done",
       "verify": "Each credential has >=1 independent confirmation or a null slot",
       "source": "state/PRIORITIES.md",
-      "statusNote": "2026-11-27 ledger (16 facts: 9 confirmed, 7 open; each source confirms only what the owner files record for it) publicly readable via /api/file and rendered on /verify-jvto section 05 (this PR pair); DONE after the live check."
+      "statusNote": "2026-11-27 live (ekosistem#45, web#211): /verify-jvto section 05 shows 16 ledger rows, \"9 of 16 facts confirmed by an independent page\", each source confirming only what the owner files record for it; the 7 open rows say what is missing; verify:live 86/86 pass. Outside corroboration work (Business Profile, Wikidata, directories, media) stays with OD3."
     },
     {
       "id": "P3-PURCHASE-RECON",

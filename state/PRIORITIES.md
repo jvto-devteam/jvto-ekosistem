@@ -24,7 +24,7 @@ Posisi head term (G7–G9) adalah diagnostik, bukan tujuan.
 
 ## Urutan eksekusi P0–P5
 
-Status per 2026-11-27 (live): lihat `statusNote` tiap item di `goals.json` `priorities[]`. Tersisa terbuka: P1-BBKSDA-HOME (ukur ulang), P2-PRICE-REVIEWS, P2-CREW-FIELD, P2-REVIEW-LINKS, P3-CORROBORATION, P3-PURCHASE-RECON; keputusan pemilik OD2, OD3, OD5, OD6. Keputusan F5 2026-11-27 di `goals.json` `decisions[]`: `ijen-entry-booking-not-park-clearance`, `ijen-minimum-age-10`, `ijen-unsourced-facts-locked`, `review-permalinks-consolidated`, `no-summed-review-count`. (tanpa keputusan kebijakan baru)
+Status per 2026-11-27 (live): lihat `statusNote` tiap item di `goals.json` `priorities[]`. Tersisa terbuka: P1-BBKSDA-HOME (ukur ulang ≥2026-12-24), P2-CREW-FIELD (foto lapangan berkreator dari pemilik), P3-PURCHASE-RECON; keputusan pemilik OD2, OD3, OD5, OD6. Selesai F5: P2-PRICE-REVIEWS, P2-REVIEW-LINKS, P3-CORROBORATION, P5-CWV (lihat `state/handoff-2026-11-27-f5.md`). Keputusan F5 2026-11-27 di `goals.json` `decisions[]`: `ijen-entry-booking-not-park-clearance`, `ijen-minimum-age-10`, `ijen-unsourced-facts-locked`, `review-permalinks-consolidated`, `no-summed-review-count`. (tanpa keputusan kebijakan baru)
 
 Status per 2026-11-26: semua `TODO` (tidak ada berkas hasil di `state/ai-visibility/` sesudah 2026-10-23, `state/seo-baseline/`
 belum ada). Kerjakan dari atas; P0 "simpan baseline sebelum" wajib selesai sebelum merge apa pun dari P1 ke bawah.
@@ -41,7 +41,7 @@ belum ada). Kerjakan dari atas; P0 "simpan baseline sebelum" wajib selesai sebel
 | P2-PRICE-REVIEWS | 2 | Harga "From" dan jumlah ulasan per platform tampak di pilar (via `{TOKEN}`), tidak pernah digabung lintas platform | G10 | eko sumber | Paritas live | DONE 2026-11-27 (kartu operasional live di 3 pilar) |
 | P2-CREW-FIELD | 2 | Passage lapangan kru + foto asli ber-`creator` di tiga pilar; ganti og:image Ijen (foto 2019) | G7–G9 | eko + `public/uploads` | Tampak di DOM, `creator` = `#person` | TODO |
 | P2-REVIEW-LINKS | 2 | Konsolidasi 271 permalink ulasan ke hub berpaginasi + 301; PDP dan profil kru menaut ke anchor (keputusan `review-permalinks-consolidated`) | — | web/eko | 271/271 permalink 301 ke halaman hub yang memuat `#review-<id>` | DONE 2026-11-27 (271/271 live) |
-| P3-CORROBORATION | 3 | Ledger koroborasi + pasangannya di `/verify-jvto` | G15 | eko `corroboration-ledger.json` (baru) | Tiap kredensial punya ≥1 konfirmasi independen atau slot `null` | IN_PROGRESS (ledger eko + render /verify-jvto §05; cek live menunggu) |
+| P3-CORROBORATION | 3 | Ledger koroborasi + pasangannya di `/verify-jvto` | G15 | eko `corroboration-ledger.json` (baru) | Tiap kredensial punya ≥1 konfirmasi independen atau slot `null` | DONE 2026-11-27 (16 baris, 9 terkonfirmasi, live di /verify-jvto §05) |
 | P3-PURCHASE-RECON | 3 | Rekonsiliasi purchase Ads/GA4/Booking ID/Xendit (P0-C panduan GTTD 23-Nov) | G17 | GA4/Ads | Selisih ≤10% | TODO |
 | P4-BROMO-TUMPAK | 4 | Pilar Bromo dan Tumpak Sewu, 8 tema masing-masing | G6 | eko | Seperti P1-IJEN-ANSWERS | DONE |
 | P5-CWV | 5 | TBT homepage, CWV | — | web | Lab TBT ≤600 ms | DONE 2026-11-27 (TBT 480 ms) |
