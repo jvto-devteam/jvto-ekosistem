@@ -22,26 +22,28 @@ itu terpecah dua:
 Ukuran keberhasilan primer: pertanyaan pembeli dijawab dengan fakta JVTO yang benar, kunjungan kanal AI, dan klik organik.
 Posisi head term (G7–G9) adalah diagnostik, bukan tujuan.
 
-## Urutan eksekusi P0–P5 (tanpa keputusan kebijakan baru)
+## Urutan eksekusi P0–P5
+
+Status per 2026-11-27 (live): lihat `statusNote` tiap item di `goals.json` `priorities[]`. Tersisa terbuka: P1-BBKSDA-HOME (ukur ulang), P2-PRICE-REVIEWS, P2-CREW-FIELD, P2-REVIEW-LINKS, P3-CORROBORATION, P3-PURCHASE-RECON, P5-CWV; keputusan pemilik OD2, OD3, OD5, OD6, plus kalimat "BBKSDA park clearance" (lihat handoff). (tanpa keputusan kebijakan baru)
 
 Status per 2026-11-26: semua `TODO` (tidak ada berkas hasil di `state/ai-visibility/` sesudah 2026-10-23, `state/seo-baseline/`
 belum ada). Kerjakan dari atas; P0 "simpan baseline sebelum" wajib selesai sebelum merge apa pun dari P1 ke bawah.
 
 | ID | Rank | Item | Goal | Repo dan berkas | Verifikasi selesai | Status |
 |---|---|---|---|---|---|---|
-| P0-AI-BASELINE | 0 | Ulang baseline AI 30 prompt, ≥3 run, ID/SG/US, jendela 2026-11-20 → 12-18 | G4 | eko `state/ai-visibility/` (pakai ulang `prompts.json`) | Berkas hasil bertanggal ≤2026-12-18, per hostname | TODO |
+| P0-AI-BASELINE | 0 | Ulang baseline AI 30 prompt, ≥3 run, ID/SG/US, jendela 2026-11-20 → 12-18 | G4 | eko `state/ai-visibility/` (pakai ulang `prompts.json`) | Berkas hasil bertanggal ≤2026-12-18, per hostname | DONE |
 | P0-LASTMOD | 0 | `lastmod` 24 URL (/entity, 5 pilar, 17 PDP, 1 blog) dari perubahan signifikan di sumber, bukan waktu request; tanggal tampak di pilar; `datePublished` Report = waktu laporan PVMBG | G2, G3 | eko renderer + `route-output-index.json`; web `src/app/sitemap.ts`, `sitemap-utils` | Sapuan sitemap live: 0 `lastmod` dalam 1 jam dari waktu fetch; 5/5 pilar tanggal tampak = JSON-LD = lastmod | TODO (web `SITEMAP_LASTMOD_REQUEST_TIME`) |
-| P0-SEO-BASELINE | 0 | Simpan baseline SEO "sebelum" dari produksi (GSC 90 hari, ambang 50 impresi) | G7–G13 | eko `state/seo-baseline/2026-11-26.json` | Berkas ada sebelum merge apa pun | TODO |
-| P1-IJEN-ANSWERS | 1 | Answer block 8 tema Ijen, subjudul berbentuk pertanyaan, blok "Who operates this trip" | G6, G7 | eko `destination-knowledge/ijen-crater.content.json`, sumber health-screening | `npm run check:single-home` hijau; curl live memuat tiap passage | TODO |
-| P1-GRAPH-IDS | 1 | Graf `@id`: ItemList memakai `#tour`, hari tur merujuk `#attraction`, Person ganda di `/verify-jvto` | — | web `buildDestinationsSchemas.ts`; eko `scripts/lib/build-tourist-trip.mjs` | R1 hijau pada sapuan | TODO |
-| P1-BBKSDA-HOME | 1 | Satu rumah "bbksda ijen"/surat sehat: blog duplikat di-301 ke rumahnya setelah isi uniknya dipindah (`consolidation-301-allowed`) | G12, G13 | eko sumber blog | GSC 90 hari: ≤4 URL pada "bbksda ijen" | TODO |
-| P1-3D2N-TWINS | 1 | Kembar 3D2N dibedakan lewat judul/lead menurut urutan rute (bukan merge) | G13 | eko `*.product-contract.json` (teks butuh persetujuan pemilik, OD7) | Kueri terjemahan berpindah ke satu PDP | TODO |
+| P0-SEO-BASELINE | 0 | Simpan baseline SEO "sebelum" dari produksi (GSC 90 hari, ambang 50 impresi) | G7–G13 | eko `state/seo-baseline/2026-11-26.json` | Berkas ada sebelum merge apa pun | DONE |
+| P1-IJEN-ANSWERS | 1 | Answer block 8 tema Ijen, subjudul berbentuk pertanyaan, blok "Who operates this trip" | G6, G7 | eko `destination-knowledge/ijen-crater.content.json`, sumber health-screening | `npm run check:single-home` hijau; curl live memuat tiap passage | DONE |
+| P1-GRAPH-IDS | 1 | Graf `@id`: ItemList memakai `#tour`, hari tur merujuk `#attraction`, Person ganda di `/verify-jvto` | — | web `buildDestinationsSchemas.ts`; eko `scripts/lib/build-tourist-trip.mjs` | R1 hijau pada sapuan | DONE |
+| P1-BBKSDA-HOME | 1 | Satu rumah "bbksda ijen"/surat sehat: blog duplikat di-301 ke rumahnya setelah isi uniknya dipindah (`consolidation-301-allowed`) | G12, G13 | eko sumber blog | GSC 90 hari: ≤4 URL pada "bbksda ijen" | IN_PROGRESS |
+| P1-3D2N-TWINS | 1 | Kembar 3D2N dibedakan lewat judul/lead menurut urutan rute (bukan merge) | G13 | eko `*.product-contract.json` (teks butuh persetujuan pemilik, OD7) | Kueri terjemahan berpindah ke satu PDP | DONE |
 | P2-PRICE-REVIEWS | 2 | Harga "From" dan jumlah ulasan per platform tampak di pilar (via `{TOKEN}`), tidak pernah digabung lintas platform | G10 | eko sumber | Paritas live | TODO |
 | P2-CREW-FIELD | 2 | Passage lapangan kru + foto asli ber-`creator` di tiga pilar; ganti og:image Ijen (foto 2019) | G7–G9 | eko + `public/uploads` | Tampak di DOM, `creator` = `#person` | TODO |
 | P2-REVIEW-LINKS | 2 | Tautkan permalink ulasan dari PDP dan profil kru (permalink tetap terindeks) | — | web/eko | Tiap permalink punya ≥1 tautan masuk dari `<main>` | TODO |
 | P3-CORROBORATION | 3 | Ledger koroborasi + pasangannya di `/verify-jvto` | G15 | eko `corroboration-ledger.json` (baru) | Tiap kredensial punya ≥1 konfirmasi independen atau slot `null` | TODO |
 | P3-PURCHASE-RECON | 3 | Rekonsiliasi purchase Ads/GA4/Booking ID/Xendit (P0-C panduan GTTD 23-Nov) | G17 | GA4/Ads | Selisih ≤10% | TODO |
-| P4-BROMO-TUMPAK | 4 | Pilar Bromo dan Tumpak Sewu, 8 tema masing-masing | G6 | eko | Seperti P1-IJEN-ANSWERS | TODO |
+| P4-BROMO-TUMPAK | 4 | Pilar Bromo dan Tumpak Sewu, 8 tema masing-masing | G6 | eko | Seperti P1-IJEN-ANSWERS | DONE |
 | P5-CWV | 5 | TBT homepage, CWV | — | web | Lab TBT ≤600 ms | TODO |
 
 ## Goal G1–G17 (baseline [terukur] 2026-11-26 kecuali disebut lain; target = usulan analis)
