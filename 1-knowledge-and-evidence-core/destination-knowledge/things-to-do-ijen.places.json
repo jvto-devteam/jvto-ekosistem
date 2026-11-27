@@ -1,0 +1,14 @@
+{
+  "_comment": "Data contract for a future /travel-guide/things-to-do-in-ijen (PRIORITIES.md OD5). Not a route and not rendered: the file is not a *.source.json. Each place is published only with a recorded JVTO crew visit (date, published crew id from people.json, photo asset with a creator). The route is built once at least 3 places carry one. On 2026-11-27 no visit is recorded for any place (ops add-on search: 0 results), so every crewVisit is null. The page must not restate the Kawah Ijen pillar: Ijen crater facts stay on /destinations/ijen-crater.",
+  "schema": "jvto/source/things-to-do-places/v1",
+  "lastReviewed": "2026-11-27",
+  "owner": "jvto",
+  "publishThreshold": 3,
+  "pillar": "/destinations/ijen-crater",
+  "places": [
+    { "id": "jagir-waterfall", "name": "Jagir Waterfall", "area": "Banyuwangi", "crewVisit": null, "answer": null },
+    { "id": "kalibendo", "name": "Kalibendo", "area": "Banyuwangi", "crewVisit": null, "answer": null },
+    { "id": "kawah-wurung", "name": "Kawah Wurung", "area": "Bondowoso", "crewVisit": null, "answer": null }
+  ],
+  "crewVisitShape": { "date": "YYYY-MM-DD", "personId": "published crew id in people-and-crew/people.json", "photoAsset": { "src": "/uploads/...", "creator": "#person id" } }
+}

@@ -3650,7 +3650,7 @@
       "title": "Crater floor closed to visitors.",
       "text": "BBKSDA SE.2047/K.2/BIDTEK.1/KSA/8/2023 bars visitors from the crater floor and the sulphur-control area. JVTO guests view the crater, the acid lake and, in suitable conditions, the blue fire from the rim."
     },
-    "planB": "JVTO holds BBKSDA park clearance for Ijen. If any restriction affects your route, your guide contacts you before the trek. The rim sunrise remains the primary experience."
+    "planB": "JVTO books TWA Kawah Ijen entry tickets for every guest. If any restriction affects your route, your guide contacts you before the trek. The rim sunrise remains the primary experience."
   },
   "why_jvto_tiles": [
     {
@@ -3751,6 +3751,48 @@
     ]
   },
   "answerFirst": "Kawah Ijen is an active acidic crater lake at 2,386 m in Banyuwangi, East Java, reached from the Paltuding trailhead at 1,800 m. The trek is a 3 km ascent with about 590 m of elevation gain and a night round trip takes 4–5 hours, with Surabaya 5–6 hours away by road. A licensed guide is mandatory, and every guest needs a health certificate under BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024 before crater entry. Dry season runs April–October.",
+  "answerGroups": [
+    {
+      "id": "status-access",
+      "label": "Status & access",
+      "label_id": "Status & akses"
+    },
+    {
+      "id": "health-safety",
+      "label": "Health & safety",
+      "label_id": "Kesehatan & keselamatan"
+    },
+    {
+      "id": "experience",
+      "label": "The experience",
+      "label_id": "Pengalaman"
+    },
+    {
+      "id": "getting-there-booking",
+      "label": "Getting there & booking",
+      "label_id": "Perjalanan & pemesanan"
+    }
+  ],
+  "operationalCard": {
+    "requirements": [
+      {
+        "text": "Health screening for every guest, done at your hotel the evening before",
+        "text_id": "Pemeriksaan kesehatan untuk setiap tamu, di hotel pada malam sebelumnya",
+        "anchor": "health-certificate-mandatory"
+      },
+      {
+        "text": "TWA Kawah Ijen entry tickets, booked by JVTO for every guest",
+        "text_id": "Tiket masuk TWA Kawah Ijen, dipesan JVTO untuk setiap tamu",
+        "anchor": "crater-floor-closed"
+      },
+      {
+        "text": "Minimum age 10, with an ID checked",
+        "text_id": "Usia minimal 10 tahun, dengan pemeriksaan identitas",
+        "anchor": "who-can-hike-age"
+      }
+    ]
+  },
+  "gallery": [],
   "answerBlocks": [
     {
       "id": "is-ijen-open-today",
@@ -3761,7 +3803,8 @@
         "bbksda-se-2047",
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "health-certificate-mandatory",
@@ -3773,7 +3816,8 @@
         "bbksda-se-1658",
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "health-safety"
     },
     {
       "id": "health-screening-how",
@@ -3785,7 +3829,8 @@
         "bbksda-se-35",
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "health-safety"
     },
     {
       "id": "blue-fire-when",
@@ -3795,18 +3840,20 @@
       "claimRefs": [
         "bbksda-se-2047"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "experience"
     },
     {
       "id": "crater-floor-closed",
       "question": "Can visitors go down to the Ijen crater floor?",
       "answer": "No. BBKSDA Jawa Timur circular SE.2047/K.2/BIDTEK.1/KSA/8/2023 bars visitors from the Kawah Ijen crater floor and the sulphur-control area, so every JVTO guest stays on the crater rim at about 2,386 m. From the rim you see the turquoise acid lake, the sulphur miners at work and, when gas and weather allow, the blue fire. JVTO guides keep guests inside the designated areas and follow every closure flag without exception.",
-      "body_md": "Restricted areas JVTO guides enforce on every Ijen climb:\n\n- **Crater floor and sulphur-control area:** closed to visitors under SE.2047.\n- **Hutan Mati (Dead Forest):** closed following a fatal cliff fall in April 2024; JVTO guides enforce this restriction without exception.\n- **500 m crater zone:** visitors stay within the designated areas, and unmarked terrain is off-limits.\n- **Red flags:** when BBKSDA red flags are displayed the crater is closed, and JVTO follows the closure.\n\nJVTO holds BBKSDA park clearance for Ijen. If a restriction affects your route, your guide contacts you before the trek, and the sunrise from the rim remains the core of the night.",
+      "body_md": "Restricted areas JVTO guides enforce on every Ijen climb:\n\n- **Crater floor and sulphur-control area:** closed to visitors under SE.2047.\n- **500 m crater zone:** visitors stay within the designated areas, and unmarked terrain is off-limits.\n- **Red flags:** when BBKSDA red flags are displayed the crater is closed, and JVTO follows the closure.\n\nJVTO books TWA Kawah Ijen entry tickets for every guest. If a restriction affects your route, your guide contacts you before the trek, and the sunrise from the rim remains the core of the night.",
       "claimRefs": [
         "bbksda-se-2047",
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "gas-mask",
@@ -3816,7 +3863,8 @@
       "claimRefs": [
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "health-safety"
     },
     {
       "id": "height-location",
@@ -3824,7 +3872,8 @@
       "answer": "The Kawah Ijen crater rim stands at about 2,386 m above sea level, and the hike starts at the Paltuding trailhead at 1,800 m. Ijen lies in East Java, Indonesia, between Banyuwangi and Bondowoso Regencies, at 8.0635° S, 114.2362° E. It is an active volcano in the Ijen Volcano Complex, a group of stratovolcanoes inside a larger caldera, and is managed as TWA Kawah Ijen, the Kawah Ijen Natural Tourism Park, by BBKSDA Jawa Timur.",
       "body_md": "| Point | Elevation |\n|---|---|\n| Paltuding trailhead (gate, parking, visitor centre) | 1,800 m |\n| Crater rim viewpoint | about 2,386 m |\n| Gain on the trail | about 590 m |\n\nJVTO's Ijen trips stay overnight in the Bondowoso area on packages from Surabaya, or in the Banyuwangi area on packages from Bali; the screening doctor comes to the hotel in the evening, and the drive to Paltuding leaves around midnight.",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "hike-difficulty",
@@ -3834,7 +3883,8 @@
       "claimRefs": [
         "hpwki"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "experience"
     },
     {
       "id": "who-can-hike-age",
@@ -3844,7 +3894,8 @@
       "claimRefs": [
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "health-safety"
     },
     {
       "id": "is-ijen-dangerous",
@@ -3855,7 +3906,8 @@
         "C1",
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "health-safety"
     },
     {
       "id": "best-time",
@@ -3863,7 +3915,8 @@
       "answer": "The dry season, April to October, is the best time for Kawah Ijen: clear skies, little fog and the safest night hikes, with May to October giving the clearest view of the blue fire. The wet season, November to March, brings 200 to 400 mm of rain a month, dense fog and higher gas concentration, yet the blue fire can still be seen in suitable conditions. JVTO runs private Ijen trips all year and checks the forecast and the alert level before every departure.",
       "body_md": "| Season | Months | Rain | What it means at Ijen |\n|---|---|---|---|\n| Dry | April to October | 50 to 100 mm a month | Clear skies, minimal fog, the best blue-fire visibility; July and August are the coldest |\n| Wet | November to March | 200 to 400 mm a month | Frequent rain, dense fog, higher gas concentration |\n\nWhatever the month, the park is closed on the first Friday for Rijik. Month-by-month conditions for every destination: [Best Time to Visit](/travel-guide/best-time-to-visit).",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "how-cold-what-to-bring",
@@ -3871,7 +3924,8 @@
       "answer": "Before sunrise the Kawah Ijen crater rim is usually 5 to 10°C, falling to 5 to 8°C in July and August, with wind-chill on the exposed rim; daytime brings 15 to 25°C. Bring warm layers, gloves, a waterproof jacket, hiking boots with good grip, at least 1 litre of drinking water and snacks. JVTO provides the gas mask, a headlamp and trekking poles on Ijen routes. Leave silver jewellery at the hotel, because sulphur gas tarnishes it.",
       "body_md": "| You bring | JVTO provides on Ijen routes |\n|---|---|\n| Warm layers, gloves and a hat | A volcanic-grade gas mask for each guest |\n| A waterproof jacket | A headlamp (bring your own as a backup) |\n| Hiking boots with good grip | Trekking poles |\n| At least 1 litre of water and energy snacks | Daily mineral water |\n| Sun protection: the UV index reaches 8 to 11 at altitude after sunrise | |\n| Personal medication | |\n\nThe full packing list for each destination is in [Packing & Fitness](/travel-guide/packing-and-fitness).",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "health-safety"
     },
     {
       "id": "from-bali",
@@ -3882,7 +3936,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "from-surabaya",
@@ -3893,7 +3948,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "who-operates",
@@ -3910,7 +3966,8 @@
         "C1",
         "C5"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "field-crew",
@@ -3921,7 +3978,8 @@
         "hpwki",
         "C7"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "reviews",
@@ -3932,15 +3990,17 @@
         "C6",
         "C7"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "miners",
       "question": "Who are the Ijen sulphur miners, and how should hikers behave around them?",
-      "answer": "The sulphur miners of Kawah Ijen, known as Wong Ijen, have worked the crater for over a century, cutting sulphur by hand and carrying loads of 70 to 90 kg up the crater wall. Approximately 200 to 300 miners work the crater, carrying those loads twice daily in direct sulphur gas. They share the trail with visitors, so JVTO briefs every guest before departure: give miners right of way, ask before photographing them, and use no flash.",
+      "answer": "The sulphur miners of Kawah Ijen, known as Wong Ijen, have worked the crater for over a century, cutting sulphur by hand and carrying loads of 70 to 90 kg up the crater wall. They carry those loads twice daily in direct sulphur gas. They share the trail with visitors, so JVTO briefs every guest before departure: give miners right of way, ask before photographing them, and use no flash.",
       "body_md": "- **Right of way:** miners carrying loads have absolute priority on the trail. Step aside and let them pass.\n- **Photography:** ask before photographing miners, and use no flash.\n- **Souvenirs:** buy from the dedicated souvenir sellers at the rim, not from miners under working load.\n- **Rijik day:** on the first Friday of each month the park closes to mining traffic as well as to visitors for the cleanup.\n\nThe briefing is the minimum courtesy: these are working people, not scenery. Their trade has shaped local culture around the volcano for generations.",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "experience"
     },
     {
       "id": "culture-nature",
@@ -3948,7 +4008,8 @@
       "answer": "Local people call Kawah Ijen 'Gunung sing urip', the living mountain. The Tenggerese and Osing communities consider the volcano sacred and make offerings (sesajen) during the Javanese month of Suro, for protection and gratitude, and in Javanese cosmology it stands for the element of fire: power, creation and purification. The montane forest around the crater is home to Javan leopards and hawk-eagles, with edelweiss and eucalyptus among its plants.",
       "body_md": "- **Communities around the Ijen plateau:** Osing, Javanese and Madurese.\n- **Ceremony:** offerings during the Javanese month of Suro.\n- **Wildlife and plants:** Javan leopard, hawk-eagles, edelweiss and eucalyptus.\n- **Night sky:** from May to September, clear dry-season nights show the Milky Way on the ascent, roughly 00:30 to 04:00, before moonrise.\n- **Sunrise:** over the acid lake and the surrounding mountains, from the rim.",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "experience"
     },
     {
       "id": "crater-lake",
@@ -3957,7 +4018,8 @@
       "claimRefs": [
         "bbksda-se-2047"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "experience"
     },
     {
       "id": "private-or-shared",
@@ -3968,7 +4030,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "closure-plan-b",
@@ -3979,7 +4042,8 @@
         "POL-BPC-11",
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     }
   ],
   "faqs": [
@@ -4053,7 +4117,7 @@
     },
     {
       "question": "Who are the Ijen sulphur miners, and how should hikers behave around them?",
-      "answer": "The sulphur miners of Kawah Ijen, known as Wong Ijen, have worked the crater for over a century, cutting sulphur by hand and carrying loads of 70 to 90 kg up the crater wall. Approximately 200 to 300 miners work the crater, carrying those loads twice daily in direct sulphur gas. They share the trail with visitors, so JVTO briefs every guest before departure: give miners right of way, ask before photographing them, and use no flash."
+      "answer": "The sulphur miners of Kawah Ijen, known as Wong Ijen, have worked the crater for over a century, cutting sulphur by hand and carrying loads of 70 to 90 kg up the crater wall. They carry those loads twice daily in direct sulphur gas. They share the trail with visitors, so JVTO briefs every guest before departure: give miners right of way, ask before photographing them, and use no flash."
     },
     {
       "question": "What does Kawah Ijen mean to local people, and what lives around it?",
@@ -4092,9 +4156,7 @@
       "official_access_dependent"
     ],
     "source": "owner pack jvto-unified-pack/data/destination-modules.json v1.0.0 (Google Drive 1ttlz3H9zJCxWG5UTP4H1h2OIE3daEnay), stored verbatim 2026-10-26",
-    "publicationBlockers": [
-      "CONFLICT-MINIMUM-AGE"
-    ]
+    "publicationBlockers": []
   },
   "i18n": {
     "id": {
@@ -4152,7 +4214,7 @@
           "id": "crater-floor-closed",
           "question": "Apakah pengunjung boleh turun ke dasar Kawah Ijen?",
           "answer": "Tidak. Surat Edaran BBKSDA Jawa Timur Nomor SE.2047/K.2/BIDTEK.1/KSA/8/2023 melarang pengunjung memasuki dasar Kawah Ijen dan area pengendalian belerang, sehingga setiap tamu JVTO tetap berada di bibir kawah pada ketinggian sekitar 2.386 m. Dari bibir kawah Anda melihat danau asam berwarna toska, para penambang belerang yang bekerja, dan, bila gas dan cuaca memungkinkan, api biru. Pemandu JVTO menjaga tamu tetap di area yang ditentukan dan mematuhi setiap bendera penutupan tanpa pengecualian.",
-          "body_md": "Area terlarang yang ditegakkan pemandu JVTO di setiap pendakian Ijen:\n\n- **Dasar kawah dan area pengendalian belerang:** tertutup bagi pengunjung sesuai SE.2047.\n- **Hutan Mati:** ditutup setelah kecelakaan jatuh dari tebing yang fatal pada April 2024; pemandu JVTO menegakkan larangan ini tanpa pengecualian.\n- **Zona 500 m kawah:** pengunjung tetap di area yang ditentukan, dan medan tanpa tanda terlarang.\n- **Bendera merah:** saat bendera merah BBKSDA dipasang, kawah tutup, dan JVTO mematuhinya.\n\nJVTO memegang izin kawasan dari BBKSDA untuk Ijen. Bila suatu pembatasan memengaruhi rute Anda, pemandu menghubungi Anda sebelum pendakian, dan matahari terbit dari bibir kawah tetap menjadi inti malam itu.",
+          "body_md": "Area terlarang yang ditegakkan pemandu JVTO di setiap pendakian Ijen:\n\n- **Dasar kawah dan area pengendalian belerang:** tertutup bagi pengunjung sesuai SE.2047.\n- **Zona 500 m kawah:** pengunjung tetap di area yang ditentukan, dan medan tanpa tanda terlarang.\n- **Bendera merah:** saat bendera merah BBKSDA dipasang, kawah tutup, dan JVTO mematuhinya.\n\nJVTO memesan tiket masuk TWA Kawah Ijen untuk setiap tamu. Bila suatu pembatasan memengaruhi rute Anda, pemandu menghubungi Anda sebelum pendakian, dan matahari terbit dari bibir kawah tetap menjadi inti malam itu.",
           "claimRefs": [
             "bbksda-se-2047",
             "C1"
@@ -4288,7 +4350,7 @@
         {
           "id": "miners",
           "question": "Siapa penambang belerang Ijen, dan bagaimana pendaki harus bersikap di dekat mereka?",
-          "answer": "Para penambang belerang Kawah Ijen, yang dikenal sebagai Wong Ijen, telah bekerja di kawah selama lebih dari satu abad, memotong belerang dengan tangan dan memikul beban 70 sampai 90 kg menaiki dinding kawah. Sekitar 200 sampai 300 penambang bekerja di kawah, memikul beban itu dua kali sehari di tengah gas belerang langsung. Mereka berbagi jalur dengan pengunjung, jadi JVTO memberi pengarahan kepada setiap tamu sebelum berangkat: beri jalan kepada penambang, minta izin sebelum memotret, dan jangan memakai lampu kilat.",
+          "answer": "Para penambang belerang Kawah Ijen, yang dikenal sebagai Wong Ijen, telah bekerja di kawah selama lebih dari satu abad, memotong belerang dengan tangan dan memikul beban 70 sampai 90 kg menaiki dinding kawah. Mereka memikul beban itu dua kali sehari di tengah gas belerang langsung. Mereka berbagi jalur dengan pengunjung, jadi JVTO memberi pengarahan kepada setiap tamu sebelum berangkat: beri jalan kepada penambang, minta izin sebelum memotret, dan jangan memakai lampu kilat.",
           "body_md": "- **Hak jalan:** penambang yang memikul beban selalu didahulukan di jalur. Menepilah dan biarkan mereka lewat.\n- **Foto:** minta izin sebelum memotret penambang, tanpa lampu kilat.\n- **Suvenir:** belilah dari penjual suvenir di bibir kawah, bukan dari penambang yang sedang memikul.\n- **Hari Rijik:** pada Jumat pertama setiap bulan kawasan ditutup untuk lalu lintas tambang maupun pengunjung karena kegiatan bersih-bersih.\n\nPengarahan ini kesopanan paling dasar: mereka orang yang sedang bekerja, bukan pemandangan. Pekerjaan mereka telah membentuk budaya lokal di sekitar gunung selama beberapa generasi.",
           "claimRefs": [],
           "lastSignificantChange": "2026-11-26"

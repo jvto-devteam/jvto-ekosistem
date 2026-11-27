@@ -91,7 +91,7 @@ for (const { file, c } of contracts) {
     assert.ok(FITNESS_ORDER.includes(m.fitness), `${id}: fitness ${m.fitness}`);
     assert.ok(Array.isArray(m.requiredGear) && Array.isArray(m.operationalFlags), `${id}: requiredGear/operationalFlags arrays`);
     assert.ok(/destination-modules\.json/.test(m.source ?? ""), `${id}: names the owner pack as source`);
-    if ("minimumAge" in m) assert.deepEqual(m.publicationBlockers, ["CONFLICT-MINIMUM-AGE"], `${id}: minimumAge is blocked until operations signs off`);
+    if ("minimumAge" in m) assert.ok(!(m.publicationBlockers ?? []).includes("CONFLICT-MINIMUM-AGE"), `${id}: minimum age signed off 2026-11-27 (ijen-minimum-age-10)`);
   }
   for (const { file, c } of contracts) {
     assert.ok(c.destinationModules.length > 0, `${file}: visits at least one destination`);
@@ -136,10 +136,9 @@ for (const { file, c } of contracts) {
   }
   for (const b of c.publicationBlockers) assert.ok(b.id && b.owner && b.field, `${file}: blocker needs id, owner, field`);
   const ijen = c.destinationModules.includes("dest:ijen");
-  assert.equal(c.publicationBlockers.some((b) => b.id === "CONFLICT-MINIMUM-AGE"), ijen, `${file}: Ijen age blocker on Ijen tours only`);
+  assert.ok(!c.publicationBlockers.some((b) => b.id === "CONFLICT-MINIMUM-AGE"), `${file}: age conflict resolved (ijen-minimum-age-10)`);
   const serialized = JSON.stringify((({ source_trace, ...rest }) => rest)(c));
   assert.equal(c.publicationBlockers.some((b) => b.id === "CONFLICT-ALL-INCLUSIVE"), /all[- ]inclusive/i.test(serialized), `${file}: all-inclusive wording is blocked wherever it appears`);
-  assert.ok(!/minimumAge|minimum_age/.test(JSON.stringify(c.travelerRequirements ?? [])), `${file}: no minimum age published before sign-off`);
 }
 assert.equal(contracts.filter(({ c }) => c.destinationModules.includes("dest:ijen")).length, 13, "13 Ijen tours");
 

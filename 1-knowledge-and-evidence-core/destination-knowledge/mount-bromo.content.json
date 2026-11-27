@@ -4410,6 +4410,43 @@
     ]
   },
   "answerFirst": "Mount Bromo is an active volcano at 2,329 m inside the Tengger Caldera, East Java, about 3 hours from Surabaya. Sunrise viewing is from Penanjakan at 2,770 m, and a full visit takes 5–6 hours including the sand-sea crossing. Dry season runs April–October.",
+  "answerGroups": [
+    {
+      "id": "status-access",
+      "label": "Status & access",
+      "label_id": "Status & akses"
+    },
+    {
+      "id": "sunrise-crater",
+      "label": "Sunrise & crater",
+      "label_id": "Matahari terbit & kawah"
+    },
+    {
+      "id": "health-safety",
+      "label": "Health & safety",
+      "label_id": "Kesehatan & keselamatan"
+    },
+    {
+      "id": "getting-there-booking",
+      "label": "Getting there & booking",
+      "label_id": "Perjalanan & pemesanan"
+    }
+  ],
+  "operationalCard": {
+    "requirements": [
+      {
+        "text": "Bromo Tengger Semeru National Park entrance tickets, included for every guest",
+        "text_id": "Tiket masuk Taman Nasional Bromo Tengger Semeru, termasuk untuk setiap tamu",
+        "anchor": "tickets-park"
+      },
+      {
+        "text": "Private 4WD jeep for your group alone",
+        "text_id": "Jip 4WD pribadi khusus rombongan Anda",
+        "anchor": "jeep-4wd"
+      }
+    ]
+  },
+  "gallery": [],
   "answerBlocks": [
     {
       "id": "is-bromo-open-today",
@@ -4419,7 +4456,8 @@
       "claimRefs": [
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "height-location",
@@ -4427,7 +4465,8 @@
       "answer": "Mount Bromo rises to 2,329 m above sea level inside the Tengger Caldera in East Java, Indonesia, at 7.942° S, 112.953° E. The caldera straddles the Probolinggo, Pasuruan, Malang and Lumajang Regencies, and Bromo sits within Bromo Tengger Semeru National Park, near the villages of Cemoro Lawang and Sukapura. The classic sunrise viewpoint, Penanjakan, stands higher than the volcano itself, at 2,770 m on the caldera rim, and Surabaya's Juanda Airport is about 2 to 3 hours away by road.",
       "body_md": "| Point | Elevation |\n|---|---|\n| Penanjakan 1 viewpoint, on the caldera rim | 2,770 m |\n| King Kong Hill, lower on the same ridge | about 2,600 m |\n| Bromo crater rim | 2,329 m |\n| Sea of Sand, the caldera floor | about 2,100 m |\n\nThe name Bromo comes from the Javanese pronunciation of Brahma, the Hindu creator god. Bromo is an active volcano, and its smoking crater is part of the visit.",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "sunrise-viewpoints",
@@ -4435,7 +4474,8 @@
       "answer": "Bromo's sunrise is watched from viewpoints on the Tengger Caldera rim, looking over Mount Bromo, Mount Batok and, behind them, Mount Semeru. JVTO defaults to King Kong Hill, at about 2,600 m, for balanced framing and fewer people; Penanjakan 1, at 2,770 m, is the highest, most iconic and busiest; Seruni Point is the lowest and quietest, with a partial caldera view; and Mentigen Hill is within walking distance of Cemoro Lawang. Your guide picks the viewpoint on the night from route, crowds and cloud.",
       "body_md": "| Viewpoint | Character |\n|---|---|\n| King Kong Hill | Mid-elevation, balanced light, less crowded; JVTO's default |\n| Penanjakan 1 (2,770 m) | Highest, the classic shot, busiest |\n| Seruni Point | Lowest, quietest, partial caldera view |\n| Mentigen Hill | Walking distance from Cemoro Lawang |\n\nIn July and August expect more than 50 jeeps at the most popular viewpoint. The viewpoints sit outside the crater exclusion zone, so they usually stay open when the crater rim is restricted. The full night plan: [Mount Bromo Logistics](/travel-guide/mount-bromo-logistics).",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "sunrise-crater"
     },
     {
       "id": "sunrise-schedule",
@@ -4445,7 +4485,8 @@
       "claimRefs": [
         "C2"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "sunrise-crater"
     },
     {
       "id": "sea-of-sand",
@@ -4455,7 +4496,8 @@
       "claimRefs": [
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "sunrise-crater"
     },
     {
       "id": "crater-rim-steps",
@@ -4465,7 +4507,8 @@
       "claimRefs": [
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "sunrise-crater"
     },
     {
       "id": "jeep-4wd",
@@ -4476,7 +4519,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "sunrise-crater"
     },
     {
       "id": "tickets-park",
@@ -4487,7 +4531,8 @@
         "C3",
         "POL-BPC-11"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "closures-kasada-fire",
@@ -4498,7 +4543,8 @@
         "C1",
         "POL-BPC-11"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "bromo-health-certificate",
@@ -4509,7 +4555,8 @@
         "bbksda-se-35",
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "health-safety"
     },
     {
       "id": "how-cold-what-to-bring",
@@ -4519,7 +4566,8 @@
       "claimRefs": [
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "health-safety"
     },
     {
       "id": "best-time",
@@ -4527,7 +4575,8 @@
       "answer": "The dry season, roughly April to October, is the best time for Mount Bromo, and May to September gives the most reliable cloud-free sunrise, when dry south-east trade winds clear the caldera overnight. July and August are the most reliable and also the busiest, with more than 50 jeeps at the main viewpoint. In the wet season, November to March, clear mornings still come on roughly 50 to 60% of departures, based on JVTO's operational records. JVTO runs Bromo all year and checks the BMKG forecast the evening before.",
       "body_md": "| Season | Months | What it means at Bromo |\n|---|---|---|\n| Dry | April to October | Clear sunrises; April and October are quieter shoulder months |\n| Peak | July and August | Most reliable weather, most crowded; book 3 to 4 weeks ahead |\n| Wet | November to March | More fog and rain, 100 to 200 mm a month; clear mornings still common |\n\nMonth-by-month conditions for every destination: [Best Time to Visit](/travel-guide/best-time-to-visit).",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "status-access"
     },
     {
       "id": "from-surabaya",
@@ -4538,7 +4587,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "from-bali",
@@ -4549,7 +4599,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "bromo-ijen-combo",
@@ -4560,7 +4611,8 @@
         "C2",
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "madakaripura-add-on",
@@ -4570,7 +4622,8 @@
       "claimRefs": [
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "who-operates",
@@ -4586,7 +4639,8 @@
         "C1",
         "C5"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "field-crew",
@@ -4597,7 +4651,8 @@
         "hpwki",
         "C7"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "private-or-shared",
@@ -4608,7 +4663,8 @@
         "C2",
         "C3"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "reviews",
@@ -4619,7 +4675,8 @@
         "C6",
         "C7"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "getting-there-booking"
     },
     {
       "id": "tengger-culture",
@@ -4627,7 +4684,8 @@
       "answer": "The Tengger, or Tenggerese, are the people of the Bromo highlands and the only Hindu community in predominantly Muslim East Java, keeping Javanese Hindu traditions they trace to the Majapahit empire, blended with local animism. Bromo is sacred to them. Once a year, at the Yadnya Kasada ceremony, they climb to the crater and throw offerings into it to honour the mountain gods, starting from the temple Pura Luhur Poten on the Sea of Sand. The date follows the Tengger lunar calendar.",
       "body_md": "- **The legend:** the Tenggerese believe Bromo was made when a Hindu god cut off the top of Mount Semeru and placed it where Bromo stands.\n- **The name:** Bromo is the Javanese pronunciation of Brahma.\n- **Meaning:** in Javanese cosmology Bromo stands for the element of earth: fertility, endurance, and the bridge between the divine and the human. Locals say \"Gunung iku urip\", the mountain is alive: faith, gratitude and living with fire.\n- **As a visitor:** respect the temple and ceremonial areas, and during Kasada expect restricted crater access and large crowds.",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "sunrise-crater"
     },
     {
       "id": "families-safety",
@@ -4637,7 +4695,8 @@
       "claimRefs": [
         "C1"
       ],
-      "lastSignificantChange": "2026-11-26"
+      "lastSignificantChange": "2026-11-26",
+      "group": "health-safety"
     }
   ],
   "faqs": [
