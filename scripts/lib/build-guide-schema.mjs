@@ -15,7 +15,12 @@ export const GUIDE_MENTIONS = [`${ORIGIN}/#term-se35`, `${ORIGIN}/#term-se1658`]
 const REGISTRY_HOSTS = /(^|\.)satusehat\.kemkes\.go\.id$|(^|\.)kki\.go\.id$|(^|\.)mountijen\.com$/;
 
 export function buildGuideEvidence(source, ledger) {
-  const links = linksIn(payloadText(source));
+  // Photos moved from a markdown table into a section's structured gallery (2026-11-27) are evidence links too.
+  const galleryLinks = (source?.content?.payload?.sections ?? [])
+    .flatMap((section) => section?.gallery?.items ?? [])
+    .filter((item) => typeof item?.src === "string")
+    .map((item) => [new URL(item.src, ORIGIN).href, item.caption ?? ""]);
+  const links = [...linksIn(payloadText(source)), ...galleryLinks];
   const citation = [];
   const media = new Map();
   for (const [url, label] of links) {

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { reviewArchiveUrl } from "../../lib/review-archive.mjs";
 import {
   buildAggregateRating,
   buildHubReviewItemList,
@@ -64,7 +65,8 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   assert.equal(list.itemListElement.length, 4);
   assert.deepEqual(
     list.itemListElement[0],
-    { "@type": "ListItem", position: 1, url: `${BASE_URL}${HUB_ROUTE}/78` },
+    // id 78 is in reviews.json, so it points at its archive anchor (decision review-permalinks-consolidated).
+    { "@type": "ListItem", position: 1, url: reviewArchiveUrl(78, BASE_URL) },
     "newest review (2026-07-12) first",
   );
   assert.deepEqual(list.itemListElement.map((item) => item.position), [1, 2, 3, 4]);
@@ -107,7 +109,8 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   const review = buildReviewDetailReviewNode(googleReview);
   assert.equal(review["@type"], "Review");
   assert.equal(review["@id"], `${BASE_URL}${HUB_ROUTE}/78#review`, "page-scoped @id");
-  assert.equal(review.url, `${BASE_URL}${HUB_ROUTE}/78`);
+  assert.equal(review.url, reviewArchiveUrl(78, BASE_URL));
+  assert.match(review.url, /\/why-jvto\/reviews\/page\/\d+#review-78$/);
   assert.equal("review" in review || "brand" in review || "name" in review, false, "no Product fields");
   assert.deepEqual(review.reviewRating, { "@type": "Rating", ratingValue: 5, bestRating: 5, worstRating: 1 });
   assert.deepEqual(review.author, { "@type": "Person", name: "HuiYuan Yeoh" });

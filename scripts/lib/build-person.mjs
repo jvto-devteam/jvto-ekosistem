@@ -1,5 +1,6 @@
 import { ORG_ID } from "./build-organization.mjs";
 import { emitEntity } from "./external-entities.mjs";
+import { reviewArchiveUrl } from "./review-archive.mjs";
 
 const ORIGIN = "https://javavolcano-touroperator.com";
 
@@ -152,7 +153,7 @@ export function crewReviewNodes(code, reviews, baseUrl, itemReviewedId = null) {
     .map((r) => ({
       "@type": "Review",
       "@id": `${baseUrl}/why-jvto/reviews/${r.id}#crew-${code}`,
-      url: `${baseUrl}/why-jvto/reviews/${r.id}`,
+      url: reviewArchiveUrl(r.id, baseUrl),
       ...(itemReviewedId ? { itemReviewed: { "@id": itemReviewedId } } : {}),
       author: { "@type": "Person", name: r.customerName },
       datePublished: String(r.date).slice(0, 10),
