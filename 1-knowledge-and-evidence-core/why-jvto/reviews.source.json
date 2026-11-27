@@ -121,7 +121,7 @@
           "linkLabel": "Our Team",
           "after": ". Each profile includes the guide's KTA credential, languages, routes, and selected review mentions. Named guides are verified against the HPWKI crew registry, not sourced from freelance marketplaces."
         },
-        "allReviewsNote": "All {COUNT} reviews have their own page, each linking back to the original profile on the platform it was left on. Nothing here is paraphrased or summarised.",
+        "allReviewsNote": "All {COUNT} reviews are shown in full in the review archive, each labelled with the platform it was left on. Nothing here is paraphrased or summarised.",
         "reviewCrewNote": "Each of them is a JVTO crew member with an HPWKI (Ijen Special-Interest Tourism Association) climbing credential, not a freelancer booked for the day.",
         "permalink": {
           "heading": "{NAME} Review",
@@ -149,6 +149,20 @@
             "crewHeading": "Crew named in this review",
             "packageHeading": "Related Tour Package",
             "packageLink": "View Tour Details →"
+          }
+        },
+        "archive": {
+          "_comment": "Review archive (decision review-permalinks-consolidated, 2026-11-27): every review in full, 25 per page, oldest first, anchor #review-<id>. The old /why-jvto/reviews/<id> URLs redirect here.",
+          "title": "Guest Reviews, Page {PAGE} of {PAGES} | Java Volcano Tour Operator",
+          "heading": "Every guest review, page {PAGE} of {PAGES}",
+          "description": "Every JVTO guest review in full, as written on Google Maps, Trustpilot and Tripadvisor: reviews {FROM} to {TO}, oldest first. Each platform keeps its own score; none are averaged together.",
+          "intro": "Each review is shown exactly as the guest wrote it on the platform named beside it, with a link to the original. The crew members it names link to their profiles.",
+          "labels": {
+            "previous": "← Previous page",
+            "next": "Next page →",
+            "original": "Read on {PLATFORM}",
+            "pages": "Pages",
+            "backToHub": "All reviews by platform and theme"
           }
         },
         "reviewThemes": [
