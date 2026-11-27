@@ -194,6 +194,19 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
   assert.ok(!("url" in unlinked), "an activity with no destination page must not carry a url");
   const noPages = buildTouristTripOfferNodes(pkg, ROUTE);
   assert.ok(noPages.dayNodes[0].itinerary.itemListElement.every((e) => !("url" in e.item)), "no known destinations means no attraction url");
+  // The visit itself joins its pillar by keyword; hotel, meal and transfer lines never do.
+  const visits = buildTouristTripOfferNodes(
+    { ...pkg, itineraryDays: [{ day: 1, title: "t", summary: "s", activities: [
+      { name: "Ijen Tour Experience", timeWindow: "01:00", durationMinutes: 300 },
+      { name: "Bromo Hotel Check-in", timeWindow: "15:00", durationMinutes: 30 },
+      { name: "Bromo Jeep Tour Experience", timeWindow: "03:00", durationMinutes: 240 },
+    ] }] },
+    ROUTE,
+    { destinationSlugs: new Set(["ijen-crater", "mount-bromo"]) },
+  ).dayNodes[0].itinerary.itemListElement.map((e) => e.item);
+  assert.equal(visits[0].containedInPlace["@id"], "https://javavolcano-touroperator.com/destinations/ijen-crater#attraction");
+  assert.ok(!("url" in visits[1]), "a hotel line must not link to the destination");
+  assert.equal(visits[2].url, "https://javavolcano-touroperator.com/destinations/mount-bromo");
   // The audience is never inherited from legacy marketing: an empty audienceFit leaves touristType out.
   assert.ok(!("touristType" in withPages.touristTripNode), "touristType must be omitted when perfectFor is empty");
 }
