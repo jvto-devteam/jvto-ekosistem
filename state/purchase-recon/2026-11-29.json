@@ -1,0 +1,38 @@
+{
+  "_comment": "P3-PURCHASE-RECON snapshot (GTTD guide 23-Nov, P0-C). Counts only, no guest data. Read-only measurement 2026-11-29 via GA4 Data API, Google Ads API and the backoffice (JVTO_OPS). Kept light by owner instruction: internal tracking, not a reporting pipeline.",
+  "period": { "from": "2026-10-01", "to": "2026-11-28", "timezone": "Asia/Jakarta" },
+  "joinKey": "GA4 transaction_id = backoffice backoffice_number (JVR/NNN/MM/YY, MM/YY = trip month); backoffice payments[] carries date, amount and method",
+  "ga4": {
+    "property": "523722555 (JVTO – Website)",
+    "purchaseEvents": 148,
+    "uniqueTransactionIds": 69,
+    "firesOn": "/my-booking/{hash} page view (booking status page), via GTM GTM-N9P3BLBK; no purchase code in jvto-web",
+    "defects": [
+      "fires again on every revisit of the status page: up to 9 purchases for one booking; 148 events for 69 bookings",
+      "fires for bookings whose trip is already past (e.g. invoice month 08/26 logged in November), so it is not a payment event",
+      "value = full invoice, not the amount paid (sample JVR/001/02/27: logged 16,300,000; paid 2,840,000 deposit by card on 2026-11-23)",
+      "checkout.xendit.co appears as a referral source (not excluded as unwanted referral)"
+    ]
+  },
+  "googleAds": {
+    "customer": "1201783225",
+    "primaryPurchaseAction": "JVTO – Website (web) purchase (GA4 import, MANY_PER_CLICK): 2 conversions, 22,600,000",
+    "otherPrimaryActions": "begin_checkout 8, contact_whatsapp 9, contact_email 1 also primary, so bidding treats leads as bookings",
+    "offlineAction": "Booking paid (offline import) 7883680782: SECONDARY, 0 uploads recorded (STATUS.yaml GOOGLE_ADS_OCI_DATA_MANAGER_UPLOAD)"
+  },
+  "backoffice": {
+    "sampleMatch": "JVR/001/02/27 = JVTO-3963: one payment 2026-11-23, Debit/Credit Card, 2,840,000; GA4 logged one purchase (google / cpc) the same day",
+    "fullPaymentCount": null,
+    "note": "Not counted per payment date: the backoffice tool lists bookings by trip date. A full count needs a payments-by-date export; left open (owner instruction: keep light)."
+  },
+  "gap": {
+    "ga4EventsVsUniqueBookings": "148 vs 69 (2.1x inflation)",
+    "within10pct": false
+  },
+  "fixChecklist": [
+    { "where": "GTM GTM-N9P3BLBK", "change": "fire purchase once per transaction_id and only on a confirmed payment (Xendit success return or a newly paid status), value = amount paid in that payment" },
+    { "where": "GA4 523722555 admin", "change": "add checkout.xendit.co to List unwanted referrals" },
+    { "where": "Google Ads 1201783225 goals", "change": "set begin_checkout, contact_whatsapp and contact_email to secondary; keep web purchase as the only primary until the offline Booking paid upload is live, then make that the primary" }
+  ],
+  "doneWhen": "re-measure after the GTM fix: GA4 purchases = unique paid bookings in the period within 10%, and Ads purchase conversions match the paid bookings from Ads clicks"
+}
