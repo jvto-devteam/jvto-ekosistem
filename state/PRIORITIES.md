@@ -41,7 +41,7 @@ Kerjakan dari atas; status terkini = kolom Status di tabel ini dan `goals.json` 
 | P2-CREW-FIELD | 2 | Passage lapangan kru + foto asli ber-`creator` di tiga pilar; ganti og:image Ijen (foto 2019) | G7–G9 | eko + `public/uploads` | Tampak di DOM, `creator` = `#person` | TODO |
 | P2-REVIEW-LINKS | 2 | Konsolidasi 271 permalink ulasan ke hub berpaginasi + 301; PDP dan profil kru menaut ke anchor (keputusan `review-permalinks-consolidated`) | — | web/eko | 271/271 permalink 301 ke halaman hub yang memuat `#review-<id>` | DONE 2026-11-27 (271/271 live) |
 | P3-CORROBORATION | 3 | Ledger koroborasi + pasangannya di `/verify-jvto` | G15 | eko `corroboration-ledger.json` (baru) | Tiap kredensial punya ≥1 konfirmasi independen atau slot `null` | DONE 2026-11-27 (16 baris, 9 terkonfirmasi, live di /verify-jvto §05) |
-| P3-PURCHASE-RECON | 3 | Rekonsiliasi purchase Ads/GA4/Booking ID/Xendit (P0-C panduan GTTD 23-Nov) | G17 | GA4/Ads | Selisih ≤10% | TODO |
+| P3-PURCHASE-RECON | 3 | Rekonsiliasi purchase Ads/GA4/Booking ID/Xendit (P0-C panduan GTTD 23-Nov) | G17 | GA4/Ads | Selisih ≤10% | IN_PROGRESS (snapshot `state/purchase-recon/2026-11-29.json`; 3 setelan di luar repo: GTM, GA4, Ads) |
 | P4-BROMO-TUMPAK | 4 | Pilar Bromo dan Tumpak Sewu, 8 tema masing-masing | G6 | eko | Seperti P1-IJEN-ANSWERS | DONE |
 | P5-CWV | 5 | TBT homepage, CWV | — | web | Lab TBT ≤600 ms | DONE 2026-11-27 (TBT 480 ms) |
 

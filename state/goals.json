@@ -195,9 +195,10 @@
       "goals": [
         "G17"
       ],
-      "status": "todo",
+      "status": "in_progress",
       "verify": "Difference <=10%",
-      "source": "state/PRIORITIES.md"
+      "source": "state/PRIORITIES.md",
+      "statusNote": "2026-11-29 snapshot state/purchase-recon/2026-11-29.json (1 Oct-28 Nov): GA4 purchase fires on /my-booking page views via GTM, 148 events for 69 bookings (2.1x), value = invoice not amount paid; Ads primary purchase = that GA4 import (2) and leads are also primary. Fix is 3 settings outside the repos (GTM, GA4 unwanted referral, Ads primary goals); DONE after a re-measure within 10%."
     },
     {
       "id": "P4-BROMO-TUMPAK",
