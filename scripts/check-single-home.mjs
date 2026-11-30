@@ -328,8 +328,50 @@ ${report.length}/${scanned} files with the same sentence in two fields (jaccard 
   return argv.includes("--fail-on-found") && report.length ? 1 : 0;
 }
 
+// ---- --cross-family: the same sentence on a destination pillar and a travel-guide page ----
+// Master plan Wave 2 (G6, query ownership): each family is checked against itself above; this compares
+// the pillar answer blocks with the guides, where one sub-question most easily gets two homes. A block whose
+// `queryOwner` is another page summarises that page and links it; the duplicate is still reported, because
+// a summary should not copy the owner's sentences. Baseline may only shrink.
+const PILLAR_DIR = `${CORE}/destination-knowledge`;
+export function loadPillarSources() {
+  return readdirSync(path.join(root, PILLAR_DIR))
+    .filter((n) => n.endsWith(".content.json"))
+    .sort()
+    .map((n) => {
+      const d = JSON.parse(readFileSync(path.join(root, PILLAR_DIR, n), "utf8"));
+      const route = `/destinations/${n.slice(0, -".content.json".length)}`;
+      const sections = (d.answerBlocks ?? []).map((b) => ({ id: b.id, body_md: [b.answer, b.body_md].filter(Boolean).join("\n\n") }));
+      return { route, content: { payload: { sections } } };
+    });
+}
+
+export function findCrossFamilyViolations(guides, pillars) {
+  const family = (where) => (where.startsWith("/destinations/") ? "destinations" : "travel-guide");
+  return findSingleHomeViolations([...guides, ...pillars]).filter((g) => new Set(g.where.map(family)).size > 1);
+}
+
+function runCrossFamily(argv) {
+  const groups = findCrossFamilyViolations(loadSources("travel-guide"), loadPillarSources());
+  const file = path.join(root, "scripts/test/single-home-baseline.cross-family.json");
+  if (argv.includes("--write-baseline")) {
+    writeFileSync(file, JSON.stringify({ note: "Sentences printed on both a destination pillar and a travel-guide page. Only remove keys; a new key means new duplication.", keys: groups.map((g) => g.key) }, null, 2) + "\n");
+    console.log(`[cross-family] baseline written: ${groups.length} group(s)`);
+    return 0;
+  }
+  let known = [];
+  try { known = JSON.parse(readFileSync(file, "utf8")).keys; } catch { /* no baseline yet */ }
+  const fresh = groups.filter((g) => !known.includes(g.key));
+  if (argv.includes("--list")) {
+    for (const g of groups) console.log(`${known.includes(g.key) ? "  " : "NEW"} [${g.kind}] ${g.key}  ${g.where.join("  |  ")}\n      ${g.sample}`);
+  }
+  console.log(`[cross-family] ${groups.length} group(s) on both a pillar and a guide; ${fresh.length} new since the baseline`);
+  return fresh.length ? 1 : 0;
+}
+
 function main(argv) {
   if (argv.includes("--within-file")) return runWithinFile(argv);
+  if (argv.includes("--cross-family")) return runCrossFamily(argv);
   const arg = argv.find((a) => a.startsWith("--family="));
   const family = arg ? arg.slice("--family=".length) : "travel-guide";
   const families = family === "all" ? Object.keys(FAMILIES) : [family];

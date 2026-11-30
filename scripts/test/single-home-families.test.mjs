@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { baselinePath, findAllViolations, loadSources } from "../check-single-home.mjs";
+import { baselinePath, findAllViolations, findCrossFamilyViolations, loadPillarSources, loadSources } from "../check-single-home.mjs";
 
 // One fact, one home, for every family that has pages of its own. Each family has a baseline that may
 // only shrink: a new overlap fails here; an overlap that is gone must be removed from its baseline.
@@ -37,6 +37,18 @@ for (const family of FAMILIES) {
     [],
     `[${family}] these overlaps are gone: run node scripts/check-single-home.mjs --family=${family} --write-baseline`,
   );
+}
+
+// Cross-family (master plan Wave 2, G6): pillar answer blocks vs travel-guide pages, baseline shrink-only.
+{
+  const found = findCrossFamilyViolations(loadSources("travel-guide"), loadPillarSources());
+  const known = new Set(JSON.parse(readFileSync(new URL("./single-home-baseline.cross-family.json", import.meta.url), "utf8")).keys);
+  assert.deepEqual(found.filter((g) => !known.has(g.key)).map((g) => `${g.key} ${g.where.join(" | ")}`), [], "[cross-family] a pillar block copies a guide sentence: summarise and link the owner page");
+  assert.deepEqual([...known].filter((k) => !found.some((g) => g.key === k)), [], "[cross-family] overlaps gone: node scripts/check-single-home.mjs --cross-family --write-baseline");
+  const pillar = { route: "/destinations/x", content: { payload: { sections: [{ id: "b", body_md: "Guests must bring a valid certificate before entering the crater zone at the park gate." }] } } };
+  const guide = { route: "/travel-guide/y", content: { payload: { sections: [{ id: "s", body_md: "Guests must bring a valid certificate before entering the crater zone at the park gate." }] } } };
+  assert.equal(findCrossFamilyViolations([guide], [pillar]).length, 1, "a pillar/guide copy is flagged");
+  assert.equal(findCrossFamilyViolations([guide, { ...guide, route: "/travel-guide/z" }], []).length, 0, "guide-only duplicates belong to the family check");
 }
 
 console.log("single-home-families.test.mjs: all assertions passed");

@@ -28,6 +28,11 @@
       "proof": "web:verify-jvto CorroborationLedger table (src/components/verify/CorroborationLedger.tsx)"
     },
     {
+      "pattern": "^1-knowledge-and-evidence-core/field-observations/observations[.]json$",
+      "status": "internal",
+      "reason": "evidence contract (master plan Wave 2, G5): an answer block marked firstHand must cite a record here; empty until the crew records visits, nothing is printed from it"
+    },
+    {
       "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/things-to-do-ijen[.]places[.]json$",
       "status": "internal",
       "reason": "OD5 data contract: no route until 3 places carry a recorded crew visit (all null on 2026-11-27)"
