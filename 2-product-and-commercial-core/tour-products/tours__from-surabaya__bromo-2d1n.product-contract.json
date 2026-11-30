@@ -33,7 +33,7 @@
     }
   ],
   "physicalDifficulty": "moderate",
-  "description": "Private 2-day Bromo & Madakaripura tour from Surabaya. Overnight near Bromo, sunrise at Penanjakan, waterfall trek. All-inclusive. Licensed operator.",
+  "description": "Private 2-day Bromo & Madakaripura tour from Surabaya. Overnight near Bromo, sunrise at Penanjakan, waterfall trek. Licensed operator.",
   "answerFirst": "Private tour of 2 days and 1 night from Surabaya, covering Mount Bromo (2,329 m) and Madakaripura Waterfall (200 m high), and ending in Surabaya. Included are a private vehicle with a dedicated driver, a private 4WD jeep for the Bromo sunrise, entrance fees, permits and hotel accommodation with breakfast. The Bromo sunrise is viewed from Penanjakan at 2,770 m, and a full Bromo visit takes 5–6 hours.",
   "inclusions": [
     "Private Transport: Air-conditioned private vehicles (MPV for 1-3 guests, Toyota Hiace for 4-9 guests, Toyota Hiace plus MPV for 10-11 guests, and one Toyota Hiace for every 9 guests above that) with a dedicated driver. This includes fuel, tolls, and parking fees.",
@@ -475,7 +475,50 @@
     "maxPaxRecommended": 100,
     "minPaxOperational": 1
   },
-  "faqs": [],
+  "faqs": [
+    {
+      "id": "derived-pickup",
+      "derived": true,
+      "question": "Where does the 2 Day Bromo Sunrise Adventure from Surabaya pick me up?",
+      "answer": "Pickup is in Surabaya. Day 1 begins at 12:00 with \"Surabaya to Bromo Pickup\" from Surabaya City. Book at least 24 hours before Day 1."
+    },
+    {
+      "id": "derived-route",
+      "derived": true,
+      "question": "In what order does the 2 Day Bromo Sunrise Adventure from Surabaya run, and where does it end?",
+      "answer": "Day 1: transfer to Bromo Hotel. Day 2: Mount Bromo and Madakaripura Waterfall. The tour starts in Surabaya and ends in Surabaya. The last step, on Day 2 at 16:30, is \"Arrival in Surabaya\"."
+    },
+    {
+      "id": "derived-group-size",
+      "derived": true,
+      "question": "Can I book the 2 Day Bromo Sunrise Adventure from Surabaya as a solo traveller?",
+      "answer": "Yes. This tour has a 1-guest price tier: its tiers are 1, 2, 3, 4-5, 6-7, 8-10 and 11 or more guests. The per-person price falls as the group grows."
+    },
+    {
+      "id": "derived-vehicle-luggage",
+      "derived": true,
+      "question": "Which vehicle carries my group and luggage on the 2 Day Bromo Sunrise Adventure from Surabaya?",
+      "answer": "MPV (Toyota Avanza/Innova): up to 3 guests, with space for 3 medium bags; Toyota Hiace: up to 9 guests, with space for 11 medium bags. Larger groups add vehicles by group size. On Day 2 at Mount Bromo: Private jeep(s) for sunrise and crater viewpoints; max about 4 guests per jeep for comfort and safety."
+    },
+    {
+      "id": "derived-stop-requirements",
+      "derived": true,
+      "question": "What does each stop on the 2 Day Bromo Sunrise Adventure from Surabaya require?",
+      "answer": "Mount Bromo (Day 2): effort moderate; gear: warm layers and closed shoes. Madakaripura Waterfall (Day 2): effort moderate; gear: waterproof layer and wet-grip footwear."
+    },
+    {
+      "id": "derived-closure-plan-b",
+      "derived": true,
+      "question": "What happens if a stop on the 2 Day Bromo Sunrise Adventure from Surabaya is closed or restricted?",
+      "answer": "If a stop is closed or restricted, JVTO contacts you in advance where possible, explains what changed and why, and proposes alternatives such as different viewpoints, adjusted timing, replacement destinations, or route reorder. On this route JVTO watches Bromo volcanic alert levels and national park restrictions; the Yadnya Kasada ceremony window at Bromo, with its access restrictions and crowds; Madakaripura rainfall and stream levels. JVTO does not bypass official restrictions from BBKSDA, BBTNBTS, BNPB, park management, or safety authorities."
+    },
+    {
+      "id": "derived-deposit",
+      "derived": true,
+      "question": "How much is the deposit on the 2 Day Bromo Sunrise Adventure from Surabaya, and when is the balance due?",
+      "answer": "For 2 guests at IDR 2,800,000 per person (IDR 5,600,000 in all), the deposit is IDR 1,120,000 when you book well ahead; a booking close to Day 1 can require a larger payment, as the deposit answer above explains. The balance is due no later than 5 days before Day 1 by card or QRIS, and 3 days before Day 1 by bank wire or Wise."
+    }
+  ],
   "destinationModules": [
     "dest:bromo",
     "dest:madakaripura"
@@ -614,11 +657,6 @@
     "closuresRef": "4-operations-core/closure-and-plan-b/departure-closures.json"
   },
   "publicationBlockers": [
-    {
-      "id": "CONFLICT-ALL-INCLUSIVE",
-      "owner": "commercial",
-      "field": "presentation.claims"
-    },
     {
       "id": "HOTEL-EXAMPLE-VS-CONFIRMED",
       "owner": "operations",

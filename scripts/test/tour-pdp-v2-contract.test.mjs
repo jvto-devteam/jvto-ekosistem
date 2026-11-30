@@ -15,7 +15,9 @@ import {
   VEHICLE_RULES,
   deriveAll,
   loadDeriveContext,
+  loadFaqContext,
   loadModules,
+  mergeContractFaqs,
   resolveRef,
   resolveReviewDistribution,
   resolveTourRatings,
@@ -29,6 +31,8 @@ import { isHubEligible } from "../lib/review-schema/build-review-nodes.mjs";
 // - no sensitive field name in the product, destination or closure data;
 // - destinationModules, gearItems, difficulty, ratings, availability, publicationBlockers equal what
 //   scripts/derive-tour-pdp-fields.mjs derives (run it with --write after editing a module or a day);
+// - faqs equals mergeContractFaqs(): hand-written items first and verbatim, then the derived items
+//   (derived: true) the same script writes; one array feeds the visible "Tour FAQs" and FAQPage;
 // - availability is the ops closure calendar + lead time (status calendar, never schema.org availability);
 // - pdpLayout v2 on all 17, switched off until the web deploy; beforeYouGo (non-Ijen) is module data;
 // - the aggregateRating {0,0} placeholder is gone, and the route rating the PDP v2 shows resolves to the
@@ -46,6 +50,7 @@ const contracts = readdirSync(path.join(root, TP))
   .map((file) => ({ file, c: read(`${TP}/${file}`) }));
 const modules = loadModules(root);
 const ctx = loadDeriveContext(root);
+const faqCtx = loadFaqContext(root);
 
 // ---- 1. catalog identity ----
 {
@@ -108,6 +113,10 @@ for (const { file, c } of contracts) {
 for (const { file, c } of contracts) {
   const d = deriveAll(c, modules, ctx);
   for (const key of Object.keys(d)) assert.deepEqual(c[key], d[key], `${file}: ${key} drifted from its derivation (node scripts/derive-tour-pdp-fields.mjs --write)`);
+  assert.deepEqual(c.faqs, mergeContractFaqs(c, faqCtx), `${file}: faqs drifted from its derivation (node scripts/derive-tour-pdp-fields.mjs --write)`);
+  assert.ok(c.faqs.filter((f) => f.derived === true).length >= 5, `${file}: at least 5 derived FAQs`);
+  const firstDerived = c.faqs.findIndex((f) => f.derived === true);
+  assert.ok(c.faqs.slice(firstDerived).every((f) => f.derived === true), `${file}: hand-written FAQs come before the derived ones`);
   for (const g of c.gearItems) {
     assert.ok(["required", "recommended", "provided"].includes(g.kind), `${file}: gear kind ${g.kind}`);
     for (const n of g.dayNumbers) assert.ok(c.itineraryDays.some((day) => day.day === n), `${file}: gear "${g.item}" on missing day ${n}`);

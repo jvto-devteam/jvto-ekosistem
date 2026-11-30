@@ -1078,6 +1078,24 @@
     "fromSurabaya": "~4 hours",
     "difficulty": "Easy"
   },
+  "travel_guide_link": {
+    "href": "/travel-guide/packing-and-fitness",
+    "label": "Packing & Fitness"
+  },
+  "related_destinations": [
+    {
+      "slug": "ijen-crater",
+      "name": "Ijen Crater"
+    },
+    {
+      "slug": "tumpak-sewu-waterfall",
+      "name": "Tumpak Sewu Waterfall"
+    },
+    {
+      "slug": "mount-bromo",
+      "name": "Mount Bromo"
+    }
+  ],
   "why_jvto_tiles": [
     {
       "icon": "shield",
@@ -1119,66 +1137,252 @@
     "description": "White-sand beach with dramatic coastal rock formations and a headland viewpoint in Jember, East Java. Relatively uncrowded. Included in extended Bali-origin itineraries."
   },
   "answerFirst": "Tanjung Papuma is a coastal headland in Jember, East Java, roughly 4 hours from Surabaya, with white sand, offshore rock stacks and a cape rising about 86 m. A visit takes between 2 hours and 4 hours, with an optional 20–30 minute hike to the Siti Hinggil Hill viewpoint for coastal panoramas and sunset views. It is the easiest stop on JVTO's East Java circuit, the entrance fee is included in the package, and the dry season runs April–October.",
-  "faqs": [
+  "answerGroups": [
     {
-      "question": "What should I bring to Papuma Beach?",
-      "answer": "Swimwear and a light towel if you plan to swim. Comfortable walking shoes or sandals for the cape headland trail. Sunscreen and sunglasses — East Java's midday sun is strong. A light change of clothes is useful as the beach visit follows a full morning of travel. JVTO provides mineral water in the vehicle throughout the day."
+      "id": "place-season",
+      "label": "The beach & the season",
+      "label_id": "Pantai & musim"
     },
     {
-      "question": "Where is Papuma Beach located?",
-      "answer": "In Jember Regency, East Java, about 40 minutes from the city center."
+      "id": "the-visit",
+      "label": "The visit",
+      "label_id": "Kunjungan"
     },
     {
-      "question": "What is unique about Papuma Beach?",
-      "answer": "It’s one of the few places in Java where both sunrise and sunset are visible on the same coastline."
+      "id": "health-safety",
+      "label": "Swimming & safety",
+      "label_id": "Berenang & keselamatan"
     },
     {
-      "question": "What does “Papuma” mean?",
-      "answer": "Short for “Pasir Putih Malikan,” meaning “White Sands of Malikan.”"
+      "id": "getting-there-booking",
+      "label": "Getting there & booking",
+      "label_id": "Perjalanan & pemesanan"
+    }
+  ],
+  "answerBlocks": [
+    {
+      "id": "location-height",
+      "question": "Where is Papuma Beach, and how high is the cape?",
+      "answer": "Papuma Beach is on the south coast of Java, at Lojejer village in Wuluhan, Jember Regency, East Java, Indonesia, about 40 minutes by road from Jember city centre and roughly 4 hours from Surabaya. The beach itself lies about 5 m above sea level, and the headland that closes it off, Tanjung Papuma, rises to about 86 m. That cape is why the place is also called Tanjung Papuma: its slopes give the views over the white sand, the rock stacks and the Indian Ocean.",
+      "body_md": "| Point | Figure |\n|---|---|\n| Beach | about 5 m above sea level |\n| Tanjung Papuma, the cape headland | about 86 m |\n| From Jember city centre | about 40 minutes by road |\n| From Surabaya | roughly 4 hours by road |\n| From the Ijen area | about 2 to 3 hours by road |\n\nPapuma is the only coastal stop on a JVTO East Java circuit, between the Kawah Ijen night hike and the Tumpak Sewu canyon.",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-30",
+      "group": "place-season",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
+      "id": "name-meaning",
+      "question": "What does the name Papuma mean, and what makes the beach different?",
+      "answer": "Papuma is short for Pasir Putih Malikan, meaning the white sand of Malikan, and the name points to what sets it apart: Papuma is one of the few white-sand beaches on Java's southern coast, and local people take pride in it. Around the fine sand are green hills, turquoise water and offshore rock stacks. It is also one of the few places in Java where both the sunrise and the sunset can be watched along the same stretch of coastline.",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-30",
+      "group": "place-season",
+      "queryOwner": "/destinations/papuma-beach"
+    },
+    {
+      "id": "rock-formations",
+      "question": "What are the rock formations at Papuma, and can you reach the small islands?",
+      "answer": "The rocks at Papuma are offshore stacks and cliff formations shaped by coastal erosion, scattered along the shore in front of the white sand, with several small islands just off the beach. Some of the islands can be reached on foot at low tide; the daily tide range of about 1 to 2 m changes how much rock is exposed. Check the tide before walking out, wear water shoes with good grip on the wet rock and follow local guidance.",
+      "body_md": "- **Named points:** Batu Narada and the eastern cape, both reached by short trails; Nusa Barong island lies offshore and is seen from the eastern hill.\n- **How they formed:** offshore rock stacks cut by longshore erosion.\n- **Tide:** the daily variation of about 1 to 2 m changes how much of the rock is visible and how far you can walk.\n- **Footing:** wet rock is slippery; water shoes with good grip are the answer.",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-30",
+      "group": "place-season",
+      "queryOwner": "/destinations/papuma-beach"
+    },
+    {
+      "id": "culture-nature",
+      "question": "What is the local culture at Papuma, and what wildlife can you see?",
+      "answer": "Local communities here are Javanese and Madurese, and the best-known ritual is the Larung Sesaji Laut Selatan, offerings to the spirits of the southern sea for protection and gratitude. Locally the beach stands for balance, where sea, sun and land meet, and for the element of Water in local cosmology. It is also an important recreational space for local communities. Wildlife on the sand and in the shallows includes seabirds and small crabs, and in nesting months sea turtles are sometimes seen.",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-30",
+      "group": "place-season",
+      "queryOwner": "/destinations/papuma-beach"
+    },
+    {
+      "id": "best-time",
       "question": "When is the best time to visit Papuma Beach?",
-      "answer": "May–October during the dry season for calm sea, vivid skies, and safe road access."
+      "answer": "Visit in the dry season, April to October, for clear skies, calmer water and the safest road access; May to October is the best stretch for a calm sea. In the wet season, November to March, waves are higher, currents stronger and showers more frequent. The air stays around 28 to 32°C all year and the sea about 26 to 29°C, while the UV index runs 9 to 12, so the midday sun is fierce.",
+      "body_md": "| Season | Months | Rainfall | At the beach |\n|---|---|---|---|\n| Dry | April to October | 30 to 100 mm a month | Clear skies and calm water, the best months for the beach |\n| Wet | November to March | 150 to 300 mm a month | Higher waves, stronger currents, occasional rain |\n\nWaves run about 1 to 3 m depending on the season, and a coastal breeze of 10 to 20 km/h keeps the afternoon comfortable.",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-30",
+      "group": "place-season",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "What time is sunrise and sunset at Papuma?",
-      "answer": "Sunrise 05:15–05:45 AM; sunset 17:15–17:45 PM."
+      "id": "sunset-visit",
+      "question": "When does JVTO visit Papuma Beach, and what time is sunset?",
+      "answer": "JVTO visits Papuma in the late afternoon, timed for sunset. On every Papuma itinerary Day 2 begins with the Kawah Ijen night hike; you check in at the Jember hotel at about 14:00 and leave for the beach at about 14:30, and the hour from 17:00 is set aside for the sunset on the sand. Sunset at Papuma falls between about 17:15 and 17:45, and sunrise between about 05:15 and 05:45. Because the tour is private, the pace on the beach follows your group.",
+      "body_md": "| Time | What happens on Day 2 |\n|---|---|\n| 00:00 | Kawah Ijen night hike |\n| about 13:00 | Drive from the Ijen-area base to Jember |\n| about 14:00 | Check-in at the Jember hotel |\n| about 14:30 | Drive to Papuma Beach |\n| 17:00 to 18:00 | Sunset on the beach |\n| about 18:00 | Back to the Jember hotel |\n\nExact times follow each tour's own day plan on its tour page.",
+      "claimRefs": [
+        "C2"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "the-visit",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "Is Papuma Beach suitable for swimming?",
-      "answer": "No, the currents are strong and the seabed uneven — only wading near shore is advised."
+      "id": "trails-viewpoints",
+      "question": "Is there a hike at Papuma, and how hard is it?",
+      "answer": "There is, and it is short. A paved path leads to the beach with very little walking, and an optional climb of 20 to 30 minutes takes you up Siti Hinggil Hill, the panoramic viewpoint over the coast and the sunset. Other short trails lead to Batu Narada and the eastern cape. The headland walk is a gentle ascent with no technical sections, though the rocky parts of the shore need careful footing.",
+      "body_md": "| Walk | Effort |\n|---|---|\n| Paved path to the beach | minimal |\n| Siti Hinggil Hill viewpoint | 20 to 30 minutes up, gentle |\n| Batu Narada and the eastern cape | short trails |",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-30",
+      "group": "the-visit",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "What geological features define Papuma?",
-      "answer": "Volcanic cliffs, coral reefs, and offshore rock stacks formed by longshore erosion."
+      "id": "how-long",
+      "question": "How long should I spend at Papuma Beach?",
+      "answer": "Plan on 2 to 4 hours. That is time for the sand, wading at the shoreline, the 20 to 30 minute climb to the Siti Hinggil viewpoint and sunset photographs. JVTO's itineraries give the late afternoon to Papuma and end at sunset; the next morning leaves at about 03:30 for Tumpak Sewu, so the dawn view from the eastern hill overlooking Nusa Barong island is not part of the tour.",
+      "claimRefs": [
+        "C2"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "the-visit",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "What cultural rituals occur here?",
-      "answer": "The Larung Sesaji Laut Selatan — offerings to the sea spirits for protection and gratitude."
+      "id": "what-to-bring",
+      "question": "What should I bring to Papuma Beach?",
+      "answer": "Bring sun protection first: sunscreen, a hat and sunglasses, because the UV index reaches 9 to 12. Add swimwear and a towel for wading, water shoes with good grip for the wet rocks, sandals or walking shoes for the headland trail, and a light change of clothes after a long travel day. JVTO provides mineral water in the vehicle. Carry some cash in rupiah for food stalls and facility rentals at the beach, because personal expenses are not part of the package.",
+      "body_md": "Packing for the rest of the route, including the cold Ijen night before the beach: [Packing & Fitness](/travel-guide/packing-and-fitness). What the package covers and what it leaves out: [Inclusions & Exclusions](/policy/inclusions-exclusions).",
+      "claimRefs": [
+        "C3",
+        "POL-IE-06"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "the-visit",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "Are there walking trails at Papuma?",
-      "answer": "Yes, short trails lead to Batu Narada and the eastern cape for sunrise and sunset views."
+      "id": "can-you-swim",
+      "question": "Can you swim at Papuma Beach?",
+      "answer": "No, not safely: Papuma faces the Indian Ocean, where strong currents, waves of 1 to 3 m and an uneven seabed make swimming risky, above all at high tide and in the wet season, so only wading near the shore is advised. Stay in the designated safe areas, keep out of the water at high tide and in strong currents, keep a safe distance from the surf zone and follow lifeguard instructions where a lifeguard is on duty. The beach is best for photography, relaxation and the sunset.",
+      "body_md": "| Risk | Level | What to do |\n|---|---|---|\n| Strong currents and powerful waves | medium | Wade only near the shore in designated safe areas; stay out at high tide and in strong currents |\n| Slippery rocks when wet | low | Water shoes with good grip |\n| Strong sun | low | Sunscreen, a hat and shade during the peak hours |\n\nHow JVTO plans safety on every tour: [Safety on Tours](/travel-guide/safety-on-tours).",
+      "claimRefs": [
+        "C1"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "health-safety",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "What animals can be seen at Papuma?",
-      "answer": "Seabirds, small crabs, and sometimes sea turtles during nesting months."
+      "id": "families-fitness",
+      "question": "Is Papuma Beach suitable for children and older travellers?",
+      "answer": "Yes. Papuma needs only basic mobility: the beach is flat, the path is paved and the headland walk is a gentle climb, so it suits all ages and fitness levels. Wading stays at the shoreline for everyone, because the currents are strong. Check the rest of the package too: every Papuma tour also includes the Kawah Ijen night hike, where the minimum age is 10 and the health screening is mandatory for every guest, and the Tumpak Sewu canyon descent, which needs good fitness.",
+      "body_md": "- Ijen's screening, included in every Ijen package and done at your hotel the evening before the climb: [Ijen Health Screening](/travel-guide/ijen-health-screening).\n- Fitness expectations for Ijen, Tumpak Sewu and Bromo: [Packing & Fitness](/travel-guide/packing-and-fitness).\n- Disclose any pre-existing heart or breathing condition in your inquiry form before the trip.",
+      "claimRefs": [
+        "C1",
+        "C4"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "health-safety",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "What kind of accommodation is nearby?",
-      "answer": "Local cottages and small hotels within 1–2 km of the beach entrance."
+      "id": "from-surabaya",
+      "question": "How do I get to Papuma Beach from Surabaya?",
+      "answer": "Papuma is roughly 4 hours by road from Surabaya, and JVTO includes it in multi-day private circuits from the city. Day 1 drives from Surabaya to Bondowoso for the Ijen health screening; Day 2 is the Kawah Ijen night hike, then the drive south to Jember and the sunset at Papuma; Tumpak Sewu and Mount Bromo follow (the 6-day tour adds Malang City), ending in Surabaya. Every leg is in a private vehicle with a dedicated driver. The From price per person is shown on each tour page.",
+      "body_md": "Papuma tours from Surabaya:\n\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n)\n- [6 Day Ijen, Papuma Beach, Tumpak Sewu, Bromo & Malang City Discovery from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n)\n\nCompare them on [Tours from Surabaya](/tours/from-surabaya).",
+      "claimRefs": [
+        "C2",
+        "C3"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "getting-there-booking",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "How long should visitors stay?",
-      "answer": "2–3 hours for the full experience or overnight for sunrise/sunset viewing."
+      "id": "from-bali",
+      "question": "How do I get to Papuma Beach from Bali?",
+      "answer": "From Bali, Papuma comes on Day 2 of a one-way private circuit that ends in Surabaya. Day 1 picks you up at your Bali hotel and crosses the Bali Strait on the Gilimanuk–Ketapang ferry, a Bali-to-Ijen segment of 5 to 7 hours. After the Kawah Ijen night hike the route drives south to Jember for the sunset on the beach, then continues to Tumpak Sewu and Mount Bromo. The vehicle, driver and ferry tickets are included, and the From price per person is shown on each tour page.",
+      "body_md": "Papuma tours from Bali:\n\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n)\n\nCompare them on [Tours from Bali](/tours/from-bali).",
+      "claimRefs": [
+        "C2",
+        "C3"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "getting-there-booking",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "What’s the best photo spot at Papuma?",
-      "answer": "The eastern hill overlooking Nusa Barong island at dawn."
+      "id": "where-to-stay",
+      "question": "Where do you stay on the Papuma night?",
+      "answer": "On JVTO Papuma tours the night after the beach is spent at a homestay or small hotel in the Papuma area, near Jember, with breakfast included (example: Doho Homestay). Hotel categories are standard, and upgrades may be available on request at extra cost; local cottages and small hotels also lie within 1 to 2 km of the beach entrance. The next day starts early: you check out at about 03:30 for the drive of about 3 hours to Tumpak Sewu, so you reach the waterfall in the morning.",
+      "claimRefs": [
+        "C3"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "getting-there-booking",
+      "queryOwner": "/destinations/papuma-beach"
     },
     {
-      "question": "What symbolizes Papuma in local culture?",
-      "answer": "Balance — where the sea, sun, and land meet in harmony."
+      "id": "combos-route",
+      "question": "Which other destinations come with Papuma Beach on a JVTO tour?",
+      "answer": "Every JVTO tour with Papuma also includes Kawah Ijen, Tumpak Sewu Waterfall and Mount Bromo, in that order: the Ijen night hike comes before the beach, and the Tumpak Sewu canyon and the Bromo sunrise follow. The circuits run 4 or 5 days from Bali or from Surabaya, and a 6-day version from Surabaya adds Malang City. Papuma is the coastal contrast in the middle of the route, the one easy afternoon between demanding mornings. Madakaripura Waterfall can be added to these tours.",
+      "body_md": "- [Kawah Ijen](/destinations/ijen-crater): the night hike on Day 2, before the beach.\n- [Tumpak Sewu Waterfall](/destinations/tumpak-sewu-waterfall): the morning after Papuma.\n- [Mount Bromo](/destinations/mount-bromo): the sunrise that closes the circuit.\n\nThe five Papuma tours are listed under the Surabaya and Bali answers above.",
+      "claimRefs": [],
+      "lastSignificantChange": "2026-11-30",
+      "group": "getting-there-booking",
+      "queryOwner": "/destinations/papuma-beach"
+    },
+    {
+      "id": "fees-private",
+      "question": "Is the Papuma entrance fee included, and is the tour private?",
+      "answer": "Yes to both. The Papuma entrance fee is included in every JVTO package, together with all the other entrance fees and permits on the route, so nothing is paid at the gate. The tour is private: your own air-conditioned vehicle with fuel, tolls and parking, a dedicated driver and an English-speaking guide, with no shared transport. Groups of 1 to 3 guests travel with a driver-guide; from 4 guests, a separate local guide joins at each main destination, Papuma included.",
+      "body_md": "| Group size | Vehicle |\n|---|---|\n| 1 to 3 guests | private MPV |\n| 4 to 9 guests | Toyota Hiace |\n| 10 to 11 guests | Toyota Hiace plus an MPV |\n| Larger groups | one more Toyota Hiace for every 9 guests |\n\nThe written list of what is and is not included: [Inclusions & Exclusions](/policy/inclusions-exclusions).",
+      "claimRefs": [
+        "C2",
+        "C3",
+        "POL-IE-01",
+        "POL-IE-02"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "getting-there-booking",
+      "queryOwner": "/destinations/papuma-beach"
+    },
+    {
+      "id": "who-operates",
+      "question": "Who operates JVTO's Papuma Beach tours?",
+      "answer": "JVTO's Papuma tours are run by PT Java Volcano Rendezvous, a licensed tour operator based in Bondowoso, East Java, with business number NIB 1102230032918, the same number as its tourism registration (TDUP), and legal-entity decree AHU-0010187.AH.01.01.TAHUN 2023. Founder Bripka Agung Sambuko, who leads operations, is a serving Tourist Police (POLPAR) officer at Polres Bondowoso, and route decisions follow police protocol. Every licence is published so you can check it before you pay.",
+      "body_md": "| Record | Number | Issued by |\n|---|---|---|\n| Business Identification Number (NIB) | 1102230032918 | OSS, Ministry of Investment (BKPM), 11 February 2023 |\n| Tourism Business Registration (TDUP) | 1102230032918 | OSS, on behalf of the Bupati of Bondowoso, 11 February 2023 |\n| Legal-entity decree | AHU-0010187.AH.01.01.TAHUN 2023 | Ministry of Law and Human Rights |\n| Tourist Police assignment | SPRIN/4954/XI/2020 (POLPAR) | Polres Bondowoso, Indonesian National Police |\n\nThe NIB and TDUP share one number by design under the OSS system. Check the documents at [Verify JVTO: legal](/verify-jvto/legal) and the police record at [Verify JVTO: police and safety](/verify-jvto/police-safety).",
+      "claimRefs": [
+        "nib",
+        "tdup",
+        "ahu-0010187",
+        "sprin-polpar",
+        "C1",
+        "C5"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "getting-there-booking",
+      "queryOwner": "/destinations/papuma-beach"
+    },
+    {
+      "id": "field-crew",
+      "question": "Who guides and drives JVTO guests on the Papuma leg?",
+      "answer": "JVTO's published guides and drivers each hold an HPWKI licence card (KTA) from the Ijen special-interest tourism association. Guest reviews that mention Papuma name the guides Gufron, Boy (Ahboy) and Taufik and the drivers Fredi, Joyo and Yandi, and each of their profiles links the reviews that name them. For groups of 4 or more guests, a separate local guide also joins at Papuma, as at each main destination on the route.",
+      "body_md": "| Crew member | Role | HPWKI KTA |\n|---|---|---|\n| [Gufron](/why-jvto/our-team/gufron) | Guide | KTA-G-2024-001 |\n| [Boy (Ahboy)](/why-jvto/our-team/boy) | Guide | KTA-G-2024-004 |\n| [Taufik](/why-jvto/our-team/taufik) | Guide | KTA-G-2024-007 |\n| [Fredi](/why-jvto/our-team/fredi) | Driver | KTA-D-2024-005 |\n| [Joyo](/why-jvto/our-team/joyo) | Driver | KTA-D-2024-011 |\n| [Yandi](/why-jvto/our-team/yandi) | Driver | KTA-D-2024-003 |\n\nThe whole published crew, with routes and the reviews that name each person: [Our Team](/why-jvto/our-team).",
+      "claimRefs": [
+        "hpwki",
+        "C7"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "getting-there-booking",
+      "queryOwner": "/destinations/papuma-beach"
+    },
+    {
+      "id": "reviews",
+      "question": "Where can I read reviews of JVTO tours that include Papuma?",
+      "answer": "Read them on JVTO's Google Maps business profile, the only public rating JVTO quotes; scores from different platforms are never averaged together. Reviews that mention Papuma sit among the reviews of the multi-day circuits, because the beach is visited as part of those tours. JVTO's reviews page groups guest reviews by platform and theme, each crew profile shows the reviews that name that guide or driver, and a tour page shows a tour rating only when that tour has reviews of its own.",
+      "body_md": "- [Reviews, by platform and theme](/why-jvto/reviews)\n- [JVTO on Google Maps](https://www.google.com/maps?cid=1266403973589689021)\n- [Crew profiles with the reviews that name them](/why-jvto/our-team)\n\nNo review count is typed on this page, because counts change with every sync; the live figures are on the reviews page.",
+      "claimRefs": [
+        "C6",
+        "C7"
+      ],
+      "lastSignificantChange": "2026-11-30",
+      "group": "getting-there-booking",
+      "queryOwner": "/destinations/papuma-beach"
     }
   ],
   "pdpModule": {

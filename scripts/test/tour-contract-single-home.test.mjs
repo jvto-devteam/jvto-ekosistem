@@ -48,7 +48,8 @@ const visits = (c) => {
     homes.get(k).add(home);
   };
   for (const i of read(SPINE).items) add(i.question, "spine");
-  for (const { file, d } of destinations) for (const f of d.faqs ?? []) add(f.question, `destination:${file}`);
+  // Destination answers live in answerBlocks since Wave 3 (owner deleted the legacy faqs[] 2026-11-30).
+  for (const { file, d } of destinations) for (const b of d.answerBlocks ?? []) add(b.question, `destination:${file}`);
   const collectQa = (node, out) => {
     if (Array.isArray(node)) node.forEach((n) => collectQa(n, out));
     else if (node && typeof node === "object") {
@@ -63,6 +64,9 @@ const visits = (c) => {
   const pdpAnswers = new Map();
   for (const { file, c } of contracts) {
     for (const f of c.faqs ?? []) {
+      // Derived FAQs (Wave 3, tour-pdp-fields deriveContractFaqs) are package-specific by construction: each names
+      // the tour and is rebuilt by derive-tour-pdp-fields.mjs. They keep the one-question-one-home check.
+      if (f.derived === true) { add(f.question, "pdp-derived"); continue; }
       add(f.question, "pdp");
       const k = norm(f.question);
       if (pdpAnswers.has(k)) assert.equal(f.answer, pdpAnswers.get(k), `${file}: "${f.question}" has a second answer variant`);
@@ -83,17 +87,14 @@ const visits = (c) => {
   const strays = [...pdpAnswers.keys()].filter((q) => !PDP_ONLY.has(q));
   assert.deepEqual(strays, [], `contract FAQs that belong on a destination, travel-guide or spine page:\n${strays.slice(0, 10).join("\n")}`);
   for (const { file, c } of contracts) {
-    for (const f of c.faqs ?? []) assert.ok(visits(c).papuma, `${file}: Papuma-leg FAQ on a tour without Papuma`);
+    for (const f of (c.faqs ?? []).filter((x) => x.derived !== true)) assert.ok(visits(c).papuma, `${file}: Papuma-leg FAQ on a tour without Papuma`);
   }
 
-  // The 74 destination FAQs moved from the contracts are present; nothing was lost on the way.
-  const destFaqCount = destinations.reduce((n, { d }) => n + (d.faqs ?? []).length, 0);
-  assert.ok(destFaqCount >= 74, `destination FAQs: ${destFaqCount} (expected the 74 moved from tour contracts)`);
+  // Wave 3 (owner 2026-11-30): the legacy destination faqs[] arrays were deleted; every pillar answers in
+  // answer blocks, which are both the visible Q&A and the FAQPage.
   for (const { file, d } of destinations) {
-    for (const f of d.faqs ?? []) {
-      assert.ok(f.question?.trim() && f.answer?.trim(), `${file}: empty FAQ question/answer`);
-      assert.deepEqual(Object.keys(f).sort(), ["answer", "question"], `${file}: faq item shape is {question, answer}`);
-    }
+    assert.ok(!("faqs" in d), `${file}: legacy faqs[] is retired; answer in answerBlocks`);
+    assert.ok((d.answerBlocks ?? []).length >= 12, `${file}: a pillar carries at least 12 answer blocks`);
   }
 }
 

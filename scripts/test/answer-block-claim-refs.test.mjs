@@ -38,6 +38,21 @@ const NO_CLAIM = {
   "tumpak-sewu-waterfall#canyon-descent": GENERAL,
   "tumpak-sewu-waterfall#best-time": GENERAL,
   "tumpak-sewu-waterfall#what-to-wear": GENERAL,
+  "madakaripura-waterfall#height-location": GENERAL,
+  "madakaripura-waterfall#gajah-mada": GENERAL,
+  "madakaripura-waterfall#name-meaning": GENERAL,
+  "madakaripura-waterfall#rainbow-light": GENERAL,
+  "madakaripura-waterfall#canyon-walk": GENERAL,
+  "madakaripura-waterfall#difficulty-who-can-go": GENERAL,
+  "madakaripura-waterfall#what-to-wear": GENERAL,
+  "madakaripura-waterfall#best-time": GENERAL,
+  "papuma-beach#location-height": GENERAL,
+  "papuma-beach#name-meaning": GENERAL,
+  "papuma-beach#rock-formations": GENERAL,
+  "papuma-beach#culture-nature": GENERAL,
+  "papuma-beach#best-time": GENERAL,
+  "papuma-beach#trails-viewpoints": GENERAL,
+  "papuma-beach#combos-route": GENERAL,
 };
 
 // The checks must fail on a defect, otherwise green proves nothing.
