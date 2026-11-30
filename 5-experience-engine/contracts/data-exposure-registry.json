@@ -623,7 +623,7 @@
         },
         "answerBlocks": {
           "status": "shown",
-          "proof": "web:destinations/[slug] DestinationAnswerBlocks.tsx (question H2, answer, body_md, groups) and FAQPage + WebPage.hasPart from the same blocks; /id/destinations/[slug] the same from i18n.id.answerBlocks (corrected 2026-11-30)"
+          "proof": "web:destinations/[slug] DestinationAnswerBlocks.tsx (question H2, answer, body_md, groups) and FAQPage + WebPage.hasPart from the same blocks; /id/destinations/[slug] the same from i18n.id.answerBlocks, for the five destination overlays (Ijen, Bromo, Tumpak Sewu, Madakaripura, Papuma; corrected 2026-11-30, Wave 4)"
         },
         "gallery": {
           "status": "internal",
@@ -736,7 +736,7 @@
         },
         "i18n": {
           "status": "shown",
-          "proof": "web: /id/destinations/[slug] for the id-locale-now decision reads i18n.id (name, answerFirst, meta_title_override, meta_description_override, answerBlocks with the English ids and claimRefs), live for the three overlays that exist (corrected 2026-11-30)"
+          "proof": "web: /id/destinations/[slug] for the id-locale-now decision reads i18n.id (name, answerFirst, meta_title_override, meta_description_override, answerBlocks with the English ids and claimRefs, health_certificate_coordination on Ijen) for the five destination overlays (Ijen, Bromo, Tumpak Sewu, Madakaripura, Papuma). The same i18n.id convention also covers the ijen-health-screening guide and the 2 tour hubs (from-bali, from-surabaya), which render-web-content-sources.mjs passes through as page.i18n.id for /id/travel-guide and /id/tours (Wave 4, 2026-11-30)"
         },
         "id": {
           "status": "internal",

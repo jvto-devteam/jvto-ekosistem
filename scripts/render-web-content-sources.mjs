@@ -141,6 +141,57 @@ function deriveSeo(source) {
   };
 }
 
+const isPlainObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+/** Objects merge key by key; an overlay array or string replaces the English one whole. */
+function deepMerge(en, id) {
+  if (!isPlainObject(en) || !isPlainObject(id)) return id === undefined ? en : id;
+  const out = { ...en };
+  for (const [k, v] of Object.entries(id)) out[k] = deepMerge(en[k], v);
+  return out;
+}
+
+/**
+ * The Indonesian page of a guide or tour hub: the English page structure (section ids, claimIds, grid blocks
+ * after dataRef expansion, gallery src, FAQ order, non-text keys) with the overlay's text in place. Coverage and
+ * staleness are enforced by scripts/test/i18n-source-hash.test.mjs; a unit the overlay lacks keeps its English.
+ */
+function buildIdPage(source) {
+  const id = source.i18n.id;
+  const meta = id.meta ?? {};
+  const common = {
+    title: meta.title || "",
+    ...(meta.summary ? { summary: meta.summary } : {}),
+    ...(meta.answerFirst ? { answerFirst: meta.answerFirst } : {}),
+    ...(meta.navLabel ? { navLabel: meta.navLabel } : {}),
+    lastReviewed: source.meta?.lastReviewed || "",
+    seo: {
+      title: id.seo?.title || meta.browserTitle || meta.title || "",
+      description: meta.description || "",
+    },
+  };
+  const content = expandDataRefs(source.content, OPERATING_FACTS);
+  if (Array.isArray(id.sections)) {
+    const byId = new Map(id.sections.map((s) => [s.id, s]));
+    const sections = (content?.payload?.sections ?? []).map((section) => {
+      const t = byId.get(section.id);
+      if (!t) return section;
+      const gallery = section.gallery && Array.isArray(t.captions)
+        ? { ...section.gallery, items: section.gallery.items.map((item, i) => ({ ...item, caption: t.captions[i] ?? item.caption })) }
+        : section.gallery;
+      return { ...section, title: t.title ?? section.title, body_md: t.body_md ?? section.body_md, ...(gallery ? { gallery } : {}) };
+    });
+    const enFaq = normalizeFaqForOutput(source.faq, source.content);
+    const faq = enFaq && Array.isArray(id.faq)
+      ? { ...enFaq, payload: { items: enFaq.payload.items.map((q, i) => ({ question: id.faq[i]?.question ?? q.question, answer: id.faq[i]?.answer ?? q.answer })) } }
+      : enFaq;
+    return { ...common, content: { ...content, payload: { ...content.payload, sections } }, faq };
+  }
+  const payload = { ...content?.payload };
+  if (id.lede !== undefined) payload.lede = id.lede;
+  if (id.pageContent) payload.pageContent = deepMerge(payload.pageContent ?? {}, id.pageContent);
+  return { ...common, content: { ...content, payload } };
+}
+
 function buildWebsiteOutput(source) {
   return {
     schema_version: "jvto/output/public-website-page/v1",
@@ -170,7 +221,10 @@ function buildWebsiteOutput(source) {
       ...(source.domain === "travel-guide" && source.route !== "/travel-guide" && EDGE_COPY ? { edgeCopy: EDGE_COPY } : {}),
       // A grid block may name a stored operating record (`dataRef`); its items are filled here, never typed in a source.
       content: expandDataRefs(source.content, OPERATING_FACTS),
-      faq: normalizeFaqForOutput(source.faq, source.content)
+      faq: normalizeFaqForOutput(source.faq, source.content),
+      // Indonesian twin (Wave 4): the source's `i18n.id` overlay merged onto the English structure, so the web
+      // never resolves raw sources. No /id/ route enters route-output-index (decision id-routes-outside-route-index).
+      ...(source.i18n?.id ? { i18n: { id: buildIdPage(source) } } : {})
     },
     render_contract: {
       consumer: "jvto-web",
