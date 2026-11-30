@@ -1,0 +1,93 @@
+{
+ "base": "https://javavolcano-touroperator.com",
+ "measuredAt": "2026-11-30T21:31:00.122Z",
+ "out": {
+  "/tours/from-bali/bromo-ijen-3d2n": {
+   "faqPageQuestions": 19,
+   "hotelFaqVisible": true,
+   "confirmedWhenYouBook": 1,
+   "oneToThreeGuestRows": 2,
+   "papumaExample": false,
+   "tumpakLunchIncludedText": null
+  },
+  "/tours/from-surabaya/bromo-1d1n": {
+   "faqPageQuestions": 16,
+   "hotelFaqVisible": false,
+   "confirmedWhenYouBook": 0,
+   "oneToThreeGuestRows": 2,
+   "papumaExample": false,
+   "tumpakLunchIncludedText": null
+  },
+  "/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n": {
+   "faqPageQuestions": 22,
+   "hotelFaqVisible": true,
+   "confirmedWhenYouBook": 1,
+   "oneToThreeGuestRows": 2,
+   "papumaExample": false,
+   "tumpakLunchIncludedText": null
+  },
+  "/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n": {
+   "faqPageQuestions": 22,
+   "hotelFaqVisible": true,
+   "confirmedWhenYouBook": 1,
+   "oneToThreeGuestRows": 2,
+   "papumaExample": false,
+   "tumpakLunchIncludedText": null
+  },
+  "/destinations/papuma-beach": {
+   "faqPageQuestions": 19,
+   "hotelFaqVisible": false,
+   "confirmedWhenYouBook": 1,
+   "oneToThreeGuestRows": 0,
+   "papumaExample": false,
+   "tumpakLunchIncludedText": null
+  },
+  "/policy": {
+   "faqPageQuestions": 0,
+   "hotelFaqVisible": false,
+   "confirmedWhenYouBook": 0,
+   "oneToThreeGuestRows": 0,
+   "papumaExample": false,
+   "tumpakLunchIncludedText": null
+  },
+  "llms": {
+   "maximumRooming": false,
+   "standardRoomHolds": true,
+   "polIe02Ladder": true
+  }
+ },
+ "checkoutFocLive": {
+  "method": "Playwright on production /checkout with a QA payload in localStorage (tier 1,000,000/pax, no booking submitted)",
+  "results": [
+   {
+    "pax": 18,
+    "label": null
+   },
+   {
+    "pax": 19,
+    "label": "FOC: 1 Pax Free"
+   },
+   {
+    "pax": 36,
+    "label": "FOC: 1 Pax Free"
+   },
+   {
+    "pax": 37,
+    "label": "FOC: 2 Pax Free"
+   },
+   {
+    "pax": 53,
+    "label": "FOC: 3 Pax Free + 5% group discount"
+   }
+  ],
+  "oldCodeWouldGive": {
+   "18": "1 FOC",
+   "36": "2 FOC",
+   "53": "3 FOC, no 5%"
+  }
+ },
+ "deploys": {
+  "eko": "57a7222 Deploy JVTO Ecosystem success",
+  "web": "589f6b9 Deploy to VPS success"
+ }
+}
