@@ -660,16 +660,10 @@
     "status": "calendar",
     "leadTimeHours": 24,
     "instantConfirmationEligible": true,
-    "availabilityResponseSla": null,
+    "availabilityResponseSla": "instant",
     "closuresRef": "4-operations-core/closure-and-plan-b/departure-closures.json"
   },
-  "publicationBlockers": [
-    {
-      "id": "AVAILABILITY-RESPONSE-SLA",
-      "owner": "operations",
-      "field": "availability.availabilityResponseSla"
-    }
-  ],
+  "publicationBlockers": [],
   "beforeYouGo": {
     "destinations": [
       {

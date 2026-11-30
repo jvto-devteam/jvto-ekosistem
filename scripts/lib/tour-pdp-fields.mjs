@@ -177,7 +177,8 @@ export function derivePublicationBlockers(contract, destinationModules) {
   // HOTEL-EXAMPLE-VS-CONFIRMED: the owner confirmed 2026-11-30 (goals.json hotels-named-instantly-confirmed) that the
   // hotel named for each night is confirmed instantly, so a night blocks only while its status is not "confirmed".
   if ((contract.accommodationPlan ?? []).some((a) => a.status !== "confirmed")) out.push({ id: "HOTEL-EXAMPLE-VS-CONFIRMED", owner: "operations", field: "accommodationPlan" });
-  out.push({ id: "AVAILABILITY-RESPONSE-SLA", owner: "operations", field: "availability.availabilityResponseSla" });
+  // AVAILABILITY-RESPONSE-SLA: set to "instant" by the owner 2026-11-30 (goals.json availability-sla-instant).
+  if (!contract.availability?.availabilityResponseSla) out.push({ id: "AVAILABILITY-RESPONSE-SLA", owner: "operations", field: "availability.availabilityResponseSla" });
   return out;
 }
 
@@ -195,7 +196,8 @@ export function deriveAvailability(contract = {}) {
     status: "calendar",
     leadTimeHours: Number.isInteger(lead) && lead > 0 ? lead : DEFAULT_LEAD_TIME_HOURS,
     instantConfirmationEligible: true,
-    availabilityResponseSla: null,
+    // Owner 2026-11-30 (goals.json availability-sla-instant): a bookable calendar date is confirmed instantly.
+    availabilityResponseSla: "instant",
     closuresRef: CLOSURES,
   };
 }
@@ -357,16 +359,17 @@ export function deriveAll(contract, modules, ctx) {
   const destinationModules = deriveDestinationModules(contract);
   const difficulty = deriveDifficulty(contract, modules);
   const beforeYouGo = deriveBeforeYouGo(contract, modules, destinationModules);
+  const availability = deriveAvailability(contract);
   return {
     destinationModules,
     gearItems: deriveGearItems(contract, modules),
     difficulty,
     ratings: deriveRatingsSpec(),
-    availability: deriveAvailability(contract),
+    availability,
     beforeYouGo,
     pdpLayout: "v2",
     pdpLayoutEnabled: true,
-    publicationBlockers: derivePublicationBlockers(contract, destinationModules),
+    publicationBlockers: derivePublicationBlockers({ ...contract, availability }, destinationModules),
     dayImages: deriveDayImages(contract),
     pickup: derivePickup(contract),
     vehicleImages: deriveVehicleImages(contract, ctx, destinationModules),
