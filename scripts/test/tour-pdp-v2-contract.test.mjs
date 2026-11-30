@@ -134,7 +134,8 @@ for (const { file, c } of contracts) {
   assert.equal(c.availability.instantConfirmationEligible, true, `${file}: instant only through calendar semantics`);
   assert.equal(c.availability.leadTimeHours, c.pickup_coverage?.min_lead_time_hours ?? 24, `${file}: lead time from the contract`);
   assert.equal(c.availability.closuresRef, CLOSURES, `${file}: closures ref`);
-  assert.equal(c.availability.availabilityResponseSla, null, `${file}: SLA is blocked until operations sets it`);
+  assert.equal(c.availability.availabilityResponseSla, "instant", `${file}: SLA instant (owner 2026-11-30, availability-sla-instant)`);
+  assert.ok(!c.publicationBlockers.some((b) => b.id === "AVAILABILITY-RESPONSE-SLA"), `${file}: SLA blocker cleared`);
   assert.equal(offerAvailability(c.availability), null, `${file}: calendar status never maps to schema.org availability`);
   assert.equal(c.pdpLayout, "v2", `${file}: pdpLayout v2`);
   assert.equal(c.pdpLayoutEnabled, true, `${file}: v2 is the template for every tour (web a56feb37 live)`);

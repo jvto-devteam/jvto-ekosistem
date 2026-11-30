@@ -96,6 +96,8 @@ const PUBLIC_FILE_ALLOWLIST = [
   /^4-operations-core\/volcanic-status\/advisory-notes\.json$/,
   /^4-operations-core\/closure-and-plan-b\/departure-closures\.json$/,
   /^2-product-and-commercial-core\/tour-products\/[A-Za-z0-9._-]+\.product-contract\.json$/,
+  // The published FOC rule; jvto-web checkout computes the group discount from it (owner 2026-11-30, foc-policy-is-canonical).
+  /^2-product-and-commercial-core\/pricing-rules\/group-discount-foc\.json$/,
   /^5-experience-engine\/json-ld\/pages\/[A-Za-z0-9._-]+\.schema-output\.json$/,
   /^5-experience-engine\/knowledge-feed\/tour-spine-faq\.feed-output\.json$/,
   /^5-experience-engine\/partner-feed\/google-things-to-do\.feed-output\.json$/,

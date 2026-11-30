@@ -75,24 +75,28 @@
       "night": 1,
       "name": "Luminor Hotel",
       "area": "Ijen Crater",
+      "status": "confirmed",
       "image": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/luminor-bwi.jpeg"
     },
     {
       "night": 2,
       "name": "Doho Homestay",
       "area": "Papuma Beach",
+      "status": "confirmed",
       "image": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/1722678237_getlstd-property-photo.jpg"
     },
     {
       "night": 3,
       "name": "Joglo Kecombrang Bromo",
       "area": "Mount Bromo",
+      "status": "confirmed",
       "image": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/kecombrang.jpg"
     },
     {
       "night": 4,
       "name": "Holiday Inn Express Surabaya Centerpoint, an IHG Hotel",
       "area": "Surabaya",
+      "status": "confirmed",
       "image": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/holiday-inn.jfif"
     }
   ],
@@ -544,11 +548,11 @@
       ],
       "mealsPlan": {
         "breakfast": "included",
-        "lunch": "own expense",
+        "lunch": "included",
         "dinner": "own expense"
       },
       "mealsNotes": "",
-      "overnight": "Tumpak Sewu Area"
+      "overnight": "Bromo Area"
     },
     {
       "day": 4,
@@ -813,6 +817,12 @@
       "derived": true,
       "question": "How much is the deposit on the 5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya, and when is the balance due?",
       "answer": "For 2 guests at IDR 5,450,000 per person (IDR 10,900,000 in all), the deposit is IDR 2,180,000 when you book well ahead; a booking close to Day 1 can require a larger payment, as the deposit answer above explains. The balance is due no later than 5 days before Day 1 by card or QRIS, and 3 days before Day 1 by bank wire or Wise."
+    },
+    {
+      "id": "derived-hotel",
+      "derived": true,
+      "question": "Which hotels are booked on the 5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya, and how are rooms shared?",
+      "answer": "Night 1: Luminor Hotel (Ijen Crater); Night 2: Doho Homestay (Papuma Beach); Night 3: Joglo Kecombrang Bromo (Mount Bromo); Night 4: Holiday Inn Express Surabaya Centerpoint, an IHG Hotel (Surabaya). Each hotel named here is confirmed when you book. Rooms: Even-numbered groups: 1 room per 2 guests, king or twin. Odd-numbered groups: 1 room per 2 guests plus 1 extra bed in one room. A standard room holds 2 guests, plus the designated extra bed where one is added. Separate rooms or extra rooms can be requested subject to confirmation and supplement."
     }
   ],
   "destinationModules": [
@@ -1016,21 +1026,10 @@
     "status": "calendar",
     "leadTimeHours": 24,
     "instantConfirmationEligible": true,
-    "availabilityResponseSla": null,
+    "availabilityResponseSla": "instant",
     "closuresRef": "4-operations-core/closure-and-plan-b/departure-closures.json"
   },
-  "publicationBlockers": [
-    {
-      "id": "HOTEL-EXAMPLE-VS-CONFIRMED",
-      "owner": "operations",
-      "field": "accommodationPlan"
-    },
-    {
-      "id": "AVAILABILITY-RESPONSE-SLA",
-      "owner": "operations",
-      "field": "availability.availabilityResponseSla"
-    }
-  ],
+  "publicationBlockers": [],
   "beforeYouGo": null,
   "pdpLayout": "v2",
   "pdpLayoutEnabled": true,
@@ -1093,17 +1092,6 @@
       },
       {
         "ruleIndex": 1,
-        "groupSize": "1-3 guests",
-        "images": [
-          {
-            "type": "MPV",
-            "src": "https://legacy.javavolcano-touroperator.com/assets/img/cars/avanza.png",
-            "ref": "vehiclePlans[0].vehiclePlan.primary[0].banner"
-          }
-        ]
-      },
-      {
-        "ruleIndex": 2,
         "groupSize": "4-9 guests",
         "images": [
           {
@@ -1114,7 +1102,7 @@
         ]
       },
       {
-        "ruleIndex": 3,
+        "ruleIndex": 2,
         "groupSize": "10-11 guests",
         "images": [
           {
@@ -1130,7 +1118,7 @@
         ]
       },
       {
-        "ruleIndex": 4,
+        "ruleIndex": 3,
         "groupSize": "12-18 guests",
         "images": [
           {
@@ -1141,7 +1129,7 @@
         ]
       },
       {
-        "ruleIndex": 5,
+        "ruleIndex": 4,
         "groupSize": "19 guests and above",
         "images": [
           {

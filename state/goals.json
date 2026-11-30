@@ -678,6 +678,42 @@
       "date": "2026-11-30",
       "decision": "Owner B5: the Indonesian overlays of Ijen, Bromo and Tumpak Sewu were re-checked against the English text (77 fields); 7 meaning mismatches were fixed, then i18n.id._sourceHash was stamped.",
       "why": "Owner, 2026-11-30: \"setuju B2-B5\"."
+    },
+    {
+      "id": "entry-tickets-included-matrix-note-removed",
+      "date": "2026-11-30",
+      "decision": "Every destination entry ticket is included in the package price. The package-pricing-matrix.json note that said prices exclude entry tickets paid on site was deleted and replaced by a note that they are included.",
+      "why": "Owner, 2026-11-30: \"setuju hapus catatan pricing matrix, untuk semua tiket itu sudah include\"."
+    },
+    {
+      "id": "hotels-named-instantly-confirmed",
+      "date": "2026-11-30",
+      "decision": "The hotel named for each night in a product contract (accommodationPlan) is confirmed instantly when the guest books. Every night carries status \"confirmed\"; HOTEL-EXAMPLE-VS-CONFIRMED fires only for a night without it; each tour page gets a derived FAQ naming each night's hotel plus the rooming rules of vehicle-rooming-pax-rules.json. The Papuma pillar no longer calls Doho Homestay an example. Exception held for the owner: 6D5N night 5 names Holiday Inn Express Surabaya while its itinerary returns guests to the Malang hotel that night, so that night carries status \"owner-check\" (blocker stays, no hotel FAQ on that tour) until the owner names the hotel. The night-3 overnight label of the 5 Papuma-circuit tours was corrected from Tumpak Sewu Area to Bromo Area (the day ends with the transfer to the Bromo-area hotel named in the plan).",
+      "why": "Owner, 2026-11-30: \"hotel yang disebutkan pada paket juga Instantly confirmed\"."
+    },
+    {
+      "id": "vehicle-ladder-single-row-per-size",
+      "date": "2026-11-30",
+      "decision": "vehicle-rooming-pax-rules.json lists one vehicle per group size: the duplicate 1-3 guests row (\"AC MPV\") was removed, so tour pages and llms.txt show the owner-confirmed ladder once. Narrative claim POL-IE-02 now carries the full ladder (12-18 guests 2 Toyota Hiace; from 19 guests one Hiace per 9 guests, rounded up), as the inclusions policy already did.",
+      "why": "Owner, 2026-11-30: \"tolong check policy, ada pengaturan tipe kendaraan juga serta foc\"; ladder from decision vehicle-capacity-ladder."
+    },
+    {
+      "id": "foc-policy-is-canonical",
+      "date": "2026-11-30",
+      "decision": "The published FOC policy is the rule: 18 / 35 / 50 paying guests give 1 / 2 / 3 FOC seats, plus 5% off the paying guests' package total at 50, applied automatically at website checkout (no longer 'agreed in writing'). group-discount-foc.json holds the numbers and is on the /api/file allowlist; jvto-web checkout (pricing.ts calculateFOCDiscount) reads it instead of its own 18 / 34 / 50 total-guest ladder without the 5%.",
+      "why": "Owner, 2026-11-30: \"setuju FOC\" (the checkout gave FOC from 34 total guests and never the 5% the policy promised at 50)."
+    },
+    {
+      "id": "tumpak-sewu-lunch-included",
+      "date": "2026-11-30",
+      "decision": "The lunch after the Tumpak Sewu program is included on every tour that visits Tumpak Sewu, per the inclusions policy. Day 3 lunch of 4 Papuma-circuit contracts (Bali 4D3N, Bali 5D4N, Surabaya 5D4N, Surabaya 6D5N) changed from own expense to included, matching Surabaya 4D3N and the two Tumpak Sewu - Bromo tours.",
+      "why": "Owner, 2026-11-30: \"setuju lunch\"."
+    },
+    {
+      "id": "availability-sla-instant",
+      "date": "2026-11-30",
+      "decision": "availability.availabilityResponseSla is \"instant\" on every contract: a departure date outside the closure calendar and at least leadTimeHours ahead is confirmed instantly. The AVAILABILITY-RESPONSE-SLA blocker fires only when the field is empty; all 17 tours now carry 0 publication blockers.",
+      "why": "Owner, 2026-11-30: \"setuju SLA instant\"."
     }
   ],
   "backlog": [

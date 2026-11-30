@@ -174,8 +174,11 @@ export function derivePublicationBlockers(contract, destinationModules) {
   const text = JSON.stringify(visible);
   if (/all[- ]inclusive/i.test(text)) out.push({ id: "CONFLICT-ALL-INCLUSIVE", owner: "commercial", field: "presentation.claims" });
   // CONFLICT-MINIMUM-AGE resolved by the owner 2026-11-27 (goals.json decision ijen-minimum-age-10): Ijen minimum age is 10.
-  if ((contract.accommodationPlan ?? []).length) out.push({ id: "HOTEL-EXAMPLE-VS-CONFIRMED", owner: "operations", field: "accommodationPlan" });
-  out.push({ id: "AVAILABILITY-RESPONSE-SLA", owner: "operations", field: "availability.availabilityResponseSla" });
+  // HOTEL-EXAMPLE-VS-CONFIRMED: the owner confirmed 2026-11-30 (goals.json hotels-named-instantly-confirmed) that the
+  // hotel named for each night is confirmed instantly, so a night blocks only while its status is not "confirmed".
+  if ((contract.accommodationPlan ?? []).some((a) => a.status !== "confirmed")) out.push({ id: "HOTEL-EXAMPLE-VS-CONFIRMED", owner: "operations", field: "accommodationPlan" });
+  // AVAILABILITY-RESPONSE-SLA: set to "instant" by the owner 2026-11-30 (goals.json availability-sla-instant).
+  if (!contract.availability?.availabilityResponseSla) out.push({ id: "AVAILABILITY-RESPONSE-SLA", owner: "operations", field: "availability.availabilityResponseSla" });
   return out;
 }
 
@@ -193,7 +196,8 @@ export function deriveAvailability(contract = {}) {
     status: "calendar",
     leadTimeHours: Number.isInteger(lead) && lead > 0 ? lead : DEFAULT_LEAD_TIME_HOURS,
     instantConfirmationEligible: true,
-    availabilityResponseSla: null,
+    // Owner 2026-11-30 (goals.json availability-sla-instant): a bookable calendar date is confirmed instantly.
+    availabilityResponseSla: "instant",
     closuresRef: CLOSURES,
   };
 }
@@ -355,16 +359,17 @@ export function deriveAll(contract, modules, ctx) {
   const destinationModules = deriveDestinationModules(contract);
   const difficulty = deriveDifficulty(contract, modules);
   const beforeYouGo = deriveBeforeYouGo(contract, modules, destinationModules);
+  const availability = deriveAvailability(contract);
   return {
     destinationModules,
     gearItems: deriveGearItems(contract, modules),
     difficulty,
     ratings: deriveRatingsSpec(),
-    availability: deriveAvailability(contract),
+    availability,
     beforeYouGo,
     pdpLayout: "v2",
     pdpLayoutEnabled: true,
-    publicationBlockers: derivePublicationBlockers(contract, destinationModules),
+    publicationBlockers: derivePublicationBlockers({ ...contract, availability }, destinationModules),
     dayImages: deriveDayImages(contract),
     pickup: derivePickup(contract),
     vehicleImages: deriveVehicleImages(contract, ctx, destinationModules),
@@ -387,8 +392,9 @@ export function serializeLike(original, value) {
 // Per tour, Q&A composed only from the contract's own values (pickup_coverage, itineraryDays, offers.tiers,
 // channelMetadata, destinationModules) and ekosistem rules (vehicle plan, Bromo jeep rule, closure plan B,
 // deposit rules, destination pdpModule). The wording is the template set tour-detail-copy.json derivedFaq;
-// nothing here types a visitor-facing sentence. No hotel-status FAQ (blocked on the owner,
-// HOTEL-EXAMPLE-VS-CONFIRMED), no closure remedy (one home: the policy, projected by the spine FAQ
+// nothing here types a visitor-facing sentence. The hotel FAQ names each night's hotel and states it confirmed only
+// when every night carries status "confirmed" (owner 2026-11-30, hotels-named-instantly-confirmed), plus the rooming
+// rules of vehicle-rooming-pax-rules.json. No closure remedy (one home: the policy, projected by the spine FAQ
 // tour-volcano-closure) and no spine sentence (the 20% deposit and the 14-day rule live in tour-booking-deposit).
 //
 // Days come from the activities (dayDestinations), never from itineraryDays[].title: on three contracts the
@@ -425,6 +431,7 @@ export const DERIVED_FAQ_TOPICS = {
   "stop-requirements": /require|fitness|minimum age/i,
   "closure-plan-b": /clos(ed|ure)|restrict/i,
   deposit: /deposit|balance/i,
+  hotel: /hotel|accommodation|where (do|will) (i|we) stay|\broom/i,
 };
 
 // Everything deriveContractFaqs reads besides the contract, loaded once.
@@ -435,6 +442,7 @@ export function loadFaqContext(root) {
     templates: readJson(root, TOUR_DETAIL_COPY).derivedFaq,
     vehiclePlans: readJson(root, VEHICLE_PLANS),
     bromoJeepRule: rulesDoc.bromoJeepRule ?? null,
+    roomingRules: rulesDoc.roomingRules ?? [],
     closureRules: readJson(root, CLOSURE_RULES),
     depositRules: readJson(root, DEPOSIT_RULES).rules ?? [],
   };
@@ -632,6 +640,17 @@ function faqDeposit(contract, t, ctx) {
   return { id: "deposit", question: fill(t.deposit.question, contract, "deposit.question"), answer: fill(t.deposit.answer, values, "deposit.answer") };
 }
 
+// Each night's hotel, stated confirmed only when every night is (a night without status drops the FAQ, G3), then
+// the rooming rules verbatim from vehicle-rooming-pax-rules.json.
+function faqHotel(contract, t, ctx) {
+  const nights = contract.accommodationPlan ?? [];
+  const rooming = ctx.roomingRules ?? [];
+  if (!nights.length || !rooming.length || nights.some((a) => a.status !== "confirmed")) return null;
+  const list = nights.map((a) => fill(t.hotel.night, { night: a.night, hotel: a.name, area: a.area }, "hotel.night")).join(t.hotel.nightJoin);
+  const rooms = rooming.map((r) => (/[.]$/.test(r.trim()) ? r.trim() : `${r.trim()}.`)).join(" ");
+  return { id: "hotel", question: fill(t.hotel.question, contract, "hotel.question"), answer: fill(t.hotel.answer, { nights: list, rooming: rooms }, "hotel.answer") };
+}
+
 // [{id, question, answer, source}] in a fixed order; a FAQ whose inputs are missing is left out (G3).
 export function deriveContractFaqs(contract, ctx) {
   const t = ctx?.templates;
@@ -644,8 +663,9 @@ export function deriveContractFaqs(contract, ctx) {
     "stop-requirements": "destination pdpModule + gear + health_requirements",
     "closure-plan-b": CLOSURE_RULES,
     deposit: `${DEPOSIT_RULES} + offers.tiers`,
+    hotel: `accommodationPlan[].status + ${VEHICLE_RULES} roomingRules`,
   };
-  return [faqPickup(contract, t), faqRoute(contract, t, ctx), faqGroupSize(contract, t), faqVehicle(contract, t, ctx), faqStopRequirements(contract, t, ctx), faqClosure(contract, t, ctx), faqDeposit(contract, t, ctx)]
+  return [faqPickup(contract, t), faqRoute(contract, t, ctx), faqGroupSize(contract, t), faqVehicle(contract, t, ctx), faqStopRequirements(contract, t, ctx), faqClosure(contract, t, ctx), faqDeposit(contract, t, ctx), faqHotel(contract, t, ctx)]
     .filter(Boolean)
     .map((f) => ({ ...f, source: sources[f.id] }));
 }
