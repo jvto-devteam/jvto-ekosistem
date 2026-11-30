@@ -97,7 +97,8 @@ function measure(html) {
 
 async function crawl() {
   const index = JSON.parse(await readFile(path.join(ROOT, "5-experience-engine/manifests/route-output-index.json"), "utf8"));
-  // The five destination detail pages are not in the route index (their source is hand-authored); name them here.
+  // The five destination detail pages are in the route index since 2026-11-30 (schema only); named here as well,
+  // from their source directory, so the crawl covers them even if the index drops one (the Set dedupes).
   const destinationDir = path.join(ROOT, "1-knowledge-and-evidence-core/destination-knowledge");
   const destinations = (await readdir(destinationDir)).filter((f) => f.endsWith(".content.json")).map((f) => `/destinations/${f.slice(0, -".content.json".length)}`);
   let routes = [...new Set([...index.routes.map((r) => r.route), "/entity", ...destinations])];

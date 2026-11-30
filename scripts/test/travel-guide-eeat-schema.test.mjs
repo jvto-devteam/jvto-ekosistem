@@ -4,8 +4,8 @@
  * Regression guard for E-E-A-T attribution on the travel-guide pages (Wave 2 of the blog E-E-A-T work):
  *   1. Every published travel-guide page (the index hub included) names the founder as `author` on its
  *      `#webpage` node.
- *   2. `reviewedBy` (the doctor) appears on exactly the two health pages that declare it in `meta.eeat`
- *      and nowhere else: travel-guide pages carry no tags, so no reviewer is ever implied.
+ *   2. `reviewedBy` (the doctor) appears on exactly the two health pages people.json contentReviews records
+ *      as reviewed by him (owner OD-F, 2026-11-19) and nowhere else.
  *   3. Every bare @id in author / reviewedBy / about / mentions is one jvto-web also defines, so nothing
  *      dangles on the live page.
  *   4. The Ijen health-screening page keeps its `about` (the doctor) and its two BBKSDA `mentions`, and cites every
@@ -24,6 +24,7 @@ const ORIGIN = "https://javavolcano-touroperator.com";
 const ALLOWED_GLOBAL_REFS = new Set([FOUNDER_ID, DOCTOR_ID, TERM_SE35_ID, TERM_SE1658_ID]);
 const REVIEWED_ROUTES = new Set(["/travel-guide/ijen-health-screening", "/travel-guide/packing-and-fitness"]);
 const readJson = async (rel) => JSON.parse(await readFile(path.join(ROOT, rel), "utf8"));
+const CONTENT_REVIEWS = (await readJson("1-knowledge-and-evidence-core/people-and-crew/people.json")).contentReviews.entries;
 
 const dir = "1-knowledge-and-evidence-core/travel-guide";
 const files = (await readdir(path.join(ROOT, dir))).filter((f) => f.endsWith(".source.json"));
@@ -42,19 +43,17 @@ for (const file of files) {
   // 1. author
   assert.deepEqual(page.author, { "@id": FOUNDER_ID }, `${source.route}: #webpage.author must be ${FOUNDER_ID}`);
 
-  // 2. reviewer only where the source declares it
-  assert.equal(
-    source.meta?.tags,
-    undefined,
-    `${source.route}: travel-guide pages carry no tags, a reviewer must come from meta.eeat.reviewedBy`
-  );
+  // 2. reviewer only where people.json contentReviews records a review of the whole page
+  assert.equal(source.meta?.tags, undefined, `${source.route}: travel-guide pages carry no tags`);
   if (REVIEWED_ROUTES.has(source.route)) {
-    assert.equal(source.meta?.eeat?.reviewedBy, "Dr. Ahmad Irwandanu", `${source.route}: meta.eeat.reviewedBy must name the doctor`);
+    assert.ok(
+      CONTENT_REVIEWS.some((e) => e.route === source.route && e.scope === "page" && e.reviewer === "dr-ahmad-irwandanu"),
+      `${source.route}: no contentReviews entry for the doctor`,
+    );
     assert.deepEqual(page.reviewedBy, { "@id": DOCTOR_ID }, `${source.route}: #webpage.reviewedBy must be ${DOCTOR_ID}`);
     reviewed.push(source.route);
   } else {
     assert.equal(page.reviewedBy, undefined, `${source.route}: must not claim a medical review it never had`);
-    assert.equal(source.meta?.eeat?.reviewedBy, undefined, `${source.route}: meta.eeat.reviewedBy is only for the two health pages`);
   }
 
   // 3. no dangling @id

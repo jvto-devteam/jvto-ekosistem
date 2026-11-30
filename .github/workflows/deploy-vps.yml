@@ -172,8 +172,10 @@ jobs:
           // 49 since 2026-11-26: the two 2026-06-11 Ijen blog posts were consolidated
           // into /travel-guide/ijen-health-screening and /destinations/ijen-crater
           // (decision consolidation-301-allowed; redirects in state/redirects-2026-11-26.json).
-          if (contentRoutes.length !== 49) {
-            throw new Error(`Expected 49 live-aligned CMS routes, got ${contentRoutes.length}`);
+          // 54 since 2026-11-30: the five /destinations/<slug> pillars carry an ekosistem schema
+          // output (owner decision OD-D, master plan Wave 2; scripts/generate-destination-schema.mjs).
+          if (contentRoutes.length !== 54) {
+            throw new Error(`Expected 54 live-aligned CMS routes, got ${contentRoutes.length}`);
           }
 
           const reviews = JSON.parse(
@@ -394,9 +396,9 @@ jobs:
           const index = JSON.parse(fs.readFileSync('5-experience-engine/manifests/route-output-index.json', 'utf8'));
           const routes = new Set((index.routes ?? []).map((entry) => entry.route).filter(Boolean));
 
-          // destination-knowledge/*.content.json is hand-authored and rendered by
-          // nothing (see CLAUDE.md) — it never goes through render-web-content-sources.mjs,
-          // so its 5 detail routes are absent from route-output-index.json by design.
+          // destination-knowledge/*.content.json is hand-authored. Since 2026-11-30 (Wave 2) its 5 detail
+          // routes are in route-output-index.json (schema only, generate-destination-schema.mjs); this
+          // directory read stays as a second, independent source of the same slugs (the Set dedupes).
           // jvto-web still reads this content live per-request, so it still needs telling
           // when it changes. Read the same directory jvto-web's own detail page reads
           // (getEcosystemDestinationDetail -> destination-knowledge/<slug>.content.json)

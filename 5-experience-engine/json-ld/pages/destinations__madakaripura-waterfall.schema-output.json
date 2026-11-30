@@ -1,0 +1,315 @@
+{
+  "schema_version": "jvto/output/json-ld-page/v1",
+  "output_type": "json_ld_page",
+  "generated_at": "2026-11-30T06:48:01.000Z",
+  "route": "/destinations/madakaripura-waterfall",
+  "domain": "destinations",
+  "slug": "madakaripura-waterfall",
+  "json_ld": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@id": "https://javavolcano-touroperator.com/#organization",
+        "@type": [
+          "Organization",
+          "TravelAgency",
+          "LocalBusiness"
+        ],
+        "name": "Java Volcano Tour Operator",
+        "url": "https://javavolcano-touroperator.com"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#webpage",
+        "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall",
+        "name": "Madakaripura Waterfall — Tour, Canyon Hike, Tips | JVTO",
+        "description": "Private Madakaripura waterfall tour from Surabaya — canyon hike, river crossing, all-inclusive crew. No shared groups. Tourist Police-led.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://javavolcano-touroperator.com/#website"
+        },
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#attraction"
+        },
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "dateModified": "2026-07-15",
+        "lastReviewed": "2026-07-15",
+        "relatedLink": [
+          "https://javavolcano-touroperator.com/travel-guide/packing-and-fitness"
+        ],
+        "breadcrumb": {
+          "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#breadcrumb"
+        }
+      },
+      {
+        "@type": [
+          "TouristAttraction",
+          "Park"
+        ],
+        "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#attraction",
+        "name": "Madakaripura Waterfall",
+        "alternateName": [
+          "Air Terjun Madakaripura"
+        ],
+        "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall",
+        "description": "Java's tallest waterfall in a narrow canyon gorge in Probolinggo. A 45-minute river-crossing trek through the gorge leads to the main fall. Guests get wet — rain poncho recommended.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "-7.8489",
+          "longitude": "113.0137",
+          "elevation": "620 m"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Probolinggo",
+          "addressRegion": "Jawa Timur",
+          "addressCountry": "ID"
+        },
+        "isAccessibleForFree": false,
+        "containedInPlace": {
+          "@type": "AdministrativeArea",
+          "name": "East Java, Indonesia"
+        },
+        "sameAs": [
+          "https://en.wikipedia.org/wiki/Madakaripura",
+          "https://www.wikidata.org/wiki/Q6726698"
+        ]
+      },
+      {
+        "@type": "TouristDestination",
+        "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#destination",
+        "name": "Madakaripura Waterfall",
+        "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall",
+        "includesAttraction": {
+          "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#attraction"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#tours-including",
+        "name": "JVTO Tours including Madakaripura Waterfall",
+        "numberOfItems": 8,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n#tour",
+              "name": "2 Day Bromo Sunrise Adventure from Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-2d1n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-madakaripura-ijen-3d2n#tour",
+              "name": "3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali",
+              "url": "https://javavolcano-touroperator.com/tours/from-surabaya/bromo-madakaripura-ijen-3d2n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n#tour",
+              "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-3d2n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-bali/bromo-ijen-3d2n#tour",
+              "name": "3 Day Bromo & Ijen Volcano Discovery from Bali",
+              "url": "https://javavolcano-touroperator.com/tours/from-bali/bromo-ijen-3d2n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-bromo-madakaripura-3d2n#tour",
+              "name": "3 Day Ijen, Bromo & Madakaripura Waterfall Journey from Bali to Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-bali/ijen-bromo-madakaripura-3d2n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n#tour",
+              "name": "3 Day Taman Safari Prigen, Bromo & Madakaripura Family Tour from Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-4d3n#tour",
+              "name": "4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-4d3n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n#tour",
+              "name": "5 Day Ijen, Bromo, Madakaripura & Malang City Adventure from Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where is Madakaripura located?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Sapih Village, Lumbang District, Probolinggo Regency, East Java."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How high is Madakaripura Waterfall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Around 200 meters, making it one of Java’s tallest continuous waterfalls."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is associated with Madakaripura?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gajah Mada, the Majapahit prime minister, who is said to have meditated here until his death."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the name “Madakaripura” mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "“The place that is eternally kept or preserved.”"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you reach the waterfall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drive from Sukapura (~30 min) and walk 1.5 km along a river trail."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How difficult is the trek?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Moderate (3/5) — involves walking through shallow streams and slippery rocks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the best visiting time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Morning (07:00–10:00 AM) during the dry season (May–October)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you see sunlight inside the canyon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, between 08:30–09:30 AM, beams create rainbow effects through the mist."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the main risk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flash floods and slippery surfaces during or after rainfall."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do visitors need a guide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, especially in wet conditions — local guides ensure safety and navigation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should you wear?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quick-dry clothes, sandals with grip, waterproof bag, and a light raincoat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there cultural rituals at Madakaripura?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, offerings (sesajen) are sometimes placed at the meditation cave to honor Gajah Mada."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What’s the local saying about Madakaripura?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "“Banyu iki saksi janji Palapa” — “This water bears witness to the Oath of Palapa.”"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does the full visit take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Around 1.5–2 hours including walking and photo time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best symbolic message of Madakaripura?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It embodies eternal loyalty and unity — the flow of devotion that never ends."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "source_trace": {
+    "generated_at": "2026-11-30T06:48:01.000Z",
+    "source_files": [
+      "1-knowledge-and-evidence-core/destination-knowledge/madakaripura-waterfall.content.json",
+      "1-knowledge-and-evidence-core/destinations/index.source.json",
+      "2-product-and-commercial-core/tour-products/*.product-contract.json"
+    ],
+    "confidence": "verified",
+    "migration_note": "Destination pillar schema moved from jvto-web (buildDestinationsSchemas.ts + destinations/[slug]/page.tsx) to ekosistem, master plan Wave 2, owner decision OD-D 2026-11-30. jvto-web adds WebSite, BreadcrumbList and the runtime PVMBG status nodes through PageJsonLdCombined."
+  }
+}

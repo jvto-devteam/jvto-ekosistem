@@ -25,8 +25,8 @@ export { DOCTOR_ID, FOUNDER_ID };
 export const TERM_SE35_ID = `${ORIGIN}/#term-se35`;
 export const TERM_SE1658_ID = `${ORIGIN}/#term-se1658`;
 
-// Domains whose pages are written by the founder by default. A travel-guide page has no tags, so its reviewer
-// only ever comes from an explicit meta.eeat.reviewedBy.
+// Domains whose pages are written by the founder by default. A page's reviewer comes only from people.json
+// contentReviews, passed in by the renderer.
 const ARTICLE_DOMAINS = new Set(["blog", "travel-guide"]);
 
 const CROSS_REPO_SAFE_IDS =new Set([FOUNDER_ID, DOCTOR_ID, TERM_SE35_ID, TERM_SE1658_ID]);
@@ -61,7 +61,7 @@ function collectStrings(node, into) {
   else if (node && typeof node === "object") Object.values(node).forEach((x) => collectStrings(x, into));
 }
 
-export function buildArticleEeatExtras(source, { ledger, orgNode } = {}) {
+export function buildArticleEeatExtras(source, { ledger, orgNode, reviewerId = null } = {}) {
   const text = [payloadText(source), source?.meta?.answerFirst ?? ""].join("\n");
   const eeat = source?.meta?.eeat ?? {};
   const tags = Array.isArray(source?.meta?.tags) ? source.meta.tags : [];
@@ -71,11 +71,10 @@ export function buildArticleEeatExtras(source, { ledger, orgNode } = {}) {
   const orgLong = new Set(orgStrings.filter((s) => s.length >= 60 && !/^https?:/.test(s)));
   const fresh = (s) => Boolean(s) && s.length < 60 && !orgLong.has(s);
 
-  // Author and medical reviewer. A blog post defaults to the founder; the doctor is only added when the
-  // source declares him or the topic is medical, because a reviewer who did not review is worse than none.
-  const medical = tags.includes("medical") || tags.includes("health-screening");
+  // Author and reviewer. A blog post defaults to the founder. The reviewer is passed in from people.json
+  // contentReviews (content-reviews.mjs) and from nowhere else: tags and meta.eeat.reviewedBy no longer name one
+  // (master plan Wave 2, G4), because a reviewer who did not review is worse than none.
   const authorId = resolveExpertEntityId(eeat.author) ?? (ARTICLE_DOMAINS.has(source?.domain) ? FOUNDER_ID : null);
-  const reviewerId = resolveExpertEntityId(eeat.reviewedBy) ?? (medical ? DOCTOR_ID : null);
 
   const about = new Set((eeat.about ?? []).filter((id) => CROSS_REPO_SAFE_IDS.has(id)));
   const mentions = new Set((eeat.mentions ?? []).filter((id) => CROSS_REPO_SAFE_IDS.has(id)));

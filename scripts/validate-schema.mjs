@@ -227,6 +227,12 @@ export function checkDanglingReferences(graph, route, registryIds = new Set()) {
   // page really defines it is checked on the live HTML by extract-jsonld-nodes.mjs.
   const siteWebSiteId = `${INTERNAL_ID_PREFIX}#website`;
 
+  // WebPage.breadcrumb on the destination pillars points at the route's own #breadcrumb. Same reason
+  // as #website: jvto-web owns BreadcrumbList on every page (forbidden in every artifact by
+  // schema-route-groups.json) and adds it to the combined graph, so only this route's own id is exempt.
+  const ownBreadcrumbId =
+    typeof route === "string" && /^\/destinations\/[^/]+$/.test(route) ? `${INTERNAL_ID_PREFIX.slice(0, -1)}${route}#breadcrumb` : null;
+
   function walk(value) {
     if (Array.isArray(value)) {
       value.forEach(walk);
@@ -242,7 +248,8 @@ export function checkDanglingReferences(graph, route, registryIds = new Set()) {
       !knownIds.has(value["@id"]) &&
       !registryIds.has(value["@id"]) &&
       value["@id"] !== expectedExternalWebPageId &&
-      value["@id"] !== siteWebSiteId
+      value["@id"] !== siteWebSiteId &&
+      value["@id"] !== ownBreadcrumbId
     ) {
       violations.push(`${route}: dangling @id reference ${value["@id"]}`);
       return;
