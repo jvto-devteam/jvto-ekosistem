@@ -362,7 +362,7 @@ jobs:
       - name: Wait until the content API is actually serving
         run: |
           set -euo pipefail
-          PROBE="https://ekosistem.javavolcano-touroperator.com/api/file?path=1-knowledge-and-evidence-core/people-and-crew/people.json"
+          PROBE="https://ekosistem.jvto.me/api/file?path=1-knowledge-and-evidence-core/people-and-crew/people.json"
           for attempt in $(seq 1 30); do
             code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$PROBE" || echo 000)"
             if [ "$code" = "200" ]; then
