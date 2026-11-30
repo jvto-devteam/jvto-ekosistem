@@ -179,11 +179,9 @@ export function buildDestinationGraphNodes({ slug, dest, detailCopy, contracts }
       }
     : null;
 
-  // The visible Q&A: the answer blocks when the pillar has them, else the legacy faqs array (both
-  // render on the page from the same array, so the FAQPage never states a question the page hides).
-  const qa = blocks.length
-    ? blocks.map((b) => ({ question: b.question, answer: b.answer }))
-    : (Array.isArray(dest.faqs) ? dest.faqs : []).filter((f) => text(f?.question) && text(f?.answer));
+  // The visible Q&A is the answer blocks (Wave 3: all 5 pillars have them; the legacy faqs[] array has no
+  // reader any more), so the FAQPage never states a question the page does not show.
+  const qa = blocks.map((b) => ({ question: b.question, answer: b.answer }));
   const faq = qa.length
     ? {
         "@type": "FAQPage",

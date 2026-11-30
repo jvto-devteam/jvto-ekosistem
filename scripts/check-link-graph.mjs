@@ -61,7 +61,7 @@ export function buildLinkGraph(root = ROOT_DEFAULT) {
   }
   for (const p of pillars) {
     const d = p.src;
-    for (const s of strings({ a: d.answerBlocks, f: d.faqs, s: d.summary, h: d.highlight })) for (const l of mdLinks(s)) add(p.route, l.href, l.text, "body");
+    for (const s of strings({ a: d.answerBlocks, s: d.summary, h: d.highlight })) for (const l of mdLinks(s)) add(p.route, l.href, l.text, "body");
     for (const r of d.related_destinations ?? []) {
       const slug = typeof r === "string" ? r : r?.slug;
       if (slug) add(p.route, `/destinations/${slug}`, typeof r === "string" ? r : r.name, "related");

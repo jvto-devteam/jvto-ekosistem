@@ -682,8 +682,9 @@
           "proof": "web:DestinationDetailView.tsx"
         },
         "faqs": {
-          "status": "shown",
-          "proof": "web:destinations/[slug] Faq + FAQPage from this one array (phase 2 decision 1, moved verbatim from tour contracts)"
+          "status": "internal",
+          "reason": "superseded",
+          "note": "Wave 3 (2026-11-30): all 5 pillars carry answerBlocks, which are the visible Q&A and the FAQPage; no reader prints faqs[]. Kept as data until the owner decides on deleting it."
         },
         "featured": {
           "status": "internal",
@@ -696,7 +697,7 @@
         "freshness": {
           "status": "internal",
           "reason": "process",
-          "note": "review metadata (lastSignificantChange, reviewedBy person id, volatileFacts); P0-LASTMOD is to read lastSignificantChange for dateModified/lastmod"
+          "note": "review metadata (lastSignificantChange, volatileFacts; reviewedBy removed 2026-11-30, owner B3: the reviewer record is people.json contentReviews); P0-LASTMOD is to read lastSignificantChange for dateModified/lastmod"
         },
         "guide_required": {
           "status": "shown",

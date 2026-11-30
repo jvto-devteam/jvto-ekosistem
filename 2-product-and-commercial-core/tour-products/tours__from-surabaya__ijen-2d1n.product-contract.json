@@ -476,7 +476,50 @@
     "maxPaxRecommended": 100,
     "minPaxOperational": 2
   },
-  "faqs": [],
+  "faqs": [
+    {
+      "id": "derived-pickup",
+      "derived": true,
+      "question": "Where does the 2 Day Kawah Ijen Expedition from Surabaya pick me up?",
+      "answer": "Pickup is in Surabaya. Day 1 begins at 11:00 with \"Surabaya to Bondowoso Transfer\" from Surabaya City. Book at least 24 hours before Day 1."
+    },
+    {
+      "id": "derived-route",
+      "derived": true,
+      "question": "In what order does the 2 Day Kawah Ijen Expedition from Surabaya run, and where does it end?",
+      "answer": "Day 1: transfer to Bondowoso Hotel. Day 2: Kawah Ijen. The tour starts in Surabaya and ends in Surabaya. The last step, on Day 2 at 16:00, is \"Arrival and Transfer in Surabaya\"."
+    },
+    {
+      "id": "derived-group-size",
+      "derived": true,
+      "question": "Can I book the 2 Day Kawah Ijen Expedition from Surabaya as a solo traveller?",
+      "answer": "No. This tour runs for at least 2 guests and has no 1-guest price tier: its tiers are 2, 3, 4-5, 6-7, 8-10 and 11 or more guests. The per-person price falls as the group grows."
+    },
+    {
+      "id": "derived-vehicle-luggage",
+      "derived": true,
+      "question": "Which vehicle carries my group and luggage on the 2 Day Kawah Ijen Expedition from Surabaya?",
+      "answer": "MPV (Toyota Avanza/Innova): up to 3 guests, with space for 3 medium bags; Toyota Hiace: up to 9 guests, with space for 11 medium bags. Larger groups add vehicles by group size."
+    },
+    {
+      "id": "derived-stop-requirements",
+      "derived": true,
+      "question": "What does each stop on the 2 Day Kawah Ijen Expedition from Surabaya require?",
+      "answer": "Kawah Ijen (Day 2): effort moderate to strenuous, minimum age 10; gear: gas mask (provided), headlamp (provided), warm layers and trekking shoes. Every guest must pass the Ijen health screening before crater-zone access."
+    },
+    {
+      "id": "derived-closure-plan-b",
+      "derived": true,
+      "question": "What happens if a stop on the 2 Day Kawah Ijen Expedition from Surabaya is closed or restricted?",
+      "answer": "If a stop is closed or restricted, JVTO contacts you in advance where possible, explains what changed and why, and proposes alternatives such as different viewpoints, adjusted timing, replacement destinations, or route reorder. On this route JVTO watches Ijen first-Friday Rijik monthly closure; Ijen gas and BBKSDA safety closures. JVTO does not bypass official restrictions from BBKSDA, BBTNBTS, BNPB, park management, or safety authorities."
+    },
+    {
+      "id": "derived-deposit",
+      "derived": true,
+      "question": "How much is the deposit on the 2 Day Kawah Ijen Expedition from Surabaya, and when is the balance due?",
+      "answer": "For 2 guests at IDR 2,300,000 per person (IDR 4,600,000 in all), the deposit is IDR 920,000. The balance is due no later than 5 days before Day 1 by card or QRIS, and 3 days before Day 1 by bank wire or Wise."
+    }
+  ],
   "destinationModules": [
     "dest:ijen"
   ],
@@ -613,11 +656,6 @@
     "closuresRef": "4-operations-core/closure-and-plan-b/departure-closures.json"
   },
   "publicationBlockers": [
-    {
-      "id": "CONFLICT-ALL-INCLUSIVE",
-      "owner": "commercial",
-      "field": "presentation.claims"
-    },
     {
       "id": "HOTEL-EXAMPLE-VS-CONFIRMED",
       "owner": "operations",

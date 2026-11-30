@@ -382,3 +382,282 @@ export function serializeLike(original, value) {
   if (/\r?\n$/.test(original)) s += crlf ? "\r\n" : "\n";
   return s;
 }
+
+// ---- Contract-derived FAQs (master plan Wave 3, R BP-35, 2026-11-30) ----
+// Per tour, Q&A composed only from the contract's own values (pickup_coverage, itineraryDays, offers.tiers,
+// channelMetadata, destinationModules) and ekosistem rules (vehicle plan, Bromo jeep rule, closure plan B,
+// deposit rules, destination pdpModule). The wording is the template set tour-detail-copy.json derivedFaq;
+// nothing here types a visitor-facing sentence. No hotel-status FAQ (blocked on the owner,
+// HOTEL-EXAMPLE-VS-CONFIRMED), no closure remedy (one home: the policy, projected by the spine FAQ
+// tour-volcano-closure) and no spine sentence (the 20% deposit and the 14-day rule live in tour-booking-deposit).
+//
+// Days come from the activities (dayDestinations), never from itineraryDays[].title: on three contracts the
+// titles are one day off from their activities (reported to the owner), and every derived FAQ must agree with
+// the others on which day a stop is visited.
+//
+// Wiring: scripts/derive-tour-pdp-fields.mjs writes mergeContractFaqs() into contract.faqs, the ONE array behind
+// the visible "Tour FAQs" section and FAQPage (jvto-web pdpPage.tsx packageFaqs -> resolveVisibleTourFaqs).
+// Hand-written items come first and stay verbatim; derived items carry `derived: true` so the next run replaces
+// only its own; a derived item whose topic a hand-written one already covers is skipped.
+// A nested value missing from a record (an activity timeWindow, a module name) throws on purpose: the derive run
+// stops and the record gets fixed, rather than publishing a half sentence. A missing top-level input drops
+// that FAQ (G3).
+
+export const TOUR_DETAIL_COPY = "1-knowledge-and-evidence-core/tours/tour-detail-copy.json";
+export const CLOSURE_RULES = "4-operations-core/closure-and-plan-b/closure-plan-b-rules.json";
+export const DEPOSIT_RULES = "2-product-and-commercial-core/deposit-rules/deposit-and-balance-rules.json";
+
+// Which closure-plan-b watchedConditions belong to a module (Yadnya Kasada is a Bromo ceremony per the
+// weather-and-closures guide). A module with no entry watches nothing named in the rule file.
+const CLOSURE_MATCHERS = {
+  "dest:bromo": /bromo|kasada/i,
+  "dest:ijen": /ijen/i,
+  "dest:tumpak-sewu": /tumpak sewu/i,
+  "dest:madakaripura": /madakaripura/i,
+};
+
+// A hand-written contract FAQ whose question matches one of these already answers that derived topic.
+export const DERIVED_FAQ_TOPICS = {
+  pickup: /pick[- ]?up/i,
+  route: /\border\b|itinerary|where does .* end/i,
+  "group-size": /solo|group size|minimum (number|group)/i,
+  "vehicle-luggage": /vehicle|luggage|baggage/i,
+  "stop-requirements": /require|fitness|minimum age/i,
+  "closure-plan-b": /clos(ed|ure)|restrict/i,
+  deposit: /deposit|balance/i,
+};
+
+// Everything deriveContractFaqs reads besides the contract, loaded once.
+export function loadFaqContext(root) {
+  const rulesDoc = readJson(root, VEHICLE_RULES);
+  return {
+    modules: loadModules(root),
+    templates: readJson(root, TOUR_DETAIL_COPY).derivedFaq,
+    vehiclePlans: readJson(root, VEHICLE_PLANS),
+    bromoJeepRule: rulesDoc.bromoJeepRule ?? null,
+    closureRules: readJson(root, CLOSURE_RULES),
+    depositRules: readJson(root, DEPOSIT_RULES).rules ?? [],
+  };
+}
+
+// "{a} and {b}" filler; a token with no value throws, so a half-filled answer is never published. Tokens named in
+// `optional` may be "" (an optional fragment such as ", minimum age 10").
+function fill(template, values, where, optional = []) {
+  if (typeof template !== "string") throw new Error(`derivedFaq template missing: ${where}`);
+  return template.replace(/\{([A-Za-z]+)\}/g, (_, k) => {
+    const v = values[k];
+    if (v === "" && optional.includes(k)) return "";
+    if (v === undefined || v === null || v === "") throw new Error(`derivedFaq ${where}: no value for {${k}}`);
+    return String(v);
+  });
+}
+// Collapses the spaces an empty fragment leaves before punctuation or beside another space.
+const tidy = (s) => s.replace(/\s+([.;,])/g, "$1").replace(/\s{2,}/g, " ").trim();
+const joinList = (items, t) => (items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(t.list.comma)}${t.list.and}${items.at(-1)}`);
+const money = (n, t) => fill(t.deposit.money, { amount: String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }, "deposit.money");
+const dayList = (days, t) => joinList(days.map(String), t);
+
+function moduleDays(contract) {
+  const out = new Map();
+  for (const day of contract.itineraryDays ?? []) for (const id of dayDestinations(day)) out.set(id, [...(out.get(id) ?? []), day.day]);
+  return out;
+}
+
+function faqPickup(contract, t) {
+  const day1 = contract.itineraryDays?.[0];
+  const step = (day1?.activities ?? []).find((a) => a.type === "TravelAction") ?? day1?.activities?.[0];
+  const cities = contract.pickup_coverage?.supported_pickup_cities ?? [];
+  if (!step || !cities.length) return null;
+  const values = {
+    pickupCities: joinList(cities, t),
+    pickupTime: step.timeWindow,
+    pickupStep: step.name,
+    pickupFrom: step.fromLocation,
+    leadTimeHours: deriveAvailability(contract).leadTimeHours,
+  };
+  return { id: "pickup", question: fill(t.pickup.question, contract, "pickup.question"), answer: fill(step.fromLocation ? t.pickup.answer : t.pickup.answerNoFrom, values, "pickup.answer") };
+}
+
+// Day list from the activities: the stops a day visits (dayDestinations, the same source as the stop and vehicle
+// FAQs), or for a day that visits none, where its last transfer goes. A day with neither drops the FAQ.
+function faqRoute(contract, t, ctx) {
+  const days = contract.itineraryDays ?? [];
+  const last = days.at(-1)?.activities?.at(-1);
+  if (!days.length || !last) return null;
+  const lines = [];
+  for (const d of days) {
+    const stops = dayDestinations(d).map((id) => ctx.modules?.[id]?.name).filter(Boolean);
+    if (stops.length) {
+      lines.push(fill(t.route.day, { day: d.day, stops: joinList(stops, t) }, "route.day"));
+      continue;
+    }
+    const to = (d.activities ?? []).filter((a) => a.type === "TravelAction").at(-1)?.toLocation;
+    if (!to) return null;
+    lines.push(fill(t.route.dayTravel, { day: d.day, to }, "route.dayTravel"));
+  }
+  const values = {
+    days: lines.join(" "),
+    originCity: contract.originCity,
+    endCity: contract.endCity,
+    lastDay: days.at(-1).day,
+    lastTime: last.timeWindow,
+    lastStep: last.name,
+  };
+  return { id: "route", question: fill(t.route.question, contract, "route.question"), answer: fill(t.route.answer, values, "route.answer") };
+}
+
+// Answer-first: "No." when no tier starts at 1 guest (the contract's channelMetadata.minPaxOperational and its
+// tiers), "Yes." when one does. package-pricing-matrix.json: solo (1 pax) is offered only on some packages.
+function faqGroupSize(contract, t) {
+  const tiers = [...(contract.offers?.tiers ?? [])].filter((x) => Number(x.paxMin) > 0).sort((a, b) => a.paxMin - b.paxMin);
+  if (!tiers.length) return null;
+  const minPax = tiers[0].paxMin;
+  const operational = contract.channelMetadata?.minPaxOperational ?? minPax;
+  if (operational !== minPax) return null; // two minimums in one contract: publish neither
+  const label = (x) =>
+    !(x.paxMax > 0)
+      ? fill(t.groupSize.openTier, { min: x.paxMin }, "groupSize.openTier")
+      : x.paxMax === x.paxMin
+        ? String(x.paxMin)
+        : fill(t.groupSize.range, { min: x.paxMin, max: x.paxMax }, "groupSize.range");
+  const prices = tiers.map((x) => Number(x.pricePerPerson));
+  const falls = prices.every((p, i) => i === 0 || p < prices[i - 1]);
+  const values = { tiers: joinList(tiers.map(label), t), minPax, falls: falls ? t.groupSize.falls : "" };
+  const answer = tidy(fill(minPax === 1 ? t.groupSize.answerSolo : t.groupSize.answerMinPax, values, "groupSize.answer", ["falls"]));
+  return { id: "group-size", question: fill(t.groupSize.question, contract, "groupSize.question"), answer };
+}
+
+// Only what is specific to this tour: the plan's vehicles that seat a group inside the tour's pax range, with
+// their luggage space (vehicle-plans.json), and the Bromo jeep day. The full ladder stays in the vehicle block.
+function faqVehicle(contract, t, ctx) {
+  const plan = (ctx.vehiclePlans?.vehiclePlans ?? []).find((v) => v.packageSlugs?.includes(contract.slug))?.vehiclePlan;
+  const tiers = (contract.offers?.tiers ?? []).filter((x) => Number(x.paxMin) > 0);
+  if (!plan || !tiers.length) return null;
+  const minPax = Math.min(...tiers.map((x) => x.paxMin));
+  const open = tiers.some((x) => !(x.paxMax > 0));
+  const maxPax = open ? Infinity : Math.max(...tiers.map((x) => x.paxMax));
+  const vehicles = [...(plan.primary ?? [])].filter((p) => p.maxPax > 0 && p.baggageCapacity).sort((a, b) => a.maxPax - b.maxPax);
+  // A vehicle applies when the tour's pax range reaches its seats. Its seat count is stated as "up to N", never as
+  // a range clipped to the tour minimum ("2-3 guests" is retired, decision vehicle-capacity-ladder).
+  const items = [];
+  let from = 1;
+  for (const v of vehicles) {
+    const applies = Math.max(from, minPax) <= Math.min(v.maxPax, maxPax);
+    from = v.maxPax + 1;
+    if (!applies) continue;
+    const vehicle = String(v.model ?? "").includes(v.type) ? v.model : `${v.type} (${v.model})`;
+    items.push(fill(t.vehicle.item, { vehicle, max: v.maxPax, capacity: v.baggageCapacity }, "vehicle.item"));
+  }
+  if (!items.length) return null;
+  const largest = vehicles.at(-1).maxPax;
+  let answer = maxPax > largest ? fill(t.vehicle.answer, { items: items.join(t.vehicle.itemJoin) }, "vehicle.answer") : `${items.join(t.vehicle.itemJoin)}.`;
+  const bromoDays = moduleDays(contract).get("dest:bromo");
+  if (bromoDays && ctx.bromoJeepRule?.rule && (plan.jeepRequiredAt ?? []).includes("mount-bromo")) {
+    answer += fill(t.vehicle.jeep, { days: dayList(bromoDays, t), stopName: ctx.modules?.["dest:bromo"]?.name, rule: ctx.bromoJeepRule.rule }, "vehicle.jeep");
+  }
+  return { id: "vehicle-luggage", question: fill(t.vehicle.question, contract, "vehicle.question"), answer: tidy(answer) };
+}
+
+function faqStopRequirements(contract, t, ctx) {
+  const modules = ctx.modules ?? {};
+  const days = moduleDays(contract);
+  const gear = deriveGearItems(contract, modules);
+  const hr = contract.health_requirements;
+  const stops = [...days].filter(([id]) => modules[id]).map(([id, dayNumbers]) => {
+    const m = modules[id];
+    const items = gear.filter((g) => g.destination === id).map((g) => (g.kind === "provided" ? fill(t.stopRequirements.provided, g, "stopRequirements.provided") : g.item));
+    let s = tidy(
+      fill(
+        t.stopRequirements.stop,
+        {
+          stopName: m.name,
+          days: dayList(dayNumbers, t),
+          fitness: String(m.fitness ?? "").replace(/_/g, " "),
+          age: Number.isInteger(m.minimumAge) ? fill(t.stopRequirements.age, m, "stopRequirements.age") : "",
+          gear: items.length ? fill(t.stopRequirements.gear, { items: joinList(items, t) }, "stopRequirements.gear") : "",
+        },
+        "stopRequirements.stop",
+        ["age", "gear"],
+      ),
+    );
+    // Mandatory for every guest (locked rule); the gate is the contract's includes_ijen.
+    if (id === "dest:ijen" && hr?.includes_ijen === true) s += fill(t.stopRequirements.health, {}, "stopRequirements.health");
+    return s;
+  });
+  if (!stops.length) return null;
+  return { id: "stop-requirements", question: fill(t.stopRequirements.question, contract, "stopRequirements.question"), answer: stops.join(t.stopRequirements.stopJoin) };
+}
+
+// Outcome first, in guest wording (the template); the rule file is the fact source: the FAQ is published only
+// while its plan B still contacts the guest, explains and proposes alternatives, and the alternatives are
+// passed as data. Step 4 (the payment remedy) is never used: the policy owns it (closure-remedy-single-rule).
+function faqClosure(contract, t, ctx) {
+  const rules = ctx.closureRules ?? {};
+  const ids = deriveDestinationModules(contract).filter((id) => CLOSURE_MATCHERS[id]);
+  const conditions = (rules.watchedConditions ?? []).filter((c) => ids.some((id) => CLOSURE_MATCHERS[id].test(c)));
+  const steps = rules.planBSteps ?? [];
+  const contact = steps.some((s) => /^contact guest in advance where possible\.?$/i.test(s.trim()));
+  const explain = steps.some((s) => /^explain what changed and why\.?$/i.test(s.trim()));
+  const alternatives = steps.map((s) => s.trim().match(/^propose reasonable alternatives such as (.+?)\.?$/i)?.[1]).find(Boolean);
+  if (!conditions.length || !contact || !explain || !alternatives || !rules.restrictionBoundary) return null;
+  const labels = t.closure.conditionLabels ?? {};
+  const values = {
+    alternatives,
+    conditions: conditions.map((c) => labels[c] ?? c).join(t.closure.conditionJoin),
+    boundary: rules.restrictionBoundary,
+  };
+  return { id: "closure-plan-b", question: fill(t.closure.question, contract, "closure.question"), answer: fill(t.closure.answer, values, "closure.answer") };
+}
+
+// Worked on the 2-guest tier: the first price every tour surface shows (goals.json tour-display-price-two-pax).
+// Deposit = ceil(total x standard %), as jvto-web src/lib/checkout/pricing.ts downPaymentForDays computes it.
+// The 20% rule and the 14-day rule are not restated: the spine FAQ tour-booking-deposit says them on every PDP.
+function faqDeposit(contract, t, ctx) {
+  const rule = (id) => (ctx.depositRules ?? []).find((r) => r.id === id);
+  const std = rule("standard-deposit");
+  const card = rule("card-qris-balance-deadline");
+  const bank = rule("bank-wise-balance-deadline");
+  const two = (contract.offers?.tiers ?? []).find((x) => x.paxMin === 2 && x.paxMax === 2) ?? null;
+  if (!(std?.value > 0) || !card || !bank || !two || !(two.pricePerPerson > 0)) return null;
+  if (Number(contract.deposit?.standard_deposit_value ?? std.value) !== std.value) return null;
+  const total = two.pricePerPerson * 2;
+  const values = {
+    pax: 2,
+    price: money(two.pricePerPerson, t),
+    total: money(total, t),
+    deposit: money(Math.ceil((total * std.value) / 100), t),
+    cardDays: card.deadlineDaysBeforeDay1,
+    bankDays: bank.deadlineDaysBeforeDay1,
+  };
+  return { id: "deposit", question: fill(t.deposit.question, contract, "deposit.question"), answer: fill(t.deposit.answer, values, "deposit.answer") };
+}
+
+// [{id, question, answer, source}] in a fixed order; a FAQ whose inputs are missing is left out (G3).
+export function deriveContractFaqs(contract, ctx) {
+  const t = ctx?.templates;
+  if (!t) throw new Error("deriveContractFaqs: ctx.templates (tour-detail-copy.json derivedFaq) is required");
+  const sources = {
+    pickup: "pickup_coverage + itineraryDays[0]",
+    route: "itineraryDays[].activities (dayDestinations) + originCity/endCity",
+    "group-size": "offers.tiers + channelMetadata.minPaxOperational",
+    "vehicle-luggage": `${VEHICLE_PLANS} + ${VEHICLE_RULES} bromoJeepRule`,
+    "stop-requirements": "destination pdpModule + gear + health_requirements",
+    "closure-plan-b": CLOSURE_RULES,
+    deposit: `${DEPOSIT_RULES} + offers.tiers`,
+  };
+  return [faqPickup(contract, t), faqRoute(contract, t, ctx), faqGroupSize(contract, t), faqVehicle(contract, t, ctx), faqStopRequirements(contract, t, ctx), faqClosure(contract, t, ctx), faqDeposit(contract, t, ctx)]
+    .filter(Boolean)
+    .map((f) => ({ ...f, source: sources[f.id] }));
+}
+
+// The contract.faqs array derive-tour-pdp-fields.mjs writes: hand-written items first, verbatim and in order;
+// then the derived ones as {id, derived: true, question, answer}, minus any whose topic a hand-written question
+// already covers. Previously derived items (derived: true) are dropped and rebuilt.
+export function mergeContractFaqs(contract, ctx) {
+  const hand = (contract.faqs ?? []).filter((f) => f?.derived !== true);
+  const covered = (id) => hand.some((f) => DERIVED_FAQ_TOPICS[id]?.test(String(f.question ?? "")));
+  const derived = deriveContractFaqs(contract, ctx)
+    .filter((f) => !covered(f.id))
+    .map((f) => ({ id: `derived-${f.id}`, derived: true, question: f.question, answer: f.answer }));
+  return [...hand, ...derived];
+}

@@ -125,5 +125,55 @@
     },
     "beforeYouGo": "Before you go",
     "route": "The route"
+  },
+  "derivedFaq": {
+    "_note": "Question/answer templates for the per-tour FAQs that scripts/lib/tour-pdp-fields.mjs deriveContractFaqs() composes from each product contract (master plan Wave 3, R BP-35). Only the wording lives here; every {token} is a contract field or an ekosistem rule value (vehicle-rooming-pax-rules.json, vehicle-plans.json, closure-plan-b-rules.json, deposit-and-balance-rules.json, the destination pdpModule). Answers never state an entry-ticket price, a hotel status or a closure remedy, and never repeat a spine FAQ sentence (the 20% deposit and the 14-day full-payment rule live in tour-booking-deposit) (the remedy has one home: the policy, projected by the spine FAQ tour-volcano-closure).",
+    "list": { "and": " and ", "comma": ", " },
+    "pickup": {
+      "question": "Where does the {name} pick me up?",
+      "answer": "Pickup is in {pickupCities}. Day 1 begins at {pickupTime} with \"{pickupStep}\" from {pickupFrom}. Book at least {leadTimeHours} hours before Day 1.",
+      "answerNoFrom": "Pickup is in {pickupCities}. Day 1 begins at {pickupTime} with \"{pickupStep}\". Book at least {leadTimeHours} hours before Day 1."
+    },
+    "route": {
+      "question": "In what order does the {name} run, and where does it end?",
+      "day": "Day {day}: {stops}.",
+      "dayTravel": "Day {day}: transfer to {to}.",
+      "answer": "{days} The tour starts in {originCity} and ends in {endCity}. The last step, on Day {lastDay} at {lastTime}, is \"{lastStep}\"."
+    },
+    "groupSize": {
+      "question": "Can I book the {name} as a solo traveller?",
+      "answerSolo": "Yes. This tour has a 1-guest price tier: its tiers are {tiers} guests.{falls}",
+      "answerMinPax": "No. This tour runs for at least {minPax} guests and has no 1-guest price tier: its tiers are {tiers} guests.{falls}",
+      "range": "{min}-{max}",
+      "openTier": "{min} or more",
+      "falls": " The per-person price falls as the group grows."
+    },
+    "vehicle": {
+      "question": "Which vehicle carries my group and luggage on the {name}?",
+      "item": "{vehicle}: up to {max} guests, with space for {capacity}",
+      "itemJoin": "; ",
+      "answer": "{items}. Larger groups add vehicles by group size.",
+      "jeep": " On Day {days} at {stopName}: {rule}"
+    },
+    "stopRequirements": {
+      "question": "What does each stop on the {name} require?",
+      "stop": "{stopName} (Day {days}): effort {fitness}{age}{gear}.",
+      "age": ", minimum age {minimumAge}",
+      "gear": "; gear: {items}",
+      "provided": "{item} (provided)",
+      "health": " Every guest must pass the Ijen health screening before crater-zone access.",
+      "stopJoin": " "
+    },
+    "closure": {
+      "question": "What happens if a stop on the {name} is closed or restricted?",
+      "answer": "If a stop is closed or restricted, JVTO contacts you in advance where possible, explains what changed and why, and proposes alternatives such as {alternatives}. On this route JVTO watches {conditions}. {boundary}",
+      "conditionJoin": "; ",
+      "conditionLabels": { "Kasada festival restriction/crowding window": "the Yadnya Kasada ceremony window at Bromo, with its access restrictions and crowds" }
+    },
+    "deposit": {
+      "question": "How much is the deposit on the {name}, and when is the balance due?",
+      "answer": "For {pax} guests at {price} per person ({total} in all), the deposit is {deposit}. The balance is due no later than {cardDays} days before Day 1 by card or QRIS, and {bankDays} days before Day 1 by bank wire or Wise.",
+      "money": "IDR {amount}"
+    }
   }
 }

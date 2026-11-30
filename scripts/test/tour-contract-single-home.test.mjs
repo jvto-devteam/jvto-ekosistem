@@ -63,6 +63,9 @@ const visits = (c) => {
   const pdpAnswers = new Map();
   for (const { file, c } of contracts) {
     for (const f of c.faqs ?? []) {
+      // Derived FAQs (Wave 3, tour-pdp-fields deriveContractFaqs) are package-specific by construction: each names
+      // the tour and is rebuilt by derive-tour-pdp-fields.mjs. They keep the one-question-one-home check.
+      if (f.derived === true) { add(f.question, "pdp-derived"); continue; }
       add(f.question, "pdp");
       const k = norm(f.question);
       if (pdpAnswers.has(k)) assert.equal(f.answer, pdpAnswers.get(k), `${file}: "${f.question}" has a second answer variant`);
@@ -83,7 +86,7 @@ const visits = (c) => {
   const strays = [...pdpAnswers.keys()].filter((q) => !PDP_ONLY.has(q));
   assert.deepEqual(strays, [], `contract FAQs that belong on a destination, travel-guide or spine page:\n${strays.slice(0, 10).join("\n")}`);
   for (const { file, c } of contracts) {
-    for (const f of c.faqs ?? []) assert.ok(visits(c).papuma, `${file}: Papuma-leg FAQ on a tour without Papuma`);
+    for (const f of (c.faqs ?? []).filter((x) => x.derived !== true)) assert.ok(visits(c).papuma, `${file}: Papuma-leg FAQ on a tour without Papuma`);
   }
 
   // The 74 destination FAQs moved from the contracts are present; nothing was lost on the way.

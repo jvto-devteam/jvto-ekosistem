@@ -67,7 +67,8 @@ for (const slug of slugs) {
   assert.equal(page.lastReviewed, dest.lastReviewed, `${slug}: lastReviewed from source`);
   const faq = nodes.find((n) => n["@id"].endsWith("#faq"));
   const blocks = (dest.answerBlocks ?? []).length;
-  assert.equal(faq.mainEntity.length, blocks || dest.faqs.length, `${slug}: FAQPage = the visible Q&A (answer blocks, else faqs)`);
+  assert.ok(blocks > 0, `${slug}: every pillar carries answer blocks (Wave 3)`);
+  assert.equal(faq.mainEntity.length, blocks, `${slug}: FAQPage = the visible answer blocks`);
   if (blocks) assert.equal(page.hasPart.length, blocks, `${slug}: one WebPageElement per answer block`);
 
   // No "committed output is current" check: the deploy re-renders every output before it ships, and a destination
