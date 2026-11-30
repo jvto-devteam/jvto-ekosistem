@@ -173,7 +173,7 @@ const derived = contracts.map(({ file, c }) => ({ file, c, faqs: deriveContractF
   const solo = deriveContractFaqs(real, ctx).find((f) => f.id === "group-size").answer;
   assert.match(solo, /^No\. This tour runs for at least 2 guests and has no 1-guest price tier/, "bromo-1d1n has no 1-guest tier (paxMin 2), answered first");
   const deposit = deriveContractFaqs(real, ctx).find((f) => f.id === "deposit").answer;
-  assert.match(deposit, /For 2 guests at IDR 1,550,000 per person \(IDR 3,100,000 in all\), the deposit is IDR 620,000\./);
+  assert.match(deposit, /For 2 guests at IDR 1,550,000 per person \(IDR 3,100,000 in all\), the deposit is IDR 620,000 when you book well ahead; a booking close to Day 1 can require a larger payment/);
   assert.throws(() => deriveContractFaqs(real, { ...ctx, templates: undefined }), /templates/);
   // A nested value missing from a record throws on purpose (the derive run stops; nothing half-filled is written).
   const noTime = { ...real, itineraryDays: [{ ...real.itineraryDays[0], activities: real.itineraryDays[0].activities.map((a, i) => (i === 0 ? { ...a, timeWindow: undefined } : a)) }] };

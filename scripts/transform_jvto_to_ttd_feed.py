@@ -318,6 +318,31 @@ def extract_product_features(
     return features
 
 
+_ROUTE_KEYS = ("ijen", "bromo", "tumpak", "madakaripura", "papuma", "malang", "safari")
+
+
+def order_route_by_itinerary(contract: Dict[str, Any]) -> List[str]:
+    """contract.route in the order the itinerary actually visits each stop (first activity whose name
+    names it); contract.route itself is not in visit order (adversarial review 2026-11-30)."""
+    route = contract.get("route") or []
+    if not isinstance(route, list):
+        return [str(route)] if route else []
+    names: List[str] = []
+    for day in contract.get("itineraryDays") or []:
+        for act in (day or {}).get("activities") or []:
+            names.append(str((act or {}).get("name") or (act or {}).get("title") or "").lower())
+
+    def first_seen(stop: str) -> int:
+        s = str(stop).lower()
+        keys = [k for k in _ROUTE_KEYS if k in s]
+        for i, n in enumerate(names):
+            if any(k in n for k in keys):
+                return i
+        return len(names) + route.index(stop)
+
+    return sorted(route, key=first_seen)
+
+
 def extract_related_locations(contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     """
     Mengekstrak lokasi destinasi dari itineraryDays[].activities[] (baik googlePlaceId
@@ -513,20 +538,13 @@ def build_options(
     related_locations = extract_related_locations(contract)
     languages = extract_languages(contract, default_lang=lang)
 
-    cancellation_policy = (
-        {
-            "refund_conditions": [
-                {
-                    "min_duration_before_start_time_sec": int(cutoff_hours * 3600),
-                    "refund_percent": 100,
-                }
-            ]
-        }
-        if cutoff_hours > 0
-        else None
-    )
+    # No cancellation_policy in the feed (adversarial review 2026-11-30): JVTO's policy
+    # (policies/booking-payment-cancellation.source.json) converts a payment cancelled 48 h+ ahead into
+    # Lifetime Package Credit, never cash. Google reads refund_conditions.refund_percent as a cash refund,
+    # so any value here would misstate the policy. The landing page carries the real terms.
+    cancellation_policy = None
 
-    route_list = contract.get("route") or []
+    route_list = order_route_by_itinerary(contract)
     route_str = (
         " -> ".join(str(r) for r in route_list)
         if isinstance(route_list, list)
@@ -617,7 +635,7 @@ def build_options(
         }
         if route_str:
             opt_obj["description"] = make_localized_text_set(
-                f"100% Private All-Inclusive Volcano Tour ({price_label}). Route: {route_str}.",
+                f"100% Private Volcano Tour ({price_label}). Route: {route_str}.",
                 lang=lang,
                 max_len=10000,
             )
