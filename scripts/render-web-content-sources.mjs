@@ -20,9 +20,12 @@ import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
 import { normalizeFaqForOutput } from "./lib/faq-items.mjs";
 import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 import { expandDataRefs, loadOperatingFacts } from "./lib/operating-facts.mjs";
+import { applicableTours, loadEdgeCopy, loadLinkInputs, notHerePointers } from "./lib/guide-links.mjs";
 
 const ROOT = process.cwd();
 const OPERATING_FACTS = loadOperatingFacts(ROOT);
+const LINK_INPUTS = loadLinkInputs(ROOT);
+const EDGE_COPY = loadEdgeCopy(ROOT);
 // Deterministic stamp: a render that changes no source changes no output. See
 // scripts/lib/generated-at.mjs for the precedence and why the clock is not used.
 const GENERATED_AT = resolveGeneratedAt(ROOT);
@@ -161,6 +164,10 @@ function buildWebsiteOutput(source) {
       // One short name and one menu position per page, read by the menu, the cards and the breadcrumb.
       ...(source.meta?.navLabel ? { navLabel: source.meta.navLabel } : {}),
       ...(Number.isInteger(source.meta?.navOrder) ? { navOrder: source.meta.navOrder } : {}),
+      // Travel-guide edges (master plan Wave 2): "covered elsewhere" pointers and the tours the rule applies to.
+      ...(source.domain === "travel-guide" && notHerePointers(source).length ? { notHere: notHerePointers(source) } : {}),
+      ...(source.domain === "travel-guide" && source.meta?.appliesTo ? { applicableTours: applicableTours(source.meta.appliesTo, LINK_INPUTS) } : {}),
+      ...(source.domain === "travel-guide" && source.route !== "/travel-guide" && EDGE_COPY ? { edgeCopy: EDGE_COPY } : {}),
       // A grid block may name a stored operating record (`dataRef`); its items are filled here, never typed in a source.
       content: expandDataRefs(source.content, OPERATING_FACTS),
       faq: normalizeFaqForOutput(source.faq, source.content)

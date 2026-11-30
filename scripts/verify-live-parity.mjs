@@ -104,7 +104,33 @@ function destinationExpectations() {
     if (d.weather_by_season) list.push({ label: "weather by season", needle: squash(d.weather_by_season) });
     if (d.rainfall_intensity) list.push({ label: "rainfall", needle: squash(d.rainfall_intensity) });
     if (d.local_tribes?.length) list.push({ label: "local communities", needle: squash(d.local_tribes.join(", ")) });
+    // Master plan Wave 2: the answer-first text and every answer-block question, on the English pillar and,
+    // where an Indonesian overlay exists, on /id/destinations/<slug>.
+    if (d.answerFirst) list.push({ label: "answerFirst", needle: squash(d.answerFirst) });
+    for (const b of d.answerBlocks ?? []) if (b.question) list.push({ label: `block ${b.id}`, needle: squash(b.question) });
     if (list.length) map.set(`/destinations/${d.slug}`, list);
+    const id = d.i18n?.id;
+    if (id) {
+      const idList = [];
+      if (id.answerFirst) idList.push({ label: "id answerFirst", needle: squash(id.answerFirst) });
+      for (const b of id.answerBlocks ?? []) if (b.question) idList.push({ label: `id block ${b.id}`, needle: squash(b.question) });
+      if (idList.length) map.set(`/id/destinations/${d.slug}`, idList);
+    }
+  }
+  return map;
+}
+
+// Travel guides (master plan Wave 2): the "covered elsewhere" pointers and the tours the rule applies to.
+function guideEdgeExpectations(routes) {
+  const map = new Map();
+  for (const entry of routes) {
+    if (!/^[/]travel-guide[/][^/]+$/.test(entry.route) || !entry.websiteOutput) continue;
+    const page = readJson(entry.websiteOutput).page ?? {};
+    const list = [
+      ...(page.notHere ?? []).map((n) => ({ label: `notHere ${n.href}`, needle: squash(n.topic) })),
+      ...(page.applicableTours ?? []).map((t) => ({ label: `tour ${t.url}`, needle: squash(t.name) })),
+    ];
+    if (list.length) map.set(entry.route, list);
   }
   return map;
 }
@@ -175,6 +201,7 @@ const index = readJson("5-experience-engine/manifests/route-output-index.json").
 const tours = tourExpectations();
 const destinations = destinationExpectations();
 const menus = navExpectations(index);
+const guideEdges = guideEdgeExpectations(index);
 // One extra page-level fact: the time-zone section of the booking guide (authored from timezone-rules.json).
 const extras = new Map([
   ["/travel-guide/booking-information", [{ label: "time zones Java and Bali", needle: squash("Bali keeps Bali time (WITA, UTC+8), one hour ahead of Java") }]],
@@ -183,7 +210,7 @@ const jobs = [];
 for (const entry of index) {
   const isReviewOrCrew = /^[/]why-jvto[/](?:reviews|our-team)[/]./.test(entry.route);
   if (isReviewOrCrew) continue;
-  const expected = [...expectationsFor(entry), ...(tours.get(entry.route) ?? []), ...(destinations.get(entry.route) ?? []), ...(extras.get(entry.route) ?? []), ...(menus.get(entry.route) ?? [])];
+  const expected = [...expectationsFor(entry), ...(tours.get(entry.route) ?? []), ...(destinations.get(entry.route) ?? []), ...(extras.get(entry.route) ?? []), ...(menus.get(entry.route) ?? []), ...(guideEdges.get(entry.route) ?? [])];
   if (expected.length) jobs.push({ route: entry.route, expected });
 }
 for (const group of [tours, destinations, extras]) {
