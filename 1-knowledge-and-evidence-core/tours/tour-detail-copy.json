@@ -127,7 +127,7 @@
     "route": "The route"
   },
   "derivedFaq": {
-    "_note": "Question/answer templates for the per-tour FAQs that scripts/lib/tour-pdp-fields.mjs deriveContractFaqs() composes from each product contract (master plan Wave 3, R BP-35). Only the wording lives here; every {token} is a contract field or an ekosistem rule value (vehicle-rooming-pax-rules.json, vehicle-plans.json, closure-plan-b-rules.json, deposit-and-balance-rules.json, the destination pdpModule). Answers never state an entry-ticket price, a hotel status or a closure remedy, and never repeat a spine FAQ sentence (the 20% deposit and the 14-day full-payment rule live in tour-booking-deposit) (the remedy has one home: the policy, projected by the spine FAQ tour-volcano-closure).",
+    "_note": "Question/answer templates for the per-tour FAQs that scripts/lib/tour-pdp-fields.mjs deriveContractFaqs() composes from each product contract (master plan Wave 3, R BP-35). Only the wording lives here; every {token} is a contract field or an ekosistem rule value (vehicle-rooming-pax-rules.json, vehicle-plans.json, closure-plan-b-rules.json, deposit-and-balance-rules.json, the destination pdpModule). Answers never state an entry-ticket price or a closure remedy; the hotel answer states a hotel confirmed only when every night of the contract carries status confirmed (owner 2026-11-30), and never repeat a spine FAQ sentence (the 20% deposit and the 14-day full-payment rule live in tour-booking-deposit) (the remedy has one home: the policy, projected by the spine FAQ tour-volcano-closure).",
     "list": { "and": " and ", "comma": ", " },
     "pickup": {
       "question": "Where does the {name} pick me up?",
@@ -174,6 +174,12 @@
       "question": "How much is the deposit on the {name}, and when is the balance due?",
       "answer": "For {pax} guests at {price} per person ({total} in all), the deposit is {deposit} when you book well ahead; a booking close to Day 1 can require a larger payment, as the deposit answer above explains. The balance is due no later than {cardDays} days before Day 1 by card or QRIS, and {bankDays} days before Day 1 by bank wire or Wise.",
       "money": "IDR {amount}"
+    },
+    "hotel": {
+      "question": "Which hotels are booked on the {name}, and how are rooms shared?",
+      "night": "Night {night}: {hotel} ({area})",
+      "nightJoin": "; ",
+      "answer": "{nights}. Each hotel named here is confirmed when you book. Rooms: {rooming}"
     }
   }
 }

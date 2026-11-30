@@ -68,18 +68,21 @@
       "night": 1,
       "name": "Artha Cottage",
       "area": "Tumpak Sewu Waterfall",
+      "status": "confirmed",
       "image": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/artha-cottages.webp"
     },
     {
       "night": 2,
       "name": "Joglo Kecombrang Bromo",
       "area": "Mount Bromo",
+      "status": "confirmed",
       "image": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/kecombrang.jpg"
     },
     {
       "night": 3,
       "name": "Riverside Homestay",
       "area": "Ijen Crater",
+      "status": "confirmed",
       "image": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/riverside.png"
     }
   ],
@@ -1678,6 +1681,12 @@
       "derived": true,
       "question": "How much is the deposit on the 4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali, and when is the balance due?",
       "answer": "For 2 guests at IDR 4,550,000 per person (IDR 9,100,000 in all), the deposit is IDR 1,820,000 when you book well ahead; a booking close to Day 1 can require a larger payment, as the deposit answer above explains. The balance is due no later than 5 days before Day 1 by card or QRIS, and 3 days before Day 1 by bank wire or Wise."
+    },
+    {
+      "id": "derived-hotel",
+      "derived": true,
+      "question": "Which hotels are booked on the 4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali, and how are rooms shared?",
+      "answer": "Night 1: Artha Cottage (Tumpak Sewu Waterfall); Night 2: Joglo Kecombrang Bromo (Mount Bromo); Night 3: Riverside Homestay (Ijen Crater). Each hotel named here is confirmed when you book. Rooms: Even-numbered groups: 1 room per 2 guests, king or twin. Odd-numbered groups: 1 room per 2 guests plus 1 extra bed in one room. A standard room holds 2 guests, plus the designated extra bed where one is added. Separate rooms or extra rooms can be requested subject to confirmation and supplement."
     }
   ],
   "destinationModules": [
@@ -1865,11 +1874,6 @@
   },
   "publicationBlockers": [
     {
-      "id": "HOTEL-EXAMPLE-VS-CONFIRMED",
-      "owner": "operations",
-      "field": "accommodationPlan"
-    },
-    {
       "id": "AVAILABILITY-RESPONSE-SLA",
       "owner": "operations",
       "field": "availability.availabilityResponseSla"
@@ -1932,17 +1936,6 @@
       },
       {
         "ruleIndex": 1,
-        "groupSize": "1-3 guests",
-        "images": [
-          {
-            "type": "MPV",
-            "src": "https://legacy.javavolcano-touroperator.com/assets/img/cars/avanza.png",
-            "ref": "vehiclePlans[0].vehiclePlan.primary[0].banner"
-          }
-        ]
-      },
-      {
-        "ruleIndex": 2,
         "groupSize": "4-9 guests",
         "images": [
           {
@@ -1953,7 +1946,7 @@
         ]
       },
       {
-        "ruleIndex": 3,
+        "ruleIndex": 2,
         "groupSize": "10-11 guests",
         "images": [
           {
@@ -1969,7 +1962,7 @@
         ]
       },
       {
-        "ruleIndex": 4,
+        "ruleIndex": 3,
         "groupSize": "12-18 guests",
         "images": [
           {
@@ -1980,7 +1973,7 @@
         ]
       },
       {
-        "ruleIndex": 5,
+        "ruleIndex": 4,
         "groupSize": "19 guests and above",
         "images": [
           {

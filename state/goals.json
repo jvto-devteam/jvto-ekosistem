@@ -678,6 +678,24 @@
       "date": "2026-11-30",
       "decision": "Owner B5: the Indonesian overlays of Ijen, Bromo and Tumpak Sewu were re-checked against the English text (77 fields); 7 meaning mismatches were fixed, then i18n.id._sourceHash was stamped.",
       "why": "Owner, 2026-11-30: \"setuju B2-B5\"."
+    },
+    {
+      "id": "entry-tickets-included-matrix-note-removed",
+      "date": "2026-11-30",
+      "decision": "Every destination entry ticket is included in the package price. The package-pricing-matrix.json note that said prices exclude entry tickets paid on site was deleted and replaced by a note that they are included.",
+      "why": "Owner, 2026-11-30: \"setuju hapus catatan pricing matrix, untuk semua tiket itu sudah include\"."
+    },
+    {
+      "id": "hotels-named-instantly-confirmed",
+      "date": "2026-11-30",
+      "decision": "The hotel named for each night in a product contract (accommodationPlan) is confirmed instantly when the guest books. Every night carries status \"confirmed\"; HOTEL-EXAMPLE-VS-CONFIRMED fires only for a night without it; each tour page gets a derived FAQ naming each night's hotel plus the rooming rules of vehicle-rooming-pax-rules.json. The Papuma pillar no longer calls Doho Homestay an example.",
+      "why": "Owner, 2026-11-30: \"hotel yang disebutkan pada paket juga Instantly confirmed\"."
+    },
+    {
+      "id": "vehicle-ladder-single-row-per-size",
+      "date": "2026-11-30",
+      "decision": "vehicle-rooming-pax-rules.json lists one vehicle per group size: the duplicate 1-3 guests row (\"AC MPV\") was removed, so tour pages and llms.txt show the owner-confirmed ladder once. Narrative claim POL-IE-02 now carries the full ladder (12-18 guests 2 Toyota Hiace; from 19 guests one Hiace per 9 guests, rounded up), as the inclusions policy already did.",
+      "why": "Owner, 2026-11-30: \"tolong check policy, ada pengaturan tipe kendaraan juga serta foc\"; ladder from decision vehicle-capacity-ladder."
     }
   ],
   "backlog": [

@@ -74,8 +74,8 @@ const derived = contracts.map(({ file, c }) => ({ file, c, faqs: deriveContractF
       if (f.id !== "deposit") assert.deepEqual(idr, [], `${file}: ${f.id} states an IDR amount`);
       for (const n of idr) assert.ok(allowedMoney.has(n), `${file}: deposit states IDR ${n}, not a 2-guest package amount`);
       assert.doesNotMatch(text, /ticket|entrance fee|permit fee/i, `${file}: ${f.id} talks about ticket prices`);
-      // Hotel status is blocked on the owner.
-      assert.doesNotMatch(text, /(hotel|accommodation|homestay)[^.]*\b(confirmed|example|to be confirmed|tbc)\b|\b(confirmed|example)\b[^.]*(hotel|accommodation|homestay)/i, `${file}: ${f.id} states a hotel status`);
+      // Hotel status: only the hotel FAQ states it (owner 2026-11-30, hotels-named-instantly-confirmed).
+      if (f.id !== "hotel") assert.doesNotMatch(text, /(hotel|accommodation|homestay)[^.]*\b(confirmed|example|to be confirmed|tbc)\b|\b(confirmed|example)\b[^.]*(hotel|accommodation|homestay)/i, `${file}: ${f.id} states a hotel status`);
       // Ijen screening is mandatory; no conditional framing; no surat sehat validity window.
       assert.doesNotMatch(text, /when required|where applicable|if thresholds|if required/i, `${file}: ${f.id} conditional screening framing`);
       assert.doesNotMatch(text, /valid for|validity/i, `${file}: ${f.id} states a validity window`);
@@ -84,7 +84,15 @@ const derived = contracts.map(({ file, c }) => ({ file, c, faqs: deriveContractF
       assert.doesNotMatch(text, /our guides saw|we noticed|on our last trip|we saw/i, `${file}: ${f.id} first-hand prose`);
       assert.doesNotMatch(text, /travel credit|incorporat|\brating\b/i, `${file}: ${f.id} retired term, incorporation year or rating`);
     }
-    assert.ok(!faqs.some((f) => /hotel/i.test(f.id)), `${file}: hotel-status FAQ produced`);
+    // Hotel FAQ: on every tour with hotel nights, all confirmed; it names each night's hotel in order.
+    const hotel = faqs.find((f) => f.id === "hotel");
+    const nights = c.accommodationPlan ?? [];
+    assert.equal(Boolean(hotel), nights.length > 0 && nights.every((a) => a.status === "confirmed"), `${file}: hotel FAQ iff every night is confirmed`);
+    if (hotel) {
+      let at = -1;
+      for (const a of nights) { const i = hotel.answer.indexOf(`Night ${a.night}: ${a.name} (${a.area})`); assert.ok(i > at, `${file}: hotel FAQ night ${a.night} in order`); at = i; }
+      for (const r of ctx.roomingRules) assert.ok(hotel.answer.includes(r.replace(/\.$/, "")), `${file}: hotel FAQ carries rooming rule "${r}"`);
+    }
     // The closure answer carries no payment remedy (one home: the policy).
     const closure = faqs.find((f) => f.id === "closure-plan-b");
     if (closure) assert.doesNotMatch(closure.answer, /credit|refund|cash/i, `${file}: closure FAQ states a remedy`);
@@ -139,7 +147,7 @@ const derived = contracts.map(({ file, c }) => ({ file, c, faqs: deriveContractF
 
 // ---- 4. Every number in an answer exists in the contract or a rule file (or is the deposit arithmetic) ----
 {
-  const ruleText = JSON.stringify([ctx.modules, ctx.vehiclePlans, ctx.vehicleRules, ctx.bromoJeepRule, ctx.closureRules, ctx.depositRules]);
+  const ruleText = JSON.stringify([ctx.modules, ctx.vehiclePlans, ctx.vehicleRules, ctx.bromoJeepRule, ctx.roomingRules, ctx.closureRules, ctx.depositRules]);
   for (const { file, c, faqs } of derived) {
     const haystack = (JSON.stringify(c) + ruleText).replace(/,(?=\d{3})/g, "");
     const two = c.offers.tiers.find((x) => x.paxMin === 2 && x.paxMax === 2);
