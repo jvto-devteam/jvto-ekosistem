@@ -1,6 +1,6 @@
 {
   "id": "departure-closures",
-  "_comment": "Departure dates JVTO does not take (state `closed` for the PDP availability flow, plan fase 3B). Moved 2026-10-26 from the BLOCKED_RANGES constant typed in jvto-web src/components/website/TourDetail.tsx (lines 421-433 at web fe89dd0d), dates unchanged, sorted by start. Inclusive YYYY-MM-DD ranges, Asia/Jakarta. The constant applied to every product, so scope is all-products. No reason was recorded with any range: reason stays null until operations states one. jvto-web v1 still reads its own constant until 17/17 PDPs are on v2 (plan: deploy order, removal last).",
+  "_comment": "Departure dates JVTO does not take (state `closed` for the PDP availability flow, plan fase 3B). Moved 2026-10-26 from the BLOCKED_RANGES constant typed in jvto-web src/components/website/TourDetail.tsx (lines 421-433 at web fe89dd0d), dates unchanged, sorted by start. Inclusive YYYY-MM-DD ranges, Asia/Jakarta. The constant applied to every product, so scope is all-products. No reason was recorded with any range: reason stays null until operations states one. Since 2026-11-30 (master plan Wave 1) jvto-web reads this file through src/lib/ecosystemContent/departureClosures.ts and the BLOCKED_RANGES constant is removed.",
   "timezone": "Asia/Jakarta",
   "scope": "all-products",
   "ranges": [

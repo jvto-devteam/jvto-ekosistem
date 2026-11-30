@@ -90,7 +90,7 @@
     {
       "pattern": "^1-knowledge-and-evidence-core/health-and-safety-rules/ijen-screening-sop[.]json$",
       "status": "shown",
-      "proof": "travel-guide/ijen-health-screening: public_points (ranges, procedure, symptoms, governance) in English",
+      "proof": "no page renderer reads this file: its public_points (ranges, procedure, symptoms, governance) are carried as hand-written text in travel-guide/ijen-health-screening.source.json, guarded by scripts/test/ijen-screening-sop.test.mjs; builders that read it: derive-crew-operational-profile, external-parity, generate-evidence-amplification, sync-audience-fit (corrected 2026-11-30)",
       "note": "route_profile and medical_zoning stay unpublished by the file's own publish_rule; signed_document slot still open"
     },
     {
@@ -267,9 +267,9 @@
     },
     {
       "pattern": "^4-operations-core/closure-and-plan-b/departure-closures[.]json$",
-      "status": "internal",
-      "reason": "process",
-      "note": "ops calendar of departure dates not taken, for the PDP v2 availability flow (not on live since the 2026-10-27 rollback); every range is in the past as of 2026-11-19 and none has a reason"
+      "status": "shown",
+      "proof": "web:src/lib/ecosystemContent/departureClosures.ts -> TourDetail.tsx date picker (closed dates cannot be chosen), master plan Wave 1 2026-11-30; on the /api/file allowlist",
+      "note": "ranges are dates only; reason stays null until operations states one"
     },
     {
       "pattern": "^4-operations-core/closure-and-plan-b/road-situation-profiles[.]json$",
@@ -600,12 +600,12 @@
         "pdpLayout": {
           "status": "internal",
           "reason": "process",
-          "note": "layout flag read by jvto-web pdpPage.tsx (pilot only)"
+          "note": "layout flag; jvto-web has no reader (measured 2026-11-30): all 17 PDPs render the same layout"
         },
         "pdpLayoutEnabled": {
           "status": "internal",
           "reason": "process",
-          "note": "switch for pdpLayout; false until deploy step 6"
+          "note": "switch for pdpLayout; true on 17/17 contracts, no jvto-web reader (measured 2026-11-30)"
         }
       }
     },
@@ -618,11 +618,11 @@
         },
         "answerBlocks": {
           "status": "shown",
-          "proof": "web:destinations/[slug] Faq + FAQPage through faqs, which carries every answerBlocks question/answer verbatim (one wording, one source); body_md and WebPage.hasPart wait for the jvto-web render of P1-IJEN-ANSWERS"
+          "proof": "web:destinations/[slug] DestinationAnswerBlocks.tsx (question H2, answer, body_md, groups) and FAQPage + WebPage.hasPart from the same blocks; /id/destinations/[slug] the same from i18n.id.answerBlocks (corrected 2026-11-30)"
         },
         "gallery": {
           "status": "internal",
-          "reason": "F5 2026-11-27: empty slot until photos with a recorded creator arrive (P2-CREW-FIELD); jvto-web renders it once filled"
+          "reason": "F5 2026-11-27: empty slot until photos with a recorded creator arrive (P2-CREW-FIELD). No jvto-web renderer exists yet (measured 2026-11-30); the renderer is master plan Wave 2"
         },
         "operationalCard": {
           "status": "shown",
@@ -735,7 +735,7 @@
         },
         "i18n": {
           "status": "shown",
-          "proof": "web: /id/destinations/[slug] for the id-locale-now decision reads i18n.id (name, answerFirst, meta_title_override, meta_description_override, answerBlocks with the English ids and claimRefs); until that route ships the overlay is served to jvto-web by /api/file with the rest of the destination source"
+          "proof": "web: /id/destinations/[slug] for the id-locale-now decision reads i18n.id (name, answerFirst, meta_title_override, meta_description_override, answerBlocks with the English ids and claimRefs), live for the three overlays that exist (corrected 2026-11-30)"
         },
         "id": {
           "status": "internal",
@@ -1269,8 +1269,9 @@
             "proof": "our-team pages"
           },
           "unpublished": {
-            "status": "shown",
-            "proof": "our-team pages"
+            "status": "internal",
+            "reason": "personal",
+            "note": "3 drivers whose HPWKI KTA is pending: rendered:false, public:false in people.json, never on our-team pages, feeds or JSON-LD (rule G2). Was labelled shown until 2026-11-30"
           },
           "roster": {
             "status": "shown",
