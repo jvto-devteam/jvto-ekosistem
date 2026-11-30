@@ -30,6 +30,8 @@ for (const e of entries) {
   if (e.scope === "page") assert.deepEqual(e.sectionIds, [], `${e.id}: a page review lists no sections`);
   if (e.scope === "sections") {
     assert.ok(e.sectionIds.length > 0, `${e.id}: a sections review lists its sections`);
+    // jvto-web prints a sections review as "Medically reviewed by": only the medical partner can hold one.
+    assert.equal(e.reviewer, people.medicalPartner?.id, `${e.id}: a sections review is a medical review by the doctor`);
     const slug = e.route.match(/^\/destinations\/([^/]+)$/)?.[1];
     assert.ok(slug, `${e.id}: sections scope is only defined for destination pillars (answer-block ids)`);
     const blockIds = new Set(read(`1-knowledge-and-evidence-core/destination-knowledge/${slug}.content.json`).answerBlocks.map((b) => b.id));

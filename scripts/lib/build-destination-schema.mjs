@@ -47,7 +47,8 @@ export function toursForModule(contracts, moduleId) {
   if (!moduleId) return [];
   const MAX = Number.MAX_SAFE_INTEGER;
   return contracts
-    .filter((c) => Array.isArray(c.destinationModules) && c.destinationModules.includes(moduleId) && text(c.slug) && text(c.name))
+    // Only published (status active) contracts: the same set the pillar's visible tour cards list.
+    .filter((c) => c.status === "active" && Array.isArray(c.destinationModules) && c.destinationModules.includes(moduleId) && text(c.slug) && text(c.name))
     .map((c) => ({
       slug: c.slug,
       name: c.name,

@@ -23,7 +23,7 @@ Ditulis 2026-11-21 (sesi 1 cetak biru `state/blueprint-konteks-dasar-dua-repo.md
 | travel-guide | hub + 11 | `travel-guide/*.source.json` | `EcosystemTravelGuidePage.tsx`, `travelGuideNav.ts` | eko; web FAQ ganda (dibuang bila eko ada) |
 | policy | 4 rute | `policies/*.source.json` | `policy/page.tsx`, `PolicyEcosystemPage.tsx` | eko + web (`buildPolicySchemas.ts`) |
 | destinations-index | `/destinations` | `destinations/index.source.json` + 5 `destination-knowledge/*.content.json` | `destinations/page.tsx`, `DestinationsHub` | web (CollectionPage) + lapisan WebPage eko |
-| destination-detail (hanya web) | `/destinations/:slug` (5) | `destination-knowledge/*.content.json` | `destinationDetail.ts` | web (`buildDestinationsSchemas.ts`) |
+| destination-detail | `/destinations/:slug` (5) | `destination-knowledge/*.content.json` | `destinationDetail.ts` | ekosistem (`generate-destination-schema.mjs`, Wave 2 2026-11-30); web menambah status PVMBG runtime |
 | tours-index | `/tours`, `/tours/from-{bali,surabaya}` | `tours/{index,from-bali,from-surabaya}.source.json` + kontrak produk | `tours/**/page.tsx`, `hubCopy.ts` | eko WebPage saja; web CollectionPage/ItemList/Breadcrumb |
 | tour-detail | `/tours/from-{bali,surabaya}/:slug` (= jumlah `*.product-contract.json`) | `2-product-and-commercial-core/tour-products/*.product-contract.json` | `lib/tours/pdpPage.tsx`, `tourPackageDetail.ts` | eko (`build-tourist-trip.mjs`) + web Breadcrumb/review |
 | blog | `/blog` + 3 post | `blog/*.source.json` | `blog/page.tsx`, `[slug]`, 1 halaman khusus | eko BlogPosting; web CollectionPage/Breadcrumb |
@@ -134,10 +134,11 @@ Pola lintas keluarga (berlaku hampir semua): web memakai `loadEcosystemPage` (`s
 - **Penguji:** `check:single-home` grup destinations; web `test:routes`, `validate:public-routes`.
 - **Terbuka:** STATUS FAQPage `/destinations` DEFERRED.
 
-## destination-detail (hanya di kontrak web)
+## destination-detail (schema di ekosistem sejak 2026-11-30, Wave 2)
 - **Rute:** `/destinations/:slug` (ijen-crater, mount-bromo, madakaripura-waterfall, papuma-beach, tumpak-sewu-waterfall). Daftar runtime = `KNOWN_SLUGS` diketik di `destinationDetail.ts`; revalidasi CI membaca isi folder.
 - **Sumber:** `destination-knowledge/*.content.json` (tangan, tidak dirender; `meta_description_override` boleh diubah, memori 2026-09-27). Label dari `detailCopy` di `destinations/index.source.json`. `ijen-incidents.json` dibaca `scripts/lib/operating-facts.mjs`.
 - **Pemilik teks:** `getEcosystemDestinationDetail/Copy`. Beberapa judul dan fallback diketik di web (W1).
+- **Schema:** `scripts/generate-destination-schema.mjs` (WebPage, TouristAttraction, TouristDestination, ItemList `#tours-including`, FAQPage) + 5 entri `route-output-index.json` (tanpa `websiteOutput`). Web menggabung lewat `PageJsonLdCombined` dan hanya menambah node status PVMBG.
 - **Pemilik schema:** web `buildDestinationsSchemas.ts` (TouristAttraction dengan `@type` dari `schema_json`, ItemList tur).
 - **Penguji:** web `test:destination-identity`, `test:destination-practical` (di CI); eko `web-schema-facts-complete`, `ijen-incidents`, `no-volatile-facts`, `server-file-access`, `check:single-home --within-file`. Perubahan `content.json` = deploy PENUH.
 - **Keputusan:** `stale-twins-removed`, `madakaripura-height`, `all-inclusive-no-entry-prices-in-copy`.

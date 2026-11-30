@@ -231,7 +231,7 @@ export function checkDanglingReferences(graph, route, registryIds = new Set()) {
   // as #website: jvto-web owns BreadcrumbList on every page (forbidden in every artifact by
   // schema-route-groups.json) and adds it to the combined graph, so only this route's own id is exempt.
   const ownBreadcrumbId =
-    typeof route === "string" && route.startsWith("/") ? `${INTERNAL_ID_PREFIX.slice(0, -1)}${route}#breadcrumb` : null;
+    typeof route === "string" && /^\/destinations\/[^/]+$/.test(route) ? `${INTERNAL_ID_PREFIX.slice(0, -1)}${route}#breadcrumb` : null;
 
   function walk(value) {
     if (Array.isArray(value)) {

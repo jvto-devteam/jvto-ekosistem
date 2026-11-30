@@ -32,13 +32,14 @@ const typesOf = (n) => [].concat(n["@type"]);
   ];
   assert.equal(displayPrice(tiers), 500);
   assert.equal(displayPrice(undefined), null);
-  const c = (slug, modules, days, price) => ({ slug, name: slug, destinationModules: modules, duration: { days }, offers: { tiers: [{ paxMin: 1, paxMax: 0, pricePerPerson: price }] } });
+  const c = (slug, modules, days, price) => ({ slug, name: slug, status: "active", destinationModules: modules, duration: { days }, offers: { tiers: [{ paxMin: 1, paxMax: 0, pricePerPerson: price }] } });
   const order = toursForModule(
     [c("c", ["dest:ijen", "dest:bromo"], 3, 100), c("a", ["dest:ijen"], 2, 300), c("d", ["dest:ijen", "dest:bromo"], 3, 50), c("b", ["dest:ijen", "dest:bromo"], 2, 900), c("x", ["dest:bromo"], 1, 1)],
     "dest:ijen",
   ).map((t) => t.slug);
   assert.deepEqual(order, ["a", "b", "d", "c"], "same order as jvto-web sortToursForDestination");
   assert.deepEqual(toursForModule(contracts, null), []);
+  assert.deepEqual(toursForModule([{ ...c("draft", ["dest:ijen"], 1, 1), status: "draft" }], "dest:ijen"), [], "a draft contract is not listed");
 }
 
 // Every pillar: the node set, the tour list from destinationModules, no web-owned node.
@@ -56,7 +57,7 @@ for (const slug of slugs) {
   if (dest.schema_json?.["@type"] && dest.schema_json["@type"] !== "TouristAttraction") {
     assert.deepEqual(attraction["@type"], ["TouristAttraction", dest.schema_json["@type"]], `${slug}: authored schema_json @type kept`);
   }
-  const expected = contracts.filter((c) => c.destinationModules?.includes(dest.pdpModule.id)).map((c) => c.slug).sort();
+  const expected = contracts.filter((c) => c.status === "active" && c.destinationModules?.includes(dest.pdpModule.id)).map((c) => c.slug).sort();
   const list = nodes.find((n) => n["@id"].endsWith("#tours-including"));
   assert.ok(list, `${slug}: no #tours-including`);
   assert.deepEqual(list.itemListElement.map((li) => li.item.url.replace("https://javavolcano-touroperator.com/", "")).sort(), expected, `${slug}: tour list != destinationModules match`);
@@ -69,12 +70,8 @@ for (const slug of slugs) {
   assert.equal(faq.mainEntity.length, blocks || dest.faqs.length, `${slug}: FAQPage = the visible Q&A (answer blocks, else faqs)`);
   if (blocks) assert.equal(page.hasPart.length, blocks, `${slug}: one WebPageElement per answer block`);
 
-  // The committed output is the current build (only generated_at may differ).
-  const committed = read(`5-experience-engine/json-ld/pages/destinations__${slug}.schema-output.json`);
-  assert.equal(committed.route, `/destinations/${slug}`);
-  const fresh = JSON.stringify(nodes);
-  const kept = JSON.stringify(committed.json_ld["@graph"].filter((n) => !n["@id"].endsWith("#organization")));
-  assert.equal(kept, fresh, `${slug}: committed schema output is stale; run npm run render:web-content`);
+  // No "committed output is current" check: the deploy re-renders every output before it ships, and a destination
+  // field edit must not fail the deploy for a stale generated file (adversarial review 2026-11-30).
 }
 
 // Route index: one entry per pillar, each pointing at its file.

@@ -136,7 +136,9 @@ Sync-script idioms live in `scripts/CLAUDE.md` and workflow/deploy traps in
   `render:web-content` first, then `render:llms`.** Never the reverse.
 - Hand-authored and rendered by nothing: `organization.json`, `credentials.json`,
   `narrative-claims.json`, `destination-knowledge/*.json`,
-  `tour-products/*.product-contract.json`, `4-operations-core/**`.
+  `tour-products/*.product-contract.json`, `4-operations-core/**`. Exception since
+  2026-11-30 (Wave 2): `destination-knowledge/<slug>.content.json` is also read by
+  `generate-destination-schema.mjs`, which writes the pillar's JSON-LD.
   `trust-claims.json` is hand-owned here (the nightly llm-wiki sync was removed 2026-10-11, decision
   `llm-wiki-link-cut`); nothing overwrites it. `trust-claims-integrity.test.mjs` guards it.
   The migration originals (old `.md`/`.json` beside each `*.source.json`, including the whole
