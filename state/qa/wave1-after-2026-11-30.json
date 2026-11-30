@@ -1,0 +1,92 @@
+{
+  "measuredAt": "2026-11-30T06:14:29.421Z",
+  "pillars": {
+    "ijen-crater": {
+      "status": 200,
+      "links": 13,
+      "sameSetAsBefore": true,
+      "eastJavaChip": true
+    },
+    "mount-bromo": {
+      "status": 200,
+      "links": 16,
+      "sameSetAsBefore": true,
+      "eastJavaChip": true
+    },
+    "tumpak-sewu-waterfall": {
+      "status": 200,
+      "links": 10,
+      "sameSetAsBefore": true,
+      "eastJavaChip": true
+    },
+    "madakaripura-waterfall": {
+      "status": 200,
+      "links": 8,
+      "sameSetAsBefore": true,
+      "eastJavaChip": true
+    },
+    "papuma-beach": {
+      "status": 200,
+      "links": 8,
+      "sameSetAsBefore": true,
+      "eastJavaChip": true
+    }
+  },
+  "hubs": {
+    "/tours/from-bali": {
+      "status": 200,
+      "confirmedWhatsApp": false,
+      "paymentPageNote": true,
+      "fourteenDayRule": true,
+      "bookDirect": true
+    },
+    "/tours/from-surabaya": {
+      "status": 200,
+      "confirmedWhatsApp": false,
+      "paymentPageNote": true,
+      "fourteenDayRule": true,
+      "bookDirect": true
+    }
+  },
+  "pdps": {
+    "/tours/from-surabaya/ijen-2d1n": {
+      "status": 200,
+      "destinationLinks": [
+        "/destinations/ijen-crater"
+      ]
+    },
+    "/tours/from-bali/bromo-ijen-3d2n": {
+      "status": 200,
+      "destinationLinks": [
+        "/destinations/mount-bromo",
+        "/destinations/madakaripura-waterfall",
+        "/destinations/ijen-crater"
+      ]
+    },
+    "/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n": {
+      "status": 200,
+      "destinationLinks": [
+        "/destinations/mount-bromo",
+        "/destinations/madakaripura-waterfall"
+      ]
+    },
+    "/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n": {
+      "status": 200,
+      "destinationLinks": [
+        "/destinations/ijen-crater",
+        "/destinations/mount-bromo",
+        "/destinations/madakaripura-waterfall"
+      ]
+    }
+  },
+  "control": {
+    "/policy": {
+      "status": 200
+    }
+  },
+  "idIjen": {
+    "status": 200,
+    "tourLinks": 13
+  },
+  "pass": true
+}
