@@ -299,9 +299,9 @@ export function buildReviewDetailReviewNode(review, { baseUrl = BASE_URL, crewRo
  * The `aggregateRating` for a package's own TouristTrip node, computed from the
  * Review nodes that same package publishes.
  *
- * Every product contract carries `aggregateRating: {ratingValue: 0, reviewCount: 0}`
- * and nothing ever filled it, so no tour page has ever shown a star rating — not
- * even the one with 89 attributed reviews. The value has to be derived here rather
+ * Product contracts used to carry an `aggregateRating: {ratingValue: 0, reviewCount: 0}`
+ * placeholder that nothing filled (derive-tour-pdp-fields.mjs removed it); no tour page
+ * showed a star rating, not even the one with 89 attributed reviews. The value has to be derived here rather
  * than stored in the contract: the review set changes whenever a review is synced
  * or attributed, and a hand-maintained copy in seventeen contracts would be stale
  * the day after it was written.

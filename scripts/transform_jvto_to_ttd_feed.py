@@ -13,7 +13,8 @@ sekaligus menyelaraskan data dengan arsitektur lintas-repo jvto-ekosistem <-> jv
     dan jvto-web/src/lib/tours/toursFeed.ts agar lolos audit paritas harga landing page Google.
   - Sumber Identitas & Rating Tunggal (SSOT): Membaca organization.json
     (https://javavolcano-touroperator.com, +6282244788833, Jl. Khairil Anwar No.102 A Bondowoso)
-    serta review-platforms.json (profil "Google Maps": rating 4.9 / 192 ulasan).
+    serta review-platforms.json (profil "Google Maps", dipakai hanya untuk identitas operator;
+    rating produk = rating tour itu sendiri dari schema PDP, lihat load_tour_rating).
   - Sinkronisasi ke Data Website (--sync-website-data): Menyematkan Google Business Profile ID
     2182713168697300120 secara otomatis ke organization.json, review-platforms.json, dan
     *.product-contract.json, serta menulis output feed ke
@@ -637,6 +638,7 @@ def convert_contract_to_ttd_product(
     org_data: Dict[str, Any],
     google_rating: Optional[Dict[str, Any]],
     gbp_id: int = DEFAULT_GBP_ID,
+    tour_rating: Optional[Dict[str, Any]] = None,
     option_mode: str = "display_price",
     operator_location_mode: str = "business_profile_id",
     base_url_override: Optional[str] = None,
@@ -709,10 +711,12 @@ def convert_contract_to_ttd_product(
     if product_features:
         product_obj["product_features"] = product_features
 
-    # Rating: hanya dari ulasan tour itu sendiri (aggregateRating di kontrak). Tidak ada
-    # fallback ke rating Google Maps organisasi (keputusan org-rating-removed, 2026-11-26):
-    # rating organisasi pada produk adalah rating gabungan yang tidak tentang produk itu.
-    contract_rating = contract.get("aggregateRating") or {}
+    # Rating: hanya dari ulasan tour itu sendiri. Sumbernya node #tour di schema PDP
+    # (load_tour_rating), yang dibangun build-review-nodes.mjs buildAggregateRating dari
+    # reviews.json; kontrak tidak lagi menyimpan aggregateRating sejak derive-tour-pdp-fields
+    # membuang placeholder {0,0} (dikoreksi 2026-11-30: sebelumnya 0 dari 17 produk ber-rating).
+    # Tidak ada fallback ke rating Google Maps organisasi (keputusan org-rating-removed).
+    contract_rating = tour_rating or {}
     r_val = float(contract_rating.get("ratingValue") or 0)
     r_cnt = int(contract_rating.get("reviewCount") or 0)
 
@@ -740,6 +744,22 @@ def convert_contract_to_ttd_product(
     )
 
     return product_obj
+
+
+def load_tour_rating(eko_root: Path, slug: str) -> Optional[Dict[str, Any]]:
+    """aggregateRating node #tour dari schema PDP yang dirender (satu sumber dengan halaman tur)."""
+    if not slug:
+        return None
+    fp = eko_root / "5-experience-engine" / "json-ld" / "pages" / (slug.strip("/").replace("/", "__") + ".schema-output.json")
+    if not fp.exists():
+        return None
+    with fp.open("r", encoding="utf-8") as f:
+        doc = json.load(f)
+    graph = ((doc.get("json_ld") or {}).get("@graph")) or []
+    for node in graph:
+        if str(node.get("@id") or "").endswith("#tour") and isinstance(node.get("aggregateRating"), dict):
+            return node["aggregateRating"]
+    return None
 
 
 def load_ekosistem_context(
@@ -1108,6 +1128,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             contract=contract,
             org_data=org_data,
             google_rating=google_rating,
+            tour_rating=load_tour_rating(eko_root, str(contract.get("slug") or "")),
             gbp_id=args.gbp_id,
             option_mode=args.option_mode,
             operator_location_mode=args.operator_location_mode,
