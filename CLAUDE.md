@@ -54,7 +54,7 @@ Sources are edited directly as JSON (Tina was retired, decision `tina-retired`).
 **Serving.** `server.mjs` (zero deps) exposes `/api/tree`, `/api/file?path=`,
 `/api/website/page`, `/api/website/routes`, `/api/schema/page`, `/llms.txt`,
 `/health`, plus `/uploads/*`. Production is PM2 on a VPS at
-`ekosistem.javavolcano-touroperator.com`. After deploy, CI waits for
+`ekosistem.jvto.me` (moved from `ekosistem.javavolcano-touroperator.com`, which no longer resolves, 2026-11-30). After deploy, CI waits for
 `/api/file` to return 200, then POSTs every route in the index (plus
 `destination-knowledge/*.content.json` slugs) to jvto-web's revalidate endpoint.
 A content change here is not live on the website until that revalidation runs.
