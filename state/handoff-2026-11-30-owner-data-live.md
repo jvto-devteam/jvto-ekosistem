@@ -20,8 +20,6 @@ entry-tickets-included-matrix-note-removed, hotels-named-instantly-confirmed, ve
 foc-policy-is-canonical, tumpak-sewu-lunch-included, availability-sla-instant.
 
 ## Open for the owner
-- 6D5N (ijen-papuma-tumpak-sewu-bromo-malang-6d5n) night 5: plan says Holiday Inn Express Surabaya, itinerary
-  Day 5 returns guests to the Malang hotel (overnight "Malang Hotel"), Day 6 = 60 min to Juanda. Night 5 carries
-  status "owner-check" (blocker stays, no hotel FAQ on that tour) until the owner names the hotel.
-- Taman Safari 3D2N Day 1 "Breakfast at Accommodation" marked included before any package night (not answered).
+- (Resolved by the owner, PR #57, not live until merged) 6D5N night 5 = Whiz Prime Malang, Day 6 Juanda transfer
+  about 2 hours; Taman Safari Day 1 breakfast own expense. Publication blockers 1 -> 0 after merge.
 - Data contradictions (Madakaripura, Papuma, Tumpak Sewu start time, Bali Papuma 4D3N ferry) still need values.

@@ -99,10 +99,10 @@
     },
     {
       "night": 5,
-      "name": "Holiday Inn Express Surabaya Centerpoint, an IHG Hotel",
-      "area": "Surabaya",
-      "status": "owner-check",
-      "image": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/holiday-inn.jfif"
+      "name": "Whiz Prime Malang",
+      "area": "Malang City",
+      "status": "confirmed",
+      "image": "https://legacy.javavolcano-touroperator.com/assets/img/hotels/whiz-malang.jpg"
     }
   ],
   "gear": {
@@ -775,11 +775,11 @@
         {
           "type": "TravelAction",
           "name": "Transfer to Juanda Airport",
-          "description": "Pick up at your hotel lobby (planned 3 hours before your flight departure time) and transfer to Juanda Airport. This segment covers the direct road transfer to the airport for your departure connection.",
+          "description": "Pick up at your Malang hotel lobby (planned 3 hours before your flight departure time) and transfer by road to Juanda Airport, about 2 hours. This segment covers the direct road transfer to the airport for your departure connection.",
           "fromLocation": "Accommodation",
           "toLocation": "Surabaya Airport",
           "timeWindow": "09:00",
-          "durationMinutes": 60,
+          "durationMinutes": 120,
           "locationGeo": {
             "lat": -7.3798,
             "lng": 112.7869
@@ -940,6 +940,12 @@
       "derived": true,
       "question": "How much is the deposit on the 6 Day Ijen, Papuma Beach, Tumpak Sewu, Bromo & Malang City Discovery from Surabaya, and when is the balance due?",
       "answer": "For 2 guests at IDR 6,050,000 per person (IDR 12,100,000 in all), the deposit is IDR 2,420,000 when you book well ahead; a booking close to Day 1 can require a larger payment, as the deposit answer above explains. The balance is due no later than 5 days before Day 1 by card or QRIS, and 3 days before Day 1 by bank wire or Wise."
+    },
+    {
+      "id": "derived-hotel",
+      "derived": true,
+      "question": "Which hotels are booked on the 6 Day Ijen, Papuma Beach, Tumpak Sewu, Bromo & Malang City Discovery from Surabaya, and how are rooms shared?",
+      "answer": "Night 1: Riverside Homestay (Ijen Crater); Night 2: Doho Homestay (Papuma Beach); Night 3: Joglo Kecombrang Bromo (Mount Bromo); Night 4: Whiz Prime Malang (Malang City); Night 5: Whiz Prime Malang (Malang City). Each hotel named here is confirmed when you book. Rooms: Even-numbered groups: 1 room per 2 guests, king or twin. Odd-numbered groups: 1 room per 2 guests plus 1 extra bed in one room. A standard room holds 2 guests, plus the designated extra bed where one is added. Separate rooms or extra rooms can be requested subject to confirmation and supplement."
     }
   ],
   "destinationModules": [
@@ -1154,13 +1160,7 @@
     "availabilityResponseSla": "instant",
     "closuresRef": "4-operations-core/closure-and-plan-b/departure-closures.json"
   },
-  "publicationBlockers": [
-    {
-      "id": "HOTEL-EXAMPLE-VS-CONFIRMED",
-      "owner": "operations",
-      "field": "accommodationPlan"
-    }
-  ],
+  "publicationBlockers": [],
   "beforeYouGo": null,
   "pdpLayout": "v2",
   "pdpLayoutEnabled": true,
