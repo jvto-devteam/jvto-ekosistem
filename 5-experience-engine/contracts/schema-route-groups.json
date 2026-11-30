@@ -133,18 +133,16 @@
       "webAssembledTypes": { "sampledRoute": "/destinations", "types": ["BreadcrumbList", "WebSite"] }
     },
     "destinations/detail": {
-      "enforcement": "not-enforced-here",
-      "routeCount": 0,
-      "reason": "Web-owned. The manifest shows 0/5, and absence alone would not distinguish 'web assembles it' from 'the generator is unfinished' - ekosistem DOES hold destination-knowledge/*.content.json source for all five. T02 settled it from production markup: /destinations/mount-bromo serves a full graph jvto-web assembles (re-measured 2026-09-08: 8 nodes, ItemList, Report, SpecialAnnouncement, TouristAttraction, WebPage, WebSite, BreadcrumbList, Organization). Belongs to T04.",
-      "requiredTypes": [],
-      "optionalTypes": [],
-      "singletonTypes": [],
-      "forbiddenTypes": [],
-      "requiredIdFragments": [],
-      "webAssembledTypes": {
-        "sampledRoute": "/destinations/mount-bromo",
-        "types": ["BreadcrumbList", "ItemList", "LocalBusiness", "Organization", "Report", "SpecialAnnouncement", "TouristAttraction", "TravelAgency", "WebPage", "WebSite"]
-      }
+      "enforcement": "ekosistem-artifact",
+      "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
+      "routeCount": 5,
+      "requiredTypes": ["WebPage", "TouristAttraction", "TouristDestination", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": ["ItemList"],
+      "singletonTypes": ["WebPage", "TouristAttraction", "TouristDestination", "ItemList", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
+      "forbiddenTypes": ["WebSite", "BreadcrumbList"],
+      "requiredIdFragments": ["#webpage", "#attraction", "#destination", "#faq", "#organization"],
+      "note": "Owner decision OD-D 2026-11-30 (master plan Wave 2): built by scripts/generate-destination-schema.mjs from destination-knowledge/<slug>.content.json; web-owned (not-enforced-here, routeCount 0) until then. ItemList #tours-including is optional: a pillar no contract lists in destinationModules emits none. The PVMBG SpecialAnnouncement + Report stay runtime in jvto-web (daily data, no ekosistem deploy).",
+      "webAssembledTypes": { "sampledRoute": "/destinations/ijen-crater", "types": ["BreadcrumbList", "Report", "SpecialAnnouncement", "WebSite"] }
     },
     "tours": {
       "enforcement": "ekosistem-artifact",

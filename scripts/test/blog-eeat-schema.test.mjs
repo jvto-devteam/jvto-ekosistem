@@ -21,6 +21,7 @@ import { DOCTOR_ID, FOUNDER_ID, TERM_SE1658_ID, TERM_SE35_ID, resolveExpertEntit
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const ALLOWED_GLOBAL_REFS = new Set([FOUNDER_ID, DOCTOR_ID, TERM_SE35_ID, TERM_SE1658_ID]);
 const readJson = async (rel) => JSON.parse(await readFile(path.join(ROOT, rel), "utf8"));
+const CONTENT_REVIEWS = (await readJson("1-knowledge-and-evidence-core/people-and-crew/people.json")).contentReviews.entries;
 
 // 1. Alias resolution
 assert.equal(resolveExpertEntityId("Dr. Wiradhanu"), DOCTOR_ID);
@@ -53,13 +54,13 @@ for (const file of sourceFiles) {
   assert.deepEqual(article.author, { "@id": FOUNDER_ID }, `${source.route}: Article.author must be ${FOUNDER_ID}`);
   assert.match(String(article.lastReviewed ?? ""), /^\d{4}-\d{2}-\d{2}$/, `${source.route}: Article.lastReviewed must be YYYY-MM-DD`);
 
-  const tags = source.meta?.tags ?? [];
-  const medical = tags.includes("medical") || tags.includes("health-screening");
-  if (medical) {
-    assert.deepEqual(article.reviewedBy, { "@id": DOCTOR_ID }, `${source.route}: a health post must name the doctor as reviewer`);
-    assert.ok((article.about ?? []).some((a) => a["@id"] === DOCTOR_ID), `${source.route}: a health post is about the doctor's practice`);
+  // A reviewer only where people.json contentReviews records the doctor's review of this post (master plan Wave 2, G4).
+  const reviewedByDoctor = CONTENT_REVIEWS.some((e) => e.route === source.route && e.scope === "page" && e.reviewer === "dr-ahmad-irwandanu");
+  if (reviewedByDoctor) {
+    assert.deepEqual(article.reviewedBy, { "@id": DOCTOR_ID }, `${source.route}: a reviewed post must name the doctor as reviewer`);
+    assert.ok((article.about ?? []).some((a) => a["@id"] === DOCTOR_ID), `${source.route}: a reviewed health post is about the doctor's practice`);
   } else {
-    assert.equal(article.reviewedBy, undefined, `${source.route}: a post that is not about health must not claim a medical review`);
+    assert.equal(article.reviewedBy, undefined, `${source.route}: no contentReviews entry, so no reviewer`);
   }
 
   for (const ref of [...(article.about ?? []), ...(article.mentions ?? [])]) {

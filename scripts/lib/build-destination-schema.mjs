@@ -1,0 +1,195 @@
+// Destination pillar JSON-LD (master plan Wave 2, owner decision OD-D 2026-11-30: destination-detail
+// schema moves to ekosistem). Pure functions over the destination source, the destinations hub
+// detailCopy and the product contracts; no I/O here. The graph is the one jvto-web built in
+// src/lib/schemas/buildDestinationsSchemas.ts + destinations/[slug]/page.tsx until Wave 2, moved
+// node for node: WebPage, TouristAttraction (+ the authored schema_json @type and sameAs),
+// TouristDestination, ItemList #tours-including and FAQPage.
+//
+// Not here, by design:
+//  - WebSite and BreadcrumbList: jvto-web owns both on every page (schema-route-groups.json).
+//  - The PVMBG #status / #pvmbg-report nodes: they change daily from jvto-web's
+//    public/ops/volcanic-status.json and must not need an ekosistem deploy, so jvto-web adds them at
+//    runtime. They are the only runtime nodes on a destination page.
+
+export const SITE = "https://javavolcano-touroperator.com";
+export const DESTINATION_ROUTE_RE = /^\/destinations\/[^/]+$/;
+const DISPLAY_PAX = 2; // the tier shown as the tour price everywhere (jvto-web tourPrice.ts DEFAULT_DISPLAY_PAX)
+
+function text(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+/** Center of a [minLng, minLat, maxLng, maxLat] bbox, 4 decimals (the precision the page always used). */
+export function centerFromBbox(bbox) {
+  if (!Array.isArray(bbox) || bbox.length !== 4 || bbox.some((n) => typeof n !== "number")) return null;
+  const [minLng, minLat, maxLng, maxLat] = bbox;
+  return { lat: ((minLat + maxLat) / 2).toFixed(4), lng: ((minLng + maxLng) / 2).toFixed(4) };
+}
+
+/** Per-person price of the 2-traveller tier; paxMax 0 means open-ended. */
+export function displayPrice(tiers) {
+  if (!Array.isArray(tiers)) return null;
+  const tier = tiers.find((t) => DISPLAY_PAX >= t.paxMin && (t.paxMax === 0 || DISPLAY_PAX <= t.paxMax));
+  return tier ? tier.pricePerPerson : null;
+}
+
+/** Answer blocks that can render: id, question and answer all present (jvto-web usableAnswerBlocks). */
+export function usableAnswerBlocks(blocks) {
+  return (Array.isArray(blocks) ? blocks : []).filter((b) => text(b?.id) && text(b?.question) && text(b?.answer));
+}
+
+/**
+ * Tours that include a destination: contract destinationModules contains the pillar's pdpModule.id.
+ * Order = jvto-web toursByDestination.ts sortToursForDestination: fewest modules (closest route fit),
+ * then fewer days, then the cheaper 2-traveller price (no price sorts last), then slug.
+ */
+export function toursForModule(contracts, moduleId) {
+  if (!moduleId) return [];
+  const MAX = Number.MAX_SAFE_INTEGER;
+  return contracts
+    .filter((c) => Array.isArray(c.destinationModules) && c.destinationModules.includes(moduleId) && text(c.slug) && text(c.name))
+    .map((c) => ({
+      slug: c.slug,
+      name: c.name,
+      modules: c.destinationModules.length,
+      days: Number(c.duration?.days) || 0,
+      price: displayPrice(c.offers?.tiers) || MAX,
+    }))
+    .sort((a, b) => a.modules - b.modules || a.days - b.days || a.price - b.price || a.slug.localeCompare(b.slug));
+}
+
+function touristAttractionNode(slug, dest, place) {
+  const facts = dest.tourist_attraction_facts;
+  if (!text(facts?.name)) return null;
+  const url = `${SITE}/destinations/${slug}`;
+  const center = centerFromBbox(dest.route_bbox);
+  const locality = text(dest.hub_region);
+  const authoredType = dest.schema_json?.["@type"];
+  const node = {
+    "@type": typeof authoredType === "string" && authoredType && authoredType !== "TouristAttraction"
+      ? ["TouristAttraction", authoredType]
+      : "TouristAttraction",
+    "@id": `${url}#attraction`,
+    name: facts.name,
+    ...(Array.isArray(facts.alternate_name) && facts.alternate_name.length ? { alternateName: facts.alternate_name } : {}),
+    url,
+    ...(text(facts.description) ? { description: facts.description } : {}),
+    ...(center
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: center.lat,
+            longitude: center.lng,
+            ...(dest.altitude ? { elevation: `${dest.altitude} m` } : {}),
+          },
+        }
+      : {}),
+    ...(locality || place?.addressRegion || place?.addressCountry
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            ...(locality ? { addressLocality: locality } : {}),
+            ...(place?.addressRegion ? { addressRegion: place.addressRegion } : {}),
+            ...(place?.addressCountry ? { addressCountry: place.addressCountry } : {}),
+          },
+        }
+      : {}),
+    isAccessibleForFree: false,
+    ...(place?.containedInPlaceName ? { containedInPlace: { "@type": "AdministrativeArea", name: place.containedInPlaceName } } : {}),
+  };
+  if (Array.isArray(facts.additional_props) && facts.additional_props.length) {
+    node.additionalProperty = facts.additional_props.map((p) => ({
+      "@type": "PropertyValue",
+      name: p.name,
+      value: p.value,
+      ...(p.unit_text ? { unitText: p.unit_text } : {}),
+    }));
+  }
+  if (facts.estimated_cost) {
+    node.estimatedCost = {
+      "@type": "MonetaryAmount",
+      currency: facts.estimated_cost.currency,
+      value: facts.estimated_cost.value,
+      ...(facts.estimated_cost.name ? { name: facts.estimated_cost.name } : {}),
+    };
+  }
+  if (Array.isArray(facts.amenity_features)) {
+    node.amenityFeature = facts.amenity_features.map((f) => ({ "@type": "LocationFeatureSpecification", name: f.name, value: f.value }));
+  }
+  const sameAs = dest.schema_json?.sameAs;
+  if (Array.isArray(sameAs) && sameAs.length) node.sameAs = sameAs.filter((u) => typeof u === "string");
+  return node;
+}
+
+/**
+ * The pillar's graph for /destinations/<slug>, without Organization (the caller adds the lean
+ * reference), WebSite, BreadcrumbList and the runtime volcano-status nodes.
+ */
+export function buildDestinationGraphNodes({ slug, dest, detailCopy, contracts }) {
+  const url = `${SITE}/destinations/${slug}`;
+  const name = text(dest.name) || slug;
+  const blocks = usableAnswerBlocks(dest.answerBlocks);
+  const suffix = text(detailCopy?.titleSuffix);
+  const attraction = touristAttractionNode(slug, dest, detailCopy?.place);
+
+  const webPage = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: text(dest.meta_title_override) || (suffix ? `${name} ${suffix}` : name),
+    description: text(dest.meta_description_override) || text(dest.summary) || text(dest.highlight) || "",
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE}/#website` },
+    about: { "@id": `${url}#attraction` },
+    publisher: { "@id": `${SITE}/#organization` },
+    ...(text(dest.lastReviewed) ? { dateModified: dest.lastReviewed, lastReviewed: dest.lastReviewed } : {}),
+    ...(text(dest.travel_guide_link?.href).startsWith("/") ? { relatedLink: [`${SITE}${dest.travel_guide_link.href}`] } : {}),
+    ...(blocks.length
+      ? {
+          // The question text lives once, on the FAQPage Question; the element only anchors the passage.
+          hasPart: blocks.map((b) => ({ "@type": "WebPageElement", "@id": `${url}#${b.id}`, cssSelector: `#${b.id}` })),
+        }
+      : {}),
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+  };
+
+  const destination = attraction
+    ? {
+        "@type": "TouristDestination",
+        "@id": `${url}#destination`,
+        name: attraction.name,
+        // The description is the attraction's own; stated once there (schema-size-budget noise rule).
+        url,
+        includesAttraction: { "@id": `${url}#attraction` },
+      }
+    : null;
+
+  const tours = toursForModule(contracts, dest.pdpModule?.id);
+  const itemList = tours.length
+    ? {
+        "@type": "ItemList",
+        "@id": `${url}#tours-including`,
+        name: `JVTO Tours including ${name}`,
+        numberOfItems: tours.length,
+        itemListElement: tours.map((t, i) => {
+          const tourUrl = `${SITE}/${t.slug}`;
+          return { "@type": "ListItem", position: i + 1, item: { "@type": "TouristTrip", "@id": `${tourUrl}#tour`, name: t.name, url: tourUrl } };
+        }),
+      }
+    : null;
+
+  // The visible Q&A: the answer blocks when the pillar has them, else the legacy faqs array (both
+  // render on the page from the same array, so the FAQPage never states a question the page hides).
+  const qa = blocks.length
+    ? blocks.map((b) => ({ question: b.question, answer: b.answer }))
+    : (Array.isArray(dest.faqs) ? dest.faqs : []).filter((f) => text(f?.question) && text(f?.answer));
+  const faq = qa.length
+    ? {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: qa.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+      }
+    : null;
+
+  return [webPage, attraction, destination, itemList, faq].filter(Boolean);
+}

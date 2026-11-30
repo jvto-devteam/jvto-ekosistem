@@ -11,9 +11,11 @@ import { emitEntity, entityReference, loadExternalEntities, resolveEntity } from
 import { buildVerifyPageEvidence, loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
 import { buildGuideWebPageExtras } from "./lib/build-guide-schema.mjs";
 import { buildArticleEeatExtras } from "./lib/build-article-eeat-schema.mjs";
+import { loadContentReviews, pageReviewerId } from "./lib/content-reviews.mjs";
 import { buildOurStoryExtras } from "./lib/build-brand-schema.mjs";
 import { buildPoliceAuthorityNode, policeAuthorityReference } from "./lib/build-police-authority.mjs";
 import { generateTouristTripSchemaOutputs } from "./generate-tourist-trip-schema.mjs";
+import { generateDestinationSchemaOutputs } from "./generate-destination-schema.mjs";
 import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
 import { normalizeFaqForOutput } from "./lib/faq-items.mjs";
 import { resolveGeneratedAt } from "./lib/generated-at.mjs";
@@ -255,10 +257,10 @@ async function buildSchemaOutput(source) {
   }
 
   if (source.route === "/travel-guide/ijen-health-screening") {
-    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildGuideWebPageExtras(source, ledger));
+    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildGuideWebPageExtras(source, ledger, { reviewerId: pageReviewerId(loadContentReviews(ROOT), source.route) }));
   } else if ((source.domain === "blog" && source.slug !== "index") || source.domain === "travel-guide") {
     // travel-guide includes its index hub: a collection page, but the founder still authors it.
-    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildArticleEeatExtras(source, { ledger, orgNode }));
+    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildArticleEeatExtras(source, { ledger, orgNode, reviewerId: pageReviewerId(loadContentReviews(ROOT), source.route) }));
   }
 
   // Evidence documents a page talks about, cited in its own graph with the document's own hash. A slug the ledger
@@ -474,6 +476,7 @@ async function main() {
   );
 
   const pdpResult = await generateTouristTripSchemaOutputs({ archiveRoot: ROOT });
+  const destinationResult = await generateDestinationSchemaOutputs({ archiveRoot: ROOT });
 
   console.log(JSON.stringify({
     generatedAt: GENERATED_AT,
@@ -481,7 +484,8 @@ async function main() {
     websiteOutputCount: routeIndex.length,
     schemaOutputCount: routeIndex.length,
     feedRecordCount: feedRecords.length,
-    pdpSchemaOutputCount: pdpResult.written.length
+    pdpSchemaOutputCount: pdpResult.written.length,
+    destinationSchemaOutputCount: destinationResult.written.length
   }, null, 2));
 }
 

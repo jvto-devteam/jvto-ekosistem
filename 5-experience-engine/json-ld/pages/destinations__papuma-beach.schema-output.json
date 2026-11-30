@@ -1,0 +1,281 @@
+{
+  "schema_version": "jvto/output/json-ld-page/v1",
+  "output_type": "json_ld_page",
+  "generated_at": "2026-11-30T05:27:25.000Z",
+  "route": "/destinations/papuma-beach",
+  "domain": "destinations",
+  "slug": "papuma-beach",
+  "json_ld": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@id": "https://javavolcano-touroperator.com/#organization",
+        "@type": [
+          "Organization",
+          "TravelAgency",
+          "LocalBusiness"
+        ],
+        "name": "Java Volcano Tour Operator",
+        "url": "https://javavolcano-touroperator.com"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#webpage",
+        "url": "https://javavolcano-touroperator.com/destinations/papuma-beach",
+        "name": "Papuma Beach (Pantai Papuma) — 86m Cliff Views | JVTO",
+        "description": "Papuma Beach (Pantai Papuma) day trip: white sand cove below an 86m headland, added to your private Bromo or Ijen tour from Surabaya or Bali. Check dates today.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://javavolcano-touroperator.com/#website"
+        },
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#attraction"
+        },
+        "publisher": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "dateModified": "2026-07-15",
+        "lastReviewed": "2026-07-15",
+        "breadcrumb": {
+          "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#breadcrumb"
+        }
+      },
+      {
+        "@type": [
+          "TouristAttraction",
+          "Beach"
+        ],
+        "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#attraction",
+        "name": "Papuma Beach",
+        "alternateName": [
+          "Tanjung Papuma"
+        ],
+        "url": "https://javavolcano-touroperator.com/destinations/papuma-beach",
+        "description": "White-sand beach with dramatic coastal rock formations and a headland viewpoint in Jember, East Java. Relatively uncrowded. Included in extended Bali-origin itineraries.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "-8.4300",
+          "longitude": "113.5551",
+          "elevation": "5 m"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jember",
+          "addressRegion": "Jawa Timur",
+          "addressCountry": "ID"
+        },
+        "isAccessibleForFree": false,
+        "containedInPlace": {
+          "@type": "AdministrativeArea",
+          "name": "East Java, Indonesia"
+        },
+        "sameAs": [
+          "https://id.wikipedia.org/wiki/Pantai_Papuma"
+        ]
+      },
+      {
+        "@type": "TouristDestination",
+        "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#destination",
+        "name": "Papuma Beach",
+        "url": "https://javavolcano-touroperator.com/destinations/papuma-beach",
+        "includesAttraction": {
+          "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#attraction"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#tours-including",
+        "name": "JVTO Tours including Papuma Beach",
+        "numberOfItems": 5,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n#tour",
+              "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n#tour",
+              "name": "4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n#tour",
+              "name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n#tour",
+              "name": "5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "TouristTrip",
+              "@id": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n#tour",
+              "name": "6 Day Ijen, Papuma Beach, Tumpak Sewu, Bromo & Malang City Discovery from Surabaya",
+              "url": "https://javavolcano-touroperator.com/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What should I bring to Papuma Beach?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Swimwear and a light towel if you plan to swim. Comfortable walking shoes or sandals for the cape headland trail. Sunscreen and sunglasses — East Java's midday sun is strong. A light change of clothes is useful as the beach visit follows a full morning of travel. JVTO provides mineral water in the vehicle throughout the day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is Papuma Beach located?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Jember Regency, East Java, about 40 minutes from the city center."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is unique about Papuma Beach?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It’s one of the few places in Java where both sunrise and sunset are visible on the same coastline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does “Papuma” mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Short for “Pasir Putih Malikan,” meaning “White Sands of Malikan.”"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the best time to visit Papuma Beach?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "May–October during the dry season for calm sea, vivid skies, and safe road access."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What time is sunrise and sunset at Papuma?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sunrise 05:15–05:45 AM; sunset 17:15–17:45 PM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Papuma Beach suitable for swimming?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, the currents are strong and the seabed uneven — only wading near shore is advised."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What geological features define Papuma?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Volcanic cliffs, coral reefs, and offshore rock stacks formed by longshore erosion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What cultural rituals occur here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Larung Sesaji Laut Selatan — offerings to the sea spirits for protection and gratitude."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there walking trails at Papuma?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, short trails lead to Batu Narada and the eastern cape for sunrise and sunset views."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What animals can be seen at Papuma?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seabirds, small crabs, and sometimes sea turtles during nesting months."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What kind of accommodation is nearby?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Local cottages and small hotels within 1–2 km of the beach entrance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long should visitors stay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2–3 hours for the full experience or overnight for sunrise/sunset viewing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What’s the best photo spot at Papuma?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The eastern hill overlooking Nusa Barong island at dawn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What symbolizes Papuma in local culture?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Balance — where the sea, sun, and land meet in harmony."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "source_trace": {
+    "generated_at": "2026-11-30T05:27:25.000Z",
+    "source_files": [
+      "1-knowledge-and-evidence-core/destination-knowledge/papuma-beach.content.json",
+      "1-knowledge-and-evidence-core/destinations/index.source.json",
+      "2-product-and-commercial-core/tour-products/*.product-contract.json"
+    ],
+    "confidence": "verified",
+    "migration_note": "Destination pillar schema moved from jvto-web (buildDestinationsSchemas.ts + destinations/[slug]/page.tsx) to ekosistem, master plan Wave 2, owner decision OD-D 2026-11-30. jvto-web adds WebSite, BreadcrumbList and the runtime PVMBG status nodes through PageJsonLdCombined."
+  }
+}

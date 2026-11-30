@@ -48,12 +48,12 @@ export function buildGuideEvidence(source, ledger) {
   return { citation, associatedMedia: [...media.values()] };
 }
 
-export function buildGuideWebPageExtras(source, ledger) {
+export function buildGuideWebPageExtras(source, ledger, { reviewerId = null } = {}) {
   const { citation, associatedMedia } = buildGuideEvidence(source, ledger);
   return {
-    // The founder wrote the guide and the doctor reviewed it (meta.eeat in the source names both).
+    // The founder wrote the guide. The reviewer comes only from people.json contentReviews (content-reviews.mjs).
     author: { "@id": FOUNDER_ID },
-    reviewedBy: { "@id": DOCTOR_ID },
+    ...(reviewerId ? { reviewedBy: { "@id": reviewerId } } : {}),
     about: [{ "@id": DOCTOR_ID }],
     mentions: GUIDE_MENTIONS.map((id) => ({ "@id": id })),
     ...(source?.meta?.lastReviewed ? { lastReviewed: source.meta.lastReviewed } : {}),

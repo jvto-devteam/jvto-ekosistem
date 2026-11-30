@@ -337,6 +337,38 @@
     "claimBoundary": "License validity is evidenced. Do not assert private-practice marketing details and do not certify individual guest screening certificates. The screening requirement is set by the conservation authority (BBKSDA), not by JVTO or this doctor.",
     "countsAsCrew": false
   },
+  "contentReviews": {
+    "_comment": "Who reviewed which published text, when, and on what record. Every reviewedBy the site emits (JSON-LD) and every reviewer line it prints must match an entry here; no entry, no reviewer (master plan Wave 2, G4; scripts/test/content-reviews.test.mjs). scope page = the whole page; scope sections = only the listed sectionIds (answer-block ids) of that route.",
+    "entries": [
+      {
+        "id": "irwandanu-2026-11-19-ijen-health-screening",
+        "reviewer": "dr-ahmad-irwandanu",
+        "route": "/travel-guide/ijen-health-screening",
+        "scope": "page",
+        "sectionIds": [],
+        "reviewedAt": "2026-11-19",
+        "record": "Owner confirmation 2026-11-30 (master plan decision OD-F): Dr. Ahmad Irwandanu reviewed this page's text on 2026-11-19."
+      },
+      {
+        "id": "irwandanu-2026-11-19-packing-and-fitness",
+        "reviewer": "dr-ahmad-irwandanu",
+        "route": "/travel-guide/packing-and-fitness",
+        "scope": "page",
+        "sectionIds": [],
+        "reviewedAt": "2026-11-19",
+        "record": "Owner confirmation 2026-11-30 (master plan decision OD-F): Dr. Ahmad Irwandanu reviewed this page's text on 2026-11-19."
+      },
+      {
+        "id": "irwandanu-2026-11-19-ijen-pillar-health",
+        "reviewer": "dr-ahmad-irwandanu",
+        "route": "/destinations/ijen-crater",
+        "scope": "sections",
+        "sectionIds": ["health-certificate-mandatory", "health-screening-how", "gas-mask", "who-can-hike-age", "is-ijen-dangerous", "how-cold-what-to-bring"],
+        "reviewedAt": "2026-11-19",
+        "record": "Owner confirmation 2026-11-30 (master plan decision OD-F): Dr. Ahmad Irwandanu reviewed the six health-and-safety answers of the Ijen pillar on 2026-11-19."
+      }
+    ]
+  },
   "crew": {
     "total": 11,
     "guides": 7,

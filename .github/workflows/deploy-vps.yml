@@ -172,8 +172,10 @@ jobs:
           // 49 since 2026-11-26: the two 2026-06-11 Ijen blog posts were consolidated
           // into /travel-guide/ijen-health-screening and /destinations/ijen-crater
           // (decision consolidation-301-allowed; redirects in state/redirects-2026-11-26.json).
-          if (contentRoutes.length !== 49) {
-            throw new Error(`Expected 49 live-aligned CMS routes, got ${contentRoutes.length}`);
+          // 54 since 2026-11-30: the five /destinations/<slug> pillars carry an ekosistem schema
+          // output (owner decision OD-D, master plan Wave 2; scripts/generate-destination-schema.mjs).
+          if (contentRoutes.length !== 54) {
+            throw new Error(`Expected 54 live-aligned CMS routes, got ${contentRoutes.length}`);
           }
 
           const reviews = JSON.parse(
