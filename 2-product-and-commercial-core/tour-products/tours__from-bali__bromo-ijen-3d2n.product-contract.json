@@ -53,7 +53,7 @@
     "Private 4WD Jeep: For the Mount Bromo sunrise tour.",
     "JVTO Travel T-Shirt: One complimentary JVTO branded T-shirt per person on every confirmed booking. Available in sizes XXS–XXL. Groups of 10+ pax receive a custom-designed group T-shirt.",
     "Gas Mask: Volcanic-grade gas mask, owned and provided by JVTO for each guest on Ijen Crater routes at no extra charge. Worn at the crater rim, where H₂S/SO₂ gas drifts up from the crater floor.",
-    "Ferry Tickets: From Ketapang Harbour to Gilimanuk Harbour, Bali."
+    "Ferry Tickets: Gilimanuk Harbour (Bali) to Ketapang Harbour (Java) on Day 1, and Ketapang back to Gilimanuk on Day 3."
   ],
   "exclusions": [
     "International/Domestic Air Tickets: To and from your tour's starting and ending points.",
@@ -265,10 +265,10 @@
         {
           "type": "TravelAction",
           "name": "Long Journey to Bromo",
-          "description": "Arrive at Ketapang Port, Banyuwangi and continue the long overland transfer to the Bromo area. This is the extended road journey segment connecting the ferry arrival point to the Bromo accommodation area.",
+          "description": "Arrive at Ketapang Port, Banyuwangi, at about 12:00 local time, and continue the long overland transfer to the Bromo area. This is the extended road journey segment connecting the ferry arrival point to the Bromo accommodation area. The crossing takes about 1 hour, and East Java runs 1 hour behind Bali (WIB, UTC+7, against WITA, UTC+8), so you land at Ketapang at about the same clock time you left Gilimanuk.",
           "fromLocation": "Ketapang Harbour",
           "toLocation": "Transit Stop",
-          "timeWindow": "13:00",
+          "timeWindow": "12:00",
           "durationMinutes": 60
         },
         {
@@ -276,7 +276,7 @@
           "name": "Lunch Break (Own Expense)",
           "description": "Lunch (at your own expense) along the way. This is a short, practical meal stop during the drive, with time allocated to order food and take a brief rest before continuing the transfer.",
           "location": "Transit Stop",
-          "timeWindow": "14:00",
+          "timeWindow": "13:00",
           "durationMinutes": 30
         },
         {
@@ -285,7 +285,7 @@
           "description": "Continue the long overland journey from the rest stop toward the Bromo area, arriving in time for hotel check-in.",
           "fromLocation": "Transit Stop",
           "toLocation": "Bromo Hotel",
-          "timeWindow": "14:30",
+          "timeWindow": "13:30",
           "durationMinutes": 270,
           "locationImage": "https://javavolcano-touroperator.com/uploads/location_joglo_kecombrang.webp",
           "locationGeo": {
@@ -298,7 +298,7 @@
           "name": "Bromo Hotel Check-in",
           "description": "Estimated arrival in the Bromo area. Check in to your hotel and rest immediately. This step covers arrival at the accommodation and completing check-in so you can settle in after a full day of travel.",
           "location": "Bromo Hotel",
-          "timeWindow": "19:00",
+          "timeWindow": "18:00",
           "durationMinutes": 10,
           "locationImage": "https://javavolcano-touroperator.com/uploads/location_joglo_kecombrang.webp",
           "locationGeo": {
