@@ -210,7 +210,7 @@
       "status": "DONE",
       "verify": "As P1-IJEN-ANSWERS",
       "source": "state/PRIORITIES.md",
-      "statusNote": "DONE live 2026-11-27: Bromo 22 / Tumpak Sewu 18 question blocks; Indonesian /id/ pillars for all three with reciprocal hreflang (id-locale-now)."
+      "statusNote": "DONE live 2026-11-27: Bromo 22 / Tumpak Sewu 18 question blocks; Indonesian /id/ pillars for all three with reciprocal hreflang (id-locale-now). Source 2026-11-30, not yet live: Tumpak Sewu 20 EN / 20 ID blocks (where-to-stay added; the missing ID entrance-fees added). Indonesian overlays now 5 pillars (+Madakaripura, Papuma) + the ijen-health-screening guide + the 2 tour hubs, stamped and guarded by i18n-source-hash and i18n-locked-facts; live proof is Wave 4 step L4."
     },
     {
       "id": "P5-CWV",
@@ -738,6 +738,14 @@
       "date": "2026-11-30",
       "decision": "Bromo Tengger Semeru National Park tickets are booked online in advance through bromotenggersemeru.org; on a JVTO package JVTO books them (entrance tickets included). Stated in the existing Mount Bromo answer block tickets-park (EN and ID), not a new block, so the ticket question keeps one home.",
       "why": "Owner, 2026-11-30: \"setuju Bromo booking\"; online-booking requirement surfaced by AllTrails."
+    },
+    {
+      "id": "id-routes-outside-route-index",
+      "date": "2026-11-30",
+      "decision": "Indonesian /id/ routes (destinations, travel guides, tour hubs) stay OUT of 5-experience-engine/manifests/route-output-index.json. The overlay travels inside the English route's output (destinations: the source content.json; guides and hubs: page.i18n.id in the English website-output, written by render-web-content-sources.mjs buildIdPage). jvto-web owns the /id/ route families, their JSON-LD and their sitemap entries, as for the destination-detail-id family already.",
+      "why": "Putting /id/* in the index would move the exact deploy gate (deploy-vps.yml: 54 CMS routes), which is a workflow change needing owner approval; validate-schema checkRouteIndexSync would then demand an /id/ schema output per route; and travel-guide/sitemap.data.ts and verify-live-parity.mjs iterate the index and would misclassify /id entries. Revalidation needs no workflow edit: jvto-web fetches website-output with the jvto-ekosistem-content tag, which the revalidate endpoint clears (Wave 4 spec D1, D2).",
+      "evidence": "[terukur] render 2026-11-30: route-output-index carries 0 /id/ routes and the deploy-gate count stays 54; travel-guide__ijen-health-screening, tours__from-bali and tours__from-surabaya website-output carry page.i18n.id.",
+      "undo": "Add the /id/ routes to the index only together with an owner-approved change of the deploy-vps.yml route-count gate and an /id/ schema output per route."
     }
   ],
   "backlog": [
@@ -849,6 +857,18 @@
       "status": "open",
       "evidence": null,
       "next": "Ijen miner count (was \"200 to 300\"): needs a dated source (BBKSDA, the mining company or media) before a number returns to answerBlocks[miners]."
+    },
+    {
+      "id": "id-operating-fact-grid-labels",
+      "title": "ID labels for operating-fact grid",
+      "status": "open slot (Wave 4)",
+      "evidence": "The /id/travel-guide/ijen-health-screening page keeps the English ijen-incident-totals grid (dataRef, section why-the-screening-is-real--and-why-that-matters) in v1: the overlay carries no blocks, and the numbers are never typed into Indonesian prose. Needs Indonesian labels on the operating-facts projection, read by the renderer."
+    },
+    {
+      "id": "id-tours-shared-hub-faq",
+      "title": "ID copy for /tours shared hub FAQ",
+      "status": "open slot (Wave 4)",
+      "evidence": "The /tours hub FAQ and shared hub copy (hubFaqPairs, hubSharedCopy) that the from-bali and from-surabaya hubs print have no Indonesian overlay, so /id/tours/<hub> omits that block (G3: render nothing rather than English). Needs an i18n.id overlay on tours/index.source.json."
     }
   ]
 }

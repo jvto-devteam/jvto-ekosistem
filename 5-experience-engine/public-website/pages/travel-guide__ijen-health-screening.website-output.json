@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/public-website-page/v1",
   "output_type": "public_website_page",
-  "generated_at": "2026-11-30T22:08:56.000Z",
+  "generated_at": "2026-11-30T22:46:12.000Z",
   "route": "/travel-guide/ijen-health-screening",
   "domain": "travel-guide",
   "slug": "ijen-health-screening",
@@ -292,6 +292,210 @@
             "answer": "If personal data is collected during screening, it is handled in line with JVTO privacy commitments and provider/authority requirements. See /policy/privacy."
           }
         ]
+      }
+    },
+    "i18n": {
+      "id": {
+        "title": "Surat Keterangan Sehat Ijen — Pemeriksaan Nyata, Bukti Digital",
+        "summary": "Pemeriksaan kesehatan Ijen yang wajib: pemeriksaan nyata di hotel Anda, surat keterangan digital bertanda tangan BSrE, diperiksa di gerbang akses kawah.",
+        "answerFirst": "Setiap tamu memerlukan surat keterangan sehat dari dokter sebelum memasuki kawah Ijen (bibir kawah 2.386 m), sesuai SE.35/K2/BIDTEK.1/KSA/1/2024 dari BBKSDA. Pemeriksaan termasuk paket, dilakukan di hotel Anda pada malam sebelumnya: SpO2, tekanan darah, nadi, dan riwayat pernapasan, diperiksa dr. Ahmad Irwandanu (STR QN00001073380217; SIP dipublikasikan beserta hash SHA-256), bertanda tangan BSrE. Bila tidak lolos, hanya pendakian tamu itu yang dibatalkan.",
+        "navLabel": "Pemeriksaan Kesehatan Ijen",
+        "lastReviewed": "2026-08-04",
+        "seo": {
+          "title": "Surat Sehat Ijen — Izin BBKSDA & Pemeriksaan Kesehatan | JVTO",
+          "description": "Surat keterangan sehat Ijen wajib menurut BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024. JVTO mengatur pemeriksaan di hotel, cek tanda vital & surat keterangan bertanda tangan BSrE."
+        },
+        "content": {
+          "format": "structured",
+          "payload": {
+            "sections": [
+              {
+                "id": "what-the-access-rule-is-",
+                "title": "Apa Aturan Aksesnya",
+                "body_md": "BBKSDA Jawa Timur — instansi konservasi pemerintah yang bertanggung jawab atas Taman Wisata Alam Kawah Ijen — membuka kembali kawah pada 6 Januari 2024 dan memberlakukan syarat surat keterangan dokter untuk masuk. Surat edaran tersebut diberitakan sebagai Surat Edaran SE.35/K2/BIDTEK.1/KSA/1/2024 oleh [TIMES Indonesia](https://banyuwangi.times.co.id/news/wisata/aezom8mwy5/terapkan-syarat-mendaki-wajib-bawa-surat-keterangan-sehat-pengelola-twa-kawah-ijen-bakal-sediakan-klinik), yang mengutip kepala pos TWA Kawah Ijen tentang syarat itu; [Kompas](https://surabaya.kompas.com/read/2024/01/05/135127978/kawah-ijen-kembali-dibuka-pengunjung-wajib-bawa-surat-sehat-dan-punya) memberitakan syarat pembukaan kembali yang sama, termasuk \"wajib menunjukan surat keterangan sehat dari dokter\". Kami belum memiliki salinan surat edaran itu, sehingga, berbeda dengan semua dokumen lain di situs ini, surat edaran tersebut dikutip dari pemberitaan pers dan tidak dipublikasikan di sini beserta SHA-256-nya — kami lebih memilih mengatakan hal itu daripada menyiratkan bahwa kami memiliki berkas yang tidak kami miliki. Surat edaran berikutnya pada September 2024, SE.1658/K2/BIDTEK.1/KSA/9/2024, adalah catatan pembukaan kembali kawah: surat itu merujuk protokol kesehatan yang sudah diterapkan, bukan menyatakannya ulang; surat edaran ini kami publikasikan beserta hash-nya.\n\n**Surat keterangan sehat wajib dimiliki setiap tamu sebelum memasuki kawah Ijen.** Syarat itu sendiri tidak diragukan — syarat ini diberitakan oleh beberapa media nasional dan ditegakkan di gerbang. JVTO mengoordinasikan alur pemeriksaan kesehatan wajib berdasarkan aturan ini.\n\nSyarat surat keterangan ini bersifat regulasi, ditetapkan oleh BBKSDA Jawa Timur. Syarat ini tidak dipaksakan secara sepihak oleh JVTO — BBKSDA menetapkan aturannya; JVTO mengoordinasikan alurnya agar setiap tamu di zona kawah dapat memenuhinya. Di gerbang akses kawah, petugas pos memeriksa surat keterangan tersebut. Tanpa surat keterangan sehat yang sah, tidak ada akses ke zona kawah.\n\nAnda dapat memeriksa syarat ini sendiri di portal pemesanan Kementerian Kehutanan, [Kementerian Kehutanan, Ayo ke Taman Nasional: TWA Kawah Ijen](https://ayoketamannasional.kehutanan.go.id/en/taman-wisata-alam/kawah-ijen), yang menyatakan: \"Visitors are required to bring and show a valid health certificate.\"\n\n---",
+                "claimIds": [
+                  "C4",
+                  "OPS-SCREENING"
+                ]
+              },
+              {
+                "id": "why-the-screening-is-real--and-why-that-matters",
+                "title": "Mengapa Pemeriksaan Langsung Itu Penting",
+                "body_md": "Pendakian Kawah Ijen benar-benar berat, dan ada orang yang meninggal di jalur ini. Dari tujuh kematian yang diberitakan di pendakian ini antara 2015 dan 2024, lima karena sebab medis dan dua karena terjatuh, masing-masing bertanggal dan bersumber:\n\n- **1 September 2015**: seorang pengunjung asal Swiss berusia 68 tahun mengeluh sesak napas di tengah pendakian dan meninggal dalam perjalanan ke rumah sakit ([Antara Jatim, 2015](https://jatim.antaranews.com/berita/163634/turis-asal-swiss-tewas-usai-mendaki-gunung-ijen)).\n- **9 Oktober 2015**: seorang pengunjung asal Bogor berusia 49 tahun ambruk karena sesak napas saat mendaki ([detikNews, 2015](https://news.detik.com/berita-jawa-timur/d-3040438/lagi-wisatawan-asal-bogor-meninggal-saat-mendaki-gunung-ijen)).\n- **20 April 2019**: seorang pemandu wisata Indonesia berusia 38 tahun panik di tengah gas belerang yang pekat dan terjatuh ([Kompas, 2019](https://www.kompas.id/artikel/pemandu-wisata-tewas-terjatuh-di-kawah-ijen)).\n- **30 Desember 2023**: seorang pengunjung asal Jakarta berusia 64 tahun meninggal saat mendaki; kepala pos menyebut penyebabnya kelelahan dan kehabisan oksigen ([detikJatim, 2023](https://www.detik.com/jatim/wisata/d-7116796/wisatawan-asal-jakarta-meninggal-usai-daki-kawah-ijen-banyuwangi)).\n- **15 Februari 2024**: seorang pengunjung asal Polandia berusia 53 tahun ditemukan meninggal di jalur; BKSDA menyebut penyebabnya kelelahan dan kondisi medis yang sudah ada ([detikJatim, 2024](https://www.detik.com/jatim/berita/d-7196561/bule-polandia-meninggal-saat-mendaki-ke-kawah-ijen); [kumparan, 2024](https://kumparan.com/kumparannews/turis-asal-polandia-tewas-saat-mendaki-kawah-ijen-diduga-kelelahan-22B6m8T4WRj)).\n- **20 April 2024**: seorang pengunjung asal Tiongkok berusia 31 tahun terjatuh dari titik pandang matahari terbit saat berfoto ([Tempo, 2024](https://www.tempo.co/arsip/tersandung-rok-sendiri-wisatawan-asal-cina-tewas-terjatuh-di-jurang-blok-sunrise-kawah-i)).\n- **20 November 2024**: seorang pengunjung asal Amerika Serikat berusia 57 tahun ambruk di dekat Pondok Bunder saat pendakian; hasil pemeriksaan mencatat serangan jantung ([detikJatim, 2024](https://www.detik.com/jatim/wisata/d-7648039/wn-amerika-meninggal-saat-mendaki-kawah-ijen-banyuwangi)).\n\nDaftar ini adalah yang dapat dikutip sumbernya; belum tentu mencakup setiap insiden. Jalurnya curam, terpapar gas, dengan pilihan evakuasi yang terbatas, dan kebugaran fisik benar-benar berpengaruh.\n\nItulah sebabnya BBKSDA Jawa Timur, sejak Januari 2024, mewajibkan surat keterangan sehat dari dokter bagi setiap pengunjung Kawah Ijen — agar orang yang sedang tidak sehat atau memiliki kondisi seperti asma atau penyakit jantung tidak dinyatakan lolos untuk memaksakan pendakian ([TIMES Indonesia, 2024](https://banyuwangi.times.co.id/news/peristiwa/e1oqyrujmv/pengunjung-kawah-ijen-wajib-bawa-surat-keterangan-sehat); [Liputan6, 2024](https://www.liputan6.com/surabaya/read/5510716/terkuak-pemalsu-surat-sehat-ke-kawah-ijen-adalah-mantan-pegawai-puskesmas-kabat-banyuwangi)).\n\nNamun surat keterangan hanya melindungi siapa pun bila pemeriksaan di baliknya nyata. Dalam beberapa minggu setelah aturan itu berlaku, pihak berwenang menemukan surat sehat palsu yang beredar: BBKSDA dan petugas loket tiket TWA Ijen menandai dua surat keterangan palsu, dan Dinas Kesehatan (Dinkes) Banyuwangi memastikan tanda tangan dokternya tidak asli. Pemalsuan itu ditelusuri ke seorang mantan pegawai Puskesmas Kabat, yang memindai tanda tangan dokter ke surat keterangan berkop klinik tersebut; Dinas Kesehatan menanggapinya dengan surat edaran yang melarang penerbitan surat keterangan apa pun tanpa pemeriksaan medis yang sebenarnya ([Liputan6, 2024](https://www.liputan6.com/surabaya/read/5510716/terkuak-pemalsu-surat-sehat-ke-kawah-ijen-adalah-mantan-pegawai-puskesmas-kabat-banyuwangi); [Kabar Banyuwangi, 2024](https://kabarbanyuwangi.co.id/suket-sehat-diduga-abalabal-beredar-digunakan-wisatawan-masuk-ke-twa-ijen); [BWI24JAM, 2024](https://bwi24jam.co.id/temukan-dugaan-pemalsuan-sks-untuk-mendaki-kawah-ijen-dinkes-banyuwangi-beri-peringatan)).\n\nKarena surat keterangan palsu pernah beredar, pertanyaan yang perlu diajukan kepada operator mana pun adalah siapa yang memeriksa Anda. Pada itinerary Ijen JVTO, pemeriksaan dilakukan langsung oleh tim dr. Ahmad Irwandanu — dokter yang namanya disebut dan STR serta SIP-nya dipublikasikan di bawah — dan surat keterangannya dibubuhi tanda tangan elektronik BSrE (Balai Sertifikasi Elektronik / BSSN), standar sertifikasi elektronik nasional Indonesia yang sah secara hukum menurut UU ITE, sehingga dapat ditelusuri ke dokter yang menerbitkannya dan tidak bisa dibeli begitu saja seperti formulir kosong. JVTO tidak membuat klaim apa pun tentang apa yang diverifikasi atau tidak diverifikasi oleh gerbang tiket Ijen. Pemeriksaan sudah termasuk paket dan dilakukan di hotel Anda sebelum keberangkatan: tanpa surat keterangan sehat yang sah, tidak ada akses ke kawah.\n\n**Sumber**\n\n- Antara Jatim (2015) — kematian pengunjung asal Swiss setelah mendaki Gunung Ijen: https://jatim.antaranews.com/berita/163634/turis-asal-swiss-tewas-usai-mendaki-gunung-ijen\n- detikNews (2015) — kematian pengunjung saat mendaki Gunung Ijen: https://news.detik.com/berita-jawa-timur/d-3040438/lagi-wisatawan-asal-bogor-meninggal-saat-mendaki-gunung-ijen\n- detikJatim (2023) — kematian pengunjung setelah mendaki Kawah Ijen: https://www.detik.com/jatim/wisata/d-7116796/wisatawan-asal-jakarta-meninggal-usai-daki-kawah-ijen-banyuwangi\n- Kompas (2019) — pemandu wisata tewas terjatuh di Kawah Ijen: https://www.kompas.id/artikel/pemandu-wisata-tewas-terjatuh-di-kawah-ijen\n- detikJatim (2024) — kematian pengunjung asal Polandia saat mendaki Kawah Ijen: https://www.detik.com/jatim/berita/d-7196561/bule-polandia-meninggal-saat-mendaki-ke-kawah-ijen\n- Tempo (2024) — pengunjung terjatuh di blok sunrise Kawah Ijen: https://www.tempo.co/arsip/tersandung-rok-sendiri-wisatawan-asal-cina-tewas-terjatuh-di-jurang-blok-sunrise-kawah-i\n- detikJatim (2024) — kematian pengunjung asal Amerika Serikat saat mendaki Kawah Ijen: https://www.detik.com/jatim/wisata/d-7648039/wn-amerika-meninggal-saat-mendaki-kawah-ijen-banyuwangi\n- kumparan (2024) — kematian pengunjung saat mendaki Kawah Ijen: https://kumparan.com/kumparannews/turis-asal-polandia-tewas-saat-mendaki-kawah-ijen-diduga-kelelahan-22B6m8T4WRj\n- TIMES Indonesia (2024) — pengunjung Kawah Ijen wajib membawa surat keterangan sehat: https://banyuwangi.times.co.id/news/peristiwa/e1oqyrujmv/pengunjung-kawah-ijen-wajib-bawa-surat-keterangan-sehat\n- Portal Kabar Banyuwangi (2024) — surat keterangan sehat palsu dipakai untuk masuk TWA Ijen: https://kabarbanyuwangi.co.id/suket-sehat-diduga-abalabal-beredar-digunakan-wisatawan-masuk-ke-twa-ijen\n- Liputan6 (2024) — pemalsu surat sehat Ijen ternyata mantan pegawai Puskesmas Kabat: https://www.liputan6.com/surabaya/read/5510716/terkuak-pemalsu-surat-sehat-ke-kawah-ijen-adalah-mantan-pegawai-puskesmas-kabat-banyuwangi\n- BWI24JAM (2024) — peringatan Dinkes Banyuwangi setelah dugaan pemalsuan surat keterangan: https://bwi24jam.co.id/temukan-dugaan-pemalsuan-sks-untuk-mendaki-kawah-ijen-dinkes-banyuwangi-beri-peringatan\n\n---",
+                "claimIds": [
+                  "OPS-SCREENING",
+                  "C4"
+                ],
+                "blocks": [
+                  {
+                    "type": "grid",
+                    "dataRef": "ijen-incident-totals",
+                    "items": [
+                      {
+                        "key": "Deaths on the Kawah Ijen trail reported in the press, 2015 to 2024",
+                        "value": "7 reported; 5 confirmed by reading the article"
+                      },
+                      {
+                        "key": "Cause given in the press reports",
+                        "value": "5 medical collapse (5 confirmed); 2 fall (0 confirmed)"
+                      },
+                      {
+                        "key": "Forged health certificates found at the Kawah Ijen ticket counter, 2024",
+                        "value": "2"
+                      },
+                      {
+                        "key": "Register last checked",
+                        "value": "2026-10-03. Not claimed to be exhaustive — this is what can be cited."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "what-the-screening-checks",
+                "title": "Apa yang Diperiksa",
+                "body_md": "Pemeriksaan kesehatan dilakukan oleh tenaga medis berlisensi. Tanda vital yang diukur meliputi:\n\n- SpO2 (saturasi oksigen darah)\n- Tekanan darah\n- Denyut jantung\n- Riwayat pernapasan\n\nHasilnya dicatat secara digital pada surat keterangan bertanda tangan BSrE. Tanda tangan elektronik BSrE (Balai Sertifikasi Elektronik / BSSN) — tanda tangan elektronik yang sah secara hukum menurut UU ITE, dapat ditelusuri ke SIP dokter — membuat surat keterangan dapat dipertanggungjawabkan dan setiap perubahan padanya terlihat, sebagai pengaman terhadap salinan kertas yang dipalsukan atau dibuat sendiri. Surat keterangan yang sah diperiksa di gerbang akses kawah.\n\n---",
+                "claimIds": [
+                  "OPS-SCREENING"
+                ]
+              },
+              {
+                "id": "the-process--how-jvto-coordinates-it",
+                "title": "Prosesnya — Cara JVTO Mengoordinasikannya",
+                "body_md": "Untuk setiap tamu di rute kawah Ijen, JVTO mengatur urutan wajib berikut melalui **Ijen Digital Health Security System** (https://health.mountijen.com):\n\n1. **Dokter pemeriksa datang ke hotel Anda** pada malam sebelum pendakian Ijen — di wilayah Bondowoso atau Banyuwangi. Bila Anda mengatur akomodasi sendiri di luar hotel paket kami, pemeriksaan dilakukan di kantor JVTO.\n2. **Tanda vital diperiksa** di akomodasi Anda. Tidak perlu pergi ke klinik.\n3. **Surat keterangan digital bertanda tangan BSrE diterbitkan** untuk tamu yang lolos.\n4. **Di titik awal pendakian Paltuding**, petugas pos BBKSDA memeriksa surat keterangan sebelum mengizinkan akses ke zona kawah.\n\nSeluruh sesi berlangsung di hotel Anda sebelum keberangkatan, bukan di jalur. JVTO memasukkannya ke jadwal malam agar tidak mengganggu keberangkatan tengah malam untuk menyaksikan api biru.\n\n### Tempat pemeriksaan dilakukan\n\nPemeriksaan dilakukan di tempat Anda sudah menginap, pada malam sebelum pendakian — dokter berlisensi datang ke hotel, sehingga tidak perlu ke klinik:\n\n| Properti | Lokasi | Pengaturan |\n|---|---|---|\n| **Baratha Hotel** | Bondowoso | Properti mitra — dokter datang ke hotel |\n| **Riverside Homestay** | Bondowoso | Properti mitra — dokter datang ke hotel |\n| **Hotel Anda sendiri** | Tempat Anda menginap | Sesi keliling oleh dr. Irwandanu pada malam sebelum keberangkatan |\n\n---",
+                "claimIds": [
+                  "OPS-SCREENING"
+                ]
+              },
+              {
+                "id": "the-doctor--verifiable-credentials",
+                "title": "Dokternya — Kredensial yang Dapat Diverifikasi",
+                "body_md": "Koordinasi pemeriksaan kesehatan di JVTO menggunakan tenaga medis berlisensi. Dokter penanggung jawabnya adalah **dr. Ahmad Irwandanu**, dokter umum yang setiap izinnya dapat diperiksa:\n\n- **STR** `QN00001073380217` tercantum \"Tervalidasi\" di [registri SDMK SatuSehat Kemenkes](https://satusehat.kemkes.go.id/sdmk/nakes/QN00001073380217) (diperiksa 6 Oktober 2026), dengan status pendidikan berkelanjutan (SKP) \"Tercukupi\". Halaman registri tidak mencantumkan tanggal akhir STR; dokumen SIP di bawah menyatakan STR tersebut sampai 6 Januari 2031.\n- **SIP 503.446/664/DRU/4/430.9.13/2026**, diterbitkan 6 Januari 2026 oleh Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu (DPMPTSP) Bondowoso untuk praktik mandirinya di Pujer, Bondowoso. Dokumen ini ditandatangani secara elektronik dengan sertifikat BSrE dan kami publikasikan sebagai [PDF ber-hash](/screening/SIP_DOKTER_AHMAD_IRWANDANU_2026.pdf) (SHA-256 `82f2535b87066fef23cf3012ed3bc1cb18c124e03045ab544067e51d78ac80aa`). Halaman registri tidak mencantumkan SIP ini; dokumennya memuat kode QR untuk memeriksa keasliannya.\n- **SIP 503.446/658-1268/DRU/4/430.9.13/2025**, diterbitkan 11 Desember 2025 dan sah sampai 13 Januari 2031, untuk praktik di RS Bhayangkara Bondowoso — tercantum di halaman registri SDMK SatuSehat yang sama.\n\nSesi pemeriksaan itu sendiri berlangsung di hotel tempat Anda menginap, bukan di salah satu alamat praktik tersebut.\n\nPemeriksaan dilakukan oleh penyedia berkredensial dengan izin aktif yang diterbitkan pemerintah — bukan formalitas atau sertifikasi mandiri oleh JVTO.\n\n---\n\n[Registri KKI](https://www.kki.go.id/cekdokter/form)",
+                "claimIds": [
+                  "OPS-SCREENING",
+                  "OPS-VERIFY"
+                ]
+              },
+              {
+                "id": "what-happens-if-you-are-not-cleared-to-hike",
+                "title": "Bila Anda Tidak Dinyatakan Lolos untuk Mendaki",
+                "body_md": "Bila petugas pemeriksa atau tim JVTO menyarankan agar Anda tidak mencoba pendakian Ijen, keputusan itu diikuti. Pendakian dibatalkan untuk orang tersebut, bukan untuk rombongan. Alternatifnya antara lain menunggu di base camp atau di area titik pandang yang aman di Paltuding. Pemeriksaan sudah termasuk dalam paket, dan biayanya tidak dikembalikan bila seorang tamu tidak lolos. Anggota rombongan lainnya tetap melanjutkan. Hasilnya mengikuti aturan akses BBKSDA dan penilaian dokter: JVTO tidak memiliki mekanisme untuk mengesampingkan keduanya.\n\nHasil ini melindungi tamu yang bersangkutan dan tamu lain di jalur. Pemeriksaan ini bukan penghalang pariwisata — ini adalah pengecekan yang mencegah seorang tamu dengan kondisi yang tidak terdeteksi dikirim ke lingkungan berat dengan gas belerang, medan curam, dan pilihan evakuasi yang terbatas.\n\n---",
+                "claimIds": [
+                  "OPS-SCREENING"
+                ]
+              },
+              {
+                "id": "screening-does-not-guarantee-a-safe-hike",
+                "title": "Pemeriksaan Tidak Menjamin Pendakian yang Aman",
+                "body_md": "Pemeriksaan kesehatan untuk surat keterangan sehat adalah penilaian sebelum pendakian, bukan jaminan. Kondisi di gunung tetap dapat berubah setelah pemeriksaan selesai. JVTO tetap dapat membatalkan pendakian setelah pemeriksaan bila gas vulkanik, cuaca, atau penutupan oleh BBKSDA membuat rute tidak aman. Surat keterangan adalah syarat wajib untuk akses — surat itu tidak menghilangkan risiko operasional di lingkungan gunung api aktif. Surat itu menyasar risiko kebugaran; terjatuh, navigasi, dan transportasi adalah kategori risiko lain, karena itulah JVTO juga menyediakan pemandu berlisensi, pengemudi profesional dengan kendaraan bersertifikat, dan pengawasan rute. Surat keterangan sehat adalah satu lapisan dari sistem keselamatan berlapis.\n\nTamu dengan kondisi jantung, paru, atau sirkulasi disarankan berkonsultasi dengan dokter mereka sendiri sebelum memesan, di samping pemeriksaan wajib sebelum pendakian.\n\n---",
+                "claimIds": [
+                  "OPS-SCREENING",
+                  "OPS-CONDITIONS"
+                ]
+              },
+              {
+                "id": "screening-photos",
+                "title": "Foto Pemeriksaan",
+                "body_md": "Bukti proses pemeriksaan yang sebenarnya, dilakukan di hotel tamu dan, untuk tamu dengan akomodasi sendiri, di kantor JVTO.",
+                "gallery": {
+                  "items": [
+                    {
+                      "src": "/screening/ijen-screening-hotel-01.jpeg",
+                      "caption": "Pemeriksaan tekanan darah di lobi hotel"
+                    },
+                    {
+                      "src": "/screening/ijen-screening-hotel-02.jpg",
+                      "caption": "Tanda vital dicatat di meja hotel sebelum pendakian malam"
+                    },
+                    {
+                      "src": "/screening/ijen-screening-hotel-03.jpg",
+                      "caption": "Pembacaan oksimeter nadi (SpO2) oleh dr. Ahmad Irwandanu di Baratha Hotel, Bondowoso"
+                    },
+                    {
+                      "src": "/screening/ijen-screening-hotel-04.jpg",
+                      "caption": "Auskultasi dada oleh dr. Ahmad Irwandanu di Baratha Hotel, Bondowoso"
+                    },
+                    {
+                      "src": "/screening/ijen-screening-hotel-05.jpg",
+                      "caption": "Persiapan peralatan: oksimeter nadi, manset tekanan darah, dan stetoskop sebelum pemeriksaan di Baratha Hotel, Bondowoso"
+                    },
+                    {
+                      "src": "/screening/ijen-screening-hotel-06.jpg",
+                      "caption": "Auskultasi dada tamu kedua oleh dr. Ahmad Irwandanu di Baratha Hotel, Bondowoso"
+                    },
+                    {
+                      "src": "/screening/jvto-office-screening-1.JPG",
+                      "caption": "Pemeriksaan tekanan darah di kantor JVTO (tamu dengan akomodasi sendiri)"
+                    },
+                    {
+                      "src": "/screening/jvto-office-screening-2.jpg",
+                      "caption": "Pemeriksaan saturasi oksigen di kantor JVTO (tamu dengan akomodasi sendiri)"
+                    },
+                    {
+                      "src": "/screening/print-surat-sehat-preview-2026.png",
+                      "caption": "Contoh cetakan surat sehat (keterangan lolos pemeriksaan kesehatan)"
+                    },
+                    {
+                      "src": "/screening/bbksda/bbksda-ticket-terms-screenshot.jpeg",
+                      "caption": "Ketentuan tiket BBKSDA — syarat surat keterangan sehat"
+                    }
+                  ]
+                },
+                "claimIds": [
+                  "OPS-SCREENING"
+                ]
+              },
+              {
+                "id": "reference-values-the-screening-doctor-reads-against",
+                "title": "Nilai acuan yang dipakai dokter pemeriksa",
+                "body_md": "Setiap tamu JVTO di paket Ijen diperiksa oleh dr. Ahmad Irwandanu berdasarkan SOP pemeriksaan IHS-SOP-001 (versi 0.3), yang telah ia konfirmasi. SOP ini mencatat empat pengukuran dan membaca masing-masing bersama kondisi pengukuran, nilai dasar tamu itu sendiri, kondisi lain, dan gejala apa pun. Rentangnya berasal dari pedoman yang telah dipublikasikan: pedoman penyakit ketinggian akut Wilderness Medical Society 2024, pernyataan klinis BTS 2022 tentang penyakit pernapasan, panduan oksimeter nadi dari FDA, American Heart Association, dan pedoman hipertensi ESC 2024. Penilaian akhir selalu ada pada dokter.\n\n| Pengukuran | Rentang dasar | Ukur ulang | Temuan prioritas | Langkah dokter |\n|---|---|---|---|---|\n| SpO2 (nilai dasar di dataran rendah) | ≥95% dan stabil | 92–94% terkonfirmasi | ≤91% menetap atau disertai gejala | Ulangi pembacaan; tinjauan klinis untuk nilai rendah atau gejala |\n| Tekanan darah saat istirahat | <140/<90 tanpa gejala | 140–179 atau 90–109 | ≥180 atau ≥110 setelah pengulangan; >180/120 disertai gejala | Ulangi pengukuran dan ikuti penilaian klinis sesuai AHA dan ESC |\n| Nadi setelah pemulihan | 50–100; 40–49 dapat sesuai dengan nilai dasar atlet | 101–119 menetap atau irama meragukan | >120 menetap, <40 di luar nilai dasar atlet, atau aritmia disertai gejala | Ulangi setelah pemulihan dan teruskan temuan ke dokter |\n| Riwayat dan gejala pernapasan | Tidak ada gejala aktif | Kontrol asma meragukan, infeksi baru, atau eksaserbasi | Mengi aktif, sesak napas saat istirahat, nyeri dada, sianosis, kebingungan, atau ataksia | Penilaian dokter dan tindakan sesuai tingkat keparahan |\n\nCara setiap pembacaan dilakukan:\n\n- Sebelum perjalanan, di tempat di bawah 1.500 m, dokter mencatat ketinggian, gejala, obat-obatan, dan status kondisi apa pun.\n- Tamu duduk tenang setidaknya 5 menit; pengukuran tidak dilakukan tepat setelah berjalan, merokok, minum kafein, atau aktivitas berat.\n- SpO2 dibaca dengan sinyal stabil dan tangan hangat; tekanan darah diukur dengan manset berukuran tepat; nadi dan keteraturannya dicatat.\n- Bila suatu nilai berbeda dari gambaran klinis, pembacaan diulang di jari lain atau dengan perangkat terverifikasi, dan setiap hasil disimpan.\n- Riwayat pernapasan mencakup asma dan seberapa baik asma itu terkontrol, PPOK atau penyakit paru lain, hipertensi pulmonal, sleep apnea, penggunaan oksigen atau CPAP, eksaserbasi atau infeksi baru-baru ini, riwayat edema paru di ketinggian atau penyakit ketinggian yang serius, dan obat resep.\n\nDicatat sebagai temuan klinis prioritas, berapa pun nilai yang terukur: nyeri atau rasa tertekan di dada, sesak napas saat istirahat, sianosis, tidak mampu mengucapkan kalimat utuh, mengi berat; pingsan atau hampir pingsan, kebingungan, penurunan kesadaran, kejang, defisit neurologis atau ataksia; serta tekanan darah di atas 180/120 mmHg disertai gejala kardiovaskular atau neurologis akut.\n\nTata kelola klinis: dokter mengonfirmasi ambang batas, meninjau hasil yang berada di batas dan hasil prioritas, menetapkan rujukan, dan memimpin audit insiden; diagnosis dan keputusan klinis ada pada dokter. Setiap pembacaan, pengulangan, gejala, keputusan, lokasi, ketinggian, dan waktu disimpan dalam jejak audit. SOP ini ditinjau setidaknya setiap 12 bulan, setelah insiden, setelah perubahan aturan taman, atau bila data validasi baru tersedia.\n\n---",
+                "claimIds": [
+                  "OPS-SCREENING"
+                ]
+              },
+              {
+                "id": "what-you-should-do-before-the-trip",
+                "title": "Yang perlu Anda lakukan sebelum perjalanan",
+                "body_md": "- Sampaikan kondisi kardiovaskular atau pernapasan yang sudah ada di formulir permintaan pemesanan (inquiry) Anda.\n- Bawa dokumen medis dari negara asal Anda yang relevan dengan ketinggian atau kondisi pernapasan.\n- Tidur yang cukup sebelum sesi pemeriksaan.\n- Hindari alkohol pada malam sebelumnya — alkohol dapat membuat tekanan darah terbaca lebih tinggi.\n\n---",
+                "claimIds": [
+                  "OPS-SCREENING"
+                ]
+              },
+              {
+                "id": "related-destination",
+                "title": "Destinasi Terkait",
+                "body_md": "[Kawah Ijen →](/destinations/ijen-crater)"
+              }
+            ]
+          }
+        },
+        "faq": {
+          "key": "travel-guide-ijen-health-screening",
+          "payload": {
+            "items": [
+              {
+                "question": "Apakah pemeriksaan kesehatan Ijen wajib?",
+                "answer": "Pemeriksaan kesehatan sebelum pendakian sudah termasuk paket Anda dan wajib bagi setiap tamu sebelum memasuki kawah Ijen (BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024). Pemeriksaan dilakukan di hotel Anda pada malam sebelum pendakian."
+              },
+              {
+                "question": "Apa saja yang biasanya diperiksa?",
+                "answer": "Dokter mengukur tekanan darah, saturasi oksigen (SpO2), dan nadi, serta mencatat riwayat pernapasan, lalu membaca masing-masing sesuai rentang dalam SOP pemeriksaan (IHS-SOP-001, versi 0.3) yang telah dikonfirmasi dr. Ahmad Irwandanu."
+              },
+              {
+                "question": "Apa yang terjadi bila seseorang tidak lolos?",
+                "answer": "Bila seorang tamu tidak dinyatakan lolos, komponen yang terdampak mungkin tidak dijalankan untuk orang tersebut. Penanganan kebijakannya mengikuti /policy/booking-payment-cancellation."
+              },
+              {
+                "question": "Apakah pemeriksaan menjamin tidak akan terjadi apa-apa?",
+                "answer": "Tidak. Pemeriksaan mengurangi risiko, tetapi kondisi tetap bergantung pada keputusan otoritas setempat, cuaca/jarak pandang, dan penilaian keselamatan di lokasi."
+              },
+              {
+                "question": "Bagaimana data terkait pemeriksaan ditangani?",
+                "answer": "Bila data pribadi dikumpulkan selama pemeriksaan, data tersebut ditangani sesuai komitmen privasi JVTO serta ketentuan penyedia/otoritas. Lihat /policy/privacy."
+              }
+            ]
+          }
+        }
       }
     }
   },
