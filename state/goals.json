@@ -746,6 +746,30 @@
       "why": "Putting /id/* in the index would move the exact deploy gate (deploy-vps.yml: 54 CMS routes), which is a workflow change needing owner approval; validate-schema checkRouteIndexSync would then demand an /id/ schema output per route; and travel-guide/sitemap.data.ts and verify-live-parity.mjs iterate the index and would misclassify /id entries. Revalidation needs no workflow edit: jvto-web fetches website-output with the jvto-ekosistem-content tag, which the revalidate endpoint clears (Wave 4 spec D1, D2).",
       "evidence": "[terukur] render 2026-11-30: route-output-index carries 0 /id/ routes and the deploy-gate count stays 54; travel-guide__ijen-health-screening, tours__from-bali and tours__from-surabaya website-output carry page.i18n.id.",
       "undo": "Add the /id/ routes to the index only together with an owner-approved change of the deploy-vps.yml route-count gate and an /id/ schema output per route."
+    },
+    {
+      "id": "ferry-bali-to-java-same-clock-time",
+      "date": "2026-12-01",
+      "decision": "From Bali the ferry runs Gilimanuk (Bali) to Ketapang (Java). The crossing takes about 1 hour and Java (WIB) is 1 hour behind Bali (WITA), so guests land at Ketapang at about the same clock time they left Gilimanuk (10:00 out, about 10:00 in). Inclusions of the 3 one-way Bali tours now read Gilimanuk to Ketapang (they said Ketapang to Gilimanuk); bromo-ijen-3d2n (round trip) names both legs. Ketapang arrival steps moved to the departure clock time: 14:15 to 14:00 on the three one-way tours; bromo-ijen-3d2n Day 1 from Ketapang onward moved 1 hour earlier (Bromo check-in estimate 19:00 to 18:00). Java-to-Bali legs (10:00 WIB out, 12:00 WITA in) were already right.",
+      "why": "Owner, 2026-12-01: \"ferry dari bali ke jawa dengan pelabuhan yang sama... dari bali nyebrang jam 10.00 kemudian tiba di pelabuhan Ketapang juga jam 10.00\".",
+      "evidence": "[terukur] 4 from-bali product contracts and the regenerated google-things-to-do feed; 0 remaining 'Ketapang Harbour to Gilimanuk' inclusions on Bali-start tours.",
+      "undo": "Revert the inclusions and timeWindow values in the 4 from-bali contracts and regenerate the feed."
+    },
+    {
+      "id": "papuma-coordinates-and-geology",
+      "date": "2026-12-01",
+      "decision": "Papuma coordinates are -8.43, 113.5536 (was -8.4725, 113.4562, about 10 km west, offshore). The rock-formations answer block names the rock: calcareous sandstone and breccia of the Miocene Sukamade Formation (the pillar- and frog-shaped stacks) and reef limestone of the Puger Formation.",
+      "why": "Owner, 2026-12-01, asked for Papuma rock type and coordinates. Three sources agree: the UPN \"Veteran\" Yogyakarta geodiversity paper (8°25'48\" S, 113°33'13\" E), the TomTom geotag index node papuma (-8.4297, 113.553) and JVTO's own route_geojson track (starts -8.42445, 113.56028).",
+      "evidence": "Sugeng, Teknik Geologi UPN \"Veteran\" Yogyakarta, 'Keanekaragaman (Geodiversity) Bentang Alam Pantai Papuma, Jember, Jawa Timur', http://eprints.upnyk.ac.id/12324/3/KEANEKARAGAMAN.pdf; 2-product-and-commercial-core/routes-and-itineraries/tomtom-geotag-index.json.",
+      "undo": "Restore the old geo values in papuma-beach.content.json, location-index.json, route-map-bundle.json and the 5 Papuma contracts."
+    },
+    {
+      "id": "plan-b-replacement-stops",
+      "date": "2026-12-01",
+      "decision": "closure-plan-b-rules.json carries alternatives per destination. Ijen (owner-approved): Kalipait Waterfall, Kawah Wurung, Baluran National Park; these are printed in llms.txt. Papuma (Watu Ulo, Payangan, Bukit Domba) and Bromo (King Kong Hill/Seruni, Penanjakan, Coban Pelangi, Madakaripura) are candidates with ownerApproved false and stay internal until the owner confirms the crew runs them.",
+      "why": "Owner, 2026-12-01: \"Plan B AllTrails gunakan POI (Kalipait, Kawah Wurung, Baluran)... juga hal yang sama poi disekitar Papuma beserta di Bromo\".",
+      "evidence": "AllTrails MCP 2026-12-01 (trail ids in the file); Baluran and Madakaripura geo from tomtom-geotag-index.json; Kalipait and Kawah Wurung geo null (no source yet; Kawah Wurung is not on AllTrails).",
+      "undo": "Remove the alternatives key and the llms.txt line in render-llms-txt.mjs."
     }
   ],
   "backlog": [
@@ -869,6 +893,12 @@
       "title": "ID copy for /tours shared hub FAQ",
       "status": "open slot (Wave 4)",
       "evidence": "The /tours hub FAQ and shared hub copy (hubFaqPairs, hubSharedCopy) that the from-bali and from-surabaya hubs print have no Indonesian overlay, so /id/tours/<hub> omits that block (G3: render nothing rather than English). Needs an i18n.id overlay on tours/index.source.json."
+    },
+    {
+      "id": "plan-b-geo-kalipait-kawah-wurung",
+      "title": "Coordinates for Plan B stops Kalipait Waterfall and Kawah Wurung",
+      "status": "open slot",
+      "evidence": "closure-plan-b-rules.json alternatives dest:ijen: geo null for kalipait and kawah-wurung (AllTrails gives no point; Kawah Wurung is not on AllTrails). Fill from a JVTO crew visit pin or a map pin the owner supplies."
     }
   ]
 }

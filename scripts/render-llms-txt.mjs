@@ -480,6 +480,12 @@ async function main() {
   (planB.planBSteps ?? []).forEach((step, index) => lines.push(`- **Plan B step ${index + 1}**: ${step}`));
   if (planB.restrictionBoundary) lines.push(`- **Boundary**: ${planB.restrictionBoundary}`);
   if ((planB.watchedConditions ?? []).length) lines.push(`- **Conditions watched**: ${planB.watchedConditions.join("; ")}.`);
+  // Replacement stops the owner approved (closure-plan-b-rules.json alternatives); candidates stay internal.
+  for (const [dest, group] of Object.entries(planB.alternatives ?? {})) {
+    if (dest.startsWith("_") || group?.ownerApproved !== true || !(group.pois ?? []).length) continue;
+    const names = group.pois.map((p) => p.name).join(", ");
+    lines.push(`- **Plan B replacement stops near ${dest.replace(/^dest:/, "")}**: ${names}.`);
+  }
   for (const rule of creditRules.rules ?? []) {
     const schedule = (rule.refundSchedule ?? [])
       .map((row) => `${row.condition}: ${row.cashRefundPercent}% cash refund of the cancelled traveller's confirmed price`)
