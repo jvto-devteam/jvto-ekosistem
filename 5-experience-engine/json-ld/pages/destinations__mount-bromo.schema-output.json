@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-12-01T23:51:39.000Z",
+  "generated_at": "2026-12-02T00:21:15.000Z",
   "route": "/destinations/mount-bromo",
   "domain": "destinations",
   "slug": "mount-bromo",
@@ -153,6 +153,9 @@
         ],
         "breadcrumb": {
           "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#breadcrumb"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp#image"
         }
       },
       {
@@ -237,7 +240,7 @@
         ],
         "image": [
           {
-            "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-exploration.webp#image"
+            "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp#image"
           },
           {
             "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-orange-jeep-crater-and-batok.webp#image"
@@ -620,9 +623,9 @@
       },
       {
         "@type": "ImageObject",
-        "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-exploration.webp#image",
-        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-exploration.webp",
-        "url": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-exploration.webp",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp",
         "caption": "A JVTO group waves from three 4WD Jeeps on the Sea of Sand, with Mount Batok behind and the Bromo crater rim on the left.",
         "creator": {
           "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person"
@@ -632,9 +635,9 @@
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
         "uploadDate": "2025-07-05",
-        "width": 1200,
-        "height": 900,
-        "sha256": "eab099b343bc9ccae36ee5e0db7e4b0f282a1a03d171b2a952129aeda4a075e9",
+        "width": 1600,
+        "height": 1200,
+        "sha256": "95e2227d8fa60e4332730989a1c949c13cbaf8861a02d1a36308ffd821312761",
         "about": {
           "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#attraction"
         }
@@ -768,7 +771,7 @@
     ]
   },
   "source_trace": {
-    "generated_at": "2026-12-01T23:51:39.000Z",
+    "generated_at": "2026-12-02T00:21:15.000Z",
     "source_files": [
       "1-knowledge-and-evidence-core/destination-knowledge/mount-bromo.content.json",
       "1-knowledge-and-evidence-core/destinations/index.source.json",
