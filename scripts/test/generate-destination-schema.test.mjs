@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildDestinationGraphNodes, centerFromBbox, displayPrice, toursForModule } from "../lib/build-destination-schema.mjs";
+import { buildDestinationGraphNodes, centerFromBbox, displayPrice, galleryImageNodes, toursForModule } from "../lib/build-destination-schema.mjs";
 import { generateDestinationSchemaOutputs } from "../generate-destination-schema.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
@@ -112,6 +112,33 @@ for (const slug of slugs) {
     assert.equal(routes.filter((r) => r.startsWith("/destinations/")).length, 5);
   } finally {
     await rm(dir, { recursive: true, force: true });
+  }
+}
+
+// Field photos (decision guest-trip-photos-consented, 2026-12-02): every gallery photo is an ImageObject whose
+// creator is the crew #person; a photo missing src, caption or creator is not emitted; the hero, when it is a
+// gallery photo, is the page's primaryImageOfPage.
+{
+  const SITE = "https://javavolcano-touroperator.com";
+  const nodes = galleryImageNodes([
+    { src: "/images/destinations/x.webp", caption: "A guest on the crater rim.", creator: "gufron", credit: "Photo: Gufron, JVTO guide", uploadDate: "2025-08-02", width: 1200, height: 900 },
+    { src: "/images/destinations/y.webp", caption: "No creator" },
+  ], `${SITE}/destinations/ijen-crater#attraction`);
+  assert.equal(nodes.length, 1);
+  assert.equal(nodes[0].creator["@id"], `${SITE}/why-jvto/our-team/gufron#person`);
+  assert.equal(nodes[0].contentUrl, `${SITE}/images/destinations/x.webp`);
+  assert.equal(nodes[0].creditText, "Photo: Gufron, JVTO guide");
+  for (const slug of ["ijen-crater", "mount-bromo", "tumpak-sewu-waterfall", "papuma-beach"]) {
+    const dest = JSON.parse(readFileSync(path.join(ROOT, `${DK}/${slug}.content.json`), "utf8"));
+    const roster = new Set(JSON.parse(readFileSync(path.join(ROOT, "1-knowledge-and-evidence-core/people-and-crew/people.json"), "utf8")).crew.roster.map((c) => c.code));
+    assert.ok(dest.gallery.length > 0, `${slug}: has field photos`);
+    for (const p of dest.gallery) {
+      assert.ok(roster.has(p.creator), `${slug}: ${p.src} creator ${p.creator} is a published crew member`);
+      assert.match(p.credit, /^Photo: /, `${slug}: ${p.src} has a visible credit`);
+      assert.match(p.sha256, /^[0-9a-f]{64}$/, `${slug}: ${p.src} records its sha256`);
+    }
+    const graph = buildDestinationGraphNodes({ slug, dest, detailCopy: null, contracts: [] });
+    assert.equal(graph.filter((n) => n["@type"] === "ImageObject").length, dest.gallery.length, `${slug}: one ImageObject per photo`);
   }
 }
 

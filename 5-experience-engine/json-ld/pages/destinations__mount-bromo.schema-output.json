@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-30T22:46:12.000Z",
+  "generated_at": "2026-12-02T00:21:15.000Z",
   "route": "/destinations/mount-bromo",
   "domain": "destinations",
   "slug": "mount-bromo",
@@ -153,6 +153,9 @@
         ],
         "breadcrumb": {
           "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#breadcrumb"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp#image"
         }
       },
       {
@@ -234,6 +237,29 @@
         "sameAs": [
           "https://en.wikipedia.org/wiki/Mount_Bromo",
           "https://www.wikidata.org/wiki/Q219032"
+        ],
+        "image": [
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp#image"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-orange-jeep-crater-and-batok.webp#image"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-viewpoint-above-caldera.webp#image"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-guests-below-mount-batok.webp#image"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-sand-sea-private-group-tour.webp#image"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-caldera-wall-mist.webp#image"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-milky-way-night-sky.webp#image"
+          }
         ]
       },
       {
@@ -594,11 +620,158 @@
             }
           }
         ]
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-fleet-caldera-hero.webp",
+        "caption": "A JVTO group waves from three 4WD Jeeps on the Sea of Sand, with Mount Batok behind and the Bromo crater rim on the left.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person"
+        },
+        "creditText": "Photo: Kiki, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-07-05",
+        "width": 1600,
+        "height": 1200,
+        "sha256": "95e2227d8fa60e4332730989a1c949c13cbaf8861a02d1a36308ffd821312761",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#attraction"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-orange-jeep-crater-and-batok.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/bromo-orange-jeep-crater-and-batok.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/bromo-orange-jeep-crater-and-batok.webp",
+        "caption": "A guest on the roof of an orange Jeep, with the smoking Bromo crater on the left and Mount Batok on the right.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/fredi#person"
+        },
+        "creditText": "Photo: Fredi, JVTO driver",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-12-15",
+        "width": 1200,
+        "height": 900,
+        "sha256": "1cda442a12d28e3504985327db864909fe76b89d5d3637e4fa99f93665af8548",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#attraction"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-viewpoint-above-caldera.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/bromo-viewpoint-above-caldera.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/bromo-viewpoint-above-caldera.webp",
+        "caption": "Two guests at a viewpoint above the Tengger caldera, with Mount Batok and the Sea of Sand under the clouds.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person"
+        },
+        "creditText": "Photo: Gufron, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-07-05",
+        "width": 1200,
+        "height": 900,
+        "sha256": "b872cc52ef55f38668fa8927ac669638df0b06168c9ceb0153a6447d83c9538c",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#attraction"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-guests-below-mount-batok.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/bromo-guests-below-mount-batok.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/bromo-guests-below-mount-batok.webp",
+        "caption": "Five guests pose on a Jeep below the ridged slopes of Mount Batok.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/taufik#person"
+        },
+        "creditText": "Photo: Taufik, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-07-05",
+        "width": 1200,
+        "height": 900,
+        "sha256": "84913e9f4df4f77a86564de5d630867d8fd6f6636dd94db85f2ab3d78ff086e2",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#attraction"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-sand-sea-private-group-tour.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/bromo-sand-sea-private-group-tour.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/bromo-sand-sea-private-group-tour.webp",
+        "caption": "A large group with their Jeeps on the Sea of Sand, below the Tengger caldera wall.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person"
+        },
+        "creditText": "Photo: Gufron, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-07-13",
+        "width": 1200,
+        "height": 900,
+        "sha256": "c4f435fd9dfde988e6e5c99f7d01f7c3694eb1f3413b4bcfee053a749ac5bf7a",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#attraction"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-caldera-wall-mist.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-caldera-wall-mist.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/bromo-jeep-caldera-wall-mist.webp",
+        "caption": "Four guests on an orange Jeep in the caldera, with the eroded caldera wall in mist behind them.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person"
+        },
+        "creditText": "Photo: Kiki, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-07-16",
+        "width": 1200,
+        "height": 900,
+        "sha256": "eb76d51e159be4d48647211b6ec40b78338d13223d4be7f6f32cf72dd516aba7",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#attraction"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/bromo-milky-way-night-sky.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/bromo-milky-way-night-sky.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/bromo-milky-way-night-sky.webp",
+        "caption": "Five guests watch the Milky Way on a clear night during a Bromo tour.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/anjas#person"
+        },
+        "creditText": "Photo: Anjas, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-07-05",
+        "width": 1200,
+        "height": 900,
+        "sha256": "eec12d7e10b247a5216d5e75d69eb1eb9e35647c798f21c9f536d522a5883970",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#attraction"
+        }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-11-30T22:46:12.000Z",
+    "generated_at": "2026-12-02T00:21:15.000Z",
     "source_files": [
       "1-knowledge-and-evidence-core/destination-knowledge/mount-bromo.content.json",
       "1-knowledge-and-evidence-core/destinations/index.source.json",

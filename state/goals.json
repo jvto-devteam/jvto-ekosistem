@@ -162,7 +162,8 @@
         "G8",
         "G9"
       ],
-      "status": "todo",
+      "status": "in_progress",
+      "statusNote": "2026-12-02: 16 crew field photos with creator = #person on Ijen (4), Bromo (7), Tumpak Sewu (4), Papuma (1); Ijen og:image/hero replaced by a 2025 crater-rim photo. Crew field passage (observations.json) still open.",
       "verify": "Visible in DOM, creator = #person",
       "source": "state/PRIORITIES.md"
     },
@@ -224,6 +225,14 @@
     }
   ],
   "decisions": [
+    {
+      "id": "guest-trip-photos-consented",
+      "date": "2026-12-02",
+      "decision": "Trip photos from the crew photo group ('JVTO BEST PICT') may be published with guests' faces visible: guests have agreed (owner, 2026-12-02). Each published photo is credited to the crew member who shared it in the group (uploader = photographer, owner 2026-12-02), as a roster code that resolves to /why-jvto/our-team/<code>#person. Files are served from jvto-web public/images/destinations/; captions, credit, upload date and sha256 live in each pillar's gallery[] in destination-knowledge/<slug>.content.json, and the destination graph states each photo as an ImageObject with that creator.",
+      "why": "Owner answer 2026-12-02 to the consent and photographer questions raised while mapping the jvto-image-pipeline Drive folder. The pipeline's own captions were rewritten from the pixels because several were wrong (a 'Goa Tetes' frame shows Tumpak Sewu; the 'white sand' Papuma frame is a clifftop viewpoint).",
+      "evidence": "[terukur] 16 WebP files hash-identical to the pipeline's data/processing-report.json output_sha256; uploader per source read from the group chat export; Bromo and Papuma heroes re-exported 1600x1200 from the 4000x3000 / 4032x3024 originals.",
+      "undo": "Empty the gallery[] arrays and restore the previous hero_image_url / featured_image values; delete the files from jvto-web public/images/destinations/."
+    },
     {
       "id": "reviews-section-kept-as-live",
       "date": "2026-10-14",
