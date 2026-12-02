@@ -1,4 +1,4 @@
-const BOOKING_OVERVIEW_BASE = "https://new-backoffice.javavolcano-touroperator.com/booking-overview/api";
+const BOOKING_OVERVIEW_BASE = "https://backoffice.jvto.me/booking-overview/api";
 const CUSTOMER_PORTAL_DETAIL_BASE = "https://legacy.javavolcano-touroperator.com/bookings/details";
 
 export async function fetchBookingOverviewMonth(month, { fetchImpl = fetch } = {}) {

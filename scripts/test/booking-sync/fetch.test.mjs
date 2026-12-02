@@ -20,7 +20,7 @@ function fakeResponse({ ok = true, status = 200, statusText = "OK", headers = {}
   const result = await fetchBookingOverviewMonth("2026-08", { fetchImpl });
   assert.equal(
     capturedUrl,
-    "https://new-backoffice.javavolcano-touroperator.com/booking-overview/api?json=true&filter_type=month&month=2026-08"
+    "https://backoffice.jvto.me/booking-overview/api?json=true&filter_type=month&month=2026-08"
   );
   assert.deepEqual(result.records, [{ booking_id: 1 }]);
   assert.equal(result.headers, "content-type: application/json");
