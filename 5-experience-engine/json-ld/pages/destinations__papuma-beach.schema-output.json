@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-12-01T07:02:47.000Z",
+  "generated_at": "2026-12-01T23:51:39.000Z",
   "route": "/destinations/papuma-beach",
   "domain": "destinations",
   "slug": "papuma-beach",
@@ -171,6 +171,11 @@
         },
         "sameAs": [
           "https://id.wikipedia.org/wiki/Pantai_Papuma"
+        ],
+        "image": [
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/papuma-sea-stack-clifftop-viewpoint.webp#image"
+          }
         ]
       },
       {
@@ -397,11 +402,32 @@
             }
           }
         ]
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/papuma-sea-stack-clifftop-viewpoint.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/papuma-sea-stack-clifftop-viewpoint.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/papuma-sea-stack-clifftop-viewpoint.webp",
+        "caption": "Two guests at a clifftop viewpoint above a sea stack and the surf at Papuma.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person"
+        },
+        "creditText": "Photo: Gufron, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-12-27",
+        "width": 1200,
+        "height": 900,
+        "sha256": "65d70abfcedfa3972fc9158cdbf2ff245fe051c5746d32afbb07cb2105c7b897",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#attraction"
+        }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-12-01T07:02:47.000Z",
+    "generated_at": "2026-12-01T23:51:39.000Z",
     "source_files": [
       "1-knowledge-and-evidence-core/destination-knowledge/papuma-beach.content.json",
       "1-knowledge-and-evidence-core/destinations/index.source.json",

@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-11-30T22:46:12.000Z",
+  "generated_at": "2026-12-01T23:51:39.000Z",
   "route": "/destinations/tumpak-sewu-waterfall",
   "domain": "destinations",
   "slug": "tumpak-sewu-waterfall",
@@ -143,6 +143,9 @@
         ],
         "breadcrumb": {
           "@id": "https://javavolcano-touroperator.com/destinations/tumpak-sewu-waterfall#breadcrumb"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-semi-circle-canyon-view.webp#image"
         }
       },
       {
@@ -202,6 +205,20 @@
         "sameAs": [
           "https://en.wikipedia.org/wiki/Tumpak_Sewu",
           "https://www.wikidata.org/wiki/Q9084862"
+        ],
+        "image": [
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-semi-circle-canyon-view.webp#image"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-curtain-from-canyon-floor.webp#image"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-canyon-floor-guests.webp#image"
+          },
+          {
+            "@id": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-guest-before-the-falls.webp#image"
+          }
         ]
       },
       {
@@ -456,11 +473,95 @@
             }
           }
         ]
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-semi-circle-canyon-view.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-semi-circle-canyon-view.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-semi-circle-canyon-view.webp",
+        "caption": "Two guests on a rock at the foot of the Tumpak Sewu curtain of falls.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/gufron#person"
+        },
+        "creditText": "Photo: Gufron, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2026-01-15",
+        "width": 1200,
+        "height": 900,
+        "sha256": "5c2c4ff6480ef7f68066c3992166ea78ac0803bde4ede53ddaf65a6cd16309fd",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/tumpak-sewu-waterfall#attraction"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-curtain-from-canyon-floor.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-curtain-from-canyon-floor.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-curtain-from-canyon-floor.webp",
+        "caption": "Two guests, small against the misty Tumpak Sewu curtain, seen from the canyon floor.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person"
+        },
+        "creditText": "Photo: Kiki, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-12-09",
+        "width": 1200,
+        "height": 900,
+        "sha256": "007dc84f5a35533d01819a925dac33bd29f4bd5a0a18bc951a2948b74f9877e3",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/tumpak-sewu-waterfall#attraction"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-canyon-floor-guests.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-canyon-floor-guests.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-canyon-floor-guests.webp",
+        "caption": "Two guests at the railing in front of the Tumpak Sewu falls.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person"
+        },
+        "creditText": "Photo: Kiki, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-12-09",
+        "width": 1200,
+        "height": 900,
+        "sha256": "937463c90a7626192fb1cc18a1ecdb345a9705c5e469d239b11d7d9513dc880c",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/tumpak-sewu-waterfall#attraction"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-guest-before-the-falls.webp#image",
+        "contentUrl": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-guest-before-the-falls.webp",
+        "url": "https://javavolcano-touroperator.com/images/destinations/tumpak-sewu-guest-before-the-falls.webp",
+        "caption": "A guest in front of the Tumpak Sewu curtain of falls.",
+        "creator": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/kiki#person"
+        },
+        "creditText": "Photo: Kiki, JVTO guide",
+        "copyrightHolder": {
+          "@id": "https://javavolcano-touroperator.com/#organization"
+        },
+        "uploadDate": "2025-12-09",
+        "width": 1200,
+        "height": 900,
+        "sha256": "d7721442c358df6a62dfa80462c82abaa5a6a5c2b263bc2d6ca353b9fc839dba",
+        "about": {
+          "@id": "https://javavolcano-touroperator.com/destinations/tumpak-sewu-waterfall#attraction"
+        }
       }
     ]
   },
   "source_trace": {
-    "generated_at": "2026-11-30T22:46:12.000Z",
+    "generated_at": "2026-12-01T23:51:39.000Z",
     "source_files": [
       "1-knowledge-and-evidence-core/destination-knowledge/tumpak-sewu-waterfall.content.json",
       "1-knowledge-and-evidence-core/destinations/index.source.json",
