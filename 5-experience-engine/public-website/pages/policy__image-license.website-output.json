@@ -1,0 +1,55 @@
+{
+  "schema_version": "jvto/output/public-website-page/v1",
+  "output_type": "public_website_page",
+  "generated_at": "2026-12-02T00:28:49.000Z",
+  "route": "/policy/image-license",
+  "domain": "policy",
+  "slug": "image-license",
+  "status": "published",
+  "seo": {
+    "title": "Image Licence",
+    "description": "Who took the field photos on the JVTO website, who holds the rights, what you may do without asking, and how to request a licence.",
+    "canonicalRoute": "/policy/image-license",
+    "schemaTypes": [
+      "WebPage"
+    ]
+  },
+  "page": {
+    "title": "JVTO Image Licence",
+    "summary": "The terms for using the crew field photos published on the JVTO website.",
+    "answerFirst": "JVTO's field photos on this website are taken by JVTO guides and drivers on real trips, and each photo names its photographer. PT Java Volcano Rendezvous holds the rights and reserves them all. Linking to a page is always fine; any other use needs written permission, which you can request through the JVTO contact page.",
+    "owner": "legal",
+    "lastReviewed": "2026-12-02",
+    "navLabel": "Image Licence",
+    "navOrder": 5,
+    "content": {
+      "format": "markdown",
+      "payload": {
+        "frontmatter": {
+          "route": "/policy/image-license",
+          "title": "JVTO Image Licence",
+          "browserTitle": "Image Licence",
+          "section": "policy",
+          "status": "published",
+          "owner": "legal",
+          "lastReviewed": "2026-12-02",
+          "schemaTypes": [
+            "WebPage"
+          ]
+        },
+        "body_md": "\nVersion 1 of this image licence took effect on 2 December 2026.\n\n---\n\n## 1. What This Covers\n\nThis licence covers the field photos on javavolcano-touroperator.com that carry a photo credit in the form \"Photo: [name], JVTO guide\" or \"Photo: [name], JVTO driver\". They were taken by JVTO crew during real tours and shared in the crew's photo group.\n\n---\n\n## 2. Who Holds the Rights\n\nPT Java Volcano Rendezvous holds the rights to these photos. The crew member named in the credit is the photographer and is always credited. All rights are reserved.\n\n---\n\n## 3. What You May Do Without Asking\n\n- Link to any page of this website that shows a photo.\n- Share the page link on social media or in messages.\n\nDo not download, re-upload, crop, edit or sell a photo, and do not use one in advertising, without written permission.\n\n---\n\n## 4. How to Request a Licence\n\nUse the [JVTO contact page](/contact) and give the page or file address of the photo, where you want to use it, and for how long. JVTO replies in writing; a licence exists only once JVTO has confirmed it in writing.\n\n---\n\n## 5. People in the Photos\n\nGuests shown in these photos agreed to their trip photos being published. Anyone who appears in a photo can ask for it to be removed through the [JVTO contact page](/contact).\n\n---\n\n## 6. What This Licence Does Not Cover\n\n- Government and authority documents shown as evidence (for example BBKSDA Jawa Timur circulars and PVMBG reports) belong to the bodies that issued them and are reproduced for verification only.\n- Photos attached to guest reviews belong to the reviewers and the review platforms.\n- Logos and marks of other organisations belong to those organisations.\n"
+      }
+    },
+    "faq": null
+  },
+  "render_contract": {
+    "consumer": "jvto-web",
+    "route_level_payload": true,
+    "website_should_not_resolve_raw_sources": true
+  },
+  "source_trace": {
+    "generated_at": "2026-12-02T03:00:00.000Z",
+    "source_files": [],
+    "migration_note": "Written 2026-12-02 (owner: 'setuju, siapkan halaman lisensi gambar') as the license / acquireLicensePage target for the destination field photos. Text awaits the owner's approval before merge."
+  }
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": "jvto/output/knowledge-feed/v1",
   "output_type": "public_web_content_feed",
-  "generated_at": "2026-12-02T00:21:15.000Z",
-  "record_count": 49,
+  "generated_at": "2026-12-02T00:28:49.000Z",
+  "record_count": 50,
   "records": [
     {
       "route": "/",
@@ -197,6 +197,23 @@
       "sourceFiles": [
         "1-knowledge-and-evidence-core/policies/booking-payment-cancellation.json"
       ]
+    },
+    {
+      "route": "/policy/image-license",
+      "domain": "policy",
+      "slug": "image-license",
+      "title": "JVTO Image Licence",
+      "summary": "The terms for using the crew field photos published on the JVTO website.",
+      "answerFirst": "JVTO's field photos on this website are taken by JVTO guides and drivers on real trips, and each photo names its photographer. PT Java Volcano Rendezvous holds the rights and reserves them all. Linking to a page is always fine; any other use needs written permission, which you can request through the JVTO contact page.",
+      "status": "published",
+      "owner": "legal",
+      "lastReviewed": "2026-12-02",
+      "outputTargets": [
+        "public_website",
+        "json_ld",
+        "knowledge_feed"
+      ],
+      "sourceFiles": []
     },
     {
       "route": "/policy/inclusions-exclusions",

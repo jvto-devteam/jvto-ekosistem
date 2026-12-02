@@ -123,11 +123,13 @@ for (const slug of slugs) {
   const nodes = galleryImageNodes([
     { src: "/images/destinations/x.webp", caption: "A guest on the crater rim.", creator: "gufron", credit: "Photo: Gufron, JVTO guide", uploadDate: "2025-08-02", width: 1200, height: 900 },
     { src: "/images/destinations/y.webp", caption: "No creator" },
-  ], `${SITE}/destinations/ijen-crater#attraction`);
+  ], `${SITE}/destinations/ijen-crater#attraction`, detailCopy.imageRights);
   assert.equal(nodes.length, 1);
   assert.equal(nodes[0].creator["@id"], `${SITE}/why-jvto/our-team/gufron#person`);
   assert.equal(nodes[0].contentUrl, `${SITE}/images/destinations/x.webp`);
   assert.equal(nodes[0].creditText, "Photo: Gufron, JVTO guide");
+  assert.equal(nodes[0].license, `${SITE}/policy/image-license`, "the licence page is stated");
+  assert.equal(nodes[0].acquireLicensePage, `${SITE}/contact`);
   for (const slug of ["ijen-crater", "mount-bromo", "tumpak-sewu-waterfall", "papuma-beach"]) {
     const dest = JSON.parse(readFileSync(path.join(ROOT, `${DK}/${slug}.content.json`), "utf8"));
     const roster = new Set(JSON.parse(readFileSync(path.join(ROOT, "1-knowledge-and-evidence-core/people-and-crew/people.json"), "utf8")).crew.roster.map((c) => c.code));
