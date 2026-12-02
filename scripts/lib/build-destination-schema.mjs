@@ -194,7 +194,7 @@ export function buildDestinationGraphNodes({ slug, dest, detailCopy, contracts }
   // credited to the crew member who shot it (the uploader in the crew photo group), so the visible credit and
   // the graph name the same #person. The attraction lists them as its images; the hero is the primary image
   // when it is one of them.
-  const images = galleryImageNodes(dest.gallery, attraction ? `${url}#attraction` : null);
+  const images = galleryImageNodes(dest.gallery, attraction ? `${url}#attraction` : null, detailCopy?.imageRights);
   if (attraction && images.length) attraction.image = images.map((n) => ({ "@id": n["@id"] }));
   const hero = text(dest.hero_image_url);
   const primary = images.find((n) => n.contentUrl === `${SITE}${hero}`);
@@ -204,7 +204,9 @@ export function buildDestinationGraphNodes({ slug, dest, detailCopy, contracts }
 }
 
 /** ImageObject nodes for a pillar's gallery; a photo without src, caption or creator is not emitted (G3). */
-export function galleryImageNodes(gallery, aboutId) {
+export function galleryImageNodes(gallery, aboutId, rights) {
+  const license = text(rights?.licensePath).startsWith("/") ? `${SITE}${rights.licensePath}` : null;
+  const acquire = text(rights?.acquireLicensePath).startsWith("/") ? `${SITE}${rights.acquireLicensePath}` : null;
   return (Array.isArray(gallery) ? gallery : [])
     .filter((p) => text(p?.src).startsWith("/") && text(p?.caption) && text(p?.creator))
     .map((p) => ({
@@ -216,6 +218,9 @@ export function galleryImageNodes(gallery, aboutId) {
       creator: { "@id": `${SITE}/why-jvto/our-team/${p.creator}#person` },
       ...(text(p.credit) ? { creditText: p.credit } : {}),
       copyrightHolder: { "@id": `${SITE}/#organization` },
+      // Image licence page (owner 2026-12-02); Google reads license + acquireLicensePage for licensable images.
+      ...(license ? { license } : {}),
+      ...(acquire ? { acquireLicensePage: acquire } : {}),
       ...(text(p.uploadDate) ? { uploadDate: p.uploadDate } : {}),
       ...(Number(p.width) ? { width: Number(p.width) } : {}),
       ...(Number(p.height) ? { height: Number(p.height) } : {}),
