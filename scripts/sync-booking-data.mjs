@@ -196,7 +196,7 @@ export async function runSync({
     return (
       previousBySlug.get(slug) ?? {
         slug,
-        url: `https://legacy.javavolcano-touroperator.com/bookings/details/${slug}?json=true`,
+        url: `https://legacy.jvto.me/bookings/details/${slug}?json=true`,
         statusCode: null,
         ok: null,
         error: "not-refetched",

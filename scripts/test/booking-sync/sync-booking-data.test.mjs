@@ -16,7 +16,7 @@ async function withTempRoot(fn) {
 function stubDetail(slug, bookingExtra = {}) {
   return {
     slug,
-    url: `https://legacy.javavolcano-touroperator.com/bookings/details/${slug}?json=true`,
+    url: `https://legacy.jvto.me/bookings/details/${slug}?json=true`,
     statusCode: 200,
     ok: true,
     error: null,
@@ -27,7 +27,7 @@ function stubDetail(slug, bookingExtra = {}) {
 function failedDetail(slug) {
   return {
     slug,
-    url: `https://legacy.javavolcano-touroperator.com/bookings/details/${slug}?json=true`,
+    url: `https://legacy.jvto.me/bookings/details/${slug}?json=true`,
     statusCode: 500,
     ok: false,
     error: "upstream 500",
@@ -502,7 +502,7 @@ async function exists(filePath) {
       fetchBookingOverviewMonth: stubOverview,
       fetchCustomerPortalDetail: async (slug) => ({
         slug,
-        url: `https://legacy.javavolcano-touroperator.com/bookings/details/${slug}?json=true`,
+        url: `https://legacy.jvto.me/bookings/details/${slug}?json=true`,
         statusCode: 200,
         ok: true,
         error: null,
