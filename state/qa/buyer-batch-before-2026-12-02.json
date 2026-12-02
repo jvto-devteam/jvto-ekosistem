@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-02T06:01:52.153Z",
+ "measured_at": "2026-12-02T06:08:12.019Z",
  "source": "production https://javavolcano-touroperator.com (before) vs local build of branch claude/admiring-ptolemy-nigs6m (simulated after)",
  "control": "/policy",
  "pages": [
@@ -11,7 +11,7 @@
     "season": ""
    },
    "local": {
-    "title": "Bromo & Ijen Volcano Tours, Indonesia | Tourist Police-Led | JVTO",
+    "title": "Bromo & Ijen Volcano Tours, Indonesia | Tourist Police-Led",
     "desc": "Private Bromo, Ijen blue fire & Tumpak Sewu volcano tours in East Java, Indonesia, from Bali or Surabaya. Tourist Police-led, licensed (NIB 1102230032918).",
     "season": ""
    }
@@ -37,7 +37,7 @@
     "season": ""
    },
    "local": {
-    "title": "East Java Bromo Ijen Tour from Bali — 4 Private Packages | JVTO",
+    "title": "East Java Bromo Ijen Tour from Bali — 4 Private Packages",
     "desc": "Private 3D–5D Bromo & Ijen tours from Bali, ferry crossing and entrance fees included. Tourist Police-led. From IDR 4.05M/pax (2 travelers).",
     "season": ""
    }
@@ -90,7 +90,7 @@
    },
    "local": {
     "title": "2 Day Kawah Ijen Expedition from Surabaya",
-    "desc": "Private 2D1N Kawah Ijen blue fire hike from Surabaya, hotel night, gas mask and entrance fees included. Tourist Police-led. From IDR 2.3M/pax (2 travelers).",
+    "desc": "Private 2D1N Kawah Ijen blue fire hike from Surabaya; hotel, gas mask and entrance fees included. Tourist Police-led. From IDR 2.3M/pax (2 travelers).",
     "season": ""
    }
   },
@@ -242,5 +242,6 @@
     }
    }
   ]
- }
+ },
+ "reviewFixes": "adversarial review 2026-12-02: 0 blocking; fixed bromo-1d1n viewpoint (itinerary says Kingkong Hill, not Penanjakan), lengths to owner targets (title<=60, description<=155), internal recommendation-rules Bromo season copy"
 }
