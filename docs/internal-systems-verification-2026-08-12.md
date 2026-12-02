@@ -149,7 +149,7 @@ Checked endpoints:
 - Package detail: `https://javavolcano-touroperator.com/api/packages/web/details?slug=tours/from-surabaya/bromo-madakaripura-ijen-3d2n`
   - Status: 200.
   - The detail endpoint requires the full route-like slug, not only the final segment.
-- Booking overview: `https://new-backoffice.javavolcano-touroperator.com/booking-overview/api?json=true`
+- Booking overview: `https://backoffice.jvto.me/booking-overview/api?json=true`
   - Status: 200.
   - Returned array count during audit: 79.
 

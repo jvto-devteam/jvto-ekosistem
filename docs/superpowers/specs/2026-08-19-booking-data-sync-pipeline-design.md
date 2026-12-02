@@ -24,12 +24,12 @@ di bawah.
 
 Tiga endpoint publik (tidak perlu autentikasi — sudah diverifikasi langsung):
 
-1. `GET https://new-backoffice.javavolcano-touroperator.com/booking-overview/api?json=true&filter_type=month&month=YYYY-MM`
+1. `GET https://backoffice.jvto.me/booking-overview/api?json=true&filter_type=month&month=YYYY-MM`
    — list semua booking dalam 1 bulan.
 2. `GET https://legacy.javavolcano-touroperator.com/bookings/details/{slug}?json=true`
    — detail 1 booking (slug = bagian akhir URL `customer_portal` pada record
    booking-overview).
-3. `GET https://new-backoffice.javavolcano-touroperator.com/finance/expense-manager/{bookingId}/internal/api`
+3. `GET https://backoffice.jvto.me/finance/expense-manager/{bookingId}/internal/api`
    — breakdown expense 1 booking.
 
 Karena filter bulanan, sync job memanggil endpoint #1 dua kali tiap run —
