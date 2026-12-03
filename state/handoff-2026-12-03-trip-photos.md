@@ -23,11 +23,11 @@ array creators, and `sha256` as the hash of a trip photo.
 
 ## Open
 
-- **Pickup origin bug (not fixed, report only).** A contract's `pickup.origin` is taken from
-  `itineraryDays[0].activities[0].locationGeo`, which holds the leg's destination (e.g. RM Handayani Paiton
-  -7.718039,113.537009), not the Surabaya pickup point. It affects the PDP maps link. Fix plan: read `fromLocation`
-  of the first activity and resolve it through `tomtom-geotag-index.json` (as `transferLocation` in
-  publish-trip-photos does), then re-render.
+- **Pickup origin bug: fixed 2026-12-03** (branch `claude/zen-goldberg-43mw66`, after #68). `derivePickup` now reads
+  the pickup point from day 1's first activity `fromLocation` (else `originCity`) and the drop point from the last
+  activity's `toLocation` (else `endCity`), resolved through `tomtom-geotag-index.json` via `scripts/lib/geotag-place.mjs`
+  (shared with publish-trip-photos). Before, origin was the first leg's `locationGeo` (e.g. RM Handayani Paiton).
+  `pickup.mapsUrl` is read by no page or schema today: a data correction, nothing visible changes.
 - Photographers listed in the sheet with no published roster record (open slot): their photos credit the trip's
   published crew or the organisation; adding them to `people.json` moves the credit to their `#person` on the next run.
 - Live proof after deploy: re-run the parity script against production on the same 18 routes.

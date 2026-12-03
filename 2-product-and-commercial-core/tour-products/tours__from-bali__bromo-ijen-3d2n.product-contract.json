@@ -1919,16 +1919,20 @@
     "startTime": "08:00",
     "startTimeRef": "itineraryDays[0].activities[0].timeWindow",
     "origin": {
-      "ref": "itineraryDays[0].activities[0].locationGeo",
-      "lat": -8.170173,
-      "lng": 114.43565
+      "ref": "itineraryDays[0].activities[0].fromLocation",
+      "node": "bali",
+      "name": "Bali",
+      "lat": -8.6705,
+      "lng": 115.2126
     },
     "destination": {
-      "ref": "itineraryDays[2].activities[6].locationGeo",
-      "lat": -8.727787,
-      "lng": 115.17325
+      "ref": "itineraryDays[2].activities[6].toLocation",
+      "node": "bali",
+      "name": "Bali",
+      "lat": -8.6705,
+      "lng": 115.2126
     },
-    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-8.170173,114.43565&destination=-8.727787,115.17325&travelmode=driving"
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-8.6705,115.2126&destination=-8.6705,115.2126&travelmode=driving"
   },
   "vehicleImages": {
     "plansSource": "4-operations-core/vehicle-assignment/vehicle-plans.json",

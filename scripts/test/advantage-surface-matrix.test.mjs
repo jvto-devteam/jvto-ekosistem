@@ -118,7 +118,7 @@ assert.deepEqual(empty, [], `advantage cells with no public statement:\n${empty.
   assert.ok(refs >= 4, `expected the guide pages to carry at least 4 dataRef grids, found ${refs}`);
   // Stored numbers that are not public do not ride along: meal rates, per-country guest counts.
   assert.ok(!surfaces.llms.includes("Roads and Drive Times"), "inferred drive-leg estimates stay unpublished until they agree with the pages");
-  assert.ok(!surfaces.llms.includes("google.com/maps/dir"), "pickup.mapsUrl is not printed while its origin is not the pickup city");
+  assert.ok(!surfaces.llms.includes("google.com/maps/dir"), "pickup.mapsUrl is a contract field only: llms.txt does not print it");
   assert.ok(!surfaces.llms.includes("gear provided:"), "what JVTO provides is stated by the inclusions policy claims only (no helmet or headlamp from contract rows)");
   for (const leg of json("2-product-and-commercial-core/routes-and-itineraries/route-leg-index.json")) {
     if (leg.duration_text) assert.ok(!surfaces.llms.includes(leg.duration_text), `drive-leg estimate "${leg.duration_text}" is not printed`);

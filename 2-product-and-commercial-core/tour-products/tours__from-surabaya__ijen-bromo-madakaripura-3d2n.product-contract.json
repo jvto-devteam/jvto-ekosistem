@@ -880,16 +880,20 @@
     "startTime": "11:00",
     "startTimeRef": "itineraryDays[0].activities[0].timeWindow",
     "origin": {
-      "ref": "itineraryDays[0].activities[0].locationGeo",
-      "lat": -7.718039,
-      "lng": 113.537009
+      "ref": "itineraryDays[0].activities[0].fromLocation",
+      "node": "surabaya",
+      "name": "Surabaya",
+      "lat": -7.2575,
+      "lng": 112.7521
     },
     "destination": {
-      "ref": "itineraryDays[2].activities[7].locationGeo",
-      "lat": -7.262669,
-      "lng": 112.740746
+      "ref": "itineraryDays[2].activities[7].toLocation",
+      "node": "surabaya",
+      "name": "Surabaya",
+      "lat": -7.2575,
+      "lng": 112.7521
     },
-    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.718039,113.537009&destination=-7.262669,112.740746&travelmode=driving"
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.2575,112.7521&travelmode=driving"
   },
   "vehicleImages": {
     "plansSource": "4-operations-core/vehicle-assignment/vehicle-plans.json",

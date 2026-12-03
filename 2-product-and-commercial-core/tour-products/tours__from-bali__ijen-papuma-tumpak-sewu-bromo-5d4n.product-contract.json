@@ -1065,16 +1065,20 @@
     "startTime": "10:00",
     "startTimeRef": "itineraryDays[0].activities[0].timeWindow",
     "origin": {
-      "ref": "itineraryDays[0].activities[0].locationGeo",
-      "lat": -8.170173,
-      "lng": 114.43565
+      "ref": "itineraryDays[0].activities[0].fromLocation",
+      "node": "bali",
+      "name": "Bali",
+      "lat": -8.6705,
+      "lng": 115.2126
     },
     "destination": {
-      "ref": "itineraryDays[4].activities[1].locationGeo",
-      "lat": -7.3798,
-      "lng": 112.7869
+      "ref": "itineraryDays[4].activities[1].toLocation",
+      "node": "surabaya-airport",
+      "name": "Juanda Intl Airport",
+      "lat": -7.3748,
+      "lng": 112.7949
     },
-    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-8.170173,114.43565&destination=-7.3798,112.7869&travelmode=driving"
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-8.6705,115.2126&destination=-7.3748,112.7949&travelmode=driving"
   },
   "vehicleImages": {
     "plansSource": "4-operations-core/vehicle-assignment/vehicle-plans.json",
