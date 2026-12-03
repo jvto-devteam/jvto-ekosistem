@@ -1,7 +1,8 @@
 # Delta strategi 2026-12-03 — W2: kontrak fan-out answer block + fanout-coverage.json + gate G6
 
 Branch: `feat/strategy-delta`, di atas commit W1 `54344f0` (`feat(schema): legislation nodes, safety/permit
-matrix, 7 parity gates`). Batch ini **belum di-commit dan belum di-push**; commit/push tetap gerbang pemilik.
+matrix, 7 parity gates`). Batch ini **sudah di-commit lokal** (`6d726988`), lalu `main` dimuat ulang (`df9e99de`)
+dan skrip yang hilang dikembalikan (`1815364f`). **Belum di-push**; push tetap gerbang pemilik.
 
 Sumber pekerjaan: `state/handoff-2026-12-03-strategi-delta.md` §4 baris W2, `state/PRIORITIES.md` G6 + L3, dan
 spesifikasi answer block di `docs/research/2026-11-26-strategi-jvto-gantikan-seek-sophie.md` baris 570–587.
@@ -134,6 +135,10 @@ npm run preflight                               # exit 0 (stamp dikunci, lihat �
    yang membawa field itu, jadi blok liar ikut divalidasi (dan bisa gagal).
 4. `.git/index` tidak bisa ditulis dari shell sandbox (mode workspace-write); `git status` bisa menampilkan entri
    `M` palsu sampai `git checkout` dijalankan dengan akses penuh.
+5. **Merge 2026-12-04:** konflik nyata hanya 3 berkas. Menyelesaikan `package.json` dengan "ambil sisi main"
+   menghapus `check:schema-parity`, `test:schema-parity`, `test:ymyl` dan tiga langkah terakhir `preflight`;
+   `verify-jvto.test.mjs` menangkapnya dan skrip dikembalikan di `1815364f`. Konflik builder diselesaikan dengan
+   menyimpan kedua fungsi (`safetyRequirements`/`legislationNode` dari W1, `isRenderableGalleryItem` dari main).
 
 ## 5. Yang belum (urutan berikutnya)
 
