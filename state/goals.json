@@ -793,6 +793,14 @@
       "why": "Owner, 2026-12-01: \"Plan B AllTrails gunakan POI (Kalipait, Kawah Wurung, Baluran)... juga hal yang sama poi disekitar Papuma beserta di Bromo\".",
       "evidence": "AllTrails MCP 2026-12-01 (trail ids in the file); Baluran and Madakaripura geo from tomtom-geotag-index.json; Kalipait and Kawah Wurung geo null (no source yet; Kawah Wurung is not on AllTrails).",
       "undo": "Remove the alternatives key and the llms.txt line in render-llms-txt.mjs."
+    },
+    {
+      "id": "trip-photos-to-web",
+      "date": "2026-12-03",
+      "decision": "The crew trip photos posted from the Instagram queue (sheet \"Upload Instagram Lists\", crew.jvto.me/i.ibb.co hosts) are published by script, not by visual judgement: scripts/harvest-trip-photos.mjs builds 1-knowledge-and-evidence-core/media/trip-photo-inventory.json (no guest name, bookingRef = hash), scripts/publish-trip-photos.mjs converts each approved photo (letterbox trimmed, metadata stripped, WebP q80 + 480w thumbnail q70) to jvto-web public/images/trips/ and writes it to its destination gallery[], its tour contract fieldGallery[] and, for screening photos, the ijen-health-screening guide gallery (with its Indonesian caption). A photo is held back only under an owner rule (rim-only Ijen access, guestScreeningCertificate) or as an exact sha256 duplicate. Credit: the Listed By crew member if published, else the published crew on the trip (collaboration post), else the organisation (\"Photo: JVTO crew\"); unpublished crew are never named. Pickup and drop photos name the tour start/end airport, harbour or city node from the contract (hotels only at city level); welcome boards with guest names are part of the photo. Each photo is one ImageObject @id <file>#image on every page that shows it, with license, acquireLicensePage, creator, creditText, copyrightHolder, contentLocation and sha256; the page shows exactly the photos its graph lists (isRenderableGalleryItem, same rule in ekosistem and jvto-web).",
+      "why": "Owner direction 2026-12-03: do not invent curation rules or judge photos; the goal is one unified JSON-LD resolution per image, DOM parity and ImageObject licence; filter and resize by script; credit crew who collaborated on the post; pickup photos legitimately carry the guest name; give pickup/drop coordinates from the trip details.",
+      "evidence": "[terukur] 600 harvested, 585 approved, 15 held (owner rule or duplicate); 1170 WebP files (87 MB); galleries: Bromo 172, Ijen 87, Tumpak Sewu 62, Madakaripura 22, Papuma 10, guide 33, 12 tour pages 5-125; publish re-run writes 0 files; test:schema and validate:schema (343 routes, 0 violations) pass.",
+      "undo": "Run publish-trip-photos with every inventory photo set to candidate (empties the script-owned items, keeps hand-placed ones), or revert the commit; delete jvto-web public/images/trips/."
     }
   ],
   "backlog": [

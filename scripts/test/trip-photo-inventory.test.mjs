@@ -89,10 +89,10 @@ const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"))
     for (const c of p.crew) assert.ok(published.has(c) && !unpublished.has(c), `${p.id}: crew ${c} not published`);
     if (p.sha256 !== null) assert.match(p.sha256, /^[0-9a-f]{64}$/);
     assert.ok(["candidate", "approved", "rejected"].includes(p.curation.status));
-    if (p.curation.status === "approved") {
-      assert.ok(p.photographer, `${p.id}: approved without a published photographer (creator)`);
-      assert.ok(p.curation.caption?.trim(), `${p.id}: approved without a caption`);
-      assert.ok(p.sha256 && !p.duplicateOf, `${p.id}: approved photo must be fetched and unique`);
+    // Published = every unique fetched photo (owner 2026-12-03: filters are scripted facts, not taste).
+    if (p.curation.status === "approved") assert.ok(p.sha256 && !p.duplicateOf, `${p.id}: approved photo must be fetched and unique`);
+    if (p.sha256 && !p.duplicateOf && p.curation.status !== "approved") {
+      assert.match(p.curation.reason ?? "", /^Owner rule /, `${p.id}: a unique photo is held back only under an owner rule`);
     }
     if (p.curation.status === "rejected") assert.ok(p.curation.reason, `${p.id}: rejected needs a reason`);
   }

@@ -31,10 +31,12 @@
       "required": ["status"],
       "additionalProperties": false,
       "properties": {
-        "status": { "enum": ["candidate", "approved", "rejected"] },
-        "caption": { "type": ["string", "null"] },
+        "status": { "enum": ["candidate", "approved", "rejected"], "description": "approved = published; rejected only for an owner rule or an exact duplicate (reason says which)" },
+        "caption": { "type": ["string", "null"], "description": "Caption written from the pixels; null = publish-trip-photos builds it from stage, place and tour" },
+        "captionId": { "type": "string", "description": "Indonesian caption (i18n.id), written beside a caption written from the pixels; template captions have an Indonesian template" },
         "reason": { "type": ["string", "null"] },
-        "targets": { "type": "array", "items": { "type": "string" }, "description": "Where an approved photo is shown: destination:<slug>, tour:<contract>, guide:<travel-guide slug>" },
+        "placeType": { "enum": ["airport", "harbour", "hotel"], "description": "Pickup/drop photos: the kind of place the frame shows, read from the description written from the pixels; picks the airport or harbour node of the tour's start or end side" },
+        "placeMismatch": { "type": "boolean", "description": "The frame does not show the place its file name names: shown on its tour page, not in that destination gallery" },
         "publishedSrc": { "type": ["string", "null"], "description": "jvto-web public path of the converted file" }
       }
     }

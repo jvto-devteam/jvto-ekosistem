@@ -36,7 +36,8 @@ const page = graph.find((n) => n["@id"] === `${ORIGIN}/travel-guide/ijen-health-
   assert.ok(page.associatedMedia.length >= 9, "the nine screening photos and the BBKSDA ticket terms are in the graph");
   for (const m of page.associatedMedia) {
     assert.ok(m.caption, `${m["@id"]} has a caption`);
-    assert.match(m.identifier.value, /^[0-9a-f]{64}$/, `${m["@id"]} has a hash`);
+    // Ledger documents carry the hash as identifier; crew trip photos as MediaObject sha256 (galleryImageNodes).
+    assert.match(m.identifier?.value ?? m.sha256 ?? "", /^[0-9a-f]{64}$/, `${m["@id"]} has a hash`);
     assert.match(m.contentUrl, /^https:\/\/javavolcano-touroperator\.com\//);
   }
 }

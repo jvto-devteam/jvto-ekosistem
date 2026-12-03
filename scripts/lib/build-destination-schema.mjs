@@ -203,19 +203,54 @@ export function buildDestinationGraphNodes({ slug, dest, detailCopy, contracts }
   return [webPage, attraction, destination, itemList, faq, ...images].filter(Boolean);
 }
 
-/** ImageObject nodes for a pillar's gallery; a photo without src, caption or creator is not emitted (G3). */
+const ENCODING = { webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png" };
+
+/** creator of a gallery photo: one crew code, several (the crew an Instagram post was made with), or none = JVTO. */
+function creatorRefs(creator) {
+  const codes = (Array.isArray(creator) ? creator : [creator]).map(text).filter(Boolean);
+  if (!codes.length) return { "@id": `${SITE}/#organization` };
+  const refs = codes.map((c) => ({ "@id": `${SITE}/why-jvto/our-team/${c}#person` }));
+  return refs.length === 1 ? refs[0] : refs;
+}
+
+/** Where the photo was taken: a pillar's #attraction by reference, or a named Place with coordinates. */
+function contentLocation(loc) {
+  if (!loc || typeof loc !== "object") return null;
+  if (text(loc.ref)) {
+    const id = loc.ref.startsWith("/") ? `${SITE}${loc.ref}` : loc.ref;
+    // A pillar attraction is defined on its own page only: elsewhere (tour, guide) the reference carries its type and
+    // url, the same self-contained shape the itinerary stops use (build-tourist-trip containedInPlace), so it never dangles.
+    return id.endsWith("#attraction") ? { "@type": "TouristAttraction", "@id": id, url: id.replace(/#attraction$/, "") } : { "@id": id };
+  }
+  if (!text(loc.name) || !Number.isFinite(Number(loc.lat)) || !Number.isFinite(Number(loc.lng))) return null;
+  return {
+    "@type": "Place",
+    ...(text(loc.id) ? { "@id": `${SITE}/#place-${loc.id}` } : {}),
+    name: loc.name,
+    geo: { "@type": "GeoCoordinates", latitude: Number(loc.lat), longitude: Number(loc.lng) },
+  };
+}
+
+/**
+ * ImageObject nodes for a gallery (destination pillar, tour fieldGallery, travel-guide gallery). One @id per file,
+ * so a photo shown on several pages is one node in the site graph. A photo without src, caption, or a creator or
+ * credit is not emitted (G3), the same test the page applies before it shows the photo (DOM parity).
+ */
 export function galleryImageNodes(gallery, aboutId, rights) {
   const license = text(rights?.licensePath).startsWith("/") ? `${SITE}${rights.licensePath}` : null;
   const acquire = text(rights?.acquireLicensePath).startsWith("/") ? `${SITE}${rights.acquireLicensePath}` : null;
   return (Array.isArray(gallery) ? gallery : [])
-    .filter((p) => text(p?.src).startsWith("/") && text(p?.caption) && text(p?.creator))
+    .filter(isRenderableGalleryItem)
     .map((p) => ({
       "@type": "ImageObject",
       "@id": `${SITE}${p.src}#image`,
       contentUrl: `${SITE}${p.src}`,
       url: `${SITE}${p.src}`,
+      ...(ENCODING[p.src.split(".").pop().toLowerCase()] ? { encodingFormat: ENCODING[p.src.split(".").pop().toLowerCase()] } : {}),
+      ...(text(p.thumbnail).startsWith("/") ? { thumbnailUrl: `${SITE}${p.thumbnail}` } : {}),
       caption: p.caption,
-      creator: { "@id": `${SITE}/why-jvto/our-team/${p.creator}#person` },
+      creator: creatorRefs(p.creator),
+      ...(contentLocation(p.location) ? { contentLocation: contentLocation(p.location) } : {}),
       ...(text(p.credit) ? { creditText: p.credit } : {}),
       copyrightHolder: { "@id": `${SITE}/#organization` },
       // Image licence page (owner 2026-12-02); Google reads license + acquireLicensePage for licensable images.
@@ -227,4 +262,10 @@ export function galleryImageNodes(gallery, aboutId, rights) {
       ...(text(p.sha256) ? { sha256: p.sha256 } : {}),
       ...(aboutId ? { about: { "@id": aboutId } } : {}),
     }));
+}
+
+/** The one rule for "this gallery photo is shown": jvto-web applies the same test before rendering it. */
+export function isRenderableGalleryItem(p) {
+  const creator = Array.isArray(p?.creator) ? p.creator.some((c) => text(c)) : text(p?.creator);
+  return text(p?.src).startsWith("/") && Boolean(text(p?.caption)) && Boolean(creator || text(p?.credit));
 }
