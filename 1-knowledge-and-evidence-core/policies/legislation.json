@@ -1,0 +1,52 @@
+{
+  "schema_version": "jvto/source/legislation/v1",
+  "lastReviewed": "2026-12-03",
+  "owner": "knowledge",
+  "note": "Regulatory instruments JVTO operates under. credentials.json stays the evidence record (documentUrl, sha256, sourceNote); this file is the graph contract: one stable key, one identifier, one authority, and the citations that let a third party check it. A record without a held document keeps documentUrl/sha256 empty on purpose — do not fill them until the document is on file.",
+  "records": [
+    {
+      "key": "bbksda-se-35",
+      "legislationIdentifier": "SE.35/K2/BIDTEK.1/KSA/1/2024",
+      "name": "BBKSDA Jawa Timur circular — TWA Kawah Ijen reopening and climbing conditions",
+      "dateIssued": "2024-01-06",
+      "passedByKey": "bbksda-jatim",
+      "credentialKey": "bbksda-se-35",
+      "description": "Reported as introducing the doctor-issued health certificate (surat keterangan sehat) required before entering the Kawah Ijen crater zone.",
+      "evidenceStatus": "media_sourced",
+      "documentUrl": "",
+      "sha256": "",
+      "citation": [
+        "https://banyuwangi.times.co.id/news/wisata/aezom8mwy5/terapkan-syarat-mendaki-wajib-bawa-surat-keterangan-sehat-pengelola-twa-kawah-ijen-bakal-sediakan-klinik",
+        "https://www.liputan6.com/surabaya/read/5510716/terkuak-pemalsu-surat-sehat-ke-kawah-ijen-adalah-mantan-pegawai-puskesmas-kabat-banyuwangi"
+      ]
+    },
+    {
+      "key": "bbksda-se-1658",
+      "legislationIdentifier": "SE.1658/K2/BIDTEK.1/KSA/9/2024",
+      "name": "BBKSDA Jawa Timur circular — TWA Kawah Ijen reopening",
+      "dateIssued": "2024-09-06",
+      "passedByKey": "bbksda-jatim",
+      "credentialKey": "bbksda-se-1658",
+      "description": "Reopens TWA Kawah Ijen from 2024-09-08 and names basic climbing safety gear plus the prevailing health protocol.",
+      "evidenceStatus": "held_document",
+      "documentUrl": "https://javavolcano-touroperator.com/screening/bbksda/05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf",
+      "sha256": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a",
+      "citation": [
+        "https://ayoketamannasional.kehutanan.go.id/en/taman-wisata-alam/kawah-ijen"
+      ]
+    },
+    {
+      "key": "bbksda-se-2047",
+      "legislationIdentifier": "SE.2047/K.2/BIDTEK.1/KSA/8/2023",
+      "name": "BBKSDA Jawa Timur circular — TWA Kawah Ijen operating hours",
+      "dateIssued": "2023-08-09",
+      "passedByKey": "bbksda-jatim",
+      "credentialKey": "bbksda-se-2047",
+      "description": "Sets TWA Kawah Ijen hiking hours (02:00-12:00 WIB from 2023-08-12) and bars visitors from the crater floor; hours follow PVMBG activity status.",
+      "evidenceStatus": "held_document",
+      "documentUrl": "https://javavolcano-touroperator.com/screening/bbksda/bbksda-se-2047-ksa-8-2023-jam-operasional-twa-kawah-ijen.pdf",
+      "sha256": "29a00eb2d3a063be5fae18da1cd85ccb7f99b583a0bca367d511279cb79aef5e",
+      "citation": []
+    }
+  ]
+}

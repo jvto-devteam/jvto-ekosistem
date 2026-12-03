@@ -14,6 +14,10 @@ import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 const DESTINATIONS_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
 const HUB_SOURCE = "1-knowledge-and-evidence-core/destinations/index.source.json";
 const PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
+// W1 (strategy delta 2026-12-03): the safety/permit matrix and the circulars it cites.
+const SAFETY_PATH = "1-knowledge-and-evidence-core/destination-knowledge/safety-permit-matrix.json";
+const LEGISLATION_PATH = "1-knowledge-and-evidence-core/policies/legislation.json";
+const EXTERNAL_ENTITIES_PATH = "1-knowledge-and-evidence-core/organization-identity/external-entities.json";
 const PAGES_DIR = "5-experience-engine/json-ld/pages";
 const ROUTE_INDEX_PATH = "5-experience-engine/manifests/route-output-index.json";
 // schema-types-index.json already lists the five pillars (hand-curated titles); this generator leaves it alone.
@@ -52,6 +56,11 @@ export async function generateDestinationSchemaOutputs({
   const hub = await readJsonIfExists(archiveRoot, HUB_SOURCE, null);
   const detailCopy = hub?.content?.payload?.pageContent?.detailCopy ?? null;
   const orgNode = await buildLeanOrganizationReference(archiveRoot);
+  const safety = await readJsonIfExists(archiveRoot, SAFETY_PATH, null);
+  const legislationFile = await readJsonIfExists(archiveRoot, LEGISLATION_PATH, { records: [] });
+  const entitiesFile = await readJsonIfExists(archiveRoot, EXTERNAL_ENTITIES_PATH, { records: [] });
+  const legislationByKey = Object.fromEntries((legislationFile.records ?? []).map((r) => [r.key, r]));
+  const entitiesByKey = Object.fromEntries((entitiesFile.records ?? []).map((r) => [r.key, r]));
 
   const written = [];
   const routeEntries = [];
@@ -61,7 +70,13 @@ export async function generateDestinationSchemaOutputs({
     const slug = file.slice(0, -".content.json".length);
     const dest = await readJson(archiveRoot, path.join(DESTINATIONS_DIR, file));
     const route = `/destinations/${slug}`;
-    const nodes = buildDestinationGraphNodes({ slug, dest, detailCopy, contracts });
+    const nodes = buildDestinationGraphNodes({
+      slug,
+      dest,
+      detailCopy,
+      contracts,
+      regulatory: { legislationByKey, entitiesByKey, safety },
+    });
     const base = `destinations__${slug}`;
     const outputPath = `${PAGES_DIR}/${base}.schema-output.json`;
     const document = {
@@ -74,7 +89,14 @@ export async function generateDestinationSchemaOutputs({
       json_ld: composeGraph([orgNode, ...nodes]),
       source_trace: {
         generated_at: generatedAt,
-        source_files: [`${DESTINATIONS_DIR}/${file}`, HUB_SOURCE, `${PRODUCTS_DIR}/*.product-contract.json`],
+        source_files: [
+          `${DESTINATIONS_DIR}/${file}`,
+          HUB_SOURCE,
+          `${PRODUCTS_DIR}/*.product-contract.json`,
+          SAFETY_PATH,
+          LEGISLATION_PATH,
+          EXTERNAL_ENTITIES_PATH,
+        ],
         confidence: "verified",
         migration_note:
           "Destination pillar schema moved from jvto-web (buildDestinationsSchemas.ts + destinations/[slug]/page.tsx) " +

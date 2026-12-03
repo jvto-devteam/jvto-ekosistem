@@ -573,7 +573,10 @@
     "source_files": [
       "1-knowledge-and-evidence-core/destination-knowledge/tumpak-sewu-waterfall.content.json",
       "1-knowledge-and-evidence-core/destinations/index.source.json",
-      "2-product-and-commercial-core/tour-products/*.product-contract.json"
+      "2-product-and-commercial-core/tour-products/*.product-contract.json",
+      "1-knowledge-and-evidence-core/destination-knowledge/safety-permit-matrix.json",
+      "1-knowledge-and-evidence-core/policies/legislation.json",
+      "1-knowledge-and-evidence-core/organization-identity/external-entities.json"
     ],
     "confidence": "verified",
     "migration_note": "Destination pillar schema moved from jvto-web (buildDestinationsSchemas.ts + destinations/[slug]/page.tsx) to ekosistem, master plan Wave 2, owner decision OD-D 2026-11-30. jvto-web adds WebSite, BreadcrumbList and the runtime PVMBG status nodes through PageJsonLdCombined."

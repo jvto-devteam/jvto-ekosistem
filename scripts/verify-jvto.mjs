@@ -22,6 +22,7 @@ export const STEPS = [
   { repo: "eko", script: "test:schema", live: false },
   { repo: "eko", script: "test:review-schema", live: false },
   { repo: "eko", script: "validate:schema", live: false },
+  { repo: "eko", script: "check:schema-parity", live: false },
   { repo: "eko", script: "check:single-home", live: false },
   { repo: "eko", script: "reconcile:facts", live: false },
   { repo: "eko", script: "verify:evidence-hashes", live: false },

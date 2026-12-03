@@ -231,6 +231,22 @@
             "@type": "PropertyValue",
             "name": "Best time to visit",
             "value": "Dry season (April–October); midnight departure for the blue-fire window"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Health certificate (surat keterangan sehat)",
+            "value": "every-guest"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Crater access",
+            "value": "rim-only",
+            "description": "The crater floor is closed to visitors; guides enforce the rim-only rule on every climb."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Area reopened",
+            "value": "reopened 2024-09-08"
           }
         ],
         "amenityFeature": [
@@ -599,6 +615,77 @@
         ]
       },
       {
+        "@type": "Legislation",
+        "@id": "https://javavolcano-touroperator.com/entity/#legislation-bbksda-se-35",
+        "legislationIdentifier": "SE.35/K2/BIDTEK.1/KSA/1/2024",
+        "name": "BBKSDA Jawa Timur circular — TWA Kawah Ijen reopening and climbing conditions",
+        "legislationDate": "2024-01-06",
+        "description": "Reported as introducing the doctor-issued health certificate (surat keterangan sehat) required before entering the Kawah Ijen crater zone.",
+        "legislationPassedBy": {
+          "@id": "https://javavolcano-touroperator.com/entity/#org-bbksda-jatim",
+          "@type": "GovernmentOrganization",
+          "name": "Balai Besar KSDA Jawa Timur (BBKSDA Jawa Timur)",
+          "sameAs": [
+            "https://ayoketamannasional.kehutanan.go.id/en/taman-wisata-alam/kawah-ijen"
+          ]
+        },
+        "citation": [
+          "https://banyuwangi.times.co.id/news/wisata/aezom8mwy5/terapkan-syarat-mendaki-wajib-bawa-surat-keterangan-sehat-pengelola-twa-kawah-ijen-bakal-sediakan-klinik",
+          "https://www.liputan6.com/surabaya/read/5510716/terkuak-pemalsu-surat-sehat-ke-kawah-ijen-adalah-mantan-pegawai-puskesmas-kabat-banyuwangi"
+        ]
+      },
+      {
+        "@type": "Legislation",
+        "@id": "https://javavolcano-touroperator.com/entity/#legislation-bbksda-se-2047",
+        "legislationIdentifier": "SE.2047/K.2/BIDTEK.1/KSA/8/2023",
+        "name": "BBKSDA Jawa Timur circular — TWA Kawah Ijen operating hours",
+        "legislationDate": "2023-08-09",
+        "description": "Sets TWA Kawah Ijen hiking hours (02:00-12:00 WIB from 2023-08-12) and bars visitors from the crater floor; hours follow PVMBG activity status.",
+        "legislationPassedBy": {
+          "@id": "https://javavolcano-touroperator.com/entity/#org-bbksda-jatim",
+          "@type": "GovernmentOrganization",
+          "name": "Balai Besar KSDA Jawa Timur (BBKSDA Jawa Timur)",
+          "sameAs": [
+            "https://ayoketamannasional.kehutanan.go.id/en/taman-wisata-alam/kawah-ijen"
+          ]
+        },
+        "isBasedOn": {
+          "@type": [
+            "DigitalDocument",
+            "MediaObject"
+          ],
+          "contentUrl": "https://javavolcano-touroperator.com/screening/bbksda/bbksda-se-2047-ksa-8-2023-jam-operasional-twa-kawah-ijen.pdf",
+          "sha256": "29a00eb2d3a063be5fae18da1cd85ccb7f99b583a0bca367d511279cb79aef5e"
+        }
+      },
+      {
+        "@type": "Legislation",
+        "@id": "https://javavolcano-touroperator.com/entity/#legislation-bbksda-se-1658",
+        "legislationIdentifier": "SE.1658/K2/BIDTEK.1/KSA/9/2024",
+        "name": "BBKSDA Jawa Timur circular — TWA Kawah Ijen reopening",
+        "legislationDate": "2024-09-06",
+        "description": "Reopens TWA Kawah Ijen from 2024-09-08 and names basic climbing safety gear plus the prevailing health protocol.",
+        "legislationPassedBy": {
+          "@id": "https://javavolcano-touroperator.com/entity/#org-bbksda-jatim",
+          "@type": "GovernmentOrganization",
+          "name": "Balai Besar KSDA Jawa Timur (BBKSDA Jawa Timur)",
+          "sameAs": [
+            "https://ayoketamannasional.kehutanan.go.id/en/taman-wisata-alam/kawah-ijen"
+          ]
+        },
+        "citation": [
+          "https://ayoketamannasional.kehutanan.go.id/en/taman-wisata-alam/kawah-ijen"
+        ],
+        "isBasedOn": {
+          "@type": [
+            "DigitalDocument",
+            "MediaObject"
+          ],
+          "contentUrl": "https://javavolcano-touroperator.com/screening/bbksda/05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf",
+          "sha256": "86f9c225cff91a9ae04332d469a17c70264c4be681572822601096c86ab4148a"
+        }
+      },
+      {
         "@type": "ImageObject",
         "@id": "https://javavolcano-touroperator.com/images/destinations/ijen-crater-rim-acid-lake.webp#image",
         "contentUrl": "https://javavolcano-touroperator.com/images/destinations/ijen-crater-rim-acid-lake.webp",
@@ -697,7 +784,10 @@
     "source_files": [
       "1-knowledge-and-evidence-core/destination-knowledge/ijen-crater.content.json",
       "1-knowledge-and-evidence-core/destinations/index.source.json",
-      "2-product-and-commercial-core/tour-products/*.product-contract.json"
+      "2-product-and-commercial-core/tour-products/*.product-contract.json",
+      "1-knowledge-and-evidence-core/destination-knowledge/safety-permit-matrix.json",
+      "1-knowledge-and-evidence-core/policies/legislation.json",
+      "1-knowledge-and-evidence-core/organization-identity/external-entities.json"
     ],
     "confidence": "verified",
     "migration_note": "Destination pillar schema moved from jvto-web (buildDestinationsSchemas.ts + destinations/[slug]/page.tsx) to ekosistem, master plan Wave 2, owner decision OD-D 2026-11-30. jvto-web adds WebSite, BreadcrumbList and the runtime PVMBG status nodes through PageJsonLdCombined."

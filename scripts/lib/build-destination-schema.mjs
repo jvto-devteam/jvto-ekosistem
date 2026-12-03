@@ -126,12 +126,30 @@ function touristAttractionNode(slug, dest, place) {
  * The pillar's graph for /destinations/<slug>, without Organization (the caller adds the lean
  * reference), WebSite, BreadcrumbList and the runtime volcano-status nodes.
  */
-export function buildDestinationGraphNodes({ slug, dest, detailCopy, contracts }) {
+export function buildDestinationGraphNodes({ slug, dest, detailCopy, contracts, regulatory }) {
   const url = `${SITE}/destinations/${slug}`;
   const name = text(dest.name) || slug;
   const blocks = usableAnswerBlocks(dest.answerBlocks);
   const suffix = text(detailCopy?.titleSuffix);
   const attraction = touristAttractionNode(slug, dest, detailCopy?.place);
+
+  const requirements = safetyRequirements(regulatory?.safety, slug);
+  if (attraction && requirements.length) {
+    attraction.additionalProperty = [
+      ...(Array.isArray(attraction.additionalProperty) ? attraction.additionalProperty : []),
+      ...requirements.map((r) => ({
+        "@type": "PropertyValue",
+        name: r.label,
+        value: text(r.value) || text(r.appliesTo),
+        ...(text(r.note) ? { description: r.note } : {}),
+      })),
+    ];
+  }
+  const legislationNodes = [];
+  for (const key of new Set(requirements.map((r) => text(r.legalBasis)).filter(Boolean))) {
+    const node = legislationNode(key, regulatory?.legislationByKey?.[key], regulatory?.entitiesByKey);
+    if (node) legislationNodes.push(node);
+  }
 
   const webPage = {
     "@type": "WebPage",
@@ -200,7 +218,7 @@ export function buildDestinationGraphNodes({ slug, dest, detailCopy, contracts }
   const primary = images.find((n) => n.contentUrl === `${SITE}${hero}`);
   if (primary) webPage.primaryImageOfPage = { "@id": primary["@id"] };
 
-  return [webPage, attraction, destination, itemList, faq, ...images].filter(Boolean);
+  return [webPage, attraction, destination, itemList, faq, ...legislationNodes, ...images].filter(Boolean);
 }
 
 /** ImageObject nodes for a pillar's gallery; a photo without src, caption or creator is not emitted (G3). */
@@ -227,4 +245,50 @@ export function galleryImageNodes(gallery, aboutId, rights) {
       ...(text(p.sha256) ? { sha256: p.sha256 } : {}),
       ...(aboutId ? { about: { "@id": aboutId } } : {}),
     }));
+}
+
+/** Matrix rows that apply to this destination (destination-knowledge/safety-permit-matrix.json). */
+export function safetyRequirements(safety, slug) {
+  const rows = safety?.destinations?.[slug]?.requirements;
+  return Array.isArray(rows) ? rows.filter((r) => text(r?.key) && text(r?.label)) : [];
+}
+
+/**
+ * One Legislation node per circular a pillar cites, defined on that pillar's own page.
+ * The authority is emitted as a cross-page reference carrying @type + name (the same
+ * shape build-tourist-trip.mjs uses), never a bare @id pointer.
+ */
+export function legislationNode(key, record, entitiesByKey) {
+  if (!record || !text(key) || !text(record.legislationIdentifier)) return null;
+  const authority = text(record.passedByKey) ? entitiesByKey?.[record.passedByKey] : null;
+  return {
+    "@type": "Legislation",
+    "@id": `${SITE}/entity/#legislation-${key}`,
+    legislationIdentifier: record.legislationIdentifier,
+    name: text(record.name) || record.legislationIdentifier,
+    ...(text(record.dateIssued) ? { legislationDate: record.dateIssued } : {}),
+    ...(text(record.description) ? { description: record.description } : {}),
+    ...(authority
+      ? {
+          legislationPassedBy: {
+            "@id": authority.id,
+            "@type": authority.schemaType || "GovernmentOrganization",
+            name: authority.canonicalName,
+            ...(Array.isArray(authority.sameAs) && authority.sameAs.length ? { sameAs: authority.sameAs } : {}),
+          },
+        }
+      : {}),
+    ...(Array.isArray(record.citation) && record.citation.length
+      ? { citation: record.citation.filter((u) => typeof u === "string" && u) }
+      : {}),
+    ...(text(record.documentUrl)
+      ? {
+          isBasedOn: {
+            "@type": ["DigitalDocument", "MediaObject"],
+            contentUrl: record.documentUrl,
+            ...(text(record.sha256) ? { sha256: record.sha256 } : {}),
+          },
+        }
+      : {}),
+  };
 }

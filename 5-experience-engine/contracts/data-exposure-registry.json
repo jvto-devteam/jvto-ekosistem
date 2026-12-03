@@ -319,6 +319,16 @@
       "status": "internal",
       "reason": "process",
       "note": "ops rules and indexes; booking-level, not visitor content"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/policies/legislation[.]json$",
+      "status": "shown",
+      "proof": "generate-destination-schema -> Legislation nodes on /destinations/*; identifiers also visible in the pillar Q&A tables"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/safety-permit-matrix[.]json$",
+      "status": "shown",
+      "proof": "generate-destination-schema -> TouristAttraction.additionalProperty and the Legislation nodes it selects"
     }
   ],
   "fields": {
