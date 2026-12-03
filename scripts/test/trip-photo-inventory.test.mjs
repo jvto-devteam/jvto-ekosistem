@@ -73,9 +73,12 @@ const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"))
   const people = readJson("1-knowledge-and-evidence-core/people-and-crew/people.json");
   const published = new Set(people.crew.roster.map((r) => r.code));
   const unpublished = new Set((people.crew.unpublished ?? []).map((r) => r.code));
-  const allowed = new Set(["id", "bookingRef", "position", "sourceUrl", "sourceHost", "stage", "destinationSlug", "sheetLabel", "labelMismatch", "packageCode", "productSlug", "photographer", "photographerUnmatched", "crew", "uploadDate", "fetch", "width", "height", "sha256", "duplicateOf", "curation"]);
+  const allowed = new Set(["id", "bookingRef", "position", "sourceHost", "stage", "destinationSlug", "sheetLabel", "labelMismatch", "packageCode", "productSlug", "photographer", "photographerUnmatched", "crew", "uploadDate", "fetch", "width", "height", "sha256", "duplicateOf", "curation"]);
   const ids = new Set();
   assert.ok(inv.photos.length > 0);
+  // Booking ids live in the source file names; none may survive anywhere in the committed file.
+  const raw = readFileSync(path.join(root, "1-knowledge-and-evidence-core/media/trip-photo-inventory.json"), "utf8");
+  assert.equal(raw.match(/(?:jvto|klook)-\d{3,}/i), null, "a booking id (or a source URL carrying one) is in the inventory");
   for (const p of inv.photos) {
     for (const k of Object.keys(p)) assert.ok(allowed.has(k), `${p.id}: unexpected key ${k}`);
     assert.match(p.id, /^tp-[0-9a-f]{12}$/);

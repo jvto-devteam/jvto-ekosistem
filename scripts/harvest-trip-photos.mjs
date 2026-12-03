@@ -291,6 +291,11 @@ async function main() {
   if (existsSync(INVENTORY_PATH)) {
     const previous = new Map(JSON.parse(await readFile(INVENTORY_PATH, "utf8")).photos.map((p) => [p.id, p]));
     for (const r of records) if (previous.has(r.id)) r.curation = previous.get(r.id).curation;
+    // Without a fetch the hashes come from the previous run, keyed by the same id.
+    if (noFetch) for (const r of records) if (previous.has(r.id)) {
+      const p = previous.get(r.id);
+      Object.assign(r, { fetch: p.fetch, width: p.width, height: p.height, sha256: p.sha256, duplicateOf: p.duplicateOf });
+    }
   }
 
   if (!noFetch) {
@@ -323,13 +328,17 @@ async function main() {
     duplicates: records.filter((r) => r.duplicateOf).length,
   };
 
+  // The source URL carries the booking id in its file name (jvto-3777-dest...): it is used to fetch and then
+  // dropped, so the committed inventory holds only the one-way bookingRef. The sheet is the URL's home.
+  const stored = records.map(({ sourceUrl, ...rest }) => rest);
+
   const out = {
     _comment:
       "Crew trip photos from the Instagram posting queue (Upload Instagram Lists sheet). Written by scripts/harvest-trip-photos.mjs; curation.* is the only hand-edited part. No guest-identifying data: bookingRef is a one-way hash. Photographer = Listed By crew (decision guest-trip-photos-consented); null when not a published roster member.",
     generated_at: new Date().toISOString(),
     source: { kind: "google-sheet", title: "Upload Instagram Lists", contract: "sosmed-studio src/lib/sheet.ts COL" },
     summary,
-    photos: records,
+    photos: stored,
   };
 
   console.log(JSON.stringify(summary, null, 2));
