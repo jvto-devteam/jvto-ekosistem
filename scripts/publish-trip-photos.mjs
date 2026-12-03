@@ -129,13 +129,19 @@ async function main() {
     else delete json.fieldGallery;
     await writeJsonIfChanged(file, json, dryRun, changed);
   }
+  // Every guide that is a target now OR still holds items from an earlier run, so withdrawing a guide's last
+  // approved photo also takes it off the page.
   const guideDir = path.join(REPO_ROOT, "1-knowledge-and-evidence-core/travel-guide");
-  for (const [t, items] of byTarget) {
-    if (!t.startsWith("guide:")) continue;
-    const file = path.join(guideDir, `${t.slice(6)}.source.json`);
+  const sectionsOf = (json) => json.content?.payload?.sections ?? json.content?.payload?.pageContent?.sections ?? [];
+  for (const f of (await readdir(guideDir)).filter((f) => f.endsWith(".source.json"))) {
+    const slug = f.replace(".source.json", "");
+    const items = byTarget.get(`guide:${slug}`) ?? [];
+    const file = path.join(guideDir, f);
     const json = JSON.parse(await readFile(file, "utf8"));
-    const section = (json.content?.payload?.sections ?? json.content?.payload?.pageContent?.sections ?? []).find((s) => s?.gallery);
-    if (!section) throw new Error(`${t}: no section with a gallery to extend`);
+    const section = sectionsOf(json).find((s) => s?.gallery);
+    const holdsOurs = (section?.gallery?.items ?? []).some((p) => String(p?.src ?? "").startsWith(OWN_PREFIX));
+    if (!items.length && !holdsOurs) continue;
+    if (!section) throw new Error(`guide:${slug}: no section with a gallery to extend`);
     section.gallery.items = mergeGallery(section.gallery.items, items.map(({ src, caption, creator, credit }) => ({ src, caption, creator, credit })));
     await writeJsonIfChanged(file, json, dryRun, changed);
   }
