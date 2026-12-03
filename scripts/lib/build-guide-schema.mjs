@@ -9,17 +9,21 @@
  *   - about / mentions: the doctor and the two BBKSDA circulars the text discusses, by the @ids the site already uses.
  */
 import { DOCTOR_ID, FOUNDER_ID, ORIGIN, OWN_HOST, linksIn, payloadText, publisherNode, publisherOf } from "./schema-evidence-helpers.mjs";
+import { galleryImageNodes } from "./build-destination-schema.mjs";
 
 export { DOCTOR_ID };
 export const GUIDE_MENTIONS = [`${ORIGIN}/#term-se35`, `${ORIGIN}/#term-se1658`];
 const REGISTRY_HOSTS = /(^|\.)satusehat\.kemkes\.go\.id$|(^|\.)kki\.go\.id$|(^|\.)mountijen\.com$/;
 
-export function buildGuideEvidence(source, ledger) {
+export function buildGuideEvidence(source, ledger, { imageRights = null } = {}) {
   // Photos moved from a markdown table into a section's structured gallery (2026-11-27) are evidence links too.
-  const galleryLinks = (source?.content?.payload?.sections ?? [])
+  const galleryItems = (source?.content?.payload?.sections ?? [])
     .flatMap((section) => section?.gallery?.items ?? [])
-    .filter((item) => typeof item?.src === "string")
-    .map((item) => [new URL(item.src, ORIGIN).href, item.caption ?? ""]);
+    .filter((item) => typeof item?.src === "string");
+  // A gallery photo the ledger does not know (a crew trip photo) is stated with the same ImageObject the destination
+  // and tour pages use for it, so the page's DOM and its graph list the same photos under the same @id.
+  const tripNodes = new Map(galleryImageNodes(galleryItems, null, imageRights).map((n) => [n.contentUrl, n]));
+  const galleryLinks = galleryItems.map((item) => [new URL(item.src, ORIGIN).href, item.caption ?? ""]);
   const links = [...linksIn(payloadText(source)), ...galleryLinks];
   const citation = [];
   const media = new Map();
@@ -33,7 +37,7 @@ export function buildGuideEvidence(source, ledger) {
     if (OWN_HOST.test(host)) {
       const file = url.split("/").pop().toLowerCase();
       const entry = [...ledger.bySlug.values()].find((e) => e.imageUrl && e.imageUrl.split("/").pop().toLowerCase() === file);
-      const image = entry ? ledger.imageObject(entry.slug) : null;
+      const image = entry ? ledger.imageObject(entry.slug) : tripNodes.get(url) ?? null;
       if (image) media.set(image["@id"], image);
       continue;
     }
@@ -48,8 +52,8 @@ export function buildGuideEvidence(source, ledger) {
   return { citation, associatedMedia: [...media.values()] };
 }
 
-export function buildGuideWebPageExtras(source, ledger, { reviewerId = null } = {}) {
-  const { citation, associatedMedia } = buildGuideEvidence(source, ledger);
+export function buildGuideWebPageExtras(source, ledger, { reviewerId = null, imageRights = null } = {}) {
+  const { citation, associatedMedia } = buildGuideEvidence(source, ledger, { imageRights });
   return {
     // The founder wrote the guide. The reviewer comes only from people.json contentReviews (content-reviews.mjs).
     author: { "@id": FOUNDER_ID },

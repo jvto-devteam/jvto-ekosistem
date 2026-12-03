@@ -318,7 +318,10 @@ async function buildSchemaOutput(source) {
   }
 
   if (source.route === "/travel-guide/ijen-health-screening") {
-    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildGuideWebPageExtras(source, ledger, { reviewerId: pageReviewerId(loadContentReviews(ROOT), source.route) }));
+    // Image licence paths shared with the destination and tour galleries (destinations hub detailCopy.imageRights).
+    const hub = await readJson("1-knowledge-and-evidence-core/destinations/index.source.json");
+    const imageRights = hub?.content?.payload?.pageContent?.detailCopy?.imageRights ?? null;
+    Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildGuideWebPageExtras(source, ledger, { reviewerId: pageReviewerId(loadContentReviews(ROOT), source.route), imageRights }));
   } else if ((source.domain === "blog" && source.slug !== "index") || source.domain === "travel-guide") {
     // travel-guide includes its index hub: a collection page, but the founder still authors it.
     Object.assign(nodes.find((n) => n["@id"] === `${pageUrl}#webpage`), buildArticleEeatExtras(source, { ledger, orgNode, reviewerId: pageReviewerId(loadContentReviews(ROOT), source.route) }));
