@@ -16,7 +16,7 @@
     "reconcile:facts": "node scripts/reconcile-facts.mjs",
     "check:data-hygiene": "node scripts/audit-data-hygiene.mjs",
     "check:determinism": "node scripts/check-render-determinism.mjs",
-    "preflight": "npm run validate:schema && npm run test:review-schema && npm run test:schema && npm run check:single-home && npm run reconcile:facts && npm run check:determinism && npm run check:data-hygiene",
+    "preflight": "npm run validate:schema && npm run test:review-schema && npm run test:schema && npm run check:single-home && npm run reconcile:facts && npm run check:determinism && npm run check:data-hygiene && npm run test:ymyl && npm run test:schema-parity && npm run check:schema-parity",
     "verify:live-parity": "node scripts/verify-live-parity.mjs",
     "validate:schema": "node scripts/validate-schema.mjs",
     "sync:booking": "node scripts/sync-booking-data.mjs",
@@ -34,7 +34,10 @@
     "audit:website-live": "node scripts/live-html-audit.mjs",
     "check:single-home": "node scripts/check-single-home.mjs --family=all && node scripts/check-single-home.mjs --cross-family",
     "audit:duplicate-content": "node scripts/check-single-home.mjs --within-file",
-    "test:live-audit": "node scripts/test/live-html-audit.test.mjs"
+    "test:live-audit": "node scripts/test/live-html-audit.test.mjs",
+    "check:schema-parity": "node scripts/check-schema-parity.mjs",
+    "test:schema-parity": "node scripts/test/schema-parity.test.mjs",
+    "test:ymyl": "node scripts/test/ymyl-language.test.mjs"
   },
   "engines": {
     "node": ">=18"
