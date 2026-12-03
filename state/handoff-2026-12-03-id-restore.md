@@ -29,3 +29,9 @@ Baca ini dulu sesudah compact. Aturan kerja pemilik tetap sama dengan `state/han
 | Bukti | `state/qa/id-restore-after-2026-12-03.json` |
 
 Kandidat berikutnya (data, belum dikerjakan): 5 halaman `/id/` melewati target panjang pemilik (judul >60 atau deskripsi >155): ijen-crater, tumpak-sewu, madakaripura, papuma, ijen-health-screening.
+
+Temuan pemeriksa independen di produksi 2026-12-03 (bukan kerusakan akibat restore; kondisi yang sama dengan sebelum 1 Des, belum dikerjakan):
+- Tag bahasa halaman (`<html lang>`) di 8 halaman `/id/` masih "en", padahal isinya Indonesia (og:locale id_ID, JSON-LD inLanguage id). Perbaikan di layout jvto-web.
+- `/id/tours/from-bali` dan `/id/tours/from-surabaya` belum memuat baris "Tidak termasuk" dan syarat bayar/pembatalan yang ada di versi Inggris.
+- Label tautan balik beda: halaman destinasi "English version", halaman tour/panduan "Versi bahasa Inggris".
+- Kalimat "Google Maps satu-satunya rating" bersebelahan dengan badge Trustpilot/TripAdvisor (sama di versi Inggris).
