@@ -426,6 +426,10 @@
           "status": "shown",
           "proof": "web:page.tsx+TourDetail.tsx; eko:build-tourist-trip.mjs"
         },
+        "fieldGallery": {
+          "status": "shown",
+          "proof": "web:TourDetail.tsx section data-tour-field-photos (EvidenceGallery, rendered only with src+caption+creator); eko:build-tourist-trip.mjs TouristTrip.image ImageObjects with creator #person (decision trip-photos-to-web)"
+        },
         "gear": {
           "status": "shown",
           "proof": "web:DestinationDetailView.tsx+TourDetail.tsx"
@@ -631,8 +635,8 @@
           "proof": "web:destinations/[slug] DestinationAnswerBlocks.tsx (question H2, answer, body_md, groups) and FAQPage + WebPage.hasPart from the same blocks; /id/destinations/[slug] the same from i18n.id.answerBlocks, for the five destination overlays (Ijen, Bromo, Tumpak Sewu, Madakaripura, Papuma; corrected 2026-11-30, Wave 4)"
         },
         "gallery": {
-          "status": "internal",
-          "reason": "F5 2026-11-27: empty slot until photos with a recorded creator arrive (P2-CREW-FIELD). No jvto-web renderer exists yet (measured 2026-11-30); the renderer is master plan Wave 2"
+          "status": "shown",
+          "proof": "web:destinations/[slug]/page.tsx EvidenceGallery under detailCopy.galleryHeading (src+caption+creator only); eko:build-destination-schema.mjs galleryImageNodes ImageObject with creator #person, license, acquireLicensePage"
         },
         "operationalCard": {
           "status": "shown",
