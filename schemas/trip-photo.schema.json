@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trip-photo.schema.json",
+  "title": "Crew trip photo (trip-photo-inventory.json photos[])",
+  "description": "One photo from the Instagram posting queue. Written by scripts/harvest-trip-photos.mjs; only curation is hand-edited. No guest-identifying field: bookingRef is a one-way hash of the booking id.",
+  "type": "object",
+  "required": ["id", "bookingRef", "sourceUrl", "stage", "photographer", "crew", "curation"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^tp-[0-9a-f]{12}$" },
+    "bookingRef": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+    "position": { "type": "integer", "minimum": 0 },
+    "sourceUrl": { "type": "string", "pattern": "^https://" },
+    "sourceHost": { "type": "string" },
+    "stage": { "enum": ["pickup", "destination", "medical", "drop", null] },
+    "destinationSlug": { "type": ["string", "null"] },
+    "sheetLabel": { "type": "string" },
+    "labelMismatch": { "type": "boolean" },
+    "packageCode": { "type": ["string", "null"], "pattern": "^package-" },
+    "productSlug": { "type": ["string", "null"], "pattern": "^tours__" },
+    "photographer": { "type": ["string", "null"], "description": "people.json crew.roster code (published crew only)" },
+    "photographerUnmatched": { "type": ["string", "null"], "description": "Listed By name with no published roster record: an open slot, never published" },
+    "crew": { "type": "array", "items": { "type": "string" } },
+    "uploadDate": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "fetch": { "type": "object" },
+    "width": { "type": ["integer", "null"] },
+    "height": { "type": ["integer", "null"] },
+    "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "duplicateOf": { "type": ["string", "null"] },
+    "curation": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["candidate", "approved", "rejected"] },
+        "caption": { "type": ["string", "null"] },
+        "reason": { "type": ["string", "null"] },
+        "targets": { "type": "array", "items": { "type": "string" }, "description": "Where an approved photo is shown: destination:<slug>, tour:<contract>, guide:<travel-guide slug>" },
+        "publishedSrc": { "type": ["string", "null"], "description": "jvto-web public path of the converted file" }
+      }
+    }
+  }
+}

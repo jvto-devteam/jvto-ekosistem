@@ -319,6 +319,11 @@
       "status": "internal",
       "reason": "process",
       "note": "ops rules and indexes; booking-level, not visitor content"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/media/trip-photo-inventory[.]json$",
+      "status": "internal",
+      "reason": "2026-12-03 decision trip-photos-to-web: curation ledger of crew trip photos (source URLs, hashes, roster codes; no guest data). Never rendered directly: approved photos are copied into destination gallery[] and tour fieldGallery[], which are the shown fields."
     }
   ],
   "fields": {

@@ -236,4 +236,31 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
   assert.ok(live.aggregateOfferNode.offers.every((offer) => offer.availability === "https://schema.org/InStock"));
 }
 
+// fieldGallery (decision trip-photos-to-web): one credited ImageObject per photo, about the trip, listed after the
+// banner; a photo without a creator is not emitted. No fieldGallery = the banner alone, unchanged.
+{
+  const SITE = "https://javavolcano-touroperator.com";
+  const rights = { licensePath: "/policy/image-license", acquireLicensePath: "/contact" };
+  const pkg = {
+    ...FULL_PKG,
+    fieldGallery: [
+      { src: "/images/trips/mount-bromo/tp-0123456789ab.webp", caption: "Sunrise over the Bromo caldera", creator: "boy", credit: "Photo: Boy, JVTO guide", uploadDate: "2026-09-13", width: 1200, height: 1500, sha256: "a".repeat(64) },
+      { src: "/images/trips/mount-bromo/tp-ba9876543210.webp", caption: "No creator", creator: "" },
+    ],
+  };
+  const result = buildTouristTripOfferNodes(pkg, ROUTE, { imageRights: rights });
+  assert.equal(result.galleryNodes.length, 1);
+  const [node] = result.galleryNodes;
+  assert.equal(node["@type"], "ImageObject");
+  assert.equal(node.creator["@id"], `${SITE}/why-jvto/our-team/boy#person`);
+  assert.equal(node.about["@id"], `${SITE}${ROUTE}#tour`);
+  assert.equal(node.license, `${SITE}/policy/image-license`);
+  assert.equal(result.touristTripNode.image.length, 2);
+  assert.deepEqual(result.touristTripNode.image[1], { "@id": node["@id"] });
+
+  const plain = buildTouristTripOfferNodes(FULL_PKG, ROUTE);
+  assert.deepEqual(plain.galleryNodes, []);
+  assert.equal(plain.touristTripNode.image.length, 1);
+}
+
 console.log("build-tourist-trip.test.mjs: all assertions passed");
