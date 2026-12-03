@@ -3843,6 +3843,27 @@
         "bbksda-se-2047",
         "C1"
       ],
+      "fanoutTags": [
+        "is ijen open today",
+        "ijen closed today",
+        "ijen opening hours",
+        "paltuding trail status"
+      ],
+      "scope": {
+        "answers": [
+          "open-today"
+        ],
+        "notHere": [
+          {
+            "topic": "Rijik monthly closure dates",
+            "home": "/travel-guide/rijik-monthly-closure"
+          },
+          {
+            "topic": "Weather and closure status",
+            "home": "/travel-guide/weather-and-closures"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "status-access",
       "queryOwner": "/destinations/ijen-crater"
@@ -3857,6 +3878,29 @@
         "bbksda-se-1658",
         "C4"
       ],
+      "fanoutTags": [
+        "ijen health certificate",
+        "surat keterangan sehat",
+        "doctor letter for ijen",
+        "se.35 health requirement"
+      ],
+      "facts": [
+        {
+          "claimRef": "bbksda-se-35",
+          "value": "SE.35/K2/BIDTEK.1/KSA/1/2024"
+        }
+      ],
+      "scope": {
+        "answers": [
+          "access-requirement"
+        ],
+        "notHere": [
+          {
+            "topic": "How the health screening is done on tour",
+            "home": "/travel-guide/ijen-health-screening"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "health-safety",
       "queryOwner": "/travel-guide/ijen-health-screening"
@@ -3883,6 +3927,17 @@
       "claimRefs": [
         "bbksda-se-2047"
       ],
+      "fanoutTags": [
+        "ijen blue fire",
+        "what time is blue fire",
+        "kawah ijen blue flames",
+        "blue fire season"
+      ],
+      "scope": {
+        "answers": [
+          "signature-experience"
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "experience",
       "queryOwner": "/destinations/ijen-crater"
@@ -3908,6 +3963,27 @@
       "claimRefs": [
         "C1"
       ],
+      "fanoutTags": [
+        "ijen gas mask",
+        "sulphur gas at ijen",
+        "is ijen gas dangerous",
+        "gas mask provided"
+      ],
+      "scope": {
+        "answers": [
+          "hazard"
+        ],
+        "notHere": [
+          {
+            "topic": "Gas and the Ijen health screening",
+            "home": "/travel-guide/ijen-health-screening"
+          },
+          {
+            "topic": "Safety rules on JVTO tours",
+            "home": "/travel-guide/safety-on-tours"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "health-safety",
       "queryOwner": "/destinations/ijen-crater"
@@ -3918,6 +3994,23 @@
       "answer": "The Kawah Ijen crater rim stands at about 2,386 m above sea level, and the hike starts at the Paltuding trailhead at 1,800 m. Ijen lies in East Java, Indonesia, between Banyuwangi and Bondowoso Regencies, at 8.0635° S, 114.2362° E. It is an active volcano in the Ijen Volcano Complex, a group of stratovolcanoes inside a larger caldera, and is managed as TWA Kawah Ijen, the Kawah Ijen Natural Tourism Park, by BBKSDA Jawa Timur.",
       "body_md": "| Point | Elevation |\n|---|---|\n| Paltuding trailhead (gate, parking, visitor centre) | 1,800 m |\n| Crater rim viewpoint | about 2,386 m |\n| Gain on the trail | about 590 m |\n\nJVTO's Ijen trips stay overnight in the Bondowoso area on packages from Surabaya, or in the Banyuwangi area on packages from Bali; the screening doctor comes to the hotel in the evening, and the drive to Paltuding leaves around midnight.",
       "claimRefs": [],
+      "fanoutTags": [
+        "ijen height",
+        "how high is kawah ijen",
+        "kawah ijen elevation",
+        "2386 m"
+      ],
+      "facts": [
+        {
+          "claimRef": "destination.ijen-crater.altitude",
+          "value": 2386
+        }
+      ],
+      "scope": {
+        "answers": [
+          "height"
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "status-access",
       "queryOwner": "/destinations/ijen-crater"
@@ -3930,6 +4023,29 @@
       "claimRefs": [
         "hpwki"
       ],
+      "fanoutTags": [
+        "ijen hike difficulty",
+        "how hard is ijen",
+        "ijen hike distance",
+        "ijen hike duration"
+      ],
+      "facts": [
+        {
+          "claimRef": "destination.ijen-crater.difficulty_level",
+          "value": "Moderate to strenuous"
+        }
+      ],
+      "scope": {
+        "answers": [
+          "difficulty"
+        ],
+        "notHere": [
+          {
+            "topic": "Packing and fitness for the hike",
+            "home": "/travel-guide/packing-and-fitness"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "experience",
       "queryOwner": "/destinations/ijen-crater"
@@ -3988,6 +4104,22 @@
         "C2",
         "C3"
       ],
+      "fanoutTags": [
+        "ijen tour from bali",
+        "bali to ijen",
+        "ijen trip from bali price"
+      ],
+      "scope": {
+        "answers": [
+          "from-bali-surabaya-price"
+        ],
+        "notHere": [
+          {
+            "topic": "Every Ijen tour from Bali with prices",
+            "home": "/tours/from-bali"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/ijen-crater"
@@ -4001,6 +4133,22 @@
         "C2",
         "C3"
       ],
+      "fanoutTags": [
+        "ijen tour from surabaya",
+        "surabaya to ijen",
+        "ijen trip from surabaya price"
+      ],
+      "scope": {
+        "answers": [
+          "from-bali-surabaya-price"
+        ],
+        "notHere": [
+          {
+            "topic": "Every Ijen tour from Surabaya with prices",
+            "home": "/tours/from-surabaya"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/ijen-crater"
@@ -4020,6 +4168,29 @@
         "C1",
         "C5"
       ],
+      "fanoutTags": [
+        "who operates ijen tours",
+        "licensed ijen tour operator",
+        "ijen operator licence",
+        "nib of ijen operator"
+      ],
+      "facts": [
+        {
+          "claimRef": "nib",
+          "value": "1102230032918"
+        }
+      ],
+      "scope": {
+        "answers": [
+          "operator"
+        ],
+        "notHere": [
+          {
+            "topic": "Licences, NIB and TDUP documents",
+            "home": "/verify-jvto/legal"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/ijen-crater"

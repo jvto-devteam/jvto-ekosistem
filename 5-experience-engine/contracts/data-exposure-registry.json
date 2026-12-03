@@ -49,6 +49,12 @@
       "proof": "web destinationDetail.ts -> DestinationDetailView (fields below)"
     },
     {
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/fanout-coverage[.]json$",
+      "status": "internal",
+      "reason": "process",
+      "note": "fan-out coverage contract (strategy delta W2, PRIORITIES G6): which answer block answers which of the 8 sub-questions on Ijen, Bromo and Tumpak Sewu. Read by scripts/check-schema-parity.mjs rule G6 and scripts/test/fanout-contract.test.mjs; the blocks it names render through the destination answer-block section, this file prints nothing itself"
+    },
+    {
       "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/destinations-master[.]json$",
       "status": "derived-of",
       "of": "1-knowledge-and-evidence-core/destination-knowledge/<slug>.content.json",
@@ -633,7 +639,7 @@
         },
         "answerBlocks": {
           "status": "shown",
-          "proof": "web:destinations/[slug] DestinationAnswerBlocks.tsx (question H2, answer, body_md, groups) and FAQPage + WebPage.hasPart from the same blocks; /id/destinations/[slug] the same from i18n.id.answerBlocks, for the five destination overlays (Ijen, Bromo, Tumpak Sewu, Madakaripura, Papuma; corrected 2026-11-30, Wave 4)"
+          "proof": "web:destinations/[slug] DestinationAnswerBlocks.tsx (question H2, answer, body_md, groups) and FAQPage + WebPage.hasPart from the same blocks; /id/destinations/[slug] the same from i18n.id.answerBlocks, for the five destination overlays (Ijen, Bromo, Tumpak Sewu, Madakaripura, Papuma; corrected 2026-11-30, Wave 4). Since 2026-12-03 (W2) the same blocks carry fanoutTags, scope.answers/notHere and facts[]; eko gate G6 (scripts/lib/fanout-contract.mjs) proves each G6 sub-question is answered by a block the built FAQPage renders"
         },
         "gallery": {
           "status": "internal",

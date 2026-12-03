@@ -1,0 +1,189 @@
+{
+  "schema_version": "jvto/contract/fanout-coverage/v1",
+  "note": "Fan-out coverage contract for PRIORITIES G6 (8 sub-questions per pillar, lever L3). A cell names the answer blocks that render the theme on that pillar; a theme the place does not have is marked notApplicable with a reason, never silently dropped. Gate: scripts/check-schema-parity.mjs rule G6 (scripts/lib/fanout-contract.mjs). Coverage is judged on the built FAQPage, so a block the builder drops cannot count.",
+  "themes": [
+    {
+      "key": "height",
+      "label": "Height and location",
+      "question": "How high is it, and where is it?"
+    },
+    {
+      "key": "access-requirement",
+      "label": "Ticket, permit or health certificate",
+      "question": "Do I need a ticket, a permit or a health certificate to enter?"
+    },
+    {
+      "key": "open-today",
+      "label": "Open today and closures",
+      "question": "Is it open today, and what can close it?"
+    },
+    {
+      "key": "signature-experience",
+      "label": "Signature experience and timing",
+      "question": "What is the signature experience, and when do you see it?"
+    },
+    {
+      "key": "difficulty",
+      "label": "Duration and difficulty of the walk",
+      "question": "How long and how hard is the walk?"
+    },
+    {
+      "key": "hazard",
+      "label": "Hazard and protection",
+      "question": "Is it dangerous, and what protects me?"
+    },
+    {
+      "key": "operator",
+      "label": "Who operates the trip",
+      "question": "Who operates the trip, and under which licences?"
+    },
+    {
+      "key": "from-bali-surabaya-price",
+      "label": "Getting there from Bali or Surabaya, and price",
+      "question": "How do I get there from Bali or Surabaya, and what does it cost?"
+    }
+  ],
+  "pillars": [
+    {
+      "slug": "ijen-crater",
+      "route": "/destinations/ijen-crater",
+      "cells": {
+        "height": {
+          "blocks": [
+            "height-location"
+          ]
+        },
+        "access-requirement": {
+          "blocks": [
+            "health-certificate-mandatory"
+          ]
+        },
+        "open-today": {
+          "blocks": [
+            "is-ijen-open-today"
+          ]
+        },
+        "signature-experience": {
+          "blocks": [
+            "blue-fire-when"
+          ]
+        },
+        "difficulty": {
+          "blocks": [
+            "hike-difficulty"
+          ]
+        },
+        "hazard": {
+          "blocks": [
+            "gas-mask"
+          ]
+        },
+        "operator": {
+          "blocks": [
+            "who-operates"
+          ]
+        },
+        "from-bali-surabaya-price": {
+          "blocks": [
+            "from-surabaya",
+            "from-bali"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "mount-bromo",
+      "route": "/destinations/mount-bromo",
+      "cells": {
+        "height": {
+          "blocks": [
+            "height-location"
+          ]
+        },
+        "access-requirement": {
+          "blocks": [
+            "bromo-health-certificate"
+          ]
+        },
+        "open-today": {
+          "blocks": [
+            "is-bromo-open-today"
+          ]
+        },
+        "signature-experience": {
+          "blocks": [
+            "sunrise-viewpoints"
+          ]
+        },
+        "difficulty": {
+          "blocks": [
+            "crater-rim-steps"
+          ]
+        },
+        "hazard": {
+          "blocks": [
+            "families-safety"
+          ]
+        },
+        "operator": {
+          "blocks": [
+            "who-operates"
+          ]
+        },
+        "from-bali-surabaya-price": {
+          "blocks": [
+            "from-surabaya",
+            "from-bali"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tumpak-sewu-waterfall",
+      "route": "/destinations/tumpak-sewu-waterfall",
+      "cells": {
+        "height": {
+          "blocks": [
+            "height"
+          ]
+        },
+        "access-requirement": {
+          "blocks": [
+            "entrance-fees"
+          ]
+        },
+        "open-today": {
+          "blocks": [
+            "rain-closure"
+          ]
+        },
+        "signature-experience": {
+          "blocks": [
+            "viewpoint-or-descent"
+          ]
+        },
+        "difficulty": {
+          "blocks": [
+            "canyon-descent"
+          ]
+        },
+        "hazard": {
+          "blocks": [
+            "is-tumpak-sewu-dangerous"
+          ]
+        },
+        "operator": {
+          "blocks": [
+            "who-operates"
+          ]
+        },
+        "from-bali-surabaya-price": {
+          "blocks": [
+            "from-surabaya",
+            "from-bali"
+          ]
+        }
+      }
+    }
+  ]
+}

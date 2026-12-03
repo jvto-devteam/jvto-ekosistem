@@ -12,11 +12,14 @@
 // R7 type discipline     destinations/detail carries TouristDestination; MedicalProcedure is absent
 // R8 one name            TouristDestination/TouristAttraction name equals the source canonical name
 // R9 status freshness    ops/volcanic-status.json is within its own staleAfterHours (48h default)
+// G6 fan-out coverage    every G6 sub-question on the three pillars is answered by a block that the built
+//                        FAQPage actually renders (scripts/lib/fanout-contract.mjs, PRIORITIES G6)
 //
 // Usage: node scripts/check-schema-parity.mjs [--now=<iso>] [--verbose]
 // Exit 0 = all rules pass, 1 = at least one rule failed, 2 = could not run.
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { validateFanout } from "./lib/fanout-contract.mjs";
 
 const ROOT = process.cwd();
 const PAGES_DIR = process.env.PARITY_PAGES_DIR || path.join(ROOT, "5-experience-engine/json-ld/pages");
@@ -26,6 +29,9 @@ const PEOPLE_PATH = path.join(ROOT, "1-knowledge-and-evidence-core/people-and-cr
 const ENTITIES_PATH = path.join(ROOT, "1-knowledge-and-evidence-core/organization-identity/external-entities.json");
 const WEB_ROOT = process.env.JVTO_WEB_PATH ?? path.resolve(ROOT, "..", "jvto-web");
 const STATUS_PATH = path.join(WEB_ROOT, "public/ops/volcanic-status.json");
+const FANOUT_PATH = path.join(DEST_DIR, "fanout-coverage.json");
+const ROUTE_INDEX_PATH = path.join(ROOT, "5-experience-engine/manifests/route-output-index.json");
+const G6_LABEL = "G6 fan-out coverage";
 const SITE = "https://javavolcano-touroperator.com";
 const DEFAULT_STALE_HOURS = 48;
 
@@ -245,6 +251,36 @@ async function ruleR9() {
   return [];
 }
 
+// ── G6 ────────────────────────────────────────────────────────────────────────
+// PRIORITIES G6: the eight fan-out sub-questions, on Ijen, Bromo and Tumpak Sewu, each answered by a block
+// that the built FAQPage renders. The contract itself lives in destination-knowledge/fanout-coverage.json;
+// the rule is pure logic, so the seeded-defect test in scripts/test/fanout-contract.test.mjs can prove it fails.
+let g6Summary = "";
+async function ruleG6(pages) {
+  let contract;
+  try {
+    contract = await readJson(FANOUT_PATH);
+  } catch (err) {
+    if (err.code === "ENOENT") return [`fan-out contract not found at ${FANOUT_PATH}`];
+    throw err;
+  }
+  const destinations = [];
+  for (const file of (await readdir(DEST_DIR)).filter((f) => f.endsWith(".content.json")).sort()) {
+    destinations.push({ slug: file.slice(0, -".content.json".length), doc: await readJson(path.join(DEST_DIR, file)) });
+  }
+  const routes = new Set((await readJson(ROUTE_INDEX_PATH)).routes.map((r) => r.route));
+  const faqQuestions = {};
+  for (const { route, nodes } of pages) {
+    const m = /^\/destinations\/([^/]+)$/.exec(route);
+    if (!m) continue;
+    const faq = nodes.find((n) => has(typesOf(n), "FAQPage"));
+    faqQuestions[m[1]] = [].concat(faq?.mainEntity ?? []).map((q) => q?.name).filter(Boolean);
+  }
+  const { failures, covered, total } = validateFanout({ contract, destinations, routes, faqQuestions });
+  g6Summary = `${covered}/${total} cells on ${(contract.pillars ?? []).length} pillars`;
+  return failures;
+}
+
 async function main() {
   const pages = await loadPages();
   if (!pages.length) throw new Error(`no schema outputs under ${PAGES_DIR}`);
@@ -260,6 +296,7 @@ async function main() {
     ["R7 type discipline", () => ruleR7R8(pages, groups)],
     ["R8 canonical name", () => ruleR8(pages)],
     ...(process.env.PARITY_SKIP_STATUS ? [] : [["R9 status freshness", () => ruleR9()]]),
+    [G6_LABEL, () => ruleG6(pages)],
   ];
 
   let failed = 0;
@@ -272,7 +309,7 @@ async function main() {
       for (const line of (VERBOSE ? failures : failures.slice(0, 8))) console.log(`       ${line}`);
       if (!VERBOSE && failures.length > 8) console.log(`       … ${failures.length - 8} more`);
     } else {
-      console.log(`ok   ${label}`);
+      console.log(`ok   ${label}${label === G6_LABEL && g6Summary ? ` — ${g6Summary}` : ""}`);
     }
   }
   console.log(failed ? `\n${failed} parity failure(s)` : "\nall parity rules passed");

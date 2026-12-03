@@ -1029,6 +1029,23 @@
       "answer": "Tumpak Sewu Waterfall drops about 120 m: that is the height of the falls themselves, from the canyon lip to the pool at the base. The site sits about 500 m above sea level, so the elevation figure and the waterfall height are two different measures. The falls form a semicircular, horseshoe-shaped curtain of more than 120 separate streams pouring down a volcanic cliff, which is why it is called Java's Niagara. The descent from the rim to the base covers about 150 m of elevation change.",
       "body_md": "| Measure | Figure |\n|---|---|\n| Height of the falls (drop) | about 120 m |\n| Elevation of the site above sea level | about 500 m |\n| Elevation change on the descent, rim to base | about 150 m |\n| Number of streams in the curtain | more than 120, widest in the wet season |\n\nThe walking route recorded on AllTrails for the viewpoint area runs between about 510 and 570 m above sea level.",
       "claimRefs": [],
+      "fanoutTags": [
+        "tumpak sewu height",
+        "how high is tumpak sewu",
+        "120 m waterfall",
+        "tumpak sewu waterfall height"
+      ],
+      "facts": [
+        {
+          "claimRef": "destination.tumpak-sewu-waterfall.display_height_m",
+          "value": 120
+        }
+      ],
+      "scope": {
+        "answers": [
+          "height"
+        ]
+      },
       "lastSignificantChange": "2026-11-30",
       "group": "status-access",
       "queryOwner": "/destinations/tumpak-sewu-waterfall"
@@ -1051,6 +1068,16 @@
       "claimRefs": [
         "C1"
       ],
+      "fanoutTags": [
+        "tumpak sewu viewpoint",
+        "see tumpak sewu without descending",
+        "tumpak sewu rim panorama"
+      ],
+      "scope": {
+        "answers": [
+          "signature-experience"
+        ]
+      },
       "lastSignificantChange": "2026-11-30",
       "group": "canyon-descent",
       "queryOwner": "/destinations/tumpak-sewu-waterfall"
@@ -1061,6 +1088,29 @@
       "answer": "The Tumpak Sewu descent is about 1 km (about 2 km there and back) and takes about 90 minutes down at a careful pace, after the 10-minute walk to the rim viewpoint. The route goes down around 600 irregular steps that are slippery in places, a bamboo-ladder section assisted by local guides, and a river crossing that is knee-deep in the dry season and can be waist-deep in the monsoon, to the wide pool at the base. JVTO rates it moderate to hard and allows 2 to 3 hours on site, including the climb back up.",
       "body_md": "The way back is the same route uphill, so plan for the climb as well as the descent. Tour pages list the effort for the whole day as strenuous. The route stage by stage, from the rim to the pool, and when the guide calls the descent off: [Tumpak Sewu Logistics](/travel-guide/tumpak-sewu-logistics).",
       "claimRefs": [],
+      "fanoutTags": [
+        "tumpak sewu descent",
+        "how hard is the tumpak sewu descent",
+        "tumpak sewu steps",
+        "how long is the tumpak sewu descent"
+      ],
+      "facts": [
+        {
+          "claimRef": "destination.tumpak-sewu-waterfall.duration",
+          "value": "2–3 hours"
+        }
+      ],
+      "scope": {
+        "answers": [
+          "difficulty"
+        ],
+        "notHere": [
+          {
+            "topic": "Tumpak Sewu logistics: steps, ropes and river crossing",
+            "home": "/travel-guide/tumpak-sewu-logistics"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-30",
       "group": "canyon-descent",
       "queryOwner": "/destinations/tumpak-sewu-waterfall"
@@ -1073,6 +1123,16 @@
       "claimRefs": [
         "C1"
       ],
+      "fanoutTags": [
+        "is tumpak sewu dangerous",
+        "tumpak sewu slippery",
+        "tumpak sewu safety"
+      ],
+      "scope": {
+        "answers": [
+          "hazard"
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "canyon-descent",
       "queryOwner": "/destinations/tumpak-sewu-waterfall"
@@ -1086,6 +1146,22 @@
         "C1",
         "POL-BPC-11"
       ],
+      "fanoutTags": [
+        "tumpak sewu rainy season",
+        "is tumpak sewu open in the rain",
+        "tumpak sewu closure"
+      ],
+      "scope": {
+        "answers": [
+          "open-today"
+        ],
+        "notHere": [
+          {
+            "topic": "Weather and closure status",
+            "home": "/travel-guide/weather-and-closures"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "status-access",
       "queryOwner": "/destinations/tumpak-sewu-waterfall"
@@ -1155,6 +1231,22 @@
         "C2",
         "C3"
       ],
+      "fanoutTags": [
+        "tumpak sewu tour from surabaya",
+        "surabaya to tumpak sewu",
+        "tumpak sewu trip price"
+      ],
+      "scope": {
+        "answers": [
+          "from-bali-surabaya-price"
+        ],
+        "notHere": [
+          {
+            "topic": "Every Tumpak Sewu tour from Surabaya with prices",
+            "home": "/tours/from-surabaya"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/tumpak-sewu-waterfall"
@@ -1168,6 +1260,22 @@
         "C2",
         "C3"
       ],
+      "fanoutTags": [
+        "tumpak sewu tour from bali",
+        "bali to tumpak sewu",
+        "tumpak sewu from bali price"
+      ],
+      "scope": {
+        "answers": [
+          "from-bali-surabaya-price"
+        ],
+        "notHere": [
+          {
+            "topic": "Every Tumpak Sewu tour from Bali with prices",
+            "home": "/tours/from-bali"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/tumpak-sewu-waterfall"
@@ -1198,6 +1306,29 @@
         "C1",
         "C5"
       ],
+      "fanoutTags": [
+        "who operates tumpak sewu tours",
+        "licensed tumpak sewu tour operator",
+        "tumpak sewu operator licence",
+        "nib of tumpak sewu operator"
+      ],
+      "facts": [
+        {
+          "claimRef": "nib",
+          "value": "1102230032918"
+        }
+      ],
+      "scope": {
+        "answers": [
+          "operator"
+        ],
+        "notHere": [
+          {
+            "topic": "Licences, NIB and TDUP documents",
+            "home": "/verify-jvto/legal"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/tumpak-sewu-waterfall"
@@ -1251,6 +1382,22 @@
         "POL-IE-01",
         "POL-IE-06"
       ],
+      "fanoutTags": [
+        "tumpak sewu entrance fee",
+        "tumpak sewu ticket",
+        "is the entrance fee included"
+      ],
+      "scope": {
+        "answers": [
+          "access-requirement"
+        ],
+        "notHere": [
+          {
+            "topic": "What every package includes and excludes",
+            "home": "/policy/inclusions-exclusions"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-30",
       "group": "status-access",
       "queryOwner": "/destinations/tumpak-sewu-waterfall"

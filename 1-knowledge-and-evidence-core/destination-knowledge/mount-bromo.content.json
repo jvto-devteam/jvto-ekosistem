@@ -4526,6 +4526,23 @@
       "claimRefs": [
         "C1"
       ],
+      "fanoutTags": [
+        "is bromo open today",
+        "bromo closed today",
+        "bromo park status",
+        "bromo closure today"
+      ],
+      "scope": {
+        "answers": [
+          "open-today"
+        ],
+        "notHere": [
+          {
+            "topic": "Weather and closure status",
+            "home": "/travel-guide/weather-and-closures"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "status-access",
       "queryOwner": "/destinations/mount-bromo"
@@ -4536,6 +4553,23 @@
       "answer": "Mount Bromo rises to 2,329 m above sea level inside the Tengger Caldera in East Java, Indonesia, at 7.942° S, 112.953° E. The caldera straddles the Probolinggo, Pasuruan, Malang and Lumajang Regencies, and Bromo sits within Bromo Tengger Semeru National Park, near the villages of Cemoro Lawang and Sukapura. The classic sunrise viewpoint, Penanjakan, stands higher than the volcano itself, at 2,770 m on the caldera rim, and Surabaya's Juanda Airport is about 2 to 3 hours away by road.",
       "body_md": "| Point | Elevation |\n|---|---|\n| Penanjakan 1 viewpoint, on the caldera rim | 2,770 m |\n| King Kong Hill, lower on the same ridge | about 2,600 m |\n| Bromo crater rim | 2,329 m |\n| Sea of Sand, the caldera floor | about 2,100 m |\n\nThe name Bromo comes from the Javanese pronunciation of Brahma, the Hindu creator god. Bromo is an active volcano, and its smoking crater is part of the visit.",
       "claimRefs": [],
+      "fanoutTags": [
+        "bromo height",
+        "how high is mount bromo",
+        "mount bromo elevation",
+        "2329 m"
+      ],
+      "facts": [
+        {
+          "claimRef": "destination.mount-bromo.altitude",
+          "value": 2329
+        }
+      ],
+      "scope": {
+        "answers": [
+          "height"
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "status-access",
       "queryOwner": "/destinations/mount-bromo"
@@ -4546,6 +4580,23 @@
       "answer": "Bromo's sunrise is watched from viewpoints on the Tengger Caldera rim, looking over Mount Bromo, Mount Batok and, behind them, Mount Semeru. JVTO defaults to King Kong Hill, at about 2,600 m, for balanced framing and fewer people; Penanjakan 1, at 2,770 m, is the highest, most iconic and busiest; Seruni Point is the lowest and quietest, with a partial caldera view; and Mentigen Hill is within walking distance of Cemoro Lawang. Your guide picks the viewpoint on the night from route, crowds and cloud.",
       "body_md": "| Viewpoint | Character |\n|---|---|\n| King Kong Hill | Mid-elevation, balanced light, less crowded; JVTO's default |\n| Penanjakan 1 (2,770 m) | Highest, the classic shot, busiest |\n| Seruni Point | Lowest, quietest, partial caldera view |\n| Mentigen Hill | Walking distance from Cemoro Lawang |\n\nIn July and August expect more than 50 jeeps at the most popular viewpoint. The viewpoints sit outside the crater exclusion zone, so they usually stay open when the crater rim is restricted. The full night plan: [Mount Bromo Logistics](/travel-guide/mount-bromo-logistics).",
       "claimRefs": [],
+      "fanoutTags": [
+        "bromo sunrise viewpoint",
+        "penanjakan viewpoint",
+        "king kong hill",
+        "best bromo viewpoint"
+      ],
+      "scope": {
+        "answers": [
+          "signature-experience"
+        ],
+        "notHere": [
+          {
+            "topic": "Bromo logistics: viewpoints, timings and jeeps",
+            "home": "/travel-guide/mount-bromo-logistics"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "sunrise-crater",
       "queryOwner": "/destinations/mount-bromo"
@@ -4582,6 +4633,22 @@
       "claimRefs": [
         "C1"
       ],
+      "fanoutTags": [
+        "bromo 253 steps",
+        "bromo crater rim walk",
+        "how hard is the bromo walk"
+      ],
+      "facts": [
+        {
+          "claimRef": "destination.mount-bromo.physical_demand",
+          "value": 3
+        }
+      ],
+      "scope": {
+        "answers": [
+          "difficulty"
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "sunrise-crater",
       "queryOwner": "/destinations/mount-bromo"
@@ -4634,6 +4701,28 @@
         "bbksda-se-35",
         "C4"
       ],
+      "fanoutTags": [
+        "bromo health certificate",
+        "do i need a health certificate for bromo",
+        "ijen health certificate"
+      ],
+      "facts": [
+        {
+          "claimRef": "bbksda-se-35",
+          "value": "SE.35/K2/BIDTEK.1/KSA/1/2024"
+        }
+      ],
+      "scope": {
+        "answers": [
+          "access-requirement"
+        ],
+        "notHere": [
+          {
+            "topic": "Ijen health certificate and screening",
+            "home": "/travel-guide/ijen-health-screening"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "health-safety",
       "queryOwner": "/destinations/mount-bromo"
@@ -4669,6 +4758,22 @@
         "C2",
         "C3"
       ],
+      "fanoutTags": [
+        "bromo tour from surabaya",
+        "surabaya to bromo",
+        "bromo trip from surabaya price"
+      ],
+      "scope": {
+        "answers": [
+          "from-bali-surabaya-price"
+        ],
+        "notHere": [
+          {
+            "topic": "Every Bromo tour from Surabaya with prices",
+            "home": "/tours/from-surabaya"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/mount-bromo"
@@ -4682,6 +4787,22 @@
         "C2",
         "C3"
       ],
+      "fanoutTags": [
+        "bromo tour from bali",
+        "bali to bromo",
+        "bromo trip from bali price"
+      ],
+      "scope": {
+        "answers": [
+          "from-bali-surabaya-price"
+        ],
+        "notHere": [
+          {
+            "topic": "Every Bromo tour from Bali with prices",
+            "home": "/tours/from-bali"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/mount-bromo"
@@ -4725,6 +4846,29 @@
         "C1",
         "C5"
       ],
+      "fanoutTags": [
+        "who operates bromo tours",
+        "licensed bromo tour operator",
+        "bromo operator licence",
+        "nib of bromo operator"
+      ],
+      "facts": [
+        {
+          "claimRef": "nib",
+          "value": "1102230032918"
+        }
+      ],
+      "scope": {
+        "answers": [
+          "operator"
+        ],
+        "notHere": [
+          {
+            "topic": "Licences, NIB and TDUP documents",
+            "home": "/verify-jvto/legal"
+          }
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/mount-bromo"
@@ -4786,6 +4930,16 @@
       "claimRefs": [
         "C1"
       ],
+      "fanoutTags": [
+        "bromo with children",
+        "bromo for older travellers",
+        "is bromo safe"
+      ],
+      "scope": {
+        "answers": [
+          "hazard"
+        ]
+      },
       "lastSignificantChange": "2026-11-26",
       "group": "health-safety",
       "queryOwner": "/destinations/mount-bromo"
