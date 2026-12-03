@@ -1,4 +1,5 @@
 import { ORG_ID } from "./build-organization.mjs";
+import { galleryImageNodes } from "./build-destination-schema.mjs";
 
 const PRODUCTION_ORIGIN = "https://javavolcano-touroperator.com";
 
@@ -167,7 +168,7 @@ export function offerAvailability(availability, now = Date.now()) {
  * Returns null (no crash) when the product contract is missing the minimum
  * fields a TouristTrip needs.
  */
-export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}) {
+export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs, imageRights } = {}) {
   if (!pkg?.name || !Array.isArray(pkg.itineraryDays) || pkg.itineraryDays.length === 0) {
     return null;
   }
@@ -207,6 +208,11 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
 
   const dayNodes = pkg.itineraryDays.map((dayItem) => buildDayNode(dayItem, pageUrl, destinationSlugs));
 
+  // Credited crew photos from this package's own departures (fieldGallery[], decision trip-photos-to-web): the
+  // same ImageObject shape as the destination galleries, creator = the crew #person, about = this trip. The banner
+  // stays first; a photo without src, caption or creator is not emitted (G3).
+  const galleryNodes = galleryImageNodes(pkg.fieldGallery, `${pageUrl}#tour`, imageRights);
+
   const touristTripNode = {
     "@id": `${pageUrl}#tour`,
     // The package is a trip and the product sold: one node, so its rating, reviews and sku sit on the Product it is.
@@ -215,7 +221,7 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
     name: pkg.name,
     description: stripHtml(pkg.description),
     url: pageUrl,
-    image: [schemaImageUrl],
+    image: [schemaImageUrl, ...galleryNodes.map((n) => ({ "@id": n["@id"] }))],
     sku: pkg.packageId,
     brand: { "@id": ORG_ID },
     additionalProperty: [
@@ -273,7 +279,7 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs } = {}
     offers: dynamicOffers,
   };
 
-  return { touristTripNode, dayNodes, aggregateOfferNode };
+  return { touristTripNode, dayNodes, aggregateOfferNode, galleryNodes };
 }
 
 /** Evidence documents (evidence-ledger slugs) every tour page cites: the company's own licences. */

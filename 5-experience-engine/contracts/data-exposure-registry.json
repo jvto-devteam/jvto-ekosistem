@@ -49,12 +49,6 @@
       "proof": "web destinationDetail.ts -> DestinationDetailView (fields below)"
     },
     {
-      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/fanout-coverage[.]json$",
-      "status": "internal",
-      "reason": "process",
-      "note": "fan-out coverage contract (strategy delta W2, PRIORITIES G6): which answer block answers which of the 8 sub-questions on Ijen, Bromo and Tumpak Sewu. Read by scripts/check-schema-parity.mjs rule G6 and scripts/test/fanout-contract.test.mjs; the blocks it names render through the destination answer-block section, this file prints nothing itself"
-    },
-    {
       "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/destinations-master[.]json$",
       "status": "derived-of",
       "of": "1-knowledge-and-evidence-core/destination-knowledge/<slug>.content.json",
@@ -327,6 +321,11 @@
       "note": "ops rules and indexes; booking-level, not visitor content"
     },
     {
+      "pattern": "^1-knowledge-and-evidence-core/media/trip-photo-inventory[.]json$",
+      "status": "internal",
+      "reason": "2026-12-03 decision trip-photos-to-web: curation ledger of crew trip photos (source URLs, hashes, roster codes; no guest data). Never rendered directly: approved photos are copied into destination gallery[] and tour fieldGallery[], which are the shown fields."
+    },
+    {
       "pattern": "^1-knowledge-and-evidence-core/policies/legislation[.]json$",
       "status": "shown",
       "proof": "generate-destination-schema -> Legislation nodes on /destinations/*; identifiers also visible in the pillar Q&A tables"
@@ -335,6 +334,12 @@
       "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/safety-permit-matrix[.]json$",
       "status": "shown",
       "proof": "generate-destination-schema -> TouristAttraction.additionalProperty and the Legislation nodes it selects"
+    },
+    {
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/fanout-coverage[.]json$",
+      "status": "internal",
+      "reason": "process",
+      "note": "fan-out coverage contract (strategy delta W2, PRIORITIES G6): which answer block answers which of the 8 sub-questions on Ijen, Bromo and Tumpak Sewu. Read by scripts/check-schema-parity.mjs rule G6 and scripts/test/fanout-contract.test.mjs; the blocks it names render through the destination answer-block section, this file prints nothing itself"
     }
   ],
   "fields": {
@@ -436,6 +441,10 @@
         "gallery": {
           "status": "shown",
           "proof": "web:page.tsx+TourDetail.tsx; eko:build-tourist-trip.mjs"
+        },
+        "fieldGallery": {
+          "status": "shown",
+          "proof": "web:TourDetail.tsx section data-tour-field-photos (EvidenceGallery, rendered only with src+caption+creator); eko:build-tourist-trip.mjs TouristTrip.image ImageObjects with creator #person (decision trip-photos-to-web)"
         },
         "gear": {
           "status": "shown",
@@ -642,8 +651,8 @@
           "proof": "web:destinations/[slug] DestinationAnswerBlocks.tsx (question H2, answer, body_md, groups) and FAQPage + WebPage.hasPart from the same blocks; /id/destinations/[slug] the same from i18n.id.answerBlocks, for the five destination overlays (Ijen, Bromo, Tumpak Sewu, Madakaripura, Papuma; corrected 2026-11-30, Wave 4). Since 2026-12-03 (W2) the same blocks carry fanoutTags, scope.answers/notHere and facts[]; eko gate G6 (scripts/lib/fanout-contract.mjs) proves each G6 sub-question is answered by a block the built FAQPage renders"
         },
         "gallery": {
-          "status": "internal",
-          "reason": "F5 2026-11-27: empty slot until photos with a recorded creator arrive (P2-CREW-FIELD). No jvto-web renderer exists yet (measured 2026-11-30); the renderer is master plan Wave 2"
+          "status": "shown",
+          "proof": "web:destinations/[slug]/page.tsx EvidenceGallery under detailCopy.galleryHeading (src+caption+creator only); eko:build-destination-schema.mjs galleryImageNodes ImageObject with creator #person, license, acquireLicensePage"
         },
         "operationalCard": {
           "status": "shown",
@@ -749,6 +758,10 @@
         "hub_region": {
           "status": "shown",
           "proof": "web:page.tsx+DestinationsHub.tsx; eko:render-llms-txt.mjs"
+        },
+        "i18n": {
+          "status": "shown",
+          "proof": "web: /id/destinations/[slug] for the id-locale-now decision reads i18n.id (name, answerFirst, meta_title_override, meta_description_override, answerBlocks with the English ids and claimRefs, health_certificate_coordination on Ijen) for the five destination overlays (Ijen, Bromo, Tumpak Sewu, Madakaripura, Papuma). The same i18n.id convention also covers the ijen-health-screening guide and the 2 tour hubs (from-bali, from-surabaya), which render-web-content-sources.mjs passes through as page.i18n.id for /id/travel-guide and /id/tours (Wave 4, 2026-11-30)"
         },
         "id": {
           "status": "internal",

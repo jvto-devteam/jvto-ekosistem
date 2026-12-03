@@ -10,6 +10,8 @@ import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 const PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
 const DESTINATIONS_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
 const PAGES_DIR = "5-experience-engine/json-ld/pages";
+/** Image licence paths shared with the destination galleries (destinations hub detailCopy.imageRights). */
+const HUB_SOURCE = "1-knowledge-and-evidence-core/destinations/index.source.json";
 const ROUTE_INDEX_PATH = "5-experience-engine/manifests/route-output-index.json";
 const SCHEMA_TYPES_INDEX_PATH = "5-experience-engine/json-ld/schema-types-index.json";
 // Matches only this generator's own output files — never touches the other
@@ -71,6 +73,8 @@ export async function generateTouristTripSchemaOutputs({
   const files = await listProductContracts(archiveRoot);
   const destinationSlugs = await listDestinationSlugs(archiveRoot);
   const ledger = await loadEvidenceLedger(archiveRoot);
+  const hub = JSON.parse(await readFile(path.join(archiveRoot, HUB_SOURCE), "utf8").catch(() => "null"));
+  const imageRights = hub?.content?.payload?.pageContent?.detailCopy?.imageRights ?? null;
 
   const written = [];
   const pdpRouteEntries = [];
@@ -80,20 +84,20 @@ export async function generateTouristTripSchemaOutputs({
   for (const file of files) {
     const pkg = await readJson(archiveRoot, path.join(PRODUCTS_DIR, file));
     const route = `/${pkg.slug}`;
-    const built = buildTouristTripOfferNodes(pkg, route, { destinationSlugs });
+    const built = buildTouristTripOfferNodes(pkg, route, { destinationSlugs, imageRights });
     if (!built) {
       console.warn(`[generate-tourist-trip-schema] skipped ${file}: missing required fields for TouristTrip`);
       continue;
     }
 
-    const { touristTripNode, dayNodes, aggregateOfferNode } = built;
+    const { touristTripNode, dayNodes, aggregateOfferNode, galleryNodes } = built;
     // Lean reference, not the full ~4.5KB node — jvto-web always discards
     // ekosistem's Organization node in favor of its own local one
     // (dedup-by-@id, first-wins), so the full node is pure waste on all 17
     // PDP files. Matches the precedent generate-review-schema.mjs already
     // established for the same reason (build-organization.mjs:127).
     const orgNode = await buildLeanOrganizationReference(archiveRoot);
-    const nodes = [orgNode, buildTourWebPageNode(pkg, route, ledger), touristTripNode, ...dayNodes, aggregateOfferNode];
+    const nodes = [orgNode, buildTourWebPageNode(pkg, route, ledger), touristTripNode, ...dayNodes, aggregateOfferNode, ...galleryNodes];
 
     const base = routeToOutputBase(route);
     const outputPath = `${PAGES_DIR}/${base}.schema-output.json`;

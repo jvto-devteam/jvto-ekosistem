@@ -46,7 +46,8 @@ const entities = new Set(readJson(`${core}/organization-identity/external-entiti
       assert.ok(ids.has(r.anchor), `${slug}: requirement anchor ${r.anchor} is an answer block`);
     }
     assert.ok(Array.isArray(d.gallery), `${slug}: gallery slot exists (empty until photos with a creator arrive)`);
-    for (const p of d.gallery) assert.ok(p.src && p.caption && p.creator, `${slug}: gallery photo names its creator`);
+    // Credit is a roster #person (creator) or, when no published crew member is on record, the organisation (credit).
+    for (const p of d.gallery) assert.ok(p.src && p.caption && (p.creator || p.credit), `${slug}: gallery photo names its creator or credit`);
   }
 }
 

@@ -17,8 +17,9 @@ assert.ok(COMPANY.startsWith("628"), "organization.json telephone must be an Ind
 
 // Indonesian mobile numbers, with or without +, spaces or dashes: +62 8xx..., 62 8xx..., 08xx...
 // Not preceded by a digit or dot and not followed by a digit, so a tax number such as
-// NPWP16 0628... (digits inside a longer identifier) is not read as a phone number.
-const MOBILE = /(?<![\d.])(?:\+?62|0)[\s-]?8(?:[\s-]?\d){7,11}(?!\d)/g;
+// NPWP16 0628... (digits inside a longer identifier) is not read as a phone number. Not preceded by a letter either:
+// a hex id such as the trip photo tp-e588a0887534-480 holds "0887534-480", which is no number.
+const MOBILE = /(?<![\w.])(?:\+?62|0)[\s-]?8(?:[\s-]?\d){7,11}(?!\d)/g;
 
 function mobilesIn(text) {
   return [...text.matchAll(MOBILE)].map((m) => toIntl(digits(m[0])));
@@ -29,6 +30,7 @@ function mobilesIn(text) {
   assert.deepEqual(mobilesIn('{"phone": "+62 812-3456-7890"}'), ["6281234567890"]);
   assert.deepEqual(mobilesIn(`call ${org.telephone}`), [COMPANY]);
   assert.deepEqual(mobilesIn("NPWP16 0628029381656000"), []);
+  assert.deepEqual(mobilesIn('"/images/trips/tp-e588a0887534-480.webp"'), []);
 }
 
 function walk(dir, keep, out = []) {
