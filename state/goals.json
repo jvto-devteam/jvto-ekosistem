@@ -759,10 +759,16 @@
     {
       "id": "no-indonesian-locale",
       "date": "2026-12-01",
-      "decision": "No Indonesian-language version of the site. The English site stays as it is. Supersedes id-locale-now, id-overlays-rechecked and id-routes-outside-route-index. jvto-web removed the 8 /id/ pages and 301s every /id/* to its English page (web PR #219, live 2026-12-01); ekosistem removed every i18n.id overlay, the Indonesian render (buildIdPage), the /id/ live-parity expectations and the i18n tooling (i18n-source-hash, stamp-i18n-hash, i18n-locked-facts). Other languages may come later by a separate owner decision; Indonesian may not.",
-      "why": "Owner 2026-12-01: \"tidak usah ada bahasa indonesia, seharusnya itu menggunakan bahasa inggris ... kalo ditambahkan versi bahasa lain selain inggris tidak apa apa jangan bahasa indonesia\", then \"hapus /id\".",
-      "evidence": "[terukur] production 2026-12-01: 11/11 /id paths redirect to their English page, sitemap 83 locs with 0 /id (jvto-web STATUS.yaml ID_LOCALE_REMOVED). The Indonesian text stays in git history (overlays as of commit 6d8ce64).",
-      "undo": "Not by an agent. A new language is an owner decision; the removed overlay code and data are in git history before this change."
+      "decision": "No Indonesian-language version of the site. jvto-web removed the 8 /id/ pages and 301'd every /id/* to its English page (web PR #219); ekosistem removed every i18n.id overlay and the i18n tooling (PR #62).",
+      "why": "Owner 2026-12-01: \"tidak usah ada bahasa indonesia ... hapus /id\".",
+      "superseded_by": "id-locale-restored"
+    },
+    {
+      "id": "id-locale-restored",
+      "date": "2026-12-03",
+      "decision": "The Indonesian version is restored exactly as it was before 2026-12-01: the same 8 /id/ pages (5 destination pillars, /travel-guide/ijen-health-screening, the two tour hubs), the i18n.id overlays, buildIdPage, the i18n-source-hash / stamp-i18n-hash / i18n-locked-facts tooling and the /id/ live-parity expectations, by reverting ekosistem PR #62 and jvto-web PRs #219/#220. id-locale-now, id-overlays-rechecked and id-routes-outside-route-index apply again. Overlay fields whose English changed after 2026-12-01 are re-checked before stamping. Supersedes no-indonesian-locale.",
+      "why": "Owner 2026-12-03, after seeing the cost and the data (Indonesia 55% of GSC impressions, 10 of ~557 bookings): \"oke kita fokus pada mengembalikan versi ID\".",
+      "supersedes": "no-indonesian-locale"
     },
     {
       "id": "ferry-bali-to-java-same-clock-time",
@@ -902,13 +908,13 @@
     {
       "id": "id-operating-fact-grid-labels",
       "title": "ID labels for operating-fact grid",
-      "status": "closed 2026-12-01 (decision no-indonesian-locale: the /id/ pages are gone)",
+      "status": "open slot (Wave 4)",
       "evidence": "The /id/travel-guide/ijen-health-screening page keeps the English ijen-incident-totals grid (dataRef, section why-the-screening-is-real--and-why-that-matters) in v1: the overlay carries no blocks, and the numbers are never typed into Indonesian prose. Needs Indonesian labels on the operating-facts projection, read by the renderer."
     },
     {
       "id": "id-tours-shared-hub-faq",
       "title": "ID copy for /tours shared hub FAQ",
-      "status": "closed 2026-12-01 (decision no-indonesian-locale: the /id/ pages are gone)",
+      "status": "open slot (Wave 4)",
       "evidence": "The /tours hub FAQ and shared hub copy (hubFaqPairs, hubSharedCopy) that the from-bali and from-surabaya hubs print have no Indonesian overlay, so /id/tours/<hub> omits that block (G3: render nothing rather than English). Needs an i18n.id overlay on tours/index.source.json."
     },
     {

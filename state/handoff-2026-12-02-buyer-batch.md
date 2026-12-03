@@ -61,4 +61,4 @@ Mengalahkan Seek Sophie dan OTA di Google untuk **pembeli asing** (Ijen, Bromo, 
 ## Ditutup, jangan diangkat lagi
 
 - Feed Things-to-Do: sudah di-upload ulang oleh pemilik (2026-12-02).
-- Versi bahasa Indonesia: keputusan `no-indonesian-locale` (2026-12-01).
+- (Versi bahasa Indonesia dikembalikan pemilik 2026-12-03, keputusan `id-locale-restored`; lihat handoff 2026-12-03.)
