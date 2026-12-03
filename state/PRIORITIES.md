@@ -24,7 +24,7 @@ Posisi head term (G7–G9) adalah diagnostik, bukan tujuan.
 
 ## Urutan eksekusi P0–P5
 
-Status per 2026-11-27 (live): lihat `statusNote` tiap item di `goals.json` `priorities[]`. Tersisa terbuka: P1-BBKSDA-HOME (ukur ulang ≥2026-12-24), P2-CREW-FIELD (foto lapangan berkreator dari pemilik), P3-PURCHASE-RECON; keputusan pemilik OD2, OD3, OD5, OD6. Selesai F5: P2-PRICE-REVIEWS, P2-REVIEW-LINKS, P3-CORROBORATION, P5-CWV. Handoff terbaru: `state/handoff-2026-11-27-f5.md`. Keputusan F5 2026-11-27 di `goals.json` `decisions[]`: `ijen-entry-booking-not-park-clearance`, `ijen-minimum-age-10`, `ijen-unsourced-facts-locked`, `review-permalinks-consolidated`, `no-summed-review-count`. (tanpa keputusan kebijakan baru)
+Status per 2026-11-27 (live): lihat `statusNote` tiap item di `goals.json` `priorities[]`. Tersisa terbuka: P1-BBKSDA-HOME (ukur ulang ≥2026-12-24), P2-CREW-FIELD (foto lapangan berkreator dari pemilik), P3-PURCHASE-RECON; keputusan pemilik OD2, OD3, OD5, OD6. Selesai F5: P2-PRICE-REVIEWS, P2-REVIEW-LINKS, P3-CORROBORATION, P5-CWV. Handoff terbaru: `state/handoff-2026-12-03-id-restore.md` (2026-12-03). Keputusan F5 2026-11-27 di `goals.json` `decisions[]`: `ijen-entry-booking-not-park-clearance`, `ijen-minimum-age-10`, `ijen-unsourced-facts-locked`, `review-permalinks-consolidated`, `no-summed-review-count`. (tanpa keputusan kebijakan baru)
 
 Kerjakan dari atas; status terkini = kolom Status di tabel ini dan `goals.json` `priorities[]`.
 

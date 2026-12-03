@@ -104,10 +104,18 @@ function destinationExpectations() {
     if (d.weather_by_season) list.push({ label: "weather by season", needle: squash(d.weather_by_season) });
     if (d.rainfall_intensity) list.push({ label: "rainfall", needle: squash(d.rainfall_intensity) });
     if (d.local_tribes?.length) list.push({ label: "local communities", needle: squash(d.local_tribes.join(", ")) });
-    // Master plan Wave 2: the answer-first text and every answer-block question on the pillar.
+    // Master plan Wave 2: the answer-first text and every answer-block question, on the English pillar and,
+    // where an Indonesian overlay exists, on /id/destinations/<slug>.
     if (d.answerFirst) list.push({ label: "answerFirst", needle: squash(d.answerFirst) });
     for (const b of d.answerBlocks ?? []) if (b.question) list.push({ label: `block ${b.id}`, needle: squash(b.question) });
     if (list.length) map.set(`/destinations/${d.slug}`, list);
+    const id = d.i18n?.id;
+    if (id) {
+      const idList = [];
+      if (id.answerFirst) idList.push({ label: "id answerFirst", needle: squash(id.answerFirst) });
+      for (const b of id.answerBlocks ?? []) if (b.question) idList.push({ label: `id block ${b.id}`, needle: squash(b.question) });
+      if (idList.length) map.set(`/id/destinations/${d.slug}`, idList);
+    }
   }
   return map;
 }
