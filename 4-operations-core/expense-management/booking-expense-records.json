@@ -6,8 +6,8 @@
   "reviewStatus": "source-backed-detail-fetch_uses_backoffice_profit_as_canonical",
   "privacy": "Sanitized internal expense records. Customer names, phones, emails, payment links, customer portal URLs, and raw source payloads are excluded.",
   "source_refs": [
-    "https://new-backoffice.javavolcano-touroperator.com/booking-overview/api?json=true",
-    "https://new-backoffice.javavolcano-touroperator.com/finance/expense-manager/{bookingId}/internal/api"
+    "https://backoffice.jvto.me/booking-overview/api?json=true",
+    "https://backoffice.jvto.me/finance/expense-manager/{bookingId}/internal/api"
   ],
   "important_note": "Profit uses financial.profit from booking overview as-is, per user/owner instruction. invoiceMinusExpense remains only a comparison field equal to invoiceTotal - overviewExpenseTotal.",
   "summary": {

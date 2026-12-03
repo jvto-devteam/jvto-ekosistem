@@ -38,7 +38,7 @@ function fakeResponse({ ok = true, status = 200, statusText = "OK", headers = {}
     return fakeResponse({ body: { success: true, booking: { booking_id: 1 } } });
   };
   const result = await fetchCustomerPortalDetail("abc123", { fetchImpl });
-  assert.equal(capturedUrl, "https://legacy.javavolcano-touroperator.com/bookings/details/abc123?json=true");
+  assert.equal(capturedUrl, "https://legacy.jvto.me/bookings/details/abc123?json=true");
   assert.equal(result.slug, "abc123");
   assert.equal(result.ok, true);
   assert.equal(result.statusCode, 200);

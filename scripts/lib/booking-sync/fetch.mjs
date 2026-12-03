@@ -1,5 +1,5 @@
 const BOOKING_OVERVIEW_BASE = "https://backoffice.jvto.me/booking-overview/api";
-const CUSTOMER_PORTAL_DETAIL_BASE = "https://legacy.javavolcano-touroperator.com/bookings/details";
+const CUSTOMER_PORTAL_DETAIL_BASE = "https://legacy.jvto.me/bookings/details";
 
 export async function fetchBookingOverviewMonth(month, { fetchImpl = fetch } = {}) {
   const url = `${BOOKING_OVERVIEW_BASE}?json=true&filter_type=month&month=${month}`;

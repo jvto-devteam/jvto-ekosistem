@@ -16,7 +16,7 @@
 - No test framework — plain `node:assert/strict` scripts run directly with `node`, following `scripts/test/schema-contract.test.mjs`'s pattern (blocks of `{ ... }` per case, `console.log("<file>: all assertions passed")` at the end).
 - Do not add new npm dependencies. `js-yaml` is already available transitively (used for YAML-validation steps in this plan) — do not add it to `package.json`.
 - Endpoints (exact, no auth needed — verified reachable directly):
-  - `https://new-backoffice.javavolcano-touroperator.com/booking-overview/api?json=true&filter_type=month&month={YYYY-MM}`
+  - `https://backoffice.jvto.me/booking-overview/api?json=true&filter_type=month&month={YYYY-MM}`
   - `https://legacy.javavolcano-touroperator.com/bookings/details/{slug}?json=true`
 - Archive paths (exact):
   - `archive/booking-overview-snapshot/booking-overview.raw.json`
@@ -223,7 +223,7 @@ function fakeResponse({ ok = true, status = 200, statusText = "OK", headers = {}
   const result = await fetchBookingOverviewMonth("2026-08", { fetchImpl });
   assert.equal(
     capturedUrl,
-    "https://new-backoffice.javavolcano-touroperator.com/booking-overview/api?json=true&filter_type=month&month=2026-08"
+    "https://backoffice.jvto.me/booking-overview/api?json=true&filter_type=month&month=2026-08"
   );
   assert.deepEqual(result.records, [{ booking_id: 1 }]);
   assert.equal(result.headers, "content-type: application/json");
@@ -270,7 +270,7 @@ Expected: FAIL — `Cannot find module '../../lib/booking-sync/fetch.mjs'`
 Create `scripts/lib/booking-sync/fetch.mjs`:
 
 ```javascript
-const BOOKING_OVERVIEW_BASE = "https://new-backoffice.javavolcano-touroperator.com/booking-overview/api";
+const BOOKING_OVERVIEW_BASE = "https://backoffice.jvto.me/booking-overview/api";
 const CUSTOMER_PORTAL_DETAIL_BASE = "https://legacy.javavolcano-touroperator.com/bookings/details";
 
 export async function fetchBookingOverviewMonth(month, { fetchImpl = fetch } = {}) {

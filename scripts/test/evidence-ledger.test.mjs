@@ -53,7 +53,7 @@ const ledger = await loadEvidenceLedger(root);
 // URLs: relative paths become absolute on the canonical origin; absolute ones stay as they are.
 {
   assert.equal(absoluteUrl("/uploads/x.png"), "https://javavolcano-touroperator.com/uploads/x.png");
-  assert.equal(absoluteUrl("https://legacy.javavolcano-touroperator.com/a.png"), "https://legacy.javavolcano-touroperator.com/a.png");
+  assert.equal(absoluteUrl("https://legacy.jvto.me/a.png"), "https://legacy.jvto.me/a.png");
   assert.equal(absoluteUrl(""), undefined);
 }
 

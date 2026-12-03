@@ -8,7 +8,7 @@ function detailBooking(overrides = {}) {
     id: 3453,
     booking_code: "JVR/027/08/26",
     booking_id: "JVTO-3453",
-    url: "https://legacy.javavolcano-touroperator.com/bookings/details/abc123",
+    url: "https://legacy.jvto.me/bookings/details/abc123",
     status: "booked",
     customer_id: 991,
     customer_name: "Jane Doe",

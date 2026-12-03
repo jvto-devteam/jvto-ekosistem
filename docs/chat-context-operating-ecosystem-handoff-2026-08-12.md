@@ -135,10 +135,10 @@ Owner memberikan endpoint:
 
 ```text
 Data booking:
-https://new-backoffice.javavolcano-touroperator.com/booking-overview/api?json=true
+https://backoffice.jvto.me/booking-overview/api?json=true
 
 Data expense:
-https://new-backoffice.javavolcano-touroperator.com/finance/expense-manager/${booking_id}/internal/api
+https://backoffice.jvto.me/finance/expense-manager/${booking_id}/internal/api
 ```
 
 Codex menjelaskan bahwa:
