@@ -26,12 +26,12 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { imageSize } from "./harvest-trip-photos.mjs";
+import { GEOTAGS, nodeKeyFor, placeOf } from "./lib/geotag-place.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const INVENTORY = "1-knowledge-and-evidence-core/media/trip-photo-inventory.json";
 const PEOPLE = "1-knowledge-and-evidence-core/people-and-crew/people.json";
-const GEOTAGS = "2-product-and-commercial-core/routes-and-itineraries/tomtom-geotag-index.json";
 const DEST_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
 const TOUR_DIR = "2-product-and-commercial-core/tour-products";
 const GUIDE_DIR = "1-knowledge-and-evidence-core/travel-guide";
@@ -54,21 +54,6 @@ export function creditFor(members) {
 export function creditedCrew(photo, roster) {
   if (photo.photographer && roster.has(photo.photographer)) return [roster.get(photo.photographer)];
   return (photo.crew ?? []).filter((code) => roster.has(code)).map((code) => roster.get(code));
-}
-
-/** Clean public name of a geotag node ("Juanda Intl Airport (SUB)" -> "Juanda Intl Airport"). */
-const placeName = (node) => String(node.label).replace(/\s*\(.*\)\s*$/, "").replace(/ city \/ hotel zone$| hotel zone$/, "").trim();
-const placeOf = (nodes, key) => (nodes.has(key) ? { id: key.replace(/_/g, "-"), name: placeName(nodes.get(key)), lat: nodes.get(key).lat, lng: nodes.get(key).lng } : null);
-
-/** Geotag key for an itinerary location name ("Bali Hotel", "Surabaya Airport", "Gilimanuk Harbour"). */
-function nodeKeyFor(locationName, fallbackCity) {
-  const s = String(locationName ?? "").toLowerCase();
-  if (/gilimanuk/.test(s)) return "gilimanuk_harbor";
-  if (/ketapang/.test(s)) return "ketapang_harbor";
-  if (/airport|juanda/.test(s)) return /bali|denpasar|ngurah/.test(s) ? "denpasar_airport" : "surabaya_airport";
-  if (/bali/.test(s)) return "bali";
-  if (/surabaya/.test(s)) return "surabaya";
-  return fallbackCity ? nodeKeyFor(fallbackCity) : null;
 }
 
 /** Where a pickup or drop photo was taken, from the tour's own itinerary and what the photo shows (placeType). */

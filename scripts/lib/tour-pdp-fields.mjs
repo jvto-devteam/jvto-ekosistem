@@ -9,6 +9,7 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { loadGeotagNodes, nodeKeyFor, placeOf } from "./geotag-place.mjs";
 import { buildAggregateRating, buildPdpReviewNodes, isHubEligible } from "./review-schema/build-review-nodes.mjs";
 
 export const DK = "1-knowledge-and-evidence-core/destination-knowledge";
@@ -228,7 +229,7 @@ export const JEEP_IMAGE = { src: "/assets/img/cars/jeep.webp", source: "jvto-web
 export const REVIEW_DISTRIBUTION_MIN = 5;
 
 export function loadDeriveContext(root) {
-  return { vehiclePlans: readJson(root, VEHICLE_PLANS), vehicleRules: readJson(root, VEHICLE_RULES).vehicleRules ?? [] };
+  return { vehiclePlans: readJson(root, VEHICLE_PLANS), vehicleRules: readJson(root, VEHICLE_RULES).vehicleRules ?? [], geotagNodes: loadGeotagNodes(root) };
 }
 
 // "a.b[2].c" -> value (undefined when the path does not exist).
@@ -265,18 +266,29 @@ export function deriveDayImages(contract) {
   });
 }
 
-// Pickup: the start time is day 1's first activity timeWindow; the map link is a Google Maps directions URL
-// from the first located activity of day 1 to the last located activity of the last day. A TravelAction's
-// locationGeo is where that transfer goes, so `origin` is the first stop, not the guest's pickup address.
-export function derivePickup(contract) {
+// Pickup: the start time is day 1's first activity timeWindow. The map link runs from where the guest is picked up
+// (day 1's first activity fromLocation, else the tour's originCity) to where they are dropped (the last activity's
+// toLocation, else endCity), each resolved to its node in the route geotag index. A TravelAction's locationGeo is
+// where that leg goes (the first stop), so it is never the pickup point. Hotels resolve to their city zone only.
+export function derivePickup(contract, ctx) {
   const days = contract.itineraryDays ?? [];
-  const located = (di) => (days[di]?.activities ?? []).map((a, ai) => ({ a, ref: `itineraryDays[${di}].activities[${ai}].locationGeo` })).filter(({ a }) => Number.isFinite(a.locationGeo?.lat) && Number.isFinite(a.locationGeo?.lng));
-  const first = located(0)[0] ?? null;
-  const last = located(days.length - 1).at(-1) ?? null;
-  const time = days[0]?.activities?.[0]?.timeWindow ?? null;
-  const pt = (x) => (x ? { ref: x.ref, lat: x.a.locationGeo.lat, lng: x.a.locationGeo.lng } : null);
-  const mapsUrl = first && last ? `https://www.google.com/maps/dir/?api=1&origin=${first.a.locationGeo.lat},${first.a.locationGeo.lng}&destination=${last.a.locationGeo.lat},${last.a.locationGeo.lng}&travelmode=driving` : null;
-  return { startTime: time, startTimeRef: time ? "itineraryDays[0].activities[0].timeWindow" : null, origin: pt(first), destination: pt(last), mapsUrl };
+  const firstIdx = 0, lastDay = days.length - 1, lastIdx = (days[lastDay]?.activities?.length ?? 0) - 1;
+  const first = days[0]?.activities?.[firstIdx] ?? null;
+  const last = days[lastDay]?.activities?.[lastIdx] ?? null;
+  const time = first?.timeWindow ?? null;
+  const nodes = ctx?.geotagNodes ?? new Map();
+  const end = (location, locationRef, city, cityRef) => {
+    const key = nodeKeyFor(location, city);
+    const place = placeOf(nodes, key);
+    if (!place) return null;
+    // ref names the contract field the point was read from: the activity location when it names the place itself.
+    const ref = location && nodeKeyFor(location) === key ? locationRef : cityRef;
+    return { ref, node: place.id, name: place.name, lat: place.lat, lng: place.lng };
+  };
+  const origin = end(first?.fromLocation, `itineraryDays[0].activities[${firstIdx}].fromLocation`, contract.originCity, "originCity");
+  const destination = end(last?.toLocation, `itineraryDays[${lastDay}].activities[${lastIdx}].toLocation`, contract.endCity, "endCity");
+  const mapsUrl = origin && destination ? `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${destination.lat},${destination.lng}&travelmode=driving` : null;
+  return { startTime: time, startTimeRef: time ? "itineraryDays[0].activities[0].timeWindow" : null, origin, destination, mapsUrl };
 }
 
 // Vehicle pictures per row of the owner's vehicle-capacity ladder: a row naming a Hiace gets the plan's Hiace
@@ -371,7 +383,7 @@ export function deriveAll(contract, modules, ctx) {
     pdpLayoutEnabled: true,
     publicationBlockers: derivePublicationBlockers({ ...contract, availability }, destinationModules),
     dayImages: deriveDayImages(contract),
-    pickup: derivePickup(contract),
+    pickup: derivePickup(contract, ctx),
     vehicleImages: deriveVehicleImages(contract, ctx, destinationModules),
     goodToKnow: deriveGoodToKnow(contract, difficulty, beforeYouGo, destinationModules),
     reviewDistribution: deriveReviewDistributionSpec(),

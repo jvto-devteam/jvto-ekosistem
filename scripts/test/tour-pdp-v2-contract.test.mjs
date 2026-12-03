@@ -23,6 +23,8 @@ import {
   resolveTourRatings,
 } from "../lib/tour-pdp-fields.mjs";
 import { isHubEligible } from "../lib/review-schema/build-review-nodes.mjs";
+import { loadGeotagNodes } from "../lib/geotag-place.mjs";
+const GEOTAG_NODES = loadGeotagNodes(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."));
 
 // Tour PDP v2 data (plan fase 3A, 2026-10-26). Ports the owner pack's validate.mjs checks onto the real
 // contracts and holds the derived v2 blocks to their derivation:
@@ -220,10 +222,18 @@ assert.equal(contracts.filter(({ c }) => c.destinationModules.includes("dest:ije
     // pickup: start time and map link from the itinerary
     assert.equal(c.pickup.startTime, resolveRef(c, c.pickup.startTimeRef), `${file}: pickup.startTime is the value at ${c.pickup.startTimeRef}`);
     assert.ok(/^\d{2}:\d{2}$/.test(c.pickup.startTime), `${file}: start time ${c.pickup.startTime}`);
+    // origin/destination: the pickup and drop point named by the contract (activity location or originCity/endCity),
+    // as its node in the route geotag index; never a TravelAction's locationGeo (that is where the first leg goes).
     for (const end of ["origin", "destination"]) {
-      const geo = resolveRef(c, c.pickup[end].ref);
-      assert.deepEqual([c.pickup[end].lat, c.pickup[end].lng], [geo.lat, geo.lng], `${file}: pickup ${end} geo`);
+      const pt = c.pickup[end];
+      assert.ok(!/locationGeo/.test(pt.ref), `${file}: pickup ${end} is not read from a leg's locationGeo`);
+      const named = resolveRef(c, pt.ref);
+      assert.ok(typeof named === "string" && named.trim(), `${file}: pickup ${end} ref ${pt.ref} names a place`);
+      const node = GEOTAG_NODES.get(pt.node.replace(/-/g, "_"));
+      assert.ok(node, `${file}: pickup ${end} node ${pt.node} is in the geotag index`);
+      assert.deepEqual([pt.lat, pt.lng], [node.lat, node.lng], `${file}: pickup ${end} coordinates are the node's`);
     }
+    assert.equal(c.pickup.origin.node, { Surabaya: "surabaya", Bali: "bali" }[c.originCity] ?? c.pickup.origin.node, `${file}: pickup starts in the tour's origin city (${c.originCity})`);
     assert.ok(c.pickup.mapsUrl.startsWith("https://www.google.com/maps/dir/?api=1&"), `${file}: maps dir URL`);
     // good to know: refs that resolve to a non-empty string, or a value equal to the field it names
     assert.ok(c.goodToKnow.length >= 1, `${file}: goodToKnow has items`);
