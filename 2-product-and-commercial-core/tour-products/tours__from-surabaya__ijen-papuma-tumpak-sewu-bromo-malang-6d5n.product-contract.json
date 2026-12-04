@@ -1207,6 +1207,43 @@
       "lat": -7.2575,
       "lng": 112.7521
     },
+    "waypoints": [
+      {
+        "ref": "destinationModules[0]",
+        "node": "ijen",
+        "name": "Ijen",
+        "lat": -8.059,
+        "lng": 114.22
+      },
+      {
+        "ref": "destinationModules[1]",
+        "node": "papuma",
+        "name": "Tanjung Papuma",
+        "lat": -8.4297,
+        "lng": 113.553
+      },
+      {
+        "ref": "destinationModules[2]",
+        "node": "tumpak-sewu",
+        "name": "Tumpak Sewu Waterfall",
+        "lat": -8.2306,
+        "lng": 112.917
+      },
+      {
+        "ref": "destinationModules[3]",
+        "node": "bromo",
+        "name": "Bromo",
+        "lat": -7.9046,
+        "lng": 112.9525
+      },
+      {
+        "ref": "destinationModules[4]",
+        "node": "malang",
+        "name": "Malang",
+        "lat": -7.9778,
+        "lng": 112.6342
+      }
+    ],
     "destination": {
       "ref": "itineraryDays[5].activities[1].toLocation",
       "node": "surabaya-airport",
@@ -1214,7 +1251,7 @@
       "lat": -7.3748,
       "lng": 112.7949
     },
-    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.3748,112.7949&travelmode=driving"
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.3748,112.7949&waypoints=-8.059,114.22%7C-8.4297,113.553%7C-8.2306,112.917%7C-7.9046,112.9525%7C-7.9778,112.6342&travelmode=driving"
   },
   "vehicleImages": {
     "plansSource": "4-operations-core/vehicle-assignment/vehicle-plans.json",

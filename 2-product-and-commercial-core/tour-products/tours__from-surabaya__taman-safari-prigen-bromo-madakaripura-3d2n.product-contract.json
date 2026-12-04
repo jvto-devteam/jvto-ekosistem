@@ -817,6 +817,29 @@
       "lat": -7.2575,
       "lng": 112.7521
     },
+    "waypoints": [
+      {
+        "ref": "destinationModules[0]",
+        "node": "taman-safari-prigen",
+        "name": "Taman Safari Indonesia 2",
+        "lat": -7.6957,
+        "lng": 112.6358
+      },
+      {
+        "ref": "destinationModules[1]",
+        "node": "bromo",
+        "name": "Bromo",
+        "lat": -7.9046,
+        "lng": 112.9525
+      },
+      {
+        "ref": "destinationModules[2]",
+        "node": "madakaripura",
+        "name": "Madakaripura Waterfall",
+        "lat": -7.9003,
+        "lng": 113.143
+      }
+    ],
     "destination": {
       "ref": "itineraryDays[2].activities[7].toLocation",
       "node": "surabaya",
@@ -824,7 +847,7 @@
       "lat": -7.2575,
       "lng": 112.7521
     },
-    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.2575,112.7521&travelmode=driving"
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.2575,112.7521&waypoints=-7.6957,112.6358%7C-7.9046,112.9525%7C-7.9003,113.143&travelmode=driving"
   },
   "vehicleImages": {
     "plansSource": "4-operations-core/vehicle-assignment/vehicle-plans.json",
