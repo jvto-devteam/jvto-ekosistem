@@ -4,6 +4,8 @@ Status: blueprint eksekusi, 2026-12-04. Basis data: `origin/main` (bukan checkou
 Tujuan: menggabungkan struktur Seek Sophie, disiplin bukti Intelligence Studio, dan blueprint pilar
 Competitive SEO Audit menjadi satu rumah yang datanya berasal dari JVTO.
 
+Peta keputusan teknik (adopt / adapt / defer / jangan ulang): [ADOPTION-MAP.md](ADOPTION-MAP.md).
+
 ## 0. Hukum rumah
 
 1. Satu niat, satu rumah. Setiap URL hanya menjawab satu kelompok pertanyaan; topik yang sama tidak
@@ -162,7 +164,7 @@ lalu **loop**, lalu **itinerary**. Jangan buat empat-empatnya sekaligus.
 - 585 foto kru sudah punya creator/credit/license/acquire/copyrightNotice (main, 2026-12-04).
 - Web CI sudah menjalankan guards; EKO deploy sudah menjalankan `test:schema` yang memuat
   `ia-contracts`.
-- 3 review overlap (291/295/296) masih menunggu konfirmasi pemilik; jangan hapus hanya dari nama.
+- 4 review overlap (291, 293, 295, 296) masih menunggu konfirmasi pemilik; 293 = Ghufrano Septyan, alias Gufron yang belum terdaftar. Jangan hapus hanya dari nama.
 
 ## 5. Cara cepat: page factory, bukan page-by-page
 
