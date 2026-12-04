@@ -1,6 +1,6 @@
 # Peta Adopsi Teknik — Forensic Report & GEO Studio
 
-Status: 2026-12-05. Basis: `origin/main` (273 review, 345 route) dan `origin/live`.
+Status: 2026-12-05. Basis: `origin/main` (269 review, 341 route setelah pembersihan) dan `origin/live`.
 Sumber yang dipetakan: Interactive Forensic Report & GEO Studio, Seek Sophie IA, Competitive SEO Audit Ijen,
 Intelligence Studio V4.
 
@@ -23,8 +23,8 @@ Kalau salah satu tidak terpenuhi: **verify, adapt, atau defer** — bukan dipaks
 
 | # | Teknik | Goal | Dampak | Kesiapan data | Keputusan | Cara adopsi / guardrail |
 |---:|---|---|---|---|---|---|
-| 1 | Hapus ulasan yang beririsan nama kru | G1, G15 | Tinggi | 4 record ada; identitas perlu konfirmasi owner | **Adopt, owner-gated** | 291, 293, 295, 296 (293 = Ghufrano Septyan, alias Gufron). Arsipkan, 308, update count |
-| 2 | Tutup celah alias di GATE-REV | G1 | Tinggi | Data alias ada, tapi "Ghufrano" belum terdaftar | **Adopt sekarang** | Tambah alias ke `people.json` + reconciliation; baru gate bisa melihat 293 |
+| 1 | Hapus ulasan yang beririsan nama kru | G1, G15 | Tinggi | 4 record ada | **Selesai 2026-12-05** | 291, 293, 295, 296 diarsipkan; 308 disiapkan; count 269 |
+| 2 | Tutup celah alias di GATE-REV | G1 | Tinggi | Data alias ada | **Selesai 2026-12-05** | `Ghufrano` ditambahkan ke `people.json` + reconciliation |
 | 3 | Hentikan AggregateRating pada Organization | G1 | Tinggi | Sudah tidak ada di output | **Jangan ulang** | Verifikasi sekali; jangan buat proyek baru |
 | 4 | Review hanya di PDP, 0 duplikat | G1 | Tinggi | 9 Review unik di 4D3N; tidak ada duplikat | **Audit, bukan proyek** | Cek semua PDP; jangan ubah yang sudah bersih |
 | 5 | Unifikasi entitas eksternal (NIB, alamat, 2015) | G5, G15 | Tinggi | Data benar ada; profil pihak ketiga di luar repo | **Owner track** | GetYourGuide s260697, TripAdvisor, Trustpilot; satu NIB 1102230032918, Bondowoso, 2015 |
@@ -53,6 +53,7 @@ Kalau salah satu tidak terpenuhi: **verify, adapt, atau defer** — bukan dipaks
 - `sitemap-update.xml` / `sitemap-video.xml` tidak ada; `/my-booking` sudah `X-Robots-Tag: noindex`.
 - `copyrightNotice` untuk foto galeri sudah ada (commit `616fecd6`).
 - Web CI guards sudah hidup; patch lama `web-guards-not-in-ci.step2.patch` obsolete.
+- 4 review kru (291, 293, 295, 296) sudah diarsipkan dan dihapus dari korpus publik; route 341, review 269.
 - Galeri pilar sudah 11–179 foto; target 12–18 bukan proyek baru.
 
 ## 4. Yang ditunda — dan alasannya

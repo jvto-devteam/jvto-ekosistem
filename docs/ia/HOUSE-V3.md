@@ -43,7 +43,7 @@ memberi cetak biru pilar dan komersial. JVTO memberi isi.**
 ## 2. Peta rumah
 
 Delapan sayap, 24 template. Angka "live" per 2026-12-04 dari `origin/main`: 81 halaman live,
-273 review redirect, route index 345.
+269 review redirect, route index 341 (four crew-name reviews removed 2026-12-05).
 
 | Sayap | Template | Rute sekarang | Status |
 |---|---|---|---|
@@ -160,11 +160,11 @@ lalu **loop**, lalu **itinerary**. Jangan buat empat-empatnya sekaligus.
   health section, dan 13 tautan tur.
 - 17 PDP sudah merender destinasi dari `destinationModules`, punya itinerary, inclusions, FAQ,
   review per tur, dan schema TouristTrip.
-- 273 review sudah punya hub, arsip 11 halaman, anchor, 308, dan schema per review.
+- 269 review sudah punya hub, arsip 11 halaman, anchor, 308, dan schema per review.
 - 585 foto kru sudah punya creator/credit/license/acquire/copyrightNotice (main, 2026-12-04).
 - Web CI sudah menjalankan guards; EKO deploy sudah menjalankan `test:schema` yang memuat
   `ia-contracts`.
-- 4 review overlap (291, 293, 295, 296) masih menunggu konfirmasi pemilik; 293 = Ghufrano Septyan, alias Gufron yang belum terdaftar. Jangan hapus hanya dari nama.
+- 4 review overlap (291, 293, 295, 296) sudah dihapus dari korpus publik 2026-12-05; 293 = Ghufrano Septyan, alias Gufron yang sebelumnya tidak terdaftar. Rekaman disimpan di archive/reviews-excluded-2026-12-05.json.
 
 ## 5. Cara cepat: page factory, bukan page-by-page
 
@@ -217,15 +217,15 @@ asumsi.
 
 ## 8. First slice: review archive v3
 
-Alasan: halaman yang paling terlihat, data 273 review sudah lengkap, tidak perlu rute baru.
+Alasan: halaman yang paling terlihat, data 269 review sudah lengkap, tidak perlu rute baru.
 Yang ditambah: ringkasan distribusi, filter platform/rating/tour/guide/foto, kartu dengan foto,
 noindex untuk URL filter, pagination yang mempertahankan filter. Teks filter ditulis di
 `reviews.source.json`, bukan di web.
 
 ## 9. Catatan koreksi data
 
-- Produksi/main: 273 review (Google 208, Trustpilot 44, TripAdvisor 21); platform total Google 206,
-  Trustpilot 63, TripAdvisor 21. Jangan pakai 271 dari checkout lama.
+- Produksi/main: 269 review setelah pembersihan (Google 208, Trustpilot 40, TripAdvisor 21); platform total Google 206,
+  Trustpilot 63, TripAdvisor 21. Jangan pakai 271/273 dari checkout lama.
 - `copyrightNotice` sudah ada di main (commit 616fecd6); jangan ulang proyek 1.208 gambar.
 - PDP sudah merender link pilar; jangan tambah dua link pilar lagi.
 - CI web sudah punya `guards.yml`; patch lama obsolete.
