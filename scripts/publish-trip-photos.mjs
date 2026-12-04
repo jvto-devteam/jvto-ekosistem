@@ -11,8 +11,15 @@
 //   location  destination -> that pillar's #attraction; pickup/drop -> the tour's own start/end point from its itinerary
 //             (airport or harbour when the photo shows one, else the city/hotel zone, never a guest's hotel);
 //             medical -> Bondowoso, where every tour runs the screening. Coordinates come from tomtom-geotag-index.
-//   files     /images/trips/<id>.webp (letterbox trimmed, native size, metadata stripped) and <id>-480.webp (grid
-//             thumbnail). sha256/width/height describe the full file the ImageObject names.
+//   files     /images/trips/<id>.webp: letterbox trimmed, cut to 4:3 around the detail-energy focus written to
+//             curation.focusX/focusY: the detected faces when curation.focusBy is "faces", else the most edge detail
+//             (a portrait is never cut blind through the middle), 1200x900 at most and never
+//             upscaled, metadata stripped, at most 120 KB (quality 80 down to the q68 floor, then 960 down to 480 wide);
+//             and <id>-480.webp, the same frame at 480x360 for the grid.
+//             sha256/width/height describe the full file the ImageObject names.
+//   near-duplicates  two approved frames of one trip whose 16x16 dHash differ by <= NEAR_DUPLICATE_BITS are one shot:
+//             the larger original stays, the other is rejected with the measured distance as its reason.
+// (image-publishing skill, owner 2026-12-04: hard size budget, focus crop, dHash; rules 4 and 5.)
 //
 // Entries this script owns are recognised by their /images/trips/ src and replaced on every run; hand-placed gallery
 // items are never touched. A run with nothing changed writes zero bytes.
@@ -21,12 +28,14 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, statSync } from "node:fs";
+import os from "node:os";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { imageSize } from "./harvest-trip-photos.mjs";
 import { GEOTAGS, nodeKeyFor, placeOf } from "./lib/geotag-place.mjs";
+import { NEAR_DUPLICATE_BITS, cropBox, dHash, focusOf, grayPixels, hashDistance } from "./lib/image-measure.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -38,6 +47,11 @@ const GUIDE_DIR = "1-knowledge-and-evidence-core/travel-guide";
 const SCREENING_GUIDE = "ijen-health-screening";
 const OWN_PREFIX = "/images/trips/";
 const THUMB_WIDTH = 480;
+const THUMB_HEIGHT = 360;
+const MAX_BYTES = 120 * 1024;
+const MAX_WIDTH = 1200;
+const QUALITIES = [80, 76, 72, 68];
+const FALLBACK_WIDTHS = [960, 800, 720, 640, 560, 480];
 
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 const readJson = async (rel) => JSON.parse(await readFile(path.join(REPO_ROOT, rel), "utf8"));
@@ -112,11 +126,105 @@ export function mergeGallery(existing, ours) {
   return [...kept, ...ours];
 }
 
-function convert(original, full, thumb) {
+/** Letterbox-trimmed lossless copy of an original: the one frame every measurement and encode starts from. */
+function trimmed(original, tmp) {
   // -trim with a fuzz removes the pure-black letterbox bars the crew portal adds for Instagram's 4:5 frame.
-  const base = [original, "-auto-orient", "-fuzz", "4%", "-bordercolor", "black", "-border", "1", "-trim", "+repage", "-strip"];
-  execFileSync("convert", [...base, "-quality", "80", `webp:${full}`]);
-  execFileSync("convert", [...base, "-resize", `${THUMB_WIDTH}x`, "-quality", "70", `webp:${thumb}`]);
+  execFileSync("convert", [original, "-auto-orient", "-fuzz", "4%", "-bordercolor", "black", "-border", "1", "-trim", "+repage", "-strip", `png:${tmp}`]);
+  const [w, h] = execFileSync("identify", ["-format", "%w %h", tmp]).toString().split(" ").map(Number);
+  return { w, h };
+}
+
+/** Full file at most MAX_BYTES: lower quality first, then a smaller width; never upscaled; throws when nothing fits. */
+function encodeFull(tmp, w, full) {
+  for (const width of [w, ...FALLBACK_WIDTHS.filter((x) => x < w)]) {
+    for (const q of QUALITIES) {
+      const resize = width < w ? ["-resize", `${width}x${Math.round((width * 3) / 4)}!`] : [];
+      execFileSync("convert", [tmp, ...resize, "-quality", String(q), "-define", "webp:method=6", `webp:${full}`]);
+      if (statSync(full).size <= MAX_BYTES) return;
+    }
+  }
+  throw new Error(`${path.basename(full)}: over ${MAX_BYTES} bytes at q${QUALITIES.at(-1)} and ${FALLBACK_WIDTHS.at(-1)} wide`);
+}
+
+/** Focus of the trimmed frame, measured on a 96-px-wide grey copy. */
+function focusFor(tmp, w, h) {
+  const gw = 96;
+  const gh = Math.max(1, Math.round((gw * h) / w));
+  return focusOf(grayPixels(tmp, gw, gh), gw, gh);
+}
+
+function convert(original, full, thumb, curation) {
+  const tmp = path.join(os.tmpdir(), `${path.basename(full, ".webp")}.png`);
+  const crop = path.join(os.tmpdir(), `${path.basename(full, ".webp")}-43.png`);
+  try {
+    const { w, h } = trimmed(original, tmp);
+    // A focus measured on the people in the frame (focusBy "faces", written beside the inventory by a face detector)
+    // wins; otherwise the detail-energy window is measured here.
+    const tall = w / h < 4 / 3 - 0.01;
+    const wide = w / h > 4 / 3 + 0.01;
+    let axis, focus;
+    if (curation.focusBy === "faces" && (curation.focusY ?? curation.focusX) !== undefined) {
+      axis = tall ? "y" : wide ? "x" : null;
+      focus = tall ? curation.focusY ?? 0.5 : wide ? curation.focusX ?? 0.5 : 0.5;
+    } else {
+      ({ axis, focus } = focusFor(tmp, w, h));
+      curation.focusBy = "detail";
+    }
+    delete curation.focusX;
+    delete curation.focusY;
+    // A frame already 4:3 is not cropped; focusY 0.5 records that it was measured.
+    curation[axis === "x" ? "focusX" : "focusY"] = focus;
+    // Owner spec 2026-12-04: every published file is 4:3 (1200x900 at most, never upscaled), cut around the focus.
+    const box = cropBox(w, h, axis, focus);
+    const cap = box.w > MAX_WIDTH ? ["-resize", `${MAX_WIDTH}x${Math.round((MAX_WIDTH * 3) / 4)}!`] : [];
+    execFileSync("convert", [tmp, "-crop", `${box.w}x${box.h}+${box.x}+${box.y}`, "+repage", ...cap, `png:${crop}`]);
+    encodeFull(crop, Math.min(box.w, MAX_WIDTH), full);
+    execFileSync("convert", [crop, "-resize", `${THUMB_WIDTH}x${THUMB_HEIGHT}!`, "-quality", "70", `webp:${thumb}`]);
+  } finally {
+    rmSync(tmp, { force: true });
+    rmSync(crop, { force: true });
+  }
+}
+
+const isFourThree = (file) => {
+  const { width, height } = imageSize(readFileSync(file));
+  return Math.abs(width / height - 4 / 3) < 0.01;
+};
+
+/** A published pair that predates the size budget, the 4:3 frame or the focus crop is rendered again. */
+function needsRender(full, thumb, curation) {
+  if (!existsSync(full) || !existsSync(thumb)) return true;
+  if (statSync(full).size > MAX_BYTES || !isFourThree(full)) return true;
+  return curation.focusY === undefined && curation.focusX === undefined;
+}
+
+/**
+ * Near-duplicate frames among approved photos of the same trip: union of pairs at most NEAR_DUPLICATE_BITS apart; per group the
+ * largest original stays (then the earlier post position, then id). Returns [{ drop, keep, bits }].
+ */
+export function nearDuplicates(photos, hashOf) {
+  const parent = new Map(photos.map((p) => [p.id, p.id]));
+  const find = (id) => (parent.get(id) === id ? id : find(parent.get(id)));
+  const bitsTo = new Map();
+  for (let i = 0; i < photos.length; i++) {
+    for (let j = i + 1; j < photos.length; j++) {
+      if (photos[i].bookingRef !== photos[j].bookingRef) continue;
+      const bits = hashDistance(hashOf(photos[i]), hashOf(photos[j]));
+      if (bits > NEAR_DUPLICATE_BITS) continue;
+      parent.set(find(photos[j].id), find(photos[i].id));
+      bitsTo.set(`${photos[i].id}|${photos[j].id}`, bits);
+      bitsTo.set(`${photos[j].id}|${photos[i].id}`, bits);
+    }
+  }
+  const groups = new Map();
+  for (const p of photos) { const r = find(p.id); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(p); }
+  const out = [];
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    const [keep, ...rest] = [...group].sort((a, b) => (b.width ?? 0) * (b.height ?? 0) - (a.width ?? 0) * (a.height ?? 0) || a.position - b.position || a.id.localeCompare(b.id));
+    for (const p of rest) out.push({ drop: p.id, keep: keep.id, bits: bitsTo.get(`${p.id}|${keep.id}`) ?? hashDistance(hashOf(p), hashOf(keep)) });
+  }
+  return out;
 }
 
 async function writeJsonIfChanged(file, value, dryRun, changed) {
@@ -154,6 +262,24 @@ async function main() {
   await mkdir(outDir, { recursive: true });
   const originalFiles = new Map((await readdir(originals)).map((f) => [f.replace(/\.[^.]+$/, ""), path.join(originals, f)]));
 
+  // Near-duplicates first, measured on the whole trimmed original (the published 4:3 cut would move the hash).
+  const candidates = inv.photos.filter((p) => p.curation.status === "approved");
+  const hashes = new Map();
+  const hashOf = (p) => {
+    if (!hashes.has(p.id)) {
+      const src = originalFiles.get(p.id);
+      if (!src) throw new Error(`${p.id}: original not in ${originals}`);
+      hashes.set(p.id, dHash(src));
+    }
+    return hashes.get(p.id);
+  };
+  for (const { drop, keep, bits } of nearDuplicates(candidates, hashOf)) {
+    const photo = inv.photos.find((p) => p.id === drop);
+    photo.curation.status = "rejected";
+    photo.curation.reason = `Near-duplicate of ${keep} (16x16 dHash, ${bits} of 256 bits differ; rule <= ${NEAR_DUPLICATE_BITS}).`;
+    delete photo.curation.publishedSrc;
+  }
+
   const approved = inv.photos
     .filter((p) => p.curation.status === "approved")
     .sort((a, b) => String(b.uploadDate).localeCompare(String(a.uploadDate)) || a.position - b.position || a.id.localeCompare(b.id));
@@ -172,10 +298,10 @@ async function main() {
   for (const photo of approved) {
     const full = path.join(outDir, `${photo.id}.webp`);
     const thumb = path.join(outDir, `${photo.id}-${THUMB_WIDTH}.webp`);
-    if (!existsSync(full) || !existsSync(thumb)) {
+    if (needsRender(full, thumb, photo.curation)) {
       const original = originalFiles.get(photo.id);
       if (!original) throw new Error(`${photo.id}: original not in ${originals} (run harvest-trip-photos with --cache)`);
-      if (!dryRun) convert(original, full, thumb);
+      if (!dryRun) convert(original, full, thumb, photo.curation);
       changed.push(path.relative(web, full));
     }
     const buf = existsSync(full) ? await readFile(full) : null;
@@ -246,6 +372,13 @@ async function main() {
       overlay.captions = [...overlay.captions.slice(0, kept), ...items.map((i) => captionsId.get(i.src))];
     }
     await writeJsonIfChanged(file, json, dryRun, changed);
+  }
+
+  // A file this script wrote for a photo that is no longer approved leaves the web folder too.
+  const keep = new Set(approved.flatMap((p) => [`${p.id}.webp`, `${p.id}-${THUMB_WIDTH}.webp`]));
+  for (const f of (await readdir(outDir)).filter((f) => /^tp-[0-9a-f]+(-\d+)?\.webp$/.test(f) && !keep.has(f))) {
+    changed.push(path.relative(web, path.join(outDir, f)));
+    if (!dryRun) rmSync(path.join(outDir, f));
   }
 
   await writeJsonIfChanged(path.join(REPO_ROOT, INVENTORY), inv, dryRun, changed);
