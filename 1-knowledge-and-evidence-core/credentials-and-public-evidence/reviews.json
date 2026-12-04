@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 376,
-  "lastSynced": "2026-11-17",
+  "nextId": 378,
+  "lastSynced": "2026-12-04",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -7844,6 +7844,39 @@
       "packageSlug": null,
       "packageName": null,
       "crewCodes": []
+    },
+    {
+      "id": 376,
+      "platform": "Google",
+      "customerName": "Julia Reich-Rohrwig",
+      "date": "2026-12-03",
+      "star": 5,
+      "review": "We loved the tour. Amazing views and overall a great experience. Especially our Tourguide Fauzi made this an unforgettable journey",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2tkcmFtOWZSbnBJTkZZelltVkRhSEpMUjA1eWNtYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqk5vSTf8KfyDn-N99j5UAhl03p1MB1f5PNuza11qk6nCFoPyFVXp4ZYD3a5LH0LvWeflnFr",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "fauzi"
+      ]
+    },
+    {
+      "id": 377,
+      "platform": "Google",
+      "customerName": "Anna Seibert",
+      "date": "2026-12-03",
+      "star": 5,
+      "review": "Special thank you to our guide Fauzi and driver Joyo, who were incredible kind and took great care of us and our needs!",
+      "photos": null,
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT2s4eGVYQnJNbFJOZUZwbVdYbFdOMDlXVEdoVGFXYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqlOHqjgwq7QvgZW4wj3ARmKfERFhbSz9wqQBeyZdSw1YwJjNcp-kRzzFSZ7pqINPnoHPZsOhw",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": [
+        "fauzi",
+        "joyo"
+      ]
     }
   ]
 }

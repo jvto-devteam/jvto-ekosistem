@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-12-03T03:01:24.000Z",
+  "generated_at": "2026-12-03T18:28:03.000Z",
   "route": "/why-jvto/our-team/joyo",
   "domain": "why-jvto",
   "slug": "our-team/joyo",
@@ -552,7 +552,27 @@
         "interactionStatistic": {
           "@type": "InteractionCounter",
           "interactionType": "https://schema.org/ReviewAction",
-          "userInteractionCount": 11
+          "userInteractionCount": 12
+        }
+      },
+      {
+        "@type": "Review",
+        "@id": "https://javavolcano-touroperator.com/why-jvto/reviews/377#crew-joyo",
+        "url": "https://javavolcano-touroperator.com/why-jvto/reviews/page/11#review-377",
+        "itemReviewed": {
+          "@id": "https://javavolcano-touroperator.com/why-jvto/our-team/joyo#person"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Anna Seibert"
+        },
+        "datePublished": "2026-12-03",
+        "reviewBody": "Special thank you to our guide Fauzi and driver Joyo, who were incredible kind and took great care of us and our needs!",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": 5,
+          "bestRating": 5,
+          "worstRating": 1
         }
       },
       {

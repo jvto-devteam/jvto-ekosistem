@@ -2,7 +2,7 @@
   "_comment": "SINGLE SOURCE OF TRUTH for the public review aggregate: the authoritative PLATFORM totals shown on the Google Maps / Trustpilot / TripAdvisor pages, not a count of the reviews held in reviews.json. Read by jvto-web through src/lib/ecosystemContent/reviewPlatforms.ts. Update counts HERE only. A rating is never presented without its verifiedAt.",
   "platforms": {
     "trustpilot": 63,
-    "google": 204,
+    "google": 206,
     "tripadvisor": 21
   },
   "average_rating": 4.9,
@@ -25,9 +25,9 @@
     {
       "platform": "Google Maps",
       "rating": 4.9,
-      "reviewCount": 204,
+      "reviewCount": 206,
       "profileUrl": "https://www.google.com/maps?cid=1266403973589689021",
-      "verifiedAt": "2026-11-30",
+      "verifiedAt": "2026-12-04",
       "isPrimary": false,
       "logo": {
         "path": "/assets/img/icons/google-icon.png",
@@ -64,7 +64,7 @@
       "isPrimary": false
     }
   ],
-  "lastReviewed": "2026-11-30",
+  "lastReviewed": "2026-12-04",
   "owner": "public-evidence",
   "reviewStatus": "source-backed_google-sync_plus_existing_platform_profiles"
 }
