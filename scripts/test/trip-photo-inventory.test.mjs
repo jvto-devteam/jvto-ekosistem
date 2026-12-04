@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildRecords, classify, imageSize, labelStage, parseCsv, parsePhotos } from "../harvest-trip-photos.mjs";
+import { cropBox, focusOf, hashDistance } from "../lib/image-measure.mjs";
+import { nearDuplicates } from "../publish-trip-photos.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"));
@@ -92,10 +94,42 @@ const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"))
     // Published = every unique fetched photo (owner 2026-12-03: filters are scripted facts, not taste).
     if (p.curation.status === "approved") assert.ok(p.sha256 && !p.duplicateOf, `${p.id}: approved photo must be fetched and unique`);
     if (p.sha256 && !p.duplicateOf && p.curation.status !== "approved") {
-      assert.match(p.curation.reason ?? "", /^Owner rule /, `${p.id}: a unique photo is held back only under an owner rule`);
+      // ...or as a measured near-duplicate of a published frame of the same trip (image-publishing skill, 2026-12-04).
+      assert.match(p.curation.reason ?? "", /^(Owner rule |Near-duplicate of tp-[0-9a-f]{12} \(16x16 dHash, \d+ of 256 bits differ)/, `${p.id}: a unique photo is held back only under an owner rule or as a measured near-duplicate`);
+      const keep = /^Near-duplicate of (tp-[0-9a-f]{12})/.exec(p.curation.reason)?.[1];
+      if (keep) {
+        const kept = inv.photos.find((q) => q.id === keep);
+        assert.equal(kept?.curation.status, "approved", `${p.id}: its near-duplicate twin ${keep} must stay published`);
+        assert.equal(kept.bookingRef, p.bookingRef, `${p.id}: near-duplicates are only measured within one trip`);
+      }
     }
     if (p.curation.status === "rejected") assert.ok(p.curation.reason, `${p.id}: rejected needs a reason`);
   }
+}
+
+// Focus crop: the 4:3 window lands on the detailed band of a portrait, and is clamped inside the frame.
+{
+  const w = 8, h = 12;
+  const px = Buffer.alloc(w * h, 100);
+  for (let y = 8; y < 12; y++) for (let x = 0; x < w; x += 2) px[y * w + x] = 250; // detail in the bottom third
+  const { axis, focus } = focusOf(px, w, h);
+  assert.equal(axis, "y");
+  assert.ok(focus > 0.6, `focus ${focus} should sit low`);
+  assert.deepEqual(cropBox(1080, 1350, "y", 0.95), { w: 1080, h: 810, x: 0, y: 540 });
+  assert.deepEqual(cropBox(1080, 1350, "y", 0.0), { w: 1080, h: 810, x: 0, y: 0 });
+  assert.deepEqual(cropBox(1600, 900, "x", 0.5), { w: 1200, h: 900, x: 200, y: 0 });
+  assert.equal(focusOf(Buffer.alloc(12, 0), 4, 3).axis, null);
+}
+
+// Near-duplicates: only within one trip, the larger original stays.
+{
+  assert.equal(hashDistance("f0", "0f"), 8);
+  const photos = [
+    { id: "tp-a", bookingRef: "r1", position: 1, width: 1080, height: 1350, h: "00" },
+    { id: "tp-b", bookingRef: "r1", position: 2, width: 1440, height: 1920, h: "01" },
+    { id: "tp-c", bookingRef: "r2", position: 1, width: 1080, height: 1350, h: "00" },
+  ];
+  assert.deepEqual(nearDuplicates(photos, (p) => p.h), [{ drop: "tp-a", keep: "tp-b", bits: 1 }]);
 }
 
 console.log("trip-photo-inventory.test.mjs: all assertions passed");

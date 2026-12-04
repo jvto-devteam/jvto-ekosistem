@@ -31,13 +31,16 @@
       "required": ["status"],
       "additionalProperties": false,
       "properties": {
-        "status": { "enum": ["candidate", "approved", "rejected"], "description": "approved = published; rejected only for an owner rule or an exact duplicate (reason says which)" },
+        "status": { "enum": ["candidate", "approved", "rejected"], "description": "approved = published; rejected only for an owner rule, an exact duplicate or a measured near-duplicate (reason says which)" },
         "caption": { "type": ["string", "null"], "description": "Caption written from the pixels; null = publish-trip-photos builds it from stage, place and tour" },
         "captionId": { "type": "string", "description": "Indonesian caption (i18n.id), written beside a caption written from the pixels; template captions have an Indonesian template" },
         "reason": { "type": ["string", "null"] },
         "placeType": { "enum": ["airport", "harbour", "hotel"], "description": "Pickup/drop photos: the kind of place the frame shows, read from the description written from the pixels; picks the airport or harbour node of the tour's start or end side" },
         "placeMismatch": { "type": "boolean", "description": "The frame does not show the place its file name names: shown on its tour page, not in that destination gallery" },
-        "publishedSrc": { "type": ["string", "null"], "description": "jvto-web public path of the converted file" }
+        "publishedSrc": { "type": ["string", "null"], "description": "jvto-web public path of the converted file" },
+        "focusX": { "type": "number", "minimum": 0, "maximum": 1, "description": "Written by publish-trip-photos: horizontal centre (0..1) of the 4:3 grid thumbnail crop, the window with the most edge detail" },
+        "focusBy": { "enum": ["faces", "detail"], "description": "How the focus was measured: faces = centre of the detected faces (heads kept in the upper part of the frame), detail = the window with the most edge detail" },
+        "focusY": { "type": "number", "minimum": 0, "maximum": 1, "description": "Written by publish-trip-photos: vertical centre (0..1) of the 4:3 grid thumbnail crop, the window with the most edge detail; 0.5 = centred or already 4:3" }
       }
     }
   }

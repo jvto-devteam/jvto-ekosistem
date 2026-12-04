@@ -235,6 +235,14 @@ assert.equal(contracts.filter(({ c }) => c.destinationModules.includes("dest:ije
     }
     assert.equal(c.pickup.origin.node, { Surabaya: "surabaya", Bali: "bali" }[c.originCity] ?? c.pickup.origin.node, `${file}: pickup starts in the tour's origin city (${c.originCity})`);
     assert.ok(c.pickup.mapsUrl.startsWith("https://www.google.com/maps/dir/?api=1&"), `${file}: maps dir URL`);
+    // waypoints: every destination the tour visits, in itinerary order, each on its geotag node; the link passes them.
+    assert.deepEqual(c.pickup.waypoints.map((w) => `dest:${w.node}`), c.destinationModules, `${file}: one waypoint per destination, in order`);
+    for (const w of c.pickup.waypoints) {
+      assert.equal(resolveRef(c, w.ref), `dest:${w.node}`, `${file}: waypoint ${w.node} ref`);
+      const node = GEOTAG_NODES.get(w.node.replace(/-/g, "_"));
+      assert.deepEqual([w.lat, w.lng], [node.lat, node.lng], `${file}: waypoint ${w.node} coordinates are the node's`);
+    }
+    assert.equal(new URL(c.pickup.mapsUrl).searchParams.get("waypoints"), c.pickup.waypoints.map((w) => `${w.lat},${w.lng}`).join("|"), `${file}: the link passes every waypoint`);
     // good to know: refs that resolve to a non-empty string, or a value equal to the field it names
     assert.ok(c.goodToKnow.length >= 1, `${file}: goodToKnow has items`);
     assert.equal(new Set(c.goodToKnow.map((g) => g.id)).size, c.goodToKnow.length, `${file}: goodToKnow ids unique`);

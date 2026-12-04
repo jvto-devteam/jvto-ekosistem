@@ -1010,6 +1010,36 @@
       "lat": -7.2575,
       "lng": 112.7521
     },
+    "waypoints": [
+      {
+        "ref": "destinationModules[0]",
+        "node": "ijen",
+        "name": "Ijen",
+        "lat": -8.059,
+        "lng": 114.22
+      },
+      {
+        "ref": "destinationModules[1]",
+        "node": "papuma",
+        "name": "Tanjung Papuma",
+        "lat": -8.4297,
+        "lng": 113.553
+      },
+      {
+        "ref": "destinationModules[2]",
+        "node": "tumpak-sewu",
+        "name": "Tumpak Sewu Waterfall",
+        "lat": -8.2306,
+        "lng": 112.917
+      },
+      {
+        "ref": "destinationModules[3]",
+        "node": "bromo",
+        "name": "Bromo",
+        "lat": -7.9046,
+        "lng": 112.9525
+      }
+    ],
     "destination": {
       "ref": "endCity",
       "node": "surabaya",
@@ -1017,7 +1047,7 @@
       "lat": -7.2575,
       "lng": 112.7521
     },
-    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.2575,112.7521&travelmode=driving"
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.2575,112.7521&waypoints=-8.059,114.22%7C-8.4297,113.553%7C-8.2306,112.917%7C-7.9046,112.9525&travelmode=driving"
   },
   "vehicleImages": {
     "plansSource": "4-operations-core/vehicle-assignment/vehicle-plans.json",
@@ -1277,8 +1307,8 @@
       "caption": "Pickup at the start of the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip a69314).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "ba15a5b242cd51e7cd4cdc3866c716553b59b67f3e3ddb22303490cf891bae34",
+      "height": 810,
+      "sha256": "bc01ee2aadb8b7fbcd1cf62eae802b3ace45ca900900d93b15b324ece4821568",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1294,7 +1324,7 @@
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "7521730469f07fb003e7469af1a793f709b330fad672306174c9be4c7ee140bb",
+      "sha256": "b79941ceedc734370af64e9bd6e633605838c57248d8006a879ae44d06f0d4b4",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1307,9 +1337,9 @@
       "thumbnail": "/images/trips/tp-325cc0bd18bb-480.webp",
       "caption": "Pickup at the start of the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip cfa41f).",
       "credit": "Photo: JVTO crew",
-      "width": 1080,
+      "width": 811,
       "height": 608,
-      "sha256": "79839467a45b6a4363ab7e8c42b8391b3829d2ee83e32b893f43e13ee7974da4",
+      "sha256": "5c294a625d44f49c96f6333d93e9be32f365a31f921e7cea4efe7c0e9cb90d3f",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1325,7 +1355,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "88f342422ceed7903e9fb0c1ce04c1076d971a04fbb24719156ba948e1f6e549",
+      "sha256": "3d2bef55012952ad4aa79f9fde85226ca46f413ec250cf752d40670772af197c",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1340,8 +1370,8 @@
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "36e2093be455fddf08d4fb05577a539ec78eb04580eeeb34fed218cdcbc9ea34",
+      "height": 810,
+      "sha256": "be3965e5ddb3a74fe5049bde70155766245d2acbfa824b22e1135aa5734af98c",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1356,7 +1386,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 810,
-      "sha256": "a310371c9fdd86852550547939285019ed18755953a7c91bdf50e2d60c5cb639",
+      "sha256": "02f051fa6cdd3a13e4621c23405c43942c2bb95fb21296c6e56c44f4d3128a54",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1370,8 +1400,8 @@
       "caption": "Pickup at the start of the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip c10e44).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "d93ba8d1ffc364db42061f6fc1ebe069448b570c78581d40736643805b0c4cb9",
+      "height": 810,
+      "sha256": "b6d06c59a7782cb8ae91923101f363b15b93d74558985cab052cba1b0a8b3e74",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1387,7 +1417,7 @@
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "e15419eddb9a9b0ed476ffdd336e62cde29cc976d369181c4929b146f86ae6e6",
+      "sha256": "d1c176dff2a346c69f15fd0e1f510cc1d3fe0f4da0ab3254a0f2c7da5a666751",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1402,7 +1432,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 811,
-      "sha256": "62a3b79eb82c5b490408e4bf424a13434f454a23325f5253bb4f93f0da20a2ff",
+      "sha256": "0284fc1de3194208762e395d73b95141bd28b4f6296b11242504b41c49af3dbc",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1418,7 +1448,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "aeef9d0f13cbbdd46343f77bc45bdb1a46e80dfec92a822080350dd4cd4b16aa",
+      "sha256": "4685891739b14877eec9e72bc0cfc951742122a459e15b3478480c8b62301699",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1434,7 +1464,7 @@
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "64ea9cdc411dacb56c7a0249ee103f0238d0657f6fc99cbc24aec527e13cadfb",
+      "sha256": "8acf580fe01bf7f99c7c2a287c2aa7dc6e2c4c433a8e7c3af409fb9598cd5e08",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1449,8 +1479,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "0d5dd55e51ccea5c43b8b3fcee76f1bbfbe36e16152bd5502105d6c27b974943",
+      "height": 810,
+      "sha256": "e7347d3c0dbd3464067d54e18b0a9e7008367da835cae93e248f72422a3bed8f",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1462,7 +1492,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 810,
-      "sha256": "15bc32304342bd44e4a13d9500723ea6b3de8256321f9be0fd81923d4ba4e7e2",
+      "sha256": "a5bf0eb26d3ff38459129584ae1770f19869466612072cb57243047e1f2cfe20",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1477,7 +1507,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 812,
-      "sha256": "621aa5f784b3d17d21b997150ff58fe52465ae030bd4f25ccb17cad2de8e3525",
+      "sha256": "a5899de032e1deb36bd83bf97feb11b76900b8b2d6690a447cfb40555295bbfc",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1491,8 +1521,8 @@
       "caption": "Pickup at the start of the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip fdb1cd, photo 1 of 2).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "b17ade121d87776b7ce40dd6625d62532272066d6e0f45822d2bbfdf96a05712",
+      "height": 810,
+      "sha256": "562d1848f074200aeead0d0ed9ae9bb572c3d84c4ba03f1d69db1efed713296c",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1507,8 +1537,8 @@
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "086b75d782eae1ce03a913977d32be5161a03db688bf334462a3513e4a8ad98c",
+      "height": 810,
+      "sha256": "853b69754f23a0ac64f62fd45dac153f87f72f66c39cff02cb74f0a6aef6a36f",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1519,9 +1549,9 @@
       "caption": "Two guests pose beside the Mt Ijen elevation sign and a bare tree on the crater rim above the lake.",
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "88af4acc24674e760c3daf4b3eb7a5378ef63c986d564a1fdc761f1fb9fbef43",
+      "width": 800,
+      "height": 600,
+      "sha256": "8a96b3ca1a57e8708c1e500226536305cbe246dbc508338728bb9925ad2aa06a",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1531,9 +1561,9 @@
       "thumbnail": "/images/trips/tp-890b113165f0-480.webp",
       "caption": "Guests at Papuma Beach on the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip 2938a9).",
       "credit": "Photo: JVTO crew",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "cb29770fd8fa1ccb1ab19f2cbf8f292feccedccf0fca13c70cd68cf19fa78289",
+      "width": 960,
+      "height": 720,
+      "sha256": "c0907e385fff86f7ca3040744c03aaa9029490563defc8aec18c7fbd4e7bc311",
       "location": {
         "ref": "/destinations/papuma-beach#attraction"
       }
@@ -1546,7 +1576,7 @@
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "8416348c0e721181d5bea71057325a339a05f6a1352e01b0a36cd1fbcc01a056",
+      "sha256": "0c207bc0d55ee8b20a97ce10b09feff0286232629430fb2424926be8688e089c",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1561,7 +1591,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 810,
-      "sha256": "d06fb138517357e9c34d7d644bd9c844aeaf9182ce2abf0e4e7831910da8709f",
+      "sha256": "de27edfd1d4f67540c10ecde3efedaebe2ed674a3954c6483def9fa5ce91b5ec",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1576,8 +1606,8 @@
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "bad78e9219e09a7d6308c82bd6dd02d61d020ea17b8339c21cdad256e55570b1",
+      "height": 810,
+      "sha256": "d85d86285e1ccaf42e7090e0c0eb2053866f3541de15ef49462e6a570a67f89e",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1589,7 +1619,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 810,
-      "sha256": "8dc0a4a5210163af3853a655bc828712c0992b72137a673d964bbddf3a7c46a3",
+      "sha256": "17d088a4faae95833a8a36e8328144f86bc4b927d6a0923d00966a3740ff5a8c",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1604,7 +1634,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 810,
-      "sha256": "d6848467d109f02948925943f7146d1b8e3b3d3c5a67e54564e64c2519503e0a",
+      "sha256": "afc714ee1d9e8a2f200b934f011948bb0d9fc228beb180aee1e9641dd3a03ac7",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1619,8 +1649,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "5ca0fe5711c4909e0daad5086c4e214fdd8a02ee78a31cbb86e7831617d58268",
+      "height": 810,
+      "sha256": "983e95031b61da2d24687b499793c668429df685727d4016be8bef12d7ba6db0",
       "location": {
         "ref": "/destinations/papuma-beach#attraction"
       }
@@ -1632,8 +1662,8 @@
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "23e6b43d9f77d220a31f8bc12c72878b7c4680d10bfabb56b8e3a32212c640e3",
+      "height": 810,
+      "sha256": "556062e50687057d9d3aaff058866bf47d120feabaaf09981dabce42b872adeb",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1645,8 +1675,8 @@
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "1f63f03563f90c8decfb1a73f4b497203543cde70900f6d4e29a60cfe2341929",
+      "height": 810,
+      "sha256": "f56d4d1fd9f28931b292624a528db9a12b9ab5f808b4ea5e63e3b129e52cca01",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1656,9 +1686,9 @@
       "thumbnail": "/images/trips/tp-b867d7879d5d-480.webp",
       "caption": "Guests at Tumpak Sewu Waterfall on the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip 2938a9).",
       "credit": "Photo: JVTO crew",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "d7d5a0161c5b5a8e3fbab4c857360448ea6d0f91156d0e2ca75818e055d1b9f8",
+      "width": 960,
+      "height": 720,
+      "sha256": "4bb672509c781dc982e06ce0d233919eee15c28de557b93dcfbc18e747843239",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1669,8 +1699,8 @@
       "caption": "Guests at Mount Bromo on the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip 2938a9).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "e6c4a1e579124507af54352bbda4245e1fa509c1e1bd7498248d413fcf4147a5",
+      "height": 810,
+      "sha256": "004ba00f9a128632dd59e993a91eaa1ab74ca015541c9aa2f0723ffa1a9d1d93",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1682,8 +1712,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "777ec63b19383596595ee9fce9a7da07298e355cb40e9ac000a77f25c77f6c46",
+      "height": 810,
+      "sha256": "0a2e3cf8f488176f057b028e7049845102ed79f0139f5434a0e920cf7f0d5f0f",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1693,9 +1723,9 @@
       "thumbnail": "/images/trips/tp-79d22728cff3-480.webp",
       "caption": "Guests at Tumpak Sewu Waterfall on the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip fdb1cd).",
       "credit": "Photo: JVTO crew",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "8e19e2624d7dfbed87ed1e08a131c8e79db27cf79d55eeae26b1adbd17e52648",
+      "width": 960,
+      "height": 720,
+      "sha256": "cd01396b35153ad505aa7e9b43566c1cb2edcfa6c1bb5ac88e5358f55b3db16a",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1707,8 +1737,8 @@
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "f18d786063cc25550bcf272fd0a1a7e6563f7578997a9221e40f1db8e95e4e70",
+      "height": 810,
+      "sha256": "9259ead90c4c69737dfc393b85c6aee86c92daaf7c3a53309f61d38900493ed0",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1720,8 +1750,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "a59a3cb17e6fef6ae4065c309246c0e9a2db51ed1a9bae657091767dfbd268e6",
+      "height": 810,
+      "sha256": "017fc01fa8e3251e6305fe9f8333e0819624cbf050c9d551697e3bff76af4cc4",
       "location": {
         "ref": "/destinations/papuma-beach#attraction"
       }
@@ -1733,8 +1763,8 @@
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "78277cf3c1e4f41b73e41128dd033da80e1ce66d544a940b2f151e0c7d485c60",
+      "height": 810,
+      "sha256": "27ca33f4a0bf57ca59de090021970597050dc52ad4b39c5dd571667b39cb01f1",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1746,8 +1776,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "29c26a6c3fed3ccc328b7e2c35a7d540c9bdfd3747d7877f2d599e32255c7fee",
+      "height": 810,
+      "sha256": "447ef4147c8b13ebea868cd87af0670261649768be52aaf2170b32f7cedc29c8",
       "location": {
         "ref": "/destinations/papuma-beach#attraction"
       }
@@ -1758,9 +1788,9 @@
       "caption": "Two guests stand beneath the Panorama Air Terjun Tumpak Sewu entrance sign before the walk down.",
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "3aca1f8881a3afad33062461b80972623fb0ba7d2763ec92ae9bb94379edcbb3",
+      "width": 800,
+      "height": 600,
+      "sha256": "8799f6e748b7ad59c54e52bb4e1c6c9b5dc633b6962e6cd2d2574013c1e6d8d9",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1771,9 +1801,9 @@
       "caption": "Two guests stand among wet boulders in the stream below a tall waterfall in the Tumpak Sewu area.",
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "2b66262bfb540112478a2658cef41918eba51757371c55ce47d05669c545ed6e",
+      "width": 800,
+      "height": 600,
+      "sha256": "9850c97262ff6bda2a069cb194fa896540bae62d773cdaf45a3b77ff79f06101",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1784,8 +1814,8 @@
       "caption": "Guests at Ijen Crater on the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip 2938a9).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "4c5ad1adfe0c398a13d261b6bbd26c32f704f4d37813920284ecdc9781181b8a",
+      "height": 810,
+      "sha256": "6ef8f740cf8bc167aae52246036975f8d8069cd991710d5bdba6524f21cf6bff",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1797,8 +1827,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "12086d94bb2e12628050df7ea35ba448b2eb984481adcc34cdaac5c0f4e32d58",
+      "height": 810,
+      "sha256": "c26784b9bf27679898a4fb80d4a335122485d948dc2b8fa096d7d6c0719429ea",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1809,8 +1839,8 @@
       "caption": "Guests at Mount Bromo on the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip fdb1cd).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "8e5296c1508a21cf1e429a06c3d3b2ba71cb79a80c99eab4c822a44e3c8c3d2c",
+      "height": 810,
+      "sha256": "67c234a434b58efa91ecad4788a5d156d663a8cbed90faa5d747cf473764280e",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1822,8 +1852,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "4e3937f840fd2a536484e42f976791bf1e40d84b6450a24660a18cbcddb6b3ad",
+      "height": 810,
+      "sha256": "b1472f6a4497af4ffaa17c4115b68542d5b7055cda7976f215f6e2efa3b8f08a",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1834,9 +1864,9 @@
       "caption": "Two guests pose at the viewpoint railing with the curtain of falls of Tumpak Sewu waterfall behind them.",
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "cc7db4b13bb28c0477e52491b49784772648fbc16647cc324db65ae305ef53ff",
+      "width": 960,
+      "height": 720,
+      "sha256": "ad058bd5b09bfe4a22438b223e3068417be747e18c2afac09ed07395d1fba09b",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1847,8 +1877,8 @@
       "caption": "Guests at Ijen Crater on the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip fdb1cd, photo 1 of 2).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "c51c416adab2add7652852d9e594f9a8f17589b375ef0f1ba4cd836aced988f8",
+      "height": 810,
+      "sha256": "dc1a88e04dc7e2ac9cb9ebe8b1b5d0648404760f0004783f118b6d2aacfd3303",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1859,9 +1889,9 @@
       "caption": "A guest sits on a rocky ledge looking over a misty valley at sunrise near Mount Bromo.",
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
-      "width": 1080,
+      "width": 813,
       "height": 610,
-      "sha256": "ae3589391d386032ebd371a4f908f21858f018ab010dd207fb3b331f94d317ec",
+      "sha256": "b324e4906dc0fd4c21ff516bd54317f9322942bb243db8912f603d557b70be4b",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1872,9 +1902,9 @@
       "caption": "Two guests pose at a Mount Bromo viewpoint, with Batok and Semeru in the dawn haze behind them.",
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "5ce6a7efc987867bd3ce8fec3b3685057c6ee28c446b3309b5f66e53bcf3dd00",
+      "width": 960,
+      "height": 720,
+      "sha256": "c08a88895d887af0f9acb5bc1695da1bd82eacc1b5d0b2f4bcf668c5dc3dbd97",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1885,9 +1915,9 @@
       "caption": "Four guests hold hands while wading through the shallow river beneath the cliffs of Tumpak Sewu waterfall.",
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "fa90f5300bbeed8289a6c68f6f8512be80617ed042fc87b6bc2a7ebd0e44d2be",
+      "width": 960,
+      "height": 720,
+      "sha256": "c827d84b91b8ff3e7c7b5c4ea29beb04b9ed8e0f9d784b3206ca207f1b200545",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1899,8 +1929,8 @@
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "4b62457da84e07e5c8bf4389e35478bf49020052294b2ba8fc7c6bce0e0ebabb",
+      "height": 810,
+      "sha256": "fce098f62a3ac5c0846517fdcd8a494a19e56cc1fb8d5a1f31a637fc0ec1ed0c",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1911,8 +1941,8 @@
       "caption": "Drop-off at the end of the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip 2938a9, photo 1 of 2).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1172,
-      "sha256": "808203b36d981f8d328774821477d4145df0b528f15c892c33c6e5fea7b4e27a",
+      "height": 810,
+      "sha256": "effde4b96320f0e9cf357cee0f8c6c2449bee6924c16fc80a51e119bd21efe76",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1927,8 +1957,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "965fa775f7abb8e0567cf7a668400936bfb1d8a3eeaebe02000c17563ff01002",
+      "height": 810,
+      "sha256": "30626569ebb3126c189b43eea7da7ff116c03e671db212800d423714ddf63239",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -1944,7 +1974,7 @@
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "4b96656e90549a5797e80f62332888a81c92dfa272b4f2e22536a325c97fbf11",
+      "sha256": "78db31cd61f0721273a4a47aa2525d34319c805f9e971ae939732143950625df",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1955,8 +1985,8 @@
       "caption": "Drop-off at the end of the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip 2938a9, photo 2 of 2).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "388b4da1ae63ba24bd4b00a993ae6d0359234899286206d417bae046ea08d3d0",
+      "height": 810,
+      "sha256": "033648c7645fc2d97f568c105c514beb2dc2db53077d6acef6469150e51647b9",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1971,8 +2001,8 @@
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "a13f4c86342bf58c50addc5e2016e722c7b6e2b1a24d71cadd9571539fba4dcd",
+      "height": 810,
+      "sha256": "8e5c56260c8b885547152444b17577c69fffbd5fe55007886ee76fd28ddb043a",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1983,8 +2013,8 @@
       "caption": "Guests at Ijen Crater on the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip fdb1cd, photo 2 of 2).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "e7594b633b26c5fe5c06b3f223b120ecd5494e37b5bf41d6e37368a15c1342b4",
+      "height": 810,
+      "sha256": "5b9a1816e87983910876c8da5035f9a81f3451641e92a6c99539d101ac91a8e9",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1996,8 +2026,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "300274d0d505620cc5330a7b0a7eb1b63535a1631dbe1fd2019b12339e3361b8",
+      "height": 810,
+      "sha256": "8901696e13be6fd691deeff84d6faf280e8d76538ea9c62e00945c2959ea37b5",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2010,7 +2040,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "7d84ec1e0fe1397bbf854c9fc7fa6e77fd1daca164726d02f469a06fceea54e6",
+      "sha256": "1c2609e4395e4c6fafa9f9f05f3875846a2367d6ac5c71e72b43329851880689",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2025,8 +2055,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "714e4427d4b79b55039a1260c62a738183770a820308f24ceb823fb5e953384d",
+      "height": 810,
+      "sha256": "d4c9614b9a053c83eb42bd50f0e2f483cb920ed4ca594ba0c1bfbfb41d869651",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2039,7 +2069,7 @@
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
       "height": 812,
-      "sha256": "8e3e7a9b84a35c49c6e73539737daa7cd3dcef5e4d4c2f67e3b50f86ce9a1d8f",
+      "sha256": "65b5e2ba7c62648da020e5a50510c136dc4388aca86af5e846007c3c9b2e4c4b",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -2055,7 +2085,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 811,
-      "sha256": "9af6e57e98a7254a3c75571fe467e489bfc50775f2360e3b7f117d71ccc29e47",
+      "sha256": "2fb4ca29d34358b33ddb3a677f905e1b619e0cec677db2a7494ebe27c0c5b816",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -2070,8 +2100,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "54a1acc8bc315b55203922ced1be8ca73640480c6fa2fa7555010e406f9628e3",
+      "height": 810,
+      "sha256": "e4f4c885df91abb2394d91dd97bac54fc4e67222ae4e2c15663ad67526d827d4",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2082,8 +2112,8 @@
       "caption": "Drop-off at the end of the 4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya (trip fdb1cd).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "eb7e907cd68dd6296052a398432e95710efc99c07e131a9a388f0196b1810ff6",
+      "height": 810,
+      "sha256": "e467447be23c873c98d5dbbf9a0308cc735d1c4b59dab6b27c3507681f53f3cf",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2098,8 +2128,8 @@
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "6323c6b1d78539771fe02cabbf7dbf7b936e5883bcf4550dc9239082500a9c23",
+      "height": 810,
+      "sha256": "9f6de8f5b72eb768884998044862d3c717a1238e36409d633b2d36fe436d97bd",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2112,7 +2142,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "1d9ae968928149b02965f5f90e46b977316adc354fd447fb7adc768ab2f7f310",
+      "sha256": "e28d3c5d2f3555ebdad434c6cc37b8aff9b83f8b8e9a3b7e2e3042e979d40524",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2128,7 +2158,7 @@
       "credit": "Photo: Rendi, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "83928e430621f8016af722defd409fa349b691f5127aa39455b58b98f51192c3",
+      "sha256": "7ce6a0dfe5ee1ddcd35d8da224a016468885bb8b18bd13cd8999cda9f9a37e3f",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2143,8 +2173,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "a3128c7321d0ea6e057494c5b8d4aad86af6d4849ad2bbdb40fc88c7b70621e0",
+      "height": 810,
+      "sha256": "d06de92be03ee0f4767a57d1ad9a912e065306f8dfd6b2b1a2394eaff66d8999",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -2158,9 +2188,9 @@
       "caption": "A group of guests stands with backpacks on a tree-lined pavement beside a stone wall at drop-off.",
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
-      "width": 1080,
-      "height": 812,
-      "sha256": "5607079b684a49a0f0da87837238a8a41a07b7e2d7a2361093d34d7310de88a4",
+      "width": 800,
+      "height": 600,
+      "sha256": "fa1fa64ca3496ccec2c658b779f38ed2d16bdd10a1a87ad465062af144d3ba1d",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2176,8 +2206,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-11-28",
       "width": 1080,
-      "height": 1350,
-      "sha256": "39f2a34e22a02de5f05fc1a29ff0e13f522849277d08a69836370cc2eb43f13e",
+      "height": 810,
+      "sha256": "868ccb12b173ac847a30300fc208a2e750b4153c3befece566cb3205063293c8",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2193,8 +2223,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-11-28",
       "width": 1080,
-      "height": 1350,
-      "sha256": "75507228af06b2045c3155b8bf5c81ef676b86452a76ebf8d0790a1235a6f29d",
+      "height": 810,
+      "sha256": "7f8706f0d61a85f17096325020c297a904b6e95861fe47631459dd8d504e05c6",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2206,9 +2236,9 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-11-28",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "c9ec5121a1b33c9f53caa2c8b7957398b4f296c23ae25ffc138c627c0da95bd0"
+      "width": 800,
+      "height": 600,
+      "sha256": "903fbac361d1903a2ee27e44939a89370ccaea1d5aa6c32465aef8a9c9805c77"
     },
     {
       "src": "/images/trips/tp-d4131d6a0c15.webp",
@@ -2217,9 +2247,9 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-11-28",
-      "width": 1080,
-      "height": 810,
-      "sha256": "423e95823b8a12a75bcf0257609d61a8f5e81ada72798a41e77bb9cba5bd0c36",
+      "width": 720,
+      "height": 540,
+      "sha256": "af05612cecf7c49ca5ee08dcaae68a1bb58ded7d005b4bc57aa092af1dce5df8",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2232,8 +2262,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-11-28",
       "width": 1080,
-      "height": 1350,
-      "sha256": "5f6019d0e602540c96b059e94d3635a4d674ca1515ee81440c52843f6c2eb6c4",
+      "height": 810,
+      "sha256": "57c8b1645951de15969f6349a5344545d1ee7caeec37d2415046d4c5e8dce990",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2246,8 +2276,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-11-28",
       "width": 1080,
-      "height": 1350,
-      "sha256": "00e15b74392e6cdf83fbb3056a5474ccb5cc7ba84ae3dddc1318d1d1f323e6f6",
+      "height": 810,
+      "sha256": "402c3161119e1d7ae3e0eaac33070e106d08485bee6522330906490d629ad084",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2260,8 +2290,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-11-28",
       "width": 1080,
-      "height": 1350,
-      "sha256": "b706cfea121e90b73ec73971f6583c8b7911b430637a453eae2c536c816e5a15",
+      "height": 810,
+      "sha256": "4641bf751a2079decdd4d700bd72ab90a89c35b07951a135ed34ca8019e4410a",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2274,8 +2304,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-11-28",
       "width": 1080,
-      "height": 1350,
-      "sha256": "a139cdb4c2f825afdc98b2fc7366db42888f3d52c71093fb5cd0fa2c5bfe4315",
+      "height": 810,
+      "sha256": "33a856c24658ed4a22754c5a4ba6989e53d817b59ac17e7911e17915c5dddaca",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2291,8 +2321,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-11-06",
       "width": 1080,
-      "height": 1350,
-      "sha256": "1db138bc4d3d56f7941625e3e1d8edef8a41b536b0b3444eb0963b91244bcac0"
+      "height": 810,
+      "sha256": "4f785df79e3aa2294771810454b95c4c342b0a2d300cba04dc7d2f9fb04b886c"
     },
     {
       "src": "/images/trips/tp-01fea24fdc05.webp",
@@ -2302,8 +2332,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-11-06",
       "width": 1080,
-      "height": 1350,
-      "sha256": "aa5366b7677c0c47f370c825412e1039ece17ad6a4e0829c2331140330fb79df",
+      "height": 810,
+      "sha256": "7547297ac30be8edaf8c028e0bf440f91dcb17f9fdccfb5d042ad00bcf846b3c",
       "location": {
         "id": "surabaya-airport",
         "name": "Juanda Intl Airport",
@@ -2319,8 +2349,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-11-06",
       "width": 1080,
-      "height": 1350,
-      "sha256": "c59d6201a9568ad4aa1247804bc32bc401809e10e6b6429c2bc7a19b9c5e12e7",
+      "height": 810,
+      "sha256": "e7d8cd3dcab3b0c7be92e9ba1a406dbab3fb0130bae41630bce1a91ed5df227e",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2332,9 +2362,9 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-11-06",
-      "width": 1080,
+      "width": 812,
       "height": 609,
-      "sha256": "d142fbcebd2f112a6bf3cb8b5baed83f98fe1214baaeefac8c6e1e0ef01bbef0",
+      "sha256": "0e2da820d729f492b92f44acb34ed0c1864659bfd2fcb2be1317980f6885ce7d",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2346,9 +2376,9 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-11-06",
-      "width": 1080,
+      "width": 811,
       "height": 608,
-      "sha256": "d7df8e1105033dbd5fd9cc737f188e2b88f2ac5999f33a2912d17e07ec440fac",
+      "sha256": "66ddf65cad278ede9fb4166b7acae0c6de82566204a616b9c5ee3453b72c6c07",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2360,9 +2390,9 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-11-06",
-      "width": 1080,
-      "height": 811,
-      "sha256": "ba8b7bbd3fcbce96d06d64316a8972c737d7c3c4cc598a51f00e9f1d9ac20fbb",
+      "width": 960,
+      "height": 720,
+      "sha256": "e1c49f1c0198b6e9bcff1bc8938bbe52096105492f2faf9e8054ac31189cdc0d",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2375,8 +2405,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-11-06",
       "width": 1080,
-      "height": 1350,
-      "sha256": "e6edf2176f33b57db7fc0438d2f133002b48f515b1108eaacb20e429997966c9"
+      "height": 810,
+      "sha256": "034077bfed0967436b29e1cc00353e381a296f5047ae6ef3400ae30aefca3cfd"
     },
     {
       "src": "/images/trips/tp-f894493844db.webp",
@@ -2387,7 +2417,7 @@
       "uploadDate": "2026-11-06",
       "width": 1080,
       "height": 812,
-      "sha256": "14bd0d65150da2b6846121c0afc71fa63403a45c7201f561671b60c3be3a4997",
+      "sha256": "6b458af50c3bf66a9159bf185fc0da3bdc72a97b7f4a23afa2020b250cee7219",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2403,8 +2433,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-09-29",
       "width": 1080,
-      "height": 1350,
-      "sha256": "0d50abc0f65fad81eabd7a1deb776631cf51f7b16b86512975676dc512c6c345",
+      "height": 810,
+      "sha256": "d1063c71393b60f7d58494678b2c4ec1393dc3d06cff4bdd827b844e5335bad6",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2418,7 +2448,7 @@
       "uploadDate": "2026-09-29",
       "width": 1080,
       "height": 810,
-      "sha256": "35c5628c5c76d268db283bee1a39998681da3ff1547bf4c90405bdf7cf4d5539",
+      "sha256": "5514c74421db85081b1a6722e1eaf91076a11a9d15094575caceeaa1ca82cc83",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2433,9 +2463,9 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-09-29",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "47d120fbd47592dfbd9e859e987ab87e89cc5bdf64638cc3a33d72bd99254bad",
+      "width": 960,
+      "height": 720,
+      "sha256": "37867ec830321b76bb13b665f0891550b9bdbe772da3ba6e4bea4d57b6488fbd",
       "location": {
         "ref": "/destinations/papuma-beach#attraction"
       }
@@ -2448,8 +2478,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-09-29",
       "width": 1080,
-      "height": 1350,
-      "sha256": "a0790ec66ac23baf8702330ca9bdaa438479dec0796e023a0be7b112ba7d9b08",
+      "height": 810,
+      "sha256": "f878d3fd363c4d4192db5b39658559f56cc09095798250dc7431d48ea284d33d",
       "location": {
         "ref": "/destinations/papuma-beach#attraction"
       }
@@ -2462,8 +2492,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-09-29",
       "width": 1080,
-      "height": 1350,
-      "sha256": "8e014b75f9f8e8bcce068b92b6cf0ab3e2066f55911547de02bea47c429934f4",
+      "height": 810,
+      "sha256": "d93f5602d48bfc1e6467d9c667c826548ad3f0fc38caeacbb993caa7f88066df",
       "location": {
         "ref": "/destinations/papuma-beach#attraction"
       }
@@ -2476,8 +2506,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-09-29",
       "width": 1080,
-      "height": 1350,
-      "sha256": "f2ffce32d1c35ed4b4df77f48874594281c6809a96e6f27b3ca8f37000e6e616",
+      "height": 810,
+      "sha256": "22b7d89e6afc76453b50e89909822d71eee16d27855ccff7548b8132cff0a5c0",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2490,8 +2520,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-09-29",
       "width": 1080,
-      "height": 1350,
-      "sha256": "a8cca84e1b1019ba00dc0df427b68389ab336f1f6090be7f34acd8895868ba06",
+      "height": 810,
+      "sha256": "eb99f6c682c1e43ed449ea4606aedaffc96bd7fb417888ab782555d71c9b0daa",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2504,8 +2534,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-09-29",
       "width": 1080,
-      "height": 1350,
-      "sha256": "3c356620637d8ebb05403f32143c644ae2c6f206317a08da7eea976db91720f3",
+      "height": 810,
+      "sha256": "a63cc2b888e565baab43e9ec5a5dc9c4ef40c1e483114cbe9eb3a763b8363651",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2518,8 +2548,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-09-29",
       "width": 1080,
-      "height": 1350,
-      "sha256": "b021a9e05f1cc55c48def35140b95b8a34c0cf29f3377ea0199510be52da0802",
+      "height": 810,
+      "sha256": "c92a8204f197c78c1c69963e02bdcf02f7f7a5196155cad3a84808dde8cb8f08",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2533,7 +2563,7 @@
       "uploadDate": "2026-09-29",
       "width": 1080,
       "height": 811,
-      "sha256": "2fec21f2b626a0d74ab8c527587cc3c38487106e5dea8783b0ef43d018d8357c",
+      "sha256": "cd19e2aae1393c24666522a4befafa6afa186c3243573806d6b247348c59f738",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2549,8 +2579,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-09-17",
       "width": 1080,
-      "height": 1350,
-      "sha256": "b0723cc0b7c5f9640c39a0eda90a843d54b9c72c8eb9773c1a054e9a0777bd69",
+      "height": 810,
+      "sha256": "8eaba93068737e50e9cceaadad4237ac36a63dc3999fec3954440cd5076ac3b9",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2563,8 +2593,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-09-17",
       "width": 1080,
-      "height": 1350,
-      "sha256": "abc44d7ac9551b6f81bce99507264320b899fe4288238a8916cbc300ff8a8939",
+      "height": 810,
+      "sha256": "4796323e778e811a58b0e50bb551c4713d9159c33bdb0cae1a2e8be2ba5c7b40",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2580,8 +2610,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-09-17",
       "width": 1080,
-      "height": 1350,
-      "sha256": "2039dac3fd4c6e4045fc1123cf83830e503b8daeaff4192347fdb09b89aa5f59",
+      "height": 810,
+      "sha256": "e1b7841ab108a4050e8ef854519f30df5f8e7e867e6827a5783f17e119aec66f",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2594,8 +2624,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-09-17",
       "width": 1080,
-      "height": 1350,
-      "sha256": "e5753fdf3c53ef1dce27ffe251758d1d0eaeaa5a22b7ff4871bd907d3223b0a3",
+      "height": 810,
+      "sha256": "4f4c39091e2c91d1d79310d2042c2e16f24128f142436eb22f4b3d1c1b4cee8c",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2608,8 +2638,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-09-17",
       "width": 1080,
-      "height": 1350,
-      "sha256": "fbeb4047d09e66dc98649d742aec4e939d239b4e9dd95847f6956843e6de946e",
+      "height": 810,
+      "sha256": "394c7de5f4a131ec994dfde62bd50ff6dbfc831061409e19308ce7ef5a9f5dec",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2622,8 +2652,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-09-17",
       "width": 1080,
-      "height": 1350,
-      "sha256": "7e2469fbf2e1d1b3861d5ae1a475bb02253ff1b67f2f9133f0ac1fafeafa751d",
+      "height": 810,
+      "sha256": "846f75b29cb46ee2c163ba47eb5b7d767c41954d52c00ee9378e61a894e4554e",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2635,9 +2665,9 @@
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-09-17",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "e9139c3fdb8560d0e88fef02c299ee4636d9072137b13a0f5a82d8e727518d3d",
+      "width": 960,
+      "height": 720,
+      "sha256": "870f800f3e91afd3b7c21bdd528a63c98d25f10583c6db0121cc78e5b04197c2",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2650,8 +2680,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-09-17",
       "width": 1080,
-      "height": 1350,
-      "sha256": "04ce20e0913ba926d06ce3ce39def7a1e60b842b5452bca158942ec3275e06c6",
+      "height": 810,
+      "sha256": "1e775a31a15635f484114f537017d275d640a793bad0aac877914714dfc26e12",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",

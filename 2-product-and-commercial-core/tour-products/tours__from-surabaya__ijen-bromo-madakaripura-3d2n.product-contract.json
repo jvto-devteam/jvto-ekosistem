@@ -886,6 +886,29 @@
       "lat": -7.2575,
       "lng": 112.7521
     },
+    "waypoints": [
+      {
+        "ref": "destinationModules[0]",
+        "node": "ijen",
+        "name": "Ijen",
+        "lat": -8.059,
+        "lng": 114.22
+      },
+      {
+        "ref": "destinationModules[1]",
+        "node": "bromo",
+        "name": "Bromo",
+        "lat": -7.9046,
+        "lng": 112.9525
+      },
+      {
+        "ref": "destinationModules[2]",
+        "node": "madakaripura",
+        "name": "Madakaripura Waterfall",
+        "lat": -7.9003,
+        "lng": 113.143
+      }
+    ],
     "destination": {
       "ref": "itineraryDays[2].activities[7].toLocation",
       "node": "surabaya",
@@ -893,7 +916,7 @@
       "lat": -7.2575,
       "lng": 112.7521
     },
-    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.2575,112.7521&travelmode=driving"
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.2575,112.7521&waypoints=-8.059,114.22%7C-7.9046,112.9525%7C-7.9003,113.143&travelmode=driving"
   },
   "vehicleImages": {
     "plansSource": "4-operations-core/vehicle-assignment/vehicle-plans.json",
@@ -1154,8 +1177,8 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "096e982d96a69a07be7ab0f2675f80cd61e44c35c3087e617cebc44ba52c1dcd",
+      "height": 810,
+      "sha256": "16b317542a58b90952d4954d77310af8224a4cdab551e01be5345c605a73021f",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1170,8 +1193,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "47260df9ae382d2b7fa82cef7fe9623249c01ced54cc7a45d6723aec0ff956de",
+      "height": 810,
+      "sha256": "e8e9109b7a351b65c9e0f93235fc10a7833d70e8b0173b64f2a1edec5961e9f8",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1187,7 +1210,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "e9eb003809e404c570d5f698e7d4a02373ff8e93567351318a1e6a80adf36df5",
+      "sha256": "dcedd5955c7e7cec05368a9e397cc28fb8f66b89291805512996d7ba6161fb83",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1203,7 +1226,7 @@
       "credit": "Photo: Anjas, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "c113fb033e32221d645daec7df570ec944a85922ddea2d919471a76767869703",
+      "sha256": "65c0268071b09eafc88a28009dfd54d20acf91e2426cb49299a7bbcd057e59c2",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1218,7 +1241,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 810,
-      "sha256": "77fdbbd17fbe9148a4f70b093b7113366f3a114df262c72061d7451166b0c21c",
+      "sha256": "9551d306890f55d41d79be53d22ea432bc366794e80d4e8521fc97c65819aa07",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1233,8 +1256,8 @@
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "0069adc9231ad7eef563f855e0cc9a6adfd5f38febdf05ddce84a68610e7c5c7",
+      "height": 810,
+      "sha256": "54f42c2a13a4315ba089f6cc77b70fd867508604081f7a344bfdda00d2a5144a",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1247,7 +1270,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "b359e40e74fda6ce3388497c62639ac2dc0ea0b7041213b38b6799ebe536e0a8",
+      "sha256": "f046a52194ab4dc69f9b5077c29b608265eff88c865e8e051df0f63fd7418b8a",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1263,7 +1286,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 811,
-      "sha256": "a3c7a4b22206a377076732ebc3441b1c38d4dd883f326a7f97f73a88427f6716",
+      "sha256": "5997bf4e0b44acfa459ae5aedcb42b3bf49e2175e7619e53b95863ca54d80d60",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1279,7 +1302,7 @@
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "ef1e1e6b57282222278e4f67822974f9c3d2498e2e57be131f37697cbae18fcf",
+      "sha256": "98af5b08d98bbe0250e8e5dff28ac78c7b148ced362e4744a3be1b5f5aa12139",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1293,9 +1316,9 @@
       "caption": "Guests at Ijen Crater on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (trip b57fc3, photo 1 of 2).",
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
-      "width": 1080,
+      "width": 812,
       "height": 609,
-      "sha256": "c9503cf9cf47b98f0477406e8dd4b965ab0356d4853f8baf424a09f55177e044",
+      "sha256": "20b750f63e5e11d5529484f8f4efdd2997f2e10e5126973a41ef1b50eeef0277",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1308,7 +1331,7 @@
       "credit": "Photo: Anjas, JVTO guide",
       "width": 1080,
       "height": 811,
-      "sha256": "5da8d89d0b82c7f67ecff91a66ff3c7368ace12c9509ed1232ca0584f395d467",
+      "sha256": "3c352b8d8576ebfc4c05c777369a537089b95067019ca9f7abfe477e4053eac3",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1324,7 +1347,7 @@
       "credit": "Photo: Anjas, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "d7b27744dc86fc9a4e55e611c4c51c1e5c1cf923f991aae9dea8f1b3320e4656",
+      "sha256": "2a10ffaeba898513480fcbdfc2b338054f1bc2eb4df1acddacb4886b6a314af0",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1339,8 +1362,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "fe28c0e13d4d5bf323f673fd3f83d4daf579d47f3363bda72fd3bd240028ad9a"
+      "height": 810,
+      "sha256": "b05407a2e88fa9dbf6911e35cfa7d5968558028125adccc9db0b2aa0657eaebd"
     },
     {
       "src": "/images/trips/tp-564cb2338241.webp",
@@ -1349,8 +1372,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "3f1b55937c7f0c7e40c58914cca677d8c899d2de9cab4254a06cbde35fe2a342",
+      "height": 810,
+      "sha256": "1ae6fddd0a97ea4cd81f56d6e3d5406cfef9e8e37c23a88354ef9b1e2d36ae6e",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1362,8 +1385,8 @@
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "c41fb3801376565191e7264cf0c2490a0297c8951ef9d556c74f93532d834cfd",
+      "height": 810,
+      "sha256": "5048b85fa15229e050cfd9fbd98e6767262fcb004656de361a1ab378133ff1ca",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1378,7 +1401,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 811,
-      "sha256": "36b607d61877c420d404e6446d25f2d372d61bb12a974e3a1fe47358a1f8e58e",
+      "sha256": "6604e6dd7878839aee71c8324c92d38eccceb3014b419545041a137287854e00",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1393,8 +1416,8 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "6a99edda18ebbfa3629ef3de6c828328bd5def2fb2cbeb1af0d3aa8502db9c4d",
+      "height": 810,
+      "sha256": "8d9b25a30223f5676ea44dd397aebe1546be8ce5ec06bda6b77cf6e04b9c6273",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1406,8 +1429,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "2b5e631e7669ff177abd3a3ab30c5143a481cbd6655db30c2d5d58c351270910",
+      "height": 810,
+      "sha256": "c9a30e58691fdab74428688b367728f217c2c26ddda3b62667efe2363f591538",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1418,9 +1441,9 @@
       "caption": "A group of guests strike playful poses among bare trees along the Ijen hiking trail.",
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
-      "width": 1080,
+      "width": 812,
       "height": 609,
-      "sha256": "a1d0beff4fd5b753b1847bdd6ea0f5eb85019703be498570b755d4bebc6f2b0c",
+      "sha256": "78777eacf35214be964b0dd625dabbb3dda96e88bc4aa9212ced45013df64cbd",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1431,9 +1454,9 @@
       "caption": "A guest in a blue jacket stands among burnt trees along the Ijen trail below grey crater walls.",
       "creator": "anjas",
       "credit": "Photo: Anjas, JVTO guide",
-      "width": 1080,
-      "height": 810,
-      "sha256": "e7691515ab3efab19f9553d5ced25c931b5b5130ce773612a158be3a45eac0d4",
+      "width": 720,
+      "height": 540,
+      "sha256": "afb3b24b31a346608459802d330867f1dd97e054f251f0fafa30c35951ebe357",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1445,8 +1468,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "977b4ead313cbdc6f7bf114a518fe0a385f386fb8ba214a481742b572476bec8",
+      "height": 810,
+      "sha256": "e844e18924683b1cdef43dda88b63ab7baee1a873980fde362830fbaa7ec219f",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1458,8 +1481,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "d399cf8a7bc0082415092cc6519e3a5b1813b1fa2b30cd0a99396f7758d8cad3"
+      "height": 810,
+      "sha256": "ad9cdaafd4944182dbfab442d9b2ce591689c499ab2eff3d756dfc10fdf29ac6"
     },
     {
       "src": "/images/trips/tp-7d5e44664505.webp",
@@ -1468,8 +1491,8 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "74032cf895594902a01c9afa99246472172b98555afe94cf41abdaea5dcc6a96",
+      "height": 810,
+      "sha256": "c5883b2c0887f0c9b885600193a57c70eed4bcba6f1ab4c59e748ae2f88c8820",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1482,7 +1505,7 @@
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
       "height": 811,
-      "sha256": "13797d31cc7a0d989e51578641e1a3bb64812135aa74d1a6edeccd6af971c7b3",
+      "sha256": "ef548fed60a7d002608022244ce0e56f9168c8123ef892b487e6cb3a661da4e3",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1497,8 +1520,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "7a9723344d96750f163dfc89a18960f04b61ef2a4caa5609f14906a53e84731e",
+      "height": 810,
+      "sha256": "16128d91d972d81579c849bf019dbdf8cafd8b1a815d0c8125b931896b4b9e05",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1509,9 +1532,9 @@
       "caption": "A guest sits among shrubs on the Ijen crater rim overlooking the turquoise lake and rising sulphur smoke.",
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
-      "width": 1080,
+      "width": 812,
       "height": 609,
-      "sha256": "5b93d6ba9522693d5b1c2f8707bf6cdd9964aba7d20dc6b8ba161b5eb8db9928",
+      "sha256": "c0af9755605d74129c3df82ca18914e723b4cae975b10a2ef66ca773d897bfac",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1523,8 +1546,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "9321a0cd11b1e55daa0237ae17bc27672febd9b007ef3ae8ee4ca1fda162743f",
+      "height": 810,
+      "sha256": "018eabdfa8acc68368eca2445cb7a52f6fcd71c82e998645af02e9538089077f",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1535,9 +1558,9 @@
       "caption": "Guests at Madakaripura Waterfall on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (trip 61a437).",
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "3df9b48f72bd2f2cf9320f6af9bfafcff51e3e7d84a5c35683392313e614f91d",
+      "width": 800,
+      "height": 600,
+      "sha256": "d7d930bc14462340264200f063acf2d2c813a11f1f1f96ed2ee257b2f22b1d76",
       "location": {
         "ref": "/destinations/madakaripura-waterfall#attraction"
       }
@@ -1549,8 +1572,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "8af5eb494d679c1343985f058d1f0dd4e2640ec12d4128d53a330d935ba8c1bf",
+      "height": 810,
+      "sha256": "c3421bb88dd79cb4a4fcfa5557969bf47e996a981bf430720ea0801c82781f4b",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1562,8 +1585,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "5869480bf5c79e6a9a016dfa78171ee9c8d22d69e3d3568583a1df073f530e44",
+      "height": 810,
+      "sha256": "1510caa5192f991926931fe09813eaef17519a1c87a5d7bfc6894e7ce93a98a5",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1574,9 +1597,9 @@
       "caption": "Guests on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (trip 7b999a, photo 3 of 3).",
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "a71ff558045f0e2e0e997e667d8aa3743cc1f1f6c3bec563e5d171d46a29d0e5"
+      "width": 960,
+      "height": 720,
+      "sha256": "6b695d41518d942ee68bd8a92920c365c8b839b5a7dd912375719c07e0bd46aa"
     },
     {
       "src": "/images/trips/tp-b11b212e7c0e.webp",
@@ -1585,8 +1608,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "d0f4c38c346c1bc034847fdb423ce31de8bfec8e3ae7cd94309fa75d4dc534da",
+      "height": 810,
+      "sha256": "2fc3f41558b9512b42e3e83f48f771ea1fc85c58309472668107131768e7a858",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1599,7 +1622,7 @@
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "09d0a040a06d8f5eb1976fb141752480c361bf08ac04ae2069a9c1b2766c3bfd",
+      "sha256": "61a7282d1d448aea60814585a05e7f5ce1a4f7efd2bb591497ec81982818a279",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1612,7 +1635,7 @@
       "credit": "Photo: Anjas, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "ba8812010d9692e5265cbab5877a6386655ef2cc7c25a68956ae58724ca5e863",
+      "sha256": "8abb87c019240a24c2522cca2cfa4b6ff8342696e34202cef075e3e175f751fb",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1624,8 +1647,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "0b21eec41b7f2869d09f5963dea26795834e402bced1087baf2cc66028e665d2",
+      "height": 810,
+      "sha256": "a3b09ae7553e3c197b5f6942717fa42b8156b9119fb8ab7d246b427cf90ffaa9",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -1640,8 +1663,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "2544ec6974a7313d62ec31e3228faa63efda464867ff6abe44d30e825cba514a",
+      "height": 810,
+      "sha256": "37f67d9740c3c8ceab9e73aa8e1fad447414c979abc24daef64a51a348c06de0",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -1655,9 +1678,9 @@
       "caption": "Guests at Madakaripura Waterfall on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (trip 6cfbcc).",
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "7f0616062b3506943fee76fdc836c2431d04fb7e49d32187b543644e884e7562",
+      "width": 800,
+      "height": 600,
+      "sha256": "3baec3830978b8214e6001b91e35040a3cf6a32072420f954bfd82998d488ef3",
       "location": {
         "ref": "/destinations/madakaripura-waterfall#attraction"
       }
@@ -1669,8 +1692,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "18136cb8313bef422238f2e558d3e14d682c75e3e104f10d2cbefc2f0b70c7cb",
+      "height": 810,
+      "sha256": "283a1a441e69683ae57545f699baca302f15928738950efa85efd9853fbbc5e1",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1683,7 +1706,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "2298637c5f79e31b489d348f8e5c99262f60a5bafd89064d6faeba781a1e603d",
+      "sha256": "dc78fe2f3c3e42f98611499710fbd5a0452f4ebcf12cbdc8133db1ec43e8489b",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1698,8 +1721,8 @@
       "creator": "anjas",
       "credit": "Photo: Anjas, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "3b826152a4c782e014c72886d6dcc6773a0cdeab5042d4804987826f82f7d8a5",
+      "height": 810,
+      "sha256": "141fe2dc0c987d6cb3d0935fe8a8e33686ba6c2c71a70c3a779650918a3a5d61",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -1710,9 +1733,9 @@
       "caption": "Guests at Madakaripura Waterfall on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (trip ebd96b).",
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "79d9d2e95cae2debf1b3689bf600d2803aa0e1916c23b6f3a364a1f06f77cd1f",
+      "width": 960,
+      "height": 720,
+      "sha256": "e3aa0dc73028ef5cd49ba724f10e5f0c75202dde295221e14eaa59f0a11c1abc",
       "location": {
         "ref": "/destinations/madakaripura-waterfall#attraction"
       }
@@ -1724,8 +1747,8 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "e4e175134b43da9f589bd49c2b75e21d3535e275c290e34c388fc9165fd571ac",
+      "height": 810,
+      "sha256": "2237cac1bca97225430ebddf876dc0a042c2c1801d1188d1a22d839cf1fa1150",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -1740,8 +1763,8 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "e536606f3fbb069871164ca14efbbb4bd0321ad6b684e89b21b2e4c31315fed9",
+      "height": 810,
+      "sha256": "d63e83477643ab1663ddfcee6ec83bb578be6c9e6b41a7aa2851758629c600c9",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1756,8 +1779,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "ee359df0f35460d2928375e1310684e0bfa63a47ad7b2e96ef4e7a365bfb38e2",
+      "height": 810,
+      "sha256": "6a62ba8434527715b453e8580e76dd230d030fe3bffcc9644662bd8aa93f6e77",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -1772,8 +1795,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "4c79a671f9a049f7efd5fab840fcb3d19f4b6556b4109f27369899decc0e814b",
+      "height": 810,
+      "sha256": "409053d4a3c62c8f447aa3cad68171d97876d04ba523e6a3f631519bb31483c1",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1788,8 +1811,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "6300cee8c06a2ee2c096d752c93bc1f3878478984153374cc83303d3806af8bd",
+      "height": 810,
+      "sha256": "bb2475385e678d999628d33751777f8eced9e7553df8b91ba6eaa79a1ba704ec",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -1804,8 +1827,8 @@
       "creator": "gufron",
       "credit": "Photo: Gufron, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "bd7382539574d1bba3f40be620a849b6a4ebce8f7d60610ab0b841d809e5279a",
+      "height": 810,
+      "sha256": "5b52ee25130039ccc6627fef5dcd9ce307583cf658c122a174892f14e21978a4",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1820,8 +1843,8 @@
       "creator": "anjas",
       "credit": "Photo: Anjas, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "94554ee89f857a164360b5e2914dd012a6075b516445f08a2103c980a200bf57",
+      "height": 810,
+      "sha256": "001e5f2b16d5141ac5acef72367fe40327ad006d45b14b74fffa47f4ab594b5a",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1834,7 +1857,7 @@
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "bbd8b5151d79f5a91d6d741ee0d8dca195f2f9439fa38372994cee5f30354092",
+      "sha256": "acd5c699aae082664bab027ec45c47a3f637cd2f014f6906314cc6aab9569c3b",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1849,8 +1872,8 @@
       "creator": "taufik",
       "credit": "Photo: Taufik, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "b7ab7c0a13cc0bf15168f73fd85299b6a03d52a49c6741eef2248c09d5bc3724",
+      "height": 810,
+      "sha256": "c4b56f99b41b14470137f402dcb17aa2454d4f46310fdf1af3a5a2d4eccffb6a",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1865,8 +1888,8 @@
       "creator": "anjas",
       "credit": "Photo: Anjas, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "eca1b6136c89b9865ff9bef0e7c87b9571a78207a296d22460fd731b438f916f",
+      "height": 810,
+      "sha256": "baedb31dbc166dda60f4b2654f71c327d07991f2a54a4913019ae0cd67958c9d",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1877,9 +1900,9 @@
       "caption": "A guest sits on a rock gazing up at the misty curtain of water at Madakaripura Waterfall.",
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "0e0b98b5d722f930cfe123f8201048afe44022759d877de8d2328aab8dcc5221",
+      "width": 800,
+      "height": 600,
+      "sha256": "7a0fcd9b06d57c6a59984f40a6547995f81c40095eeaaebd63b7fc2e0f1163c4",
       "location": {
         "ref": "/destinations/madakaripura-waterfall#attraction"
       }
@@ -1892,7 +1915,7 @@
       "credit": "Photo: Anjas, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "5f040567df6df5e9cf62fc64fe1c3271143ece44c4f4520a13644c8e7b725045",
+      "sha256": "d0a3e979488a1f02d14308fccbb6c07cc62f8b290eaa5b8794aeb43016a6ffdb",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1904,8 +1927,8 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
-      "height": 1350,
-      "sha256": "9c4704298aaa84225b36594fd2ff564ebbd80e8346a0b95b66aee32224db01d1",
+      "height": 810,
+      "sha256": "892a2cf8d9d3ecffc18eefbe7a593f235fe836bfc685dc37c69f4df0015d0838",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -1919,9 +1942,9 @@
       "caption": "A guest wearing a respirator mask sits on a horse led by a handler below a grassy hillside near Mount Bromo.",
       "creator": "anjas",
       "credit": "Photo: Anjas, JVTO guide",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "60a120860b3d2bf0851f282e3c69ccfb0e1a0d0a35798712389386dab44d84cf",
+      "width": 800,
+      "height": 600,
+      "sha256": "67f44aec8dd99f7931f2feb3eb881484f4feae2d3facd38b29ea1752f85eaa20",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1934,7 +1957,7 @@
       "credit": "Photo: Anjas, JVTO guide",
       "width": 1080,
       "height": 812,
-      "sha256": "586678061178438b213ffc365fb0af7f78cd30e7fd410d397e99540b53b3e8ef",
+      "sha256": "fdce6af70f264bfa84be5d87b4aadc0a7ed0b5742cc3ebe3e5cae00f990e6643",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1950,7 +1973,7 @@
       "credit": "Photo: Boy, JVTO guide",
       "width": 1080,
       "height": 810,
-      "sha256": "9bce6bf9aa65d390aff6ba4ceca7b13248b127bccb95c534bfd879c5fb85ce9d",
+      "sha256": "eba94c0bcf070ac9b8c0c4662fc88fef3b3fe2a8feb4c34006243931a0c87dff",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1964,9 +1987,9 @@
       "caption": "Guests at Mount Bromo on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (posted 20 November 2026, photo 1 of 2).",
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-11-20",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "6e57306e62dc7dc972125c65893e5f7382fe12fa9bfa5dbfd42a0b17d7a0bff2",
+      "width": 960,
+      "height": 720,
+      "sha256": "2796fc6b7cedb5546661219d0c9e77924e55f9e68fbf38f2033bbcf704509c96",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1979,7 +2002,7 @@
       "uploadDate": "2026-11-20",
       "width": 1080,
       "height": 810,
-      "sha256": "785d2e7a74adb08991305f6efa59365a6ec407f36775829aacaf7397bdd0cf2a",
+      "sha256": "3d4e70ba20390f893b6e0604f9c02cf571e7fb3b72aae1d4d644ff09a9f4e64e",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1994,8 +2017,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-11-20",
       "width": 1080,
-      "height": 1350,
-      "sha256": "9aa28b0405cb4dad523b363ac1d598f5457a2c5b3be8009753b259ee5c5649d9",
+      "height": 810,
+      "sha256": "e4b863050ab526f699cbcfab88bcc7f5e6bc666def65d7f692384a7bfc03d304",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2006,9 +2029,9 @@
       "caption": "Guests at Ijen Crater on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (posted 20 November 2026, photo 2 of 2).",
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-11-20",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "58b96b4d180bee33ef47e1ba428803d94d643f513a45ca62796b0d2e0dd0e0c4",
+      "width": 960,
+      "height": 720,
+      "sha256": "de33c35a16344a1fd5e91815443533960a67ca409425a3a455b0c931a6e9a02d",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2020,8 +2043,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-11-20",
       "width": 1080,
-      "height": 1350,
-      "sha256": "2d6ce6c35078b6ccabd8056320f5a789491492e1df9dd58e7f4b500eaca64ebb",
+      "height": 810,
+      "sha256": "1440b096b4ce17541973811442c866791193ef7b879f732b64920f3a7c046f67",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2033,8 +2056,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-11-20",
       "width": 1080,
-      "height": 1350,
-      "sha256": "910d2a8b491eb77c111e0d3739815231c7e8e46324bfd2b8bf278bd859a6856b",
+      "height": 810,
+      "sha256": "9dc059225a81783430e7289b58d49a478c178c311ff5133fe8a0239dd4ff1803",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -2050,7 +2073,7 @@
       "uploadDate": "2026-11-20",
       "width": 1080,
       "height": 810,
-      "sha256": "e3846fc4eb3090e600388dbe44c18b5a8a78a18d422a9cf897af3cf80cfee626",
+      "sha256": "7305d5b74eb47ec96d91f952df17d3ad04115378d6b4721b9f96314090f664d1",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2066,8 +2089,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-11-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "c1cb75de4524d9d9fd709f2cfb0c18cfe7c69be9cb261bfda11df9e715f66a83",
+      "height": 810,
+      "sha256": "30caebfedaa30a6b7610e465a74043ac880cccebc17e366e19e84b47d48c1c99",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2081,7 +2104,7 @@
       "uploadDate": "2026-11-13",
       "width": 1080,
       "height": 810,
-      "sha256": "f8e532c18183533dbc3bebe7d63c17aface6d13925d2aecd62627b40aad2d008",
+      "sha256": "0c03d4786cfaa3a8b30d6024a4ab5b33365f8e1ad7d341445d7a8b33c00020cd",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2097,8 +2120,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-11-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "cd3e7d1230cbb937a4d885ee8bb247f3eab9061a1008561549c795f08b62d85c",
+      "height": 810,
+      "sha256": "8eb17d19d83c0b8f919e69508f3369ac727d4e5b2c2330d92bf0e07054e04d87",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2111,8 +2134,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-11-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "80b7454077feac5eed6d25ecfeb1f81035b0a9de8442a245ce8d0821ee4f0b40",
+      "height": 810,
+      "sha256": "1d1e7a0c1cc3b31a5bd1047ff4ada30831c28d7ac1a707b7ff4637d99e9822e6",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2125,8 +2148,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-11-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "71d26bcffbf4896fe52430969eaa56f3310f1d2f41cfdfe262953e05bbe9bb36",
+      "height": 810,
+      "sha256": "751e568a8c6631fcb8599bd4f99de142cbacbbbc667499cc292e82aa3cc65929",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2140,7 +2163,7 @@
       "uploadDate": "2026-11-13",
       "width": 1080,
       "height": 811,
-      "sha256": "55a991eebb4917d5b515a4bdd6daecc3aff241d4ee7cb87db50e96d20a304cc0",
+      "sha256": "a5ef9f10e7f4102af87e5a515f66af3be37d1bfd6a0fb886ed4f775540071855",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2153,8 +2176,8 @@
       "credit": "Photo: Taufik, JVTO guide",
       "uploadDate": "2026-11-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "7fbc2318c6e4f000d62a859af8094a24ea2677176c03a93a469560063b38c2b3",
+      "height": 810,
+      "sha256": "6ffa5305041ecc5e650bd37b135e8d226d01193e52b53b6d7cd072b7146c1403",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -2171,7 +2194,7 @@
       "uploadDate": "2026-11-13",
       "width": 1080,
       "height": 810,
-      "sha256": "97b9fb70655d172138eab8140a48e3e3bbcfff1ae787a6ff897e454b6c5353af",
+      "sha256": "f7c3cc800751474c59eb0ceec165130a764878229d88a4b0326c527d540dccb8",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2188,7 +2211,7 @@
       "uploadDate": "2026-10-15",
       "width": 1080,
       "height": 810,
-      "sha256": "d219d3442167bc4ed7e8769aa8b385f7055165c5d7210f1bed3e37ba5e143d32",
+      "sha256": "37f4e8e2512e63afa6b4cb900d8f9a3b800c039724c17b1980ca70ad29eda63a",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2202,7 +2225,7 @@
       "uploadDate": "2026-10-15",
       "width": 1080,
       "height": 811,
-      "sha256": "f0ea0b8a0b61bc3c6b0831a94f9f1e1f192eb8f0b175aef7bfe3a140012a5d0b",
+      "sha256": "83da7c107e0176a1080360a378859f9eed8bba440f1fa5ab3520d476325a69e6",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2217,9 +2240,9 @@
       "creator": "kiki",
       "credit": "Photo: Kiki, JVTO guide",
       "uploadDate": "2026-10-15",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "22df953733c692ad29acd81b7f21486dbda8eb8217e29185233daaf1139564a1",
+      "width": 960,
+      "height": 720,
+      "sha256": "194f3fbbd071ea2654380e5aff0152615d6061c6cf16e8fd63c4e0fab7762401",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2235,8 +2258,8 @@
       "credit": "Photo: Kiki, JVTO guide",
       "uploadDate": "2026-10-15",
       "width": 1080,
-      "height": 1350,
-      "sha256": "a64ca6823c91c5ae7367898df554ca1a914c1f8eaed7334f5ec9fd86ccac15d3",
+      "height": 810,
+      "sha256": "8ba309859186c9f65e27f22a6addd76314893c85735f90f0957c40363771827e",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2248,9 +2271,9 @@
       "creator": "kiki",
       "credit": "Photo: Kiki, JVTO guide",
       "uploadDate": "2026-10-15",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "338f5248962d15c5ea68d38492b6bb417e1b935c08b75cabc2fd39fe6be32ea5"
+      "width": 720,
+      "height": 540,
+      "sha256": "d7974dc4e65c659f91f541ee22e8dbf98cc29588fd96d38828022650abbf3eed"
     },
     {
       "src": "/images/trips/tp-64595f6b5707.webp",
@@ -2260,8 +2283,8 @@
       "credit": "Photo: Kiki, JVTO guide",
       "uploadDate": "2026-10-15",
       "width": 1080,
-      "height": 1350,
-      "sha256": "55fd25037af958aac771b40850354a67e06668a036bd5429ded3d08794cc04bb",
+      "height": 810,
+      "sha256": "985311c28bebd416cfde109e6e1ca6ce3d722de9664b615fbe833206014744db",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2273,9 +2296,9 @@
       "creator": "kiki",
       "credit": "Photo: Kiki, JVTO guide",
       "uploadDate": "2026-10-15",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "289d8f021ea0c0f9432bf3627e5a9f28ae4f931a67492550ba2f574121aad650",
+      "width": 960,
+      "height": 720,
+      "sha256": "663f767d9722056e6d76700436c6df8579baa714f88888499de9ed2380a1f88c",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -2289,7 +2312,7 @@
       "uploadDate": "2026-10-15",
       "width": 1080,
       "height": 810,
-      "sha256": "6d0638abd36b8488e1cd005f18c6062ac112fdfee3d624be0676db8b44fabba3",
+      "sha256": "94a9b883a4dbb1a2abf117157676fe83a856a729eece365a95cda95d0d3bed05",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2305,8 +2328,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-21",
       "width": 1080,
-      "height": 1350,
-      "sha256": "91124f7211ab8c228fc497f94ebbfad6a58ca0369689fe26aed4f56096cd146f",
+      "height": 810,
+      "sha256": "9167dc74aa7cce1dd51288c4db81a2b8937888e9337bdc55a43371ac32640dad",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2320,7 +2343,7 @@
       "uploadDate": "2026-09-21",
       "width": 1080,
       "height": 810,
-      "sha256": "dd29f6cebe168fe08d3c67b4f1d1c5408a944316ec27e1450b5886e652324689",
+      "sha256": "4b8664c0217c8e081d81f93b8af407394590b5b0dff7af91ab5564d91af36176",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2335,9 +2358,9 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-21",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "dd2ad0d6eb8c9ff36b9c5e5cd35897ed64247618a3dc8ae1bb32baa60c21f690",
+      "width": 800,
+      "height": 600,
+      "sha256": "183b1a10ade0016781bd4c3d3c1bd4e23363fdc11d6b8ea44da27bc76844dc5e",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2349,9 +2372,9 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-21",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "023492af7743a0f0557d6959846f6d93d31a1e7c0c9e1da5c19f349a5902846f",
+      "width": 960,
+      "height": 720,
+      "sha256": "653031f3e93f7e35f330c1ed6dfa1d6503c432eb4bd419b5d8370cea899c1530",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2363,9 +2386,9 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-21",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "a08abf16378a0a5ea81f07cf187152bcc64fc689cbee1079f47bd4677a3330cd",
+      "width": 960,
+      "height": 720,
+      "sha256": "814f21d20f4b63611330d49e5bfcf39fefd977f3b34c18453c9a605cb8196707",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2378,8 +2401,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-21",
       "width": 1080,
-      "height": 1350,
-      "sha256": "d770018cb7f2ae6253d115e078ac372f10e5f22e8463fa461e7a718809d71fc2",
+      "height": 810,
+      "sha256": "397031aa4955729c53696268aad6ceccf14d793f8e3035a3e99ae71d45a8a51a",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2392,8 +2415,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-21",
       "width": 1080,
-      "height": 1350,
-      "sha256": "e186e52429464eac5115995771a05b92a45ad112d06ec3510102786b78317728",
+      "height": 810,
+      "sha256": "eba7f63b2d8b0cafc85e483c80c2c3b7490b7653441f9f1fad32b1d35d1db198",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2406,8 +2429,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-21",
       "width": 1080,
-      "height": 1350,
-      "sha256": "d3164dc1ca1b999352b70d3ac7100078b4548d8edfe0d49865712fca98d3653f",
+      "height": 810,
+      "sha256": "0c4765689dad5d5a9371b72b9a27ed25cded5cb7449df9fb14e7c51e842b7d8f",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2420,8 +2443,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-21",
       "width": 1080,
-      "height": 1350,
-      "sha256": "f0c2aa0f24ac8f00eb05958c77cddb5e3c2c7c6888c63d7f4b0926a073729d8b",
+      "height": 810,
+      "sha256": "00be50450b724d5b083d4f3d2cac823dafaf237432fb16d13d4c87ac1de25dca",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2434,8 +2457,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-21",
       "width": 1080,
-      "height": 1350,
-      "sha256": "941a368541cd64ce5b25308e2ace606d77720aef28dfec5f5c87551980e358e9",
+      "height": 810,
+      "sha256": "5bca8e22d8983e8c52734a12a357cf3121ae9aea13c65f30250efa4dd7ab79aa",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2450,8 +2473,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-19",
       "width": 1080,
-      "height": 1350,
-      "sha256": "1aca729723c58984dd7d2e3f39889add31320a215b705aec3ea4e85d09137215",
+      "height": 810,
+      "sha256": "305eb13d7a1266fe4b2fc98ad14cf2aefc7838f67511f82042d0900874d57a8c",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2463,8 +2486,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-19",
       "width": 1080,
-      "height": 1350,
-      "sha256": "f138132152bc0e08a831f188f1291845df05d454aa99485a8f52d0130ba79bb5",
+      "height": 810,
+      "sha256": "8cf943736552ccbf7c93f552fbf54a786461c93580903ed5ad3cdb128d86a032",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2480,7 +2503,7 @@
       "uploadDate": "2026-09-19",
       "width": 1080,
       "height": 811,
-      "sha256": "5bdb5fe59cc6e98ba7b7f333c3c709a0198755b98d53efdeaeeb81b5a9ed22a3",
+      "sha256": "2ca83b132446922e3c637f9f3d8fb4ad013e8c766343a8f313dbd6e359f52146",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2495,8 +2518,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-19",
       "width": 1080,
-      "height": 1350,
-      "sha256": "f8532f61f6020105333f5e57622fd82854b5273466021d85a3c93b2f643778e8",
+      "height": 810,
+      "sha256": "ad2a4bebd9c05d6eec846ebc05f1cdb859ce3f1d35fd18aadfb169bfe73356a6",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2508,8 +2531,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-19",
       "width": 1080,
-      "height": 1350,
-      "sha256": "87489d960ce48b4e57b4099b3866de725f9eb4ef07c7f359f6f8b925f4c14fdc",
+      "height": 810,
+      "sha256": "565baa614f35dd3009d9842aacfa32bede994b0c648e0259bb57d251a76478cc",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2521,8 +2544,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-19",
       "width": 1080,
-      "height": 1350,
-      "sha256": "db3bf4b83f0a0df6038cb160d62f0d3f57fd3bbc569a341415c13c0feae2040b",
+      "height": 810,
+      "sha256": "3056f2928326ae88c10162defa6e8c4411ccd79cc5416f433344ca6e648dcab9",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2534,8 +2557,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-19",
       "width": 1080,
-      "height": 1350,
-      "sha256": "5e9df6f7e0c8ea33648a32993732eb9a101f1791aab536b52ae74cd98362a2e0",
+      "height": 810,
+      "sha256": "69446d1ed8d77d1e87f980123f08763bfbc8763c61f4a0f6004e3fdfcf59a83f",
       "location": {
         "ref": "/destinations/madakaripura-waterfall#attraction"
       }
@@ -2547,8 +2570,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-19",
       "width": 1080,
-      "height": 1350,
-      "sha256": "c8b308b5a256ae139d51ef4559dc07aa8d24e20b7e0f83654933d84962feef0b",
+      "height": 810,
+      "sha256": "66bcf51e4919c1b600bd0bc4bfddb74d0292ac80252cbeabaa68e0cbec3451f4",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -2563,8 +2586,8 @@
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-19",
       "width": 1080,
-      "height": 1350,
-      "sha256": "ca8801fbaede3492d9a9f322b42240d966ab1dfab2607ecd26c1f37deaca34de",
+      "height": 810,
+      "sha256": "a4f5063732b32160447b972586f1d7a71422a2d3b3e52982d72926f0cb5dc840",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2580,8 +2603,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-09-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "e7bd85d4ad7b25f9786cfc799cfaf6954445256cd4dbead5293c1fe2f2c82f3e",
+      "height": 810,
+      "sha256": "eadd5cee35ccde0e362be2587ff696510972e2e04875774f7d5c670471e96817",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2595,7 +2618,7 @@
       "uploadDate": "2026-09-13",
       "width": 1080,
       "height": 810,
-      "sha256": "96cdd02e3d05b6ee61a488650033b932e789f6924abbb9821d8c1c83ccbbccba",
+      "sha256": "979b50a132d789adf2c765a8eb6f4b72b3d4b7f0a691177fbd1fceff989c7945",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2611,8 +2634,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-09-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "6831c50fccf9700e1263ce9ba918fe2dc52afca12832bfb6ed9800be44a9fb93"
+      "height": 810,
+      "sha256": "e64b1765956f18a88d7983a3b7c650ddfe8402883574b7f056643f087484680e"
     },
     {
       "src": "/images/trips/tp-bf020c58f928.webp",
@@ -2622,8 +2645,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-09-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "db01361c34ff47f6f3fb69fe8f3854b7adcb1c5a1f13e1724ee3135772631fd7",
+      "height": 810,
+      "sha256": "c7d069da29f397f7f6989539a433145dfa86def5533457b02d98d978b16b2c5d",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2636,8 +2659,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-09-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "24ee738bfbe640b5dd4f116e3b64ebf684578631a888e1d8b4c06ab3ac2702eb",
+      "height": 810,
+      "sha256": "34ab20251b4744213fb59e1747d68a7044d82affe892d8487daabbd42cb65446",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2650,8 +2673,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-09-13",
       "width": 1080,
-      "height": 1350,
-      "sha256": "e69887628c17aa8d0f331cb4410809803881129d8853056b93402d9588ca8808",
+      "height": 810,
+      "sha256": "3e69013c2d3c4f077766fe9daa7159dd1e373edb5da7e8f289700e95994ae70f",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2665,7 +2688,7 @@
       "uploadDate": "2026-09-13",
       "width": 1080,
       "height": 810,
-      "sha256": "9f4ea78804ada8da9e1cfb90ae0cce7352b508ea1ee25358b07d20b1f34e4c92",
+      "sha256": "369c621835da6905e75bbde98c19cbbdd84cf435487dfa7501b293530c927a38",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2679,9 +2702,9 @@
       "caption": "Guests at Mount Bromo on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (posted 4 September 2026).",
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-04",
-      "width": 1440,
-      "height": 1920,
-      "sha256": "d154e8f291c3c684485884eda0ff4513d93b72c92c64fb93d5e94ec578755132",
+      "width": 1200,
+      "height": 900,
+      "sha256": "079fecc1cb1e53987fcd9ce439b6b8efc65d3853e8ab3b9a1a3f5d88e74cc8bb",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2692,9 +2715,9 @@
       "caption": "Guests at Ijen Crater on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (posted 4 September 2026).",
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-04",
-      "width": 1440,
-      "height": 1920,
-      "sha256": "d9b2c6086cb1c86da85506d5985be0df43a271c8e397b7656bc237a0d7f22587",
+      "width": 960,
+      "height": 720,
+      "sha256": "6f685a41d2b17846887d09ee087bc1945973f8fea3d51eedc1dfe9338e4cb504",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2705,9 +2728,9 @@
       "caption": "Pickup at the start of the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (posted 4 September 2026).",
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-04",
-      "width": 1440,
-      "height": 1920,
-      "sha256": "d217df02095f0fcd23b0f8fd6b452f1b27c5dbc274ce1665b41b47cbedb64446",
+      "width": 1200,
+      "height": 900,
+      "sha256": "dd826be782958a6cf33aecf3fa3f9577547cfec250f74b8bf091e292b967ad36",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2721,9 +2744,9 @@
       "caption": "Guests at Madakaripura Waterfall on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (posted 4 September 2026).",
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-04",
-      "width": 1440,
-      "height": 1920,
-      "sha256": "dc195b8d9274660ab833d7d4372819814557ef7219557a1d5c6ab28cb7f28ab3",
+      "width": 1200,
+      "height": 900,
+      "sha256": "35bfed988518484dd17252ee0d3ef3dcea650358307f962705e9cb4b4f120757",
       "location": {
         "ref": "/destinations/madakaripura-waterfall#attraction"
       }
@@ -2734,9 +2757,9 @@
       "caption": "Pre-Ijen health screening for guests on the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (posted 4 September 2026).",
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-04",
-      "width": 1440,
-      "height": 1920,
-      "sha256": "b72a8a267da77afd2e4d8dc35a89b2bf89543f9e587a644a04cc7d3f5207bf9c",
+      "width": 1200,
+      "height": 900,
+      "sha256": "3a35ddd39079a42f54b10c273c04326ed5f552fe8bb10c5a0fddd4620ea2ec69",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -2750,9 +2773,9 @@
       "caption": "Drop-off at the end of the 3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya (posted 4 September 2026).",
       "credit": "Photo: JVTO crew",
       "uploadDate": "2026-09-04",
-      "width": 1440,
-      "height": 1920,
-      "sha256": "4beb56b67cedd872aded721bfd4bd1b9bb451c40e2a03ae3a97b73e0ce82f036",
+      "width": 1200,
+      "height": 900,
+      "sha256": "083ea50b30f913beec5d38875fac9bc1c98811147057f3aee114b538d7b88a19",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2768,8 +2791,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-01",
       "width": 1080,
-      "height": 1350,
-      "sha256": "71c7152c26874a09d40003d23c5778a978f2e5040cf190a6aa3a2933d1c1176b",
+      "height": 810,
+      "sha256": "0a684e74fe8b86b2f266b67d74287f2f49a719330f74c04579c20d83e3cefdf3",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2782,8 +2805,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-01",
       "width": 1080,
-      "height": 1350,
-      "sha256": "83d0a1dd0b52425757f2f42b8135c52cbf3dbb9ea1d9b6f65d0885cc9467d277",
+      "height": 810,
+      "sha256": "3c02c8aa330b0a834b11ad078dcd6bb2416e77771cdc53c4dda2b6d79350ee24",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2795,9 +2818,9 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-01",
-      "width": 1080,
-      "height": 811,
-      "sha256": "252569316dda24d70097517969061bd93f5c4fd011f52a8a029d96626343ac81",
+      "width": 800,
+      "height": 600,
+      "sha256": "66caae4e2eefe7aff20dd9cae9f5b1ef775054acb35d898910f3b984398da8b0",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2811,7 +2834,7 @@
       "uploadDate": "2026-09-01",
       "width": 1080,
       "height": 811,
-      "sha256": "ec6d7e9871fb14d6da0076535fe8b11f5ae1581a0b667fb43f9a4156e2538094",
+      "sha256": "d4a28ca268471cff428821c9828ffd13f7612d9162bb330f7c83b0339a13ea88",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2826,9 +2849,9 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-01",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "4309c207d2ce51f33bfc61c70d2d17834dbe716dbc8965faf5e5ebe3bd6088e0",
+      "width": 720,
+      "height": 540,
+      "sha256": "3f9c35a03dd4b4f39761c01a905a5dadbe48dfda7e6155e87b4a1f8768058c78",
       "location": {
         "ref": "/destinations/madakaripura-waterfall#attraction"
       }
@@ -2840,9 +2863,9 @@
       "creator": "fauzi",
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-01",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "4b759784c2253b05120c11b6ee3519a915c96bcca9057b14fedbe8051163ad26",
+      "width": 720,
+      "height": 540,
+      "sha256": "ffc063263371f1b45ee94d9b3c0a47f9e9c2683c1e661217452cc6daa1086cea",
       "location": {
         "ref": "/destinations/madakaripura-waterfall#attraction"
       }
@@ -2855,8 +2878,8 @@
       "credit": "Photo: Fauzi, JVTO guide",
       "uploadDate": "2026-09-01",
       "width": 1080,
-      "height": 1350,
-      "sha256": "3e8ff340efecbc70aa8bd767d2c22c67e91ff1fe2e28386f269d88d2d2fcb0c0",
+      "height": 810,
+      "sha256": "3994fb704958c455a87378d22d6db02cb61ed741d451deccff06329806b8ea96",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2872,8 +2895,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-08-31",
       "width": 720,
-      "height": 1280,
-      "sha256": "27b084a3f6bf65b638bbb13ac4bf3d2723cb3b6bcbd5b49d36dedb7d26931ba8",
+      "height": 540,
+      "sha256": "8339d397e89bdff2fee8c9054fa293c46d26e0f329c548322d29694df3a085d7",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -2889,8 +2912,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-08-31",
       "width": 960,
-      "height": 1280,
-      "sha256": "d3b2ec61cb019dae7b95434f21166f384a917fca6186d9c5fc9ba4c5c9249d8b",
+      "height": 720,
+      "sha256": "dc680722ae8f2a1a8cf1ef058df8b7a1b7c728acec5576dd102a01e127fdecad",
       "location": {
         "ref": "/destinations/ijen-crater#attraction"
       }
@@ -2903,8 +2926,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-08-31",
       "width": 960,
-      "height": 1280,
-      "sha256": "9214e7cbdb584f01ddb055e44859b70aca5a4d527ec6eb39f681da3a91caa6fe",
+      "height": 720,
+      "sha256": "e2ee6f462cb48bd0b952db0eb6a122507c980734edf38bbeeeb6cd6a5b34dc00",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -2916,9 +2939,9 @@
       "creator": "boy",
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-08-31",
-      "width": 960,
-      "height": 1280,
-      "sha256": "44b5a46b193aadd83acfaf3c822d8e150d045aa32bb0d0f432ec364f677dbcbb",
+      "width": 720,
+      "height": 540,
+      "sha256": "97a71a451685ab6e72e098459afd4052fbc4de4bbee38433f0b8b1b04bc20fd4",
       "location": {
         "ref": "/destinations/madakaripura-waterfall#attraction"
       }
@@ -2931,8 +2954,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-08-31",
       "width": 960,
-      "height": 1280,
-      "sha256": "336f515ec4db6cf90d80a820dda4e67ab391aca95b01e1b51d5a3c17051c9d9e",
+      "height": 720,
+      "sha256": "cb0fcde0d9b79c6a52516c1c056d771684298bc737d7628383eb04fdf4a4a7d3",
       "location": {
         "id": "bondowoso",
         "name": "Bondowoso",
@@ -2948,8 +2971,8 @@
       "credit": "Photo: Boy, JVTO guide",
       "uploadDate": "2026-08-31",
       "width": 960,
-      "height": 1280,
-      "sha256": "f22347fdb257cc585fb05b9abe29edddb2a1e6e6fe9118ae99608590111772c6",
+      "height": 720,
+      "sha256": "447a9067860291904a44e33c7eb2193b82428cb3a02866309cc07c1c6813eab3",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",

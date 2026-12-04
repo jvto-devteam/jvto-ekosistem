@@ -743,6 +743,22 @@
       "lat": -7.2575,
       "lng": 112.7521
     },
+    "waypoints": [
+      {
+        "ref": "destinationModules[0]",
+        "node": "tumpak-sewu",
+        "name": "Tumpak Sewu Waterfall",
+        "lat": -8.2306,
+        "lng": 112.917
+      },
+      {
+        "ref": "destinationModules[1]",
+        "node": "bromo",
+        "name": "Bromo",
+        "lat": -7.9046,
+        "lng": 112.9525
+      }
+    ],
     "destination": {
       "ref": "endCity",
       "node": "surabaya",
@@ -750,7 +766,7 @@
       "lat": -7.2575,
       "lng": 112.7521
     },
-    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.2575,112.7521&travelmode=driving"
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&origin=-7.2575,112.7521&destination=-7.2575,112.7521&waypoints=-8.2306,112.917%7C-7.9046,112.9525&travelmode=driving"
   },
   "vehicleImages": {
     "plansSource": "4-operations-core/vehicle-assignment/vehicle-plans.json",
@@ -1023,8 +1039,8 @@
       "caption": "Guests at Tumpak Sewu Waterfall on the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip e01bb0, photo 1 of 3).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "8a989140cb18d6f7bf5fcfca4b052f62b7555fac6869c09b52ae2035909cf42e",
+      "height": 810,
+      "sha256": "b1f25396e08279b22164b0f65afa9342bb22b2f67224717cddc79c806de04d4c",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1035,8 +1051,8 @@
       "caption": "Pickup at the start of the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip 89eed0, photo 1 of 2).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "f7ffcea7aac45eadaa6e58c8e4766a282597feff9d7720d9be9af3512c07b754",
+      "height": 810,
+      "sha256": "a1809468c1a807f40259104f12975380ce3aee1f8c973da9c9287a62127e11ff",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1051,7 +1067,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 810,
-      "sha256": "1055c6b3ac0ed6803ffebcdb080c4beb6202982c5e5a2beee016e95e8918af2b",
+      "sha256": "31a00a9180d87469fe5a1be1de37fd3ebdd33af830a968ca723d08d1dd6df0a1",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1065,8 +1081,8 @@
       "caption": "Guests at Mount Bromo on the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip e01bb0, photo 1 of 3).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "00f1de3dcd9cd7001270406113ae8e1d5bc4d8a4edc949315617736ab4ec2106",
+      "height": 810,
+      "sha256": "53c244b26b76540fb0a1dcc3b1a0bf0725adb1886d32cc7c1daf0594fdcca34e",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1078,7 +1094,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 810,
-      "sha256": "cb15243aacd60a8cf0813538985a9be8a618e7bea1ba70b2ca23dffe0d15615a",
+      "sha256": "d1b99151219d7327919c6d0281f3a25f25965d669a84b6e517817e70458af441",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1091,9 +1107,9 @@
       "thumbnail": "/images/trips/tp-8f792c4222ee-480.webp",
       "caption": "Guests at Tumpak Sewu Waterfall on the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip 89eed0).",
       "credit": "Photo: JVTO crew",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "b738912be62d725aa8757e7740650ae3016b9f200c6b92555be7af340bda98de",
+      "width": 960,
+      "height": 720,
+      "sha256": "6cf420e81608c8b073f09afca7e3a4576bfaa921ce1e95fc3ab40cafae49e698",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1104,8 +1120,8 @@
       "caption": "Guests at Mount Bromo on the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip 89eed0).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "93a7bf575e544ac5bc2779468c0e10cda5d212793c3a5408300b854b68bf6ad4",
+      "height": 810,
+      "sha256": "2d0368906a9e63bd924b267e5bde22d7e13dffaeaa21005f000e29c0edc5f0e7",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1115,9 +1131,9 @@
       "thumbnail": "/images/trips/tp-e0d8af75786a-480.webp",
       "caption": "Guests at Tumpak Sewu Waterfall on the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip e01bb0, photo 2 of 3).",
       "credit": "Photo: JVTO crew",
-      "width": 1080,
+      "width": 813,
       "height": 610,
-      "sha256": "43ca6e83af0ddeaf620c0d2611ed4e20530a749da61b4a28b2d8eb13b3021b42",
+      "sha256": "2687a24766bc31b1f6e79d3f77b587d83fc9c1348f710128b3aa8f4bb125020a",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1128,8 +1144,8 @@
       "caption": "Drop-off at the end of the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip 89eed0).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "be491ba4fe13581cbf8481740ff2fda71587da95793b5d87815f8a883c56b223",
+      "height": 810,
+      "sha256": "14af0af8513eb86c94030870600caca7acf9a2cf22cf98b8dcdd6764891778da",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1142,9 +1158,9 @@
       "thumbnail": "/images/trips/tp-59e001cf182e-480.webp",
       "caption": "Guests at Tumpak Sewu Waterfall on the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip e01bb0, photo 3 of 3).",
       "credit": "Photo: JVTO crew",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "ca0100e6a89d6a972cc78eaa56c210fd7109ebed678181facf56f60b87fe05cf",
+      "width": 960,
+      "height": 720,
+      "sha256": "92433fd2bbcaa0559a3de5d1c94ba4447af8a0284aa5c618b1371f48b85bcd74",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1155,8 +1171,8 @@
       "caption": "Guests at Mount Bromo on the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip e01bb0, photo 2 of 3).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "4a77d00df06c75a9e9c70944dd7d3bfd9c9a22f0168a4cdd0112e225b327e544",
+      "height": 810,
+      "sha256": "df65baaaf80ffa800eea9167068df8966bdf63ac35d4f2fc52c6cd374a6acc9c",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1168,7 +1184,7 @@
       "credit": "Photo: JVTO crew",
       "width": 1080,
       "height": 811,
-      "sha256": "8789738a98131c844e7ed4d059c84f8a1538602cd22b02328b75fe0bd873e2af",
+      "sha256": "e634f4e9fce753cdd60b6cd5a53bea776ae5cf5cd3ffba1017c64add1f7606e7",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1179,8 +1195,8 @@
       "caption": "Drop-off at the end of the 3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya (trip e01bb0).",
       "credit": "Photo: JVTO crew",
       "width": 1080,
-      "height": 1350,
-      "sha256": "2a820a535d6acd393d67214cc0d6b52aea3d585f93e559b4a0e584ac67cc9fca",
+      "height": 810,
+      "sha256": "a66a16d51fc704bc84e5a9ddef0230cf90c0941dca6d12be512f08aa5d84c0ac",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1195,9 +1211,9 @@
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-11-14",
-      "width": 1080,
+      "width": 812,
       "height": 609,
-      "sha256": "78f2dc801e3d53f51b804ac985f89ee6e1e17bafa946d4184f72e8f32edb1010",
+      "sha256": "3ce3bcce4b602d88eded75d2ed404da39e1de4ea7f50b9cee0480acacb322993",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1211,7 +1227,7 @@
       "uploadDate": "2026-11-14",
       "width": 1080,
       "height": 811,
-      "sha256": "ea9168fbc36046ab50631e2398274f7322601b998ba804a0dc78ae4808a2056a",
+      "sha256": "287a0f498a03535aab3fff64a90d242ee505bb539bb9827c0fc50575ad6e08d1",
       "location": {
         "id": "surabaya",
         "name": "Surabaya",
@@ -1226,9 +1242,9 @@
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-11-14",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "52ef3a82943e3e8fab523da8146b157fd86f69b1731ea6712670048ea8944c3f",
+      "width": 800,
+      "height": 600,
+      "sha256": "7633853604b3966a9145d8190b74328d682fefd523d815645112a2e30f5e9266",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1241,8 +1257,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-11-14",
       "width": 1080,
-      "height": 1350,
-      "sha256": "3d1331c0a9385c12ea76299a25e87972eb4b430a638899d10610039950859f1d",
+      "height": 810,
+      "sha256": "5c70c2c537467fc8cb40f4e5930d6e743bb2891ce8be682ef0d05b3d1ddcac82",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1254,9 +1270,9 @@
       "creator": "rendi",
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-11-14",
-      "width": 1080,
-      "height": 1350,
-      "sha256": "952a1aaca969a584b95bc8e92d9513aadadad34f4916a96a9a6b4b01e6604725",
+      "width": 800,
+      "height": 600,
+      "sha256": "ce28764c932b9d8d4fe648a072c3307f78f8cffd343ba934ffeb9f1ac9580f57",
       "location": {
         "ref": "/destinations/tumpak-sewu-waterfall#attraction"
       }
@@ -1269,8 +1285,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-11-14",
       "width": 1080,
-      "height": 1350,
-      "sha256": "834160ea2929be1938f8073cfcf10aac2df5642d1b5ea4916e535dd5c98beb6e",
+      "height": 810,
+      "sha256": "46ca8ff298bb46badd29e033e711e7be3c5ed7ac71e555971a18a7819fe91d0b",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1283,8 +1299,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-11-14",
       "width": 1080,
-      "height": 1350,
-      "sha256": "23987533cb372e6d396cdb89fc784e30fc590648f5aec978357e56adf4dc8da0",
+      "height": 810,
+      "sha256": "9aa6fead925ac7f2fcf66c70bfe071ea03bb8b65e43a2ebaaf44aadf4dd71029",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1297,8 +1313,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-11-14",
       "width": 1080,
-      "height": 1350,
-      "sha256": "1b986db835c33801c8fab9745853724505320b619cb3b81711330ecbdd7fc61b",
+      "height": 810,
+      "sha256": "44b40336c510e661ff97c376e49d28b8c0365a9081bbfd1d50e4ebad6efc6235",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1311,8 +1327,8 @@
       "credit": "Photo: Rendi, JVTO guide",
       "uploadDate": "2026-11-14",
       "width": 1080,
-      "height": 1350,
-      "sha256": "ac15a786d37cd8a6b182eee7faa70c85cc0445d7f612e10e8ab4846ceff6bd65",
+      "height": 810,
+      "sha256": "20573d6603cb00fd63c7c5e3479d977dbccf68a57b8e8f60155ea3934dcc96db",
       "location": {
         "ref": "/destinations/mount-bromo#attraction"
       }
@@ -1326,7 +1342,7 @@
       "uploadDate": "2026-11-14",
       "width": 1080,
       "height": 810,
-      "sha256": "ed6556045236689bf724ee99bdeda1eee0b05f760f9037dbc83c33c12fc632f3",
+      "sha256": "251ccbd9924e34624ea19fa846323fcca175982ad6a4f61014f6fad1353b5b64",
       "location": {
         "id": "surabaya-airport",
         "name": "Juanda Intl Airport",

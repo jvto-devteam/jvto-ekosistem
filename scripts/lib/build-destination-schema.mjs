@@ -257,6 +257,7 @@ function contentLocation(loc) {
 export function galleryImageNodes(gallery, aboutId, rights) {
   const license = text(rights?.licensePath).startsWith("/") ? `${SITE}${rights.licensePath}` : null;
   const acquire = text(rights?.acquireLicensePath).startsWith("/") ? `${SITE}${rights.acquireLicensePath}` : null;
+  const holder = text(rights?.copyrightHolder) || null;
   return (Array.isArray(gallery) ? gallery : [])
     .filter(isRenderableGalleryItem)
     .map((p) => ({
@@ -271,6 +272,8 @@ export function galleryImageNodes(gallery, aboutId, rights) {
       ...(contentLocation(p.location) ? { contentLocation: contentLocation(p.location) } : {}),
       ...(text(p.credit) ? { creditText: p.credit } : {}),
       copyrightHolder: { "@id": `${SITE}/#organization` },
+      // Fifth of Google's licensable-image properties; year from the photo's own upload date, holder from imageRights.
+      ...(holder ? { copyrightNotice: `© ${text(p.uploadDate) ? `${p.uploadDate.slice(0, 4)} ` : ""}${holder}` } : {}),
       // Image licence page (owner 2026-12-02); Google reads license + acquireLicensePage for licensable images.
       ...(license ? { license } : {}),
       ...(acquire ? { acquireLicensePage: acquire } : {}),

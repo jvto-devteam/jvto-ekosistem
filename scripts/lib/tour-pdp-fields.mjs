@@ -267,10 +267,11 @@ export function deriveDayImages(contract) {
 }
 
 // Pickup: the start time is day 1's first activity timeWindow. The map link runs from where the guest is picked up
-// (day 1's first activity fromLocation, else the tour's originCity) to where they are dropped (the last activity's
-// toLocation, else endCity), each resolved to its node in the route geotag index. A TravelAction's locationGeo is
+// (day 1's first activity fromLocation, else the tour's originCity) through each destination the tour visits, in
+// itinerary order (destinationModules "dest:x" -> geotag node x), to where they are dropped (the last activity's
+// toLocation, else endCity); every point is its node in the route geotag index. A TravelAction's locationGeo is
 // where that leg goes (the first stop), so it is never the pickup point. Hotels resolve to their city zone only.
-export function derivePickup(contract, ctx) {
+export function derivePickup(contract, ctx, destinationModules = deriveDestinationModules(contract)) {
   const days = contract.itineraryDays ?? [];
   const firstIdx = 0, lastDay = days.length - 1, lastIdx = (days[lastDay]?.activities?.length ?? 0) - 1;
   const first = days[0]?.activities?.[firstIdx] ?? null;
@@ -287,8 +288,17 @@ export function derivePickup(contract, ctx) {
   };
   const origin = end(first?.fromLocation, `itineraryDays[0].activities[${firstIdx}].fromLocation`, contract.originCity, "originCity");
   const destination = end(last?.toLocation, `itineraryDays[${lastDay}].activities[${lastIdx}].toLocation`, contract.endCity, "endCity");
-  const mapsUrl = origin && destination ? `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${destination.lat},${destination.lng}&travelmode=driving` : null;
-  return { startTime: time, startTimeRef: time ? "itineraryDays[0].activities[0].timeWindow" : null, origin, destination, mapsUrl };
+  const waypoints = destinationModules
+    .map((id) => {
+      const place = placeOf(nodes, String(id).replace(/^dest:/, "").replace(/-/g, "_"));
+      return place ? { ref: `destinationModules[${destinationModules.indexOf(id)}]`, node: place.id, name: place.name, lat: place.lat, lng: place.lng } : null;
+    })
+    .filter(Boolean);
+  const at = (p) => `${p.lat},${p.lng}`;
+  const mapsUrl = origin && destination
+    ? `https://www.google.com/maps/dir/?api=1&origin=${at(origin)}&destination=${at(destination)}${waypoints.length ? `&waypoints=${waypoints.map(at).join("%7C")}` : ""}&travelmode=driving`
+    : null;
+  return { startTime: time, startTimeRef: time ? "itineraryDays[0].activities[0].timeWindow" : null, origin, waypoints, destination, mapsUrl };
 }
 
 // Vehicle pictures per row of the owner's vehicle-capacity ladder: a row naming a Hiace gets the plan's Hiace
@@ -383,7 +393,7 @@ export function deriveAll(contract, modules, ctx) {
     pdpLayoutEnabled: true,
     publicationBlockers: derivePublicationBlockers({ ...contract, availability }, destinationModules),
     dayImages: deriveDayImages(contract),
-    pickup: derivePickup(contract, ctx),
+    pickup: derivePickup(contract, ctx, destinationModules),
     vehicleImages: deriveVehicleImages(contract, ctx, destinationModules),
     goodToKnow: deriveGoodToKnow(contract, difficulty, beforeYouGo, destinationModules),
     reviewDistribution: deriveReviewDistributionSpec(),
