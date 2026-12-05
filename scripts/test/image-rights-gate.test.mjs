@@ -18,7 +18,9 @@ export function imageRightsDefects(graph, where = "graph") {
     if (!n || typeof n !== "object") return;
     const types = [].concat(n["@type"] ?? []);
     if (types.includes("ImageObject") && n.contentUrl && !inReview && !viaLogo) {
-      const miss = FIVE.filter((k) => !n[k] || (typeof n[k] === "object" && !Object.keys(n[k]).length));
+      // Third-party evidence (authority document, press clipping) is attributed to its issuer, not licensed by JVTO.
+      const attributed = /^(Document|Article) ©/.test(n.copyrightNotice ?? "") && n.creditText && !n.license;
+      const miss = attributed ? [] : FIVE.filter((k) => !n[k] || (typeof n[k] === "object" && !Object.keys(n[k]).length));
       if (miss.length) out.push(`${where}: ${n.contentUrl} lacks ${miss.join(",")}`);
     }
     const review = inReview || types.includes("Review");
@@ -38,6 +40,10 @@ export function imageRightsDefects(graph, where = "graph") {
     assert.equal(imageRightsDefects({ "@graph": [bad] }).length, 1, `missing ${f} is caught`);
   }
   assert.equal(imageRightsDefects({ "@graph": [{ "@type": "ImageObject", contentUrl: "https://x/b.jpg" }] })[0].includes("creator,creditText"), true);
+  const authority = { "@type": "ImageObject", contentUrl: "https://x/d.webp", creditText: "Authority document", copyrightNotice: "Document © issuing authority" };
+  assert.deepEqual(imageRightsDefects({ "@graph": [authority] }), [], "attributed authority document passes");
+  assert.equal(imageRightsDefects({ "@graph": [{ ...authority, copyrightNotice: "© PT JVR" }] }).length, 1, "unattributed copy is caught");
+  assert.equal(imageRightsDefects({ "@graph": [{ ...authority, creditText: undefined }] }).length, 1, "attribution needs a credit");
   const guestPhoto = { "@type": "Review", image: { "@type": "ImageObject", contentUrl: "https://lh3/x" } };
   assert.deepEqual(imageRightsDefects({ "@graph": [guestPhoto] }), [], "guest photo in a Review is exempt");
   const logo = { "@type": "Organization", logo: { "@type": "ImageObject", url: "https://x/l.png" } };

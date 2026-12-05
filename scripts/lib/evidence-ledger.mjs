@@ -92,17 +92,16 @@ export async function loadEvidenceLedger(root) {
       ...(e.sha256 ? { identifier: { "@type": "PropertyValue", propertyID: "SHA-256", value: e.sha256 } } : {}),
       ...(e.verified ? { uploadDate: e.verified } : {}),
     };
-    // GATE-IMG: JVTO's own photos and scans carry the five licence fields. A press clipping is the publisher's text:
-    // the screenshot is JVTO's capture, so the notice says so instead of claiming the article.
-    return withImageRights(
-      node,
-      e.category === "Press"
-        ? {
-            creditText: "Press screenshot archived by JVTO",
-            copyrightNotice: "Article © publisher; capture PT Java Volcano Rendezvous",
-          }
-        : { year: e.verified?.slice(0, 4) },
-    );
+    // GATE-IMG: JVTO's own photos and scans carry the five licence fields. Authority documents and press clippings
+    // belong to their issuers (policies/image-license section 6): they are attributed, not licensed, so they carry
+    // creditText + copyrightNotice naming the issuer and no creator/license/acquireLicensePage of JVTO's.
+    if (e.evidenceClass === "official_authority" || e.evidenceClass === "reputable_media") {
+      const doc = e.evidenceClass === "official_authority";
+      node.creditText = doc ? "Authority document reproduced for verification" : "Press coverage, screenshot kept as evidence";
+      node.copyrightNotice = doc ? "Document © issuing authority; reproduced for verification" : "Article © publisher; screenshot kept as evidence";
+      return node;
+    }
+    return withImageRights(node, { year: e.verified?.slice(0, 4) });
   }
 
   /** A DigitalDocument for a slug that sits in front of a PDF, with the PDF's own hash. */
