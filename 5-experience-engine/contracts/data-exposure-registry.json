@@ -61,6 +61,11 @@
       "note": "inferred planning heuristics (fatigue score, cost components, overnight pairing); visitor times are stated by each itinerary"
     },
     {
+      "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/ijen-route-profiles[.]json$",
+      "status": "shown",
+      "proof": "no page renderer reads this file: it is the single home of the Ijen trail numbers and access status, carried as text in ijen-crater.content.json and guarded by scripts/test/ijen-route-profiles.test.mjs; geopark feeds build-destination-schema containedInPlace via tourist_attraction_facts.part_of_geopark"
+    },
+    {
       "pattern": "^1-knowledge-and-evidence-core/destination-knowledge/ijen-incidents[.]json$",
       "status": "shown",
       "proof": "eko:lib/operating-facts.mjs ijen-incident-totals -> /travel-guide/ijen-health-screening grid (dataRef) + eko:render-llms-txt.mjs; totals only, no victim names (owner decision 2026-10-02)"

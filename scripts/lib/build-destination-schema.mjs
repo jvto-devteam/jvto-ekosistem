@@ -96,7 +96,13 @@ function touristAttractionNode(slug, dest, place) {
         }
       : {}),
     isAccessibleForFree: false,
-    ...(place?.containedInPlaceName ? { containedInPlace: { "@type": "AdministrativeArea", name: place.containedInPlaceName } } : {}),
+    ...(place?.containedInPlaceName
+      ? {
+          containedInPlace: facts.part_of_geopark?.name
+            ? [{ "@type": "AdministrativeArea", name: place.containedInPlaceName }, { "@type": "Place", name: facts.part_of_geopark.name }]
+            : { "@type": "AdministrativeArea", name: place.containedInPlaceName },
+        }
+      : {}),
   };
   if (Array.isArray(facts.additional_props) && facts.additional_props.length) {
     node.additionalProperty = facts.additional_props.map((p) => ({

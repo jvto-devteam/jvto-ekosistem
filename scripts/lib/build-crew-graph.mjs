@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { withImageRights } from "./image-rights.mjs";
 
 const ORIGIN = "https://javavolcano-touroperator.com";
 const HUB_SOURCE = "1-knowledge-and-evidence-core/why-jvto/our-team.source.json";
@@ -40,7 +41,7 @@ export function crewPersonSummary(member, socialLinks, { image = false } = {}) {
   const src = member.image?.src ?? member.image?.url;
   const portrait =
     image && src
-      ? { "@type": "ImageObject", contentUrl: src.startsWith("/") ? `${ORIGIN}${src}` : src, ...(member.image.alt ? { caption: member.image.alt } : {}) }
+      ? withImageRights({ "@type": "ImageObject", contentUrl: src.startsWith("/") ? `${ORIGIN}${src}` : src, ...(member.image.alt ? { caption: member.image.alt } : {}) })
       : null;
   return {
     "@id": crewPersonId(member.code),
