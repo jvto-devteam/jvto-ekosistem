@@ -15,6 +15,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { requireSha256 } from "./sha256.mjs";
+import { withImageRights } from "./image-rights.mjs";
 
 export const ORIGIN = "https://javavolcano-touroperator.com";
 const INVENTORY = "1-knowledge-and-evidence-core/credentials-and-public-evidence/verify-jvto-assets-inventory.json";
@@ -81,7 +82,7 @@ export async function loadEvidenceLedger(root) {
   function imageObject(slug) {
     const e = get(slug);
     if (!e?.imageUrl) return null;
-    return {
+    const node = {
       "@type": "ImageObject",
       "@id": `${ORIGIN}/#image-${e.slug}`,
       contentUrl: e.imageUrl,
@@ -91,6 +92,16 @@ export async function loadEvidenceLedger(root) {
       ...(e.sha256 ? { identifier: { "@type": "PropertyValue", propertyID: "SHA-256", value: e.sha256 } } : {}),
       ...(e.verified ? { uploadDate: e.verified } : {}),
     };
+    // GATE-IMG: JVTO's own photos and scans carry the five licence fields. Authority documents and press clippings
+    // belong to their issuers (policies/image-license section 6): they are attributed, not licensed, so they carry
+    // creditText + copyrightNotice naming the issuer and no creator/license/acquireLicensePage of JVTO's.
+    if (e.evidenceClass === "official_authority" || e.evidenceClass === "reputable_media") {
+      const doc = e.evidenceClass === "official_authority";
+      node.creditText = doc ? "Authority document reproduced for verification" : "Press coverage, screenshot kept as evidence";
+      node.copyrightNotice = doc ? "Document © issuing authority; reproduced for verification" : "Article © publisher; screenshot kept as evidence";
+      return node;
+    }
+    return withImageRights(node, { year: e.verified?.slice(0, 4) });
   }
 
   /** A DigitalDocument for a slug that sits in front of a PDF, with the PDF's own hash. */

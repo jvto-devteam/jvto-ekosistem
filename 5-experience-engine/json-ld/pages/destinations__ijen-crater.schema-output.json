@@ -184,10 +184,16 @@
           "addressCountry": "ID"
         },
         "isAccessibleForFree": false,
-        "containedInPlace": {
-          "@type": "AdministrativeArea",
-          "name": "East Java, Indonesia"
-        },
+        "containedInPlace": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "East Java, Indonesia"
+          },
+          {
+            "@type": "Place",
+            "name": "Ijen UNESCO Global Geopark"
+          }
+        ],
         "additionalProperty": [
           {
             "@type": "PropertyValue",
