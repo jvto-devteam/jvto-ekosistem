@@ -1,6 +1,7 @@
 import { ORG_ID } from "./build-organization.mjs";
 import { emitEntity } from "./external-entities.mjs";
 import { reviewArchiveUrl } from "./review-archive.mjs";
+import { withImageRights } from "./image-rights.mjs";
 
 const ORIGIN = "https://javavolcano-touroperator.com";
 
@@ -9,26 +10,21 @@ function absoluteUrl(url) {
   return typeof url === "string" && url.startsWith("/") ? `${ORIGIN}${url}` : url;
 }
 
+/** A portrait JVTO publishes: url + contentUrl, plus the five licensable-image fields (GATE-IMG, trust-fortress F3). */
+function portraitImage(item) {
+  const src = absoluteUrl(item.url || item.src);
+  return withImageRights({
+    "@type": "ImageObject",
+    url: src,
+    contentUrl: src,
+    ...(item.caption || item.alt ? { caption: item.caption || item.alt } : {}),
+  });
+}
+
 function normalizeImage(image) {
   if (!image) return [];
-  if (Array.isArray(image)) {
-    return image
-      .filter((item) => item?.url || item?.src)
-      .map((item) => ({
-        "@type": "ImageObject",
-        url: absoluteUrl(item.url || item.src),
-        ...(item.caption || item.alt ? { caption: item.caption || item.alt } : {}),
-      }));
-  }
-  if (image.url || image.src) {
-    return [
-      {
-        "@type": "ImageObject",
-        url: absoluteUrl(image.url || image.src),
-        ...(image.caption || image.alt ? { caption: image.caption || image.alt } : {}),
-      },
-    ];
-  }
+  if (Array.isArray(image)) return image.filter((item) => item?.url || item?.src).map(portraitImage);
+  if (image.url || image.src) return [portraitImage(image)];
   return [];
 }
 

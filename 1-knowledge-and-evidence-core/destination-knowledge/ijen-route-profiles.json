@@ -39,11 +39,13 @@
     "alertLevelNote": "Volatile: never stored here. Read /ops/volcanic-status.json (PVMBG) on the day.",
     "rim": "accessible in normal operations",
     "floor": "closed to visitors (BBKSDA SE.2047/K.2/BIDTEK.1/KSA/8/2023)",
-    "blueFire": "visible only in darkness; not guaranteed",
+    "blueFire": "visible only in darkness from the rim; weather and gas dependent, not guaranteed",
     "regularClosure": "Rijik closures: see /travel-guide/rijik-monthly-closure",
-    "gateHours": { "trailOpens": "02:00 WIB", "hotelDeparture": "00:00", "authority": "BBKSDA Jawa Timur" },
+    "healthRequirement": "mandatory medical certificate for every guest (BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024); no validity window is stated by any source",
+    "gateHours": { "trailOpens": "02:00 WIB", "trailCloses": "12:00 WIB", "hotelDeparture": "00:00", "authority": "BBKSDA Jawa Timur" },
     "sourceDoc": "BBKSDA SE.2047/K.2/BIDTEK.1/KSA/8/2023",
-    "accessStatusCheckedAt": "2026-11-26"
+    "supportingDocs": ["BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024", "BBKSDA SE.1658/K2/BIDTEK.1/KSA/9/2024"],
+    "accessStatusCheckedAt": "2026-12-06"
   },
   "blueFireTemperature": {
     "approxC": 600,
