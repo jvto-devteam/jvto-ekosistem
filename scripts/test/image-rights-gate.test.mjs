@@ -10,18 +10,19 @@ import { IMAGE_RIGHTS, jvtoImageRights } from "../lib/image-rights.mjs";
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 export const FIVE = ["creator", "creditText", "copyrightNotice", "license", "acquireLicensePage"];
 
-/** Returns "<where>: <missing fields>" for each non-exempt ImageObject with a contentUrl lacking a field. */
+/** Returns "<where>: <missing fields>" for each non-exempt ImageObject with a contentUrl or url lacking a field. */
 export function imageRightsDefects(graph, where = "graph") {
   const out = [];
   const walk = (n, inReview, viaLogo) => {
     if (Array.isArray(n)) return n.forEach((x) => walk(x, inReview, viaLogo));
     if (!n || typeof n !== "object") return;
     const types = [].concat(n["@type"] ?? []);
-    if (types.includes("ImageObject") && n.contentUrl && !inReview && !viaLogo) {
+    const src = n.contentUrl || n.url;
+    if (types.includes("ImageObject") && src && !inReview && !viaLogo) {
       // Third-party evidence (authority document, press clipping) is attributed to its issuer, not licensed by JVTO.
       const attributed = /^(Document|Article) ©/.test(n.copyrightNotice ?? "") && n.creditText && !n.license;
       const miss = attributed ? [] : FIVE.filter((k) => !n[k] || (typeof n[k] === "object" && !Object.keys(n[k]).length));
-      if (miss.length) out.push(`${where}: ${n.contentUrl} lacks ${miss.join(",")}`);
+      if (miss.length) out.push(`${where}: ${src} lacks ${miss.join(",")}`);
     }
     const review = inReview || types.includes("Review");
     for (const [k, v] of Object.entries(n)) walk(v, review, k === "logo");
@@ -50,6 +51,11 @@ export function imageRightsDefects(graph, where = "graph") {
   assert.deepEqual(imageRightsDefects({ "@graph": [logo] }), [], "organisation logo is exempt");
   const notReview = { "@type": "Person", image: { "@type": "ImageObject", contentUrl: "https://x/p.jpg" } };
   assert.equal(imageRightsDefects({ "@graph": [notReview] }).length, 1, "a portrait outside a Review is not exempt");
+  // A url-only portrait (no contentUrl) is what build-person.mjs once emitted for 11 crew pages; it must be caught.
+  const urlOnlyPortrait = { "@type": "Person", image: [{ "@type": "ImageObject", url: "https://x/crew.png", caption: "guide" }] };
+  assert.equal(imageRightsDefects({ "@graph": [urlOnlyPortrait] }).length, 1, "a url-only portrait is caught");
+  const urlOnlyLicensed = { "@type": "Person", image: { "@type": "ImageObject", url: "https://x/crew.png", ...jvtoImageRights() } };
+  assert.deepEqual(imageRightsDefects({ "@graph": [urlOnlyLicensed] }), [], "a url-only portrait with the five fields passes");
 }
 
 // The helper's constants equal the hub's imageRights (one licence page everywhere).
