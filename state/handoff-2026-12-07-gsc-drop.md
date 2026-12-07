@@ -32,3 +32,15 @@ H3 (271 permalink review → 11 arsip) **terbuka**; H5 CTR brand "java volcano t
 ## 4. Verifikasi
 Ukur ulang dengan `gsc_search_analytics` (dimensi query+page, filter negara ≠ IDN) pada pasangan yang sama di
 `state/qa/gsc-2026-12-07-before.json`; `DONE` hanya dari data produksi ≥14 hari setelah perbaikan tayang.
+
+## 5. SESI BERIKUTNYA (ditutup pemilik 2026-12-07)
+- Branch kerja: `claude/bold-tesla-h4huua` (ekosistem), PR terbuka jvto-devteam/jvto-ekosistem#83 — hanya `state/`,
+  `test:schema` lulus, satu temuan Codex (halaman per pasangan baseline) sudah diperbaiki di `d0999405` dan thread-nya ditutup.
+  **Jangan merge sendirian** (merge `main` = deploy penuh): gabungkan dengan perbaikan proyek 1, tanya pemilik dulu.
+- Belum ada perubahan di jvto-web; item `STATUS.yaml` `GSC_CLICK_DROP_2026_11_26` belum dibuat (buat di commit web pertama).
+- Langkah berikut, urut:
+  1. H3: hitung tautan masuk ke tiap PDP sebelum (`7b196a6^`, 271 permalink) vs sekarang (11 arsip + `TourGuestReviews`);
+     bila turun, tambahkan tautan review → PDP dengan anchor nama tour dari `packageAttribution`.
+  2. H5: cek SERP "java volcano tour" (siapa mengambil klik di posisi 1–2; `/why-jvto/reviews` ikut tampil).
+  3. Jangan ubah title/description yang diubah batch 12-02 sebelum ukur ulang 16 Des.
+- Izin `mcp__JVTO_GOOGLE` di `~/.claude/settings.json` hanya berlaku di container sesi ini; sesi cloud baru tidak membawanya.
