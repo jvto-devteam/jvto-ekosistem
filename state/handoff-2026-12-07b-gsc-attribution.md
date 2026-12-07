@@ -33,16 +33,23 @@ ekosistem: `render:web-content` → `render:llms`, `test:review-schema`, `test:s
 `validate:schema` = exit 0. `test:booking-sync` exit 1 **juga di main tanpa perubahan ini** (fixture temp hilang), CI tidak menjalankannya.
 jvto-web: `tsc --noEmit`, `npm run build`, `validate schema`, `validate routes`, `test:stale`, 75 tes sitemap/route = lulus.
 
-## 4. SESI BERIKUTNYA
-- Minta izin pemilik merge PR ekosistem dulu, lalu jvto-web (tidak berdekatan). Tutup #83 bila PR baru di-merge.
-- Ukur ulang 16 Des (`trig_01H7VYakYUkuhF5YMgM7iJc2`) dan 30 Des (`trig_018ZhAhEEmvJNsuz7yztApM2`): page+date tanpa country,
-  `/tours/from-*` vs kontrol `/travel-guide/*`, plus pasangan query+page di `before.json`.
-- Uji recrawl vs tanggal turun (19 URL, URL Inspection + page+date, 2026-12-07) **SELESAI**: semua 19 terindeks, canonical cocok.
-  8 dari 14 penurunan bertanggal jatuh pada 11-27/28 **tanpa memandang tanggal crawl**. `from-surabaya/bromo-madakaripura-ijen-3d2n`
-  terakhir di-crawl 11-25 22:18 UTC (sebelum deploy 11-27) dan tetap turun 20,5 → 38,8; `…-malang-6d5n` (crawl 11-18) 8,0 → 32,6 (data tipis).
-  Kesimpulan: tahap 11-27/28 **bukan** akibat perubahan halaman yang dilihat Google → faktor sitewide / algoritme / SERP / campuran kueri.
-  Semua halaman Bali yang punya data turun; yang tidak turun semuanya Surabaya (hub Surabaya, ijen-2d1n, malang-5d4n, ijen-papuma-4d3n).
-  Impresi naik di sebagian besar halaman (hub Bali 113 → 183): sebagian kemerosotan rata-rata = kueri baru yang ranking dalam (belum dicek per kueri).
-  Langkah berikut yang paling bernilai: GSC query+page untuk hub Bali dan 2 PDP Bali, kohort kueri yang sama A vs B, untuk memisahkan demosi dari pengenceran.
-- Perubahan 12-01..12-07 (judul batch 12-02, /id/ dicabut lalu dipulihkan, mosaic/FAQ PDP 11→19, ImageObject 1→25) mencampuri pengukuran 16 Des.
-- Jangan ubah title/description batch 12-02 sebelum 16 Des.
+## 4. Tayang (2026-12-07, izin pemilik)
+- ekosistem #84 di-merge 19:47 UTC (`1fd52470`), deploy sukses. Live: `dateModified` PDP 5/5 node 2026-12-07
+  (sebelumnya satu node 2026-08-07); sitemap `/tours` 2026-12-02, hub 2026-12-03; kontrol `/travel-guide/best-time-to-visit` tidak berubah.
+- jvto-web #256 di-merge 19:55 UTC (`9ae9c934`): sitemap 17 PDP membaca `lastReviewed`. Verifikasi live sitemap PDP: lihat §5 butir 1.
+- #83 ditutup (isinya masuk lewat #84).
+
+## 5. SESI BERIKUTNYA
+1. Cek dulu: `curl -s https://javavolcano-touroperator.com/sitemap.xml` → 17 PDP `lastmod` 2026-12-07, 70 URL non-tour sama seperti sebelumnya
+   (pembanding: sitemap live 2026-12-07 sebelum deploy, semua PDP 2026-08-07). Bila belum, cek run "Deploy to VPS" jvto-web untuk `9ae9c934`.
+   Setelah lulus: `npm run status:set -- GSC_CLICK_DROP_2026_11_26 IN_PROGRESS "<catatan lama + bukti live>"` di jvto-web (gabung dengan commit kode berikutnya).
+2. Investigasi bernilai tertinggi: GSC query+page (tanpa country) untuk `/tours/from-bali` dan 2 PDP Bali, kohort kueri yang SAMA
+   11-05..11-18 vs 11-27..12-06 → pisahkan demosi nyata dari pengenceran kueri baru. Semua halaman Bali turun; yang tidak turun semuanya Surabaya.
+3. Ukur ulang 16 Des (`trig_01H7VYakYUkuhF5YMgM7iJc2`) dan 30 Des (`trig_018ZhAhEEmvJNsuz7yztApM2`): page+date tanpa country,
+   `/tours/from-*` vs kontrol `/travel-guide/*`, plus pasangan query+page di `state/qa/gsc-2026-12-07-before.json`.
+   Perubahan 12-01..12-07 (judul batch 12-02, /id/ dicabut lalu dipulihkan, FAQ PDP 11→19, ImageObject 1→25, lastmod 12-07) mencampuri angka 16 Des.
+4. Jangan ubah title/description batch 12-02 sebelum 16 Des. Jangan revert 7b196a6 / commit 11-19..20 / rating Organization (gugur dengan bukti, §1).
+5. Setelah proyek 1 diukur: proyek 2 (feed Things to Do + pelacakan pembelian). Petunjuk: URL utm `gttd_spotinga` sudah muncul (14 impresi, posisi 1–7,
+   tidak ada sejak 11-27) dan `gbp_activities` adalah tautan panel Business Profile pada kueri brand.
+6. Branch sesi: `claude/jolly-edison-029h0o` (kedua repo) dimulai ulang dari main/live; commit handoff ini belum di main —
+   gabungkan dengan perubahan berikutnya, jangan merge sendirian (merge = deploy penuh).
