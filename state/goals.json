@@ -801,6 +801,14 @@
       "why": "Owner direction 2026-12-03: do not invent curation rules or judge photos; the goal is one unified JSON-LD resolution per image, DOM parity and ImageObject licence; filter and resize by script; credit crew who collaborated on the post; pickup photos legitimately carry the guest name; give pickup/drop coordinates from the trip details.",
       "evidence": "[terukur] 600 harvested, 585 approved, 15 held (owner rule or duplicate); 1170 WebP files (87 MB); galleries: Bromo 172, Ijen 87, Tumpak Sewu 62, Madakaripura 22, Papuma 10, guide 33, 12 tour pages 5-125; publish re-run writes 0 files; test:schema and validate:schema (343 routes, 0 violations) pass.",
       "undo": "Run publish-trip-photos with every inventory photo set to candidate (empties the script-owned items, keeps hand-placed ones), or revert the commit; delete jvto-web public/images/trips/."
+    },
+    {
+      "id": "pdp-hero-image-rights",
+      "date": "2026-12-07",
+      "decision": "The hero image of each tour product page (contract imageUrl, the legacy /uploads file that is the PDP primaryImageOfPage) carries JVTO image rights only when its contract says heroImageRights.holder = \"jvto\". The owner confirmed 16 of the 17 heroes are photos JVTO took; they are stamped with the five fields, creator = the organisation and no year in the notice (the shooting year is not recorded). The Taman Safari hero (tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n) is a Baobab Safari Resort marketing photo: heroImageRights.holder = \"third_party\", left unstamped and shown unchanged. A contract without the flag gets no rights claim (G3).",
+      "why": "Owner answer 2026-12-07 to the F3 residual (17 PDP primaryImageOfPage without licence fields, origin not recorded anywhere, no EXIF): JVTO owns them except Taman Safari; for a hero that is not JVTO the owner chose to leave it unstamped rather than swap or drop the image.",
+      "evidence": "[terukur] 2026-12-07 production: 17/17 PDP primaryImageOfPage = {@type, url} only; contracts had no credit/creator/rights field; PIL found no EXIF on 4 sampled heroes; the Taman Safari hero shows the Baobab Safari Resort sign.",
+      "undo": "Remove heroImageRights from the 17 product contracts; jvto-web then stamps none."
     }
   ],
   "backlog": [
