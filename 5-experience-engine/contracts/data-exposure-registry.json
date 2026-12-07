@@ -487,6 +487,10 @@
           "status": "shown",
           "proof": "web:TourDetail.tsx"
         },
+        "lastReviewed": {
+          "status": "shown",
+          "proof": "build-tourist-trip -> WebPage dateModified; web tours/from-*/sitemap.data.ts -> sitemap lastmod"
+        },
         "luggage_constraints": {
           "status": "derived-of",
           "of": "channelMetadata",

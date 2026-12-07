@@ -143,6 +143,7 @@
     "effectiveFrom": { "type": "string", "format": "date" },
     "effective_date": { "type": "string", "format": "date" },
     "effective_date_basis": { "type": "string" },
+    "lastReviewed": { "type": "string", "format": "date", "description": "Date the page content Google sees last changed (sitemap lastmod, WebPage dateModified). Bump it in the same commit as any content edit." },
     "pickup_coverage": { "type": "object" },
     "pricing": { "type": "object" },
     "deposit": { "type": "object" },

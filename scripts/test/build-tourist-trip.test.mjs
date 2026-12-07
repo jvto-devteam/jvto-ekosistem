@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { AVAILABILITY_MAX_AGE_MS, buildTouristTripOfferNodes, offerAvailability } from "../lib/build-tourist-trip.mjs";
+import { readdirSync, readFileSync } from "node:fs";
+import { AVAILABILITY_MAX_AGE_MS, buildTouristTripOfferNodes, buildTourWebPageNode, offerAvailability } from "../lib/build-tourist-trip.mjs";
 
 const FULL_PKG = {
   name: "3 Day Bromo & Ijen Volcano Discovery from Bali",
@@ -261,6 +262,29 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
   const plain = buildTouristTripOfferNodes(FULL_PKG, ROUTE);
   assert.deepEqual(plain.galleryNodes, []);
   assert.equal(plain.touristTripNode.image.length, 1);
+}
+
+// WebPage dateModified is the date the page content last changed (contract lastReviewed), not the
+// 2026-08-07 data-extraction date in effective_date (GSC project 1, 2026-12-07).
+{
+  const ledger = { digitalDocument: (slug) => ({ "@id": `#doc-${slug}` }) };
+  const route = "/tours/from-bali/bromo-ijen-3d2n";
+  const both = buildTourWebPageNode({ slug: "tours/from-bali/bromo-ijen-3d2n", effective_date: "2026-08-07", lastReviewed: "2026-12-07" }, route, ledger);
+  assert.equal(both.dateModified, "2026-12-07");
+  const legacy = buildTourWebPageNode({ slug: "tours/from-bali/bromo-ijen-3d2n", effective_date: "2026-08-07" }, route, ledger);
+  assert.equal(legacy.dateModified, "2026-08-07");
+}
+
+// Every published tour contract states lastReviewed, an ISO date not earlier than its effective_date.
+{
+  const dir = new URL("../../2-product-and-commercial-core/tour-products/", import.meta.url);
+  const files = readdirSync(dir).filter((f) => f.endsWith(".product-contract.json"));
+  assert.ok(files.length >= 17, `expected >= 17 tour contracts, got ${files.length}`);
+  for (const f of files) {
+    const c = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+    assert.match(String(c.lastReviewed), /^\d{4}-\d{2}-\d{2}$/, `${f}: lastReviewed missing or not YYYY-MM-DD`);
+    assert.ok(!c.effective_date || c.lastReviewed >= c.effective_date, `${f}: lastReviewed ${c.lastReviewed} precedes effective_date ${c.effective_date}`);
+  }
 }
 
 console.log("build-tourist-trip.test.mjs: all assertions passed");

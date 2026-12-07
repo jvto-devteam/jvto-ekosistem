@@ -192,6 +192,9 @@ from the merged sources. A merge from `main` typically conflicts in 200+
   the surat sehat — no source states one.
 - Some source files store the same prose twice (a `body_md` block and a
   structured block). Edit both copies.
+- **A tour contract's `lastReviewed` is its sitemap lastmod and WebPage `dateModified`** (since 2026-12-07;
+  `effective_date` stays the 2026-08-07 data-extraction date). Set it to today in the same commit as any edit
+  that changes what the PDP shows or emits; a hub's `meta.lastReviewed` (and its `payload` twin) likewise.
 - **A page's description is `meta.description`, its summary `meta.summary`; edit nothing else.**
   The renderer derives `seo.description`, and jvto-web falls back from `payload.frontmatter` to
   `seo`/`page`. `seo.description` exists only as an *override* with different wording;

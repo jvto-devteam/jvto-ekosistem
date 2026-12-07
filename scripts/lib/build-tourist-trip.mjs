@@ -291,8 +291,8 @@ export const isIjenTour = (pkg) => [pkg.route, pkg.name, pkg.slug].flat().some((
 export const tourDocumentSlugs = (pkg) => [...COMPANY_DOCUMENT_SLUGS, ...(isIjenTour(pkg) ? IJEN_DOCUMENT_SLUGS : [])];
 
 /**
- * The tour page's own layer: language, publisher, the date its data applies from (the contract's effective_date, not
- * the render time) and the hashed documents it rests on. The page adds what only it knows (name, image, breadcrumb).
+ * The tour page's own layer: language, publisher, the date its content last changed (the contract's lastReviewed,
+ * falling back to effective_date; never the render time) and the hashed documents it rests on. The page adds what only it knows (name, image, breadcrumb).
  */
 export function buildTourWebPageNode(pkg, route, ledger, origin = "https://javavolcano-touroperator.com") {
   const documents = tourDocumentSlugs(pkg).map((slug) => {
@@ -306,7 +306,7 @@ export function buildTourWebPageNode(pkg, route, ledger, origin = "https://javav
     url: `${origin}${route}`,
     inLanguage: "en",
     publisher: { "@id": `${origin}/#organization` },
-    ...(pkg.effective_date ? { dateModified: pkg.effective_date } : {}),
+    ...((pkg.lastReviewed ?? pkg.effective_date) ? { dateModified: pkg.lastReviewed ?? pkg.effective_date } : {}),
     citation: documents,
   };
 }
