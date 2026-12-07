@@ -218,7 +218,7 @@ export function buildDestinationGraphNodes({ slug, dest, detailCopy, contracts, 
   // credited to the crew member who shot it (the uploader in the crew photo group), so the visible credit and
   // the graph name the same #person. The attraction lists them as its images; the hero is the primary image
   // when it is one of them.
-  const images = galleryImageNodes(dest.gallery, attraction ? `${url}#attraction` : null, detailCopy?.imageRights);
+  const images = galleryImageNodes(capPagePhotos(dest.gallery), attraction ? `${url}#attraction` : null, detailCopy?.imageRights);
   if (attraction && images.length) attraction.image = images.map((n) => ({ "@id": n["@id"] }));
   const hero = text(dest.hero_image_url);
   const primary = images.find((n) => n.contentUrl === `${SITE}${hero}`);
@@ -335,6 +335,27 @@ export function legislationNode(key, record, entitiesByKey) {
         }
       : {}),
   };
+}
+
+/**
+ * Most field photos one page shows and lists in its graph (owner decision 2026-12-07, plan item 2.3, "batasi 24 foto
+ * tanpa arsip"): the first PAGE_PHOTO_CAP renderable photos in source order. jvto-web applies the same cap
+ * (src/lib/evidence/galleryItem.ts PAGE_PHOTO_CAP) before any reordering, so DOM and graph list the same photos.
+ * Applies to destination pillars and tour PDPs; travel-guide galleries are not capped.
+ */
+export const PAGE_PHOTO_CAP = 24;
+
+/** Photos of the pre-Ijen health screening keep a place under the cap: it is the step every Ijen guest goes through. */
+export const SCREENING_PHOTO_RE = /health (worker|screening)|blood pressure/i;
+export const SCREENING_PHOTOS_KEPT = 3;
+
+export function capPagePhotos(gallery) {
+  const ok = (Array.isArray(gallery) ? gallery : []).filter(isRenderableGalleryItem);
+  if (ok.length <= PAGE_PHOTO_CAP) return ok;
+  const keep = ok.filter((p) => SCREENING_PHOTO_RE.test(p.caption)).slice(0, SCREENING_PHOTOS_KEPT);
+  const rest = ok.filter((p) => !keep.includes(p)).slice(0, PAGE_PHOTO_CAP - keep.length);
+  const chosen = new Set([...keep, ...rest]);
+  return ok.filter((p) => chosen.has(p));
 }
 
 /** The one rule for "this gallery photo is shown": jvto-web applies the same test before rendering it. */

@@ -81,7 +81,8 @@ export function imageRightsDefects(graph, where = "graph") {
     defects.push(...imageRightsDefects(g, f));
     images += JSON.stringify(g).split('"ImageObject"').length - 1;
   }
-  assert.ok(images > 1000, `ImageObjects scanned (${images})`);
+  // Sanity floor. 2026-12-07 the page photo cap (24 per pillar/PDP) took the count from ~1,300 to ~600.
+  assert.ok(images > 400, `ImageObjects scanned (${images})`);
   assert.deepEqual(defects.slice(0, 5), [], `ImageObjects without the five fields: ${defects.length}`);
 }
 
