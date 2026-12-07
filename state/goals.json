@@ -1,6 +1,6 @@
 {
   "_comment": "Project state for the JVTO content ecosystem. Read at session start by jvto-ops (scripts/session-brief.mjs) and by checkers that would otherwise freeze a policy constant in their own source. Shape is documented in the plugin at docs/goals-schema.md. Edit this file; do not duplicate its facts into a checker. priorities[] mirrors the ranked P0-P5 table of state/PRIORITIES.md (added 2026-11-26); change both in one commit.",
-  "updated": "2026-11-27",
+  "updated": "2026-12-07",
   "baseline": {
     "measuredAt": "2026-08-27",
     "staleness": "Marked 2026-11-26: measured over 295 sitemap routes; the route index now holds 339 routes (5-experience-engine/manifests/route-output-index.json). Historical; re-measure before quoting.",
@@ -809,6 +809,14 @@
       "why": "Owner answer 2026-12-07 to the F3 residual (17 PDP primaryImageOfPage without licence fields, origin not recorded anywhere, no EXIF): JVTO owns them except Taman Safari; for a hero that is not JVTO the owner chose to leave it unstamped rather than swap or drop the image.",
       "evidence": "[terukur] 2026-12-07 production: 17/17 PDP primaryImageOfPage = {@type, url} only; contracts had no credit/creator/rights field; PIL found no EXIF on 4 sampled heroes; the Taman Safari hero shows the Baobab Safari Resort sign.",
       "undo": "Remove heroImageRights from the 17 product contracts; jvto-web then stamps none."
+    },
+    {
+      "id": "three-projects-sequence-2026-12-07",
+      "date": "2026-12-07",
+      "decision": "Owner order for the next work: three projects in sequence. (1) the Google click drop since 2026-11-26 (clicks ~7.7 -> 5.8/day, average position ~8 -> 13): find the cause, fix it, report before -> after; (2) register the Things to Do feed and fix purchase tracking; (3) package pages win '... tour' searches. The Drive folder 1GxZ1AreJnxQNqIFFf5dpuTmu-F1ktA13 (EXECUTION_PLAN.md, TECH_SPEC.md, guardrails) is direction, not a fixed spec: its paths (pnpm, @jvto/ssot, data/*.json) do not exist in these repos. Ask the owner only before anything goes live (merge to ekosistem main or jvto-web live).",
+      "why": "Owner message 2026-12-07 at session start.",
+      "evidence": "state/handoff-2026-12-07-gsc-drop.md; before-measurement state/qa/gsc-2026-12-07-before.json (production GSC, sc-domain:javavolcano-touroperator.com).",
+      "undo": "Owner re-orders the projects; this entry records order only and changes no page."
     }
   ],
   "backlog": [
