@@ -1,5 +1,6 @@
 {
   "_comment": "SINGLE SOURCE OF TRUTH for the public review aggregate: the authoritative PLATFORM totals shown on the Google Maps / Trustpilot / TripAdvisor pages, not a count of the reviews held in reviews.json. Read by jvto-web through src/lib/ecosystemContent/reviewPlatforms.ts. Update counts HERE only. A rating is never presented without its verifiedAt.",
+  "displayOnly": true,
   "platforms": {
     "trustpilot": 63,
     "google": 206,
@@ -9,6 +10,7 @@
   "profiles": [
     {
       "platform": "Trustpilot",
+      "displayOnly": true,
       "rating": 4.8,
       "reviewCount": 63,
       "profileUrl": "https://trustpilot.com/review/javavolcano-touroperator.com",
@@ -24,6 +26,7 @@
     },
     {
       "platform": "Google Maps",
+      "displayOnly": true,
       "rating": 4.9,
       "reviewCount": 206,
       "profileUrl": "https://www.google.com/maps?cid=1266403973589689021",
@@ -40,6 +43,7 @@
     },
     {
       "platform": "TripAdvisor",
+      "displayOnly": true,
       "rating": 4.95,
       "reviewCount": 21,
       "profileUrl": "https://www.tripadvisor.com/Attraction_Review-g297715-d19983165-Reviews-Java_Volcano_Tour_Operator-Surabaya_East_Java_Java.html",
@@ -57,6 +61,7 @@
     },
     {
       "platform": "GetYourGuide",
+      "displayOnly": true,
       "rating": null,
       "reviewCount": null,
       "profileUrl": "https://www.getyourguide.com/java-volcano-tour-operator-s260697/",
