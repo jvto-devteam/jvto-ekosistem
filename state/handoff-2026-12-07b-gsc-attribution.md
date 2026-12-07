@@ -52,3 +52,11 @@ jvto-web: `tsc --noEmit`, `npm run build`, `validate schema`, `validate routes`,
    tidak ada sejak 11-27) dan `gbp_activities` adalah tautan panel Business Profile pada kueri brand.
 6. Branch sesi: `claude/jolly-edison-029h0o` (kedua repo) dimulai ulang dari main/live; commit handoff ini belum di main —
    gabungkan dengan perubahan berikutnya, jangan merge sendirian (merge = deploy penuh).
+
+## 6. Langkah 2 selesai (kohort query+page, 2026-12-07, ditinjau 3 skeptik)
+Hasil di `state/qa/gsc-2026-12-07-cohort.json` → `findings` R1–R5. Ringkas:
+- Klik B (0,50/hari) = dasar Agu–Okt (0,67/hari, P≈0,34). **November adalah lonjakan**, bukan dasar yang hilang.
+- Posisi turun nyata di seluruh keluarga tour, Bali **dan** Surabaya (9 → 20–38 sejak 11-28). Klaim §5.2 "yang tidak turun semuanya Surabaya" gugur.
+- 20 dari 24 klik A berasal dari kueri anonim; kueri kepala yang tampil stabil/naik tapi tidak pernah membawa klik.
+- Pengenceran vs pemeringkatan ulang tidak bisa dipisahkan dari GSC; urutan waktu from-bali condong ke pemeringkatan ulang.
+Tindak lanjut: ukuran 16 Des / 30 Des menilai **posisi** keluarga tour vs kontrol `/travel-guide`, bukan klik.
