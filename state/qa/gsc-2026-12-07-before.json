@@ -1,0 +1,183 @@
+{
+  "_comment": "Production 'before' measurement for project 1 (Google click drop since 2026-11-26). Source: Google Search Console API, property sc-domain:javavolcano-touroperator.com, dataState all, measured 2026-12-07. Windows: A = 2026-11-12..2026-11-25 (14 d), B = 2026-11-27..2026-12-06 (10 d). Per-day figures are window totals / days. Re-measure the same pairs >= 14 days after any fix ships; compare like-for-like (same query x page pairs).",
+  "measuredAt": "2026-12-07",
+  "property": "sc-domain:javavolcano-touroperator.com",
+  "totals": {
+    "A_2026-11-12_to_11-25": {
+      "clicksPerDay": 9.4,
+      "avgPosition": "8-10"
+    },
+    "B_2026-11-27_to_12-06": {
+      "clicksPerDay": 6.0,
+      "avgPosition": "12-15"
+    }
+  },
+  "seasonalityYoY": {
+    "2025-11-12_to_11-25": {
+      "clicksPerDay": 8.9
+    },
+    "2025-11-27_to_12-06": {
+      "clicksPerDay": 7.3
+    },
+    "note": "2025 fell 18% across the same calendar windows at stable position; 2026 fell 36%. About half of the 2026 drop is seasonal."
+  },
+  "byCountry": {
+    "Indonesia": {
+      "A": {
+        "clicks": 53,
+        "days": 14,
+        "imprPerDay": 169,
+        "ctr": 0.022,
+        "position": 8.2
+      },
+      "B": {
+        "clicks": 21,
+        "days": 10,
+        "imprPerDay": 298,
+        "ctr": 0.007,
+        "position": 10.3
+      }
+    },
+    "nonIndonesia": {
+      "A": {
+        "clicksPerDay": 5.6,
+        "position": "8-9"
+      },
+      "B": {
+        "clicksPerDay": 3.9,
+        "position": "13.6-22"
+      },
+      "dailyPosition": {
+        "2026-11-22": "8-9",
+        "2026-11-23": 11,
+        "2026-11-24": 11,
+        "2026-11-26": 13.9,
+        "2026-11-28_to_12-01": "18-22",
+        "2026-12-02_to_12-06": "13.6-18"
+      }
+    }
+  },
+  "device": {
+    "mobile": {
+      "A": {
+        "position": 7.7,
+        "ctr": 0.0225
+      },
+      "B": {
+        "position": 13.7,
+        "ctr": 0.0104
+      }
+    },
+    "desktop": {
+      "A": {
+        "position": 11.0,
+        "ctr": 0.036
+      },
+      "B": {
+        "position": 12.7,
+        "ctr": 0.016
+      }
+    }
+  },
+  "brand": {
+    "java volcano tour operator + jvto": {
+      "clicksPerDay": 2.5,
+      "position": 1.3,
+      "note": "stable A -> B"
+    },
+    "java volcano tour": {
+      "position": 1.9,
+      "ctrA": 0.29,
+      "ctrB": 0.09,
+      "note": "/why-jvto/reviews now also shows for brand queries (39 + 11 impressions, 4 clicks)"
+    }
+  },
+  "likeForLikeQueryPage": [
+    {
+      "query": "east java tour from bali",
+      "page": "/tours/from-bali",
+      "positionA": 11.7,
+      "positionB": 10.0
+    },
+    {
+      "query": "bromo ijen tour from bali",
+      "page": "/tours/from-bali",
+      "positionA": 10.6,
+      "positionB": 6.4,
+      "imprA": 19,
+      "imprB": 9
+    },
+    {
+      "query": "java tour",
+      "page": "/",
+      "positionA": 11.3,
+      "positionB": 9.7
+    },
+    {
+      "query": "java volcano",
+      "page": "/",
+      "positionA": 5.4,
+      "positionB": 6.6,
+      "imprA": 67,
+      "imprB": 28
+    },
+    {
+      "query": "indonesia volcano tour",
+      "page": "/",
+      "positionA": 6.8,
+      "positionB": 7.0,
+      "imprA": 13,
+      "imprB": 8
+    },
+    {
+      "query": "east java volcano tour",
+      "page": "/",
+      "positionA": 4.2,
+      "positionB": 4.25,
+      "imprA": 21,
+      "imprB": 12
+    },
+    {
+      "query": "java tour operator",
+      "page": "/",
+      "positionA": 32,
+      "positionB": 49
+    }
+  ],
+  "pageGroups": {
+    "homepage": "position 6-8 -> 12-18 from 2026-11-21; new deep impressions for Indonesian 'travel X Y' / 'paket wisata' queries at position 70-146",
+    "pdp": "position 9-11 -> 13-15 from 2026-11-19, 20-26 from 2026-11-27",
+    "destinations": "position 8-9 -> 10-13; impressions doubled from 2026-11-30 (question-form pillars, /id/)",
+    "tours": {
+      "A_2026-11-12_to_11-25": {
+        "clicks": 31,
+        "note": "from-bali hub 8 (pos 10.8), from-surabaya/tumpak-sewu-bromo-ijen-4d3n 7, from-bali/ijen-bromo-madakaripura-3d2n 4, ijen-2d1n 3, bromo-ijen-3d2n 2, others 1 each"
+      },
+      "B_2026-11-27_to_12-06": {
+        "clicks": 4,
+        "note": "from-bali hub 0 (pos 24.9, impressions 220 -> 201)"
+      },
+      "dailyPositionFromPrefix": {
+        "11-05..11-18": "7-12",
+        "11-19..11-26": "11.8-16.4",
+        "11-27..12-06": "14.9-28.2"
+      },
+      "control_travel_guide": "position ~6-7 in both windows"
+    }
+  },
+  "hypotheses": {
+    "H1_core_update": "consistent: Google November 2026 core update 10-24 Nov; step 1 (19-21 Nov) falls in its tail",
+    "H2_screening_text_removed": "not isolated: like-for-like PDP queries did not fall",
+    "H3_review_permalinks_308": "FAILED 2026-12-07 (session 2): the PDP that lost the most linking pages (from-surabaya/ijen-bromo-madakaripura-3d2n, 89 -> 8) fell least; the /tours/from-bali hub has almost no review links and fell most (10.8 -> 24.9); archive pages already link every review to its PDP with the tour name as anchor.",
+    "H4_twin_canonical": "FAILED: Google-selected canonical = declared canonical on home, from-bali hub and 4 PDPs",
+    "H5_brand_ctr": "FAILED 2026-12-07 (session 2): 'java volcano tour' -> homepage was ~0.3 clicks/day in October, 0.57/day in window A (outlier), 0.3/day in B; position stable 1.5-2. Regression to the mean.",
+    "cwv": "not a cause: mobile lab LCP 1.1-1.4 s",
+    "H6_tour_family_ranking": "OPEN, main residual: /tours/from-* (no utm) clicks ~31 in 14 d -> 4 in 10 d; daily position ~9 until 11-18, 14-16 on 11-19..26, 21-28 from 11-27; /travel-guide/* control stable ~6-7. No single commit proven: 11-19/20 and 11-27 candidates each refuted by 3-lens skeptic review (workflow 2026-12-07); local HTML built at 11-18 / 11-26 / HEAD shows ~20 words + Organization rating removal (control lost it too) between the first two.",
+    "H7_serp_composition": "weak: aggregators (TripAdvisor, GetYourGuide, Viator, Klook, Pelago) hold #1-5 on several commercial queries, but this is standing; JVTO's own positions on the named head queries held or improved after 11-27. No real Google SERP captured (carousel unobserved)."
+  },
+  "methodNotes": [
+    "Adding the country dimension drops anonymized-query rows: page+country showed 0 clicks for PDPs that page-only showed 8. Measure page groups with page/date dimensions and no country.",
+    "GBP utm URLs (utm_campaign=gbp_activities / gttd_spotinga) are 'unknown to Google' in URL Inspection; they are Business Profile / Things to Do link targets on brand queries, not web results. Exclude them from organic page comparisons.",
+    "Sitemap 345 -> 92 <loc> is the review consolidation (271 permalinks out, 11 archive pages in), not a loss."
+  ]
+}
