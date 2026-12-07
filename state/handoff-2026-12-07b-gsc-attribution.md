@@ -37,6 +37,12 @@ jvto-web: `tsc --noEmit`, `npm run build`, `validate schema`, `validate routes`,
 - Minta izin pemilik merge PR ekosistem dulu, lalu jvto-web (tidak berdekatan). Tutup #83 bila PR baru di-merge.
 - Ukur ulang 16 Des (`trig_01H7VYakYUkuhF5YMgM7iJc2`) dan 30 Des (`trig_018ZhAhEEmvJNsuz7yztApM2`): page+date tanpa country,
   `/tours/from-*` vs kontrol `/travel-guide/*`, plus pasangan query+page di `before.json`.
-- Uji yang belum ada: tanggal recrawl per PDP vs tanggal turun (17 PDP) — hasilnya ditambahkan ke berkas ini bila sudah selesai.
+- Uji recrawl vs tanggal turun (19 URL, URL Inspection + page+date, 2026-12-07) **SELESAI**: semua 19 terindeks, canonical cocok.
+  8 dari 14 penurunan bertanggal jatuh pada 11-27/28 **tanpa memandang tanggal crawl**. `from-surabaya/bromo-madakaripura-ijen-3d2n`
+  terakhir di-crawl 11-25 22:18 UTC (sebelum deploy 11-27) dan tetap turun 20,5 → 38,8; `…-malang-6d5n` (crawl 11-18) 8,0 → 32,6 (data tipis).
+  Kesimpulan: tahap 11-27/28 **bukan** akibat perubahan halaman yang dilihat Google → faktor sitewide / algoritme / SERP / campuran kueri.
+  Semua halaman Bali yang punya data turun; yang tidak turun semuanya Surabaya (hub Surabaya, ijen-2d1n, malang-5d4n, ijen-papuma-4d3n).
+  Impresi naik di sebagian besar halaman (hub Bali 113 → 183): sebagian kemerosotan rata-rata = kueri baru yang ranking dalam (belum dicek per kueri).
+  Langkah berikut yang paling bernilai: GSC query+page untuk hub Bali dan 2 PDP Bali, kohort kueri yang sama A vs B, untuk memisahkan demosi dari pengenceran.
 - Perubahan 12-01..12-07 (judul batch 12-02, /id/ dicabut lalu dipulihkan, mosaic/FAQ PDP 11→19, ImageObject 1→25) mencampuri pengukuran 16 Des.
 - Jangan ubah title/description batch 12-02 sebelum 16 Des.
