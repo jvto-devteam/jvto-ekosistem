@@ -1,0 +1,64 @@
+{
+ "_comment": "P3-PURCHASE-RECON snapshot 2 (read-only, GA4 Data API, Google Ads API, Tag Manager API live version). Counts only, no guest data.",
+ "measuredAt": "2026-12-07",
+ "period": {
+  "from": "2026-11-01",
+  "to": "2026-12-06",
+  "timezone": "Asia/Jakarta"
+ },
+ "ga4": {
+  "property": "523722555",
+  "purchaseEvents": 56,
+  "uniqueTransactionIds": 33,
+  "inflation": "1.70x",
+  "eventsAfterTripMonth": 10,
+  "examples": "JVR/027/11/26 fired 7x across 4 days; JVR/074/08/26 (August trip) fired 3x in November",
+  "xenditReferral": {
+   "sessionSource": "checkout.xendit.co",
+   "sessions": 93,
+   "purchasesAttributed": 8
+  }
+ },
+ "googleAds": {
+  "customer": "1201783225",
+  "changedSince2026-11-29": "begin_checkout, contact_whatsapp, contact_email are now SECONDARY (primary_for_goal=false). Only 'JVTO – Website (web) purchase' (7499980981, GA4 import, MANY_PER_CLICK) counts in Conversions.",
+  "remaining": "'Booking paid (offline import)' 7883680782 still secondary with no uploads; 'Local actions - Menu views' primary_for_goal=true but include_in_conversions=false (no bidding effect)."
+ },
+ "gtm": {
+  "container": "GTM-N9P3BLBK live version 22 'Fix Purchase event'",
+  "purchaseTag": "GA4 - Purchase (+ Meta - Purchase, Set Purchase Sent Flag) fire on trigger 24 'PV - My Booking Paid' = pageview on ^/my-booking/ AND {{JS - Has Receipt Link}} = true",
+  "rootCause": "Tag 'Set Purchase Sent Flag' writes localStorage jvto_purchase_sent_<token> and variable {{JS - Already Sent?}} reads it, but trigger 24 never checks {{JS - Already Sent?}}. Every revisit of a booking with any payment fires purchase again (GA4 and Meta).",
+  "value": "{{JS - JVTO Purchase Value}} reads #grandTotal = invoice total. Kept: invoice total is the booking value Ads should optimise on; changing to the deposit would understate bookings."
+ },
+ "fixChecklist": [
+  {
+   "where": "GTM GTM-N9P3BLBK, trigger 'PV - My Booking Paid'",
+   "change": "add condition {{JS - Already Sent?}} equals false",
+   "effect": "stops repeat fires on the same browser (the 7x / 3x cases)"
+  },
+  {
+   "where": "GTM, same trigger",
+   "change": "add condition {{JS - Trip Not Past}} equals true; new Custom JS variable returns false when the invoice code JVR/NNN/MM/YY has (20YY,MM) before the current month",
+   "effect": "stops fires from guests opening the status page after their trip (10 of 56 events)"
+  },
+  {
+   "where": "GA4 523722555 > Data streams > web > Configure tag settings > List unwanted referrals",
+   "change": "add checkout.xendit.co",
+   "effect": "8 purchases currently credited to Xendit go back to the real source (Google Ads / organic)"
+  },
+  {
+   "where": "Google Ads 1201783225",
+   "change": "none needed now (already fixed)",
+   "effect": "-"
+  }
+ ],
+ "doneWhen": "14 days after the GTM publish: GA4 purchase events / unique transaction_id <= 1.1 and checkout.xendit.co sessions ~0.",
+ "gtmVariableTripNotPast": "function () {\n  try {\n    var code = {{JS - JVTO Transaction ID}} || '';\n    var m = code.match(/\\/(\\d{2})\\/(\\d{2})$/);\n    if (!m) return true;\n    var trip = (2000 + parseInt(m[2], 10)) * 12 + parseInt(m[1], 10);\n    var now = new Date();\n    var cur = now.getFullYear() * 12 + now.getMonth() + 1;\n    return trip >= cur;\n  } catch (e) { return true; }\n}",
+ "ownerSteps": [
+  "Tag Manager > GTM-N9P3BLBK > Variables > New > Custom JavaScript, name 'JS - Trip Not Past', paste gtmVariableTripNotPast",
+  "Triggers > 'PV - My Booking Paid' > add: {{JS - Already Sent?}} equals false; {{JS - Trip Not Past}} equals true",
+  "Preview on one paid booking page twice: purchase fires once, second load does not",
+  "Submit > Publish (version name 'Purchase once per booking')",
+  "GA4 Admin > Data streams > web stream > Configure tag settings > Show more > List unwanted referrals > domain contains checkout.xendit.co > Save"
+ ]
+}

@@ -191,7 +191,7 @@
     },
     {
       "id": "P3-PURCHASE-RECON",
-      "rank": 3,
+      "rank": 0,
       "title": "Reconcile purchases Ads/GA4/Booking ID/Xendit (P0-C of the GTTD guide 23-Nov)",
       "goals": [
         "G17"
@@ -199,7 +199,7 @@
       "status": "in_progress",
       "verify": "Difference <=10%",
       "source": "state/PRIORITIES.md",
-      "statusNote": "2026-11-29 snapshot state/purchase-recon/2026-11-29.json (1 Oct-28 Nov): GA4 purchase fires on /my-booking page views via GTM, 148 events for 69 bookings (2.1x), value = invoice not amount paid; Ads primary purchase = that GA4 import (2) and leads are also primary. Fix is 3 settings outside the repos (GTM, GA4 unwanted referral, Ads primary goals); DONE after a re-measure within 10%."
+      "statusNote": "2026-12-07 snapshot state/purchase-recon/2026-12-07.json: Ads lead actions already secondary (fixed since 11-29). GA4 still 56 purchase events for 33 bookings (1.7x): GTM trigger 'PV - My Booking Paid' never checks {{JS - Already Sent?}}; 10 events after the trip month; 93 sessions / 8 purchases credited to checkout.xendit.co. Remaining fix: 2 GTM trigger conditions + 1 GA4 unwanted referral (owner clicks; API access is read-only). DONE when events/unique ids <=1.1 over 14 days after publish."
     },
     {
       "id": "P4-BROMO-TUMPAK",
@@ -222,6 +222,18 @@
       "verify": "Lab TBT <=600 ms",
       "source": "state/PRIORITIES.md",
       "statusNote": "2026-11-27 Lighthouse mobile on https://javavolcano-touroperator.com/: TBT 480 ms, LCP 1.4 s, CLS 0, performance 0.86 (target <=600 ms met; the 3,040 ms figure was an older run). Remaining lever: Speed Index 3.8 s (620 KB HTML, 268 KB inline RSC, 75 KB JSON-LD)."
+    },
+    {
+      "id": "P0-GTTD-STATUS",
+      "rank": 0,
+      "title": "Things to Do via Spotinga: confirm listing status and restore booking links",
+      "goals": [
+        "G17"
+      ],
+      "status": "in_progress",
+      "verify": "gttd_spotinga URLs have GSC impressions again and GA4 sessions > 0 per month",
+      "source": "state/PRIORITIES.md",
+      "statusNote": "2026-12-07 [measured]: GSC impressions on gttd_spotinga URLs 2026-10-27..11-27 only (~30 total, last on 11-27, 0 since); GA4 sessions Oct 18, Nov 8, Dec 0; 0 purchases. Owner checks the Spotinga dashboard / Things to Do Center for listing or feed errors."
     }
   ],
   "decisions": [
@@ -817,6 +829,14 @@
       "why": "Owner message 2026-12-07 at session start.",
       "evidence": "state/handoff-2026-12-07-gsc-drop.md; before-measurement state/qa/gsc-2026-12-07-before.json (production GSC, sc-domain:javavolcano-touroperator.com).",
       "undo": "Owner re-orders the projects; this entry records order only and changes no page."
+    },
+    {
+      "id": "focus-paid-bookings-2026-12-07",
+      "date": "2026-12-07",
+      "decision": "One primary metric: paid bookings (backoffice). Order: (1) purchase tracking (P3-PURCHASE-RECON, rank 0), (2) Things to Do status (P0-GTTD-STATUS), then measure. Frozen until the December 2026 core update has finished + 1 week: no title/description/content edits to tour pages for position, no GSC investigation outside the 16 and 30 Dec scheduled measurements, no new plan documents, no /id or photo/image-rights rounds. Project 1 (click drop) closed as 'monitor': December clicks equal the Aug-Oct baseline (November was a spike); tour position loss is real but no page change is justified by data or Google guidance now. The Waves, strategy-delta, trust-fortress and three-projects plans are folded into PRIORITIES.md.",
+      "why": "Owner asked 2026-12-07 to stop circling and work on what is effective; audit found almost no work measured against bookings and purchase tracking broken.",
+      "evidence": "state/qa/gsc-2026-12-07-cohort.json; state/purchase-recon/2026-12-07.json; Google Search Central core-updates and debugging-search-traffic-drops docs; Search Status Dashboard (November 2026 core update 10-24 Nov; December 2026 core update pre-announced 24 Nov).",
+      "undo": "Owner names a different primary metric or lifts the freeze."
     }
   ],
   "backlog": [
@@ -989,8 +1009,23 @@
       "status": "open slot",
       "evidence": "No insurance document in Drive 'Dokumen & Regulasi' or in the repo (checked 2026-12-05)."
     },
-    {"id": "ijen-route-gps-verification", "title": "JVTO-recorded GPS track of the Paltuding to rim route", "status": "open slot", "evidence": "ijen-route-profiles.json paltuding-rim is operator-stated (3 km one way, about 590 m gain); a recorded track would replace that method. The AllTrails track (8,977 m, 1,872-2,379 m) stays as the historical-gps-full record."},
-    {"id": "ijen-blue-fire-600c-source", "title": "Primary source for the 600 C blue-fire temperature", "status": "open slot", "evidence": "The figure is published in the Ijen pillar and FAQ with no source recorded; the owner's wording stays live until one is attached (ijen-route-profiles.json blueFireTemperature)."},
-    {"id": "ijen-geopark-primary-source", "title": "UNESCO or PIGGI page for Ijen UNESCO Global Geopark", "status": "open slot", "evidence": "Only the name is public (containedInPlace on the Ijen pillar). Recognition date 2023-05-24 and 21 geosites come from the 2026-12-05 forensic reports; attach the primary page before printing them."}
+    {
+      "id": "ijen-route-gps-verification",
+      "title": "JVTO-recorded GPS track of the Paltuding to rim route",
+      "status": "open slot",
+      "evidence": "ijen-route-profiles.json paltuding-rim is operator-stated (3 km one way, about 590 m gain); a recorded track would replace that method. The AllTrails track (8,977 m, 1,872-2,379 m) stays as the historical-gps-full record."
+    },
+    {
+      "id": "ijen-blue-fire-600c-source",
+      "title": "Primary source for the 600 C blue-fire temperature",
+      "status": "open slot",
+      "evidence": "The figure is published in the Ijen pillar and FAQ with no source recorded; the owner's wording stays live until one is attached (ijen-route-profiles.json blueFireTemperature)."
+    },
+    {
+      "id": "ijen-geopark-primary-source",
+      "title": "UNESCO or PIGGI page for Ijen UNESCO Global Geopark",
+      "status": "open slot",
+      "evidence": "Only the name is public (containedInPlace on the Ijen pillar). Recognition date 2023-05-24 and 21 geosites come from the 2026-12-05 forensic reports; attach the primary page before printing them."
+    }
   ]
 }

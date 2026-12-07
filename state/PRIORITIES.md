@@ -9,6 +9,34 @@ dengan tabel P di bawah; ubah keduanya dalam satu commit). Keputusan pemilik tet
 Gerbang tetap berlaku untuk setiap item: commit dan push ke `main` (ekosistem) / `live` (jvto-web) butuh kata pemilik per
 kali, deploy kedua repo tidak berdekatan, ekosistem lebih dulu bila web membaca bentuk baru.
 
+## FOKUS SEKARANG (2026-12-07, keputusan `focus-paid-bookings-2026-12-07`) — baca ini dulu
+
+**Satu metrik utama: booking terbayar** (backoffice). Metrik lain (klik, posisi, AI) dipakai hanya bila terhubung ke itu.
+Rencana lain (Waves 1–4, Strategi delta W1–W4, Trust-fortress F1–F6, "tiga proyek") **dilebur ke berkas ini**; jangan dibuka lagi sebagai daftar sendiri.
+
+| Urutan | ID | Langkah tersisa | Siapa | Selesai bila |
+|---|---|---|---|---|
+| 1 | P3-PURCHASE-RECON | GTM: 2 syarat di trigger `PV - My Booking Paid`; GA4: unwanted referral `checkout.xendit.co` (`state/purchase-recon/2026-12-07.json` → `fixChecklist`). Ads sudah beres. | Pemilik (akses API hanya baca) | 14 hari sesudah publish: event purchase / transaction_id unik ≤1,1 |
+| 2 | P0-GTTD-STATUS | Cek dasbor Spotinga / Things to Do Center: kenapa tautan `gttd_spotinga` tidak tayang sejak 11-27 | Pemilik | Impresi GSC dan sesi GA4 `gttd_spotinga` > 0 lagi |
+| 3 | — | Ukur 16 Des & 30 Des (trigger terjadwal), putuskan dengan aturan di bawah | Sesi terjadwal | Satu baris keputusan |
+
+**Dibekukan sampai December 2026 core update selesai + 1 minggu** (panduan Google: tunggu ≥1 minggu sesudah update, jangan ubah
+konten yang sudah bekerja): edit title/description/isi halaman tour demi posisi; investigasi GSC di luar ukur 16/30 Des; dokumen
+rencana baru; putaran /id; putaran foto/hak gambar.
+
+**Aturan keputusan 30 Des** (posisi `/tours/from-*` vs kontrol `/travel-guide/*`, Worldwide dan per negara):
+
+| Hasil | Tindakan |
+|---|---|
+| Tour kembali ≤12 | Tutup: fluktuasi / core update |
+| Tour >20, kontrol stabil, December update belum/sedang jalan | Tunggu sampai selesai + 1 minggu |
+| Tour >20 sesudah update selesai + 1 minggu, kontrol stabil | Satu hipotesis halaman (kemiripan isi antar-PDP), satu perubahan, satu ukur |
+| Tour dan kontrol sama-sama turun | Faktor situs / Google: tunggu, jangan ubah |
+
+Dasar: proyek 1 ditutup "pantau" (`state/qa/gsc-2026-12-07-cohort.json`: klik Des = dasar Agu–Okt, November lonjakan; posisi tour
+turun nyata sejak 11-28, sebab tidak bisa dibuktikan dari GSC). Search Status Dashboard: November 2026 core update 10–24 Nov;
+December 2026 core update diumumkan 24 Nov, belum mulai per 2026-12-07.
+
 ## Tujuan
 
 Menggantikan Seek Sophie di Google organik dan di jawaban AI untuk Ijen, Bromo, dan Tumpak Sewu. Diukur 2026-11-26, sasaran
@@ -24,7 +52,7 @@ Posisi head term (G7–G9) adalah diagnostik, bukan tujuan.
 
 ## Urutan eksekusi P0–P5
 
-Status per 2026-11-27 (live): lihat `statusNote` tiap item di `goals.json` `priorities[]`. Tersisa terbuka: P1-BBKSDA-HOME (ukur ulang ≥2026-12-24), P2-CREW-FIELD (foto lapangan berkreator dari pemilik), P3-PURCHASE-RECON; keputusan pemilik OD2, OD3, OD5, OD6. Selesai F5: P2-PRICE-REVIEWS, P2-REVIEW-LINKS, P3-CORROBORATION, P5-CWV. Handoff terbaru: `state/handoff-2026-12-03-id-restore.md` (2026-12-03). Keputusan F5 2026-11-27 di `goals.json` `decisions[]`: `ijen-entry-booking-not-park-clearance`, `ijen-minimum-age-10`, `ijen-unsourced-facts-locked`, `review-permalinks-consolidated`, `no-summed-review-count`. (tanpa keputusan kebijakan baru)
+Status per 2026-11-27 (live): lihat `statusNote` tiap item di `goals.json` `priorities[]`. Tersisa terbuka: P1-BBKSDA-HOME (ukur ulang ≥2026-12-24), P2-CREW-FIELD (foto lapangan berkreator dari pemilik), P3-PURCHASE-RECON; keputusan pemilik OD2, OD3, OD5, OD6. Selesai F5: P2-PRICE-REVIEWS, P2-REVIEW-LINKS, P3-CORROBORATION, P5-CWV. Handoff terbaru: lihat `state/handoff-*.md` bertanggal paling baru. Keputusan F5 2026-11-27 di `goals.json` `decisions[]`: `ijen-entry-booking-not-park-clearance`, `ijen-minimum-age-10`, `ijen-unsourced-facts-locked`, `review-permalinks-consolidated`, `no-summed-review-count`. (tanpa keputusan kebijakan baru)
 
 Kerjakan dari atas; status terkini = kolom Status di tabel ini dan `goals.json` `priorities[]`.
 
@@ -41,7 +69,8 @@ Kerjakan dari atas; status terkini = kolom Status di tabel ini dan `goals.json` 
 | P2-CREW-FIELD | 2 | Passage lapangan kru + foto asli ber-`creator` di tiga pilar; ganti og:image Ijen (foto 2019) | G7–G9 | eko + `public/uploads` | Tampak di DOM, `creator` = `#person` | IN_PROGRESS (2026-12-02: 16 foto lapangan ber-`creator` di 4 pilar, og:image Ijen diganti; passage kru belum) |
 | P2-REVIEW-LINKS | 2 | Konsolidasi 271 permalink ulasan ke hub berpaginasi + 301; PDP dan profil kru menaut ke anchor (keputusan `review-permalinks-consolidated`) | — | web/eko | 271/271 permalink 301 ke halaman hub yang memuat `#review-<id>` | DONE 2026-11-27 (271/271 live) |
 | P3-CORROBORATION | 3 | Ledger koroborasi + pasangannya di `/verify-jvto` | G15 | eko `corroboration-ledger.json` (baru) | Tiap kredensial punya ≥1 konfirmasi independen atau slot `null` | DONE 2026-11-27 (16 baris, 9 terkonfirmasi, live di /verify-jvto §05) |
-| P3-PURCHASE-RECON | 3 | Rekonsiliasi purchase Ads/GA4/Booking ID/Xendit (P0-C panduan GTTD 23-Nov) | G17 | GA4/Ads | Selisih ≤10% | IN_PROGRESS (snapshot `state/purchase-recon/2026-11-29.json`; 3 setelan di luar repo: GTM, GA4, Ads) |
+| P0-GTTD-STATUS | 0 | Things to Do via Spotinga: pastikan listing tayang lagi | G17 | Spotinga / Things to Do Center (di luar repo) | Impresi GSC dan sesi GA4 `gttd_spotinga` > 0 per bulan | IN_PROGRESS (2026-12-07: impresi hanya 10-27..11-27, 0 sejak; sesi GA4 Okt 18, Nov 8, Des 0) |
+| P3-PURCHASE-RECON | 0 | Rekonsiliasi purchase Ads/GA4/Booking ID/Xendit (P0-C panduan GTTD 23-Nov) | G17 | GTM/GA4 | Event purchase / transaction_id unik ≤1,1 selama 14 hari | IN_PROGRESS (2026-12-07 `state/purchase-recon/2026-12-07.json`: Ads sudah beres; GA4 56 event / 33 booking; sisa 2 syarat trigger GTM + 1 unwanted referral GA4) |
 | P4-BROMO-TUMPAK | 4 | Pilar Bromo dan Tumpak Sewu, 8 tema masing-masing | G6 | eko | Seperti P1-IJEN-ANSWERS | DONE |
 | P5-CWV | 5 | TBT homepage, CWV | — | web | Lab TBT ≤600 ms | DONE 2026-11-27 (TBT 480 ms) |
 
@@ -116,7 +145,7 @@ Pemilik cukup menjawab "setuju" atau "tidak, karena X". Tanpa alasan spesifik, d
 | OD1 | Hapus `aggregateRating` Google Maps dari node Organization di 344 URL; teks tampak dan `sameAs` tetap | **Setuju, P0** | Google menyatakan pola ini tidak eligible untuk bintang dan masuk kategori manual action. Keputusan "rating publik Google Maps saja" tetap berlaku untuk teks | Bintang SERP, bila memang tampil, hilang; kemungkinan besar memang tidak sah |
 | OD2 | Tambahkan service account sebagai pengguna Restricted di properti `sc-domain` GSC | **Setuju, P0** (izin, bukan kode) | Tanpa itu subdomain `mail.` dan varian lain tidak terlihat (Search Console masih 403, `handoff-2026-11-21-open-items.md` P3/D1) | Tidak ada |
 | OD3 | Program koroborasi luar (koreksi profil 2016/Surabaya/NIB salah, Business Profile, Wikidata `inception` kosong, media) | **Setuju, P1** (tindakan pemilik) | Rater mempercayai sumber independen di atas klaim diri; KG dibentuk dari web terbuka | Edit Wikidata COI tanpa referensi independen bisa dihapus |
-| OD4 | Locale bahasa Indonesia untuk pilar | **Tunda ke Tahap 2**, tergantung G4/G7 | Kueri Indonesia dikuasai OTA domestik; terjemahan tanpa nilai tambah berisiko scaled content; rute baru mengubah asersi jumlah rute CI | Kehilangan kanal /id/ 6 bulan |
+| OD4 | Locale bahasa Indonesia untuk pilar | **Diputuskan: `id-locale-restored` (2026-12-03); dibekukan, jangan diputar lagi** (sebelumnya: tunda ke Tahap 2) | Kueri Indonesia dikuasai OTA domestik; terjemahan tanpa nilai tambah berisiko scaled content; rute baru mengubah asersi jumlah rute CI | Kehilangan kanal /id/ 6 bulan |
 | OD5 | Rute things-to-do Ijen berbasis kunjungan kru | **Setuju setelah P1** | "Things to do" adalah tema fan-out | Duplikasi dengan pilar bila tidak berbasis kunjungan nyata |
 | OD6 | Pengumpulan ulasan first-party per tur | **Backlog menengah** | Google melarang agregasi rating dari situs lain; `per-tour-aggregate-rating` tetap | Ketergantungan pada atribusi teks berlanjut |
 | OD7 | Teks pembeda kembar 3D2N | **Setuju** (teks butuh persetujuan pemilik) | Dua produk nyata, jadi bukan merge | Satu siklus lagi bila teks ditolak |
