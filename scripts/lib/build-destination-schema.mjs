@@ -345,8 +345,17 @@ export function legislationNode(key, record, entitiesByKey) {
  */
 export const PAGE_PHOTO_CAP = 24;
 
+/** Photos of the pre-Ijen health screening keep a place under the cap: it is the step every Ijen guest goes through. */
+export const SCREENING_PHOTO_RE = /health (worker|screening)|blood pressure/i;
+export const SCREENING_PHOTOS_KEPT = 3;
+
 export function capPagePhotos(gallery) {
-  return (Array.isArray(gallery) ? gallery : []).filter(isRenderableGalleryItem).slice(0, PAGE_PHOTO_CAP);
+  const ok = (Array.isArray(gallery) ? gallery : []).filter(isRenderableGalleryItem);
+  if (ok.length <= PAGE_PHOTO_CAP) return ok;
+  const keep = ok.filter((p) => SCREENING_PHOTO_RE.test(p.caption)).slice(0, SCREENING_PHOTOS_KEPT);
+  const rest = ok.filter((p) => !keep.includes(p)).slice(0, PAGE_PHOTO_CAP - keep.length);
+  const chosen = new Set([...keep, ...rest]);
+  return ok.filter((p) => chosen.has(p));
 }
 
 /** The one rule for "this gallery photo is shown": jvto-web applies the same test before rendering it. */

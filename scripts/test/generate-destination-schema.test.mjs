@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildDestinationGraphNodes, centerFromBbox, displayPrice, galleryImageNodes, PAGE_PHOTO_CAP, toursForModule } from "../lib/build-destination-schema.mjs";
+import { buildDestinationGraphNodes, centerFromBbox, displayPrice, galleryImageNodes, PAGE_PHOTO_CAP, capPagePhotos, toursForModule } from "../lib/build-destination-schema.mjs";
 import { generateDestinationSchemaOutputs } from "../generate-destination-schema.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
@@ -149,10 +149,20 @@ for (const slug of slugs) {
     const graph = buildDestinationGraphNodes({ slug, dest, detailCopy: null, contracts: [] });
     // One ImageObject per shown photo: the first PAGE_PHOTO_CAP in source order (owner decision 2026-12-07).
     const imgs = graph.filter((n) => n["@type"] === "ImageObject");
-    const shown = dest.gallery.slice(0, PAGE_PHOTO_CAP);
+    const shown = capPagePhotos(dest.gallery);
     assert.equal(imgs.length, Math.min(dest.gallery.length, PAGE_PHOTO_CAP), `${slug}: one ImageObject per shown photo`);
-    assert.deepEqual(imgs.map((n) => n.contentUrl), shown.map((p) => `${SITE}${p.src}`), `${slug}: the first photos in source order`);
+    assert.deepEqual(imgs.map((n) => n.contentUrl), shown.map((p) => `${SITE}${p.src}`), `${slug}: the capped photos in source order`);
   }
+}
+
+{
+  // The cap keeps up to 3 pre-Ijen screening photos even when they sit past position 24 (2026-12-07).
+  const g = Array.from({ length: 40 }, (_, i) => ({ src: `/u/${i}.webp`, caption: i === 38 ? "A health worker checks a guest's blood pressure." : `Photo ${i}`, credit: "Photo: JVTO crew" }));
+  const capped = capPagePhotos(g);
+  assert.equal(capped.length, PAGE_PHOTO_CAP);
+  assert.ok(capped.some((p) => p.src === "/u/38.webp"), "the screening photo stays");
+  assert.deepEqual(capped.map((p) => p.src), [...g.slice(0, 23), g[38]].map((p) => p.src), "source order kept");
+  assert.equal(capPagePhotos(g.slice(0, 10)).length, 10, "under the cap nothing is dropped");
 }
 
 console.log("generate-destination-schema.test.mjs: all assertions passed");
