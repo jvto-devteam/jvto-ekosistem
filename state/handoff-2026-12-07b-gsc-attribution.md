@@ -36,13 +36,12 @@ jvto-web: `tsc --noEmit`, `npm run build`, `validate schema`, `validate routes`,
 ## 4. Tayang (2026-12-07, izin pemilik)
 - ekosistem #84 di-merge 19:47 UTC (`1fd52470`), deploy sukses. Live: `dateModified` PDP 5/5 node 2026-12-07
   (sebelumnya satu node 2026-08-07); sitemap `/tours` 2026-12-02, hub 2026-12-03; kontrol `/travel-guide/best-time-to-visit` tidak berubah.
-- jvto-web #256 di-merge 19:55 UTC (`9ae9c934`): sitemap 17 PDP membaca `lastReviewed`. Verifikasi live sitemap PDP: lihat §5 butir 1.
+- jvto-web #256 di-merge 19:55 UTC (`9ae9c934`), deploy sukses. Live sitemap (diukur ~20:05 UTC): 92 URL sebelum dan sesudah; tepat 22 berubah
+  (17 PDP 2026-08-07 → 2026-12-07, 5 hub sudah dari #84); 0 URL non-tour berubah.
 - #83 ditutup (isinya masuk lewat #84).
 
 ## 5. SESI BERIKUTNYA
-1. Cek dulu: `curl -s https://javavolcano-touroperator.com/sitemap.xml` → 17 PDP `lastmod` 2026-12-07, 70 URL non-tour sama seperti sebelumnya
-   (pembanding: sitemap live 2026-12-07 sebelum deploy, semua PDP 2026-08-07). Bila belum, cek run "Deploy to VPS" jvto-web untuk `9ae9c934`.
-   Setelah lulus: `npm run status:set -- GSC_CLICK_DROP_2026_11_26 IN_PROGRESS "<catatan lama + bukti live>"` di jvto-web (gabung dengan commit kode berikutnya).
+1. Sitemap live sudah terverifikasi (§4). Catat di jvto-web: `npm run status:set -- GSC_CLICK_DROP_2026_11_26 IN_PROGRESS "<catatan lama + bukti live>"` di jvto-web (gabung dengan commit kode berikutnya).
 2. Investigasi bernilai tertinggi: GSC query+page (tanpa country) untuk `/tours/from-bali` dan 2 PDP Bali, kohort kueri yang SAMA
    11-05..11-18 vs 11-27..12-06 → pisahkan demosi nyata dari pengenceran kueri baru. Semua halaman Bali turun; yang tidak turun semuanya Surabaya.
 3. Ukur ulang 16 Des (`trig_01H7VYakYUkuhF5YMgM7iJc2`) dan 30 Des (`trig_018ZhAhEEmvJNsuz7yztApM2`): page+date tanpa country,
