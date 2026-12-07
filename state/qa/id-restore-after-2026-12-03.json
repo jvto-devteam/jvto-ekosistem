@@ -1,0 +1,224 @@
+{
+  "measured": "2026-12-03 ~01:00 UTC, production",
+  "decision": "id-locale-restored",
+  "merges": {
+    "ekosistem": "PR #67 merge 8857587, deploy run 47005341786 success",
+    "jvto-web": "PR #226 merge 4c220612, deploy run 47006623147 success"
+  },
+  "before_production": [
+    {
+      "path": "/id/destinations/ijen-crater",
+      "status": 301,
+      "location": "/destinations/ijen-crater"
+    },
+    {
+      "path": "/id/destinations/mount-bromo",
+      "status": 301,
+      "location": "/destinations/mount-bromo"
+    },
+    {
+      "path": "/id/destinations/tumpak-sewu-waterfall",
+      "status": 301,
+      "location": "/destinations/tumpak-sewu-waterfall"
+    },
+    {
+      "path": "/id/destinations/madakaripura-waterfall",
+      "status": 301,
+      "location": "/destinations/madakaripura-waterfall"
+    },
+    {
+      "path": "/id/destinations/papuma-beach",
+      "status": 301,
+      "location": "/destinations/papuma-beach"
+    },
+    {
+      "path": "/id/travel-guide/ijen-health-screening",
+      "status": 301,
+      "location": "/travel-guide/ijen-health-screening"
+    },
+    {
+      "path": "/id/tours/from-bali",
+      "status": 301,
+      "location": "/tours/from-bali"
+    },
+    {
+      "path": "/id/tours/from-surabaya",
+      "status": 301,
+      "location": "/tours/from-surabaya"
+    }
+  ],
+  "after_production": [
+    {
+      "path": "/id/destinations/ijen-crater",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Kawah Ijen (2.386 m): Api Biru, Izin & Surat Sehat | JVTO",
+      "description": "Tur privat Kawah Ijen 2.386 m: api biru, pendakian 4–5 jam pulang-pergi, surat keterangan sehat dan tiket TWA diurus JVTO. Cek tanggal Anda hari ini.",
+      "canonical": "https://javavolcano-touroperator.com/id/destinations/ijen-crater",
+      "hreflang": [
+        "en=/destinations/ijen-crater",
+        "id=/id/destinations/ijen-crater",
+        "x-default=/destinations/ijen-crater"
+      ],
+      "h1": "Kawah Ijen"
+    },
+    {
+      "path": "/id/destinations/mount-bromo",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Gunung Bromo (2.329 m): Sunrise, Tiket & Tips | JVTO",
+      "description": "Tur privat sunrise Bromo dari Surabaya atau Bali: jip 4WD, pemandu, pengemudi, dan tiket taman nasional termasuk. Dipimpin Polisi Pariwisata.",
+      "canonical": "https://javavolcano-touroperator.com/id/destinations/mount-bromo",
+      "hreflang": [
+        "en=/destinations/mount-bromo",
+        "id=/id/destinations/mount-bromo",
+        "x-default=/destinations/mount-bromo"
+      ],
+      "h1": "Gunung Bromo"
+    },
+    {
+      "path": "/id/destinations/tumpak-sewu-waterfall",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Air Terjun Tumpak Sewu (120 m): Jalur, Tips & Cuaca | JVTO",
+      "description": "Tur privat Tumpak Sewu: air terjun 120 m, titik pandang 10 menit, turun ngarai 1 km bersama pemandu. Tingkat kesulitan dan musim hujan dijelaskan JVTO.",
+      "canonical": "https://javavolcano-touroperator.com/id/destinations/tumpak-sewu-waterfall",
+      "hreflang": [
+        "en=/destinations/tumpak-sewu-waterfall",
+        "id=/id/destinations/tumpak-sewu-waterfall",
+        "x-default=/destinations/tumpak-sewu-waterfall"
+      ],
+      "h1": "Air Terjun Tumpak Sewu"
+    },
+    {
+      "path": "/id/destinations/madakaripura-waterfall",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Air Terjun Madakaripura — Tur, Trekking Ngarai, Tips | JVTO",
+      "description": "Tur privat Air Terjun Madakaripura dari Surabaya: trekking ngarai, menyeberangi sungai, kru lengkap dan serba termasuk. Tanpa rombongan gabungan. Dipimpin Polisi Pariwisata.",
+      "canonical": "https://javavolcano-touroperator.com/id/destinations/madakaripura-waterfall",
+      "hreflang": [
+        "en=/destinations/madakaripura-waterfall",
+        "id=/id/destinations/madakaripura-waterfall",
+        "x-default=/destinations/madakaripura-waterfall"
+      ],
+      "h1": "Air Terjun Madakaripura"
+    },
+    {
+      "path": "/id/destinations/papuma-beach",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Pantai Papuma: Panorama Tebing 86 m | JVTO",
+      "description": "Kunjungan sehari ke Pantai Papuma: teluk berpasir putih di bawah tanjung 86 m, ditambahkan ke tur privat Bromo atau Ijen Anda dari Surabaya atau Bali. Cek ketersediaan tanggal Anda hari ini.",
+      "canonical": "https://javavolcano-touroperator.com/id/destinations/papuma-beach",
+      "hreflang": [
+        "en=/destinations/papuma-beach",
+        "id=/id/destinations/papuma-beach",
+        "x-default=/destinations/papuma-beach"
+      ],
+      "h1": "Pantai Papuma"
+    },
+    {
+      "path": "/id/travel-guide/ijen-health-screening",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Surat Sehat Ijen — Izin BBKSDA & Pemeriksaan Kesehatan | JVTO",
+      "description": "Surat keterangan sehat Ijen wajib menurut BBKSDA SE.35/K2/BIDTEK.1/KSA/1/2024. JVTO mengatur pemeriksaan di hotel, cek tanda vital & surat keterangan bertanda tangan BSrE.",
+      "canonical": "https://javavolcano-touroperator.com/id/travel-guide/ijen-health-screening",
+      "hreflang": [
+        "en=/travel-guide/ijen-health-screening",
+        "id=/id/travel-guide/ijen-health-screening",
+        "x-default=/travel-guide/ijen-health-screening"
+      ],
+      "h1": "Surat Keterangan Sehat Ijen — Pemeriksaan Nyata, Bukti Digital"
+    },
+    {
+      "path": "/id/tours/from-bali",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Tur Bromo Ijen Jawa Timur dari Bali — 4 Paket Privat",
+      "description": "Tur privat Bromo & Ijen 3D–5D dari Bali, termasuk penyeberangan feri dan tiket masuk. Dipimpin Polisi Pariwisata. Mulai IDR 4,05 juta/orang (untuk 2 peserta).",
+      "canonical": "https://javavolcano-touroperator.com/id/tours/from-bali",
+      "hreflang": [
+        "en=/tours/from-bali",
+        "id=/id/tours/from-bali",
+        "x-default=/tours/from-bali"
+      ],
+      "h1": "Tur Privat Gunung Api Jawa Timur dari Bali — Dipimpin Polisi, Feri Sudah Termasuk."
+    },
+    {
+      "path": "/id/tours/from-surabaya",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Tur Bromo Ijen dari Surabaya — 13 Paket Privat | JVTO",
+      "description": "Tur privat Bromo, Ijen & Tumpak Sewu 1D–6D dari Surabaya. Dipimpin Polisi Pariwisata, termasuk tiket masuk. Mulai IDR 1,55 juta/orang (untuk 2 peserta).",
+      "canonical": "https://javavolcano-touroperator.com/id/tours/from-surabaya",
+      "hreflang": [
+        "en=/tours/from-surabaya",
+        "id=/id/tours/from-surabaya",
+        "x-default=/tours/from-surabaya"
+      ],
+      "h1": "Tur Privat Gunung Api dari Surabaya — Dipimpin Polisi, Tiket Masuk Sudah Termasuk."
+    },
+    {
+      "path": "/destinations/mount-bromo",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Mount Bromo (2,329m) Sunrise Tour — Tickets & Tips | JVTO",
+      "description": "Private Bromo sunrise tour from Surabaya or Bali: 4WD jeep, guide, driver and all entrance tickets included. Tourist Police-led. Check your dates today.",
+      "canonical": "https://javavolcano-touroperator.com/destinations/mount-bromo",
+      "hreflang": [
+        "en=/destinations/mount-bromo",
+        "id=/id/destinations/mount-bromo",
+        "x-default=/destinations/mount-bromo"
+      ],
+      "h1": "Mount Bromo"
+    },
+    {
+      "path": "/tours/from-bali",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "East Java Bromo Ijen Tour from Bali — 4 Private Packages",
+      "description": "Private 3D–5D Bromo & Ijen tours from Bali, ferry crossing and entrance fees included. Tourist Police-led. From IDR 4.05M/pax (2 travelers).",
+      "canonical": "https://javavolcano-touroperator.com/tours/from-bali",
+      "hreflang": [
+        "en=/tours/from-bali",
+        "id=/id/tours/from-bali",
+        "x-default=/tours/from-bali"
+      ],
+      "h1": "Private East Java Volcano Tours from Bali — Police-Led, Ferry Included."
+    },
+    {
+      "path": "/policy",
+      "status": 200,
+      "location": null,
+      "lang": "en",
+      "title": "Legal & Transparency",
+      "description": "Read 3 JVTO policies: booking/payment/cancellation, inclusions/exclusions, privacy. E-Voucher PDF is binding; Package Credit rules apply.",
+      "canonical": "https://javavolcano-touroperator.com/policy",
+      "hreflang": [
+        "en=/policy",
+        "x-default=/policy"
+      ],
+      "h1": "Read the rulebook before you book."
+    }
+  ],
+  "sitemap_locs": {
+    "before": 84,
+    "after": 92,
+    "id_urls_after": 8
+  },
+  "verify_live_sitemap": "92/92 pass, 0 fail (45 with length warnings; /id titles/descriptions over owner targets on 5 pages, unchanged from before 2026-12-01)",
+  "verify_live_parity": "65/66 pass (/contact allowed); the 5 /id/destinations pages pass on their Indonesian answerFirst and block questions, so their temporary allow entries are no longer needed",
+  "simulation": "https://claude.ai/artifact/PfYP2tK9hk7vnM8y4zCddY"
+}
