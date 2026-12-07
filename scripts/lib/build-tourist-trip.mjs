@@ -1,5 +1,5 @@
 import { ORG_ID } from "./build-organization.mjs";
-import { galleryImageNodes } from "./build-destination-schema.mjs";
+import { capPagePhotos, galleryImageNodes } from "./build-destination-schema.mjs";
 
 const PRODUCTION_ORIGIN = "https://javavolcano-touroperator.com";
 
@@ -211,7 +211,7 @@ export function buildTouristTripOfferNodes(pkg, route, { destinationSlugs, image
   // Credited crew photos from this package's own departures (fieldGallery[], decision trip-photos-to-web): the
   // same ImageObject shape as the destination galleries, creator = the crew #person, about = this trip. The banner
   // stays first; a photo without src, caption or creator is not emitted (G3).
-  const galleryNodes = galleryImageNodes(pkg.fieldGallery, `${pageUrl}#tour`, imageRights);
+  const galleryNodes = galleryImageNodes(capPagePhotos(pkg.fieldGallery), `${pageUrl}#tour`, imageRights);
 
   const touristTripNode = {
     "@id": `${pageUrl}#tour`,

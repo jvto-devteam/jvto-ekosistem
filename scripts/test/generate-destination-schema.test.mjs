@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildDestinationGraphNodes, centerFromBbox, displayPrice, galleryImageNodes, toursForModule } from "../lib/build-destination-schema.mjs";
+import { buildDestinationGraphNodes, centerFromBbox, displayPrice, galleryImageNodes, PAGE_PHOTO_CAP, toursForModule } from "../lib/build-destination-schema.mjs";
 import { generateDestinationSchemaOutputs } from "../generate-destination-schema.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
@@ -147,7 +147,11 @@ for (const slug of slugs) {
       assert.match(p.sha256, /^[0-9a-f]{64}$/, `${slug}: ${p.src} records its sha256`);
     }
     const graph = buildDestinationGraphNodes({ slug, dest, detailCopy: null, contracts: [] });
-    assert.equal(graph.filter((n) => n["@type"] === "ImageObject").length, dest.gallery.length, `${slug}: one ImageObject per photo`);
+    // One ImageObject per shown photo: the first PAGE_PHOTO_CAP in source order (owner decision 2026-12-07).
+    const imgs = graph.filter((n) => n["@type"] === "ImageObject");
+    const shown = dest.gallery.slice(0, PAGE_PHOTO_CAP);
+    assert.equal(imgs.length, Math.min(dest.gallery.length, PAGE_PHOTO_CAP), `${slug}: one ImageObject per shown photo`);
+    assert.deepEqual(imgs.map((n) => n.contentUrl), shown.map((p) => `${SITE}${p.src}`), `${slug}: the first photos in source order`);
   }
 }
 
