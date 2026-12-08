@@ -14,6 +14,17 @@ for (const [field, value] of [["meta.title", home.meta.title], ["meta.browserTit
 
 const org = await read("1-knowledge-and-evidence-core/organization-identity/organization.json");
 assert.equal(org.siteTrustTiles.find((t) => t.id === "police")?.label, "Tourist Police-Led", "footer police tile label");
+// T32 (audit pack 2026-12-08): the compact strip and the navbar wording keep the term and carry no registration number.
+const stripProblems = (o) => {
+  const out = [];
+  if (!/Tourist Police-Led/.test(o.siteTrustStrip?.text ?? "")) out.push("siteTrustStrip.text lacks Tourist Police-Led");
+  if (/\d{6,}/.test(o.siteTrustStrip?.text ?? "")) out.push("siteTrustStrip.text carries a registration number");
+  if (!/Tourist Police-Led/.test(o.siteTrustTiles.find((t) => t.id === "police")?.compact ?? "")) out.push("police tile compact lacks Tourist Police-Led");
+  for (const t of o.siteTrustTiles) if (/\d{6,}/.test(t.compact ?? "")) out.push(`${t.id} compact carries a number`);
+  return out;
+};
+assert.deepEqual(stripProblems(org), [], "trust strip");
+assert.equal(stripProblems({ ...org, siteTrustStrip: { text: "Licensed Operator No. 1102230032918" } }).length, 2, "injected defect: strip without the term and with the NIB is caught");
 
 const FLOORS = {
   "1-knowledge-and-evidence-core/home/index.source.json": count(home),
