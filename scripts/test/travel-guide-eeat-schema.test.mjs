@@ -69,7 +69,7 @@ for (const file of files) {
     assert.ok(cit.publisher?.name, `${source.route}: citation ${cit.url} needs a named publisher`);
   }
 }
-assert.equal(checked, 11, `expected 10 travel-guide detail pages plus the index, checked ${checked}`);
+assert.equal(checked, 10, `expected 9 travel-guide detail pages plus the index, checked ${checked}`);
 assert.deepEqual([...reviewed].sort(), [...REVIEWED_ROUTES].sort(), "reviewedBy must appear on exactly the two health pages");
 
 // 4. Ijen guide keeps its pre-existing graph claims

@@ -53,7 +53,6 @@ const PRIORITY_ROUTES = [
   "/verify-jvto",
   "/travel-guide/ijen-health-screening",
   "/travel-guide/booking-information",
-  "/travel-guide/police-escort-for-groups",
   "/policy",
   "/policy/booking-payment-cancellation",
   "/policy/inclusions-exclusions",

@@ -200,13 +200,13 @@
     "travel-guide/detail": {
       "enforcement": "ekosistem-artifact",
       "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
-      "routeCount": 10,
+      "routeCount": 9,
       "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": ["Article", "FAQPage"],
       "singletonTypes": ["WebPage", "Article", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
       "requiredIdFragments": ["#webpage", "#organization"],
-      "note": "Article present on 2 of 10 routes and FAQPage on 7 of 10 (2026-12-08, after rijik-monthly-closure merged into weather-and-closures), so both are optional, not required. Declaring either required would fail the majority of the group; declaring FAQPage forbidden would fail the other seven.",
+      "note": "Article present on 2 of 9 routes and FAQPage on 7 of 9 (2026-12-08, after rijik-monthly-closure and police-escort-for-groups were merged into weather-and-closures and safety-on-tours), so both are optional, not required. Declaring either required would fail the majority of the group; declaring FAQPage forbidden would fail the seven that carry it.",
       "webAssembledTypes": { "sampledRoute": "/travel-guide/mount-bromo-logistics", "types": ["BreadcrumbList", "WebSite"] }
     },
     "policy": {
