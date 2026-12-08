@@ -207,5 +207,13 @@
     "_note": "Ijen routes only: badge on the itinerary day that holds the screening step, and the link under that step to /travel-guide/ijen-health-screening.",
     "dayBadge": "Ijen medical screening",
     "guideLink": "How the screening works"
+  },
+  "referenceCapsule": {
+    "_note": "Audit pack 2026-12-08 T42: three links beside the Checkout button, each to the one home of what a buyer checks before paying. An item with ijenOnly renders only when the contract's health_requirements.includes_ijen is true. Rendered by jvto-web TourDetail.tsx (W10); nothing renders without data.",
+    "items": [
+      { "label": "Licences and police authority", "href": "/verify-jvto" },
+      { "label": "How the Ijen screening works", "href": "/travel-guide/ijen-health-screening", "ijenOnly": true },
+      { "label": "Booking and cancellation rules", "href": "/policy/booking-payment-cancellation" }
+    ]
   }
 }
