@@ -35,6 +35,10 @@ Rencana: `state/audit-pack-2026-12-08/{CLAUDE,TECH_SPEC,EXECUTION_PLAN,APPROVED_
 3. Setelah deploy E hijau (revalidate + parity), PR-W (jvto-web, Fase 2): W01 T48 rute pensiun, W02 redirect WS-9 (termasuk 2× 301 di atas), strip navbar/footer (T32), tabel verify (T51), kapsul tur (T42), H1 hub destinasi (T41), the-jvto-difference, T35-W (`buildTeamSchemas`, `reviewLinker`, `globalEntityNodes`), T36 history-artifacts, T37-W (`src/lib/schemas/imageRights.ts` → `/policy/image-license`; `scripts/image-rights.test.ts` membandingkan kedua repo), `audit:tours`.
 
 ## Jeda antara deploy E dan W (diketahui, disengaja)
+- **Wajib di PR-W sebelum deploy web berikutnya** (review adversarial 2026-12-08): `jvto-web/scripts/validate-review-detail-pages.mjs:155-160` mensyaratkan node `#review` untuk setiap id ulasan dan berjalan di `deploy.yml:143`; 34 ulasan sengaja tanpa node Review sejak E19. Ubah validator agar melewati id yang graph ekosistemnya tidak memuat Review, atau deploy web gagal.
+- T35 belum selesai di live sampai PR-W: `jvto-web/src/lib/schemas/buildTeamSchemas.ts:147` masih mengemit Review atas Person di halaman kru (gate ekosistem hanya membaca output ekosistem).
+- ItemList `/destinations` (E15) belum tayang sampai web membaca graph ekosistem: `builders.ts:469` membuat `#destination-list` sendiri dan `schema.ts:112` hanya menyalin lapisan halaman.
+- `jvto-web/scripts/travel-guide-routes.test.ts:33-34` (`GUIDES.length === 11`) dan `publicRouteContract.ts:230-231` gagal terhadap indeks baru sampai W01.
 - Dua panduan yang dihapus mengembalikan 404 sampai W02 tayang (redirect ada di web). Jalankan W segera setelah E hijau.
 - `verify-live-parity` mungkin menandai teks baru yang belum dirender web (strip, kapsul, H1 hub). Bila gagal: cek urutan deploy, bukan konten.
 - Web `scripts/image-rights.test.ts:111` gagal sampai T37-W.

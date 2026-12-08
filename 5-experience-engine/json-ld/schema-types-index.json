@@ -1,6 +1,6 @@
 {
   "dataStatus": "extracted",
-  "pageCount": 61,
+  "pageCount": 59,
   "knownOmissions": {
     "AggregateRating": "REMOVED 2026-11-26 (decision org-rating-removed). AggregateRating is NOT emitted on Organization / LocalBusiness / TravelAgency nodes: Google review-snippet policy treats it as self-serving and forbids ratings aggregated from other websites. The Google Maps figure is shown as visible text only. Per-tour AggregateRating on TouristTrip/Product nodes is emitted only from that tour's own reviews and omitted when there are none; review-detail pages keep their own Review nodes.",
     "Review": "REVERSED 2026-08-22 (was: intentionally absent). Review nodes are emitted as one top-level Review per review-detail graph (why-jvto__reviews__<id>.schema-output.json) and on tour PDP graphs by scripts/generate-review-schema.mjs; since 2026-09-27 the hub why-jvto__reviews.schema-output.json lists the detail pages in one ItemList instead of repeating the Reviews, sourced from 1-knowledge-and-evidence-core/credentials-and-public-evidence/reviews.json.",
