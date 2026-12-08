@@ -10,7 +10,7 @@
 const SITE = "https://javavolcano-touroperator.com";
 export const IMAGE_RIGHTS = Object.freeze({
   licensePath: "/policy/image-license",
-  acquireLicensePath: "/contact",
+  acquireLicensePath: "/policy/image-license",
   copyrightHolder: "PT Java Volcano Rendezvous",
   creditText: "Java Volcano Tour Operator",
 });
