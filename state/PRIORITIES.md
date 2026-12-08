@@ -130,7 +130,7 @@ dan di `/api/file` produksi; klaim inventaris riset "feed 0 rating" salah.
 | Usulan | Sumber usulan | Ditutup oleh |
 |---|---|---|
 | noindex `/why-jvto/reviews/[id]` | Drive "02" WS1, "Audit Struktur Konten" | `review-permalinks-stay-indexed` (2026-11-20) |
-| 301 rijik → weather-and-closures, police-escort → safety-on-tours | "02" WS3, Audit | `ia-audit-travel-guide-keeps-eleven-guides` (2026-11-20): kesebelas panduan tetap. **Catatan 2026-11-26:** "no new 301s" dicabut untuk duplikat jawaban (`consolidation-301-allowed`); panduan berbeda niat tetap tidak di-301 |
+| 301 rijik → weather-and-closures, police-escort → safety-on-tours | "02" WS3, Audit | **DIBALIK 2026-12-08** (paket audit, pilihan pemilik B, `audit-pack-2026-12-08-owner-choices`): kedua panduan digabung ke rumahnya dan di-301 (`state/redirects-2026-12-08.json`); panduan kini hub + 9. Sebelumnya ditutup oleh `ia-audit-travel-guide-keeps-eleven-guides` (2026-11-20, kini superseded) |
 | Pindahkan/hapus Six Questions dari /policy | Audit, "02" WS2/WS4 | `six-questions-block-stays-on-its-pages` |
 | SSOT `ssot-entities-and-rules.json` di repo Next.js | "02" Guardrail 5 | `web-renders-never-authors` |
 | FAQPage sebagai `requiredTypes` / pengejar rich result | "02" WS5, EEAT Drive | Fitur dihentikan Google 2026-05-07; FAQPage hanya paritas |
