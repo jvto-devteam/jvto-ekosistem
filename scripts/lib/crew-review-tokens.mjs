@@ -3,9 +3,9 @@
  * and Trustpilot", which went stale on every review sync and contradicted the
  * live review list on the same page (9 of 11 profiles). The source now carries
  * {CREW_REVIEW_COUNT} and {CREW_REVIEW_PLATFORMS}; both are derived here from the
- * same corpus and filter that emit the Review nodes on the Person
- * (build-person.mjs crewReviewNodes), so the sentence and the graph cannot
- * disagree.
+ * reviews corpus, and build-person.mjs reads crewReviewCount for the Person's
+ * interactionStatistic, so the sentence and the graph cannot disagree. (The
+ * per-person Review nodes this once mirrored were removed 2026-12-08, T35.)
  */
 
 function namingReviews(code, reviews) {

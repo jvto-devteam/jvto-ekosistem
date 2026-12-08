@@ -6,7 +6,7 @@ import { crewPersonSummary, loadCrewSocialLinks } from "./lib/build-crew-graph.m
 import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
 import { resolveCrewOperations } from "./lib/build-crew-operations.mjs";
 import { buildContactPoint, buildHomeOrganizationExtras, buildHomeWebPageExtras, buildProofLibrary, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
-import { buildPersonNode, crewReviewNodes } from "./lib/build-person.mjs";
+import { buildPersonNode } from "./lib/build-person.mjs";
 import { emitEntity, entityReference, loadExternalEntities, resolveEntity } from "./lib/external-entities.mjs";
 import { buildVerifyPageEvidence, loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
 import { buildGuideWebPageExtras } from "./lib/build-guide-schema.mjs";
@@ -459,8 +459,6 @@ async function buildSchemaOutput(source) {
     );
     if (personNode) {
       nodes.push(personNode);
-      // The guests' reviews of this person: Review nodes that name the Person they are about.
-      nodes.push(...crewReviewNodes(record.code, publishedReviews, "https://javavolcano-touroperator.com", personNode["@id"]));
       // ProfilePage must say whose profile it is; without mainEntity the Person
       // sat in the graph unattached to the page that exists to describe them.
       const profilePage = nodes.find((n) => n["@id"] === `${pageUrl}#webpage`);

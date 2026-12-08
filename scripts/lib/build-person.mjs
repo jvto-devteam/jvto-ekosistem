@@ -1,6 +1,6 @@
 import { ORG_ID } from "./build-organization.mjs";
 import { emitEntity } from "./external-entities.mjs";
-import { reviewArchiveUrl } from "./review-archive.mjs";
+import { crewReviewCount } from "./crew-review-tokens.mjs";
 import { withImageRights } from "./image-rights.mjs";
 
 const ORIGIN = "https://javavolcano-touroperator.com";
@@ -122,48 +122,6 @@ function subjectToSchema(subject) {
   };
 }
 
-/**
- * Guest reviews that name this person, as top-level Review nodes whose itemReviewed is the Person (schema.org has no
- * Person.review; the reviewed thing is named by the Review, which is how the review pages already state it).
- *
- * The crew pages render these quotes for readers, but the graph carried only
- * the Person — so the most-praised asset on the site was invisible to anything
- * reading structured data. jvto-web tried attaching them to a runtime
- * ProfilePage, which was correctly dropped: this file already emits a
- * ProfilePage on #webpage, and a second one is a duplicate singleton. They
- * belong on the Person node instead, which is the thing being reviewed.
- */
-export function crewReviewNodes(code, reviews, baseUrl, itemReviewedId = null) {
-  // The guest photo a review carries, stated as the review's image with the label the review page shows.
-  const photoOf = (r) => {
-    const photo = Array.isArray(r.photos?.items) ? r.photos.items.find((p) => p?.thumbnailUrl) : null;
-    return photo
-      ? { "@type": "ImageObject", contentUrl: photo.thumbnailUrl, ...(photo.thumbnailLabel ? { caption: photo.thumbnailLabel } : {}) }
-      : null;
-  };
-  if (!code || !Array.isArray(reviews)) return [];
-  return reviews
-    .filter((r) => Array.isArray(r.crewCodes) && r.crewCodes.includes(code))
-    .filter((r) => typeof r.review === "string" && r.review.trim())
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .map((r) => ({
-      "@type": "Review",
-      "@id": `${baseUrl}/why-jvto/reviews/${r.id}#crew-${code}`,
-      url: reviewArchiveUrl(r.id, baseUrl),
-      ...(itemReviewedId ? { itemReviewed: { "@id": itemReviewedId } } : {}),
-      author: { "@type": "Person", name: r.customerName },
-      datePublished: String(r.date).slice(0, 10),
-      reviewBody: r.review,
-      ...(photoOf(r) ? { image: photoOf(r) } : {}),
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: Number(r.star ?? 5),
-        bestRating: 5,
-        worstRating: 1,
-      },
-    }));
-}
-
 const ROLE_TITLES = { guide: "Tour Guide", driver: "Tour Driver" };
 
 /** people.json stores the bare role ("guide"); schema.org wants a title. */
@@ -194,7 +152,10 @@ export function buildPersonNode(record, pageUrl, registry, route, reviews, { led
       ? record.specialties.filter(Boolean)
       : [];
 
-  const reviewNodes = crewReviewNodes(record.code, reviews, ORIGIN);
+  // How many guest reviews name this person: the same count the page's "Named in N reviews" sentence states.
+  // No Review nodes: since 2026-12-08 (audit pack T35) no Review's itemReviewed is a Person; the reviews
+  // themselves are about the package (archive and PDP graphs) and their text stays on this page.
+  const namingReviewCount = crewReviewCount(record.code, reviews);
   // A crew member is a member of the association that issued their KTA: the same entity the credential
   // names, stated as a relation and not only inside the credential.
   const membership = record.kta?.id ? emitEntity(registry, record.kta.issuer || "HPWKI", route) : null;
@@ -219,13 +180,13 @@ export function buildPersonNode(record, pageUrl, registry, route, reviews, { led
     ...(knowsAbout.length ? { knowsAbout } : {}),
     ...(membership ? { memberOf: membership } : {}),
     ...(credentials.length ? { hasCredential: credentials } : {}),
-    ...(reviewNodes.length
+    ...(namingReviewCount
       ? {
-          // The same count as the Review nodes: a number, not a rating (no per-person aggregateRating).
+          // A number, not a rating (no per-person aggregateRating).
           interactionStatistic: {
             "@type": "InteractionCounter",
             interactionType: "https://schema.org/ReviewAction",
-            userInteractionCount: reviewNodes.length,
+            userInteractionCount: namingReviewCount,
           },
         }
       : {}),
