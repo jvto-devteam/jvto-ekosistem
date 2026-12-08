@@ -588,7 +588,7 @@
     },
     {
       "id": "policy-hub-precedence-shown-twice-until-gate-changes",
-      "superseded_by": "audit-pack-2026-12-08-owner-choices (E03, 2026-12-08): the /policy hub body_md keeps only its intro; the precedence list, the four policy cards and the issuer/channels lines now live once, in pageContent. The web deploy gate audit-ecosystem-visible-content checks body_md text (the intro is still rendered as officialBody), so it is not affected; to be proven with the local web render in PR-W.",
+      "superseded_by": "audit-pack-2026-12-08-owner-choices (E03, 2026-12-08): the /policy hub body_md keeps only its intro; the precedence list, the four policy cards and the issuer/channels lines now live once, in pageContent. The web deploy gate audit-ecosystem-visible-content checks body_md text (the intro is still rendered as officialBody), so it is not affected. Proven 2026-12-08 on a local build of PR-W (jvto-web#257) with the PR-E sources: audit:ecosystem-visible-content passed; /policy shows \"Document Precedence\" once; /travel-guide carries one line pointing to the /policy order and no list of its own.",
       "date": "2026-11-20",
       "decision": "The Document Precedence list on /policy stays visible in both places (official body text and the page-content block) for now. Neither side is removed until the jvto-web deploy gate that requires every /policy body_md to be visible is changed first.",
       "why": "Measured 2026-11-20: the heading appears twice in the visible text of /policy; the source holds it in payload.body_md and payload.pageContent.precedence, both with the same 5 tiers. jvto-web deploy.yml runs audit:ecosystem-visible-content after build, so dropping one side turns the deploy red.",
@@ -840,6 +840,48 @@
     }
   ],
   "backlog": [
+    {
+      "id": "trust-matrix-gap-booking-payment-cancellation-Q1",
+      "title": "Trust question Q1 unanswered on /policy/booking-payment-cancellation",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 audit (before merge): owner choice C took the traveler-questions panel off /policy/booking-payment-cancellation; scripts/lib/claim-coverage.mjs now credits the panel only on governance.json travelerQuestionsRoutes, so this cell has no claim on the page. state/qa/core-trust-matrix.md 83/90. Close by a claim on the page (content request) or by returning the panel; claim-coverage.test.mjs KNOWN_UNANSWERED may only shrink."
+    },
+    {
+      "id": "trust-matrix-gap-booking-payment-cancellation-Q2",
+      "title": "Trust question Q2 unanswered on /policy/booking-payment-cancellation",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 audit (before merge): owner choice C took the traveler-questions panel off /policy/booking-payment-cancellation; scripts/lib/claim-coverage.mjs now credits the panel only on governance.json travelerQuestionsRoutes, so this cell has no claim on the page. state/qa/core-trust-matrix.md 83/90. Close by a claim on the page (content request) or by returning the panel; claim-coverage.test.mjs KNOWN_UNANSWERED may only shrink."
+    },
+    {
+      "id": "trust-matrix-gap-booking-payment-cancellation-Q5",
+      "title": "Trust question Q5 unanswered on /policy/booking-payment-cancellation",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 audit (before merge): owner choice C took the traveler-questions panel off /policy/booking-payment-cancellation; scripts/lib/claim-coverage.mjs now credits the panel only on governance.json travelerQuestionsRoutes, so this cell has no claim on the page. state/qa/core-trust-matrix.md 83/90. Close by a claim on the page (content request) or by returning the panel; claim-coverage.test.mjs KNOWN_UNANSWERED may only shrink."
+    },
+    {
+      "id": "trust-matrix-gap-inclusions-exclusions-Q1",
+      "title": "Trust question Q1 unanswered on /policy/inclusions-exclusions",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 audit (before merge): owner choice C took the traveler-questions panel off /policy/inclusions-exclusions; scripts/lib/claim-coverage.mjs now credits the panel only on governance.json travelerQuestionsRoutes, so this cell has no claim on the page. state/qa/core-trust-matrix.md 83/90. Close by a claim on the page (content request) or by returning the panel; claim-coverage.test.mjs KNOWN_UNANSWERED may only shrink."
+    },
+    {
+      "id": "trust-matrix-gap-inclusions-exclusions-Q2",
+      "title": "Trust question Q2 unanswered on /policy/inclusions-exclusions",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 audit (before merge): owner choice C took the traveler-questions panel off /policy/inclusions-exclusions; scripts/lib/claim-coverage.mjs now credits the panel only on governance.json travelerQuestionsRoutes, so this cell has no claim on the page. state/qa/core-trust-matrix.md 83/90. Close by a claim on the page (content request) or by returning the panel; claim-coverage.test.mjs KNOWN_UNANSWERED may only shrink."
+    },
+    {
+      "id": "trust-matrix-gap-inclusions-exclusions-Q4",
+      "title": "Trust question Q4 unanswered on /policy/inclusions-exclusions",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 audit (before merge): owner choice C took the traveler-questions panel off /policy/inclusions-exclusions; scripts/lib/claim-coverage.mjs now credits the panel only on governance.json travelerQuestionsRoutes, so this cell has no claim on the page. state/qa/core-trust-matrix.md 83/90. Close by a claim on the page (content request) or by returning the panel; claim-coverage.test.mjs KNOWN_UNANSWERED may only shrink."
+    },
+    {
+      "id": "trust-matrix-gap-inclusions-exclusions-Q6",
+      "title": "Trust question Q6 unanswered on /policy/inclusions-exclusions",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 audit (before merge): owner choice C took the traveler-questions panel off /policy/inclusions-exclusions; scripts/lib/claim-coverage.mjs now credits the panel only on governance.json travelerQuestionsRoutes, so this cell has no claim on the page. state/qa/core-trust-matrix.md 83/90. Close by a claim on the page (content request) or by returning the panel; claim-coverage.test.mjs KNOWN_UNANSWERED may only shrink."
+    },
     {
       "id": "verify-registry-gap-press-wiki-records",
       "title": "Publisher and date for press records sourced from wiki notes",
