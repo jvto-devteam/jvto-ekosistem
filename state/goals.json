@@ -226,6 +226,14 @@
   ],
   "decisions": [
     {
+      "id": "english-only-no-id-locale",
+      "date": "2026-12-08",
+      "decision": "The site is English only. The 8 Indonesian /id/ pages are removed and every /id/* address 301s to its English page; ekosistem drops the i18n.id overlays (5 destination pillars, /travel-guide/ijen-health-screening, the two tour hubs) and the i18n tooling. Supersedes id-locale-restored (2026-12-03).",
+      "why": "Owner 2026-12-08: the default language is English; if two languages cannot work cleanly, English only. The /id/ pages had no link back to English and Google Indonesia served them in place of the English pages. Buyers are foreign travellers.",
+      "evidence": "Live 2026-12-08: hreflang=id on /destinations/ijen-crater pointing at /id/destinations/ijen-crater (200); no English link found on the /id/ page.",
+      "undo": "Revert this commit in jvto-ekosistem and the paired jvto-web commit (same pattern as the 2026-12-03 restore)."
+    },
+    {
       "id": "audit-pack-2026-12-08-owner-choices",
       "date": "2026-12-08",
       "decision": "Content audit pack 2026-12-08 (state/audit-pack-2026-12-08/) is executed as written. A: review consolidation stays (permalinks stay 308 to the archive); review cards link to their tour page with packageName as anchor. B: /travel-guide/rijik-monthly-closure is merged into /travel-guide/weather-and-closures#rijik-monthly-closure and /travel-guide/police-escort-for-groups into /travel-guide/safety-on-tours#police-escort-for-groups, both 301 (CMS routes 55 -> 53, route index 341 -> 339). C: the Six Questions block is removed from /policy/booking-payment-cancellation, /policy/inclusions-exclusions and /why-jvto/the-jvto-difference; the KTA (OPS-CREW) card is removed from /policy/inclusions-exclusions. E: the /travel-guide title drops \"Rulebook\". F: on the destination pillars, cross-page duplication is cut; the 22 answer blocks and their ids stay. D (/id/) and G (Organization rating) are NOT changed. Data conflicts are decided by the agent in this order: owner decision, primary document/registry, majority of independent sources, topic home; the losing text is deleted in the same commit. Already decided: Ijen crater-rim temperature on packing-and-fitness becomes 5-10 C before dawn (5-8 C in July-August); the /policy hub version stat names exactly the documents that are v5; the booking policy carries \"Last reviewed 2026-08-11\" and no version number.",

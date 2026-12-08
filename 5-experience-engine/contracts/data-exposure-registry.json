@@ -772,10 +772,6 @@
           "status": "shown",
           "proof": "web:page.tsx+DestinationsHub.tsx; eko:render-llms-txt.mjs"
         },
-        "i18n": {
-          "status": "shown",
-          "proof": "web: /id/destinations/[slug] for the id-locale-now decision reads i18n.id (name, answerFirst, meta_title_override, meta_description_override, answerBlocks with the English ids and claimRefs, health_certificate_coordination on Ijen) for the five destination overlays (Ijen, Bromo, Tumpak Sewu, Madakaripura, Papuma). The same i18n.id convention also covers the ijen-health-screening guide and the 2 tour hubs (from-bali, from-surabaya), which render-web-content-sources.mjs passes through as page.i18n.id for /id/travel-guide and /id/tours (Wave 4, 2026-11-30)"
-        },
         "id": {
           "status": "internal",
           "reason": "process"
