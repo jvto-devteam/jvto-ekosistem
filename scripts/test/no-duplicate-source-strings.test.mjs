@@ -21,7 +21,8 @@ const walk = (dir) => {
   }
 };
 walk(path.join(root, "1-knowledge-and-evidence-core"));
-assert.ok(files.length >= 50, `expected the CMS sources, found ${files.length}: the guard would pass vacuously`);
+// 49 since 2026-12-08: two travel guides were merged (audit-pack-2026-12-08-owner-choices).
+assert.ok(files.length >= 49, `expected the CMS sources, found ${files.length}: the guard would pass vacuously`);
 
 const problems = [];
 for (const file of files) {

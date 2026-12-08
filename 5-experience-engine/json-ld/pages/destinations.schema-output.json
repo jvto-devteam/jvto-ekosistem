@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-12-07T18:10:36.000Z",
+  "generated_at": "2026-12-08T12:00:00.000Z",
   "route": "/destinations",
   "domain": "destinations",
   "slug": "index",
@@ -303,6 +303,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "HPWKI (Ijen Special-Interest Tourism Association) — Supervisory Board member, held by founder Agung Sambuko",
             "credentialCategory": "Himpunan Pelaku Wisata Khusus Ijen — Ijen special-tourism association, supervised by BBKSDA Jawa Timur",
+            "datePublished": "2024-01-27",
             "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
@@ -462,6 +463,11 @@
                 "https://www.wikidata.org/wiki/Q3270919"
               ]
             },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "Traffic-escort",
+              "value": "Sprin/70/II/HUK.6.6./2024"
+            },
             "isBasedOn": {
               "@type": "DigitalDocument",
               "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
@@ -490,7 +496,78 @@
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "lastReviewed": "2026-08-06"
+        "lastReviewed": "2026-12-08",
+        "mainEntity": {
+          "@id": "https://javavolcano-touroperator.com/destinations#destination-index"
+        }
+      },
+      {
+        "@id": "https://javavolcano-touroperator.com/destinations#destination-index",
+        "@type": "ItemList",
+        "name": "East Java Volcanoes & Waterfalls: 5 Sites on One Private Circuit",
+        "numberOfItems": 5,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://javavolcano-touroperator.com/destinations/ijen-crater",
+            "name": "Ijen Crater",
+            "item": {
+              "@type": "TouristAttraction",
+              "@id": "https://javavolcano-touroperator.com/destinations/ijen-crater#attraction",
+              "name": "Ijen Crater",
+              "url": "https://javavolcano-touroperator.com/destinations/ijen-crater"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://javavolcano-touroperator.com/destinations/mount-bromo",
+            "name": "Mount Bromo",
+            "item": {
+              "@type": "TouristAttraction",
+              "@id": "https://javavolcano-touroperator.com/destinations/mount-bromo#attraction",
+              "name": "Mount Bromo",
+              "url": "https://javavolcano-touroperator.com/destinations/mount-bromo"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://javavolcano-touroperator.com/destinations/tumpak-sewu-waterfall",
+            "name": "Tumpak Sewu Waterfall",
+            "item": {
+              "@type": "TouristAttraction",
+              "@id": "https://javavolcano-touroperator.com/destinations/tumpak-sewu-waterfall#attraction",
+              "name": "Tumpak Sewu Waterfall",
+              "url": "https://javavolcano-touroperator.com/destinations/tumpak-sewu-waterfall"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall",
+            "name": "Madakaripura Waterfall",
+            "item": {
+              "@type": "TouristAttraction",
+              "@id": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall#attraction",
+              "name": "Madakaripura Waterfall",
+              "url": "https://javavolcano-touroperator.com/destinations/madakaripura-waterfall"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://javavolcano-touroperator.com/destinations/papuma-beach",
+            "name": "Papuma Beach",
+            "item": {
+              "@type": "TouristAttraction",
+              "@id": "https://javavolcano-touroperator.com/destinations/papuma-beach#attraction",
+              "name": "Papuma Beach",
+              "url": "https://javavolcano-touroperator.com/destinations/papuma-beach"
+            }
+          }
+        ]
       },
       {
         "@id": "https://javavolcano-touroperator.com/destinations#faq",

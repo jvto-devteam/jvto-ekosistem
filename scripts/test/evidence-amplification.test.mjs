@@ -21,7 +21,8 @@ for (const claim of claims) {
 
 assert.equal(baseline.productCount, 17);
 // 51 -> 49 on 2026-11-26: two Ijen blog posts consolidated into their homes (decision consolidation-301-allowed).
-assert.equal(baseline.sourcePageCount, 49, "baseline must report the measured source count, not the stale blueprint count");
+// 49 -> 48 on 2026-12-08, measured after the two travel-guide merges (decision audit-pack-2026-12-08-owner-choices).
+assert.equal(baseline.sourcePageCount, 48, "baseline must report the measured source count, not the stale blueprint count");
 assert.equal(baseline.sop.status, "owner_confirmed_physician_validated");
 assert.equal(external.criticalFacts.legalEntity, "PT Java Volcano Rendezvous");
 assert.ok(external.prohibited.includes("incorporated in 2016"));

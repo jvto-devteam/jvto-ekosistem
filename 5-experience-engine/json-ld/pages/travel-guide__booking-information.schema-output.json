@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-12-07T18:10:36.000Z",
+  "generated_at": "2026-12-08T12:00:00.000Z",
   "route": "/travel-guide/booking-information",
   "domain": "travel-guide",
   "slug": "booking-information",
@@ -303,6 +303,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "HPWKI (Ijen Special-Interest Tourism Association) — Supervisory Board member, held by founder Agung Sambuko",
             "credentialCategory": "Himpunan Pelaku Wisata Khusus Ijen — Ijen special-tourism association, supervised by BBKSDA Jawa Timur",
+            "datePublished": "2024-01-27",
             "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
@@ -462,6 +463,11 @@
                 "https://www.wikidata.org/wiki/Q3270919"
               ]
             },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "Traffic-escort",
+              "value": "Sprin/70/II/HUK.6.6./2024"
+            },
             "isBasedOn": {
               "@type": "DigitalDocument",
               "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
@@ -490,7 +496,7 @@
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "lastReviewed": "2026-08-06",
+        "lastReviewed": "2026-12-08",
         "author": {
           "@id": "https://javavolcano-touroperator.com/#agung-sambuko"
         },
@@ -596,30 +602,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "By card: no later than 5 days before Day 1. By bank transfer/Wise: no later than 3 days before Day 1. Cash (IDR) is only if approved in writing and settled at the JVTO office before departure."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens if I cancel 48 hours or more before Day 1?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Guest-initiated cancellations at ≥48 hours convert 100% of payments received into JVTO Package Credit (not cash refund)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens if I cancel less than 48 hours before Day 1 or no-show?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Late cancellations and no-shows forfeit the booking; no Package Credit is created."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where do I find the binding rules?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use /policy/booking-payment-cancellation and your Official E-Voucher / Invoice (PDF). If anything differs, the voucher/policies take precedence."
             }
           }
         ]

@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-12-07T18:10:36.000Z",
+  "generated_at": "2026-12-08T12:00:00.000Z",
   "route": "/travel-guide/safety-on-tours",
   "domain": "travel-guide",
   "slug": "safety-on-tours",
@@ -303,6 +303,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "HPWKI (Ijen Special-Interest Tourism Association) — Supervisory Board member, held by founder Agung Sambuko",
             "credentialCategory": "Himpunan Pelaku Wisata Khusus Ijen — Ijen special-tourism association, supervised by BBKSDA Jawa Timur",
+            "datePublished": "2024-01-27",
             "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
@@ -462,6 +463,11 @@
                 "https://www.wikidata.org/wiki/Q3270919"
               ]
             },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "Traffic-escort",
+              "value": "Sprin/70/II/HUK.6.6./2024"
+            },
             "isBasedOn": {
               "@type": "DigitalDocument",
               "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
@@ -490,7 +496,7 @@
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "lastReviewed": "2026-08-04",
+        "lastReviewed": "2026-12-08",
         "author": {
           "@id": "https://javavolcano-touroperator.com/#agung-sambuko"
         },
@@ -544,6 +550,28 @@
               "sameAs": [
                 "https://www.wikidata.org/wiki/Q12507528",
                 "https://ahu.go.id"
+              ]
+            }
+          },
+          {
+            "@type": "DigitalDocument",
+            "@id": "https://javavolcano-touroperator.com/#document-sprin-wal-travel-2024-02-12",
+            "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
+            "encodingFormat": "application/pdf",
+            "name": "Police travel order (SPRIN WAL-TRAVEL), 12 Feb 2024 official PDF.",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SHA-256",
+              "value": "179b061eae558943fdccc51d2ea3c8233a704b61f03ca3d212433f3e8d6f3bd3"
+            },
+            "dateModified": "2026-12-07",
+            "publisher": {
+              "@id": "https://javavolcano-touroperator.com/entity/#org-polri",
+              "@type": "GovernmentOrganization",
+              "name": "Indonesian National Police (POLRI)",
+              "sameAs": [
+                "https://polri.go.id",
+                "https://www.wikidata.org/wiki/Q3270919"
               ]
             }
           }

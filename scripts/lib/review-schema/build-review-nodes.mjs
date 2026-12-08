@@ -40,11 +40,13 @@ function sanitizeStar(star) {
  * so it is used as-is rather than re-matching prose here.
  *
  * Rules, applied per review:
- *   - exactly ONE published-roster code named  → that crew member's Person @id,
- *     `${baseUrl}/why-jvto/our-team/${code}#person` (the profile page's own Person node);
+ *   - exactly ONE published-roster code named → the package the review was left for
+ *     (its #tour stub) when the record names one, otherwise null: the caller emits NO
+ *     Review node and the review text stays on the page. A guest reviews a tour, not a
+ *     person; until 2026-12-08 this returned the crew member's Person @id, which made
+ *     every such review a review of a Person (audit pack T35, owner default Q3);
  *   - none named, only people outside the published roster, or MORE THAN ONE roster
- *     name (guide + driver praised together — `itemReviewed` is single-valued and
- *     picking one would misattribute the other) → the Organization, as before.
+ *     name → the package when named, else the Organization, as before.
  *
  * `crewRoster` is the set of published crew codes (people.json → crew.roster,
  * minus public:false / rendered:false). Omitted or empty → every review keeps the
@@ -58,10 +60,12 @@ export function resolveItemReviewed(review, { baseUrl = BASE_URL, crewRoster } =
       (Array.isArray(review?.crewCodes) ? review.crewCodes : []).filter((code) => roster.has(code)),
     ),
   ];
-  if (named.length === 1) return { "@id": `${baseUrl}/why-jvto/our-team/${named[0]}#person` };
   // A review that names the route it was left for is about that tour (owner decision 2026-10-22); a general one is about JVTO.
   const tripId = reviewTripId(review, baseUrl);
-  return tripId ? { "@id": tripId } : { "@id": ORG_ID };
+  if (tripId) return { "@id": tripId };
+  // Praise for one named crew member with no package: no Review node at all (T35), never a Review of a Person.
+  if (named.length === 1) return null;
+  return { "@id": ORG_ID };
 }
 
 /** The @id of the package a review was left for (its page's #tour node), or null when it names no package. */
@@ -74,7 +78,7 @@ export function reviewTripId(review, baseUrl = BASE_URL) {
 export function buildReviewTripStub(review, baseUrl = BASE_URL) {
   const tripId = reviewTripId(review, baseUrl);
   if (!tripId || !review.packageName) return null;
-  return { "@id": tripId, "@type": ["TouristTrip", "Product"], name: review.packageName, url: tripId.slice(0, -"#tour".length) };
+  return { "@id": tripId, "@type": "TouristTrip", name: review.packageName, url: tripId.slice(0, -"#tour".length) };
 }
 
 export function isHubEligible(review) {
@@ -264,7 +268,8 @@ function publicReviewUrl(review) {
  * now the page's own node and jvto-web points WebPage.mainEntity at it. Its @id is
  * page-scoped (`<detailUrl>#review`); the hub no longer carries a copy to agree with.
  *
- * itemReviewed: see resolveItemReviewed (the one crew member the review names, else
+ * Returns null when resolveItemReviewed does (one crew member named, no package): that
+ * review gets no Review node. itemReviewed: see resolveItemReviewed (the package, else
  * ORG_ID — safe because the caller puts the Organization reference in the same
  * file's @graph). publisher: the actual review platform, never JVTO. reviewBody is
  * omitted (not "") when the record has no text. Called for every record in
@@ -273,7 +278,7 @@ function publicReviewUrl(review) {
 export function buildReviewDetailReviewNode(review, { baseUrl = BASE_URL, crewRoster } = {}) {
   const detailUrl = `${baseUrl}${HUB_ROUTE}/${review.id}`;
   const reviewed = resolveItemReviewed(review, { baseUrl, crewRoster });
-  const tripId = reviewTripId(review, baseUrl);
+  if (!reviewed) return null;
   return {
     "@type": "Review",
     // @id keeps the permalink (a stable identifier other graphs reference); url is where the review is read now.
@@ -289,8 +294,6 @@ export function buildReviewDetailReviewNode(review, { baseUrl = BASE_URL, crewRo
     ...(review.review ? { reviewBody: review.review } : {}),
     datePublished: review.date,
     itemReviewed: reviewed,
-    // A review that names a guide is about the guide; if it also names the tour, the tour is what it is about too.
-    ...(tripId && reviewed["@id"] !== tripId && buildReviewTripStub(review, baseUrl) ? { about: { "@id": tripId } } : {}),
     publisher: platformPublisherNodeFull(review.platform, detailUrl),
   };
 }

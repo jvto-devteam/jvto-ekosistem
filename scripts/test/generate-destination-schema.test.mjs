@@ -133,7 +133,7 @@ for (const slug of slugs) {
   assert.equal(nodes[0].contentUrl, `${SITE}/images/destinations/x.webp`);
   assert.equal(nodes[0].creditText, "Photo: Gufron, JVTO guide");
   assert.equal(nodes[0].license, `${SITE}/policy/image-license`, "the licence page is stated");
-  assert.equal(nodes[0].acquireLicensePage, `${SITE}/contact`);
+  assert.equal(nodes[0].acquireLicensePage, `${SITE}/policy/image-license`, "T37 (2026-12-08): the licence page is also where a licence is acquired");
   for (const slug of ["ijen-crater", "mount-bromo", "tumpak-sewu-waterfall", "papuma-beach", "madakaripura-waterfall"]) {
     const dest = JSON.parse(readFileSync(path.join(ROOT, `${DK}/${slug}.content.json`), "utf8"));
     const roster = new Set(JSON.parse(readFileSync(path.join(ROOT, "1-knowledge-and-evidence-core/people-and-crew/people.json"), "utf8")).crew.roster.map((c) => c.code));

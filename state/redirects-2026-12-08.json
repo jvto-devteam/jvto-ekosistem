@@ -1,0 +1,14 @@
+[
+  {
+    "from": "/travel-guide/rijik-monthly-closure",
+    "to": "/travel-guide/weather-and-closures#rijik-monthly-closure",
+    "status": 301,
+    "reason": "Audit pack 2026-12-08, owner choice B (supersedes ia-audit-travel-guide-keeps-eleven-guides): the Rijik monthly closure is one closure among the others whose home is weather-and-closures. Its unique content (the monthly closure rule, how JVTO reroutes, the source) moved into the weather-and-closures section id rijik-monthly-closure before the source was deleted (commit E05, T07)."
+  },
+  {
+    "from": "/travel-guide/police-escort-for-groups",
+    "to": "/travel-guide/safety-on-tours#police-escort-for-groups",
+    "status": 301,
+    "reason": "Audit pack 2026-12-08, owner choice B: the group police escort is one safety measure whose home is safety-on-tours. Its unique content moved into the safety-on-tours section id police-escort-for-groups before the source was deleted (commit E06, T08). The redirect itself is served by jvto-web next.config (PR-W, WS-9)."
+  }
+]

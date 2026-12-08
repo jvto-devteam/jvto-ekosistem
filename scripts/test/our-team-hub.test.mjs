@@ -72,7 +72,10 @@ const linksFor = (code) => {
     const counted = reviews.filter((r) => Array.isArray(r.crewCodes) && r.crewCodes.includes(m.code) && typeof r.review === "string" && r.review.trim()).length;
     const aboutPerson = graph.filter((n) => n["@type"] === "Review" && n.itemReviewed?.["@id"] === person["@id"]);
     assert.equal(person.review, undefined, `${m.code}: Person has no review property (schema.org)`);
-    assert.equal(aboutPerson.length, counted, `${m.code}: Review nodes = reviews with text that name them`);
+    // T35 (2026-12-08): no Review is about a Person; the count lives only in interactionStatistic.
+    assert.equal(aboutPerson.length, 0, `${m.code}: no Review node names the Person`);
+    assert.equal(graph.filter((n) => n["@type"] === "Review").length, 0, `${m.code}: no Review nodes on a crew profile`);
+    assert.ok(counted > 0, `${m.code}: sanity, reviews name this crew member`);
     assert.equal(person.interactionStatistic?.userInteractionCount, counted, `${m.code}: interactionStatistic is the same count`);
     assert.equal(person.aggregateRating, undefined, "no per-person aggregateRating (decision reviewCorrelation.note)");
   }

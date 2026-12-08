@@ -14,8 +14,7 @@ const SITE = "https://javavolcano-touroperator.com";
 const EXPECTED = {
   "/travel-guide/ijen-health-screening": ["sip-dr-ahmad-irwandanu-2026", "bbksda-surat-edaran-se-1658-ksa-9-2024", "print-surat-sehat"],
   "/blog/why-not-unlicensed-ijen-operator": ["nib-1102230032918", "tdup-1102230032918", "hpwki-approval", "ahu-ptjvr-2023"],
-  "/travel-guide/police-escort-for-groups": ["sprin-polpar", "sprin-wal-travel-2024-02-12"],
-  "/travel-guide/safety-on-tours": ["sprin-polpar", "hpwki-approval"],
+  "/travel-guide/safety-on-tours": ["sprin-polpar", "hpwki-approval", "sprin-wal-travel-2024-02-12"],
   "/why-jvto/the-jvto-difference": ["sip-dr-ahmad-irwandanu-2026", "sprin-polpar", "hpwki-approval"],
   "/verify-jvto/legal": ["ahu-ptjvr-2023", "npwp-ptjvr"],
   "/markets/malaysia": ["nib-1102230032918", "tdup-1102230032918"],
@@ -23,7 +22,6 @@ const EXPECTED = {
   "/isic/student-package": ["nib-1102230032918", "tdup-1102230032918"],
   "/contact": ["nib-1102230032918", "tdup-1102230032918", "ahu-ptjvr-2023"],
   "/blog": ["nib-1102230032918", "tdup-1102230032918"],
-  "/travel-guide/rijik-monthly-closure": ["bbksda-surat-edaran-se-1658-ksa-9-2024"],
   "/travel-guide/weather-and-closures": ["bbksda-surat-edaran-se-1658-ksa-9-2024"],
   "/travel-guide/mount-bromo-logistics": ["nib-1102230032918", "tdup-1102230032918"],
   "/travel-guide/tumpak-sewu-logistics": ["nib-1102230032918", "tdup-1102230032918"],

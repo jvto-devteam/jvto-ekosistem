@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-12-07T18:10:36.000Z",
+  "generated_at": "2026-12-08T12:00:00.000Z",
   "route": "/travel-guide/weather-and-closures",
   "domain": "travel-guide",
   "slug": "weather-and-closures",
@@ -303,6 +303,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "HPWKI (Ijen Special-Interest Tourism Association) — Supervisory Board member, held by founder Agung Sambuko",
             "credentialCategory": "Himpunan Pelaku Wisata Khusus Ijen — Ijen special-tourism association, supervised by BBKSDA Jawa Timur",
+            "datePublished": "2024-01-27",
             "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
@@ -462,6 +463,11 @@
                 "https://www.wikidata.org/wiki/Q3270919"
               ]
             },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "Traffic-escort",
+              "value": "Sprin/70/II/HUK.6.6./2024"
+            },
             "isBasedOn": {
               "@type": "DigitalDocument",
               "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
@@ -490,7 +496,7 @@
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "lastReviewed": "2026-08-04",
+        "lastReviewed": "2026-12-08",
         "author": {
           "@id": "https://javavolcano-touroperator.com/#agung-sambuko"
         },
@@ -552,6 +558,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Operations depend on safety and local conditions. If conditions are unsafe, the plan may be adjusted or stopped."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Kawah Ijen close on the first Friday of every month?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Since March 2019, TWA Ijen (the Ijen Nature Tourism Park) has closed to all visitors on the first Friday of every month for \"Rijik\" — a scheduled ecosystem-cleaning day. Park staff and volunteers descend into the crater area to remove trash left behind by tourism and mining traffic, typically collecting an estimated 100–150 kg of waste per session. It is a recurring conservation closure, not an emergency shutdown or a sign of a safety incident."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my JVTO tour ever be cancelled because of the Rijik closure day?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. JVTO checks the TWA Ijen closure calendar before confirming any Ijen-inclusive itinerary and schedules guest departures to avoid the first Friday of the month. If a guest's preferred travel window happens to land on a Rijik closure day, JVTO adjusts the itinerary order in advance — for example, visiting Bromo or Madakaripura first — so the closure never disrupts a confirmed booking."
             }
           }
         ]

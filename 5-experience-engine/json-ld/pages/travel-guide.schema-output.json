@@ -1,7 +1,7 @@
 {
   "schema_version": "jvto/output/json-ld-page/v1",
   "output_type": "json_ld_page",
-  "generated_at": "2026-12-07T18:10:36.000Z",
+  "generated_at": "2026-12-08T12:00:00.000Z",
   "route": "/travel-guide",
   "domain": "travel-guide",
   "slug": "index",
@@ -303,6 +303,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "HPWKI (Ijen Special-Interest Tourism Association) — Supervisory Board member, held by founder Agung Sambuko",
             "credentialCategory": "Himpunan Pelaku Wisata Khusus Ijen — Ijen special-tourism association, supervised by BBKSDA Jawa Timur",
+            "datePublished": "2024-01-27",
             "url": "https://javavolcano-touroperator.com/legal/HPWKI-approval.pdf",
             "recognizedBy": {
               "@id": "https://javavolcano-touroperator.com/entity/#org-kemenkumham",
@@ -462,6 +463,11 @@
                 "https://www.wikidata.org/wiki/Q3270919"
               ]
             },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "Traffic-escort",
+              "value": "Sprin/70/II/HUK.6.6./2024"
+            },
             "isBasedOn": {
               "@type": "DigitalDocument",
               "url": "https://javavolcano-touroperator.com/legal/SPRIN-WAL-TRAVEL-2024-02-12.pdf",
@@ -480,8 +486,8 @@
         "@type": [
           "CollectionPage"
         ],
-        "name": "Travel Guide – Safety, Health & Practical Information",
-        "description": "JVTO's official travel guide: booking steps, safety rules, Ijen health screening, weather and closures, packing list, and police escort for groups.",
+        "name": "East Java Field Guide: Preparation, Health & Logistics",
+        "description": "JVTO's East Java field guide: Ijen health screening, safety, weather and closures, packing and fitness, seasons, Bromo and Tumpak Sewu logistics, booking.",
         "url": "https://javavolcano-touroperator.com/travel-guide",
         "isPartOf": {
           "@id": "https://javavolcano-touroperator.com/#website"
@@ -490,7 +496,7 @@
         "publisher": {
           "@id": "https://javavolcano-touroperator.com/#organization"
         },
-        "lastReviewed": "2026-08-15",
+        "lastReviewed": "2026-12-08",
         "mainEntity": {
           "@id": "https://javavolcano-touroperator.com/travel-guide#sub-pages"
         },
@@ -574,7 +580,7 @@
         "@id": "https://javavolcano-touroperator.com/travel-guide#sub-pages",
         "@type": "ItemList",
         "name": "JVTO Travel Guide — Pre-Trip Knowledge Base",
-        "numberOfItems": 11,
+        "numberOfItems": 9,
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -615,30 +621,18 @@
           {
             "@type": "ListItem",
             "position": 7,
-            "url": "https://javavolcano-touroperator.com/travel-guide/police-escort-for-groups",
-            "name": "Traffic Police Escort for Tourist Groups in East Java"
-          },
-          {
-            "@type": "ListItem",
-            "position": 8,
-            "url": "https://javavolcano-touroperator.com/travel-guide/rijik-monthly-closure",
-            "name": "Ijen Rijik: The Monthly Closure Day at Kawah Ijen"
-          },
-          {
-            "@type": "ListItem",
-            "position": 9,
             "url": "https://javavolcano-touroperator.com/travel-guide/safety-on-tours",
             "name": "Safety on JVTO Tours"
           },
           {
             "@type": "ListItem",
-            "position": 10,
+            "position": 8,
             "url": "https://javavolcano-touroperator.com/travel-guide/tumpak-sewu-logistics",
             "name": "Tumpak Sewu Logistics"
           },
           {
             "@type": "ListItem",
-            "position": 11,
+            "position": 9,
             "url": "https://javavolcano-touroperator.com/travel-guide/weather-and-closures",
             "name": "Weather, Volcano Alerts & Closures"
           }

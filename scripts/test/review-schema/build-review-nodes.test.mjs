@@ -212,29 +212,28 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   assert.equal(product.reviewRating.ratingValue, 5);
 }
 
-// --- itemReviewed attribution: one named roster crew member -> that Person;
-// none / non-roster / several -> the Organization ---
+// --- itemReviewed attribution (T35, 2026-12-08): never a Person. A named route -> that tour;
+// one named roster crew member and no route -> null (no Review node); otherwise the Organization ---
 {
   const roster = new Set(["yandi", "boy", "taufik"]);
-  const crew = (id) => ({ "@id": `${BASE_URL}/why-jvto/our-team/${id}#person` });
   const org = { "@id": ORG_ID };
   // A review that names no route: the general case (one that names a route is about that tour, tested below).
   const base = { ...trustpilotReview, packageSlug: undefined, packageName: undefined, crewCodes: [] };
   const of = (crewCodes) => resolveItemReviewed({ ...base, crewCodes }, { crewRoster: roster });
 
-  assert.deepEqual(of(["yandi"]), crew("yandi"), "exactly one roster code -> that Person");
+  assert.equal(of(["yandi"]), null, "exactly one roster code, no route -> no Review node (never a Person)");
   assert.deepEqual(of([]), org, "no crew named -> Organization");
   assert.deepEqual(of(["yandi", "boy"]), org, "guide + driver together is ambiguous -> Organization, never a guess");
-  assert.deepEqual(of(["yandi", "yandi"]), crew("yandi"), "a repeated code is still one person");
+  assert.equal(of(["yandi", "yandi"]), null, "a repeated code is still one person");
   assert.deepEqual(of(["juan"]), org, "a crew member outside the published roster is never referenced");
-  assert.deepEqual(of(["juan", "taufik"]), crew("taufik"), "non-roster codes do not count as a second name");
+  assert.equal(of(["juan", "taufik"]), null, "non-roster codes do not count as a second name");
   assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: undefined }, { crewRoster: roster }), org, "missing crewCodes");
   assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }), org, "no roster supplied -> old behaviour");
-  assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }, { crewRoster: ["yandi"] }), crew("yandi"), "array roster accepted");
+  assert.equal(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }, { crewRoster: ["yandi"] }), null, "array roster accepted");
 
-  // The detail Review names the one roster crew member it attributes.
+  // One roster crew member, no route: no detail Review node at all.
   const single = { ...googleReview, crewCodes: ["taufik"] };
-  assert.deepEqual(buildReviewDetailReviewNode(single, { crewRoster: roster }).itemReviewed, crew("taufik"));
+  assert.equal(buildReviewDetailReviewNode(single, { crewRoster: roster }), null);
 
   // googleReview names two crew (taufik + fauzi) and no route: not one person, no tour -> the Organization.
   assert.deepEqual(buildReviewDetailReviewNode(googleReview, { crewRoster: new Set(["taufik", "fauzi"]) }).itemReviewed, org);
@@ -242,12 +241,13 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   // A review that names a route is about that tour (owner decision 2026-10-22) when it names no single guide.
   const tripId = `${BASE_URL}/${trustpilotReview.packageSlug}#tour`;
   assert.deepEqual(buildReviewDetailReviewNode(trustpilotReview, { crewRoster: roster }).itemReviewed, { "@id": tripId }, "guide + driver together, named route -> the tour");
-  // One named guide AND a named route: about the guide, and the tour too.
+  // One named guide AND a named route: the review is of the tour, never of the guide.
   const both = buildReviewDetailReviewNode({ ...trustpilotReview, crewCodes: ["taufik"] }, { crewRoster: roster });
-  assert.deepEqual(both.itemReviewed, crew("taufik"));
-  assert.deepEqual(both.about, { "@id": tripId });
+  assert.deepEqual(both.itemReviewed, { "@id": tripId });
+  assert.equal(both.about, undefined);
   // The page's graph defines the trip it points at (self-contained, never dangling).
-  assert.deepEqual(buildReviewTripStub(trustpilotReview)["@type"], ["TouristTrip", "Product"]);
+  // T34 (audit pack 2026-12-08): a review-archive stub is a trip reference, not a sold Product (no offers on this page).
+  assert.equal(buildReviewTripStub(trustpilotReview)["@type"], "TouristTrip");
   assert.equal(buildReviewTripStub(googleReview), null, "no route named -> no trip node");
 }
 

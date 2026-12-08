@@ -3591,9 +3591,9 @@
     114.22426,
     -8.07316
   ],
-  "lastReviewed": "2026-11-26",
+  "lastReviewed": "2026-12-08",
   "freshness": {
-    "lastSignificantChange": "2026-11-26",
+    "lastSignificantChange": "2026-12-08",
     "volatileFacts": [
       "status",
       "trail-opening-time",
@@ -4981,7 +4981,7 @@
       "id": "is-ijen-open-today",
       "question": "Is Kawah Ijen open today, and how can I check?",
       "answer": "Kawah Ijen's status changes from day to day, so no fixed status is printed here. Three things decide whether the crater trail opens on a given night: the volcano alert level set by PVMBG (MAGMA Indonesia), closures that BBKSDA Jawa Timur announces at bbksdajatim.org when gas or safety conditions require them, and the Rijik cleanup that shuts the park on the first Friday of every month. Otherwise the trail is open 02:00 to 12:00 WIB under BBKSDA SE.2047/K.2/BIDTEK.1/KSA/8/2023. JVTO checks all three before every departure.",
-      "body_md": "| What can close Kawah Ijen | Who decides | Can you plan around it? |\n|---|---|---|\n| Volcano alert level and gas readings | PVMBG (MAGMA Indonesia), with BBKSDA Jawa Timur | No: imposed or lifted at short notice |\n| Gas and safety closures | BBKSDA Jawa Timur, announced at bbksdajatim.org | No: announced when conditions require |\n| Rijik conservation cleanup | BBKSDA Jawa Timur, on the first Friday of every month, running since March 2019 | Yes: a fixed calendar |\n| Trail hours | SE.2047/K.2/BIDTEK.1/KSA/8/2023: 02:00 to 12:00 WIB, adjustable with Gunung Ijen's activity on PVMBG advice | Yes |\n\nThe current reading for Kawah Ijen and Mount Bromo, with the date it was verified, is published at https://javavolcano-touroperator.com/ops/volcanic-status.json.\n\nFor Rijik the date that counts is the night you climb, and JVTO reorders the days before confirming when your window contains a first Friday. Details: [Ijen Rijik monthly closure](/travel-guide/rijik-monthly-closure) and [Weather, volcano alerts and closures](/travel-guide/weather-and-closures).",
+      "body_md": "Trail hours under SE.2047: 02:00 to 12:00 WIB, adjustable with Gunung Ijen's activity on PVMBG advice. The current reading for Kawah Ijen and Mount Bromo, with the date it was verified, is published at https://javavolcano-touroperator.com/ops/volcanic-status.json.\n\nRijik (BBKSDA Jawa Timur) has kept the same calendar since March 2019. Who can close the crater, and the Rijik calendar: [Weather & Closures](/travel-guide/weather-and-closures) and [Ijen Rijik monthly closure](/travel-guide/weather-and-closures#rijik-monthly-closure).",
       "claimRefs": [
         "bbksda-se-2047",
         "C1"
@@ -4998,16 +4998,12 @@
         ],
         "notHere": [
           {
-            "topic": "Rijik monthly closure dates",
-            "home": "/travel-guide/rijik-monthly-closure"
-          },
-          {
             "topic": "Weather and closure status",
             "home": "/travel-guide/weather-and-closures"
           }
         ]
       },
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "status-access",
       "queryOwner": "/destinations/ijen-crater"
     },
@@ -5015,7 +5011,7 @@
       "id": "health-certificate-mandatory",
       "question": "Do I need a health certificate to climb Kawah Ijen?",
       "answer": "Yes. Every guest needs a doctor-issued health certificate (surat keterangan sehat) before entering the Kawah Ijen crater zone. The rule rests on BBKSDA Jawa Timur circular SE.35/K2/BIDTEK.1/KSA/1/2024, issued when the crater reopened on 6 January 2024 and reported by TIMES Indonesia, detikJatim and Liputan6. The Ministry of Forestry ticket portal for TWA Kawah Ijen states the same requirement. No valid certificate means no crater access, and JVTO includes the screening for every guest on every Ijen package.",
-      "body_md": "| Circular | What it does | How JVTO holds it |\n|---|---|---|\n| SE.35/K2/BIDTEK.1/KSA/1/2024, January 2024 | Introduced the doctor's-letter requirement for crater entry | Cited from the press (TIMES Indonesia, detikJatim, Liputan6); JVTO holds no copy, so it carries no hash |\n| SE.1658/K2/BIDTEK.1/KSA/9/2024, September 2024 | Reopened the crater from 8 September 2024 and refers to the health protocol already in force | Published by JVTO with its SHA-256 hash |\n\nThe Ministry of Forestry booking portal for TWA Kawah Ijen (ayoketamannasional.kehutanan.go.id) says: \"Visitors are required to bring and show a valid health certificate …\" JVTO does not publish a validity period for the surat sehat; on a JVTO package each guest is screened the evening before their own climb. Two forged certificates were found at the ticket counter in January 2024, which is why the examination behind it matters: [Ijen Health Screening](/travel-guide/ijen-health-screening).",
+      "body_md": "JVTO does not publish a validity period for the surat sehat; on a JVTO package each guest is screened the evening before their own climb. The circulars, the ticket-portal wording and the forged certificates found in January 2024: [Ijen Health Screening](/travel-guide/ijen-health-screening).",
       "claimRefs": [
         "bbksda-se-35",
         "bbksda-se-1658",
@@ -5044,7 +5040,7 @@
           }
         ]
       },
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "health-safety",
       "queryOwner": "/travel-guide/ijen-health-screening"
     },
@@ -5052,13 +5048,13 @@
       "id": "health-screening-how",
       "question": "Where and how is the Ijen health screening done?",
       "answer": "On a JVTO package the Ijen health screening is done at your hotel the evening before the climb, in the Bondowoso or Banyuwangi area; guests in their own accommodation are screened at the JVTO office. Dr. Ahmad Irwandanu (STR QN00001073380217) and his team measure oxygen saturation (SpO2), blood pressure and pulse and take a respiratory history, then issue a BSrE-signed digital certificate that is checked at Paltuding. If a guest is not cleared, only that guest's climb is cancelled.",
-      "body_md": "| Step | Where | What happens |\n|---|---|---|\n| 1 | Your hotel, for example the partner properties Baratha Hotel and Riverside Homestay in Bondowoso, or the JVTO office | The doctor comes to you; there is no clinic trip |\n| 2 | The same session | SpO2, blood pressure, pulse and respiratory history, read against the screening SOP IHS-SOP-001 |\n| 3 | Digital | A BSrE-signed certificate for each cleared guest |\n| 4 | Paltuding trailhead | BBKSDA checkpoint staff check the certificate |\n\nThe doctor's 2026 practice licence (SIP 503.446/664/DRU/4/430.9.13/2026) is published with its SHA-256 hash. The screening is included and is not refunded if a guest is not cleared; the rest of the group continues. Reference ranges, photos of real sessions and the full procedure: [Ijen Health Screening](/travel-guide/ijen-health-screening).",
+      "body_md": "The doctor comes to your hotel or the JVTO office; there is no clinic trip. If a guest is not cleared, the rest of the group continues. Reference ranges, photos of real sessions and the full procedure: [Ijen Health Screening](/travel-guide/ijen-health-screening).",
       "claimRefs": [
         "sip-ahmad-irwandanu-2026",
         "bbksda-se-35",
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "health-safety",
       "queryOwner": "/travel-guide/ijen-health-screening"
     },
@@ -5197,11 +5193,11 @@
       "id": "who-can-hike-age",
       "question": "Who can do the Ijen hike, and is there a minimum age?",
       "answer": "Kawah Ijen climbers must be at least 10 years old, with an ID checked for verification, and every climber of every age needs the health certificate. The hike suits people in good physical condition; it is not recommended for people with heart or respiratory conditions, and the screening doctor makes the fitness call the evening before. Families and older travellers should state ages and any medical conditions when they enquire, so JVTO can match the itinerary to the group.",
-      "body_md": "- Guests with heart, lung or circulation conditions should see their own doctor before booking, in addition to the mandatory screening.\n- Bring any home-country medical paperwork relevant to altitude or breathing.\n- If a guest is not cleared, only that guest stays behind, at base camp or a safe viewpoint area at Paltuding, while the rest of the group continues.\n- Many families and older travellers have joined JVTO tours; an itinerary can be adapted with more viewpoints and gentler trails.\n\nFitness expectations for every destination: [Packing & Fitness](/travel-guide/packing-and-fitness).",
+      "body_md": "- Guests with heart, lung or circulation conditions should see their own doctor before booking, in addition to the mandatory screening.\n- Families and older travellers can have the itinerary adapted with more viewpoints and gentler trails.\n\nFitness expectations for every destination: [Packing & Fitness](/travel-guide/packing-and-fitness).",
       "claimRefs": [
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "health-safety",
       "queryOwner": "/destinations/ijen-crater"
     },
@@ -5209,12 +5205,12 @@
       "id": "is-ijen-dangerous",
       "question": "Is Kawah Ijen dangerous, and have hikers died there?",
       "answer": "Kawah Ijen carries real risk. The press has recorded at least seven reported deaths between 2015 and 2024, five of them medical and two of them falls, in the dated reports JVTO keeps in its incident register. The medical cases involved breathlessness, exhaustion, a heart attack and existing conditions, the risk profile the mandatory health screening exists to catch. One fall happened in heavy sulphur gas and one at the sunrise viewpoint while taking a photo.",
-      "body_md": "The register lists what can be cited and is not claimed to be exhaustive; the dated list with every source is on [Ijen Health Screening](/travel-guide/ijen-health-screening). Each risk has its own answer:\n\n| Risk | What JVTO does |\n|---|---|\n| Heart and lung strain at altitude | Mandatory screening by a named doctor the evening before |\n| Sulphur gas | A volcanic-grade gas mask for each guest; limited time near vents |\n| A steep, slippery path in darkness | An HPWKI-licensed guide, headlamps and trekking poles |\n| Weather and closures | Daily checks of PVMBG, BBKSDA and the Rijik calendar; the Plan-B framework |\n| The road transfer | Professional drivers with certified vehicles |\n\nScreening reduces risk but does not remove it. JVTO may still cancel the hike after screening if gas, weather or a BBKSDA closure makes the route unsafe.",
+      "body_md": "Each risk has its answer on one home page:\n\n- Heart and lung strain, and the dated incident register: [Ijen Health Screening](/travel-guide/ijen-health-screening).\n- Gas, the night path and the road: [Safety on Tours](/travel-guide/safety-on-tours).\n- Closures and the Plan B: [Weather & Closures](/travel-guide/weather-and-closures).",
       "claimRefs": [
         "C1",
         "C4"
       ],
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "health-safety",
       "queryOwner": "/destinations/ijen-crater"
     },
@@ -5232,9 +5228,9 @@
       "id": "how-cold-what-to-bring",
       "question": "How cold is the Ijen crater rim, and what should I bring?",
       "answer": "Before sunrise the Kawah Ijen crater rim is usually 5 to 10°C, falling to 5 to 8°C in July and August, with wind-chill on the exposed rim; daytime brings 15 to 25°C. Bring warm layers, gloves, a waterproof jacket, hiking boots with good grip, at least 1 litre of drinking water and snacks. JVTO provides the gas mask, a headlamp and trekking poles on Ijen routes. Leave silver jewellery at the hotel, because sulphur gas tarnishes it.",
-      "body_md": "| You bring | JVTO provides on Ijen routes |\n|---|---|\n| Warm layers, gloves and a hat | A volcanic-grade gas mask for each guest |\n| A waterproof jacket | A headlamp (bring your own as a backup) |\n| Hiking boots with good grip | Trekking poles |\n| At least 1 litre of water and energy snacks | Daily mineral water |\n| Sun protection: the UV index reaches 8 to 11 at altitude after sunrise | |\n| Personal medication | |\n\nThe full packing list for each destination is in [Packing & Fitness](/travel-guide/packing-and-fitness).",
+      "body_md": "- You bring: warm layers, gloves, a waterproof jacket and boots with good grip.\n- JVTO provides: a gas mask for each guest, a headlamp and trekking poles.\n\nThe full Ijen list, sun protection included: [Packing & Fitness](/travel-guide/packing-and-fitness#kawah-ijen).",
       "claimRefs": [],
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "health-safety",
       "queryOwner": "/destinations/ijen-crater"
     },
@@ -5242,7 +5238,7 @@
       "id": "from-bali",
       "question": "How do I get to Kawah Ijen from Bali?",
       "answer": "From Bali you reach Kawah Ijen by crossing to East Java on the Gilimanuk–Ketapang ferry, about 45 minutes, and driving on to the Ijen area. Every JVTO Bali package that includes Ijen makes this crossing on Day 1 in a private vehicle with a dedicated driver, with the ferry and pick-up from your Bali hotel included. The From price per person for two travellers is shown on each tour page, with park fees, accommodation and the health screening included.",
-      "body_md": "Ijen tours from Bali:\n\n- [3 Day Bromo & Ijen Volcano Discovery from Bali](/tours/from-bali/bromo-ijen-3d2n)\n- [3 Day Ijen, Bromo & Madakaripura Waterfall Journey from Bali to Surabaya](/tours/from-bali/ijen-bromo-madakaripura-3d2n)\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n)\n\nMost Bali packages end in Surabaya; one brings you back to Bali on Day 3. Compare them on [Tours from Bali](/tours/from-bali).",
+      "body_md": "Most Bali packages end in Surabaya; one brings you back to Bali on Day 3. Every Ijen package from Bali, with its From price: [Tours from Bali](/tours/from-bali).",
       "claimRefs": [
         "C2",
         "C3"
@@ -5263,7 +5259,7 @@
           }
         ]
       },
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/ijen-crater"
     },
@@ -5271,7 +5267,7 @@
       "id": "from-surabaya",
       "question": "How do I get to Kawah Ijen from Surabaya?",
       "answer": "Kawah Ijen is about 5 to 6 hours by road from Surabaya and Juanda Airport, with no ferry. On a JVTO package a private vehicle and dedicated driver take you to a Bondowoso-area hotel, where the health screening is done in the evening, and you leave for the Paltuding trailhead around midnight. The shortest Ijen trip from Surabaya lasts two days and one night; longer ones add Bromo, Madakaripura, Tumpak Sewu or Papuma. The From price per person is shown on each tour page.",
-      "body_md": "Ijen tours from Surabaya:\n\n- [2 Day Kawah Ijen Expedition from Surabaya](/tours/from-surabaya/ijen-2d1n)\n- [3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya](/tours/from-surabaya/ijen-bromo-madakaripura-3d2n)\n- [3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali](/tours/from-surabaya/bromo-madakaripura-ijen-3d2n)\n- [4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya](/tours/from-surabaya/ijen-bromo-madakaripura-4d3n)\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali](/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n)\n- [5 Day Ijen, Bromo, Madakaripura & Malang City Adventure from Surabaya](/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n)\n- [6 Day Ijen, Papuma Beach, Tumpak Sewu, Bromo & Malang City Discovery from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n)\n\nAll of them are compared on [Tours from Surabaya](/tours/from-surabaya).",
+      "body_md": "Packages run from two to six days. Every Ijen package from Surabaya, with its From price: [Tours from Surabaya](/tours/from-surabaya).",
       "claimRefs": [
         "C2",
         "C3"
@@ -5292,7 +5288,7 @@
           }
         ]
       },
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/ijen-crater"
     },
@@ -5300,7 +5296,7 @@
       "id": "who-operates",
       "question": "Who operates JVTO's Kawah Ijen trips?",
       "answer": "JVTO's Kawah Ijen trips are run by PT Java Volcano Rendezvous, a licensed tour operator based in Bondowoso, East Java, with business number NIB 1102230032918 and the same number as its tourism registration (TDUP). Founder Bripka Agung Sambuko, who leads operations, is a serving Tourist Police (POLPAR) officer at Polres Bondowoso and a Supervisory Board member of HPWKI, the Ijen special-interest tourism association. JVTO operates under BBKSDA Jawa Timur's rules for TWA Kawah Ijen, and each licence is published with its SHA-256 hash.",
-      "body_md": "| Record | Number | Issued by |\n|---|---|---|\n| Business Identification Number (NIB) | 1102230032918 | OSS, Ministry of Investment (BKPM), 11 February 2023 |\n| Tourism Business Registration (TDUP) | 1102230032918 | OSS, on behalf of the Bupati of Bondowoso, 11 February 2023 |\n| Legal-entity decree | AHU-0010187.AH.01.01.TAHUN 2023 | Ministry of Law and Human Rights |\n| Tourist Police assignment | SPRIN/4954/XI/2020 (POLPAR) | Polres Bondowoso, Indonesian National Police |\n| HPWKI Supervisory Board | AHU-0001072.AH.01.07.TAHUN 2024 | HPWKI decree, Ministry of Law and Human Rights |\n| Ijen screening doctor's licence | SIP 503.446/664/DRU/4/430.9.13/2026 | DPMPTSP Bondowoso |\n\nThe NIB and TDUP share one number by design under the OSS system. The BBKSDA circulars SE.2047, SE.1658 and SE.35 are rules JVTO operates under, not permits issued to JVTO. Check the documents at [Verify JVTO: legal](/verify-jvto/legal) and the police record at [Verify JVTO: police and safety](/verify-jvto/police-safety).",
+      "body_md": "The NIB and TDUP share one number by design under the OSS system. The BBKSDA circulars SE.2047, SE.1658 and SE.35 are rules JVTO operates under, not permits issued to JVTO. Documents and hashes: [Verify JVTO: legal](/verify-jvto/legal); police record: [Verify JVTO: police and safety](/verify-jvto/police-safety).",
       "claimRefs": [
         "nib",
         "tdup",
@@ -5334,7 +5330,7 @@
           }
         ]
       },
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/ijen-crater"
     },
@@ -5342,12 +5338,12 @@
       "id": "field-crew",
       "question": "Who are the guides and drivers on a JVTO Ijen trip?",
       "answer": "JVTO's Ijen trips are run by its own published crew, each holding an HPWKI licence card (KTA) from the Ijen special-interest tourism association, which works under BBKSDA Jawa Timur supervision. The guides are Anjas, Gufron, Rendi, Boy (Ahboy), Kiki, Taufik and Fauzi; the drivers are Fredi, Joyo, Yandi and Holili. In May 2024 BBKSDA Jawa Timur ran a three-day training at Paltuding for HPWKI-affiliated guides, covering search and rescue and emergency medical response.",
-      "body_md": "| Crew member | Role | HPWKI KTA | Languages |\n|---|---|---|---|\n| [Anjas](/why-jvto/our-team/anjas) | Guide | KTA-G-2024-006 | Indonesian, English |\n| [Gufron](/why-jvto/our-team/gufron) | Guide | KTA-G-2024-001 | Indonesian, English |\n| [Rendi](/why-jvto/our-team/rendi) | Guide | KTA-G-2024-002 | Indonesian, English |\n| [Boy (Ahboy)](/why-jvto/our-team/boy) | Guide | KTA-G-2024-004 | Indonesian, English |\n| [Kiki](/why-jvto/our-team/kiki) | Guide | KTA-G-2024-008 | Indonesian, English |\n| [Taufik](/why-jvto/our-team/taufik) | Guide | KTA-G-2024-007 | Indonesian, English |\n| [Fauzi](/why-jvto/our-team/fauzi) | Guide | KTA-G-2024-010 | Indonesian |\n| [Fredi](/why-jvto/our-team/fredi) | Driver | KTA-D-2024-005 | Indonesian, English |\n| [Joyo](/why-jvto/our-team/joyo) | Driver | KTA-D-2024-011 | Indonesian |\n| [Yandi](/why-jvto/our-team/yandi) | Driver | KTA-D-2024-003 | Indonesian, English |\n| [Holili](/why-jvto/our-team/holili) | Driver | KTA-D-2024-009 | Indonesian |\n\nThe BBKSDA programme ran from 20 to 22 May 2024 and targeted 250 HPWKI-affiliated guides; it is documented by BBKSDA Jawa Timur, not by JVTO. Guests name these guides in their reviews and cite the briefings before each hike. Each profile shows the routes and the reviews that name that crew member: [Our Team](/why-jvto/our-team).",
+      "body_md": "The BBKSDA programme ran from 20 to 22 May 2024 and targeted 250 HPWKI-affiliated guides; it is documented by BBKSDA Jawa Timur, not by JVTO. Each crew member's KTA number, languages, routes and the reviews that name them: [Our Team](/why-jvto/our-team).",
       "claimRefs": [
         "hpwki",
         "C7"
       ],
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/ijen-crater"
     },
@@ -5355,12 +5351,12 @@
       "id": "reviews",
       "question": "Where can I read reviews of JVTO's Ijen tours?",
       "answer": "Read them on JVTO's Google Maps business profile, the only public rating JVTO quotes; scores from different platforms are never averaged together. JVTO's reviews page groups guest reviews by platform and theme so you can check patterns rather than single quotes, and each crew profile shows the reviews that name that guide or driver. JVTO also has profiles on Trustpilot, TripAdvisor and GetYourGuide, each with its own score. An Ijen tour page shows a tour rating only when that tour has reviews of its own.",
-      "body_md": "- [Reviews, by platform and theme](/why-jvto/reviews)\n- [JVTO on Google Maps](https://www.google.com/maps?cid=1266403973589689021)\n- [Crew profiles with the reviews that name them](/why-jvto/our-team)\n\nNo review count is typed on this page, because counts change with every sync; the live figures are on the reviews page.",
+      "body_md": "Reviews by platform and theme, with the live counts, are on [Reviews](/why-jvto/reviews); the Google Maps profile is [JVTO on Google Maps](https://www.google.com/maps?cid=1266403973589689021).",
       "claimRefs": [
         "C6",
         "C7"
       ],
-      "lastSignificantChange": "2026-11-26",
+      "lastSignificantChange": "2026-12-08",
       "group": "getting-there-booking",
       "queryOwner": "/destinations/ijen-crater"
     },
@@ -5412,12 +5408,12 @@
       "id": "closure-plan-b",
       "question": "What happens if Kawah Ijen is closed on my tour date?",
       "answer": "If Kawah Ijen is closed on your date, JVTO contacts you in advance and proposes alternatives such as another viewpoint, a different time or a replacement destination. A closure ordered by BBKSDA or PVMBG applies to every booking, JVTO's included, and a night without blue fire is not a closure. What happens to payments, including when a tour becomes Lifetime Package Credit, is set out once for every destination in Weather & Closures.",
-      "body_md": "- **Rijik days** never disrupt a confirmed booking: the itinerary is reordered in advance, for example Bromo or Madakaripura first.\n- **No blue fire** is not a closure: it depends on gas and weather and cannot be guaranteed, and the rim and the sunrise go ahead whenever the trail is open.\n- **Not cleared at screening:** only that guest's climb is cancelled; the screening is included and not refunded.\n- **Official restrictions bind JVTO too:** if BBKSDA or PVMBG closes the crater, that closure applies regardless of your booking.\n\nThe written rules: [Booking, Payment & Cancellation Policy](/policy/booking-payment-cancellation) and [Weather & Closures](/travel-guide/weather-and-closures).",
+      "body_md": "Rijik days never disrupt a confirmed booking: the itinerary is reordered in advance. The remedy for every other case is written once: [Weather & Closures](/travel-guide/weather-and-closures) and the [Booking, Payment & Cancellation Policy](/policy/booking-payment-cancellation).",
       "claimRefs": [
         "POL-BPC-11",
         "C1"
       ],
-      "lastSignificantChange": "2026-11-30",
+      "lastSignificantChange": "2026-12-08",
       "group": "status-access",
       "queryOwner": "/destinations/ijen-crater"
     }
@@ -5446,37 +5442,7 @@
   },
   "i18n": {
     "id": {
-      "_sourceHash": {
-        "name": "5f60eff4f21b",
-        "answerFirst": "b5e3a2089406",
-        "meta_title_override": "6fa29942c310",
-        "meta_description_override": "db4f145ca94d",
-        "health_certificate_coordination": "73d214532c72",
-        "answerBlocks": {
-          "is-ijen-open-today": "04f638c1142b",
-          "health-certificate-mandatory": "35639331faa9",
-          "health-screening-how": "30371068ff72",
-          "blue-fire-when": "f7da335e5621",
-          "crater-floor-closed": "fa4cb77c2f36",
-          "gas-mask": "7fa97966857b",
-          "height-location": "5e991670286c",
-          "hike-difficulty": "cb2c4505842b",
-          "who-can-hike-age": "b5421391f3f1",
-          "is-ijen-dangerous": "7a94be3e6636",
-          "best-time": "cfc15e8db551",
-          "how-cold-what-to-bring": "014b821328fa",
-          "from-bali": "d1508690e391",
-          "from-surabaya": "e2f1029d6129",
-          "who-operates": "90ca73999694",
-          "field-crew": "34e466fc95eb",
-          "reviews": "d7e0e430ad6d",
-          "miners": "5366ab1ecef4",
-          "culture-nature": "1066318ca5ea",
-          "crater-lake": "fef04bbd4f58",
-          "private-or-shared": "e181ce1bb768",
-          "closure-plan-b": "fdaaff0d011b"
-        }
-      },
+      "_sourceHash": {"name":"5f60eff4f21b","answerFirst":"b5e3a2089406","meta_title_override":"6fa29942c310","meta_description_override":"db4f145ca94d","health_certificate_coordination":"73d214532c72","answerBlocks":{"is-ijen-open-today":"d0ab56ad67cd","health-certificate-mandatory":"a05948d71b8f","health-screening-how":"8928d9893036","blue-fire-when":"f7da335e5621","crater-floor-closed":"fa4cb77c2f36","gas-mask":"7fa97966857b","height-location":"5e991670286c","hike-difficulty":"cb2c4505842b","who-can-hike-age":"96977ec1c0d9","is-ijen-dangerous":"8bb4d8b2f701","best-time":"cfc15e8db551","how-cold-what-to-bring":"3f089aee1ded","from-bali":"5df2d055af42","from-surabaya":"6cf01a82df47","who-operates":"5d0ec1649cb8","field-crew":"80d7ca6a9b13","reviews":"031991a2e04f","miners":"5366ab1ecef4","culture-nature":"1066318ca5ea","crater-lake":"fef04bbd4f58","private-or-shared":"e181ce1bb768","closure-plan-b":"4ae4e0f3834f"}},
       "name": "Kawah Ijen",
       "answerFirst": "Kawah Ijen adalah danau kawah asam yang aktif di ketinggian 2.386 m di Banyuwangi, Jawa Timur, dicapai dari pos Paltuding di 1.800 m. Pendakiannya 3 km dengan kenaikan sekitar 590 m, dan pulang-pergi pada malam hari memakan 4–5 jam; Surabaya berjarak 5–6 jam lewat darat. Pemandu berlisensi wajib, dan setiap tamu memerlukan surat keterangan sehat sesuai SE.35/K2/BIDTEK.1/KSA/1/2024 dari BBKSDA sebelum masuk kawah. Musim kemarau April–Oktober.",
       "meta_title_override": "Kawah Ijen (2.386 m): Api Biru, Izin & Surat Sehat | JVTO",
@@ -5491,36 +5457,36 @@
           "id": "is-ijen-open-today",
           "question": "Apakah Kawah Ijen buka hari ini, dan bagaimana cara mengeceknya?",
           "answer": "Status Kawah Ijen berubah dari hari ke hari, jadi tidak ada status tetap yang dicetak di sini. Tiga hal menentukan apakah jalur kawah dibuka pada suatu malam: tingkat aktivitas gunung api yang ditetapkan PVMBG (MAGMA Indonesia), penutupan yang diumumkan BBKSDA Jawa Timur di bbksdajatim.org bila kondisi gas atau keselamatan menuntut, dan kegiatan bersih-bersih Rijik yang menutup kawasan setiap Jumat pertama tiap bulan. Di luar itu jalur buka pukul 02.00–12.00 WIB sesuai SE.2047/K.2/BIDTEK.1/KSA/8/2023. JVTO mengecek ketiganya sebelum setiap keberangkatan.",
-          "body_md": "| Penyebab Kawah Ijen tutup | Yang memutuskan | Bisa direncanakan? |\n|---|---|---|\n| Tingkat aktivitas gunung api dan kadar gas | PVMBG (MAGMA Indonesia), bersama BBKSDA Jawa Timur | Tidak: bisa berubah mendadak |\n| Penutupan karena gas dan keselamatan | BBKSDA Jawa Timur, diumumkan di bbksdajatim.org | Tidak: diumumkan bila kondisi menuntut |\n| Rijik, bersih-bersih kawasan konservasi | BBKSDA Jawa Timur, setiap Jumat pertama tiap bulan, berjalan sejak Maret 2019 | Ya: kalendernya tetap |\n| Jam buka jalur | SE.2047/K.2/BIDTEK.1/KSA/8/2023: 02.00–12.00 WIB, dapat disesuaikan dengan aktivitas Gunung Ijen atas saran PVMBG | Ya |\n\nPembacaan terkini untuk Kawah Ijen dan Gunung Bromo, beserta tanggal verifikasinya, dipublikasikan di https://javavolcano-touroperator.com/ops/volcanic-status.json.\n\nUntuk Rijik, yang dihitung adalah malam Anda mendaki; bila rentang perjalanan Anda memuat Jumat pertama, JVTO menyusun ulang urutan hari sebelum konfirmasi. Rincian: [Penutupan bulanan Rijik](/travel-guide/rijik-monthly-closure) dan [Cuaca, status gunung api, dan penutupan](/travel-guide/weather-and-closures).",
+          "body_md": "Jam pendakian menurut SE.2047: 02.00 sampai 12.00 WIB, dapat disesuaikan dengan aktivitas Gunung Ijen atas saran PVMBG. Pembacaan terkini untuk Kawah Ijen dan Gunung Bromo, beserta tanggal verifikasinya, dipublikasikan di https://javavolcano-touroperator.com/ops/volcanic-status.json.\n\nRijik (BBKSDA Jawa Timur) memakai kalender yang sama sejak Maret 2019. Siapa yang dapat menutup kawah, dan kalender Rijik: [Cuaca & Penutupan](/travel-guide/weather-and-closures) dan [Penutupan bulanan Rijik Ijen](/travel-guide/weather-and-closures#rijik-monthly-closure).",
           "claimRefs": [
             "bbksda-se-2047",
             "C1"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "health-certificate-mandatory",
           "question": "Apakah perlu surat keterangan sehat untuk naik ke Kawah Ijen?",
           "answer": "Ya. Setiap tamu wajib membawa surat keterangan sehat dari dokter sebelum memasuki zona kawah Ijen. Aturan ini bersandar pada Surat Edaran BBKSDA Jawa Timur Nomor SE.35/K2/BIDTEK.1/KSA/1/2024, yang terbit saat kawah dibuka kembali pada 6 Januari 2024 dan diberitakan TIMES Indonesia, detikJatim, dan Liputan6. Portal tiket Kementerian Kehutanan untuk TWA Kawah Ijen menyatakan syarat yang sama. Tanpa surat sehat yang sah, tidak ada akses ke kawah; JVTO memasukkan pemeriksaan kesehatan untuk setiap tamu di setiap paket Ijen.",
-          "body_md": "| Surat edaran | Isinya | Cara JVTO memegangnya |\n|---|---|---|\n| SE.35/K2/BIDTEK.1/KSA/1/2024, Januari 2024 | Memberlakukan syarat surat keterangan dokter untuk masuk kawah | Dikutip dari pers (TIMES Indonesia, detikJatim, Liputan6); JVTO tidak memegang salinannya, jadi tanpa hash |\n| SE.1658/K2/BIDTEK.1/KSA/9/2024, September 2024 | Membuka kembali kawah mulai 8 September 2024 dan merujuk protokol kesehatan yang sudah berlaku | Dipublikasikan JVTO beserta hash SHA-256 |\n\nPortal pemesanan Kementerian Kehutanan untuk TWA Kawah Ijen (ayoketamannasional.kehutanan.go.id) menulis: \"Visitors are required to bring and show a valid health certificate …\" JVTO tidak mencantumkan masa berlaku surat sehat; dalam paket JVTO setiap tamu diperiksa pada malam sebelum pendakiannya sendiri. Dua surat palsu ditemukan di loket tiket pada Januari 2024, dan itulah sebabnya pemeriksaan di baliknya penting: [Pemeriksaan Kesehatan Ijen](/travel-guide/ijen-health-screening).",
+          "body_md": "JVTO tidak mencantumkan masa berlaku surat sehat; dalam paket JVTO setiap tamu diperiksa pada malam sebelum pendakiannya sendiri. Surat edaran, kalimat di portal tiket, dan surat sehat palsu yang ditemukan pada Januari 2024: [Pemeriksaan Kesehatan Ijen](/travel-guide/ijen-health-screening).",
           "claimRefs": [
             "bbksda-se-35",
             "bbksda-se-1658",
             "C4"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "health-screening-how",
           "question": "Di mana dan bagaimana pemeriksaan kesehatan Ijen dilakukan?",
           "answer": "Dalam paket JVTO, pemeriksaan kesehatan Ijen dilakukan di hotel Anda pada malam sebelum pendakian, di wilayah Bondowoso atau Banyuwangi; tamu yang menginap di akomodasi sendiri diperiksa di kantor JVTO. dr. Ahmad Irwandanu (STR QN00001073380217) dan timnya mengukur saturasi oksigen (SpO2), tekanan darah, dan nadi serta mencatat riwayat pernapasan, lalu menerbitkan surat keterangan digital bertanda tangan BSrE yang diperiksa di Paltuding. Bila seorang tamu tidak lolos, hanya pendakian tamu itu yang dibatalkan.",
-          "body_md": "| Langkah | Tempat | Yang terjadi |\n|---|---|---|\n| 1 | Hotel Anda, misalnya hotel mitra Baratha Hotel dan Riverside Homestay di Bondowoso, atau kantor JVTO | Dokter datang ke Anda; tidak perlu ke klinik |\n| 2 | Sesi yang sama | SpO2, tekanan darah, nadi, dan riwayat pernapasan, dibaca sesuai SOP pemeriksaan IHS-SOP-001 |\n| 3 | Digital | Surat keterangan bertanda tangan BSrE untuk setiap tamu yang lolos |\n| 4 | Pos Paltuding | Petugas BBKSDA memeriksa surat keterangan |\n\nSurat Izin Praktik (SIP) dokter tahun 2026 (503.446/664/DRU/4/430.9.13/2026) dipublikasikan beserta hash SHA-256. Pemeriksaan sudah termasuk dalam paket, dan biayanya tidak dikembalikan bila tamu tidak lolos; anggota rombongan lain tetap berangkat. Rentang acuan, foto sesi nyata, dan prosedur lengkap: [Pemeriksaan Kesehatan Ijen](/travel-guide/ijen-health-screening).",
+          "body_md": "Dokter datang ke hotel Anda atau ke kantor JVTO; tidak perlu pergi ke klinik. Bila seorang tamu tidak lolos, anggota rombongan lainnya tetap melanjutkan. Rentang acuan, foto sesi nyata, dan prosedur lengkap: [Pemeriksaan Kesehatan Ijen](/travel-guide/ijen-health-screening).",
           "claimRefs": [
             "sip-ahmad-irwandanu-2026",
             "bbksda-se-35",
             "C4"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "blue-fire-when",
@@ -5575,22 +5541,22 @@
           "id": "who-can-hike-age",
           "question": "Siapa saja yang boleh mendaki Ijen, dan berapa usia minimalnya?",
           "answer": "Pendaki Kawah Ijen minimal berusia 10 tahun, dengan identitas yang diperiksa untuk verifikasi, dan setiap pendaki dari segala usia memerlukan surat keterangan sehat. Pendakian ini cocok bagi orang dengan kondisi fisik baik; tidak disarankan bagi penderita gangguan jantung atau pernapasan, dan dokter pemeriksa yang memutuskan kelayakan pada malam sebelum pendakian. Keluarga dan wisatawan lanjut usia sebaiknya menyebutkan usia dan kondisi medis saat bertanya, agar JVTO bisa menyesuaikan rencana perjalanan dengan rombongan.",
-          "body_md": "- Tamu dengan gangguan jantung, paru, atau peredaran darah sebaiknya berkonsultasi dengan dokter sendiri sebelum memesan, selain pemeriksaan wajib.\n- Bawa dokumen medis dari negara asal yang berkaitan dengan ketinggian atau pernapasan.\n- Bila seorang tamu tidak lolos, hanya tamu itu yang tinggal, di base camp atau area titik pandang yang aman di Paltuding, sementara rombongan lain tetap berangkat.\n- Banyak keluarga dan wisatawan lanjut usia sudah ikut tur JVTO; rencana perjalanan bisa disesuaikan dengan lebih banyak titik pandang dan jalur yang lebih landai.\n\nHarapan kebugaran untuk setiap destinasi: [Perlengkapan & Kebugaran](/travel-guide/packing-and-fitness).",
+          "body_md": "- Tamu dengan kondisi jantung, paru, atau sirkulasi sebaiknya menemui dokternya sendiri sebelum memesan, di samping skrining wajib.\n- Untuk keluarga dan wisatawan lanjut usia, itinerary dapat disesuaikan dengan lebih banyak titik pandang dan jalur yang lebih landai.\n\nEkspektasi kebugaran untuk setiap destinasi: [Perlengkapan & Kebugaran](/travel-guide/packing-and-fitness).",
           "claimRefs": [
             "C4"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "is-ijen-dangerous",
           "question": "Apakah Kawah Ijen berbahaya, dan pernahkah ada pendaki yang meninggal?",
           "answer": "Kawah Ijen memang berisiko. Pers mencatat sedikitnya tujuh kematian yang dilaporkan antara 2015 dan 2024, lima karena sebab medis dan dua karena jatuh, dalam laporan bertanggal yang disimpan JVTO di register insidennya. Kasus medisnya melibatkan sesak napas, kelelahan, serangan jantung, dan penyakit yang sudah ada, yakni profil risiko yang ingin ditangkap pemeriksaan kesehatan wajib. Satu kasus jatuh terjadi di tengah gas belerang pekat dan satu lagi di titik pandang matahari terbit saat berfoto.",
-          "body_md": "Register ini memuat apa yang bisa dikutip dan tidak diklaim lengkap; daftar bertanggal beserta setiap sumbernya ada di [Pemeriksaan Kesehatan Ijen](/travel-guide/ijen-health-screening). Setiap risiko punya jawabannya:\n\n| Risiko | Yang dilakukan JVTO |\n|---|---|\n| Beban jantung dan paru di ketinggian | Pemeriksaan wajib oleh dokter yang disebutkan namanya, pada malam sebelum pendakian |\n| Gas belerang | Masker gas standar vulkanik untuk setiap tamu; waktu terbatas di dekat lubang gas |\n| Jalur curam dan licin dalam gelap | Pemandu ber-KTA HPWKI, senter kepala, dan tongkat trekking |\n| Cuaca dan penutupan | Pengecekan harian PVMBG, BBKSDA, dan kalender Rijik; kerangka Plan-B |\n| Perjalanan darat | Pengemudi profesional dengan kendaraan bersertifikat |\n\nPemeriksaan mengurangi risiko tetapi tidak menghapusnya. JVTO tetap bisa membatalkan pendakian setelah pemeriksaan bila gas, cuaca, atau penutupan BBKSDA membuat rute tidak aman.",
+          "body_md": "Setiap risiko punya jawabannya di satu halaman rumah:\n\n- Beban jantung dan paru, serta register insiden bertanggal: [Pemeriksaan Kesehatan Ijen](/travel-guide/ijen-health-screening).\n- Gas, jalur malam, dan perjalanan darat: [Keselamatan dalam Tur](/travel-guide/safety-on-tours).\n- Penutupan dan Plan B: [Cuaca & Penutupan](/travel-guide/weather-and-closures).",
           "claimRefs": [
             "C1",
             "C4"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "best-time",
@@ -5604,37 +5570,37 @@
           "id": "how-cold-what-to-bring",
           "question": "Seberapa dingin di bibir Kawah Ijen, dan apa yang perlu dibawa?",
           "answer": "Sebelum matahari terbit, bibir Kawah Ijen biasanya 5 sampai 10°C, turun ke 5 sampai 8°C pada Juli dan Agustus, ditambah efek angin di bibir kawah yang terbuka; siang hari 15 sampai 25°C. Bawa pakaian hangat berlapis, sarung tangan, jaket tahan air, sepatu mendaki yang mencengkeram, minimal 1 liter air minum, dan camilan. JVTO menyediakan masker gas, senter kepala, dan tongkat trekking di rute Ijen. Tinggalkan perhiasan perak di hotel, karena gas belerang menghitamkannya.",
-          "body_md": "| Anda bawa | Disediakan JVTO di rute Ijen |\n|---|---|\n| Pakaian hangat berlapis, sarung tangan, dan topi | Masker gas standar vulkanik untuk setiap tamu |\n| Jaket tahan air | Senter kepala (bawa sendiri sebagai cadangan) |\n| Sepatu mendaki yang mencengkeram | Tongkat trekking |\n| Minimal 1 liter air dan camilan berenergi | Air mineral harian |\n| Pelindung matahari: indeks UV mencapai 8 sampai 11 di ketinggian setelah matahari terbit | |\n| Obat pribadi | |\n\nDaftar perlengkapan lengkap untuk setiap destinasi ada di [Perlengkapan & Kebugaran](/travel-guide/packing-and-fitness).",
+          "body_md": "- Anda bawa: pakaian hangat berlapis, sarung tangan, jaket tahan air dan sepatu yang mencengkeram.\n- Disediakan JVTO: masker gas untuk setiap tamu, senter kepala dan tongkat trekking.\n\nDaftar Ijen lengkap, termasuk pelindung matahari: [Perlengkapan & Kebugaran](/travel-guide/packing-and-fitness#kawah-ijen).",
           "claimRefs": [],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "from-bali",
           "question": "Bagaimana cara ke Kawah Ijen dari Bali?",
           "answer": "Dari Bali, Kawah Ijen dicapai dengan menyeberang ke Jawa Timur memakai kapal feri Gilimanuk–Ketapang, sekitar 45 menit, lalu melanjutkan perjalanan darat ke kawasan Ijen. Setiap paket JVTO dari Bali yang memuat Ijen melakukan penyeberangan ini pada Hari 1 dengan kendaraan privat dan pengemudi khusus, termasuk tiket feri dan penjemputan dari hotel Anda di Bali. Harga mulai per orang untuk dua wisatawan tercantum di setiap halaman tur, sudah termasuk tiket kawasan, akomodasi, dan pemeriksaan kesehatan.",
-          "body_md": "Tur Ijen dari Bali:\n\n- [3 Day Bromo & Ijen Volcano Discovery from Bali](/tours/from-bali/bromo-ijen-3d2n)\n- [3 Day Ijen, Bromo & Madakaripura Waterfall Journey from Bali to Surabaya](/tours/from-bali/ijen-bromo-madakaripura-3d2n)\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Expedition from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Discovery from Bali to Surabaya](/tours/from-bali/ijen-papuma-tumpak-sewu-bromo-5d4n)\n\nSebagian besar paket dari Bali berakhir di Surabaya; satu paket membawa Anda kembali ke Bali pada Hari 3. Bandingkan di [Tur dari Bali](/tours/from-bali).",
+          "body_md": "Sebagian besar paket Bali berakhir di Surabaya; satu paket membawa Anda kembali ke Bali pada Hari 3. Semua paket Ijen dari Bali beserta harga mulainya: [Tur dari Bali](/tours/from-bali).",
           "claimRefs": [
             "C2",
             "C3"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "from-surabaya",
           "question": "Bagaimana cara ke Kawah Ijen dari Surabaya?",
           "answer": "Kawah Ijen sekitar 5 sampai 6 jam perjalanan darat dari Surabaya dan Bandara Juanda, tanpa penyeberangan feri. Dalam paket JVTO, kendaraan privat dan pengemudi khusus membawa Anda ke hotel di wilayah Bondowoso, tempat pemeriksaan kesehatan dilakukan pada malam hari, lalu Anda berangkat ke pos Paltuding sekitar tengah malam. Perjalanan Ijen terpendek dari Surabaya berlangsung dua hari satu malam; yang lebih panjang menambahkan Bromo, Madakaripura, Tumpak Sewu, atau Papuma. Harga mulai per orang tercantum di setiap halaman tur.",
-          "body_md": "Tur Ijen dari Surabaya:\n\n- [2 Day Kawah Ijen Expedition from Surabaya](/tours/from-surabaya/ijen-2d1n)\n- [3 Day Ijen, Bromo & Madakaripura Waterfall Discovery from Surabaya](/tours/from-surabaya/ijen-bromo-madakaripura-3d2n)\n- [3 Day Bromo, Madakaripura & Ijen Overland from Surabaya to Bali](/tours/from-surabaya/bromo-madakaripura-ijen-3d2n)\n- [4 Day Ijen, Bromo & Madakaripura Waterfall Expedition from Surabaya](/tours/from-surabaya/ijen-bromo-madakaripura-4d3n)\n- [4 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Journey from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-4d3n)\n- [4 Day Tumpak Sewu, Bromo & Ijen Adventure from Surabaya to Bali](/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n)\n- [5 Day Ijen, Bromo, Madakaripura & Malang City Adventure from Surabaya](/tours/from-surabaya/ijen-bromo-madakaripura-malang-5d4n)\n- [5 Day Ijen, Papuma Beach, Tumpak Sewu & Bromo Nature Trip from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-5d4n)\n- [6 Day Ijen, Papuma Beach, Tumpak Sewu, Bromo & Malang City Discovery from Surabaya](/tours/from-surabaya/ijen-papuma-tumpak-sewu-bromo-malang-6d5n)\n\nSemuanya dibandingkan di [Tur dari Surabaya](/tours/from-surabaya).",
+          "body_md": "Paket berdurasi dua sampai enam hari. Semua paket Ijen dari Surabaya beserta harga mulainya: [Tur dari Surabaya](/tours/from-surabaya).",
           "claimRefs": [
             "C2",
             "C3"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "who-operates",
           "question": "Siapa operator perjalanan Kawah Ijen JVTO?",
           "answer": "Perjalanan Kawah Ijen JVTO dijalankan oleh PT Java Volcano Rendezvous, operator tur berizin yang berbasis di Bondowoso, Jawa Timur, dengan Nomor Induk Berusaha (NIB) 1102230032918, nomor yang sama dengan Tanda Daftar Usaha Pariwisata (TDUP)-nya. Pendiri Bripka Agung Sambuko, yang memimpin operasional, adalah anggota aktif Polisi Pariwisata (Polpar) Polres Bondowoso dan anggota Dewan Pengawas HPWKI, Himpunan Pelaku Wisata Khusus Ijen. JVTO beroperasi di bawah aturan BBKSDA Jawa Timur untuk TWA Kawah Ijen, dan setiap izin dipublikasikan beserta hash SHA-256.",
-          "body_md": "| Dokumen | Nomor | Penerbit |\n|---|---|---|\n| Nomor Induk Berusaha (NIB) | 1102230032918 | OSS, Kementerian Investasi/BKPM, 11 Februari 2023 |\n| Tanda Daftar Usaha Pariwisata (TDUP) | 1102230032918 | OSS, atas nama Bupati Bondowoso, 11 Februari 2023 |\n| SK pengesahan badan hukum | AHU-0010187.AH.01.01.TAHUN 2023 | Kementerian Hukum dan HAM |\n| Surat perintah Polisi Pariwisata | SPRIN/4954/XI/2020 (Polpar) | Polres Bondowoso, Kepolisian Negara Republik Indonesia |\n| Dewan Pengawas HPWKI | AHU-0001072.AH.01.07.TAHUN 2024 | SK HPWKI, Kementerian Hukum dan HAM |\n| Surat Izin Praktik dokter pemeriksa Ijen | SIP 503.446/664/DRU/4/430.9.13/2026 | DPMPTSP Bondowoso |\n\nNIB dan TDUP memang memakai satu nomor dalam sistem OSS. Surat edaran BBKSDA SE.2047, SE.1658, dan SE.35 adalah aturan yang dipatuhi JVTO, bukan izin yang diterbitkan untuk JVTO. Periksa dokumennya di [Verifikasi JVTO: legal](/verify-jvto/legal) dan catatan kepolisian di [Verifikasi JVTO: polisi dan keselamatan](/verify-jvto/police-safety).",
+          "body_md": "NIB dan TDUP memakai satu nomor yang sama, memang demikian dalam sistem OSS. Surat edaran BBKSDA SE.2047, SE.1658, dan SE.35 adalah aturan yang dijalankan JVTO, bukan izin yang diterbitkan untuk JVTO. Dokumen dan hash: [Verifikasi JVTO: legal](/verify-jvto/legal); catatan kepolisian: [Verifikasi JVTO: polisi dan keselamatan](/verify-jvto/police-safety).",
           "claimRefs": [
             "nib",
             "tdup",
@@ -5645,29 +5611,29 @@
             "C1",
             "C5"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "field-crew",
           "question": "Siapa pemandu dan pengemudi dalam perjalanan Ijen JVTO?",
           "answer": "Perjalanan Ijen JVTO dijalankan oleh kru JVTO sendiri yang dipublikasikan, masing-masing memegang Kartu Tanda Anggota (KTA) HPWKI, Himpunan Pelaku Wisata Khusus Ijen, yang bekerja di bawah pengawasan BBKSDA Jawa Timur. Pemandunya Anjas, Gufron, Rendi, Boy (Ahboy), Kiki, Taufik, dan Fauzi; pengemudinya Fredi, Joyo, Yandi, dan Holili. Pada Mei 2024 BBKSDA Jawa Timur mengadakan pelatihan tiga hari di Paltuding bagi pemandu anggota HPWKI, mencakup pencarian dan pertolongan serta penanganan medis darurat.",
-          "body_md": "| Kru | Peran | KTA HPWKI | Bahasa |\n|---|---|---|---|\n| [Anjas](/why-jvto/our-team/anjas) | Pemandu | KTA-G-2024-006 | Indonesia, Inggris |\n| [Gufron](/why-jvto/our-team/gufron) | Pemandu | KTA-G-2024-001 | Indonesia, Inggris |\n| [Rendi](/why-jvto/our-team/rendi) | Pemandu | KTA-G-2024-002 | Indonesia, Inggris |\n| [Boy (Ahboy)](/why-jvto/our-team/boy) | Pemandu | KTA-G-2024-004 | Indonesia, Inggris |\n| [Kiki](/why-jvto/our-team/kiki) | Pemandu | KTA-G-2024-008 | Indonesia, Inggris |\n| [Taufik](/why-jvto/our-team/taufik) | Pemandu | KTA-G-2024-007 | Indonesia, Inggris |\n| [Fauzi](/why-jvto/our-team/fauzi) | Pemandu | KTA-G-2024-010 | Indonesia |\n| [Fredi](/why-jvto/our-team/fredi) | Pengemudi | KTA-D-2024-005 | Indonesia, Inggris |\n| [Joyo](/why-jvto/our-team/joyo) | Pengemudi | KTA-D-2024-011 | Indonesia |\n| [Yandi](/why-jvto/our-team/yandi) | Pengemudi | KTA-D-2024-003 | Indonesia, Inggris |\n| [Holili](/why-jvto/our-team/holili) | Pengemudi | KTA-D-2024-009 | Indonesia |\n\nProgram BBKSDA itu berlangsung 20–22 Mei 2024 dengan sasaran 250 pemandu anggota HPWKI; didokumentasikan oleh BBKSDA Jawa Timur, bukan oleh JVTO. Tamu menyebut nama pemandu ini dalam ulasan mereka dan mengutip pengarahan sebelum setiap pendakian. Setiap profil menampilkan rute dan ulasan yang menyebut kru tersebut: [Tim Kami](/why-jvto/our-team).",
+          "body_md": "Program BBKSDA berlangsung 20 sampai 22 Mei 2024 dan menyasar 250 pemandu anggota HPWKI; program ini didokumentasikan oleh BBKSDA Jawa Timur, bukan oleh JVTO. Nomor KTA, bahasa, rute, dan ulasan yang menyebut setiap kru: [Tim Kami](/why-jvto/our-team).",
           "claimRefs": [
             "hpwki",
             "C7"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "reviews",
           "question": "Di mana saya bisa membaca ulasan tur Ijen JVTO?",
           "answer": "Bacalah di profil bisnis Google Maps JVTO, satu-satunya rating publik yang dikutip JVTO; skor dari platform berbeda tidak pernah dirata-ratakan menjadi satu. Halaman ulasan JVTO mengelompokkan ulasan tamu menurut platform dan tema, sehingga Anda bisa memeriksa pola, bukan kutipan tunggal, dan setiap profil kru menampilkan ulasan yang menyebut pemandu atau pengemudi itu. JVTO juga punya profil di Trustpilot, TripAdvisor, dan GetYourGuide, masing-masing dengan skornya sendiri. Halaman tur Ijen menampilkan rating tur hanya bila tur itu punya ulasannya sendiri.",
-          "body_md": "- [Ulasan, menurut platform dan tema](/why-jvto/reviews)\n- [JVTO di Google Maps](https://www.google.com/maps?cid=1266403973589689021)\n- [Profil kru beserta ulasan yang menyebut mereka](/why-jvto/our-team)\n\nJumlah ulasan tidak diketik di halaman ini karena berubah pada setiap sinkronisasi; angka terkini ada di halaman ulasan.",
+          "body_md": "Ulasan menurut platform dan tema, dengan jumlah terkini, ada di [Ulasan](/why-jvto/reviews); profil Google Maps: [JVTO di Google Maps](https://www.google.com/maps?cid=1266403973589689021).",
           "claimRefs": [
             "C6",
             "C7"
           ],
-          "lastSignificantChange": "2026-11-26"
+          "lastSignificantChange": "2026-12-08"
         },
         {
           "id": "miners",
@@ -5709,12 +5675,12 @@
           "id": "closure-plan-b",
           "question": "Apa yang terjadi bila Kawah Ijen tutup pada tanggal tur saya?",
           "answer": "Bila Kawah Ijen tutup pada tanggal Anda, JVTO menghubungi Anda lebih dulu dan mengusulkan alternatif seperti titik pandang lain, waktu yang berbeda, atau destinasi pengganti. Penutupan yang ditetapkan BBKSDA atau PVMBG berlaku untuk setiap pemesanan, termasuk pemesanan JVTO, dan malam tanpa api biru bukan penutupan. Apa yang terjadi pada pembayaran, termasuk kapan sebuah tur menjadi Lifetime Package Credit, dijelaskan sekali untuk semua destinasi di Cuaca & Penutupan.",
-          "body_md": "- **Hari Rijik** tidak pernah mengganggu pemesanan yang sudah dikonfirmasi: urutan perjalanan disusun ulang sebelumnya, misalnya Bromo atau Madakaripura lebih dulu.\n- **Api biru tidak terlihat** bukan penutupan: hal itu bergantung pada gas dan cuaca dan tidak bisa dijamin, sementara bibir kawah dan matahari terbit tetap berjalan selama jalur buka.\n- **Tidak lolos pemeriksaan:** hanya pendakian tamu itu yang dibatalkan; pemeriksaan sudah termasuk dalam paket dan biayanya tidak dikembalikan.\n- **Pembatasan resmi juga mengikat JVTO:** bila BBKSDA atau PVMBG menutup kawah, penutupan itu berlaku apa pun pemesanan Anda.\n\nAturan tertulisnya: [Kebijakan Pemesanan, Pembayaran & Pembatalan](/policy/booking-payment-cancellation) dan [Cuaca & Penutupan](/travel-guide/weather-and-closures).",
+          "body_md": "Hari Rijik tidak pernah mengganggu pemesanan yang sudah dikonfirmasi: urutan perjalanan disusun ulang sebelumnya. Penyelesaian untuk setiap kasus lain ditulis sekali: [Cuaca & Penutupan](/travel-guide/weather-and-closures) dan [Kebijakan Pemesanan, Pembayaran & Pembatalan](/policy/booking-payment-cancellation).",
           "claimRefs": [
             "POL-BPC-11",
             "C1"
           ],
-          "lastSignificantChange": "2026-11-30"
+          "lastSignificantChange": "2026-12-08"
         }
       ]
     }

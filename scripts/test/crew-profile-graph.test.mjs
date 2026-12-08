@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildPersonNode, crewReviewNodes } from "../lib/build-person.mjs";
+import * as personModule from "../lib/build-person.mjs";
+const { buildPersonNode } = personModule;
 import { entityFullNode } from "../lib/external-entities.mjs";
 import { crewReviewCount, crewReviewPlatforms, resolveCrewTokens } from "../lib/crew-review-tokens.mjs";
 
@@ -36,16 +37,16 @@ const REVIEWS = [
   const linked = buildPersonNode({ ...ANJAS, sameAs: ["https://www.instagram.com/anjasstywn"] }, "https://javavolcano-touroperator.com/why-jvto/our-team/anjas", { byAlias: new Map(), byKey: new Map(), emitted: new Map() }, "/why-jvto/our-team/anjas", REVIEWS);
   assert.deepEqual(linked.sameAs, ["https://www.instagram.com/anjasstywn"]);
   assert.equal(linked.url, "https://javavolcano-touroperator.com/why-jvto/our-team/anjas");
-  assert.equal(linked.interactionStatistic.userInteractionCount, 3, "the statistic is the Review node count");
+  assert.equal(linked.interactionStatistic.userInteractionCount, 3, "the statistic is the count of reviews naming this person");
   const driver = buildPersonNode({ ...ANJAS, role: "driver" }, "https://x/y", { byAlias: new Map(), byKey: new Map(), emitted: new Map() }, "/r", []);
   assert.equal(driver.jobTitle, "Tour Driver");
-  // The count in the sentence must equal the Review nodes in the graph.
-  assert.equal(node.review, undefined, "Person has no review property in schema.org: the Reviews name the Person instead");
-  const reviews = crewReviewNodes("anjas", REVIEWS, "https://javavolcano-touroperator.com", node["@id"]);
-  assert.equal(reviews.length, crewReviewCount("anjas", REVIEWS));
-  assert.equal(reviews.length, 3);
-  assert.ok(reviews.every((review) => review.itemReviewed["@id"] === node["@id"]), "each review is about this person");
-  assert.equal(node.interactionStatistic.userInteractionCount, 3);
+  // The count in the sentence ("Named in N reviews") equals the Person's ReviewAction count.
+  // T35 (2026-12-08): no Review node is about a Person; the per-person Review builder is gone.
+  assert.equal(node.review, undefined, "Person has no review property in schema.org");
+  assert.equal("crewReviewNodes" in personModule, false, "the Review-of-a-Person builder stays removed");
+  assert.equal(crewReviewCount("anjas", REVIEWS), 3);
+  assert.equal(node.interactionStatistic.userInteractionCount, crewReviewCount("anjas", REVIEWS));
+  assert.equal(node.interactionStatistic.interactionType, "https://schema.org/ReviewAction");
 }
 
 // Missing languages/specialties omit the property instead of emitting [].

@@ -10,7 +10,7 @@
     "navLabel": "Booking & Payments",
     "navOrder": 8,
     "scope": {
-      "answers": "How does booking a JVTO private tour work: payment steps, changes, cancellation and Lifetime Package Credit?",
+      "answers": "How does booking a JVTO private tour work in practice: checkout, payment methods and bank details, the booking portal, the e-voucher, pick-up and time zones?",
       "notHere": [
         {
           "topic": "The Ijen health certificate and screening",
@@ -19,10 +19,6 @@
         {
           "topic": "Weather, volcano alerts, closures and the Plan-B framework",
           "home": "/travel-guide/weather-and-closures"
-        },
-        {
-          "topic": "Traffic police escort for large groups",
-          "home": "/travel-guide/police-escort-for-groups"
         }
       ]
     },
@@ -31,7 +27,7 @@
     "section": "travel-guide",
     "status": "published",
     "owner": "operations",
-    "lastReviewed": "2026-08-06",
+    "lastReviewed": "2026-12-08",
     "evidenceDocumentSlugs": ["nib-1102230032918", "tdup-1102230032918", "ahu-ptjvr-2023"],
     "schemaTypes": [
       "WebPage"
@@ -57,7 +53,7 @@
         "section": "travel-guide",
         "status": "published",
         "owner": "operations",
-        "lastReviewed": "2026-08-06",
+        "lastReviewed": "2026-12-08",
         "schemaTypes": [
           "WebPage"
         ],
@@ -66,7 +62,7 @@
       "sections": [
         {
           "id": "lead",
-          "body_md": "Everything you need to know to confirm, pay, and manage a JVTO booking. The full legal text is at [javavolcano-touroperator.com/policy/booking-payment-cancellation](https://javavolcano-touroperator.com/policy/booking-payment-cancellation). What follows is the practical summary.\n\n---"
+          "body_md": "Everything you need to know to confirm, pay, and manage a JVTO booking. The binding rules in short:\n\n- **Deposit and balance**: 20% of the total booking value at checkout; if Day 1 is within 14 days, up to 100% may be required at booking. The balance is due no later than 5 days before Day 1 by card or QRIS, and 3 days before Day 1 by bank wire or Wise; cash (IDR) at the JVTO office only if approved in writing.\n- **Cancellation**: cancel the whole booking 48 hours or more before Day 1 and 100% of payments becomes Lifetime Package Credit, never cash.\n- **Full rules**: changes, partial cancellation, flight disruption and force majeure are in the [Booking, Payment & Cancellation Policy](/policy/booking-payment-cancellation).\n\nWhat follows is the practical how-to.\n\n---"
         },
         {
           "id": "how-to-book",
@@ -76,7 +72,7 @@
         {
           "id": "payment-steps-and-details",
           "title": "Payment Steps and Details",
-          "body_md": "**Standard deposit**: 20% of total booking value, processed through JVTO's secure payment gateway, **Xendit** (SSL-encrypted, PCI DSS-compliant). Pay by **credit/debit card** or **QRIS** (convenient for travellers from Indonesia and other ASEAN countries where cross-border QRIS is supported).\n\n**If Day 1 is within 14 days**: up to 100% full payment may be required at the time of booking.\n\n**Balance payment deadlines**:\n- By card or QRIS (Xendit, instant): no later than 5 days before Day 1\n- By bank wire or Wise: no later than 3 days before Day 1\n- Cash at the JVTO office (IDR only): only if approved in writing (see below)\n\n**Processing fees**: the card/QRIS fee is calculated by Xendit and shown transparently at checkout before you confirm. JVTO adds no surcharge on Wise or bank transfers (your own bank's/Wise's sending fee applies); office cash has no processing fee.\n\n**Cash balance at the JVTO office**: a cash (IDR) balance may be settled in person at the JVTO office when you arrive, before Day 1, only if approved in writing in advance — and only if you have already converted your money to IDR yourself. JVTO does not exchange currency, does not recommend or partner with any money changer, and cannot guarantee exchange rates.\n\n**All pricing is in IDR.** Prices are quoted and invoiced in Indonesian Rupiah.\n\n**Bank transfer details** (for balance payments only):\n\n| Bank | Account name | Account number | SWIFT |\n|---|---|---|---|\n| Bank BRI | PT Java Volcano Rendezvous | 001301001779564 | BRINIDJAXXX |\n| Bank BCA | PT Java Volcano Rendezvous | 1200944352 | CENAIDJAXXX |\n\nJVTO will never ask for full card numbers, CVV codes, or banking credentials via WhatsApp, chat, or email. Payments not made through the official checkout or bank accounts listed above are not valid JVTO transactions.\n\n---"
+          "body_md": "**Payment gateway**: card and QRIS payments are processed through JVTO's secure payment gateway, **Xendit** (SSL-encrypted, PCI DSS-compliant). QRIS is convenient for travellers from Indonesia and other ASEAN countries where cross-border QRIS is supported.\n\n**Processing fees**: the card/QRIS fee is calculated by Xendit and shown transparently at checkout before you confirm. JVTO adds no surcharge on Wise or bank transfers (your own bank's/Wise's sending fee applies); office cash has no processing fee.\n\n**Cash balance at the JVTO office**: a cash (IDR) balance may be settled in person at the JVTO office when you arrive, before Day 1, only if approved in writing in advance — and only if you have already converted your money to IDR yourself. JVTO does not exchange currency, does not recommend or partner with any money changer, and cannot guarantee exchange rates.\n\n**All pricing is in IDR.** Prices are quoted and invoiced in Indonesian Rupiah.\n\n**Bank transfer details** (for balance payments only):\n\n| Bank | Account name | Account number | SWIFT |\n|---|---|---|---|\n| Bank BRI | PT Java Volcano Rendezvous | 001301001779564 | BRINIDJAXXX |\n| Bank BCA | PT Java Volcano Rendezvous | 1200944352 | CENAIDJAXXX |\n\nJVTO will never ask for full card numbers, CVV codes, or banking credentials via WhatsApp, chat, or email. Payments not made through the official checkout or bank accounts listed above are not valid JVTO transactions.\n\n---"
         },
         {
           "id": "foc-group-discount-scheme",
@@ -91,7 +87,7 @@
         {
           "id": "your-e-voucher--the-booking-reference",
           "title": "Your E-Voucher — The Booking Reference",
-          "body_md": "The Official E-Voucher (PDF) is issued after deposit payment. It is your primary booking reference. Keep it accessible throughout your trip — digital on your phone is sufficient for most checkpoints; a paper passport may be required at crater-access gates.\n\nThe E-Voucher shows: tour dates, package inclusions, pick-up time and location, contact details for WhatsApp and email, and payment status.\n\nIn all disputes, the E-Voucher takes precedence over verbal confirmations or informal messages. Check it when it arrives and flag any discrepancies to JVTO immediately.\n\n---"
+          "body_md": "The Official E-Voucher (PDF) is issued after deposit payment. It is your primary booking reference. Keep it accessible throughout your trip — digital on your phone is sufficient for most checkpoints; a paper passport may be required at crater-access gates.\n\nThe E-Voucher shows: tour dates, package inclusions, pick-up time and location, contact details for WhatsApp and email, and payment status.\n\nIn all disputes, the E-Voucher takes precedence over verbal confirmations or informal messages; the full order of documents is in the [Policy Hub](/policy). Check it when it arrives and flag any discrepancies to JVTO immediately.\n\n---"
         },
         {
           "id": "how-your-crew-meets-you",
@@ -105,16 +101,6 @@
           "id": "time-zones-java-and-bali",
           "title": "Time zones: Java (WIB) and Bali (WITA)",
           "body_md": "All JVTO destinations are in East Java, which keeps **Java time (WIB, UTC+7)**. Bali keeps **Bali time (WITA, UTC+8)**, one hour ahead of Java.\n\n- Every time in your E-Voucher, itinerary and confirmations is **Java time (WIB)**. Your crew also states the zone when they give you a time, for example \"08:00 Java time (WIB)\" or \"10:45 Bali time (WITA)\".\n- Going from Java to Bali, add one hour. For example, leaving Ketapang at 10:00 WIB and crossing in about 45 minutes puts you in Bali at 10:45 WIB, which is 11:45 WITA.\n- Going from Bali to Java, subtract one hour. A flight that leaves Denpasar at 14:00 WITA leaves at 13:00 Java time (WIB).\n- Flight tickets show the local time of each airport, so check the zone of the airport you leave from when you plan your transfer buffer. A Surabaya to Denpasar flight that departs at 10:00 WIB and takes about one hour lands at 12:00 WITA.\n\n---"
-        },
-        {
-          "id": "amendments-and-reschedules",
-          "title": "Amendments and Reschedules",
-          "body_md": "One free reschedule is available if requested 48 hours or more before Day 1, subject to availability. Reschedules requested less than 48 hours before Day 1 are not permitted.\n\nSignificant route changes that alter the primary destination sequence are not available — JVTO does not offer unbundled or transport-only services.\n\n---"
-        },
-        {
-          "id": "cancellation-and-package-credit",
-          "title": "Cancellation and Package Credit",
-          "body_md": "**Full cancellation:**\n- **≥ 48 hours before Day 1**: 100% converts to Lifetime Package Credit — never cash. Non-expiring; locked to the same package, traveler count and price; cannot be split or changed to another package; transferable to another person once, with written authorisation.\n- **< 48 hours before Day 1, or a no-show**: booking forfeited; no Package Credit is issued.\n\n**Partial cancellation** (some travelers drop while at least two paying travelers remain) — cash refund on the cancelled seats only: **100%** if ≥ 48 hours before Day 1, **50%** if < 48 hours, **0%** once the tour has started. Dropping below two paying travelers is treated as a full cancellation.\n\n**Flight disruption** — if a verified natural transport disruption (for example volcanic ash) cancels your flight, your package can be reactivated once for a **50% Recovery Fee** of the original confirmed package price.\n\nCash refunds are not available for a **full** guest-initiated cancellation. For closures caused by a verified official event, the remedy depends on timing and is set out in the Booking, Payment & Cancellation Policy and under Plan-B in the Weather & Closures guide."
         }
       ],
       "related": [
@@ -145,21 +131,9 @@
         {
           "question": "When is the balance due if I paid deposit?",
           "answer": "By card: no later than 5 days before Day 1. By bank transfer/Wise: no later than 3 days before Day 1. Cash (IDR) is only if approved in writing and settled at the JVTO office before departure."
-        },
-        {
-          "question": "What happens if I cancel 48 hours or more before Day 1?",
-          "answer": "Guest-initiated cancellations at ≥48 hours convert 100% of payments received into JVTO Package Credit (not cash refund)."
-        },
-        {
-          "question": "What happens if I cancel less than 48 hours before Day 1 or no-show?",
-          "answer": "Late cancellations and no-shows forfeit the booking; no Package Credit is created."
-        },
-        {
-          "question": "Where do I find the binding rules?",
-          "answer": "Use /policy/booking-payment-cancellation and your Official E-Voucher / Invoice (PDF). If anything differs, the voucher/policies take precedence."
         }
       ],
-      "lastReviewed": "2026-08-06",
+      "lastReviewed": "2026-12-08",
       "owner": "knowledge-faq",
       "reviewStatus": "domain-owner-assigned-by-audit"
     }

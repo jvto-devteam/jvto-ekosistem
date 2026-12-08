@@ -125,7 +125,7 @@
       "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
-      "optionalTypes": [],
+      "optionalTypes": ["ItemList", "ListItem", "TouristAttraction"],
       "singletonTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
       "requiredIdFragments": ["#webpage", "#faq", "#organization"],
@@ -200,13 +200,13 @@
     "travel-guide/detail": {
       "enforcement": "ekosistem-artifact",
       "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
-      "routeCount": 11,
+      "routeCount": 9,
       "requiredTypes": ["WebPage", "Organization", "TravelAgency", "LocalBusiness"],
       "optionalTypes": ["Article", "FAQPage"],
       "singletonTypes": ["WebPage", "Article", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
       "requiredIdFragments": ["#webpage", "#organization"],
-      "note": "Article present on 2 of 11 routes and FAQPage on 8 of 11, so both are optional, not required. Declaring either required would fail the majority of the group; declaring FAQPage forbidden would fail the other eight.",
+      "note": "Article present on 2 of 9 routes and FAQPage on 7 of 9 (2026-12-08, after rijik-monthly-closure and police-escort-for-groups were merged into weather-and-closures and safety-on-tours), so both are optional, not required. Declaring either required would fail the majority of the group; declaring FAQPage forbidden would fail the seven that carry it.",
       "webAssembledTypes": { "sampledRoute": "/travel-guide/mount-bromo-logistics", "types": ["BreadcrumbList", "WebSite"] }
     },
     "policy": {
@@ -291,12 +291,12 @@
       "enforcement": "ekosistem-artifact",
       "routeCount": 231,
       "countRule": "floor",
-      "requiredTypes": ["Review", "Organization", "TravelAgency", "LocalBusiness"],
-      "optionalTypes": ["TouristTrip", "Product"],
+      "requiredTypes": ["Organization", "TravelAgency", "LocalBusiness"],
+      "optionalTypes": ["Review", "TouristTrip", "Product"],
       "singletonTypes": ["Review", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList", "FAQPage"],
-      "requiredIdFragments": ["#review", "#organization"],
-      "note": "Exactly two nodes per route: the Organization reference and one top-level Review (#review), which jvto-web points WebPage.mainEntity at. Until 2026-09-27 the Review was nested in a Product named after the package; the page is about one review, not a product. FAQPage is forbidden here on top of the two global forbids: a review permalink answers no question, and the backlog named this forbid explicitly. routeCount is a FLOOR, not an equality - this is the one group whose artifacts an automated sync writes. sync-google-reviews.yml runs `npm run validate:schema` and then commits why-jvto__reviews__*.schema-output.json in the same job, so an exact count would make every genuinely new Google review fail the workflow that produced it. Measured 2026-09-08: authored at 231, and a sync twenty minutes later brought 233. 231 stays as the floor deliberately - raising it on every sync would be maintenance with no signal. Production trails at 228, a deployment lag tracked as SITEMAP_PRODUCTION_LAG_REVIEWS.",
+      "requiredIdFragments": ["#organization"],
+      "note": "2026-12-08 (audit pack T35, owner default Q3): Review moved from requiredTypes to optionalTypes and #review from requiredIdFragments. A review that praises one crew member and names no package gets NO Review node (never a Review of a Person); its permalink file keeps only the Organization reference, the review text stays on the archive page, and scripts/test/no-review-of-person.test.mjs is the gate. 34 of 269 records on that date. Every other review still emits exactly one #review. Before that: exactly two nodes per route: the Organization reference and one top-level Review (#review), which jvto-web points WebPage.mainEntity at. Until 2026-09-27 the Review was nested in a Product named after the package; the page is about one review, not a product. FAQPage is forbidden here on top of the two global forbids: a review permalink answers no question, and the backlog named this forbid explicitly. routeCount is a FLOOR, not an equality - this is the one group whose artifacts an automated sync writes. sync-google-reviews.yml runs `npm run validate:schema` and then commits why-jvto__reviews__*.schema-output.json in the same job, so an exact count would make every genuinely new Google review fail the workflow that produced it. Measured 2026-09-08: authored at 231, and a sync twenty minutes later brought 233. 231 stays as the floor deliberately - raising it on every sync would be maintenance with no signal. Production trails at 228, a deployment lag tracked as SITEMAP_PRODUCTION_LAG_REVIEWS.",
       "webAssembledTypes": { "sampledRoute": "/why-jvto/reviews/100", "types": ["BreadcrumbList", "WebPage", "WebSite"] }
     }
   }

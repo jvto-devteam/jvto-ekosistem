@@ -6,7 +6,7 @@ import { crewPersonSummary, loadCrewSocialLinks } from "./lib/build-crew-graph.m
 import { resolveCrewEvidence } from "./lib/build-crew-evidence.mjs";
 import { resolveCrewOperations } from "./lib/build-crew-operations.mjs";
 import { buildContactPoint, buildHomeOrganizationExtras, buildHomeWebPageExtras, buildProofLibrary, buildTourCatalogNode } from "./lib/build-home-schema.mjs";
-import { buildPersonNode, crewReviewNodes } from "./lib/build-person.mjs";
+import { buildPersonNode } from "./lib/build-person.mjs";
 import { emitEntity, entityReference, loadExternalEntities, resolveEntity } from "./lib/external-entities.mjs";
 import { buildVerifyPageEvidence, loadEvidenceLedger } from "./lib/evidence-ledger.mjs";
 import { buildGuideWebPageExtras } from "./lib/build-guide-schema.mjs";
@@ -295,6 +295,34 @@ async function buildSchemaOutput(source) {
     if (source.meta?.lastReviewed) hubPage.lastReviewed = source.meta.lastReviewed;
   }
 
+  if (source.route === "/destinations") {
+    // T41 (audit pack 2026-12-08): the hub lists its five pillars once, pointing at each pillar's own
+    // TouristAttraction node (#attraction, built by generate-destination-schema) so the entities join up.
+    const order = source.content?.payload?.pageContent?.destinationOrder ?? [];
+    const pillars = [];
+    for (const slug of order) {
+      const doc = await readJson(`1-knowledge-and-evidence-core/destination-knowledge/${slug}.content.json`);
+      if (doc?.route && doc?.name) pillars.push(doc);
+    }
+    if (pillars.length) {
+      const listId = `${pageUrl}#destination-index`;
+      nodes.find((n) => n["@id"] === `${pageUrl}#webpage`).mainEntity = { "@id": listId };
+      nodes.push({
+        "@id": listId,
+        "@type": "ItemList",
+        name: source.content.payload.pageContent?.hero?.heading || source.meta?.title || "",
+        numberOfItems: pillars.length,
+        itemListElement: pillars.map((doc, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `https://javavolcano-touroperator.com${doc.route}`,
+          name: doc.name,
+          item: { "@type": "TouristAttraction", "@id": `https://javavolcano-touroperator.com${doc.route}#attraction`, name: doc.name, url: `https://javavolcano-touroperator.com${doc.route}` },
+        })),
+      });
+    }
+  }
+
   if (source.route === "/travel-guide") {
     // The hub lists its guides once, here, from the same sources that render them. jvto-web used to
     // assemble this list from its own typed slugs, which dropped three guides for months.
@@ -431,8 +459,6 @@ async function buildSchemaOutput(source) {
     );
     if (personNode) {
       nodes.push(personNode);
-      // The guests' reviews of this person: Review nodes that name the Person they are about.
-      nodes.push(...crewReviewNodes(record.code, publishedReviews, "https://javavolcano-touroperator.com", personNode["@id"]));
       // ProfilePage must say whose profile it is; without mainEntity the Person
       // sat in the graph unattached to the page that exists to describe them.
       const profilePage = nodes.find((n) => n["@id"] === `${pageUrl}#webpage`);

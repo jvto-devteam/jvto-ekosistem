@@ -241,7 +241,7 @@ const PAGE_URL = "https://javavolcano-touroperator.com/tours/from-bali/bromo-ije
 // banner; a photo without a creator is not emitted. No fieldGallery = the banner alone, unchanged.
 {
   const SITE = "https://javavolcano-touroperator.com";
-  const rights = { licensePath: "/policy/image-license", acquireLicensePath: "/contact" };
+  const rights = { licensePath: "/policy/image-license", acquireLicensePath: "/policy/image-license" };
   const pkg = {
     ...FULL_PKG,
     fieldGallery: [

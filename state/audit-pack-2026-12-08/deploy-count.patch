@@ -1,0 +1,18 @@
+diff --git a/.github/workflows/deploy-vps.yml b/.github/workflows/deploy-vps.yml
+index 33e3f13..822f140 100644
+--- a/.github/workflows/deploy-vps.yml
++++ b/.github/workflows/deploy-vps.yml
+@@ -176,8 +176,11 @@ jobs:
+           // output (owner decision OD-D, master plan Wave 2; scripts/generate-destination-schema.mjs).
+           // 55 since 2026-12-02: /policy/image-license, the licence page the destination field photos
+           // point at (license / acquireLicensePage; owner 2026-12-02).
+-          if (contentRoutes.length !== 55) {
+-            throw new Error(`Expected 55 live-aligned CMS routes, got ${contentRoutes.length}`);
++          // 53 since 2026-12-08: /travel-guide/rijik-monthly-closure and /travel-guide/police-escort-for-groups
++          // were merged into weather-and-closures and safety-on-tours (audit pack 2026-12-08, owner choice B;
++          // redirects in state/redirects-2026-12-08.json).
++          if (contentRoutes.length !== 53) {
++            throw new Error(`Expected 53 live-aligned CMS routes, got ${contentRoutes.length}`);
+           }
+ 
+           const reviews = JSON.parse(

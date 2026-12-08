@@ -166,23 +166,31 @@
     }
   ],
   "bookingChannel": "Website only — bookings are created, confirmed, modified, cancelled, and transferred only on javavolcano-touroperator.com; WhatsApp and email are support channels.",
+  "siteTrustStrip": {
+    "_note": "Audit pack 2026-12-08 T32: the one-line trust strip on every route except /verify-jvto/* and /contact (which keep the three full tiles). Names only, no registration numbers; the numbers live on /verify-jvto/legal.",
+    "text": "Tourist Police-Led · Licensed Operator · Bondowoso Office",
+    "href": "/verify-jvto"
+  },
   "siteTrustTiles": [
     {
       "id": "police",
       "href": "/verify-jvto/police-safety",
       "label": "Tourist Police-Led",
+      "compact": "Tourist Police-Led Private Tours",
       "text": "Founder Bripka Agung Sambuko is assigned to Tourist Police (POLPAR) Bondowoso under order Sprin/4954/XI/2020. Read the order and what it covers."
     },
     {
       "id": "licensed",
       "href": "/verify-jvto/legal",
       "label": "Licensed Operator",
+      "compact": "Licensed East Java Operator",
       "text": "PT Java Volcano Rendezvous. NIB (Indonesian Business Identification Number) and TDUP (Tourism Business Registration) No. 1102230032918."
     },
     {
       "id": "office",
       "href": "/contact",
       "label": "Bondowoso Office",
+      "compact": "Bondowoso Office",
       "text": "Jl. Khairil Anwar No.102 A, Bondowoso, East Java: the office that plans, staffs and answers for every booked trip."
     }
   ],

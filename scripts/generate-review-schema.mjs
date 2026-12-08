@@ -138,7 +138,8 @@ async function writeDetailFile(review, crewRoster) {
     route,
     domain: "why-jvto",
     slug: `reviews/${review.id}`,
-    json_ld: composeGraph([orgNode, reviewNode, ...[buildReviewTripStub(review, BASE_URL)].filter(Boolean)]),
+    // reviewNode is null for a review that praises one crew member and names no package (T35): no Review node.
+    json_ld: composeGraph([orgNode, ...[reviewNode, buildReviewTripStub(review, BASE_URL)].filter(Boolean)]),
     source_trace: {
       generated_at: GENERATED_AT,
       source_files: [REVIEWS_SOURCE_PATH],

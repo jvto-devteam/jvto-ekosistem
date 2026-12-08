@@ -124,15 +124,20 @@ const credentialByHash = new Map(
   (credentials.credentials ?? []).filter((c) => c.sha256).map((c) => [String(c.sha256).toLowerCase(), c]),
 );
 const verifyUrlBySlug = new Map();
+// Press groups carry the publisher and publication date (audit pack T30); credentials win when both exist.
+const publisherBySlug = new Map();
 for (const group of inventory.verification_credentials ?? []) {
-  const url = group.identifiers?.registry_url;
-  if (!url) continue;
-  for (const slug of group.evidence_asset_slugs ?? []) verifyUrlBySlug.set(slug, url);
+  const ids = group.identifiers ?? {};
+  for (const slug of group.evidence_asset_slugs ?? []) {
+    if (ids.registry_url) verifyUrlBySlug.set(slug, ids.registry_url);
+    if (ids.publisher) publisherBySlug.set(slug, { issuer: ids.publisher, issuedAt: ids.published_date ?? null });
+  }
 }
 for (const record of evidenceRecords) {
   const credential = credentialByHash.get(record.contentHash);
-  record.issuer = credential?.recognizedBy ?? null;
-  record.issuedAt = credential?.dateIssued ?? record.issuedAt;
+  const press = publisherBySlug.get(record.evidenceId);
+  record.issuer = credential?.recognizedBy ?? press?.issuer ?? null;
+  record.issuedAt = credential?.dateIssued ?? press?.issuedAt ?? record.issuedAt;
   record.documentNumber = credential?.value ?? null;
   record.documentUrl = /^(https?:\/\/|\/)/.test(record.sourceRef) ? record.sourceRef : null;
   record.verifyUrl = verifyUrlBySlug.get(record.evidenceId) ?? null;

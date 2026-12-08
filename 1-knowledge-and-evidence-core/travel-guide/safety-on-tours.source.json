@@ -10,7 +10,7 @@
     "navLabel": "Safety on Tours",
     "navOrder": 7,
     "scope": {
-      "answers": "How does JVTO plan for safety on private volcano tours, including briefings, gas masks and emergency handling?",
+      "answers": "How does JVTO plan for safety on private volcano tours, including briefings, gas masks, the traffic police escort for large groups and emergency handling?",
       "notHere": [
         {
           "topic": "Weather, volcano alerts, closures and the Plan-B framework",
@@ -23,10 +23,6 @@
         {
           "topic": "Packing list and fitness",
           "home": "/travel-guide/packing-and-fitness"
-        },
-        {
-          "topic": "Traffic police escort for large groups",
-          "home": "/travel-guide/police-escort-for-groups"
         }
       ]
     },
@@ -35,10 +31,11 @@
     "section": "travel-guide",
     "status": "published",
     "owner": "operations",
-    "lastReviewed": "2026-08-04",
+    "lastReviewed": "2026-12-08",
     "evidenceDocumentSlugs": [
       "sprin-polpar",
-      "hpwki-approval"
+      "hpwki-approval",
+      "sprin-wal-travel-2024-02-12"
     ],
     "schemaTypes": [
       "WebPage"
@@ -69,7 +66,7 @@
         "section": "travel-guide",
         "status": "published",
         "owner": "operations",
-        "lastReviewed": "2026-08-04",
+        "lastReviewed": "2026-12-08",
         "schemaTypes": [
           "WebPage"
         ],
@@ -94,6 +91,14 @@
               "type": "grid",
               "dataRef": "road-situations"
             }
+          ]
+        },
+        {
+          "id": "police-escort-for-groups",
+          "title": "Traffic Police Escort for Tourist Groups",
+          "body_md": "### What a traffic police escort is\n\nA traffic police escort in East Java is a formal arrangement between JVTO and the relevant Traffic Police unit (**Ditlantas**). When approved, uniformed traffic police travel in official police vehicles, under written orders (SPRIN documentation), to help manage road flow on specific segments — particularly high-traffic junctions and toll-road exits — for large vehicle convoys.\n\nJVTO does not provide escort vehicles itself. The escort, when it occurs, is provided by the Indonesian National Police under a formal request process — it is not a security detail in the personal-protection sense, and it does not bypass speed limits, road rules, or grant preferential access to national parks or restricted sites.\n\nThe escort operates under official police authority, not JVTO instruction. Its role ends at the handoff point — for Ijen or Bromo itineraries, BBKSDA jurisdiction begins at the crater gate, where the JVTO guide takes over for the hiking section.\n\n### How it works\n\n1. JVTO submits a formal request to the competent Traffic Police unit — including group size, vehicle count, route, and date.\n2. The request is reviewed against current regulations, unit availability, and route specifications.\n3. If approved, the escort is issued with written orders (SPRIN documentation). JVTO has existing police-cooperation framework documents on file.\n4. On the day, uniformed traffic police in official vehicles accompany the convoy on designated road segments — for example, from a toll exit to Bondowoso.\n\nNo unofficial on-road payments are associated with a JVTO-coordinated escort. If anyone requests payment on the road during an escort, report it to JVTO immediately.\n\n### Who qualifies\n\nThe escort is a coordination service for large vehicle convoys that meet the qualifying group size — **typically around 18 guests or more**. It is not a default inclusion for smaller groups, and not part of any standard JVTO package unless it is written on your E-Voucher.\n\nWhether a specific route and date are approved depends on regulations, Traffic Police unit availability, and route definitions at the time of request. **Approval is not guaranteed.** If your group meets the qualifying size, raise the escort request when you contact JVTO for your initial quotation — include group size, vehicle count, proposed route, and travel dates. If approved, escort costs are listed explicitly in your programme and invoice — no post-booking additions.\n\n**On file.** JVTO holds one such order, SPRIN/70/II/HUK.6.6./2024 dated 2024-02-12 from Satlantas Polres Bondowoso, and its founder's Tourist Police commission is SPRIN/4954/XI/2020. Both are published with their hashes: [SPRIN documents](/verify-jvto/police-safety).\n\n---",
+          "claimIds": [
+            "OPS-POLICE"
           ]
         },
         {
@@ -180,7 +185,7 @@
           ]
         }
       ],
-      "lastReviewed": "2026-08-04",
+      "lastReviewed": "2026-12-08",
       "owner": "knowledge-faq",
       "reviewStatus": "domain-owner-assigned-by-audit"
     }
