@@ -125,7 +125,7 @@
       "requiredPageProperties": ["inLanguage", "publisher", "lastReviewed"],
       "routeCount": 1,
       "requiredTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
-      "optionalTypes": [],
+      "optionalTypes": ["ItemList", "ListItem", "TouristAttraction"],
       "singletonTypes": ["CollectionPage", "FAQPage", "Organization", "TravelAgency", "LocalBusiness"],
       "forbiddenTypes": ["WebSite", "BreadcrumbList"],
       "requiredIdFragments": ["#webpage", "#faq", "#organization"],
