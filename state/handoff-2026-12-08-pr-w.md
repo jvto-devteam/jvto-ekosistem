@@ -26,3 +26,10 @@ validate, test:guards, test:stale, test:redirects, tsc, build: lulus. 13 rute 20
 - E15 memberi nama `#destination-index` untuk daftar destinasi; web memakai `#destination-list`. Tidak merusak.
 - Tes design-kit gagal sejak sebelum pekerjaan ini.
 - Pengaman G3 kecil dari review: FooterTrust tanpa strip = tiles di semua rute; DestinationsHub H1 kosong bila heading dan title hilang; Navbar mobile membaca `trustCompact[1]` berdasarkan posisi. Data saat ini lengkap.
+
+## Audit sebelum merge (2026-12-08, permintaan pemilik, pembanding APPROVED_PLAN.md)
+- PR-E: semua butir E01–E21, Fase 0 dan gerbang 1.22 sesuai (339 rute / 53 CMS, `.github/` hanya patch 55→53, nol tautan rijik aktif, tiga blok "pindah dulu" tanpa isi hilang).
+- Diperbaiki: matriks kepercayaan mengaku 90/90 padahal panel Six Questions sudah dicabut dari 2 halaman kebijakan (keputusan C). Kini jujur 83/90; 7 sel dinamai, test mengunci shrink-only, 7 slot `trust-matrix-gap-*` di `goals.json backlog`. Tanpa teks baru di halaman.
+- Catatan supersede `policy-hub-precedence-shown-twice-until-gate-changes` kini memuat buktinya (build lokal: gate visible-content lulus, "Document Precedence" sekali di `/policy`).
+- PR-W: W01–W13 sesuai; W05 dilengkapi (daftar "More guests" di profil kru menaut ke tur; tanpa fallback ke `/tours`), commit `8412060f`.
+- Sengaja tidak dikerjakan: tabel arsip khusus history-artifacts (data hanya 1 snapshot, sudah tampil), hapus 2 gambar og panduan pensiun (gerbang pemilik), fallback "View Cancellation Policy" (teks lama, hanya bila data hilang), komentar sejarah di `sitemap.ts` (catatan masa lalu, bukan klaim kini).
