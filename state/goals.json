@@ -226,6 +226,20 @@
   ],
   "decisions": [
     {
+      "id": "audit-pack-2026-12-08-owner-choices",
+      "date": "2026-12-08",
+      "decision": "Content audit pack 2026-12-08 (state/audit-pack-2026-12-08/) is executed as written. A: review consolidation stays (permalinks stay 308 to the archive); review cards link to their tour page with packageName as anchor. B: /travel-guide/rijik-monthly-closure is merged into /travel-guide/weather-and-closures#rijik-monthly-closure and /travel-guide/police-escort-for-groups into /travel-guide/safety-on-tours#police-escort-for-groups, both 301 (CMS routes 55 -> 53, route index 341 -> 339). C: the Six Questions block is removed from /policy/booking-payment-cancellation, /policy/inclusions-exclusions and /why-jvto/the-jvto-difference; the KTA (OPS-CREW) card is removed from /policy/inclusions-exclusions. E: the /travel-guide title drops \"Rulebook\". F: on the destination pillars, cross-page duplication is cut; the 22 answer blocks and their ids stay. D (/id/) and G (Organization rating) are NOT changed. Data conflicts are decided by the agent in this order: owner decision, primary document/registry, majority of independent sources, topic home; the losing text is deleted in the same commit. Already decided: Ijen crater-rim temperature on packing-and-fitness becomes 5-10 C before dawn (5-8 C in July-August); the /policy hub version stat names exactly the documents that are v5; the booking policy carries \"Last reviewed 2026-08-11\" and no version number.",
+      "why": "Owner 2026-12-08 in session: \"Keputusan saya, jalankan tanpa tanya ulang: A: tetap konsolidasi ulasan, perkuat tautan ulasan ke halaman paket (anchor = packageName). B: 301 rijik-monthly-closure ke weather-and-closures, police-escort-for-groups ke safety-on-tours. C: cabut Six Questions dari /policy/booking-payment-cancellation, /policy/inclusions-exclusions, /why-jvto/the-jvto-difference; cabut KTA dari inclusions. E: judul /travel-guide tanpa Rulebook. F: pangkas duplikasi lintas halaman di pilar destinasi; 22 blok dan id-nya tetap. D (/id/) dan G (rating Organization): JANGAN diubah.\"",
+      "supersedes": [
+        "ia-audit-travel-guide-keeps-eleven-guides",
+        "six-questions-block-stays-on-its-pages (three routes only)",
+        "travel-guide-text-edits-by-approval (the /travel-guide hub title only)",
+        "policy-hub-precedence-shown-twice-until-gate-changes"
+      ],
+      "note": "Reaffirmed unchanged: id-locale-restored, org-rating-removed, tour-page-ijen-screening-one-home, crew-permanent-proof-from-reviews (KTA stays on its home, the crew profiles). Spec: state/audit-pack-2026-12-08/{CLAUDE,TECH_SPEC,EXECUTION_PLAN,APPROVED_PLAN}.md.",
+      "undo": "git revert the PR-E commits per task; 301s are undone in jvto-web next.config.ts and the two guide sources restored from the parent commit."
+    },
+    {
       "id": "guest-trip-photos-consented",
       "date": "2026-12-02",
       "decision": "Trip photos from the crew photo group ('JVTO BEST PICT') may be published with guests' faces visible: guests have agreed (owner, 2026-12-02). Each published photo is credited to the crew member who shared it in the group (uploader = photographer, owner 2026-12-02), as a roster code that resolves to /why-jvto/our-team/<code>#person. Files are served from jvto-web public/images/destinations/; captions, credit, upload date and sha256 live in each pillar's gallery[] in destination-knowledge/<slug>.content.json, and the destination graph states each photo as an ImageObject with that creator.",
@@ -521,6 +535,7 @@
     },
     {
       "id": "travel-guide-pilot-order",
+      "note_2026_12_08": "The family is now hub plus 9 guides (two merged, audit-pack-2026-12-08-owner-choices).",
       "date": "2026-10-18",
       "decision": "Pilot of the page-family approach is /travel-guide (hub plus 11 guides), worked in both repos to completion in order P0-P8, starting with P1 (one list of the family's pages). No other page family is touched until P8 closes the pilot.",
       "why": "The owner asked for one page worked through end to end so the work does not sprawl or get repeated. /travel-guide has a closed scope (19 web files, 41 ekosistem files), one existing template, and holds the page closest to AI probe question Q1 (Ijen health certificate).",
@@ -535,6 +550,7 @@
     },
     {
       "id": "travel-guide-text-edits-by-approval",
+      "superseded_by": "audit-pack-2026-12-08-owner-choices (only the /travel-guide hub title and H1; other guide text still needs approval per page)",
       "date": "2026-10-18",
       "decision": "Page text in the travel-guide pilot is not changed without the owner's approval per page. Repeated structure (for example the hub's second heading equal to its H1) may be tidied without changing words. Proposed wording for answer-first blocks over 60 words and for long titles is prepared after P3 and saved only when approved.",
       "why": "Repo guardrail: no content or copy rewrites. Measured 2026-10-18: 8 of 12 answer-first blocks exceed the 40-60 word guideline (docs/answer-first-editorial-rules.md); no test enforces it for travel-guide.",
@@ -542,6 +558,7 @@
     },
     {
       "id": "ia-audit-travel-guide-keeps-eleven-guides",
+      "superseded_by": "audit-pack-2026-12-08-owner-choices",
       "date": "2026-11-20",
       "decision": "/travel-guide/police-escort-for-groups and /travel-guide/rijik-monthly-closure stay as their own pages. The 301 merges proposed by the 2026-11-20 IA audit (TG-11 into safety-on-tours, TG-12 into weather-and-closures) are not carried out.",
       "why": "Decision travel-guide-pilot-order (2026-10-18) already fixes the family as hub plus 11 guides. Measured 2026-11-20: both routes have their own *.source.json, an entry in route-output-index.json, are served by travel-guide/[slug]/page.tsx and return HTTP 200; check:single-home reports 0 new groups for the family. Audit figures: 35 and 58 GA4 sessions in 90 days, 0 GSC clicks.",
@@ -577,6 +594,7 @@
     },
     {
       "id": "six-questions-block-stays-on-its-pages",
+      "superseded_by": "audit-pack-2026-12-08-owner-choices (only for /policy/booking-payment-cancellation, /policy/inclusions-exclusions, /why-jvto/the-jvto-difference; the other ten routes keep the block)",
       "date": "2026-11-20",
       "decision": "The \"Six questions to ask any operator\" evidence block stays on the pages that show it, including the policy pages. The removal proposed by the 2026-11-20 IA audit is not carried out.",
       "why": "Measured 2026-11-20: one data home (evidence-amplification/governance.json) and one web component (components/evidence/TravelerQuestions.tsx); visible on 6 of 12 sampled pages. It is repeated display of one source, not repeated authoring, and it puts evidence beside the claims it supports.",
