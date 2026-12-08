@@ -75,8 +75,28 @@ for (const id of new Set(audits.flatMap((a) => a.claimIds))) {
   assert.deepEqual(empty, [], "matrix cells without claim or evidence");
   // The homepage renders no panel (hero stays positioning, word budget): all six answered in its own sections.
   assert.ok(matrix.find((r) => r.route === "/").cells.every((c) => c.onPage), "homepage must answer all six questions in its sections");
+  // The panel is credited only where it renders (governance.json travelerQuestionsRoutes); owner choice C
+  // (2026-12-08) took it off two policy pages, so their cells without an on-page claim are unanswered.
+  const governance = JSON.parse(await readFile("1-knowledge-and-evidence-core/evidence-amplification/governance.json", "utf8"));
+  const panelRoutes = new Set(governance.travelerQuestionsRoutes);
+  for (const c of cells) {
+    if (!c.onPage && !panelRoutes.has(c.route)) assert.equal(c.answered, false, `${c.route} ${c.questionId} credited to a panel that does not render`);
+  }
+  // Defect injection: the same cell on a route without the panel must not count as answered.
+  {
+    const offPanel = cells.find((c) => !c.onPage && !panelRoutes.has(c.route));
+    assert.ok(offPanel && offPanel.where === null, "an off-panel cell has no panel 'where'");
+  }
+  // Unanswered cells may only shrink: these 7 follow choice C (goals.json backlog trust-matrix-gap-*).
+  const KNOWN_UNANSWERED = new Set([
+    "/policy/booking-payment-cancellation Q1", "/policy/booking-payment-cancellation Q2", "/policy/booking-payment-cancellation Q5",
+    "/policy/inclusions-exclusions Q1", "/policy/inclusions-exclusions Q2", "/policy/inclusions-exclusions Q4", "/policy/inclusions-exclusions Q6",
+  ]);
+  const unanswered = cells.filter((c) => !c.answered).map((c) => `${c.route} ${c.questionId}`);
+  for (const u of unanswered) assert.ok(KNOWN_UNANSWERED.has(u), `new unanswered trust cell: ${u}`);
+  const answered = cells.length - unanswered.length;
   const matrixFile = await readFile("state/qa/core-trust-matrix.md", "utf8");
-  assert.ok(matrixFile.includes("**90/90**"), "state/qa/core-trust-matrix.md is stale: run node scripts/lib/claim-coverage.mjs --matrix");
+  assert.ok(matrixFile.includes(`**${answered}/90**`), "state/qa/core-trust-matrix.md is stale: run node scripts/lib/claim-coverage.mjs --matrix");
 }
 
 console.log(`claim-coverage.test.mjs: all assertions passed (${audits.length} routes, ${audits.reduce((n, a) => n + a.trustCritical, 0)} trust-critical paragraphs)`);
