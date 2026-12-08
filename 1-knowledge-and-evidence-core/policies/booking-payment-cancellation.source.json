@@ -71,6 +71,21 @@
           ]
         },
         {
+          "id": "at-a-glance",
+          "title": "At a glance: payment, cancellation and credit",
+          "blocks": [
+            {
+              "type": "markdown",
+              "body_md": "| Situation | When | What happens |\n|---|---|---|\n| Deposit | Day 1 is more than 14 days away | 20% of the total booking value, paid on the website |\n| Close departure | Day 1 is within 14 days | Up to 100% full payment may be required |\n| Balance by card | No later than 5 days before Day 1 | Balance paid in full |\n| Balance by bank wire or Wise | No later than 3 days before Day 1 | Balance paid in full |\n| Whole booking cancelled | 48 hours or more before Day 1 | 100% Lifetime Package Credit: never expires, not cash, transferable once |\n| Whole booking cancelled | Less than 48 hours before Day 1 | Booking forfeited, no Package Credit |\n| One traveller cancels, tour continues | 48 hours or more / within 48 hours / after Day 1 | Cash refund of that traveller's confirmed price: 100% / 50% / 0% |\n| Flight cancelled by a verified natural disruption | For example volcanic ash | Package reactivated once for a 50% Recovery Fee |\n| Reschedule | 48 hours or more before Day 1 | One free reschedule, subject to availability |"
+            }
+          ],
+          "claimIds": [
+            "POL-BPC-02",
+            "POL-BPC-08",
+            "POL-BPC-09"
+          ]
+        },
+        {
           "id": "deposit-and-payment",
           "title": "Deposit & payment",
           "blocks": [
