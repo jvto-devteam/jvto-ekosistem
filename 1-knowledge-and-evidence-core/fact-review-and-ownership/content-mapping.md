@@ -37,7 +37,7 @@ Knowledge & Evidence Core.
 - `content/pages/travel-guide/safety-on-tours.md`
 - `content/pages/travel-guide/weather-and-closures.md`
 - `content/pages/travel-guide/packing-and-fitness.md`
-- `content/pages/travel-guide/rijik-monthly-closure.json`
+- `content/pages/travel-guide/rijik-monthly-closure.json` (merged into `/travel-guide/weather-and-closures#rijik-monthly-closure` 2026-12-08)
 - `content/pages/travel-guide/police-escort-for-groups.json`
 - `content/pages/travel-guide/booking-safety.md`
 - `content/pages/travel-guide/blue-fire-and-sunrise.md`

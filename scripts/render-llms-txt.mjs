@@ -52,7 +52,6 @@ const PRIORITY_ROUTES = [
   "/why-jvto",
   "/verify-jvto",
   "/travel-guide/ijen-health-screening",
-  "/travel-guide/rijik-monthly-closure",
   "/travel-guide/booking-information",
   "/travel-guide/police-escort-for-groups",
   "/policy",

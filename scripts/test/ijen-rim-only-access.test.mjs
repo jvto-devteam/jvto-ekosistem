@@ -62,7 +62,7 @@ assert.deepEqual(bad, [], `Ijen guest-descent or pre-gate blue-fire wording:\n${
 const IJEN_ONLY = [
   "1-knowledge-and-evidence-core/destination-knowledge/ijen-crater.content.json",
   "1-knowledge-and-evidence-core/travel-guide/ijen-health-screening.source.json",
-  "1-knowledge-and-evidence-core/travel-guide/rijik-monthly-closure.source.json",
+  "1-knowledge-and-evidence-core/travel-guide/weather-and-closures.source.json",
   "2-product-and-commercial-core/tour-products/tours__from-surabaya__ijen-2d1n.product-contract.json",
 ];
 const IJEN_FIGURES = [/7[05]0 ?m (?:of )?elevation gain/i, /~?530 ?m elevation gain/i, /Moderate to Hard/i, /Moderate[–-]High/i, /3 km in 90 minutes/i, /about 90 minutes\*\* on foot/i, /approximately 90 minutes/i];

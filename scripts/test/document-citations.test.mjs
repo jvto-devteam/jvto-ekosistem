@@ -23,7 +23,6 @@ const EXPECTED = {
   "/isic/student-package": ["nib-1102230032918", "tdup-1102230032918"],
   "/contact": ["nib-1102230032918", "tdup-1102230032918", "ahu-ptjvr-2023"],
   "/blog": ["nib-1102230032918", "tdup-1102230032918"],
-  "/travel-guide/rijik-monthly-closure": ["bbksda-surat-edaran-se-1658-ksa-9-2024"],
   "/travel-guide/weather-and-closures": ["bbksda-surat-edaran-se-1658-ksa-9-2024"],
   "/travel-guide/mount-bromo-logistics": ["nib-1102230032918", "tdup-1102230032918"],
   "/travel-guide/tumpak-sewu-logistics": ["nib-1102230032918", "tdup-1102230032918"],

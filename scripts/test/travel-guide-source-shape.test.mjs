@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const dir = path.join(root, "1-knowledge-and-evidence-core/travel-guide");
 const files = readdirSync(dir).filter((name) => name.endsWith(".source.json")).sort();
 
-assert.equal(files.length, 12, "the family has the hub and 11 guides");
+assert.equal(files.length, 11, "the family has the hub and 10 guides (rijik-monthly-closure merged into weather-and-closures 2026-12-08)");
 
 export function shapeProblems(source) {
   const problems = [];
@@ -72,7 +72,7 @@ assert.deepEqual(shapeProblems({ content: { payload: { sections: [{ id: "lead", 
 
 // Per-page reference table, measured from the sources. Changing a page's structure on purpose means
 // changing its row here, so the change shows in the diff. Every answerFirst must be 40-60 words (an error, not a ceiling that may shrink):
-// all twelve pages meet it. A title outside 35-60 characters is only a warning.
+// all eleven pages meet it. A title outside 35-60 characters is only a warning.
 const REFERENCE = {
   "best-time-to-visit": { sections: ["intro","season-verdict","month-reference","per-destination","operating-notes"], faqItems: 8 },
   "booking-information": { sections: ["lead","how-to-book","payment-steps-and-details","foc-group-discount-scheme","my-booking-portal","your-e-voucher--the-booking-reference","how-your-crew-meets-you","time-zones-java-and-bali"], faqItems: 4 },
@@ -82,10 +82,9 @@ const REFERENCE = {
   "mount-bromo-logistics": { sections: ["night-sequence","viewpoints","vehicle-temperature","crater-walk","related-destination"], faqItems: 0 },
   "packing-and-fitness": { sections: ["lead","mount-bromo","kawah-ijen","tumpak-sewu","madakaripura","valuables--general-advice","optional-an-8-week-conditioning-plan","related-destinations"], faqItems: 3 },
   "police-escort-for-groups": { sections: ["what-is","how-it-works","who-qualifies"], faqItems: 0 },
-  "rijik-monthly-closure": { sections: ["intro","what-is-rijik","check-your-dates","why-it-matters","rijik-vs-pvmbg","how-jvto-handles"], faqItems: 2 },
   "safety-on-tours": { sections: ["risk-aware-planning-not-risk-avoidance","road-and-access-conditions-we-plan-around","plan-b-framework--written-policy-not-a-promise","safety-briefings-before-each-activity","bbksda-supervised-guide-training-at-paltuding","gas-masks-on-ijen-routes","emergency-handling"], faqItems: 3 },
   "tumpak-sewu-logistics": { sections: ["route","when-not-to-go","related-destination"], faqItems: 0 },
-  "weather-and-closures": { sections: ["lead","mount-bromo--closures--seasonal-patterns","kawah-ijen--gas-activity-access-rules--closures","tumpak-sewu--madakaripura--rainfall--canyon-conditions","plan-b--what-jvto-does-when-conditions-change"], faqItems: 4 },
+  "weather-and-closures": { sections: ["lead","mount-bromo--closures--seasonal-patterns","kawah-ijen--gas-activity-access-rules--closures","rijik-monthly-closure","tumpak-sewu--madakaripura--rainfall--canyon-conditions","plan-b--what-jvto-does-when-conditions-change"], faqItems: 6 },
 };
 const REVIEWED_BY = ["ijen-health-screening", "packing-and-fitness"];
 
