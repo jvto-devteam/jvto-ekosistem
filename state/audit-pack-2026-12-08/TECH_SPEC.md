@@ -90,7 +90,7 @@ Selesai bila: berkas ada, ≥70 URL, nol `status: null`.
 - Tautan masuk: `TG/faq.source.json notHere[7]`, `TG/booking-information.source.json notHere[2]`, `TG/index.source.json` `sections[1]` baris 60 + kartu, `KE/credentials-and-public-evidence/verify-jvto-pages/police-safety.source.json:422` (FAQ), `5-experience-engine/contracts/data-exposure-registry.json:198`, `scripts/render-llms-txt.mjs` baris 57, `document-citations.test.mjs`, `travel-guide-source-shape.test.mjs` baris 84.
 - `TG/faq.source.json` item 17 (police escort) menaut `/travel-guide/safety-on-tours#police-escort-for-groups`.
 
-**T09. Redirect + indeks.** Catat kedua 301 di `state/redirects-2026-12-08.json` (ikuti `state/redirects-2026-11-26.json`). Tulis `state/audit-pack-2026-12-08/deploy-count.patch`: ubah `deploy-vps.yml` "Expected 55 live-aligned CMS routes" → 53 (+ komentar riwayat: 53 pada 2026-12-08, dua panduan digabung). **Pemilik menerapkan patch ini** (gerbang §4.2). Sisi W: T48.
+**T09. Redirect + indeks.** Catat kedua 301 di `state/redirects-2026-12-08.json` (ikuti `state/redirects-2026-11-26.json`). Tulis `state/audit-pack-2026-12-08/deploy-count.patch`: ubah `deploy-vps.yml` DUA literal (terverifikasi `:179-180`): kondisi `contentRoutes.length !== 55` → `!== 53` DAN pesan "Expected 55 live-aligned CMS routes" → 53 (+ komentar riwayat: 53 pada 2026-12-08, dua panduan digabung). **Pemilik menerapkan patch ini** (gerbang §4.2). Sisi W: T48.
 - Supersede di `goals.json decisions[]`: `ia-audit-travel-guide-keeps-eleven-guides`, juga rujukan `travel-guide-pilot-order`; perbarui `state/PRIORITIES.md:133`, `state/context/contract-travel-guide.md:28`, `state/context/families.md:116`.
 
 **T10. Booking-information: potong duplikasi hukum.** `TG/booking-information.source.json`:
@@ -290,7 +290,7 @@ Pola: `W:src/middleware.ts` `redirectMap` (301 persis, ±219-277), aturan prefix
 | O3 | Ganti URL iklan `/tour-from-*` dan `mail.*`, cabut `utm_medium=organic`, negative keywords (bromotenggersemeru, bookingbromo, istilah generik) | Google Ads |
 | O4 | `help.*`/`mail.*`: redirect domain-level atau matikan (`STATUS.yaml` `GOOGLE_ADS_AIMAX_MAIL_SUBDOMAIN_LEAK`) | DNS/Hostinger |
 | O5 | Akses GSC untuk service account (OD2) | Search Console |
-| O6 | Terapkan `deploy-count.patch` (55→53) pada PR ekosistem | `.github/workflows/deploy-vps.yml` |
+| O6 | Terapkan `deploy-count.patch` (55→53 pada kondisi DAN pesan) pada PR ekosistem | `.github/workflows/deploy-vps.yml` |
 
 ## Peta ke tindak lanjut audit yang SUDAH selesai (tidak ada tugas, hanya diverifikasi di T96)
 Flight disruption (policy = guide); transfer kredit "once"; image-license tile; hub policy punya 4 kartu; BreadcrumbList; ImageObject creator (433/433); rating Organization; noindex ulasan (permalink 308); `/id/*` (dipertahankan); judul 3D2N kembar; blog skrining 301 (P1-BBKSDA-HOME diukur ≥2026-12-24); 8 URL redirect sudah ada (`/tour-from-*`, `/packages/*`, `/destinations/bromo|ijen|tumpak-sewu`, `/privacy-policy`, `/why-jvto/proof-transparency`, `/trust`, blog).

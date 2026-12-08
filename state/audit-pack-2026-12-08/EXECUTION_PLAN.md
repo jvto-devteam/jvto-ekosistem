@@ -39,7 +39,7 @@ Tiap tugas: edit sumber → `JVTO_GENERATED_AT=<ISO> npm run render:web-content`
 | 1.18 | E18 | T34 stub TouristTrip | `test:review-schema` hijau |
 | 1.19 | E19 | T35 sisi E (resolveItemReviewed, build-person, render) + gate baru "tak ada Review ber-itemReviewed Person" dengan tes penyuntik cacat; daftarkan ke `test:schema` | gate menangkap cacat suntikan; 11 `why-jvto__our-team__*.schema-output.json` tanpa node Review |
 | 1.20 | E20 | T37 sisi E (`acquireLicensePage`) | `image-rights-gate` hijau |
-| 1.21 | E21 | T09: `state/redirects-2026-12-08.json`, `deploy-count.patch`, perbarui `PRIORITIES.md`/`context/*`, handoff `state/handoff-2026-12-08-audit-pack.md` | berkas ada; patch memuat tepat satu perubahan angka 55→53 + komentar riwayat |
+| 1.21 | E21 | T09: `state/redirects-2026-12-08.json`, `deploy-count.patch`, perbarui `PRIORITIES.md`/`context/*`, handoff `state/handoff-2026-12-08-audit-pack.md` | berkas ada; patch memuat tepat dua perubahan angka 55→53 (kondisi `contentRoutes.length !== 55` dan pesan error) + komentar riwayat; `grep -c 55` pada baris itu = 0 setelah patch |
 | 1.22 | — | Gerbang penutup | `npm run preflight` hijau; `route-output-index.json` = 339 rute; CMS 53; `git diff --name-only origin/main` TIDAK memuat `.github/`; `git grep -F "/travel-guide/rijik-monthly-closure" -- ':!state' ':!docs' ':!archive'` = 0 |
 | 1.23 | — | `git push -u origin claude/eloquent-newton-4xpox3`; PR ready-for-review; `subscribe_pr_activity` | PR memuat tabel tugas, daftar yang sengaja tidak dikerjakan (D, G, noindex, permalink, `/id/`), `deploy-count.patch` (diterapkan pemilik), cara batal `git revert <hash>` per commit |
 

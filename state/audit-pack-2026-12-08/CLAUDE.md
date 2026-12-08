@@ -47,7 +47,7 @@ halaman lain hanya meringkas 1–2 kalimat dan menaut ke rumahnya. Semua fakta t
 
 ## 4. Gerbang (berhenti dan lapor; jangan lanjut)
 1. Merge/push ke `main` (ekosistem) dan `live` (web) = deploy produksi → izin pemilik per kali, ekosistem dulu, web setelah deploy ekosistem hijau, tidak berdekatan (satu VPS).
-2. **`.github/workflows/deploy-vps.yml`** (angka 55 rute CMS): hook memblokir edit agen. Agen menulis `state/audit-pack-2026-12-08/deploy-count.patch`; PEMILIK yang menerapkannya di PR yang sama dengan penghapusan 2 rute. Tanpa itu deploy ekosistem gagal di langkah hitung rute.
+2. **`.github/workflows/deploy-vps.yml`** (angka 55 rute CMS: kondisi dan pesan error, dua literal): hook memblokir edit agen. Agen menulis `state/audit-pack-2026-12-08/deploy-count.patch`; PEMILIK yang menerapkannya di PR yang sama dengan penghapusan 2 rute. Tanpa itu deploy ekosistem gagal di langkah hitung rute.
 3. Kredensial, dependency baru/dibuang, penghapusan DATA/bukti, data pribadi pihak ketiga.
 4. Tindakan di luar repo (GTM, GA4, Google Ads, DNS): hanya masuk daftar `O1–O6`, agen tidak mengerjakan.
 Kerja di branch `claude/eloquent-newton-4xpox3` kedua repo. Push ke branch itu boleh; PR ready-for-review; subscribe aktivitas PR.
