@@ -841,6 +841,54 @@
   ],
   "backlog": [
     {
+      "id": "verify-registry-gap-press-wiki-records",
+      "title": "Publisher and date for press records sourced from wiki notes",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 T30: the verify document table renders this cell empty (G3) until a source is attached. press-times-*, press-detikjatim-*, press-liputan6-*, press-ksdae-*, press-kabar-banyuwangi-*, press-travel-weekly-asia-*, press-cnn-indonesia-*, press-tirto-* come from trust-claims evidence with no publisher/date field; the article dates in their slugs are not copied as data without the article."
+    },
+    {
+      "id": "verify-registry-gap-scope",
+      "title": "Document scope (ruang lingkup) per verify document",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 T30: the verify document table renders this cell empty (G3) until a source is attached. Scope is not stored anywhere (credentials.json carries only category); the scope column stays empty until each document scope is written from the document itself."
+    },
+    {
+      "id": "verify-registry-gap-npwp-ptjvr",
+      "title": "Public verification URL for NPWP 62.802.938.1-656.000",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 T30: the verify document table renders this cell empty (G3) until a source is attached. DJP has no public lookup URL stored for the company NPWP."
+    },
+    {
+      "id": "verify-registry-gap-bbksda-se-2047",
+      "title": "Public BBKSDA page for SE.2047/K.2/BIDTEK.1/KSA/8/2023",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 T30: the verify document table renders this cell empty (G3) until a source is attached. The PDF is held with a hash; no BBKSDA publication URL is stored."
+    },
+    {
+      "id": "verify-registry-gap-bbksda-se-1658",
+      "title": "Public BBKSDA page for SE.1658/K2/BIDTEK.1/KSA/9/2024",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 T30: the verify document table renders this cell empty (G3) until a source is attached. The PDF is held with a hash; no BBKSDA publication URL is stored."
+    },
+    {
+      "id": "verify-registry-gap-sprin-wal-travel-2024-02-12",
+      "title": "Public verification route for SPRIN WAL-TRAVEL Sprin/70/II/HUK.6.6./2024",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 T30: the verify document table renders this cell empty (G3) until a source is attached. No public registry for Satlantas escort orders; number filled from the credential name in credentials.json."
+    },
+    {
+      "id": "verify-registry-gap-sprin-polpar",
+      "title": "Public verification route for SPRIN POLPAR Sprin/4954/XI/2020",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 T30: the verify document table renders this cell empty (G3) until a source is attached. POLRI assignment letters have no public registry; number and date are filled (2020-11-13, from people.json and entity-graph-schema-facts.json)."
+    },
+    {
+      "id": "verify-registry-gap-tdup",
+      "title": "Public verification URL for TDUP 1102230032918",
+      "status": "open slot",
+      "evidence": "Audit pack 2026-12-08 T30: the verify document table renders this cell empty (G3) until a source is attached. No public OSS lookup URL for the TDUP is stored in credentials.json or the inventory."
+    },
+    {
       "id": "verify-evidence-hashes-token-missing",
       "status": "open, owner action",
       "evidence": "[terukur] .github/workflows/verify-evidence-hashes.yml failed three Mondays (2026-09-21, 09-28, 10-05): checkout of the private jvto-web repo not found; gh secret list shows no JVTO_WEB_READ_TOKEN. Last success 2026-09-14, so verification dates on /verify-jvto go stale.",
