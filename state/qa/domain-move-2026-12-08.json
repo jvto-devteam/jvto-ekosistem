@@ -1,0 +1,30 @@
+{
+ "_comment": "Read-only research 2026-12-08: did moving internal hosts to *.jvto.me break measurement or traffic? Public site stays https://javavolcano-touroperator.com (GSC sc-domain, GA4 stream G-CSG72WEV5R, Ads final URLs, sitemap, feeds all on it).",
+ "measuredAt": "2026-12-08",
+ "moveTimeline": [
+  {"host": "ekosistem.jvto.me", "date": "2026-11-30", "commits": ["jvto-web 7acdf351", "eko e3d37ddf"], "oldHostDns": "gone 2026-11-30 (CLAUDE.md, handoff-2026-11-30-wave1-done.md:18)"},
+  {"host": "crew.jvto.me", "date": "2026-12-01", "commits": ["eko 1aea3bc3", "eko ee559057"]},
+  {"host": "backoffice.jvto.me", "date": "2026-12-02", "commits": ["eko abbc7af2", "eko faf1fa99"]},
+  {"host": "legacy.jvto.me", "date": "2026-12-02", "commits": ["eko b3efce07", "jvto-web d91e4201 16:23 WIB"], "oldHostDns": "gone (date not recorded)"}
+ ],
+ "symptomsVsMove": [
+  {"symptom": "tour-page GSC position drop", "start": "2026-11-19/20, deeper from 11-28", "verdict": "not caused by the move (starts before 11-30)"},
+  {"symptom": "Things to Do gttd_spotinga 'stopped after 11-27' (GSC)", "verdict": "CORRECTION: GSC shows 1-4 impressions/day = noise. Google Ads sees gttd_spotinga impressions rising ~90/day (11-15) -> ~300 (11-25) -> 800-1,000/day (12-03..12-06), clicks 0-2/day. The listing is live."},
+  {"symptom": "checkout.xendit.co sessions", "verdict": "GA4 self-referral since October (src/lib/tracking/gclidStorage.ts:8), not the move"},
+  {"symptom": "GA4 purchase ~20/week (W41-47) -> 2-3 (W48-49)", "verdict": "not the move; /my-booking views fell from 2026-11-22. Demand steady: begin_checkout W41-49 = 23,12,22,37,22,17,15,18,12; session_start 490-825/week. Purchase fires on any revisit of a booking page with a receipt link, so fewer revisits (fewer upcoming trips) lowers it. Real bookings per week not yet checked in the backoffice."}
+ ],
+ "brokenOrRisk": [
+  {"item": "jvto.me/b/<url_short> booking short links", "observed": "307 to the homepage, path dropped; answered by another Next.js app / Cloudflare rule (x-robots-tag noindex,nosnippet), not by jvto-web. javavolcano-touroperator.com/b/<code> itself returns 302 as designed (src/app/b/[code]/route.ts, commit 7db695d7). Only a fake code was tested.", "status": "RISK", "owner": "test one real url_short; Cloudflare rule jvto.me/b/* -> https://javavolcano-touroperator.com/b/$1"},
+  {"item": "guest portal chat link https://chat.javavolcano-touroperator.com/chat/{{booking_url}}", "where": "described in 5-experience-engine/guest-portal/customer-portal-definition.json:190 (record of the legacy app; no code in either repo renders it)", "observed": "old host no DNS; chat.jvto.me no connection", "status": "BROKEN in the legacy app", "owner": "legacy app config"},
+  {"item": "hotel partner WhatsApp link https://partner.javavolcano-touroperator.com/reservation/{{hotel_slug}}", "where": "described in 5-experience-engine/whatsapp-messages/automated-message-templates.json:267 (legacy XenditController output)", "observed": "old host no DNS; partner.jvto.me 200", "status": "BROKEN if the legacy app still sends the old host", "owner": "legacy app config"},
+  {"item": "booking page also served on ekosistem.jvto.me and legacy.jvto.me", "status": "RISK (minor, untagged copy)"},
+  {"item": "Xendit webhook / success URL, legacy app base URL", "status": "not in these repos; cannot verify. Live /my-booking page renders booking data from the legacy backend, so jvto-web NEXT_PUBLIC_LEGACY_URL_DOMAIN works."},
+  {"item": "~25 docs/handoff files quote old hosts in curl checks", "status": "RISK (copy-paste checks fail on DNS, not on a real result)"}
+ ],
+ "notFromTheMove": [
+  {"item": "GTM GTM-N9P3BLBK live version 23 'Pause GA4 - Purchase tag'", "observed": "published 2026-12-08 02:51 UTC (09:51 WIB), after jvto-web d9ebc886 09:24 WIB (send GA/Meta cookies with checkout attribution). GA4 Purchase tag paused; Meta Purchase still fires on the old trigger.", "consequence": "Unless a server-side path now sends purchase, GA4 records no purchases from 2026-12-08. The GTM trigger conditions in purchase-recon/2026-12-07.json are ON HOLD."},
+  {"item": "GTM config tag G-3GY5HQ6JZ1 vs GA4 stream G-CSG72WEV5R (purchase used measurementIdOverride)", "status": "confirm intended"},
+  {"item": "new-backoffice.javavolcano-touroperator.com login page indexed (19 impressions Oct-Dec)", "status": "RISK minor"},
+  {"item": "GA4 counts other hosts (mail. 88, legacy. 66, localhost/127.0.0.1 56, help. 29 sessions Oct 1-Dec 7)", "status": "add hostname filter"}
+ ]
+}

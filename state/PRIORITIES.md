@@ -16,8 +16,9 @@ Rencana lain (Waves 1–4, Strategi delta W1–W4, Trust-fortress F1–F6, "tiga
 
 | Urutan | ID | Langkah tersisa | Siapa | Selesai bila |
 |---|---|---|---|---|
-| 1 | P3-PURCHASE-RECON | GTM: 2 syarat di trigger `PV - My Booking Paid`; GA4: unwanted referral `checkout.xendit.co` (`state/purchase-recon/2026-12-07.json` → `fixChecklist`). Ads sudah beres. | Pemilik (akses API hanya baca) | 14 hari sesudah publish: event purchase / transaction_id unik ≤1,1 |
-| 2 | P0-GTTD-STATUS | Cek dasbor Spotinga / Things to Do Center: kenapa tautan `gttd_spotinga` tidak tayang sejak 11-27 | Pemilik | Impresi GSC dan sesi GA4 `gttd_spotinga` > 0 lagi |
+| 1 | P3-PURCHASE-RECON | **Ditahan 2026-12-08:** tag GA4 Purchase dipause di GTM v23 (09:51 WIB). Pastikan dulu jalur purchase yang aktif (DebugView setelah satu pembayaran); baru putuskan syarat trigger. GA4 unwanted referral `checkout.xendit.co` tetap jalan. | Pemilik | Purchase tercatat di GA4, event / transaction_id unik ≤1,1 selama 14 hari |
+| 2 | P0-GTTD-STATUS | **Dikoreksi 2026-12-08: listing tayang** (Ads: 800–1.000 impresi/hari, 0–2 klik). Tidak ada tindakan; GSC 11-27 hanya derau | — | Selesai |
+| 2b | — | Short link booking `jvto.me/b/<kode>` jatuh ke beranda (307); uji satu kode asli, perbaiki aturan Cloudflare `jvto.me/b/*` → `javavolcano-touroperator.com/b/$1`; link chat/partner di app legacy masih host lama (`state/qa/domain-move-2026-12-08.json`) | Pemilik / app legacy | Short link asli 302 ke `/my-booking/...` |
 | 3 | — | Ukur 16 Des & 30 Des (trigger terjadwal), putuskan dengan aturan di bawah | Sesi terjadwal | Satu baris keputusan |
 
 **Dibekukan sampai December 2026 core update selesai + 1 minggu** (panduan Google: tunggu ≥1 minggu sesudah update, jangan ubah
@@ -69,7 +70,7 @@ Kerjakan dari atas; status terkini = kolom Status di tabel ini dan `goals.json` 
 | P2-CREW-FIELD | 2 | Passage lapangan kru + foto asli ber-`creator` di tiga pilar; ganti og:image Ijen (foto 2019) | G7–G9 | eko + `public/uploads` | Tampak di DOM, `creator` = `#person` | IN_PROGRESS (2026-12-02: 16 foto lapangan ber-`creator` di 4 pilar, og:image Ijen diganti; passage kru belum) |
 | P2-REVIEW-LINKS | 2 | Konsolidasi 271 permalink ulasan ke hub berpaginasi + 301; PDP dan profil kru menaut ke anchor (keputusan `review-permalinks-consolidated`) | — | web/eko | 271/271 permalink 301 ke halaman hub yang memuat `#review-<id>` | DONE 2026-11-27 (271/271 live) |
 | P3-CORROBORATION | 3 | Ledger koroborasi + pasangannya di `/verify-jvto` | G15 | eko `corroboration-ledger.json` (baru) | Tiap kredensial punya ≥1 konfirmasi independen atau slot `null` | DONE 2026-11-27 (16 baris, 9 terkonfirmasi, live di /verify-jvto §05) |
-| P0-GTTD-STATUS | 0 | Things to Do via Spotinga: pastikan listing tayang lagi | G17 | Spotinga / Things to Do Center (di luar repo) | Impresi GSC dan sesi GA4 `gttd_spotinga` > 0 per bulan | IN_PROGRESS (2026-12-07: impresi hanya 10-27..11-27, 0 sejak; sesi GA4 Okt 18, Nov 8, Des 0) |
+| P0-GTTD-STATUS | 0 | Things to Do via Spotinga: pastikan listing tayang | G17 | Spotinga / Things to Do Center (di luar repo) | Impresi Ads `gttd_spotinga` > 0 | DONE 2026-12-08 (dikoreksi: Ads 800–1.000 impresi/hari 12-03..06; bacaan GSC 12-07 derau) |
 | P3-PURCHASE-RECON | 0 | Rekonsiliasi purchase Ads/GA4/Booking ID/Xendit (P0-C panduan GTTD 23-Nov) | G17 | GTM/GA4 | Event purchase / transaction_id unik ≤1,1 selama 14 hari | IN_PROGRESS (2026-12-07 `state/purchase-recon/2026-12-07.json`: Ads sudah beres; GA4 56 event / 33 booking; sisa 2 syarat trigger GTM + 1 unwanted referral GA4) |
 | P4-BROMO-TUMPAK | 4 | Pilar Bromo dan Tumpak Sewu, 8 tema masing-masing | G6 | eko | Seperti P1-IJEN-ANSWERS | DONE |
 | P5-CWV | 5 | TBT homepage, CWV | — | web | Lab TBT ≤600 ms | DONE 2026-11-27 (TBT 480 ms) |

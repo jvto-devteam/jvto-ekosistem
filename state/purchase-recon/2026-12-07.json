@@ -60,5 +60,6 @@
   "Preview on one paid booking page twice: purchase fires once, second load does not",
   "Submit > Publish (version name 'Purchase once per booking')",
   "GA4 Admin > Data streams > web stream > Configure tag settings > Show more > List unwanted referrals > domain contains checkout.xendit.co > Save"
- ]
+ ],
+ "onHold2026-12-08": "GTM live version 23 'Pause GA4 - Purchase tag' published 2026-12-08 02:51 UTC after jvto-web d9ebc886 (send GA/Meta cookies with checkout attribution). Do not apply fixChecklist GTM rows until the current purchase path is confirmed in GA4 DebugView. The GA4 unwanted-referral row still applies. Meta Purchase still fires on the old trigger (duplicates remain on Meta)."
 }

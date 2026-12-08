@@ -199,7 +199,7 @@
       "status": "in_progress",
       "verify": "Difference <=10%",
       "source": "state/PRIORITIES.md",
-      "statusNote": "2026-12-07 snapshot state/purchase-recon/2026-12-07.json: Ads lead actions already secondary (fixed since 11-29). GA4 still 56 purchase events for 33 bookings (1.7x): GTM trigger 'PV - My Booking Paid' never checks {{JS - Already Sent?}}; 10 events after the trip month; 93 sessions / 8 purchases credited to checkout.xendit.co. Remaining fix: 2 GTM trigger conditions + 1 GA4 unwanted referral (owner clicks; API access is read-only). DONE when events/unique ids <=1.1 over 14 days after publish."
+      "statusNote": "2026-12-07 snapshot state/purchase-recon/2026-12-07.json: Ads lead actions already secondary (fixed since 11-29). GA4 still 56 purchase events for 33 bookings (1.7x): GTM trigger 'PV - My Booking Paid' never checks {{JS - Already Sent?}}; 10 events after the trip month; 93 sessions / 8 purchases credited to checkout.xendit.co. Remaining fix: 2 GTM trigger conditions + 1 GA4 unwanted referral (owner clicks; API access is read-only). DONE when events/unique ids <=1.1 over 14 days after publish. UPDATE 2026-12-08: GTM live version 23 'Pause GA4 - Purchase tag' (09:51 WIB, after jvto-web d9ebc886) paused the GA4 purchase tag; the trigger fix is ON HOLD until it is confirmed which path now sends purchase to GA4 (DebugView after one payment)."
     },
     {
       "id": "P4-BROMO-TUMPAK",
@@ -230,10 +230,10 @@
       "goals": [
         "G17"
       ],
-      "status": "in_progress",
+      "status": "done",
       "verify": "gttd_spotinga URLs have GSC impressions again and GA4 sessions > 0 per month",
       "source": "state/PRIORITIES.md",
-      "statusNote": "2026-12-07 [measured]: GSC impressions on gttd_spotinga URLs 2026-10-27..11-27 only (~30 total, last on 11-27, 0 since); GA4 sessions Oct 18, Nov 8, Dec 0; 0 purchases. Owner checks the Spotinga dashboard / Things to Do Center for listing or feed errors."
+      "statusNote": "CORRECTED 2026-12-08 (state/qa/domain-move-2026-12-08.json): the listing is live. Google Ads sees gttd_spotinga impressions rising to 800-1,000/day (12-03..12-06), clicks 0-2/day; the GSC 'stopped after 11-27' read was noise (1-4 impressions/day). Open question is click-through, not listing status."
     }
   ],
   "decisions": [
