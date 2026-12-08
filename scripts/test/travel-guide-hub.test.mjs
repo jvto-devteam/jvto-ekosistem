@@ -30,6 +30,38 @@ const pageContent = hub.content.payload.pageContent;
   }
 }
 
+// 1b. Shelves (audit pack 2026-12-08, T22): every published guide sits on exactly one shelf, each shelf has a heading,
+// and no shelf names a page that does not exist. Labels come from each guide's meta.navLabel, so shelves carry slugs only.
+export function shelfProblems(shelves, guideSlugs) {
+  const problems = [];
+  if (!Array.isArray(shelves) || shelves.length === 0) return ["pageContent.shelves is missing"];
+  const seen = [];
+  for (const shelf of shelves) {
+    if (!shelf?.heading?.trim()) problems.push("a shelf has no heading");
+    for (const slug of shelf?.slugs ?? []) {
+      if (!guideSlugs.includes(slug)) problems.push(`shelf "${shelf.heading}" names unknown guide ${slug}`);
+      seen.push(slug);
+    }
+  }
+  const dupes = seen.filter((slug, i) => seen.indexOf(slug) !== i);
+  if (dupes.length) problems.push(`guide on two shelves: ${[...new Set(dupes)].join(", ")}`);
+  const missing = guideSlugs.filter((slug) => !seen.includes(slug));
+  if (missing.length) problems.push(`guide on no shelf: ${missing.join(", ")}`);
+  return problems;
+}
+{
+  const slugs = guides.map((g) => g.slug);
+  assert.deepEqual(shelfProblems(pageContent.shelves, slugs), []);
+  // The check must fail on a defective shelf list.
+  const twice = structuredClone(pageContent.shelves);
+  twice[0].slugs.push(twice[twice.length - 1].slugs[0]);
+  assert.ok(shelfProblems(twice, slugs).some((p) => p.startsWith("guide on two shelves")));
+  const dropped = structuredClone(pageContent.shelves);
+  dropped[0].slugs.pop();
+  assert.ok(shelfProblems(dropped, slugs).some((p) => p.startsWith("guide on no shelf")));
+  assert.ok(shelfProblems([{ heading: "x", slugs: ["rijik-monthly-closure"] }], slugs).some((p) => p.includes("unknown guide")));
+}
+
 // 2. The typed guide count equals the cards shown.
 {
   const stat = pageContent.heroStats.find((s) => s.label === "Guide articles");
