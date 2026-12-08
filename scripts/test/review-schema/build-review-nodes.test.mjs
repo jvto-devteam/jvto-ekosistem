@@ -247,7 +247,8 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   assert.deepEqual(both.itemReviewed, crew("taufik"));
   assert.deepEqual(both.about, { "@id": tripId });
   // The page's graph defines the trip it points at (self-contained, never dangling).
-  assert.deepEqual(buildReviewTripStub(trustpilotReview)["@type"], ["TouristTrip", "Product"]);
+  // T34 (audit pack 2026-12-08): a review-archive stub is a trip reference, not a sold Product (no offers on this page).
+  assert.equal(buildReviewTripStub(trustpilotReview)["@type"], "TouristTrip");
   assert.equal(buildReviewTripStub(googleReview), null, "no route named -> no trip node");
 }
 

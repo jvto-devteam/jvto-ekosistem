@@ -74,7 +74,7 @@ export function reviewTripId(review, baseUrl = BASE_URL) {
 export function buildReviewTripStub(review, baseUrl = BASE_URL) {
   const tripId = reviewTripId(review, baseUrl);
   if (!tripId || !review.packageName) return null;
-  return { "@id": tripId, "@type": ["TouristTrip", "Product"], name: review.packageName, url: tripId.slice(0, -"#tour".length) };
+  return { "@id": tripId, "@type": "TouristTrip", name: review.packageName, url: tripId.slice(0, -"#tour".length) };
 }
 
 export function isHubEligible(review) {
