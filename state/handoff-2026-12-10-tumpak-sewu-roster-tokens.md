@@ -31,3 +31,9 @@ npm run status:set -- TOUR_AUDIT_PROD_2026_12_07 DONE "<angka, kapan>"
 - P2-CREW-FIELD: `field-observations/observations.json` 0 catatan.
 - DESIGN_SYSTEM_*: commit 2026-11-01 tidak ada di remote.
 - Masih diketik di luar sumber CMS: `trust-claims.json:393`, `madakaripura-waterfall.content.json:2598` ("11 / 7 / 4").
+
+## LIVE 2026-12-10 ~13:40Z
+Ekosistem #94 (deploy 48556782678) lalu web #260 (deploy 48557254534), berurutan, keduanya hijau. Produksi:
+`audit:tours` exit 0 (typed 17 -> 0, render 0, faq 18/0, parity 58/59, 0 tour gagal); `verify:live --sitemap` 82/82;
+Tumpak Sewu tabel 1 + H1 baru; 0 token roster mentah, 11 / 7 / 4 dan 7 nama guide di 7 rute; kontrol Bromo logistics tidak berubah.
+STATUS web: TOUR_AUDIT_PROD_2026_12_07 DONE (commit di cabang, belum di live: ikut push kode berikutnya).

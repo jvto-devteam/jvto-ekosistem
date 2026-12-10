@@ -1,6 +1,6 @@
 # tumpak-sewu-logistics-thin: panduan Tumpak Sewu hanya 408 kata, paling tipis di keluarga travel-guide
 
-Status: SELESAI (lokal 2026-12-10, cabang claude/sharp-cray-ccoslb; tayang setelah merge ke main. Jam blok dipakai di kolom tabel agar tidak bertentangan dengan "2-3 hours on site" pemilik)
+Status: SELESAI, LIVE 2026-12-10 (ekosistem #94, deploy 48556782678): produksi tabel 0 -> 1, H1 baru, kata main 552 (alat fetch), kontrol mount-bromo-logistics tabel 0 tetap
 Ditemukan: 2026-12-08, sesi P0 gap (prompt "P0 architecture")
 Repo: ekosistem
 
