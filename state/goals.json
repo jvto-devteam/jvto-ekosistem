@@ -865,6 +865,30 @@
       "why": "Owner asked 2026-12-07 to stop circling and work on what is effective; audit found almost no work measured against bookings and purchase tracking broken.",
       "evidence": "state/qa/gsc-2026-12-07-cohort.json; state/purchase-recon/2026-12-07.json; Google Search Central core-updates and debugging-search-traffic-drops docs; Search Status Dashboard (November 2026 core update 10-24 Nov; December 2026 core update pre-announced 24 Nov).",
       "undo": "Owner names a different primary metric or lifts the freeze."
+    },
+    {
+      "id": "police-claim-evidence-anchored-2026-12-10",
+      "date": "2026-12-10",
+      "decision": "The sentence 'No other East Java (volcano) operator is led by a serving/active Tourist Police officer' is retired on all four pages (tour hubs from-bali and from-surabaya, why-jvto/our-team, why-jvto/the-jvto-difference). It is replaced by the facts it rested on: active POLPAR Bondowoso officer under Sprin/4954/XI/2020, Detik.com coverage of 14 March 2021, and JVTO's licence as PT Java Volcano Rendezvous (NIB 1102230032918). claim-coverage no longer excuses any uniqueness claim; headings-readability.test.mjs fails on one in an H1, description, answer-first or section title. Supersedes the owner rule of 2026-11-09 recorded only in claim-coverage.test.mjs (OWNER_KEPT).",
+      "why": "Owner answer 2026-12-10. No record proves the 'no other operator' part (trust-claims C1, E001 and E002 prove only that the founder is an active POLPAR officer), and decision sprin-no-end-date-in-force already declines the 'only licensed operator' superlative.",
+      "evidence": "credentials.json sprin-polpar (Sprin/4954/XI/2020, 2020-11-13); organization.json Detik.com 2021-03-14; credentials.json nib 1102230032918.",
+      "undo": "Revert the four source edits and restore OWNER_KEPT in scripts/test/claim-coverage.test.mjs and the phrase in our-team-hub.test.mjs."
+    },
+    {
+      "id": "tshirt-contract-wording-kept-2026-12-10",
+      "date": "2026-12-10",
+      "decision": "The 17 tour contracts keep their live T-shirt wording ('One complimentary JVTO branded T-shirt per person on every confirmed booking. Available in sizes XXS–XXL. Groups of 10+ pax receive a custom-designed group T-shirt.'). It differs from policy inclusions-exclusions v5.1 §3.8 (custom group T-shirt for ≥12 guests, only when written on the package/voucher); the difference is known and accepted, not a finding to re-raise.",
+      "why": "Owner 2026-12-10: keep what the website already shows, do not spend energy on it.",
+      "evidence": "policies/inclusions-exclusions.source.json §3.8 and §4; tour-products/*.product-contract.json inclusions.",
+      "undo": "Owner names which wording wins; edit the losing side and add a parity test."
+    },
+    {
+      "id": "review-self-serving-nodes-removed-2026-12-10",
+      "date": "2026-12-10",
+      "decision": "A JSON-LD Review exists only for a review attributed to a package (itemReviewed = that package's #tour). A review that names no package gets no Review node, whoever it names; it no longer falls back to JVTO's own Organization (70 review-archive nodes). The text, stars and platform link stay on the page. Google Maps is the sole isPrimary platform and is listed first in review-platforms.json and in review copy. sync-google-reviews.mjs drops a new review whose author's first name matches crew or founder (scripts/lib/crew-author-guard.mjs) and never re-adds an excluded one (archive/reviews-excluded-*.json).",
+      "why": "Google review-snippet guidelines: a review of the business published by the business is self-serving. Owner-approved plan 2026-12-10.",
+      "evidence": "scripts/lib/review-schema/build-review-nodes.mjs resolveItemReviewed; scripts/test/review-crew-and-default.test.mjs.",
+      "undo": "Restore the ORG_ID fallback in resolveItemReviewed and its tests."
     }
   ],
   "backlog": [

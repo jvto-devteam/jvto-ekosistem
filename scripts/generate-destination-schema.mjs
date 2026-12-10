@@ -9,8 +9,8 @@ import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 // Master plan Wave 2 (owner decision OD-D, 2026-11-30): one JSON-LD output per destination pillar,
 // /destinations/<slug>, from destination-knowledge/<slug>.content.json. Same shape as
 // generate-tourist-trip-schema.mjs: it only ever writes and removes its own files and index entries.
-// The /id/destinations/* graph stays in jvto-web until Wave 4 decides whether /id/ routes enter
-// route-output-index.json (validate-schema requires one index entry per output file).
+// The site is English only since 2026-12-08 (decision english-only-no-id-locale): there is no /id/ graph;
+// every /id/* address 301s to its English page in jvto-web. validate-schema requires one index entry per output file.
 const DESTINATIONS_DIR = "1-knowledge-and-evidence-core/destination-knowledge";
 const HUB_SOURCE = "1-knowledge-and-evidence-core/destinations/index.source.json";
 const PRODUCTS_DIR = "2-product-and-commercial-core/tour-products";
