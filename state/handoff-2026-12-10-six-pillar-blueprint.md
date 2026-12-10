@@ -8,7 +8,7 @@ audit pack 2026-12-08; sebagian besar poinnya sudah tayang. Status di bawah diuk
 | Repo | Cabang | Isi |
 |---|---|---|
 | jvto-ekosistem | `claude/project-thread-8xy8z1` | "Rulebook" hanya di /policy, FAQ precedence 5 tingkat, CTA why-jvto, `policyNextSteps`; preflight exit 0 |
-| jvto-web | `claude/project-thread-8xy8z1` | 51 URL tur lama 410 → 301, "Next step" di subhalaman /policy; tsc/lint/test:redirects/build lulus |
+| jvto-web | `claude/project-thread-8xy8z1` | 51 URL tur lama 410 → 301, "Next step" di subhalaman /policy, arsip ulasan noindex; tsc/lint/test:redirects/build lulus |
 
 Urutan tayang: ekosistem dulu (deploy + revalidasi hijau), lalu web. Jangan berdekatan (satu VPS).
 
@@ -31,14 +31,14 @@ WhatsApp" 0 di /tours/from-bali. H1 pasangan 3D2N sudah beda (Overland Surabaya�
 dan KTA 0 di /policy/*. history-artifacts tanpa Event. Profil kru tanpa Review. Canonical ?utm_* bersih. Breadcrumb bernama.
 
 Cabang ini: 51 URL tur lama (N-day slug, /tours/tours/*, /tours/destination/*, /tours/from-*/Nd, /tours/yogyakarta*) 410 → 301
-ke produk yang sama; FAQ jawaban terakhir menyebut hierarki 5 tingkat.
+ke produk yang sama; FAQ jawaban terakhir menyebut hierarki 5 tingkat; arsip /why-jvto/reviews/page/N noindex, follow + keluar
+sitemap (keputusan pemilik 2026-12-10, web#262).
 
 Tidak dikerjakan, dengan alasan:
 - /entity → /verify-jvto/legal: /entity halaman hidup yang dikunci tes `live pages are never redirected` (jvto-web). Dipertahankan.
 - Six Questions di 3 panduan (ijen-health-screening, safety-on-tours, weather-and-closures): panel = kapsul 1 kalimat + tautan
   ke rumah bukti, persis format yang cetak biru minta; mencabutnya membuat sel matriks kepercayaan tak terjawab
   (`claim-coverage.test.mjs`, baseline hanya boleh menyusut). Dipertahankan.
-- noindex /why-jvto/reviews/page/N: keputusan pemilik (kartu di thread). Permalink 183 sudah 308 sejak 2026-11-27.
 - Tautan 2 paket alternatif di PDP: ditahan oleh `focus-paid-bookings-2026-12-07` (bekukan edit halaman tur sampai core update
   Desember + 1 minggu).
 
@@ -59,4 +59,5 @@ curl -s https://javavolcano-touroperator.com/policy/privacy | grep -c data-polic
 curl -s https://javavolcano-touroperator.com/travel-guide/faq | grep -c "five levels apply"     # >=1
 curl -s https://javavolcano-touroperator.com/why-jvto/community-standards | grep -ci rulebook   # 0
 curl -s https://javavolcano-touroperator.com/destinations | grep -c data-policy-next-steps      # 0 (kontrol)
+curl -s https://javavolcano-touroperator.com/why-jvto/reviews/page/2 | grep -o 'name="robots" content="[^"]*"'  # noindex, follow
 ```
