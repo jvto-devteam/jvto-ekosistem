@@ -505,7 +505,7 @@ async function main() {
     const price = offer.lowPrice ? `; IDR ${offer.lowPrice.toLocaleString("en-US")} to ${offer.highPrice.toLocaleString("en-US")} per person by group size` : "";
     // Only gear tied to a destination module: the untied rows repeat a general list (a helmet at Madakaripura belongs to site management, claim POL-IE-06).
     // What JVTO provides is stated once, by the inclusions policy (claims POL-IE-01 and POL-IE-04 above); the contract rows
-    // marked provided add a headlamp the policy does not list, so only the gear a guest brings is printed here.
+    // marked provided repeat that policy, so only the gear a guest brings is printed here.
     const gear = (kind) => [...new Set((contract.gearItems ?? []).filter((item) => item.kind === kind && item.destination).map((item) => item.item.toLowerCase()))].join(", ");
     const required = gear("required");
     const featured = (contract.featuredReviews?.ids ?? []).map((id) => reviewArchiveUrl(id, SITE)).join(" ");

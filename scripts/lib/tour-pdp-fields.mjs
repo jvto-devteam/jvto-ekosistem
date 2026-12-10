@@ -95,7 +95,7 @@ const gearKey = (s) =>
 
 // {item, kind: required|recommended|provided, dayNumbers[], destination}
 // - module requiredGear -> "required" on the days that visit the module, unless the contract already lists
-//   it as provided (gas mask, headlamp at Ijen) -> "provided" on those days;
+//   it as provided (gas mask at Ijen) -> "provided" on those days;
 // - contract gear.provided items with no module item -> "provided", tour-level (dayNumbers [], destination null);
 // - contract gear.recommended -> "recommended", tour-level.
 export function deriveGearItems(contract, modules) {
