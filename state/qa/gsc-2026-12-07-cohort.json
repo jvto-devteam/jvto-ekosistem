@@ -1,0 +1,446 @@
+{
+ "_comment": "Proyek 1 langkah 2: kohort query+page sama, tanpa country. A=2026-11-05..11-18 (14 hari), B=2026-11-27..12-06 (10 hari). dataState=all. Properti sc-domain:javavolcano-touroperator.com.",
+ "measuredAt": "2026-12-07",
+ "method": "GSC page (filter contains /tours) dan query+page untuk A dan B. Baris query yang tampil dikurangi dari total halaman = segmen kueri anonim (GSC menyembunyikan kueri langka). anonPos = (impr*pos total - sum impr*pos tampil)/impr anonim.",
+ "clicksVisibleVsAnon": {
+  "A": {
+   "total": 24,
+   "visibleQueryClicks": 4,
+   "anon": 20
+  },
+  "B": {
+   "total": 5,
+   "visibleQueryClicks": 0,
+   "anon": 5
+  }
+ },
+ "cohortByPage": {
+  "/tours/from-bali": {
+   "A": {
+    "impr": 163,
+    "clicks": 7,
+    "pos": 9.2,
+    "visibleImpr": 79,
+    "visiblePos": 9.1,
+    "anonImpr": 84,
+    "anonImprPerDay": 6.0,
+    "anonPos": 9.2
+   },
+   "B": {
+    "impr": 201,
+    "clicks": 0,
+    "pos": 24.9,
+    "visibleImpr": 42,
+    "visiblePos": 12.0,
+    "anonImpr": 159,
+    "anonImprPerDay": 15.9,
+    "anonPos": 28.4
+   }
+  },
+  "/tours/from-bali/bromo-ijen-3d2n": {
+   "A": {
+    "impr": 24,
+    "clicks": 1,
+    "pos": 7.1,
+    "visibleImpr": 1,
+    "visiblePos": 4.0,
+    "anonImpr": 23,
+    "anonImprPerDay": 1.6,
+    "anonPos": 7.2
+   },
+   "B": {
+    "impr": 46,
+    "clicks": 1,
+    "pos": 29.1,
+    "visibleImpr": 4,
+    "visiblePos": 68.5,
+    "anonImpr": 42,
+    "anonImprPerDay": 4.2,
+    "anonPos": 25.3
+   }
+  },
+  "/tours/from-bali/ijen-bromo-madakaripura-3d2n": {
+   "A": {
+    "impr": 15,
+    "clicks": 0,
+    "pos": 6.8,
+    "visibleImpr": 1,
+    "visiblePos": 29.0,
+    "anonImpr": 14,
+    "anonImprPerDay": 1.0,
+    "anonPos": 5.2
+   },
+   "B": {
+    "impr": 48,
+    "clicks": 0,
+    "pos": 24.1,
+    "visibleImpr": 18,
+    "visiblePos": 30.9,
+    "anonImpr": 30,
+    "anonImprPerDay": 3.0,
+    "anonPos": 20.0
+   }
+  },
+  "/tours": {
+   "A": {
+    "impr": 152,
+    "clicks": 3,
+    "pos": 8.2,
+    "visibleImpr": 100,
+    "visiblePos": 9.6,
+    "anonImpr": 52,
+    "anonImprPerDay": 3.7,
+    "anonPos": 5.4
+   },
+   "B": {
+    "impr": 132,
+    "clicks": 1,
+    "pos": 21.6,
+    "visibleImpr": 89,
+    "visiblePos": 21.4,
+    "anonImpr": 43,
+    "anonImprPerDay": 4.3,
+    "anonPos": 22.1
+   }
+  },
+  "/tours/from-surabaya/tumpak-sewu-bromo-ijen-4d3n": {
+   "A": {
+    "impr": 74,
+    "clicks": 5,
+    "pos": 9.6,
+    "visibleImpr": 2,
+    "visiblePos": 3.0,
+    "anonImpr": 72,
+    "anonImprPerDay": 5.1,
+    "anonPos": 9.8
+   },
+   "B": {
+    "impr": 86,
+    "clicks": 1,
+    "pos": 20.8,
+    "visibleImpr": 8,
+    "visiblePos": 11.8,
+    "anonImpr": 78,
+    "anonImprPerDay": 7.8,
+    "anonPos": 21.8
+   }
+  },
+  "/tours/from-surabaya/ijen-2d1n": {
+   "A": {
+    "impr": 31,
+    "clicks": 2,
+    "pos": 7.7,
+    "visibleImpr": 15,
+    "visiblePos": 7.2,
+    "anonImpr": 16,
+    "anonImprPerDay": 1.1,
+    "anonPos": 8.1
+   },
+   "B": {
+    "impr": 49,
+    "clicks": 1,
+    "pos": 16.4,
+    "visibleImpr": 20,
+    "visiblePos": 9.4,
+    "anonImpr": 29,
+    "anonImprPerDay": 2.9,
+    "anonPos": 21.3
+   }
+  }
+ },
+ "sameQuerySamePage": [
+  {
+   "q": "east java tour from bali",
+   "page": "/tours/from-bali",
+   "A": [
+    29,
+    12.1
+   ],
+   "B": [
+    21,
+    10.0
+   ],
+   "verdict": "naik"
+  },
+  {
+   "q": "bromo ijen tour from bali",
+   "page": "/tours/from-bali",
+   "A": [
+    13,
+    10.5
+   ],
+   "B": [
+    9,
+    6.4
+   ],
+   "verdict": "naik"
+  },
+  {
+   "q": "bromo ijen nusa penida bali tour java volcano indonesia",
+   "page": "/tours/from-bali",
+   "A": [
+    1,
+    19
+   ],
+   "B": [
+    3,
+    19.3
+   ],
+   "verdict": "tetap"
+  },
+  {
+   "q": "java volcano tour operator",
+   "page": "/tours/from-bali",
+   "A": [
+    16,
+    1.9
+   ],
+   "B": [
+    4,
+    1.0
+   ],
+   "verdict": "tetap"
+  },
+  {
+   "q": "java volcano tour operator",
+   "page": "/tours",
+   "A": [
+    53,
+    1.4
+   ],
+   "B": [
+    37,
+    1.3
+   ],
+   "verdict": "tetap"
+  },
+  {
+   "q": "luxury java tours",
+   "page": "/tours",
+   "A": [
+    9,
+    27.1
+   ],
+   "B": [
+    9,
+    49.3
+   ],
+   "verdict": "turun"
+  },
+  {
+   "q": "luxury tour java",
+   "page": "/tours",
+   "A": [
+    12,
+    25.5
+   ],
+   "B": [
+    6,
+    34.2
+   ],
+   "verdict": "turun"
+  },
+  {
+   "q": "java volcano tour",
+   "page": "/tours",
+   "A": [
+    2,
+    10
+   ],
+   "B": [
+    1,
+    32
+   ],
+   "verdict": "turun"
+  },
+  {
+   "q": "java tour travel",
+   "page": "/tours",
+   "A": [
+    2,
+    8.5
+   ],
+   "B": [
+    1,
+    29
+   ],
+   "verdict": "turun"
+  },
+  {
+   "q": "java tour",
+   "page": "/tours",
+   "A": [
+    2,
+    32.5
+   ],
+   "B": [
+    2,
+    39
+   ],
+   "verdict": "turun"
+  },
+  {
+   "q": "java tour operator",
+   "page": "/tours",
+   "A": [
+    3,
+    2
+   ],
+   "B": [
+    20,
+    33.7
+   ],
+   "verdict": "turun (A 3 impresi)"
+  },
+  {
+   "q": "east java tour",
+   "page": "/tours",
+   "A": [
+    2,
+    36
+   ],
+   "B": [
+    1,
+    41
+   ],
+   "verdict": "turun"
+  },
+  {
+   "q": "ijen expedition tour",
+   "page": "/tours/from-surabaya/ijen-2d1n",
+   "A": [
+    12,
+    7.3
+   ],
+   "B": [
+    9,
+    8.2
+   ],
+   "verdict": "tetap"
+  },
+  {
+   "q": "ijen expedition",
+   "page": "/tours/from-surabaya/ijen-2d1n",
+   "A": [
+    3,
+    7
+   ],
+   "B": [
+    7,
+    9.7
+   ],
+   "verdict": "turun tipis"
+  },
+  {
+   "q": "ijen tour from surabaya",
+   "page": "/tours/from-surabaya",
+   "A": [
+    2,
+    27
+   ],
+   "B": [
+    1,
+    19
+   ],
+   "verdict": "naik"
+  },
+  {
+   "q": "bromo explorer",
+   "page": "/tours/from-surabaya/tumpak-sewu-bromo-3d2n",
+   "A": [
+    5,
+    7.6
+   ],
+   "B": [
+    2,
+    7.5
+   ],
+   "verdict": "tetap"
+  },
+  {
+   "q": "taman safari surabaya",
+   "page": "/tours/from-surabaya/taman-safari-prigen-bromo-madakaripura-3d2n",
+   "A": [
+    2,
+    1
+   ],
+   "B": [
+    1,
+    1
+   ],
+   "verdict": "tetap"
+  },
+  {
+   "q": "java volcano tour",
+   "page": "GBP utm (3 URL)",
+   "A": [
+    8,
+    14.6
+   ],
+   "B": [
+    16,
+    7.6
+   ],
+   "verdict": "naik"
+  }
+ ],
+ "draftFindings_superseded": [
+  "F1 Hub /tours/from-bali TIDAK didemosi pada kueri kepala yang sama (2 naik, 2 tetap). Seluruh 7 kliknya di A berasal dari kueri anonim; 0 klik dari kueri yang tampil.",
+  "F2 Pola di semua halaman tour (Bali dan Surabaya): segmen anonim impresi/hari naik 2-3x, posisinya 5-10 -> 20-28. Tanda pengenceran: Google menguji halaman pada kueri ekor baru di posisi dalam (contoh tampil: 'bromo ijen tour packages' 73, 'east java tour' 76, 'gokul.goyo.com' 69, 'k2 homestay banyuwangi' 68).",
+  "F3 Pengenceran saja tidak menjelaskan klik: bila kohort anonim lama bertahan (volume dan posisi A) dikali musiman -18%, klik anonim B diharapkan ~11.7; teramati 5 (Poisson P(<=5)~0.02). Hub Bali: diharapkan ~4, teramati 0 (P~0.02). Jadi sebagian ekor penghasil klik ikut hilang posisi atau volume; data GSC tidak bisa memisahkan keduanya karena kueri itu anonim.",
+  "F4 /tours (hub utama) satu-satunya halaman dengan demosi terlihat pada kueri sama: kueri generik 'java tour'/'luxury java tours'/'java volcano tour' turun 7-23 posisi.",
+  "F5 Klaim handoff 'yang tidak turun semuanya Surabaya' tidak bertahan di jendela ini: tumpak-sewu-bromo-ijen-4d3n (Surabaya) 5->1 klik, posisi 9.6->20.8; ijen-2d1n 7.7->16.4."
+ ],
+ "adversarialReview": {
+  "date": "2026-12-07",
+  "panel": "3 skeptik (aritmetika, tarik ulang GSC, inferensi), workflow wf_4e82b188-5a0",
+  "dataReproduced": "semua baris page dan query+page cocok; satu koreksi (tumpak-4d3n B visibleImpr 9->8)"
+ },
+ "extraSeries": {
+  "toursFamilyClicksPerDay": {
+   "Aug": 0.55,
+   "Sep": 0.87,
+   "Oct": 0.61,
+   "A_11-05..11-18": 1.71,
+   "gap_11-19..11-26": 2.6,
+   "B_11-27..12-06": 0.5
+  },
+  "toursFamilyImprPerDay": {
+   "Aug-Oct": "45-55",
+   "A": 66,
+   "B": 98
+  },
+  "toursFamilyDailyPosition": {
+   "to_11-18": "~9",
+   "11-19..11-27": "13.8-19.5",
+   "from_11-28": "17-27"
+  },
+  "fromBaliDaily": {
+   "11-05..11-11": "~8.6-11.6 impr/hari pos ~9",
+   "11-12..11-27": "16-17 impr/hari pos 7-14",
+   "11-28..12-06": "20.3 impr/hari (+20%) pos 20-38",
+   "clicks": "Okt 15-Nov 4: 1; A: 7; 11-19..26: 4; sejak 11-23: 0"
+  },
+  "season2025": {
+   "11-05..11-18": 9.5,
+   "11-12..11-25": 8.93,
+   "11-27..12-06": 7.3,
+   "factorForThisWindow": "-23%"
+  },
+  "handoffWindow_11-12..11-25": {
+   "from-bali": "8/220 pos 10.8",
+   "tumpak-4d3n": "7/110 pos 15.1",
+   "ijen-2d1n": "3/39 pos 9.4",
+   "bali ijen-bromo-madakaripura-3d2n": "4/44 pos 11.5",
+   "/tours": "3/164 pos 15.7"
+  }
+ },
+ "findings": [
+  "R1 KLIK: B (0,50/hari) kembali ke dasar Agu-Okt (0,67/hari; harapan 6,7 klik di B, teramati 5, P(<=5)~0,34). Yang luar biasa adalah lonjakan November (A 1,71/hari, 11-19..26 2,6/hari), bukan B. Uji terhadap A sebagai dasar memberi p 0,04-0,09 (binomial bersyarat, musiman -23%, 12-06 tidak lengkap), tidak kuat.",
+  "R2 POSISI: penurunan posisi nyata dan meluas ke Bali DAN Surabaya (from-bali 9->25, tumpak-4d3n 9,6->20,8, ijen-2d1n 7,7->16,4, taman-safari 6,5->20,7, bromo-madakaripura-ijen-3d2n 9,3->37,7, /tours 8,2->21,6). Hanya URL utm GBP yang membaik (~12,4->9,5). Klaim handoff 'yang tidak turun semuanya Surabaya' gugur di kedua jendela.",
+  "R3 KLIK ANONIM: semua 7 klik hub from-bali di A dan 20 dari 24 klik keluarga datang dari kueri anonim; kueri kepala yang tampil (east java tour from bali, bromo ijen tour from bali) tidak pernah membawa klik, jadi posisinya yang stabil/naik tidak menjelaskan klik yang hilang.",
+  "R4 PENGENCERAN vs PEMERINGKATAN ULANG tidak bisa dipisahkan dari GSC (kueri anonim, batas anonimisasi bergeser antar jendela). Urutan waktu from-bali condong ke pemeringkatan ulang: impresi naik dulu (11-12) dengan posisi tetap, posisi runtuh dari 11-28 dengan volume hanya +20%. Untuk /tours: posisi anonim 5,4->22,1 dengan volume hampir tetap = bukan pengenceran.",
+  "R5 /tours kueri sama: hanya 2 pasangan bervolume (luxury java tours 9->9 impr 27->49; luxury tour java 12->6 25->34), keduanya sudah di luar halaman 2, tanpa nilai klik. Sisanya 1-3 impresi = derau."
+ ],
+ "implication": "Klik tidak perlu dipulihkan ke level November (lonjakan, bukan dasar). Yang perlu dipantau adalah posisi keluarga tour (9 -> 20-38 sejak 11-28): ukur ulang 16 Des dan 30 Des; bila posisi tetap >20 sementara kontrol /travel-guide ~6-7, itu demosi keluarga yang nyata dan butuh hipotesis halaman (kesamaan isi antar-PDP, title batch 12-02)."
+}
