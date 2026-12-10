@@ -1,7 +1,7 @@
 {
-  "count": 16,
+  "count": 17,
   "generatedAt": "2026-08-11T06:56:02.151Z",
-  "lastReviewed": "2026-08-11",
+  "lastReviewed": "2026-12-10",
   "source": {
     "repo": "/Users/macbook/Code/jvto-web",
     "ref": "origin/main",
@@ -11,13 +11,7 @@
       "src/lib/publicContent/generated/packageDetailSnapshots.json"
     ]
   },
-  "excludedFromMainPublicSnapshot": [
-    {
-      "id": 86,
-      "slug": "tours/from-surabaya/tumpak-sewu-bromo-3d2n",
-      "note": "Present in previous ecosystem snapshot, absent from jvto-web origin/main public package list after soft-deleted package rows were excluded from public package detail."
-    }
-  ],
+  "excludedFromMainPublicSnapshot": [],
   "packages": [
     {
       "id": 28,
@@ -494,6 +488,35 @@
       "minLeadTimeHours": 24,
       "healthScreeningIncluded": false,
       "touristPoliceSupport": false
+    },
+    {
+      "id": 86,
+      "packageId": "SUB-3D2N-005",
+      "slug": "tours/from-surabaya/tumpak-sewu-bromo-3d2n",
+      "name": "3 Day Tumpak Sewu Waterfall & Bromo Explorer from Surabaya",
+      "originCity": "Surabaya",
+      "endCity": "Surabaya",
+      "durationLabel": "3D2N",
+      "route": [
+        "Mount Bromo",
+        "Tumpak Sewu Waterfall"
+      ],
+      "startFrom": 2450000,
+      "highPrice": 6300000,
+      "currency": "IDR",
+      "physicalDifficulty": "strenuous",
+      "inclusionsCount": 9,
+      "exclusionsCount": 6,
+      "addOnsCount": 1,
+      "itineraryDaysCount": 3,
+      "status": "active_public_main",
+      "isFreesale": false,
+      "requiresAvailabilityCheck": false,
+      "minPaxOperational": 1,
+      "maxPaxRecommended": 100,
+      "minLeadTimeHours": 24,
+      "healthScreeningIncluded": false,
+      "touristPoliceSupport": true
     }
   ]
 }
