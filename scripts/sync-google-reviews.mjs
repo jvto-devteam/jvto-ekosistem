@@ -29,6 +29,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { crewAuthorMatch, crewNameTokens, readExcludedReviewKeys } from "./lib/crew-author-guard.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -44,6 +45,7 @@ const PEOPLE_PATH = path.join(
   REPO_ROOT,
   "1-knowledge-and-evidence-core/people-and-crew/people.json",
 );
+const ARCHIVE_DIR = path.join(REPO_ROOT, "archive");
 const ALIAS_PATH = path.join(
   REPO_ROOT,
   "5-experience-engine/reviews/google-review-crew-alias-reconciliation.json",
@@ -211,12 +213,24 @@ async function main() {
     reviewsDoc.reviews.filter((r) => r.urlReference).map((r) => [r.urlReference, r]),
   );
 
+  // Crew-author guard (2026-12-10): a review by a crew member or the founder never enters the
+  // public corpus, and a review the owner excluded never comes back (scripts/lib/crew-author-guard.mjs).
+  const crewTokens = crewNameTokens(JSON.parse(await readFile(PEOPLE_PATH, "utf8")));
+  const excludedKeys = await readExcludedReviewKeys(ARCHIVE_DIR);
+  const skippedAuthors = [];
+
   let nextId = reviewsDoc.nextId;
   let added = 0;
   const newlyMatchedCrew = [];
 
   for (const r of gbpReviews) {
     if (existingByUrlRef.has(r.name)) continue; // already synced
+    if (excludedKeys.has(r.name) || (r.reviewReplyUrl && excludedKeys.has(r.reviewReplyUrl))) continue;
+    const crewToken = crewAuthorMatch(r.reviewer?.displayName, crewTokens);
+    if (crewToken) {
+      skippedAuthors.push({ name: r.name, author: r.reviewer?.displayName, crewToken });
+      continue;
+    }
 
     const reviewText = r.comment ?? "";
     const crewCodes = matchCrewCodes(reviewText, crewRules);
@@ -268,6 +282,9 @@ async function main() {
   ratingDoc.lastReviewed = today;
 
   console.log(`New Google reviews: ${added}`);
+  if (skippedAuthors.length > 0) {
+    console.log("Skipped (author name matches JVTO crew, owner to review):", JSON.stringify(skippedAuthors));
+  }
   if (newlyMatchedCrew.length > 0) {
     console.log("Crew matched on new reviews:", JSON.stringify(newlyMatchedCrew));
   }

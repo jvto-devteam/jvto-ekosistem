@@ -54,8 +54,8 @@ export function reviewsOfPerson(graph) {
   assert.equal(resolveItemReviewed(withPkg, { crewRoster: roster })["@id"], "https://javavolcano-touroperator.com/tours/from-bali/bromo-ijen-3d2n#tour");
   assert.equal(resolveItemReviewed(noPkg, { crewRoster: roster }), null);
   assert.equal(buildReviewDetailReviewNode(noPkg, { crewRoster: roster }), null);
-  // A general review keeps the Organization (decision G: nothing about Organization changes).
-  assert.match(resolveItemReviewed({ ...noPkg, crewCodes: [] }, { crewRoster: roster })["@id"], /#organization$/);
+  // A general review (no package) gets no node either: a Review of JVTO's own Organization is self-serving (2026-12-10).
+  assert.equal(resolveItemReviewed({ ...noPkg, crewCodes: [] }, { crewRoster: roster }), null);
 }
 
 {
