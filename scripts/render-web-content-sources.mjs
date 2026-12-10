@@ -215,6 +215,11 @@ async function buildSchemaOutput(source) {
     inLanguage: "en",
     publisher: { "@id": ORG_ID },
     ...(source.meta?.lastReviewed ? { lastReviewed: source.meta.lastReviewed } : {}),
+    // Six-pillar blueprint 6.1: a versioned legal page states its version (the stamp printed in its text, from
+    // meta.version) and, with it, dateModified = the date that version was last reviewed. Unversioned pages get neither.
+    ...(source.meta?.version
+      ? { version: source.meta.version, ...(source.meta?.lastReviewed ? { dateModified: source.meta.lastReviewed } : {}) }
+      : {}),
   });
 
   if (source.route === "/why-jvto/our-team") {
