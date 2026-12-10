@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import * as personModule from "../lib/build-person.mjs";
 const { buildPersonNode } = personModule;
 import { entityFullNode } from "../lib/external-entities.mjs";
-import { crewReviewCount, crewReviewPlatforms, resolveCrewTokens } from "../lib/crew-review-tokens.mjs";
+import { crewReviewCount, crewReviewPlatforms, resolveCrewTokens, resolveRosterTokens, rosterTokenValues } from "../lib/crew-review-tokens.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -128,6 +128,26 @@ const REVIEWS = [
     for (const r of person.review ?? []) if (r.image) assert.match(r.image.contentUrl, /^https:\/\//, `${m.code}: review photo is absolute`);
   }
   assert.equal(withScan, 5, "five crew KTA scans are in the inventory today");
+}
+
+// Roster tokens are resolved at render time from the published roster (2026-12-10): no typed
+// crew count or guide name list in any source, and no raw token in any output.
+{
+  const people = JSON.parse(await readFile(path.join(ROOT, "1-knowledge-and-evidence-core/people-and-crew/people.json"), "utf8"));
+  const published = people.crew.roster.filter((m) => m.public !== false && m.rendered !== false);
+  const v = rosterTokenValues(published);
+  assert.equal(v.CREW_ROSTER_COUNT, v.GUIDE_COUNT + v.DRIVER_COUNT, "roster = guides + drivers");
+  assert.equal(v.GUIDE_NAMES.split(", ").length, v.GUIDE_COUNT, "one name per published guide");
+  for (const m of people.crew.unpublished ?? []) {
+    assert.ok(!v.GUIDE_NAMES.includes(String(m.name)), `unpublished ${m.name} never named (G2)`);
+  }
+  const out = resolveRosterTokens(
+    { route: "/x", meta: { answerFirst: "{CREW_ROSTER_COUNT} crew: {GUIDE_COUNT} guides, {DRIVER_COUNT} drivers ({GUIDE_NAMES})." }, keep: "{GOOGLE_RATING}" },
+    published,
+  );
+  assert.equal(out.meta.answerFirst, `${v.CREW_ROSTER_COUNT} crew: ${v.GUIDE_COUNT} guides, ${v.DRIVER_COUNT} drivers (${v.GUIDE_NAMES}).`);
+  assert.equal(out.keep, "{GOOGLE_RATING}", "web-resolved tokens are left for jvto-web");
+  assert.throws(() => resolveRosterTokens({ route: "/x", t: "{GUIDE_COUNT}" }, []), /resolves to nothing/);
 }
 
 console.log("crew-profile-graph.test.mjs: all assertions passed");

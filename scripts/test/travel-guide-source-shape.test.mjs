@@ -82,7 +82,7 @@ const REFERENCE = {
   "mount-bromo-logistics": { sections: ["night-sequence","viewpoints","vehicle-temperature","crater-walk","related-destination"], faqItems: 0 },
   "packing-and-fitness": { sections: ["lead","mount-bromo","kawah-ijen","tumpak-sewu","madakaripura","valuables--general-advice","optional-an-8-week-conditioning-plan","related-destinations"], faqItems: 3 },
   "safety-on-tours": { sections: ["risk-aware-planning-not-risk-avoidance","road-and-access-conditions-we-plan-around","police-escort-for-groups","plan-b-framework--written-policy-not-a-promise","safety-briefings-before-each-activity","bbksda-supervised-guide-training-at-paltuding","gas-masks-on-ijen-routes","emergency-handling"], faqItems: 3 },
-  "tumpak-sewu-logistics": { sections: ["route","when-not-to-go","related-destination"], faqItems: 0 },
+  "tumpak-sewu-logistics": { sections: ["route","how-the-day-runs","when-not-to-go","related-destination"], faqItems: 0 },
   "weather-and-closures": { sections: ["lead","mount-bromo--closures--seasonal-patterns","kawah-ijen--gas-activity-access-rules--closures","rijik-monthly-closure","tumpak-sewu--madakaripura--rainfall--canyon-conditions","plan-b--what-jvto-does-when-conditions-change"], faqItems: 6 },
 };
 const REVIEWED_BY = ["ijen-health-screening", "packing-and-fitness"];
