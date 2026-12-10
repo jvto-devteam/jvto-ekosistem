@@ -1,4 +1,3 @@
-import { ORG_ID } from "../build-organization.mjs";
 import { reviewArchiveUrl } from "../review-archive.mjs";
 
 export const BASE_URL = "https://javavolcano-touroperator.com";
@@ -45,27 +44,21 @@ function sanitizeStar(star) {
  *     Review node and the review text stays on the page. A guest reviews a tour, not a
  *     person; until 2026-12-08 this returned the crew member's Person @id, which made
  *     every such review a review of a Person (audit pack T35, owner default Q3);
- *   - none named, only people outside the published roster, or MORE THAN ONE roster
- *     name → the package when named, else the Organization, as before.
+ *   - otherwise → the package when named, else null as well. Until 2026-12-10 a review
+ *     naming no package fell back to JVTO's own Organization: a review of the business
+ *     published by the business itself, which Google's review-snippet guidelines call
+ *     self-serving. Such a review now gets no Review node; its text, stars and platform
+ *     link stay on the page (display-only, review-platforms.json).
  *
- * `crewRoster` is the set of published crew codes (people.json → crew.roster,
- * minus public:false / rendered:false). Omitted or empty → every review keeps the
- * Organization, so a caller that cannot read the roster degrades to the old output
- * instead of pointing at a Person that may not be published.
+ * A Review node therefore exists only for a review attributed to a package, and is
+ * always about that tour. `crewRoster` is kept in the signature for callers.
  */
 export function resolveItemReviewed(review, { baseUrl = BASE_URL, crewRoster } = {}) {
-  const roster = crewRoster instanceof Set ? crewRoster : new Set(crewRoster ?? []);
-  const named = [
-    ...new Set(
-      (Array.isArray(review?.crewCodes) ? review.crewCodes : []).filter((code) => roster.has(code)),
-    ),
-  ];
-  // A review that names the route it was left for is about that tour (owner decision 2026-10-22); a general one is about JVTO.
+  // A review that names the route it was left for is about that tour (owner decision 2026-10-22).
   const tripId = reviewTripId(review, baseUrl);
   if (tripId) return { "@id": tripId };
-  // Praise for one named crew member with no package: no Review node at all (T35), never a Review of a Person.
-  if (named.length === 1) return null;
-  return { "@id": ORG_ID };
+  // No package: no Review node at all — never a Review of a Person (T35) nor of JVTO itself (self-serving, 2026-12-10).
+  return null;
 }
 
 /** The @id of the package a review was left for (its page's #tour node), or null when it names no package. */
@@ -268,10 +261,9 @@ function publicReviewUrl(review) {
  * now the page's own node and jvto-web points WebPage.mainEntity at it. Its @id is
  * page-scoped (`<detailUrl>#review`); the hub no longer carries a copy to agree with.
  *
- * Returns null when resolveItemReviewed does (one crew member named, no package): that
- * review gets no Review node. itemReviewed: see resolveItemReviewed (the package, else
- * ORG_ID — safe because the caller puts the Organization reference in the same
- * file's @graph). publisher: the actual review platform, never JVTO. reviewBody is
+ * Returns null when resolveItemReviewed does (the review names no package): that
+ * review gets no Review node. itemReviewed: see resolveItemReviewed (always the
+ * package's #tour; the caller adds its TouristTrip stub to the same @graph). publisher: the actual review platform, never JVTO. reviewBody is
  * omitted (not "") when the record has no text. Called for every record in
  * reviews.json — the [id] page looks reviews up by id directly.
  */

@@ -106,7 +106,8 @@ const linksFor = (code) => {
     // Owner decision 2026-10-17: the per-crew claim of SAR training had no per-crew record, so the sentence now states
     // the association-level fact (BBKSDA trained 250 HPWKI guides at Paltuding, 20-22 May 2024), which has a source.
     "Paltuding on 20–22 May 2024",
-    "No other East Java volcano operator is led by an active Tourist Police officer",
+    // Owner 2026-12-10: the uniqueness sentence became the evidence it rested on (decision police-claim-evidence-anchored-2026-12-10).
+    "Detik.com reported on his Tourist Police duty on 14 March 2021",
     "Many trips run smoother with a clear pairing",
   ]) {
     assert.ok(output.includes(phrase), `owner text was removed from the hub: ${phrase}`);

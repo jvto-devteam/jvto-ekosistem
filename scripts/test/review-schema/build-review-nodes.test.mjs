@@ -106,7 +106,9 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
 // --- buildReviewDetailReviewNode: one top-level Review per record, unconditional
 // (every id in reviews.json gets a detail file — the [id] page reads by id) ---
 {
-  const review = buildReviewDetailReviewNode(googleReview);
+  // A review must name its package to get a node (2026-12-10); pdpGoogle is googleReview with a route.
+  assert.equal(buildReviewDetailReviewNode(googleReview), null, "no package -> no Review node (never JVTO reviewing itself)");
+  const review = buildReviewDetailReviewNode(pdpGoogle);
   assert.equal(review["@type"], "Review");
   assert.equal(review["@id"], `${BASE_URL}${HUB_ROUTE}/78#review`, "page-scoped @id");
   assert.equal(review.url, reviewArchiveUrl(78, BASE_URL));
@@ -116,7 +118,8 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   assert.deepEqual(review.author, { "@type": "Person", name: "HuiYuan Yeoh" });
   assert.equal(review.reviewBody, googleReview.review);
   assert.equal(review.datePublished, googleReview.date, "raw review.date, not a re-derived ISO string");
-  assert.deepEqual(review.itemReviewed, { "@id": ORG_ID });
+  assert.deepEqual(review.itemReviewed, { "@id": `${BASE_URL}/${PDP_ROUTE}#tour` });
+  assert.notDeepEqual(review.itemReviewed, { "@id": ORG_ID }, "never a self-serving review of the Organization");
   assert.deepEqual(
     review.publisher,
     { "@id": `${BASE_URL}${HUB_ROUTE}/78#platform-google`, "@type": "Organization", name: "Google" },
@@ -213,7 +216,7 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
 }
 
 // --- itemReviewed attribution (T35, 2026-12-08): never a Person. A named route -> that tour;
-// one named roster crew member and no route -> null (no Review node); otherwise the Organization ---
+// no route named -> null (no Review node): never a Person, never the Organization (self-serving, 2026-12-10) ---
 {
   const roster = new Set(["yandi", "boy", "taufik"]);
   const org = { "@id": ORG_ID };
@@ -221,22 +224,20 @@ const PDP_URL = `${BASE_URL}/${PDP_ROUTE}`;
   const base = { ...trustpilotReview, packageSlug: undefined, packageName: undefined, crewCodes: [] };
   const of = (crewCodes) => resolveItemReviewed({ ...base, crewCodes }, { crewRoster: roster });
 
-  assert.equal(of(["yandi"]), null, "exactly one roster code, no route -> no Review node (never a Person)");
-  assert.deepEqual(of([]), org, "no crew named -> Organization");
-  assert.deepEqual(of(["yandi", "boy"]), org, "guide + driver together is ambiguous -> Organization, never a guess");
-  assert.equal(of(["yandi", "yandi"]), null, "a repeated code is still one person");
-  assert.deepEqual(of(["juan"]), org, "a crew member outside the published roster is never referenced");
-  assert.equal(of(["juan", "taufik"]), null, "non-roster codes do not count as a second name");
-  assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: undefined }, { crewRoster: roster }), org, "missing crewCodes");
-  assert.deepEqual(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }), org, "no roster supplied -> old behaviour");
-  assert.equal(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }, { crewRoster: ["yandi"] }), null, "array roster accepted");
+  // No route: never a Person (T35) and never the Organization (self-serving, 2026-12-10) -> null in every crew case.
+  for (const codes of [["yandi"], [], ["yandi", "boy"], ["yandi", "yandi"], ["juan"], ["juan", "taufik"], undefined]) {
+    const got = of(codes);
+    assert.equal(got, null, `no route, crewCodes ${JSON.stringify(codes)} -> no Review node`);
+    assert.notDeepEqual(got, org);
+  }
+  assert.equal(resolveItemReviewed({ ...base, crewCodes: ["yandi"] }), null, "no roster supplied -> still no node");
 
   // One roster crew member, no route: no detail Review node at all.
   const single = { ...googleReview, crewCodes: ["taufik"] };
   assert.equal(buildReviewDetailReviewNode(single, { crewRoster: roster }), null);
 
-  // googleReview names two crew (taufik + fauzi) and no route: not one person, no tour -> the Organization.
-  assert.deepEqual(buildReviewDetailReviewNode(googleReview, { crewRoster: new Set(["taufik", "fauzi"]) }).itemReviewed, org);
+  // googleReview names two crew (taufik + fauzi) and no route: no tour -> no node (was the Organization until 2026-12-10).
+  assert.equal(buildReviewDetailReviewNode(googleReview, { crewRoster: new Set(["taufik", "fauzi"]) }), null);
 
   // A review that names a route is about that tour (owner decision 2026-10-22) when it names no single guide.
   const tripId = `${BASE_URL}/${trustpilotReview.packageSlug}#tour`;

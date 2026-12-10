@@ -1,7 +1,7 @@
 {
   "_comment": "P3-CORROBORATION (state/PRIORITIES.md). For each core fact JVTO publishes, the pages NOT on javavolcano-touroperator.com that confirm it. Every source here is already recorded in another owner file (recordedIn); nothing is added from memory. A fact with no independent page yet is kept with status open and an empty list, never deleted. Rendered on /verify-jvto. Guarded by scripts/test/corroboration-ledger.test.mjs.",
   "schema": "jvto/source/corroboration-ledger/v1",
-  "lastReviewed": "2026-11-27",
+  "lastReviewed": "2026-12-10",
   "owner": "jvto",
   "facts": [
     {
@@ -58,11 +58,29 @@
       "statement": "BBKSDA Jawa Timur ran a 3-day search-and-rescue and emergency-medical training for HPWKI guides at Paltuding on 20-22 May 2024.",
       "independentSources": [
         {
-          "url": "https://bbksdajatim.org/pelatihan-pemandu-kawah-ijen/",
-          "publisher": "BBKSDA Jawa Timur",
+          "url": "https://ksdae.kehutanan.go.id/publikasi/artikel/pelatihan-pemandu-kawah-ijen-Bpo1lmYE/",
+          "publisher": "Direktorat Jenderal KSDAE, Kementerian Kehutanan (news source: BBKSDA Jawa Timur)",
           "kind": "official_authority",
           "entityKey": "bbksda-jatim",
-          "date": "2024-05-24",
+          "date": "2024-05-29",
+          "archivedUrl": "https://bbksdajatim.org/pelatihan-pemandu-kawah-ijen/",
+          "archivedNote": "BBKSDA Jawa Timur's original post of 2024-05-24; bbksdajatim.org no longer serves it (redirects to an unrelated site, checked 2026-12-10). Owner supplied the KSDAE republication 2026-12-10.",
+          "recordedIn": "credentials-and-public-evidence/verify-jvto-assets-inventory.json press_coverage"
+        }
+      ],
+      "status": "corroborated"
+    },
+    {
+      "factId": "hpwki-ijen-transport-management",
+      "claimId": null,
+      "statement": "On 29 October 2026 BBKSDA Jawa Timur, Koperasi Artha Wana and HPWKI met the nature-tourism transport providers of Kawah Ijen Nature Tourism Park, including the tourist trolley operators, and agreed to form a joint management for them.",
+      "independentSources": [
+        {
+          "url": "https://ksdae.kehutanan.go.id/publikasi/artikel/penyedia-jasa-transportasi-ijen-bersatu-menata-layanan-di-kawasan-konservasi-omY47vWW/",
+          "publisher": "Direktorat Jenderal KSDAE, Kementerian Kehutanan",
+          "kind": "official_authority",
+          "entityKey": "bbksda-jatim",
+          "date": "2026-11-02",
           "recordedIn": "credentials-and-public-evidence/verify-jvto-assets-inventory.json press_coverage"
         }
       ],
