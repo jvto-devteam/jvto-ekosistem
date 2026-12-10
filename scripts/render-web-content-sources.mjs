@@ -19,6 +19,7 @@ import { generateDestinationSchemaOutputs } from "./generate-destination-schema.
 import { resolveCrewTokens, resolveRosterTokens } from "./lib/crew-review-tokens.mjs";
 import { normalizeFaqForOutput } from "./lib/faq-items.mjs";
 import { resolveGeneratedAt } from "./lib/generated-at.mjs";
+import { resolvePageH1 } from "./lib/page-h1.mjs";
 import { expandDataRefs, loadOperatingFacts } from "./lib/operating-facts.mjs";
 import { applicableTours, loadEdgeCopy, loadLinkInputs, notHerePointers } from "./lib/guide-links.mjs";
 
@@ -153,6 +154,8 @@ function buildWebsiteOutput(source) {
     seo: deriveSeo(source),
     page: {
       title: source.meta?.title || "",
+      // The visible H1, resolved from the field this page family uses (scripts/lib/page-h1.mjs).
+      h1: resolvePageH1(source),
       summary: source.meta?.summary || "",
       ...(source.meta?.answerFirst ? { answerFirst: source.meta.answerFirst } : {}),
       owner: source.meta?.owner || "",
