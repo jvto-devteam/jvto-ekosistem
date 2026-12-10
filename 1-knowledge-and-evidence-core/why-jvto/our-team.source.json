@@ -10,7 +10,7 @@
     "navLabel": "Our Team",
     "navOrder": 5,
     "browserTitle": "Our Team – Local East Java Guides & Drivers | JVTO",
-    "description": "Meet JVTO's local East Java crew: 11 active profiles of guides and drivers who run private Bromo, Ijen and Tumpak Sewu volcano tours.",
+    "description": "Meet JVTO's local East Java crew: {CREW_ROSTER_COUNT} active profiles of guides and drivers who run private Bromo, Ijen and Tumpak Sewu volcano tours.",
     "section": "why-jvto",
     "status": "published",
     "owner": "company",
@@ -23,8 +23,8 @@
       "WebPage"
     ],
     "faqKey": "why-jvto-our-team",
-    "summary": "JVTO's active crew — 11 published profiles (7 guides + 4 drivers) — their credentials, and how the team operates.",
-    "answerFirst": "JVTO's active crew is 11 published profiles — 7 guides and 4 drivers — directly employed rather than assembled per booking. Each holds an individual HPWKI licence (KTA), issued through BBKSDA Jawa Timur after the BBKSDA-run training documented on 2024-05-24; HPWKI is the Ijen guiding association registered with the Ministry of Law under decree AHU-0001072.AH.01.07.TAHUN 2024. Every profile links the guest reviews that name that person."
+    "summary": "JVTO's active crew — {CREW_ROSTER_COUNT} published profiles ({GUIDE_COUNT} guides + {DRIVER_COUNT} drivers) — their credentials, and how the team operates.",
+    "answerFirst": "JVTO's active crew is {CREW_ROSTER_COUNT} published profiles — {GUIDE_COUNT} guides and {DRIVER_COUNT} drivers — directly employed rather than assembled per booking. Each holds an individual HPWKI licence (KTA), issued through BBKSDA Jawa Timur after the BBKSDA-run training documented on 2024-05-24; HPWKI is the Ijen guiding association registered with the Ministry of Law under decree AHU-0001072.AH.01.07.TAHUN 2024. Every profile links the guest reviews that name that person."
   },
   "seo": {
     "title": "Our Team – Local East Java Guides & Drivers | JVTO",
@@ -50,7 +50,7 @@
         "faqKey": "why-jvto-our-team"
       },
       "lede": [
-        "7 guides and 4 drivers — individually named, photographed, and license-linked.",
+        "{GUIDE_COUNT} guides and {DRIVER_COUNT} drivers — individually named, photographed, and license-linked.",
         "On every private trip the work is split and named: the driver owns the vehicle, timing and road; the guide owns the briefing, the pace and the call on the trail; JVTO operations owns the route and safety decisions behind both."
       ],
       "sections": [
@@ -424,7 +424,7 @@
       "items": [
         {
           "question": "How many crew members does JVTO have?",
-          "answer": "JVTO currently operates with 11 active crew members—a mix of guides and drivers based in East Java."
+          "answer": "JVTO currently operates with {CREW_ROSTER_COUNT} active crew members—a mix of guides and drivers based in East Java."
         },
         {
           "question": "Are JVTO guides and drivers staff or freelancers?",

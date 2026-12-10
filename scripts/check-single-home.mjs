@@ -13,6 +13,7 @@
 // answerFirst / meta text is excluded on purpose: a page may restate its own answer.
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { resolveRosterTokens } from "./lib/crew-review-tokens.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -202,8 +203,17 @@ export function loadSources(family = "travel-guide") {
   return readdirSync(path.join(root, DIR))
     .filter((n) => n.endsWith(".source.json"))
     .sort()
-    .map((n) => JSON.parse(readFileSync(path.join(root, DIR, n), "utf8")))
+    .map((n) => resolveRosterTokens(JSON.parse(readFileSync(path.join(root, DIR, n), "utf8")), publishedCrew()))
     .filter((source) => !TEMPLATED.some((re) => re.test(source.route ?? "")));
+}
+
+// Roster tokens are filled at render time (crew-review-tokens.mjs), so pages are compared as
+// rendered: a token name such as GUIDE_COUNT is not a word two pages share.
+let crewCache;
+function publishedCrew() {
+  crewCache ??= (JSON.parse(readFileSync(path.join(root, "1-knowledge-and-evidence-core/people-and-crew/people.json"), "utf8")).crew?.roster ?? [])
+    .filter((m) => m.public !== false && m.rendered !== false);
+  return crewCache;
 }
 
 function runFamily(family, argv) {

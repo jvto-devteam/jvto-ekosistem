@@ -16,7 +16,7 @@ import { buildOurStoryExtras } from "./lib/build-brand-schema.mjs";
 import { buildPoliceAuthorityNode, policeAuthorityReference } from "./lib/build-police-authority.mjs";
 import { generateTouristTripSchemaOutputs } from "./generate-tourist-trip-schema.mjs";
 import { generateDestinationSchemaOutputs } from "./generate-destination-schema.mjs";
-import { resolveCrewTokens } from "./lib/crew-review-tokens.mjs";
+import { resolveCrewTokens, resolveRosterTokens } from "./lib/crew-review-tokens.mjs";
 import { normalizeFaqForOutput } from "./lib/faq-items.mjs";
 import { resolveGeneratedAt } from "./lib/generated-at.mjs";
 import { expandDataRefs, loadOperatingFacts } from "./lib/operating-facts.mjs";
@@ -461,7 +461,11 @@ async function main() {
     const publishedReviews = await loadPublishedReviews();
     const publishedCrew = ((await loadPeople()).crew?.roster ?? []).filter((m) => m.public !== false && m.rendered !== false);
     const source = resolveCrewOperations(
-      resolveCrewEvidence(resolveCrewTokens(await readJson(sourceFile), publishedReviews), publishedReviews, publishedCrew),
+      resolveCrewEvidence(
+        resolveRosterTokens(resolveCrewTokens(await readJson(sourceFile), publishedReviews), publishedCrew),
+        publishedReviews,
+        publishedCrew,
+      ),
       publishedCrew,
     );
     sources.push(source);

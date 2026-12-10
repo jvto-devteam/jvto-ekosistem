@@ -198,6 +198,12 @@
     "_note": "Heading above the 3D trail maps on tour pages; the maps are public/routes per destination.",
     "heading": "3D trail map"
   },
+  "knowBeforeYouGo": {
+    "_note": "Headings of the know-before-you-go cards on tour pages (fitness, health & safety, gear). Moved verbatim from jvto-web TourDetail.tsx 2026-12-10: since 2026-12-08 'Essential gear' had no home here and check:typed-text flagged it on 17 tour pages. The card bodies are contract fields.",
+    "fitness": "Fitness level",
+    "safety": "Health & safety",
+    "gear": "Essential gear"
+  },
   "journeyResponsibility": {
     "_note": "Section labels of the contract journeyResponsibility block (ResponsibilityTimeline); summary, roles and stages are contract fields.",
     "kicker": "Pickup to final handover",
