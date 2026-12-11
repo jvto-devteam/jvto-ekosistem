@@ -1,7 +1,7 @@
 {
   "_comment": "Individual guest reviews (Google, Trustpilot, TripAdvisor). id is preserved EXACTLY from the historical Prisma reviews.id this data was migrated from on 2026-08-19 (one-time export — 217 rows, script not retained since it was a single-use migration aid; see git history of this file for the commit that added it) — jvto-web's /why-jvto/reviews/{id} route and the #review-{id} JSON-LD @id both bake this integer into public, possibly-indexed URLs, so it must never be renumbered. nextId tracks the next integer to assign to a newly-synced Google review; Trustpilot/TripAdvisor have no automated sync (none existed before this migration either) and are updated manually here going forward, same as before. packageAttribution marks the 19 records whose packageSlug was DERIVED from the review text (destinations named, trip length, pick-up/drop-off city, matched against each product's itinerary, name and paid add-ons) rather than captured with the booking. Absence of the field means the slug came with the record. Reviews that name no destination, or whose named combination fits more than one product, were deliberately left unattributed — see docs/review-package-attribution.md.",
-  "nextId": 378,
-  "lastSynced": "2026-12-04",
+  "nextId": 379,
+  "lastSynced": "2026-12-11",
   "googleSync": "Automated daily via .github/workflows/sync-google-reviews.yml (Phase 2, ekosistem-side)",
   "reviews": [
     {
@@ -7821,6 +7821,58 @@
         "fauzi",
         "joyo"
       ]
+    },
+    {
+      "id": 378,
+      "platform": "Google",
+      "customerName": "Richard Marsh",
+      "date": "2026-10-27",
+      "star": 5,
+      "review": "⭐⭐⭐⭐⭐ An Unforgettable East Java Volcano Tour!\n\nMy partner and I had an amazing experience exploring East Java, visiting Mount Ijen, Tumpak Sewu Waterfall and Mount Bromo. Each destination was incredible in its own way, and the whole trip was an unforgettable adventure.\n\nMount Ijen was absolutely spectacular, with crystal-clear conditions giving us breathtaking views. Unfortunately, the weather wasn’t on our side at Tumpak Sewu Waterfall and Mount Bromo, and the fog meant we missed out on the sunrise at Bromo. However, that’s all part of travelling, and it certainly didn’t take away from what was a fantastic experience overall.\n\nA special mention to Juan and Alex, who were brilliant throughout the tour. Juan was a great guide, and Alex was a very competent and reliable driver, making us feel safe and well looked after throughout the journey.\n\nIf you’re visiting East Java, this tour is an absolute must-do. The scenery, the adventure and the experience of visiting these incredible natural wonders make it well worth it. Highly recommended! ⭐⭐⭐⭐⭐",
+      "photos": {
+        "source": "Google Business Profile reviewMediaItems",
+        "syncedAt": "2026-12-11T16:14:19.895Z",
+        "count": 4,
+        "items": [
+          {
+            "id": "AbFvOqn5h-PHxYa5ZpYOAztO_NOoBoLu0Egb2O5xcWhnT8-dgD0jRfK_Wt52LNqX8poJelJOKszz0w-1",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc15pSFsgYXjtst4SHhH-QAuK4NKeO3WJflgr4deh8p8ngh2aBedGCQx33goH094P-s_wS9c_5HEvJ4vLFXOOc-04MnqTwNx33JdpZku9kELAV3sVLN0KiyZpT5HjXPBnr1hPIJkSXpeeSO=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqn5h-PHxYa5ZpYOAztO_NOoBoLu0Egb2O5xcWhnT8-dgD0jRfK_Wt52LNqX8poJelJOKszz0w-2",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfRbY0ybPJBgwGRHt2MZDDTwgGzaYtChYcXeNl1ZlKqm6axl1DtwD_PpWrRZFfrmP0job96-bQ-Pbkt9I2HdFI1ePYBzlCAx9PYwOv4f8xMq-aatF3OwZE-Y67qOzrSD_jmnPQAED0JQoYK=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqn5h-PHxYa5ZpYOAztO_NOoBoLu0Egb2O5xcWhnT8-dgD0jRfK_Wt52LNqX8poJelJOKszz0w-3",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeENePEbnM7ekYRQNLchu0RaNn1HnCPr71q6o85Ar02sNjMAMlGa4U4zMMBEnv_n1SA3vQtffxO9Pqr6M0gKOhGpICcUqpHLI_wtb4xsTl6ZHRB80A1DynZTMEW0PYfU7vGeC6pcEjlYRnu=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          },
+          {
+            "id": "AbFvOqn5h-PHxYa5ZpYOAztO_NOoBoLu0Egb2O5xcWhnT8-dgD0jRfK_Wt52LNqX8poJelJOKszz0w-4",
+            "type": "photo",
+            "thumbnailUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeteadAC6veyqIWbEq96J030Po9AkVdPSTgGtUAE80hAGgchcGjKzZU32A0zJMaTQ7qS47FXh35EzDEwDQhI6FtDMkoFc3XA5ryctkuoFzVVIflXN0UFkTHb2abiCiyUgUQV7ITwUZhYA8=k-no",
+            "thumbnailLabel": null,
+            "videoUrl": null,
+            "source": "Google Business Profile reviewMediaItems"
+          }
+        ]
+      },
+      "url": "https://business.google.com/n/11306571900359184784/reviews/Ci9DQUlRQUNvZENodHljRjlvT21OSmFVWm5SRlpzWDBjM1QxUjBielZFYUY4MGNYYxAB",
+      "urlReference": "accounts/113259255222289357013/locations/11306571900359184784/reviews/AbFvOqn5h-PHxYa5ZpYOAztO_NOoBoLu0Egb2O5xcWhnT8-dgD0jRfK_Wt52LNqX8poJelJOKszz0w",
+      "packageSlug": null,
+      "packageName": null,
+      "crewCodes": []
     }
   ]
 }
