@@ -38,7 +38,7 @@ tidak ada putaran foto/hak gambar.
 
 ## Ke pemilik (tidak dikerjakan)
 - Ulasan #315 "Kiki C" (TripAdvisor 2019-01-19): nama depan sama dengan guide Kiki. Tamu atau kru? Tercatat di `AUTHOR_CHECK_PENDING`.
-- Kredensial SE.1658 menaut PDF `05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf` (tanggal 5 Jan 2024 cocok dengan SE.35, bukan SE.1658). Cek isi PDF.
+- ~~Kredensial SE.1658 menaut PDF `05012024_Edaran_Pembukaan_TWA_Kawah_Ijen.pdf` … cek isi PDF.~~ SELESAI 2026-12-12: pemilik menyatakan isi PDF adalah SE.1658 (dugaan SE.35 tidak pernah dicek). PDF kini tampil di galeri /verify-jvto.
 - Panduan/pilar Bromo menulis "jeeps seat up to 6" (kursi fisik) sementara aturan operasional 4 tamu per jeep. Tidak diubah.
 - T-shirt: kontrak (10+, selalu) vs policy §3.8 (≥12, bila tertulis) dibiarkan (keputusan `tshirt-contract-wording-kept-2026-12-10`).
 
